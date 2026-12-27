@@ -1,11 +1,11 @@
 :::{#thm-deriv-invodds}
 
-#### Derivative of inverse odds function
+#### The derivative of probability by odds is the square of the probability of no event
 
 If an [event](@pds:def-event) has [odds](#def-odds) $\odds$ and [probability](@pds:def-probability) $\prob$, neither 0 nor 1,
-then the [derivative](@mds:def-derivative) $\dif{\prob}{\odds}$ of the probability with respect to the odds
-is the squared probability $\sqf{1-\prob}$ of no event,
-which is also the [reciprocal](@mds:def-reciprocal) of the [square](@mds:def-square) of one plus the odds:
+then the [derivative](@mds:def-derivative) $\dif{\prob}{\odds}$ of the probability $\prob$ with respect to the odds
+is the [square](@mds:def-square) $\sqf{1-\prob}$ of the probability $1-\prob$ of no event,
+which is also the [reciprocal](@mds:def-reciprocal) of the square of one plus the odds:
 
 $$\dinvoddsf{\odds} = \dif{\prob}{\odds} = \sqf{1-\prob} = \frac{1}{\sqf{1+\odds}}$$ {#eq-d_prob-d_odds}
 

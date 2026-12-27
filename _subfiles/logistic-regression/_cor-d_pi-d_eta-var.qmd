@@ -3,7 +3,7 @@
 #### Derivative of probability w.r.t. linear predictor as a variance
 
 Suppose the [outcome](#def-outcome) $\Outvar$ is [Bernoulli](@pds:def-bernoulli)
-for people with [covariates](@sds:def-covariate) $\vx$.
+for people whose [covariate vector](#def-predictors) $\vX$ equals $\vx$.
 Let the [probability](@pds:def-probability) of $\Outvar = 1$ be $\prob = \condPr{\Outvar = 1}{\vX = \vx}$, neither 0 nor 1,
 and let the [linear predictor](#def-linear-predictor) $\eta$ equal the [log-odds](#def-logodds).
 Then by @thm-d_prob-d_logodds,

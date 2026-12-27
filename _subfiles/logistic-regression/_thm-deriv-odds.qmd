@@ -4,7 +4,7 @@
 
 If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob$, neither 0 nor 1, and [odds](#def-odds) $\odds$,
 then the [derivative](@mds:def-derivative) $\dif{\odds}{\prob}$ of the odds with respect to the probability
-is the [reciprocal](@mds:def-reciprocal) of the squared probability $\sqf{1-\prob}$ of no event:
+is the [reciprocal](@mds:def-reciprocal) of the [square](@mds:def-square) $\sqf{1-\prob}$ of the probability $1-\prob$ of no event:
 
 $$\doddsf{\prob} = \dif{\odds}{\prob} = \frac{1}{\sqf{1-\prob}}$$ {#eq-deriv-odds}
 
