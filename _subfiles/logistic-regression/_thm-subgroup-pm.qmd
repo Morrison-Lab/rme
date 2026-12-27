@@ -8,7 +8,7 @@ Suppose:
   are drawn [i.i.d.](@pds:def-iid) from the [population](@sds:def-population),
 - the outcome regression is correctly specified,
 - and, as in @thm-g-computation-consistency,
-  the norm of every [predictor](#def-predictors) [vector](@lads:def-column-vector) is at most some constant $B$:
+  the [norm](@lads:def-norm) of every [predictor](#def-predictors) [vector](@lads:def-column-vector) is at most some constant $B$:
   $\norm{\predvar_{a,i}} \le B$ for every $i$.
 
 Then the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) is [consistent](@sds:def-consistent)
@@ -49,7 +49,7 @@ $$
 \ea
 $$ {#eq-subgroup-pm-error}
 
-The [observations](@sds:def-observation) with $\Trtvar_i = a$ are a random [sample](@sds:def-sample)
+The [observations](@sds:def-observation) with $\Trtvar_i = a$ are a [random sample](@sds:def-random-sample)
 from the [conditional distribution](@pds:def-cond-distribution) of $Z$ in the exposed subgroup.
 So the weak law of large numbers gives:
 
