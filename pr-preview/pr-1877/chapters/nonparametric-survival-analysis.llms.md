@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 13:43:31 (UTC)
+Last modified: 2026-12-27: 20:06:34 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -445,10 +445,14 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 >       time,
 >       \(current_time) sum(risk_cartoon$exit_time >= current_time)
 >     ),
->     label = paste0("At risk at ", time, ": ", at_risk)
+>     label = paste(at_risk, "at risk")
 >   )
 >
+> # leave room at both sides for the labels at times 0 and 8
+> wide_margins <- ggplot2::expansion(mult = 0.08)
+>
 > ggplot2::ggplot(risk_cartoon) +
+>   ggplot2::scale_x_continuous(expand = wide_margins) +
 >   ggplot2::aes(y = person_id) +
 >   ggplot2::geom_segment(
 >     ggplot2::aes(
@@ -506,7 +510,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 >   )
 > ```
 >
-> [![](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-3-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-3-1.png "Figure 2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in Figure 2 show the number at risk at each marked time.")
+> [![Eight horizontal lines, one per person, start at time 0 and end at times from 2 to 8. Four end in a circle for an event, and four end in a square for a censoring time. Labels along the top give the number at risk: 8 at times 0 and 2, 6 at time 4, 4 at time 6, and 1 at time 8.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-3-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-3-1.png "Figure 2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in Figure 2 show the number at risk at each marked time.")
 >
 > Figure 2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in [Figure 2](#fig-risk-set-dropout-cartoon) show the number at risk at each marked time.
 
@@ -936,38 +940,49 @@ For any time $t$ between two consecutive exit times, the estimate stays constant
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 3*. [Figure 4](#fig-sol-km-ggplot) draws the curve from the table of [Kaplan-Meier estimates](#def-KM-estimator):
 >
-> Show R code
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > km_curve_censored <- km_curve |> filter(censored > 0)
+> > km_curve |>
+> >   ggplot() +
+> >   aes(x = Y, y = km_surv_curve) +
+> >   geom_step() +
+> >   geom_point(data = km_curve_censored, shape = 3) +
+> >   labs(x = "Survival time (t)", y = "KM Survival Curve") +
+> >   expand_limits(x = 0, y = 0) +
+> >   expand_limits(y = 1) +
+> >   scale_y_continuous(labels = scales::percent)
+> > ```
+> >
+> > [![A decreasing step curve of survival against time from 1 to 16. It starts at 89% at time 1, drops at times 3, 7, 10, and 15, and ends at 42%. Plus signs mark the censoring times 13 and 16.](nonparametric-survival-analysis_files/figure-html/km-fig-1.png)](nonparametric-survival-analysis_files/figure-html/km-fig-1.png "Figure 4: Kaplan-Meier curve for the nine subjects of Table 4, by ggplot(). Plus signs mark censoring times.")
+> >
+> > Figure 4: [Kaplan-Meier curve](#def-KM-estimator) for the nine subjects of [Table 4](#tbl-surv1), by [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html). Plus signs mark [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) times.
 >
-> ``` downlit
-> library(ggplot2)
-> km_curve |>
->   ggplot(aes(x = Y, y = km_surv_curve)) +
->   geom_step() +
->   geom_point(data = km_curve |> filter(censored > 0), shape = 3) +
->   ylab("KM Survival Curve") +
->   expand_limits(y = c(0, 1), x = 0) +
->   scale_y_continuous(labels = scales::percent)
-> ```
+> [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) draws the curve directly from a [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) model, and adds a [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) ([Figure 5](#fig-sol-km-autoplot)):
 >
-> [![](nonparametric-survival-analysis_files/figure-html/km-fig-1.png)](nonparametric-survival-analysis_files/figure-html/km-fig-1.png)
->
-> or
->
-> Show R code
->
-> ``` downlit
-> library(ggfortify)
-> data1 <- data1 |>
->   mutate(
->     surv = Surv(time = Y, event = D)
->   )
-> KM_model <- data1 |> survfit(formula = surv ~ 1)
-> KM_model |> autoplot()
-> ```
->
-> [![](nonparametric-survival-analysis_files/figure-html/autoplot-fig-1.png)](nonparametric-survival-analysis_files/figure-html/autoplot-fig-1.png)
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggfortify)
+> > data1 <- data1 |>
+> >   mutate(
+> >     surv = Surv(time = Y, event = D)
+> >   )
+> > KM_model <- survfit(surv ~ 1, data = data1)
+> > KM_model |> autoplot()
+> > ```
+> >
+> > [![The same decreasing step curve, from 89% at time 1 to 42% at time 16, with a wide gray band around it. The band at the end runs from about 18% to 94%.](nonparametric-survival-analysis_files/figure-html/autoplot-fig-1.png)](nonparametric-survival-analysis_files/figure-html/autoplot-fig-1.png "Figure 5: Kaplan-Meier curve for the nine subjects of Table 4, by autoplot(), with a 95% confidence band. Plus signs mark censoring times.")
+> >
+> > Figure 5: [Kaplan-Meier curve](#def-KM-estimator) for the nine subjects of [Table 4](#tbl-surv1), by [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html), with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) times.
 
 > **NOTE:**
 >
@@ -1176,7 +1191,7 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 
 > **NOTE:**
 >
-> **Example 8 (Greenwood standard errors for the 6-MP patients)** [Figure 4](#fig-greenwood-drug6mp) shows the [Kaplan-Meier estimate](#def-KM-estimator) for the patients who received 6-MP, with a band of 1.96 [Greenwood](#thm-greenwood) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
+> **Example 8 (Greenwood standard errors for the 6-MP patients)** [Figure 6](#fig-greenwood-drug6mp) shows the [Kaplan-Meier estimate](#def-KM-estimator) for the patients who received 6-MP, with a band of 1.96 [Greenwood](#thm-greenwood) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
 >
 > > **NOTE:**
 > >
@@ -1216,9 +1231,9 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Decreasing step function of time in weeks, from 1 at week 0, with a shaded band around it. The band starts with no width, appears at the first event in week 6, and is widest after the last event in week 23.](nonparametric-survival-analysis_files/figure-html/greenwood-drug6mp-plot-1.png)](nonparametric-survival-analysis_files/figure-html/greenwood-drug6mp-plot-1.png "Figure 4: Kaplan-Meier estimate of the time in remission for the 6-MP patients. The band extends 1.96 Greenwood standard errors to each side, but never below 0 or over 1.")
+> > [![Decreasing step function of time in weeks, from 1 at week 0, with a shaded band around it. The band starts with no width, appears at the first event in week 6, and is widest after the last event in week 23.](nonparametric-survival-analysis_files/figure-html/greenwood-drug6mp-plot-1.png)](nonparametric-survival-analysis_files/figure-html/greenwood-drug6mp-plot-1.png "Figure 6: Kaplan-Meier estimate of the time in remission for the 6-MP patients. The band extends 1.96 Greenwood standard errors to each side, but never below 0 or over 1.")
 > >
-> > Figure 4: [Kaplan-Meier estimate](#def-KM-estimator) of the time in remission for the 6-MP patients. The band extends 1.96 Greenwood [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side, but never below 0 or over 1.
+> > Figure 6: [Kaplan-Meier estimate](#def-KM-estimator) of the time in remission for the 6-MP patients. The band extends 1.96 Greenwood [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side, but never below 0 or over 1.
 >
 > Show R code
 >
@@ -1251,7 +1266,7 @@ We can use [Equation 16](#eq-var-est-surv) for [confidence intervals](https://m
 
 > **NOTE:**
 >
-> **Example 9 (Kaplan-Meier curve for `drug6mp` data)** [Figure 5](#fig-KM-mp6) shows the [Kaplan-Meier estimate](#def-KM-estimator) of the [survival curve](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the patients who received 6-MP in the `drug6mp` dataset (we will see code to produce figures like this one shortly):
+> **Example 9 (Kaplan-Meier curve for `drug6mp` data)** [Figure 7](#fig-KM-mp6) shows the [Kaplan-Meier estimate](#def-KM-estimator) of the [survival curve](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the patients who received 6-MP in the `drug6mp` dataset (we will see code to produce figures like this one shortly):
 >
 > > **NOTE:**
 > >
@@ -1279,9 +1294,9 @@ We can use [Equation 16](#eq-var-est-surv) for [confidence intervals](https://m
 > >   ylab("KM Survival Curve")
 > > ```
 > >
-> > [![A decreasing step function of time in remission in weeks, from 0 to 35. It starts at 1, first drops at week 6, and ends near 0.45 after week 23. Crosses mark the censoring times.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-4-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-4-1.png "Figure 5: Kaplan-Meier Survival Curve for 6-MP Patients")
+> > [![A decreasing step function of time in remission in weeks, from 0 to 35. It starts at 1, first drops at week 6, and ends near 0.45 after week 23. Crosses mark the censoring times.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-4-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-4-1.png "Figure 7: Kaplan-Meier Survival Curve for 6-MP Patients")
 > >
-> > Figure 5: Kaplan-Meier Survival Curve for 6-MP Patients
+> > Figure 7: Kaplan-Meier Survival Curve for 6-MP Patients
 
 ## 1.4 Kaplan-Meier calculations
 
@@ -1371,28 +1386,30 @@ The Kaplan-Meier factor is $(21-3)/21 = 0.857$. The number at risk for the next 
 
 At time 7 weeks, there are 17 patients at risk. At $t=7$ there is 1 relapse and 0 censored observations. The Kaplan-Meier factor is $(17-1)/17 = 0.941$. The [Kaplan Meier estimate](#def-KM-estimator) is $0.857\times0.941=0.807$. The number at risk for the next time ($t=9$) is $17-1=16$.
 
-Now, let’s [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival curve](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) using [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html) ([Figure 6](#fig-km-by-hand)):
-
-Show R code
-
-``` downlit
-library(ggplot2)
-conflicts_prefer(dplyr::filter)
-km_table |>
-  ggplot(aes(x = t2, y = `KM Survival Curve`)) +
-  geom_step() +
-  geom_point(data = km_table |> filter(Censored > 0), shape = 3) +
-  expand_limits(y = c(0, 1), x = 0) +
-  xlab("Time in remission (weeks)") +
-  ylab("KM Survival Curve") +
-  scale_y_continuous(labels = scales::percent)
-```
+Now, let’s [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival curve](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) using [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html) ([Figure 8](#fig-km-by-hand)):
 
 > **NOTE:**
 >
-> [![A decreasing step function of time in remission in weeks, from 0 to 35. It starts at 100%, first drops at week 6, and ends near 45% after week 23. Crosses mark the censoring times.](nonparametric-survival-analysis_files/figure-html/fig-km-by-hand-1.png)](nonparametric-survival-analysis_files/figure-html/fig-km-by-hand-1.png "Figure 6: KM curve for 6MP patients, calculated by hand")
+> Show R code
 >
-> Figure 6: KM curve for 6MP patients, calculated by hand
+> ``` downlit
+> library(ggplot2)
+> conflicts_prefer(dplyr::filter)
+> km_table_censored <- km_table |> filter(Censored > 0)
+> km_table |>
+>   ggplot() +
+>   aes(x = t2, y = `KM Survival Curve`) +
+>   geom_step() +
+>   geom_point(data = km_table_censored, shape = 3) +
+>   expand_limits(x = 0, y = 0) +
+>   xlab("Time in remission (weeks)") +
+>   ylab("KM Survival Curve") +
+>   scale_y_continuous(labels = scales::percent)
+> ```
+>
+> [![A decreasing step function of time in remission in weeks, from 0 to 35. It starts at 100%, first drops at week 6, and ends near 45% after week 23. Plus signs mark the censoring times.](nonparametric-survival-analysis_files/figure-html/km-by-hand-plot-1.png)](nonparametric-survival-analysis_files/figure-html/km-by-hand-plot-1.png "Figure 8: Kaplan-Meier curve for the 6-MP patients, calculated by hand. Plus signs mark the times at which patients were censored.")
+>
+> Figure 8: [Kaplan-Meier curve](#def-KM-estimator) for the 6-MP patients, calculated by hand. Plus signs mark the times at which patients were [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor).
 
 # 2 Using the `survival` package in R
 
@@ -1498,10 +1515,8 @@ Once we have constructed our `Surv` variable, we can calculate the [Kaplan-Meier
 > Show R code
 >
 > ``` downlit
-> summary(
->   km_model,
->   times = c(0, data_v3$t2)
-> )
+> exit_times <- c(0, data_v3$t2)
+> summary(km_model, times = exit_times)
 > #> Call: survfit(formula = surv2 ~ 1, data = data_v3)
 > #> 
 > #>  time n.risk n.event survival std.err lower 95% CI upper 95% CI
@@ -1529,6 +1544,8 @@ Once we have constructed our `Surv` variable, we can calculate the [Kaplan-Meier
 > #>    10     15       1    0.753  0.0963        0.586        0.968
 > ```
 >
+> [Figure 9](#fig-km-6mp) draws this curve.
+>
 > Show R code
 >
 > ``` downlit
@@ -1537,18 +1554,20 @@ Once we have constructed our `Surv` variable, we can calculate the [Kaplan-Meier
 
 ## 2.3 Plotting estimated survival functions
 
-We can plot `survfit` objects with [`plot()`](https://rdrr.io/r/graphics/plot.default.html), [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html), or [`ggsurvplot()`](https://rdrr.io/pkg/survminer/man/ggsurvplot.html):
+We can plot `survfit` objects with [`plot()`](https://rdrr.io/r/graphics/plot.default.html), [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html), or [`ggsurvplot()`](https://rdrr.io/pkg/survminer/man/ggsurvplot.html). [Figure 9](#fig-km-6mp) uses [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html):
 
-Show R code
-
-``` downlit
-library(ggfortify)
-autoplot(km_model)
-```
-
-[![Kaplan-Meier Survival Curve for 6-MP Patients](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-13-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-13-1.png "Kaplan-Meier Survival Curve for 6-MP Patients")
-
-Kaplan-Meier Survival Curve for 6-MP Patients
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(ggfortify)
+> autoplot(km_model)
+> ```
+>
+> [![A decreasing step curve with a wide gray band, for survival against time from 6 to 35. The curve starts at 86% at time 6 and ends at 45% after time 23. The band at the end runs from 25% to 81%. Plus signs lie on the curve at the censoring times.](nonparametric-survival-analysis_files/figure-html/km-6mp-autoplot-1.png)](nonparametric-survival-analysis_files/figure-html/km-6mp-autoplot-1.png "Figure 9: Kaplan-Meier curve for the 6-MP patients, by autoplot(), with a 95% confidence band. Plus signs mark censored patients.")
+>
+> Figure 9: [Kaplan-Meier curve](#def-KM-estimator) for the 6-MP patients, by [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html), with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
 
 ### 2.3.1 quantiles of survival curve
 
@@ -1921,7 +1940,9 @@ Show R code
 
 > **NOTE:**
 >
-> **Example 13 ([`survdiff()`](https://rdrr.io/pkg/survival/man/survdiff.html) with `drug6mp` data)** Now we are going to compare the placebo and 6-MP data. We need to reshape the data to make it usable with the standard `survival` workflow:
+> **Example 13 ([`survdiff()`](https://rdrr.io/pkg/survival/man/survdiff.html) with `drug6mp` data)**
+>
+> Now we are going to compare the placebo and 6-MP data. We need to reshape the data to make it usable with the standard `survival` workflow:
 >
 > Show R code
 >
@@ -1967,15 +1988,19 @@ Show R code
 >   )
 > ```
 >
-> We can plot the curves in the same graph:
+> [Figure 10](#fig-km-6mp-placebo) plots both curves together:
 >
-> Show R code
->
-> ``` downlit
-> km_model2 |> autoplot()
-> ```
->
-> [![](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-18-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-18-1.png)
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > km_model2 |> autoplot()
+> > ```
+> >
+> > [![Two decreasing step curves with shaded bands, for survival against time from 1 to 35. The placebo curve falls from 90% at time 1 to 0% at time 23. The 6-MP curve is higher at every time, falls from 86% at time 6 to 45% at time 23, and stays there. The two bands overlap in part until about time 11 and are apart after that.](nonparametric-survival-analysis_files/figure-html/km-6mp-placebo-autoplot-1.png)](nonparametric-survival-analysis_files/figure-html/km-6mp-placebo-autoplot-1.png "Figure 10: Kaplan-Meier curves for the 6-MP and placebo patients, with 95% confidence bands. Plus signs mark censored patients.")
+> >
+> > Figure 10: [Kaplan-Meier curves](#def-KM-estimator) for the 6-MP and placebo patients, with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
 >
 > We can also perform something like a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test), where the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that the curves are the same. [Table 11](#tbl-logrank-6mp) shows the per-time $(d_{gi}, r_{gi})$ counts and the expected counts $e_{gi}$ from [Equation 23](#eq-logrank-expected):
 >
@@ -2022,7 +2047,7 @@ Show R code
 > >
 > > Table 11: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: `exit_time` is $t_i$; `n_at_risk_placebo`/`n_at_risk_6-MP` are $r_{gi}$; `n_events_placebo`/`n_events_6-MP` are $d_{gi}$; `n_at_risk`/`n_events` are pooled $r_i$, $d_i$; `marginal_hazard` is $\hat{{\mathbb{h}}}_i = d_i / r_i$; `expected_*` are $e_{gi}$ from [Equation 23](#eq-logrank-expected); `diff_*` are the per-time contributions $d_{gi} - e_{gi}$ to $O_g - E_g$.
 >
-> The summed observed $O_g$ and expected $E_g$ totals (one row, one column per group):
+> [Table 12](#tbl-sum-obs-exp) shows $O_g$ and $E_g$ for each group:
 >
 > > **NOTE:**
 > >
@@ -2030,42 +2055,44 @@ Show R code
 > >
 > > ``` downlit
 > > o_e_summ <- o_e |>
-> >   summarize(
-> >     across(starts_with("expected"), sum),
-> >     across(starts_with("n_events_"), sum)
-> >   )
+> >   select(expected_6mp, expected_plc, `n_events_6-MP`, n_events_placebo) |>
+> >   colSums() |>
+> >   tibble::as_tibble_row()
 > > pander::pander(o_e_summ)
 > > ```
 > >
-> > | expected_6mp | expected_plc | n_events_placebo | n_events_6-MP |
-> > |:------------:|:------------:|:----------------:|:-------------:|
-> > |    19.25     |    10.75     |        21        |       9       |
+> > | expected_6mp | expected_plc | n_events_6-MP | n_events_placebo |
+> > |:------------:|:------------:|:-------------:|:----------------:|
+> > |    19.25     |    10.75     |       9       |        21        |
 > >
 > > Table 12: Sums of observed and expected events for the 6-MP data.
 >
-> The Pearson-style approximation to [Equation 24](#eq-logrank-stat-2grp) is
+> Let group $g = 1$ be 6-MP and group $g = 2$ be placebo. The Pearson-style approximation to [Equation 24](#eq-logrank-stat-2grp) is
 >
-> $$X^2 \;\approx\; \sum_{g} \frac{(O_g - E_g)^2}{E_g}$$
+> $$X^2 \approx \sum_{g=1}^{2} \frac{{\mathopen{}\left(O_g - E_g\right)\mathclose{}}^2}{E_g}, \tag{29}$$
 >
-> which we compute directly from [Table 12](#tbl-sum-obs-exp):
+> which [Table 13](#tbl-logrank-pearson) computes from [Table 12](#tbl-sum-obs-exp):
 >
-> Show R code
->
-> ``` downlit
-> with(
->   o_e_summ,
->   tibble(
->     "6mp" = (`n_events_6-MP` - expected_6mp)^2 / expected_6mp,
->     "placebo" = (n_events_placebo - expected_plc)^2 / expected_plc,
->     sum = `6mp` + placebo
->   )
-> ) |>
->   pander::pander()
-> ```
->
-> |  6mp  | placebo |  sum  |
-> |:-----:|:-------:|:-----:|
-> | 5.458 |  9.775  | 15.23 |
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > o_e_summ |>
+> >   mutate(
+> >     "6mp" = (`n_events_6-MP` - expected_6mp)^2 / expected_6mp,
+> >     "placebo" = (n_events_placebo - expected_plc)^2 / expected_plc,
+> >     sum = `6mp` + placebo,
+> >     .keep = "none"
+> >   ) |>
+> >   pander::pander()
+> > ```
+> >
+> > |  6mp  | placebo |  sum  |
+> > |:-----:|:-------:|:-----:|
+> > | 5.458 |  9.775  | 15.23 |
+> >
+> > Table 13: Each group’s term in [Equation 29](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > R gives us both the exact and approximate results:
 >
@@ -2106,7 +2133,7 @@ Show R code
 > #>  Chisq= 10.7  on 1 degrees of freedom, p= 0.001
 > ```
 >
-> Interestingly, accounting for pairing reduces the significance of the difference.
+> Accounting for pairing reduces the significance of the difference.
 
 > **NOTE:**
 >
@@ -2114,9 +2141,9 @@ Show R code
 >
 > > **NOTE:**
 > >
-> > [![](../images/bone%20marrow%20multi-stage%20model.png)](../images/bone%20marrow%20multi-stage%20model.png "Figure 7: Recovery process from a bone marrow transplant (Fig. 1.1 from @klein2003survival)")
+> > [![](../images/bone%20marrow%20multi-stage%20model.png)](../images/bone%20marrow%20multi-stage%20model.png "Figure 11: Recovery process from a bone marrow transplant (Fig. 1.1 from @klein2003survival)")
 > >
-> > Figure 7: Recovery process from a bone marrow transplant (Fig. 1.1 from Klein and Moeschberger [\[3\]](#ref-klein2003survival))
+> > Figure 11: Recovery process from a bone marrow transplant (Fig. 1.1 from Klein and Moeschberger [\[3\]](#ref-klein2003survival))
 >
 > ##### Study design
 >
@@ -2185,25 +2212,27 @@ Show R code
 > )
 > ```
 >
-> Show R code
->
-> ``` downlit
-> library(ggfortify)
-> autoplot(
->   km_model1,
->   conf.int = TRUE,
->   ylab = "Pr(disease-free survival)",
->   xlab = "Time since transplant (days)"
-> ) +
->   theme_bw() +
->   theme(legend.position = "bottom")
-> ```
+> [Figure 12](#fig-km-bmt) shows one curve for each group.
 >
 > > **NOTE:**
 > >
-> > [![](nonparametric-survival-analysis_files/figure-html/fig-km-bmt-1.png)](nonparametric-survival-analysis_files/figure-html/fig-km-bmt-1.png "Figure 8: Disease-Free Survival by Disease Group")
+> > Show R code
 > >
-> > Figure 8: Disease-Free Survival by Disease Group
+> > ``` downlit
+> > library(ggfortify)
+> > autoplot(
+> >   km_model1,
+> >   conf.int = TRUE,
+> >   ylab = "Pr(disease-free survival)",
+> >   xlab = "Time since transplant (days)"
+> > ) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three decreasing step curves with shaded bands over about 2600 days. The curve for low-risk AML is highest: it levels off near 55%, then drops to 46% near day 2200. The curve for ALL levels off near 35%, and the curve for high-risk AML near 24%. The band for ALL overlaps both others.](nonparametric-survival-analysis_files/figure-html/km-bmt-plot-1.png)](nonparametric-survival-analysis_files/figure-html/km-bmt-plot-1.png "Figure 12: Kaplan-Meier curves of disease-free survival by disease group, with 95% confidence bands. Plus signs mark censored patients.")
+> >
+> > Figure 12: [Kaplan-Meier curves](#def-KM-estimator) of disease-free [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) by disease group, with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
 >
 > ##### Test for differences among the disease groups
 >
@@ -2228,25 +2257,27 @@ Show R code
 >
 > The [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$ is defined in the [introductory survival chapter](../chapters/intro-to-survival-analysis.llms.md), and the Kaplan-Meier (product-limit) estimator $\hat{\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathop{\hat{\mathbb{S}}}\nolimits(t)\right\}\mathclose{}}$ is discussed in [Section 4](#sec-nelson-aalen) alongside the [Nelson-Aalen estimator](#def-na-cuhaz-est).
 >
-> Show R code
->
-> ``` downlit
-> autoplot(
->   fun = "cumhaz",
->   km_model1,
->   conf.int = FALSE,
->   ylab = "Cumulative hazard (disease-free survival)",
->   xlab = "Time since transplant (days)"
-> ) +
->   theme_bw() +
->   theme(legend.position = "bottom")
-> ```
+> [Figure 13](#fig-cuhaz-bmt-km) draws one curve for each group.
 >
 > > **NOTE:**
 > >
-> > [![](nonparametric-survival-analysis_files/figure-html/fig-cuhaz-bmt-1.png)](nonparametric-survival-analysis_files/figure-html/fig-cuhaz-bmt-1.png "Figure 9: Disease-Free Cumulative Hazard by Disease Group")
+> > Show R code
 > >
-> > Figure 9: Disease-Free Cumulative Hazard by Disease Group
+> > ``` downlit
+> > autoplot(
+> >   km_model1,
+> >   fun = "cumhaz",
+> >   conf.int = FALSE,
+> >   ylab = "Cumulative hazard (disease-free survival)",
+> >   xlab = "Time since transplant (days)"
+> > ) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three rising step curves over about 2600 days. The curve for high-risk AML is highest and levels off at 1.4. The curve for ALL levels off at 1.0. The curve for low-risk AML reaches 0.6, then steps up to 0.8 near day 2200.](nonparametric-survival-analysis_files/figure-html/cuhaz-bmt-km-plot-1.png)](nonparametric-survival-analysis_files/figure-html/cuhaz-bmt-km-plot-1.png "Figure 13: Estimated cumulative hazard of relapse or death by disease group: minus the log of each Kaplan-Meier curve. Plus signs mark censored patients.")
+> >
+> > Figure 13: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse or death by disease group: minus the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of each [Kaplan-Meier curve](#def-KM-estimator). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
 
 # 4 Nelson-Aalen Estimates of Cumulative Hazard and Survival
 
@@ -2262,7 +2293,7 @@ Show R code
 >
 > The [discrete-time hazard](../chapters/intro-to-survival-analysis.llms.md#def-discrete-haz-risk) at [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $t_i$ can be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by $\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i$, the number of events at $t_i$ divided by the [number at risk](#def-number-at-risk) at $t_i$. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) leads to the **Nelson-Aalen estimator of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz)**:
 >
-> $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{29}$$
+> $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{30}$$
 
 > **NOTE:**
 >
@@ -2273,7 +2304,7 @@ Show R code
 > &= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\ % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > &\approx \sum_{t_i \le t}\frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > \end{aligned}
-> \tag{30}$$
+> \tag{31}$$
 >
 > The second line is close to the first when few of the people [at risk](#def-number-at-risk) have the event at any one time.
 
@@ -2298,9 +2329,9 @@ Show R code
 > &= \sum_{t_i \le t} \frac{{\mathbb{h}}_i (1-{\mathbb{h}}_i)}{r_i}
 > && \text{(cancel } r_i \text{)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{32}$$
 >
-> Replacing each unknown ${\mathbb{h}}_i$ with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $d_i/r_i$ gives the first line of [Equation 30](#eq-var-NA-cuhaz-est). When $d_i$ is small compared with $r_i$, the factor $1-d_i/r_i$ is close to 1, and leaving it out gives the second line:
+> Replacing each unknown ${\mathbb{h}}_i$ with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $d_i/r_i$ gives the first line of [Equation 31](#eq-var-NA-cuhaz-est). When $d_i$ is small compared with $r_i$, the factor $1-d_i/r_i$ is close to 1, and leaving it out gives the second line:
 >
 > $$\begin{aligned}
 > \frac{(d_i/r_i)(1-d_i/r_i)}{r_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
@@ -2310,11 +2341,11 @@ Show R code
 > &= \frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > && \text{(simplify the fraction)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
-> **Example 15 (Two variance estimates for the 6-MP patients)** [Figure 10](#fig-var-NA-drug6mp) compares the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) from the two lines of [Equation 30](#eq-var-NA-cuhaz-est) for the patients who received 6-MP.
+> **Example 15 (Two variance estimates for the 6-MP patients)** [Figure 14](#fig-var-NA-drug6mp) compares the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) from the two lines of [Equation 31](#eq-var-NA-cuhaz-est) for the patients who received 6-MP.
 >
 > > **NOTE:**
 > >
@@ -2363,9 +2394,9 @@ Show R code
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two increasing step functions of time in weeks, both starting at 0. The one for the second line of the formula lies a little higher from the first event on. Both jump most at the first event, in week 6, and then rise in smaller steps, the largest in weeks 22 and 23.](nonparametric-survival-analysis_files/figure-html/var-NA-drug6mp-plot-1.png)](nonparametric-survival-analysis_files/figure-html/var-NA-drug6mp-plot-1.png "Figure 10: Standard errors of the Nelson-Aalen estimate for the 6-MP patients, from the two lines of Equation 30.")
+> > [![Two increasing step functions of time in weeks, both starting at 0. The one for the second line of the formula lies a little higher from the first event on. Both jump most at the first event, in week 6, and then rise in smaller steps, the largest in weeks 22 and 23.](nonparametric-survival-analysis_files/figure-html/var-NA-drug6mp-plot-1.png)](nonparametric-survival-analysis_files/figure-html/var-NA-drug6mp-plot-1.png "Figure 14: Standard errors of the Nelson-Aalen estimate for the 6-MP patients, from the two lines of Equation 31.")
 > >
-> > Figure 10: [Standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [Nelson-Aalen estimate](#def-na-cuhaz-est) for the 6-MP patients, from the two lines of [Equation 30](#eq-var-NA-cuhaz-est).
+> > Figure 14: [Standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [Nelson-Aalen estimate](#def-na-cuhaz-est) for the 6-MP patients, from the two lines of [Equation 31](#eq-var-NA-cuhaz-est).
 >
 > After the last [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), in week 23, the two standard errors are 0.260 and 0.279. From the first event on, the second line is the larger one, because it leaves out a factor that is less than 1. By default, the [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) function reports the second line.
 
@@ -2418,24 +2449,30 @@ km_and_na <-
   as_tibble()
 ```
 
-Show R code
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> km_and_na |>
+>   ggplot() +
+>   aes(x = time, y = surv, col = model) +
+>   geom_step() +
+>   facet_grid(. ~ strata) +
+>   theme_bw() +
+>   labs(
+>     x = "Survival time (t, days)",
+>     y = "Survival probability, S(t) = P(T>t)",
+>     col = NULL
+>   ) +
+>   theme(legend.position = "bottom")
+> ```
+>
+> [![Three panels, one for each disease group, with two decreasing step curves in each. The Nelson-Aalen curve lies just above the Kaplan-Meier curve, and the two are never more than about 0.01 apart.](nonparametric-survival-analysis_files/figure-html/km-na-bmt-plot-1.png)](nonparametric-survival-analysis_files/figure-html/km-na-bmt-plot-1.png "Figure 15: Kaplan-Meier and Nelson-Aalen estimates of the survival function for each disease group.")
+>
+> Figure 15: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for each disease group.
 
-``` downlit
-km_and_na |>
-  ggplot(aes(x = time, y = surv, col = model)) +
-  geom_step() +
-  facet_grid(. ~ strata) +
-  theme_bw() +
-  ylab("Survival probability, S(t) = P(T>t)") +
-  xlab("Survival time (t, days)") +
-  theme(legend.position = "bottom")
-```
-
-[![Kaplan-Meier and Nelson-Aalen Survival Function Estimates, stratified by disease group](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-28-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-28-1.png "Kaplan-Meier and Nelson-Aalen Survival Function Estimates, stratified by disease group")
-
-Kaplan-Meier and Nelson-Aalen Survival Function Estimates, stratified by disease group
-
-The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this dataset.
+In [Figure 15](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) are very similar for this dataset.
 
 > **NOTE:**
 >
@@ -2478,9 +2515,9 @@ The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this d
 >
 > **Step 4: add up the values of** $\hat{{\mathbb{h}}}(y)$. Let $\hat{{\mathbb{H}}}_{NA}(y) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} \hat{{\mathbb{h}}}(y_j)$ be the [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est). It starts at 0: let $y_0 \stackrel{\text{def}}{=}0$ and $\hat{{\mathbb{H}}}_{NA}(y_0) \stackrel{\text{def}}{=}0$. At each exit time $y_k$, add the new value of $\hat{{\mathbb{h}}}$ to the previous result:
 >
-> $$\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{33}$$
+> $$\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{34}$$
 >
-> [Table 13](#tbl-na-cuhaz) adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at $y = 10$.
+> [Table 14](#tbl-na-cuhaz) adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at $y = 10$.
 >
 > > **NOTE:**
 > >
@@ -2500,17 +2537,17 @@ The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this d
 > > | ${15}$ | ${{{\color{red}{1}}}}$ | ${{{\color{teal}{4}}}}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ | ${0.5456 + {{\color{red}{1}}} / {{\color{teal}{4}}} = 0.7956}$ |
 > > | ${16}$ | ${{{\color{red}{0}}}}$ | ${{{\color{teal}{3}}}}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ | ${0.7956 + {{\color{red}{0}}} / {{\color{teal}{3}}} = 0.7956}$ |
 > >
-> > Table 13: Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exit time.
+> > Table 14: Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exit time.
 >
 > **Step 5: convert the result.** The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) is:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{34}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{35}$$
 >
 > The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the [product of the exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#cor-exp-sum), so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is also a product over the exit times up to $y$:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{35}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{36}$$
 >
-> [Table 14](#tbl-na-curve) adds this quantity, and leaves out ${{\color{red}{d(y)}}}$ and ${{\color{teal}{r(y)}}}$.
+> [Table 15](#tbl-na-curve) adds this quantity, and leaves out ${{\color{red}{d(y)}}}$ and ${{\color{teal}{r(y)}}}$.
 >
 > > **NOTE:**
 > >
@@ -2530,7 +2567,7 @@ The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this d
 > > | ${15}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ | ${0.5456 + {{\color{red}{1}}} / {{\color{teal}{4}}} = 0.7956}$ | ${0.4513}$ |
 > > | ${16}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ | ${0.7956 + {{\color{red}{0}}} / {{\color{teal}{3}}} = 0.7956}$ | ${0.4513}$ |
 > >
-> > Table 14: Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each exit time.
+> > Table 15: Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each exit time.
 
 > **NOTE:**
 >
@@ -2538,7 +2575,7 @@ The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this d
 
 > **NOTE:**
 >
-> *Solution 7*. See [Table 14](#tbl-na-curve) in [Solution 6](#sol-na-curve-by-hand) for the manual implementation.
+> *Solution 7*. See [Table 15](#tbl-na-curve) in [Solution 6](#sol-na-curve-by-hand) for the manual implementation.
 
 > **NOTE:**
 >
@@ -2573,29 +2610,39 @@ The Kaplan-Meier and Nelson-Aalen survival estimates are very similar for this d
 
 > **NOTE:**
 >
-> *Solution 9*.
+> *Solution 9*. [Figure 16](#fig-sol-km-na) draws both curves:
 >
-> Show R code
->
-> ``` downlit
-> km_and_na <-
->   bind_rows(
->     .id = "model",
->     "Kaplan-Meier" = KM_model |> fortify(surv.connect = FALSE),
->     "Nelson-Aalen" = NA_model |> fortify(surv.connect = FALSE)
->   ) |>
->   as_tibble()
->
-> km_and_na |>
->   ggplot(aes(x = time, y = surv, col = model)) +
->   geom_step() +
->   theme_bw() +
->   ylab("Survival probability, S(t) = P(T>t)") +
->   xlab("Survival time (t, days)") +
->   theme(legend.position = "bottom")
-> ```
->
-> [![](nonparametric-survival-analysis_files/figure-html/km-na-fig-1.png)](nonparametric-survival-analysis_files/figure-html/km-na-fig-1.png)
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > km_points <- fortify(KM_model, surv.connect = FALSE)
+> > na_points <- fortify(NA_model, surv.connect = FALSE)
+> > km_and_na <-
+> >   bind_rows(
+> >     .id = "model",
+> >     "Kaplan-Meier" = km_points,
+> >     "Nelson-Aalen" = na_points
+> >   ) |>
+> >   as_tibble()
+> >
+> > km_and_na |>
+> >   ggplot() +
+> >   aes(x = time, y = surv, col = model) +
+> >   geom_step() +
+> >   theme_bw() +
+> >   labs(
+> >     x = "Survival time (t, days)",
+> >     y = "Survival probability, S(t) = P(T>t)",
+> >     col = NULL
+> >   ) +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two decreasing step curves from time 1 to 16, which drop at times 3, 7, 10, and 15. The Nelson-Aalen curve is always the higher one. The gap grows from less than 0.01 at time 1 to about 0.03 at time 15.](nonparametric-survival-analysis_files/figure-html/km-na-fig-1.png)](nonparametric-survival-analysis_files/figure-html/km-na-fig-1.png "Figure 16: Kaplan-Meier and Nelson-Aalen estimates of the survival function for the nine subjects of Table 4.")
+> >
+> > Figure 16: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the nine subjects of [Table 4](#tbl-surv1).
 
 > **NOTE:**
 >
@@ -2643,7 +2690,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 
 > **NOTE:**
 >
-> **Example 16 (Empirical ISF for 6-MP patients)** Using the `drug6mp` dataset, we compute the empirical ISF for the 6-MP patients. [Table 15](#tbl-emp-surv-drug6mp) gives the KM and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each relapse time. [Figure 11](#fig-emp-surv-drug6mp) plots both curves, and [Figure 12](#fig-emp-isf-drug6mp) plots their [inverses](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function).
+> **Example 16 (Empirical ISF for 6-MP patients)** Using the `drug6mp` dataset, we compute the empirical ISF for the 6-MP patients. [Table 16](#tbl-emp-surv-drug6mp) gives the KM and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each relapse time. [Figure 17](#fig-emp-surv-drug6mp) plots both curves, and [Figure 18](#fig-emp-isf-drug6mp) plots their [inverses](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function).
 >
 > > **NOTE:**
 > >
@@ -2696,7 +2743,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > > | 22 | 7 | 1 | 0.538 | 0.557 |
 > > | 23 | 6 | 1 | 0.448 | 0.471 |
 > >
-> > Table 15: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 6-MP patients.
+> > Table 16: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 6-MP patients.
 >
 > > **NOTE:**
 > >
@@ -2738,9 +2785,9 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > >   theme(legend.position = "top")
 > > ```
 > >
-> > [![Two decreasing step functions of time in remission in weeks, from 0 to 35. Both start at 1 and first drop at week 6. The Nelson-Aalen curve lies slightly above the Kaplan-Meier curve after that, and both fall below 0.5 at week 23.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-30-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-30-1.png "Figure 11: Estimated survival functions for 6-MP patients from the KM and Nelson-Aalen estimators.")
+> > [![Two decreasing step functions of time in remission in weeks, from 0 to 35. Both start at 1 and first drop at week 6. The Nelson-Aalen curve lies slightly above the Kaplan-Meier curve after that, and both fall below 0.5 at week 23.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-27-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-27-1.png "Figure 17: Estimated survival functions for 6-MP patients from the KM and Nelson-Aalen estimators.")
 > >
-> > Figure 11: Estimated survival functions for 6-MP patients from the KM and Nelson-Aalen estimators.
+> > Figure 17: Estimated survival functions for 6-MP patients from the KM and Nelson-Aalen estimators.
 >
 > > **NOTE:**
 > >
@@ -2773,15 +2820,15 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > >   theme(legend.position = "top")
 > > ```
 > >
-> > [![Two decreasing step functions of probability p, from about 0.45 to 1. Both start at 23 weeks on the left and step down to 6 weeks at p = 1. Both equal 23 weeks at p = 0.5.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-31-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-31-1.png "Figure 12: Empirical inverse survival function \mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) for 6-MP patients from the KM and Nelson-Aalen estimators.")
+> > [![Two decreasing step functions of probability p, from about 0.45 to 1. Both start at 23 weeks on the left and step down to 6 weeks at p = 1. Both equal 23 weeks at p = 0.5.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-28-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-28-1.png "Figure 18: Empirical inverse survival function \mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) for 6-MP patients from the KM and Nelson-Aalen estimators.")
 > >
-> > Figure 12: Empirical inverse survival function $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ for 6-MP patients from the KM and Nelson-Aalen estimators.
+> > Figure 18: Empirical inverse survival function $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ for 6-MP patients from the KM and Nelson-Aalen estimators.
 >
 > The rightmost step is drawn out to $p = 1$ for visual continuity only. The [inverse survival function](../chapters/intro-to-survival-analysis.llms.md#def-inv-surv-fn) is defined for $0 < p < 1$; at the boundary, $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(1) = \inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le 1\right\}\mathclose{} = 0$, since $\mathop{\hat{\mathbb{S}}}\nolimits(0) = 1$.
 >
 > The empirical [median survival time](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) is the smallest event time $t$ at which the estimated survival probability falls to or below 0.5.
 >
-> From [Table 15](#tbl-emp-surv-drug6mp):
+> From [Table 16](#tbl-emp-surv-drug6mp):
 >
 > - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.538 > 0.5$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.448 \le 0.5$, so $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(0.5) = 23$ weeks.
 >
@@ -2907,7 +2954,7 @@ The data have a **panel structure**: one row per participant per visit, with the
 > |        119 |      9 |              0 |
 > |        119 |     12 |              1 |
 >
-> Table 16: HSV-2 test results for three example participants in the MIRA study. For subjects 28 and 103, the seroconversion time is known only to fall in the interval (15, 18\] months. For subject 119, seroconversion occurred in (9, 12\] months.
+> Table 17: HSV-2 test results for three example participants in the MIRA study. For subjects 28 and 103, the seroconversion time is known only to fall in the interval (15, 18\] months. For subject 119, seroconversion occurred in (9, 12\] months.
 
 For participants who seroconverted, the exact time of infection is unknown, but bounded by the last negative and first positive test. This uncertainty is the defining feature of [interval censoring](#def-interval-censoring).
 
@@ -2931,79 +2978,373 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> **Example 17 (Time origin choice in the PBC study)** In the Dickson et al. [\[9\]](#ref-dickson1989prognosis) Primary Biliary Cholangitis (PBC) study, survival time could be measured from:
+> **Example 17 (Time origin choice in the PBC study)**
+>
+> In the Dickson et al. [\[9\]](#ref-dickson1989prognosis) Primary Biliary Cholangitis (PBC) study, survival time could be measured from:
 >
 > - **Cohort enrollment**: time from when the patient entered the study
 > - **Diagnosis**: time from PBC diagnosis (more biologically meaningful)
 >
-> When using time-since-diagnosis as the timescale, patients who had already survived some time since diagnosis before enrolling introduce **[left-truncation](#def-left-truncation)**.
+> A patient who died between the diagnosis and the enrollment is not in the study.
 
 ## 7.2 What is Left-Truncation?
 
-**Left-truncation** occurs when some survival times are not observed because the sampling scheme tends to miss short survival times.
+> **NOTE:**
+>
+> **Definition 10 (Left truncation)**
+>
+> Let $T$ be the time of a person’s [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and let $V$ be the time at which the person can enter the study, both measured from the same time origin. The event times are **left-truncated** by the entry times if the study only includes people whose event has not happened before they enter [\[3\]](#ref-klein2003survival):
+>
+> $$T > V
+> \tag{37}$$
 
 > **NOTE:**
 >
-> **Definition 10 (Left-Truncation)** **Left-truncated** data arise when individuals can only enter the study if they survive beyond a certain time point. Those who experience the event before that time point are never observed.
+> **Definition 11 (Staggered entry)**
+>
+> A study has **staggered entry** if its participants start their [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) on different calendar dates.
 
-**Key feature:** There must be a time delay between:
+> **NOTE:**
+>
+> **Example 18 (Enrollment at a referral center)**
+>
+> A referral center enrolls patients months or years after their diagnosis, and time 0 is the diagnosis. A patient who dies before the referral never enters the study, so the times to death are [left-truncated](#def-left-truncation).
+>
+> If the center enrolled every patient on the day of the diagnosis instead, the entry time $V$ would be 0 for everyone. The patients would still have [staggered entry](#def-staggered-entry), because their diagnoses fall on different dates, but no time to death would be left-truncated.
 
-1.  The event that defines the time origin (e.g., diagnosis)
-2.  Entry into the study cohort (e.g., enrollment)
+> **NOTE:**
+>
+> **Definition 12 (Right truncation)**
+>
+> Let $T$ be the time of a person’s [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and let $W$ be the time at which the study looks for people to include, both measured from the same time origin. The event times are **right-truncated** by the times $W$ if the study only includes people whose event has already happened by then [\[3\]](#ref-klein2003survival):
+>
+> $$T \le W
+> \tag{38}$$
 
-## 7.3 Left-Truncation vs. Staggered Entry
+> **NOTE:**
+>
+> **Example 19 (Couples who conceived)**
+>
+> A study of the time that couples need to conceive recruits pregnant women. Couples who have not conceived yet, and couples who never will, are not in the study. The times to conception are [right-truncated](#def-right-truncation), and long times are missing from the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-**Important distinction:**
+> **NOTE:**
+>
+> *Remark 1* (A truncated person is missing from the data, unlike a censored one). A person with a [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time is in the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set): the study knows about the person, and it knows a time that the person survived. A truncated person is not in the data set at all, and the study has no record of how many such people there are.
 
-- **Staggered entry**: Participants enroll at different calendar times
-  - Does NOT necessarily imply [left-truncation](#def-left-truncation)
-  - Example: enrolling patients at the time of diagnosis (truncation times = 0)
-- **Left-truncation**: Participants must survive some period before they can be enrolled
-  - Example: recruiting from a referral center where months/years elapse between diagnosis and enrollment
+## 7.3 Risk Sets with Delayed Entry
 
-## 7.4 Why Left-Truncation Matters
+> **NOTE:**
+>
+> **Definition 13 (Risk set with delayed entry)**
+>
+> Let $V_i$ be the entry time of person $i$, and let $\tilde{T}_i$ be the time at which the person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) ends, by the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) or by [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor). The **risk set with delayed entry** at time $t$ is the part of the [risk set](#def-risk-set) that has already entered the study:
+>
+> $${\mathcal{R}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\mathopen{}\left\{i\in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{} : t \in (V_i, \tilde{T}_i]\right\}\mathclose{}
+> \tag{39}$$
 
-Patients with rapid disease progression are less likely to be enrolled because they may:
+> **NOTE:**
+>
+> **Example 20 (Four patients with different entry times)** Four patients enter a study at different times since their diagnosis. Patients A, C, and D die, and patient B is [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor):
+>
+> Show R code
+>
+> ``` downlit
+> library(survival)
+> library(ggplot2)
+> library(dplyr)
+> four_patients <- tibble::tribble(
+>   ~patient, ~entry, ~exit, ~died,
+>   "A", 0, 4, 1,
+>   "B", 0, 9, 0,
+>   "C", 2, 6, 1,
+>   "D", 7, 8, 1
+> )
+> four_patients
+> ```
+>
+> [Figure 19](#fig-delayed-entry-risk-set) draws the time that each patient was [under observation](#def-delayed-entry-risk-set). The axis has a tick at every year, because all times are whole years.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > four_deaths <- filter(four_patients, died == 1)
+> > four_patients |>
+> >   mutate(outcome = if_else(died == 1, "died", "censored")) |>
+> >   ggplot() +
+> >   aes(y = patient) +
+> >   geom_vline(
+> >     aes(xintercept = exit),
+> >     data = four_deaths, linetype = "dashed", color = "gray50"
+> >   ) +
+> >   geom_segment(aes(x = entry, xend = exit, yend = patient), linewidth = 1) +
+> >   geom_point(aes(x = exit, shape = outcome), size = 3) +
+> >   scale_y_discrete(limits = rev) +
+> >   scale_x_continuous(breaks = 0:9) +
+> >   labs(x = "Years since diagnosis", y = "Patient", shape = "End of follow-up") +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Four horizontal lines, one for each patient, from entry to the end of follow-up. Patient A is observed from 0 to 4, B from 0 to 9, C from 2 to 6, and D from 7 to 8. A, C, and D end in death, and B is censored. Vertical dashed lines mark the death times 4, 6, and 8. The line at 6 crosses only patients B and C.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-33-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-33-1.png "Figure 19: Time from entry to exit for four patients, with dashed lines at the three death times")
+> >
+> > Figure 19: Time from entry to exit for four patients, with dashed lines at the three death times
+>
+> At time 6, only patients B and C are between their entry and their exit, so the [risk set with delayed entry](#def-delayed-entry-risk-set) is ${\mathcal{R}\mathopen{}\left(6\right)\mathclose{}} = \mathopen{}\left\{B, C\right\}\mathclose{}$. Patient D is still alive at time 6 but has not entered the study yet. If D had died at time 6, we would never have known.
 
-- Die before referral to the study center
-- Die before recruitment into the study
+## 7.4 Independent Truncation Assumption
 
-This recruitment mechanism leads to:
+> **NOTE:**
+>
+> **Definition 14 (Independent truncation)**
+>
+> [Left truncation](#def-left-truncation) is **independent** if the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ and the entry time $V$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+>
+> $$T \perp\!\!\!\perp V
+> \tag{40}$$
 
-- **Undercounting** of short survival times
-- **Selection bias** toward longer survivors
-- **Overestimation** of survival probabilities if ignored
+> **NOTE:**
+>
+> **Example 21 (Two reasons for a late referral)**
+>
+> Suppose that patients reach a referral center late because the center has a long waiting list, and that the list is in order of arrival. The length of the wait then has nothing to do with how long a patient will live, so the truncation is [independent](#def-independent-truncation).
+>
+> Suppose instead that doctors refer patients whose condition gets worse. The entry time then says something about the time of death, and the truncation is not independent.
 
-## 7.5 Truncated vs. Censored Data
+> **NOTE:**
+>
+> **Theorem 7 (With independent truncation, the people under observation have the population’s chance of an event)** Let the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ be [independently truncated](#def-independent-truncation) by the entry time $V$. At any time $t$ at which it is possible to be [under observation](#def-delayed-entry-risk-set), so that ${\Pr\mathopen{}\left(t \in (V, T]\right)\mathclose{}} > 0$, the people under observation have the same [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of an event in the next $\Delta$ units of time as everyone in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) who is still event-free, for every positive length $\Delta$:
+>
+> $${{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}} = {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}
+> \tag{41}$$
 
-**Censored data:**
+> **NOTE:**
+>
+> *Proof*. Everyone with $t \in (V, T]$ has $T > V$, so these people are all in the study. Then:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}}
+> &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta), t \in (V, T]\right)\mathclose{}}}{{\Pr\mathopen{}\left(t \in (V, T]\right)\mathclose{}}}
+> \\ &\quad \text{(definition of conditional probability)}
+> \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta), V < t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t, V < t\right)\mathclose{}}}
+> \\ &\quad \text{(} t \in (V, T] \text{ means } V < t \text{ and } T \ge t \text{; the first event already has } T \ge t \text{)}
+> \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}} {\Pr\mathopen{}\left(V < t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}} {\Pr\mathopen{}\left(V < t\right)\mathclose{}}}
+> \\ &\quad \text{(independence of } T \text{ and } V \text{)}
+> \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> \\ &\quad \text{(cancel } {\Pr\mathopen{}\left(V < t\right)\mathclose{}} \text{)}
+> \\ &= {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}
+> \\ &\quad \text{(definition of conditional probability)}
+> \end{aligned}
+> \tag{42}$$
 
-- Event time falls outside the follow-up period
-- Data are **incomplete** but the individual is observed
+> **NOTE:**
+>
+> **Example 22 (The chance of death at one year, with and without the late entries)**
+>
+> In a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of patients, the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death at exactly 1, 2, and 3 years after diagnosis are 0.2, 0.3, and 0.5. The patients can enter a study at the diagnosis with probability ${\Pr\mathopen{}\left(V = 0\right)\mathclose{}} = 0.6$ or one year later with probability ${\Pr\mathopen{}\left(V = 1\right)\mathclose{}} = 0.4$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the time of death.
+>
+> At time $t = 1$, the patients [under observation](#def-delayed-entry-risk-set) are the ones with $V = 0$. Their chance of death at year 1 is the one in the population, as [Theorem 7](#thm-delayed-entry-hazard) says:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T = 1 \mid 1 \in (V, T]\right)\mathclose{}}}
+> &= \frac{{\Pr\mathopen{}\left(T = 1\right)\mathclose{}} {\Pr\mathopen{}\left(V = 0\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge 1\right)\mathclose{}} {\Pr\mathopen{}\left(V = 0\right)\mathclose{}}}
+> \\ &\quad \text{(independence)}
+> \\ &= \frac{0.2 \cdot 0.6}{1 \cdot 0.6}
+> \\ &\quad \text{(substitute)}
+> \\ &= 0.2
+> \\ &\quad \text{(cancel)}
+> \end{aligned}
+> \tag{43}$$
+>
+> If we ignore the entry times, we also include the patients who enter later, as if they had been [at risk](#def-number-at-risk) at year 1. They are the ones with $V = 1$ and $T > 1$, because the others died before they could enter:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T = 1 \mid T > V\right)\mathclose{}}}
+> &= \frac{{\Pr\mathopen{}\left(T = 1, V = 0\right)\mathclose{}}}{{\Pr\mathopen{}\left(V = 0\right)\mathclose{}} + {\Pr\mathopen{}\left(V = 1, T > 1\right)\mathclose{}}}
+> \\ &\quad \text{(who is in the study)}
+> \\ &= \frac{0.2 \cdot 0.6}{0.6 + 0.4 \cdot 0.8}
+> \\ &\quad \text{(independence; substitute)}
+> \\ &= \frac{0.12}{0.92}
+> \\ &\quad \text{(multiply and add)}
+> \\ &\approx 0.13
+> \\ &\quad \text{(divide)}
+> \end{aligned}
+> \tag{44}$$
+>
+> This number is smaller than 0.2, the population’s chance of death at year 1.
 
-**Truncated data:**
+> **NOTE:**
+>
+> **Corollary 1 (With independent truncation, the people under observation have the population’s hazard)** By [Theorem 7](#thm-delayed-entry-hazard), if the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ is [independently truncated](#def-independent-truncation) by the entry time $V$, then the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t$ among the people [under observation](#def-delayed-entry-risk-set) is the hazard ${\mathbb{h}}(t)$ in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+>
+> $$\lim_{\Delta \to 0} \frac{{{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}}}{\Delta} = {\mathbb{h}}(t)
+> \tag{45}$$
 
-- Individual is not observed at all if they would have had an event outside the observation window
-- Truncated individuals leave no trace
-  - Called “ghosts” in the survival analysis literature
+> **NOTE:**
+>
+> *Proof*. Divide both sides of [Equation 41](#eq-delayed-entry-hazard) by $\Delta$, and let $\Delta$ go to 0. The right side becomes the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}(t)$, by its definition.
 
-## 7.6 Independent Truncation Assumption
+> **NOTE:**
+>
+> **Example 23 (Counterexample: referral in the last year of life)**
+>
+> In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 22](#exm-delayed-entry-hazard), suppose that every patient enters the study one year before death, $V = T - 1$. The truncation is not [independent](#def-independent-truncation). A patient is [under observation](#def-delayed-entry-risk-set) at time $t \in \mathopen{}\left\{1, 2, 3\right\}\mathclose{}$ only if $t \in (T - 1, T]$. Then $T = t$. Everyone under observation dies at that time, so the chance of death among them is 1 at each year, although it is 0.2 in the population at year 1.
 
-Analysis under left-truncation requires the **independent truncation assumption**:
+## 7.5 Effect of Ignoring Left-Truncation
 
-The time of delayed entry and subsequent survival are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+> **NOTE:**
+>
+> **Theorem 8 (Ignoring delayed entry never lowers the Kaplan-Meier estimate)** In a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with delayed entry, let ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ be the [Kaplan-Meier estimate](#def-KM-estimator) from the [risk sets with delayed entry](#def-delayed-entry-risk-set), and let $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^*\mathopen{}\left(t\right)\mathclose{}$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that treats everyone as if they had entered at time 0. At every time $t$, the estimate that ignores the entry times is at least as large as the one that uses them:
+>
+> $$\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^*\mathopen{}\left(t\right)\mathclose{} \ge {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}
+> \tag{46}$$
 
-This independence condition is satisfied when:
+> **NOTE:**
+>
+> *Proof*. Let $t_1, t_2, \ldots$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times, in increasing order. Both [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) use the same event times and the same numbers of events $d_i$. They differ in the [numbers at risk](#def-number-at-risk) $r_i$ and $r^*_i$. Everyone in the [risk set with delayed entry](#def-delayed-entry-risk-set) at $t_i$ is also in the one that ignores the entry times, so $r^*_i$ is at least $r_i$. The people with an event at $t_i$ are in both sets, so both numbers are at least $d_i$, which is positive. Each factor of the [Kaplan-Meier estimate](#def-KM-estimator) then satisfies
+>
+> $$\begin{aligned}
+> 1 - \frac{d_i}{r^*_i}
+> &\ge 1 - \frac{d_i}{r_i}
+> \\ &\quad \text{(a larger denominator makes the fraction smaller)}
+> \\ &\ge 0
+> \\ &\quad \text{(} d_i \le r_i \text{)}
+> \end{aligned}
+> \tag{47}$$
+>
+> A product of nonnegative factors does not get smaller if some of the factors get larger. The products over the event times $t_i \le t$ then give [Equation 46](#eq-ignored-delayed-entry).
 
-- Disease incidence and post-diagnosis survival are independent
+> **NOTE:**
+>
+> **Example 24 (Kaplan-Meier estimates for the four patients)** [Table 18](#tbl-ignored-delayed-entry) computes both [Kaplan-Meier estimates](#def-KM-estimator) for the patients of [Example 20](#exm-delayed-entry-risk-set). Patient D is in the first two [risk sets](#def-risk-set) only if we ignore the entry times. Patient C has entered by time 4 either way.
+>
+> > **NOTE:**
+> >
+> > | Death time $t_i$ | $r_i$ with delayed entry | ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_i\right)\mathclose{}}$ | $r^*_i$ without entry times | $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^*\mathopen{}\left(t_i\right)\mathclose{}$ |
+> > |:--:|:--:|:--:|:--:|:--:|
+> > | 4 | 3 (A, B, C) | $2/3 \approx 0.67$ | 4 (A, B, C, D) | $3/4 = 0.75$ |
+> > | 6 | 2 (B, C) | $2/3 \cdot 1/2 \approx 0.33$ | 3 (B, C, D) | $3/4 \cdot 2/3 = 0.50$ |
+> > | 8 | 2 (B, D) | $1/3 \cdot 1/2 \approx 0.17$ | 2 (B, D) | $1/2 \cdot 1/2 = 0.25$ |
+> >
+> > Table 18: [Kaplan-Meier estimates](#def-KM-estimator) for four patients, with and without their entry times
+>
+> As [Theorem 8](#thm-ignored-delayed-entry) says, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that ignores the entry times is never below the other one. The [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) function gives the same numbers:
+>
+> Show R code
+>
+> ``` downlit
+> km_four <- survfit(Surv(entry, exit, died) ~ 1, data = four_patients)
+> km_four_ignored <- survfit(Surv(exit, died) ~ 1, data = four_patients)
+> death_times <- c(4, 6, 8)
+> four_with <- summary(km_four, times = death_times)
+> four_without <- summary(km_four_ignored, times = death_times)
+> tibble(
+>   time = death_times,
+>   with_entry = four_with$surv,
+>   without_entry = four_without$surv
+> )
+> ```
+>
+> [Figure 20](#fig-ignored-delayed-entry) draws the two curves. The axis has a tick at every year, because all times are whole years.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > curve_times <- c(0, death_times, 9)
+> > curve_with <- summary(km_four, times = curve_times)
+> > curve_without <- summary(km_four_ignored, times = curve_times)
+> > four_curves <- tibble(
+> >   time = curve_times,
+> >   `With delayed entry` = curve_with$surv,
+> >   `Entry times ignored` = curve_without$surv
+> > ) |>
+> >   tidyr::pivot_longer(!time, names_to = "method", values_to = "estimate")
+> > ggplot(four_curves) +
+> >   aes(x = time, y = estimate, color = method, linetype = method) +
+> >   geom_step(linewidth = 1) +
+> >   scale_x_continuous(breaks = 0:9) +
+> >   expand_limits(y = 0) +
+> >   labs(
+> >     x = "Years since diagnosis", y = "Estimated survival probability",
+> >     color = NULL, linetype = NULL
+> >   ) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two Kaplan-Meier step curves from 0 to 9 years that both start at 1. The curve that ignores the entry times drops to 0.75, 0.50, and 0.25 at years 4, 6, and 8. The curve with delayed entry drops to 0.67, 0.33, and 0.17 at the same times, so it is lower after year 4.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-35-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-35-1.png "Figure 20: Kaplan-Meier curves for four patients, with and without their entry times")
+> >
+> > Figure 20: [Kaplan-Meier curves](#def-KM-estimator) for four patients, with and without their entry times
 
-## 7.7 Implementation
+> **NOTE:**
+>
+> *Remark 2* (The estimate starts at the first entry time). Let $v_0$ be the first entry time. Nobody is [under observation](#def-delayed-entry-risk-set) before $v_0$, so the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) says nothing about [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) up to $v_0$. If the truncation is [independent](#def-independent-truncation), the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry is an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of ${{\Pr\mathopen{}\left(T > t \mid T > v_0\right)\mathclose{}}}$, the chance of surviving past $t$ among people who survive past $v_0$. The first [risk sets](#def-risk-set) can also be small, so that one early [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) changes the whole curve by a large amount.
 
-Denote:
+> **NOTE:**
+>
+> **Example 25 (Survival by age in the PBC study)** The `pbc` dataset from the `rmb` package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) [\[9\]](#ref-dickson1989prognosis). If time is the patient’s age, the ages at death are [left-truncated](#def-left-truncation), because each patient is only observed from the age at enrollment. We compute the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry at that age, and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that ignores it:
+>
+> Show R code
+>
+> ``` downlit
+> library(survival)
+> library(ggplot2)
+> library(dplyr)
+> pbc_ages <- rmb::pbc |>
+>   transmute(
+>     age_entry = as.numeric(age),
+>     age_exit = age_entry + as.numeric(years),
+>     died = as.numeric(status)
+>   )
+> km_age <- survfit(Surv(age_entry, age_exit, died) ~ 1, data = pbc_ages)
+> km_age_ignored <- survfit(Surv(age_exit, died) ~ 1, data = pbc_ages)
+> age_60 <- summary(km_age, times = 60)
+> age_60_ignored <- summary(km_age_ignored, times = 60)
+> tribble(
+>   ~method, ~survival_to_60,
+>   "With delayed entry", age_60$surv,
+>   "Entry ages ignored", age_60_ignored$surv
+> )
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > curve_with <- tibble(
+> >   age = km_age$time, estimate = km_age$surv,
+> >   method = "With delayed entry"
+> > )
+> > curve_ignored <- tibble(
+> >   age = km_age_ignored$time, estimate = km_age_ignored$surv,
+> >   method = "Entry ages ignored"
+> > )
+> > bind_rows(curve_with, curve_ignored) |>
+> >   ggplot() +
+> >   aes(x = age, y = estimate, color = method, linetype = method) +
+> >   geom_step(linewidth = 1) +
+> >   expand_limits(y = 0) +
+> >   labs(
+> >     x = "Age (years)", y = "Estimated survival probability",
+> >     color = NULL, linetype = NULL
+> >   ) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two Kaplan-Meier curves by age, from about 30 to 83 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-37-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-37-1.png "Figure 21: Kaplan-Meier estimates of survival by age in the PBC study, with and without the ages at enrollment")
+> >
+> > Figure 21: [Kaplan-Meier estimates](#def-KM-estimator) of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) by age in the PBC study, with and without the ages at enrollment
+>
+> The estimate of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) to age 60 is 64.8% if we ignore the entry ages, and 22.3% if we use them. The first estimate is too high, because it includes patients [at risk](#def-number-at-risk) at ages before they enrolled, when their deaths could not have been recorded. [Figure 21](#fig-pbc-km-truncation) shows both curves.
+>
+> If time 0 is the enrollment instead, every patient enters at time 0, and the times to death are not left-truncated.
 
-- $V$: truncation time (delay between origin and study entry)
-- $X$: follow-up time relative to the time origin
-- $\delta$: censoring [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable)
+## 7.6 Implementation
 
 **In R:**
 
@@ -3020,116 +3361,6 @@ Surv(time  = entry_time,
 ``` stata
 stset years_since_diag, failure(status) entry(disease_dur)
 ```
-
-## 7.8 Numerical Example: PBC Study
-
-The `pbc` dataset from the `rmb` package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) [\[9\]](#ref-dickson1989prognosis).
-
-Here we demonstrate the effect of [left-truncation](#def-left-truncation) by comparing analyses using two different time scales:
-
-1.  Time from enrollment (standard approach, no truncation)
-2.  Age as the time scale (introduces left-truncation, since patients are observed from their current age, not from birth)
-
-> **NOTE:**
->
-> Show R code
->
-> ``` downlit
-> library(rmb)
-> library(survival)
-> library(ggplot2)
-> library(dplyr)
->
-> pbc_data <- rmb::pbc
->
-> # Analysis 1: time from enrollment (no truncation)
-> km_enroll <- survfit(
->   Surv(years, as.numeric(status) == 1) ~ 1,
->   data = pbc_data
-> )
->
-> # Analysis 2: age as time scale (left-truncated)
-> km_age <- survfit(
->   Surv(time = age, time2 = age + years, event = as.numeric(status) == 1) ~ 1,
->   data = pbc_data
-> )
->
-> # Extract KM estimates at specific times for each analysis
-> km1_summary <- summary(km_enroll, times = seq(0, 12, by = 0.5))
-> km2_summary <- summary(km_age, times = seq(26, 78, by = 0.5))
->
-> km1_df <- tibble(
->   time = km1_summary$time,
->   surv = km1_summary$surv,
->   analysis = "Time from enrollment"
-> )
->
-> km2_df <- tibble(
->   time = km2_summary$time - median(pbc_data$age),
->   surv = km2_summary$surv,
->   analysis = paste0(
->     "Age as time scale\n",
->     "(left-truncated; centered at median enrollment age)"
->   )
-> )
->
-> km_combined <- bind_rows(km1_df, km2_df)
->
-> ggplot(km_combined) +
->   aes(x = time, y = surv, color = analysis) +
->   geom_step() +
->   labs(
->     x = "Time (years)",
->     y = "Estimated survival probability",
->     color = "Analysis",
->     caption = "Data: rmb::pbc (PBC clinical trial, Dickson et al. 1989)"
->   ) +
->   scale_y_continuous(limits = c(0, 1)) +
->   theme_bw() +
->   theme(legend.position = "bottom")
-> ```
->
-> [![](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-35-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-35-1.png "Figure 13: Kaplan-Meier survival curves for the PBC study using two different time scales: time from enrollment (no truncation) vs. age centered at the median enrollment age (left-truncated).")
->
-> Figure 13: [Kaplan-Meier](#def-KM-estimator) survival curves for the PBC study using two different time scales: time from enrollment (no truncation) vs. age centered at the median enrollment age (left-truncated).
-
-The curve using age as the time scale accounts for the fact that participants were only observed from their age at enrollment. When centered at the median enrollment age, the two analyses can be compared on a common scale. Note that ignoring this truncation would lead to overestimated survival: participants who died at younger ages — before reaching their enrollment age — were never observed and are excluded from the data, leading to a [risk set](#def-risk-set) that over-represents longer survivors.
-
-## 7.9 Effect of Ignoring Left-Truncation
-
-When left-truncation is ignored:
-
-- Survival probabilities are **overestimated** (especially at early time points)
-- The analysis fails to account for undersampling of short survival times
-- [Hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) in [Cox models](../chapters/proportional-hazards-models.llms.md#def-ph-model) may be attenuated (effect is less predictable)
-
-The following example illustrates the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) using the PBC data. The naive analysis treats all participants as entering the [risk set](#def-risk-set) at the earliest observed age, whereas the proper analysis uses counting-process notation to enter each participant at their actual enrollment age.
-
-Show R code
-
-``` downlit
-km_naive_age <- survfit(
-  Surv(age + years, as.numeric(status) == 1) ~ 1,
-  data = pbc_data
-)
-
-# Extract estimates at age 60 for comparison
-surv_naive_at_sixty  <- summary(km_naive_age, times = 60)$surv
-surv_proper_at_sixty <- summary(km_age, times = 60)$surv
-```
-
-At age 60, the naive analysis (ignoring delayed entry) estimates survival at 64.8%, compared to 22.3% with the proper left-truncation correction.
-
-The naive estimate is inflated because the risk set at each age incorrectly includes participants who had not yet been enrolled (and thus had not actually been observed to be at risk).
-
-## 7.10 Right-Truncation
-
-**Right-truncation** can also occur if:
-
-- Study recruits based on an endpoint
-- People with large event times (or who never had the event) are not recruited
-
-**Example:** A fecundability study that excludes couples who never conceive exhibits right-truncation.
 
 # References
 
