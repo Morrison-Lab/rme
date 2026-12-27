@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 7:12:21 (UTC)
+Last modified: 2026-12-27: 18:09:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1122,7 +1122,7 @@ If we have a lot of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictor
 
 There are a few possible metrics to consider for choosing a “best” model.
 
-### 2.0.1 DAGs for variable selection
+## 2.1 DAGs for variable selection
 
 For explanatory models, variable inclusion should not rely on automated algorithms alone. Directed acyclic graphs (DAGs) can help us encode substantive assumptions about which variables are [confounders](../chapters/causal-inference.llms.md#def-confounder), [mediators](../chapters/causal-inference.llms.md#def-mediator), or [colliders](../chapters/causal-inference.llms.md#def-collider).
 
@@ -1209,7 +1209,7 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > Finally, DAG-informed variable definitions matter. In one intensive-care example, a “nutrition score” looked highly predictive of mortality until investigators clarified that people near death were often coded as zero because no assessment was completed. So the recorded variable combined nutrition with prognosis, and naive selection would overstate its scientific meaning [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 
-### 2.0.2 Mean squared error
+## 2.2 Mean squared error
 
 We might want to minimize the **[population mean squared error (pMSE)](https://morrison-lab.github.io/sds/estimation.html#def-mse)**, ${\mathbb{E}\mathopen{}\left[(y-\hat y)^2\right]\mathclose{}}$, for new observations that weren’t in our data set when we fit the model.
 
@@ -1236,7 +1236,7 @@ $$\operatorname{sRMSE}= \sqrt{
 \sum_{i \in \text{test set}} (\hat e_{i,\text{test}})^2
 }$$
 
-## 2.1 Train/validation/test splits
+## 2.3 Train/validation/test splits
 
 In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[15, pp. 198–201\]](#ref-james2021islr2e).
 
@@ -1574,7 +1574,7 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 
 ------------------------------------------------------------------------
 
-## 2.2 Cross-validation
+## 2.4 Cross-validation
 
 Rather than one arbitrary split, $k$-fold cross-validation repeatedly partitions the data into training and test folds. For each split we compute [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), then summarize errors across folds and replications. The preferred model has lower prediction error, with simpler models favored when errors are similar.
 
@@ -1629,7 +1629,7 @@ cv_results |>
 
 ------------------------------------------------------------------------
 
-### 2.2.1 comparing metrics
+### 2.4.1 comparing metrics
 
 Show R code
 
@@ -1663,7 +1663,9 @@ anova(full_model, reduced_model)
 
 ------------------------------------------------------------------------
 
-## 2.3 Best subset selection
+## 2.5 Automated selection
+
+### 2.5.1 Best subset selection
 
 When the number of candidate [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) is modest, we can use **best subset selection**. For each model size $k = 0, 1, \ldots, p$, we fit all $\binom{p}{k}$ models and keep the best model of size $k$ (e.g., by lowest RSS in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)).
 
@@ -1692,7 +1694,7 @@ hers_best_subset$metrics |>
 
 ------------------------------------------------------------------------
 
-## 2.4 Stepwise regression
+### 2.5.2 Stepwise regression
 
 [Stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) methods are another common approach. Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.
 
@@ -1761,7 +1763,7 @@ olsrr::ols_step_both_aic(full_model)
 
 ------------------------------------------------------------------------
 
-## 2.5 Lasso
+### 2.5.3 Lasso
 
 [Lasso](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) is a penalized regression method that shrinks coefficient estimates toward zero. It adds an $L_1$ penalty term to the objective function, creating a trade-off between model fit and parsimony. The intercept is not penalized.
 
@@ -1861,7 +1863,9 @@ coef(cvfit, s = "lambda.1se")
 
 ------------------------------------------------------------------------
 
-### 2.5.1 Likelihood ratio test for nested models
+## 2.6 Comparing nested models
+
+### 2.6.1 Likelihood ratio test for nested models
 
 For a general MLE-focused discussion of likelihood-ratio tests, see [Likelihood ratio tests for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
 
@@ -1958,7 +1962,7 @@ lmtest::lrtest(bw_lm2, bw_lm1)
 
 ------------------------------------------------------------------------
 
-### 2.5.2 Partial F-test for nested linear models
+### 2.6.2 Partial F-test for nested linear models
 
 See Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[7, Sec. 6.3\]](#ref-dobson4e) for further discussion.
 
@@ -2696,7 +2700,7 @@ The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot
 
 The LRT statistic $\lambda$ and $q \cdot F$ are close in value, illustrating the asymptotic equivalence [Equation 42](#eq-F-LRT-approx).
 
-### 2.5.3 F-tests and t-tests
+### 2.6.3 F-tests and t-tests
 
 A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) checks one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The [partial F-test](#sec-partial-F-test) checks $q$ coefficients at once. When $q = 1$, they agree.
 
