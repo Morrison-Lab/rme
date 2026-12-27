@@ -10,6 +10,7 @@ with no [interaction term](#def-interaction-term),
 so that the [outcome](#def-outcome) mean is $\mu(x, z) = \expitf{\eta(x, z)}$,
 <!-- check-literal-math-letters: allow -->
 the [inverse](#def-inverse-link) of the [logit](#def-logodds) link applied to $\eta(x, z)$. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --> <!-- check-term-links: allow: link is part of the phrase logit link, which the logit definition covers -->
+
 The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
 so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
 The difference in the mean per unit difference in $x$ is not the same for both values of $z$: <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
