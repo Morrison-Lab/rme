@@ -7,6 +7,7 @@
 data(PLOS, package = "dobson")
 library(ggplot2)
 legend_guide <- guide_legend(ncol = 2)
+# the figures of the fitted curves add layers to `fig1`
 fig1 <-
   PLOS |>
   ggplot() +
