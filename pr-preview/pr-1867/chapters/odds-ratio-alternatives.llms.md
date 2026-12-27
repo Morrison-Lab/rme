@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 12:01:27 (UTC)
+Last modified: 2026-12-27: 19:51:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -123,147 +123,155 @@ A [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-m
 
 # 1 Objections to odds ratios
 
-Some scholars have raised objections to the use of [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) as an effect measurement [\[1\]](#ref-sackett1996down), [\[2\]](#ref-norton2024requiem).
+Sackett et al. [\[1\]](#ref-sackett1996down) and Norton et al. [\[2\]](#ref-norton2024requiem) object to the use of [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) as an effect measurement.
 
 As we saw in [the figure comparing risk differences, risk ratios, and odds ratios](../chapters/binary-outcome-associations.llms.md#fig-rd-rr-or), the odds ratio is not very closely correlated with the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD), and the risk difference is typically the metric that ultimately matters for policy decisions.
 
 Another objection is that odds ratios (and [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR), and risk differences) depend on the set of covariates in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), even when those covariates are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the exposure of interest and do not interact with that exposure. For example, consider the following model:
 
-$$\mathbb{P}(Y=y|X=x,C=c) = {{\color{red}{\pi(x,c)}}}^y (1-{{\color{red}{\pi(x,c)}}})^{1-y}$$
+$${{\Pr\mathopen{}\left(Y=y \mid X=x, C=c\right)\mathclose{}}} = {{\color{red}{\pi(x,c)}}}^y(1-{{\color{red}{\pi(x,c)}}})^{1-y} \tag{1}$$
 
-$${{\color{red}{\pi(x,c)}}} = {\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_Xx + \beta_Cc\right\}\mathclose{}} \tag{1}$$
+$${{\color{red}{\pi(x,c)}}} = {\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_Xx+ \beta_Cc\right\}\mathclose{}} \tag{2}$$
 
 Then:
 
 $$\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y | X, C\right]\mathclose{}} | X=x\right]\mathclose{}}
-&& \text{(law of total expectation)}
-\\ &= {\mathbb{E}\mathopen{}\left[{{\color{red}{\pi(X,C)}}} | X=x\right]\mathclose{}}
-&& \text{(Bernoulli conditional mean: } {\mathbb{E}\mathopen{}\left[Y|X,C\right]\mathclose{}} = \pi(X,C) \text{)}
-\\ &= {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_X X + \beta_C C\right\}\mathclose{}} | X=x\right]\mathclose{}}
-&& \text{(model definition of } \pi \text{)}
-\\ &= {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_X x + \beta_C C\right\}\mathclose{}} | X=x\right]\mathclose{}}
-&& \text{(conditioning on } X = x \text{ fixes } X \text{ at } x \text{)}
-\\ &= \int_c{{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_X x + \beta_C c\right\}\mathclose{}} ~\mathbb{p}(C=c|X=x)~ \partial c}
-&& \text{(conditional expectation as an integral over } C \text{'s conditional distribution)}
-\\ &= \int_c{{{\color{red}{\pi(x,c)}}}~ \mathbb{p}(C=c|X=x)~ \partial c}
-&& \text{(model definition of } \pi \text{, in reverse)}
-\end{aligned}$$
+{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} &= {{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, C\right]\mathclose{}}} \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(law of total expectation)}
+\\ &= {{\mathbb{E}\mathopen{}\left[{{\color{red}{\pi(X,C)}}} \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(Bernoulli conditional mean: } {{\mathbb{E}\mathopen{}\left[Y \mid X,C\right]\mathclose{}}} = \pi(X,C) \text{)}
+\\ &= {{\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_XX+ \beta_C C\right\}\mathclose{}} \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(model definition of } \pi\text{)}
+\\ &= {{\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_Xx+ \beta_C C\right\}\mathclose{}} \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(conditioning on } X= x\text{ fixes } X\text{ at } x\text{)}
+\\ &= \int_{c \in \mathcal{R}(C)} {\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_Xx+ \beta_C c\right\}\mathclose{}}\, {{\mathbb{p}\mathopen{}\left(C=c \mid X=x\right)\mathclose{}}}\, dc
+\\ &\quad \text{(average over the conditional distribution of } C \text{)}
+\\ &= \int_{c \in \mathcal{R}(C)} {{\color{red}{\pi(x,c)}}}\, {{\mathbb{p}\mathopen{}\left(C=c \mid X=x\right)\mathclose{}}}\, dc
+\\ &\quad \text{(model definition of } \pi\text{, in reverse)}
+\end{aligned}
+\tag{3}$$
 
 Since the ${\operatorname{expit}\mathopen{}\left\{\right\}\mathclose{}}$ function is nonlinear, we can’t change the order of the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and ${\operatorname{expit}\mathopen{}\left\{\right\}\mathclose{}}$ operators:
 
-$${\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_XX + \beta_CC\right\}\mathclose{}} | X\right]\mathclose{}} \neq {\operatorname{expit}\mathopen{}\left\{{\mathbb{E}\mathopen{}\left[\eta_0 + \beta_XX + \beta_CC\right]\mathclose{}} | X\right\}\mathclose{}}$$
+$${{\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\eta_0 + \beta_XX+ \beta_CC\right\}\mathclose{}} \mid X\right]\mathclose{}}} \neq {\operatorname{expit}\mathopen{}\left\{{{\mathbb{E}\mathopen{}\left[\eta_0 + \beta_XX+ \beta_CC \mid X\right]\mathclose{}}}\right\}\mathclose{}} \tag{4}$$
 
 In contrast, consider a model with an identity [link function](../chapters/Intro-to-GLMs.llms.md#sec-why-link):
 
-$$\mathbb{P}(Y=y|X=x,C=c) = {{\color{red}{\pi(x,c)}}}^y (1-{{\color{red}{\pi(x,c)}}})^{1-y}$$
+$${{\Pr\mathopen{}\left(Y=y \mid X=x, C=c\right)\mathclose{}}} = {{\color{red}{\pi(x,c)}}}^y(1-{{\color{red}{\pi(x,c)}}})^{1-y} \tag{5}$$
 
-$${{\color{red}{\pi(x,c)}}} = \eta_0 + \beta_Xx + \beta_Cc \tag{2}$$
+$${{\color{red}{\pi(x,c)}}} = \eta_0 + \beta_Xx+ \beta_Cc \tag{6}$$
 
 Then:
 
 $$\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y | X, C\right]\mathclose{}} | X=x\right]\mathclose{}}
-&& \text{(law of total expectation)}
-\\ &= {\mathbb{E}\mathopen{}\left[{{\color{red}{\pi(X,C)}}} | X=x\right]\mathclose{}}
-&& \text{(Bernoulli conditional mean: } {\mathbb{E}\mathopen{}\left[Y|X,C\right]\mathclose{}} = \pi(X,C) \text{)}
-\\ &= {\mathbb{E}\mathopen{}\left[\eta_0 + \beta_X X + \beta_C C | X=x\right]\mathclose{}}
-&& \text{(identity-link model definition of } \pi \text{)}
-\\ &= {\mathbb{E}\mathopen{}\left[\eta_0 | X=x\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\beta_X X | X=x\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\beta_C C | X=x\right]\mathclose{}}
-&& \text{(linearity of expectation)}
-\\ &= \eta_0 + {\mathbb{E}\mathopen{}\left[\beta_X X | X=x\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\beta_C C | X=x\right]\mathclose{}}
-&& \text{(expectation of a constant)}
-\\ &= \eta_0 + \beta_X {\mathbb{E}\mathopen{}\left[X | X=x\right]\mathclose{}} + \beta_C {\mathbb{E}\mathopen{}\left[C | X=x\right]\mathclose{}}
-&& \text{(constant factors move outside expectations)}
-\\ &= \eta_0 + \beta_X x + \beta_C {\mathbb{E}\mathopen{}\left[C | X=x\right]\mathclose{}}
-&& \text{(} {\mathbb{E}\mathopen{}\left[X | X=x\right]\mathclose{}} = x \text{)}
-\\ &= {{\color{red}{(\eta_0 + \beta_C{\mathbb{E}\mathopen{}\left[C | X=x\right]\mathclose{}})}}} + {{\color{teal}{\beta_Xx}}}
-&& \text{(commute and regroup the terms)}
-\end{aligned}$$
+{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} &= {{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, C\right]\mathclose{}}} \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(law of total expectation)}
+\\ &= {{\mathbb{E}\mathopen{}\left[{{\color{red}{\pi(X,C)}}} \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(Bernoulli conditional mean: } {{\mathbb{E}\mathopen{}\left[Y \mid X,C\right]\mathclose{}}} = \pi(X,C) \text{)}
+\\ &= {{\mathbb{E}\mathopen{}\left[\eta_0 + \beta_XX+ \beta_C C \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(identity-link model definition of } \pi\text{)}
+\\ &= {{\mathbb{E}\mathopen{}\left[\eta_0 \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_XX \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_C C \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(linearity of expectation)}
+\\ &= \eta_0 + {{\mathbb{E}\mathopen{}\left[\beta_XX \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_C C \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(expectation of a constant)}
+\\ &= \eta_0 + \beta_X{{\mathbb{E}\mathopen{}\left[X \mid X=x\right]\mathclose{}}} + \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(constant factors move outside expectations)}
+\\ &= \eta_0 + \beta_Xx+ \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
+\\ &\quad \text{(} {{\mathbb{E}\mathopen{}\left[X \mid X=x\right]\mathclose{}}} = x\text{)}
+\\ &= {{\color{red}{(\eta_0 + \beta_C{{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}})}}} + {{\color{teal}{\beta_Xx}}}
+\\ &\quad \text{(commute and regroup the terms)}
+\end{aligned}
+\tag{7}$$
 
-If $C \perp\!\!\!\perp X$, then ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}}$, and we can simplify further:
+If the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $C$ no longer depends on $x$, and we can simplify further. Let $\eta_0^* \stackrel{\text{def}}{=}\eta_0 + \beta_C {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}}$ be the new [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). Then:
 
 $$\begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} &= {{\color{red}{(\eta_0 + \beta_C {\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}})}}} + {{\color{teal}{\beta_Xx}}}
-&& \text{(marginal mean under the identity link)}
+{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} &= {{\color{red}{(\eta_0 + \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}})}}} + {{\color{teal}{\beta_Xx}}}
+\\ &\quad \text{(marginal mean under the identity link)}
 \\
 &= {{\color{red}{(\eta_0 + \beta_C {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}})}}} + {{\color{teal}{\beta_Xx}}}
-&& \text{(} C \perp\!\!\!\perp X \text{, so } {\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} \text{)}
+\\ &\quad \text{(} C \perp\!\!\!\perp X\text{, so } {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} \text{)}
 \\&= {{\color{red}{\eta_0^*}}}  + {{\color{teal}{\beta_Xx}}}
-&& \text{(definition: } \eta_0^* \stackrel{\text{def}}{=}\eta_0 + \beta_C {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} \text{)}
-\end{aligned}$$
+\\ &\quad \text{(definition of } \eta_0^* \text{)}
+\end{aligned}
+\tag{8}$$
 
 Then:
 
 $$\begin{aligned}
-\frac{\partial}{\partial x} {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}
+\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
 &= \frac{\partial}{\partial x} \mathopen{}\left({{\color{red}{\eta_0^*}}} + {{\color{teal}{\beta_Xx}}}\right)\mathclose{}
-&& \text{(marginal mean when } C \perp\!\!\!\perp X \text{)}
-\\ &= \frac{\partial}{\partial x}\eta_0^* + \frac{\partial}{\partial x}\mathopen{}\left(\beta_X x\right)\mathclose{}
-&& \text{(linearity of differentiation)}
-\\ &= 0 + \frac{\partial}{\partial x}\mathopen{}\left(\beta_X x\right)\mathclose{}
-&& \text{(} \eta_0^* \text{ does not depend on } x \text{)}
+\\ &\quad \text{(marginal mean when } C \perp\!\!\!\perp X\text{)}
+\\ &= \frac{\partial}{\partial x}\eta_0^* + \frac{\partial}{\partial x}\mathopen{}\left(\beta_Xx\right)\mathclose{}
+\\ &\quad \text{(linearity of differentiation)}
+\\ &= 0 + \frac{\partial}{\partial x}\mathopen{}\left(\beta_Xx\right)\mathclose{}
+\\ &\quad \text{(} \eta_0^* \text{ does not depend on } x\text{)}
 \\ &= 0 + \beta_X
-&& \text{(derivative of a linear term)}
+\\ &\quad \text{(derivative of a linear term)}
 \\ &= {{\color{teal}{\beta_X}}}
-&& \text{(additive identity)}
-\end{aligned}$$
+\\ &\quad \text{(additive identity)}
+\end{aligned}
+\tag{9}$$
 
 The conditional slope is the same:
 
 $$\begin{aligned}
-\frac{\partial}{\partial x} {\mathbb{E}\mathopen{}\left[Y|X=x,C=c\right]\mathclose{}}
-&= \frac{\partial}{\partial x} \mathopen{}\left(\eta_0 + \beta_Xx + \beta_Cc\right)\mathclose{}
-&& \text{(identity-link model definition of } \pi \text{)}
-\\ &= 0 + \beta_X + 0
-&& \text{(term-by-term: only } \beta_X x \text{ depends on } x \text{)}
+\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x,C=c\right]\mathclose{}}}
+&= \frac{\partial}{\partial x} \mathopen{}\left(\eta_0 + \beta_Xx+ \beta_Cc\right)\mathclose{}
+\\ &\quad \text{(identity-link model definition of } \pi\text{)}
+\\ &= 0 + \beta_X+ 0
+\\ &\quad \text{(term-by-term: only } \beta_Xx\text{ depends on } x\text{)}
 \\ &= {{\color{teal}{\beta_X}}}
-&& \text{(additive identity)}
-\end{aligned}$$
+\\ &\quad \text{(additive identity)}
+\end{aligned}
+\tag{10}$$
 
 Therefore:
 
-$$\frac{\partial}{\partial x} {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} = {{\color{teal}{\beta_X}}} = \frac{\partial}{\partial x} {\mathbb{E}\mathopen{}\left[Y|X=x,C=c\right]\mathclose{}}$$
+$$\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} = {{\color{teal}{\beta_X}}} = \frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x,C=c\right]\mathclose{}}}
+\tag{11}$$
 
-In other words, for a model with an identity link function, if covariates $X$ and $C$ are independent, then the slope with respect to $X$ doesn’t depend on whether $C$ is included in the model (and an analogous result holds if $X$ is discrete or categorical).
+In other words, for a model with an identity link function, if covariates $X$ and $C$ are independent, then the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $X$ doesn’t depend on whether $C$ is included in the model (and an analogous result holds if $X$ is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var) or [categorical](https://morrison-lab.github.io/sds/data.html#def-categorical-var)).
 
 > **NOTE:**
 >
-> **Exercise 1** What are the expressions for ${\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}$ and $\frac{\partial}{\partial x} {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}$ for the identity-link model in [Equation 2](#eq-or-objections-identity-model), if ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = \gamma_0 + \gamma_x x$?
+> **Exercise 1** Derive ${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ and $\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ for the identity-link model in [Equation 6](#eq-or-objections-identity-model), if ${{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = \gamma_0 + \gamma_xx$.
 
 > **NOTE:**
 >
 > *Solution 1*. $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[\pi(x, C)|X=x\right]\mathclose{}}
-> && \text{(law of total expectation, conditional on } X = x \text{)}
-> \\ &= {\mathbb{E}\mathopen{}\left[\eta_0 + \beta_Xx + \beta_C C|X=x\right]\mathclose{}}
-> && \text{(identity-link model)}
-> \\ &= \eta_0 + \beta_Xx + \beta_C {\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}}
-> && \text{(linearity of expectation)}
-> \\ &= \eta_0 + \beta_Xx + \beta_C (\gamma_0 + \gamma_x x)
-> && \text{(substitute } {\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = \gamma_0 + \gamma_x x \text{)}
-> \\ &= \eta_0 + \beta_Xx + \beta_C \gamma_0 + \beta_C \gamma_x x
-> && \text{(distribute)}
-> \\ &= (\eta_0 + \beta_C \gamma_0) + (\beta_X + \beta_C \gamma_x) x
-> && \text{(commute and regroup the terms)}
-> \end{aligned}$$
+> {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> &= {{\mathbb{E}\mathopen{}\left[\pi(x, C) \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(law of total expectation, conditional on } X= x\text{)}
+> \\ &= {{\mathbb{E}\mathopen{}\left[\eta_0 + \beta_Xx+ \beta_C C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(identity-link model)}
+> \\ &= \eta_0 + \beta_Xx+ \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(linearity of expectation)}
+> \\ &= \eta_0 + \beta_Xx+ \beta_C (\gamma_0 + \gamma_xx)
+> \\ &\quad \text{(substitute } {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = \gamma_0 + \gamma_xx\text{)}
+> \\ &= \eta_0 + \beta_Xx+ \beta_C \gamma_0 + \beta_C \gamma_xx
+> \\ &\quad \text{(distribute)}
+> \\ &= (\eta_0 + \beta_C \gamma_0) + (\beta_X+ \beta_C \gamma_x) x
+> \\ &\quad \text{(commute and regroup the terms)}
+> \end{aligned}
+> \tag{12}$$
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial x}{\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}
-> &= \frac{\partial}{\partial x}\mathopen{}\left\{(\eta_0 + \beta_C \gamma_0) + (\beta_X + \beta_C \gamma_x) x\right\}\mathclose{}
-> && \text{(marginal mean from the derivation of } {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} \text{)}
-> \\ &= \frac{\partial}{\partial x}(\eta_0 + \beta_C \gamma_0) + \frac{\partial}{\partial x}\mathopen{}\left\{(\beta_X + \beta_C \gamma_x) x\right\}\mathclose{}
-> && \text{(linearity of differentiation)}
-> \\ &= \beta_X + \beta_C \gamma_x
-> && \text{(constants have derivative 0; derivative of a linear term)}
-> \end{aligned}$$
+> \frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> &= \frac{\partial}{\partial x}\mathopen{}\left\{(\eta_0 + \beta_C \gamma_0) + (\beta_X+ \beta_C \gamma_x) x\right\}\mathclose{}
+> \\ &\quad \text{(marginal mean from the derivation of } {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} \text{)}
+> \\ &= \frac{\partial}{\partial x}(\eta_0 + \beta_C \gamma_0) + \frac{\partial}{\partial x}\mathopen{}\left\{(\beta_X+ \beta_C \gamma_x) x\right\}\mathclose{}
+> \\ &\quad \text{(linearity of differentiation)}
+> \\ &= \beta_X+ \beta_C \gamma_x
+> \\ &\quad \text{(constants have derivative 0; derivative of a linear term)}
+> \end{aligned}
+> \tag{13}$$
 >
-> The marginal mean is still linear in $x$, but its slope $\beta_X + \beta_C \gamma_x$ differs from the conditional slope $\beta_X$ unless $\beta_C = 0$ or $\gamma_x = 0$.
+> The [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean is still linear in $x$, but its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_X+ \beta_C \gamma_x$ differs from the slope $\beta_X$ at a given value of $C$, unless $\beta_C = 0$ or $\gamma_x= 0$.
 
 > **NOTE:**
 >
-> **Theorem 1 (Marginal mean under an identity link when the covariates are associated)** In the identity-link model of [Equation 2](#eq-or-objections-identity-model), suppose ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = \gamma_0 + \gamma_x x$. Then:
+> **Theorem 1 (Marginal mean under an identity link when the covariates are associated)** In the identity-link model of [Equation 6](#eq-or-objections-identity-model), suppose ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = \gamma_0 + \gamma_x x$. Then:
 >
 > $${\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} = (\eta_0 + \beta_C \gamma_0) + (\beta_X + \beta_C \gamma_x) x$$
 
@@ -273,7 +281,7 @@ In other words, for a model with an identity link function, if covariates $X$ an
 
 > **NOTE:**
 >
-> **Example 1 (A marginal mean under an identity link)** Suppose $\eta_0 = 0.1$, $\beta_X = 0.05$ and $\beta_C = 0.1$ in the identity-link model of [Equation 2](#eq-or-objections-identity-model), and ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = 1 + 0.5 x$, so that $\gamma_0 = 1$ and $\gamma_x = 0.5$. The code below computes ${\mathbb{E}\mathopen{}\left[Y|X=2\right]\mathclose{}}$ by substituting ${\mathbb{E}\mathopen{}\left[C|X=2\right]\mathclose{}}$ into the model, and from the formula of [Theorem 1](#thm-marginal-mean-nonindep):
+> **Example 1 (A marginal mean under an identity link)** Suppose $\eta_0 = 0.1$, $\beta_X = 0.05$ and $\beta_C = 0.1$ in the identity-link model of [Equation 6](#eq-or-objections-identity-model), and ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = 1 + 0.5 x$, so that $\gamma_0 = 1$ and $\gamma_x = 0.5$. The code below computes ${\mathbb{E}\mathopen{}\left[Y|X=2\right]\mathclose{}}$ by substituting ${\mathbb{E}\mathopen{}\left[C|X=2\right]\mathclose{}}$ into the model, and from the formula of [Theorem 1](#thm-marginal-mean-nonindep):
 >
 > Show R code
 >
@@ -318,39 +326,50 @@ In other words, for a model with an identity link function, if covariates $X$ an
 
 > **NOTE:**
 >
-> **Exercise 2** What are the expressions for ${\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}$ and $\frac{\partial}{\partial x} {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}$, if instead of the identity-link model in [Equation 2](#eq-or-objections-identity-model), $$\pi(x,c) = \eta_0 + \beta_Xx + \beta_Cc +\beta_{XC}xc$$ and ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = \gamma_0 + \gamma_x x$?
+> **Exercise 2** Derive ${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ and $\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$, if instead of the identity-link model in [Equation 6](#eq-or-objections-identity-model), the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is
+>
+> $$\pi(x,c) = \eta_0 + \beta_Xx+ \beta_Cc +\beta_{XC}xc \tag{14}$$
+>
+> and ${{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = \gamma_0 + \gamma_xx$.
 
 > **NOTE:**
 >
 > *Solution 2*. $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[\pi(x, C)|X=x\right]\mathclose{}}
-> && \text{(law of total expectation, conditional on } X = x \text{)}
-> \\ &= {\mathbb{E}\mathopen{}\left[\eta_0 + \beta_Xx + \beta_C C + \beta_{XC}xC|X=x\right]\mathclose{}}
-> && \text{(interaction model)}
-> \\ &= \eta_0 + \beta_Xx + \beta_C {\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} + \beta_{XC}x {\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}}
-> && \text{(linearity of expectation)}
-> \\ &= \eta_0 + \beta_Xx + (\beta_C + \beta_{XC}x){\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}}
-> && \text{(factor out } {\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} \text{)}
-> \\ &= \eta_0 + \beta_Xx + (\beta_C + \beta_{XC}x)(\gamma_0 + \gamma_x x)
-> && \text{(substitute } {\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = \gamma_0 + \gamma_x x \text{)}
-> \\ &= \eta_0 + \beta_Xx + \beta_C\gamma_0 + \beta_C\gamma_x x + \beta_{XC}\gamma_0 x + \beta_{XC}\gamma_x x^2
-> && \text{(distribute)}
-> \\ &= (\eta_0 + \beta_C\gamma_0) + (\beta_X + \beta_C\gamma_x + \beta_{XC}\gamma_0) x + \beta_{XC}\gamma_x x^2
-> && \text{(commute and regroup the terms)}
-> \end{aligned}$$
+> {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> &= {{\mathbb{E}\mathopen{}\left[\pi(x, C) \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(law of total expectation, conditional on } X= x\text{)}
+> \\ &= {{\mathbb{E}\mathopen{}\left[\eta_0 + \beta_Xx+ \beta_C C + \beta_{XC}xC \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(interaction model)}
+> \\ &= \eta_0 + \beta_Xx+ \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} + \beta_{XC}x{{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(linearity of expectation)}
+> \\ &= \eta_0 + \beta_Xx+ (\beta_C + \beta_{XC}x){{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(factor out } {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} \text{)}
+> \\ &= \eta_0 + \beta_Xx+ (\beta_C + \beta_{XC}x)(\gamma_0 + \gamma_xx)
+> \\ &\quad \text{(substitute } {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = \gamma_0 + \gamma_xx\text{)}
+> \\ &= \eta_0 + \beta_Xx+ \beta_C\gamma_0 + \beta_C\gamma_xx+ \beta_{XC}\gamma_0 x+ \beta_{XC}\gamma_xx^2
+> \\ &\quad \text{(distribute)}
+> \\ &= (\eta_0 + \beta_C\gamma_0) + (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) x+ \beta_{XC}\gamma_xx^2
+> \\ &\quad \text{(commute and regroup the terms)}
+> \end{aligned}
+> \tag{15}$$
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial x}{\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}
-> &= \frac{\partial}{\partial x}\mathopen{}\left\{(\eta_0 + \beta_C\gamma_0) + (\beta_X + \beta_C\gamma_x + \beta_{XC}\gamma_0) x + \beta_{XC}\gamma_x x^2\right\}\mathclose{}
-> && \text{(marginal mean from the derivation of } {\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} \text{)}
-> \\ &= \frac{\partial}{\partial x}(\eta_0 + \beta_C\gamma_0) + \frac{\partial}{\partial x}\mathopen{}\left\{(\beta_X + \beta_C\gamma_x + \beta_{XC}\gamma_0) x\right\}\mathclose{} + \frac{\partial}{\partial x}\mathopen{}\left(\beta_{XC}\gamma_x x^2\right)\mathclose{}
-> && \text{(linearity of differentiation)}
-> \\ &= (\beta_X + \beta_C\gamma_x + \beta_{XC}\gamma_0) + 2\beta_{XC}\gamma_x x
-> && \text{(constants have derivative 0; derivative of a linear term; power rule)}
-> \end{aligned}$$
+> \frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> &= \frac{\partial}{\partial x}\mathopen{}\left\{(\eta_0 + \beta_C\gamma_0) + (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) x+ \beta_{XC}\gamma_xx^2\right\}\mathclose{}
+> \\ &\quad \text{(marginal mean from the derivation of } {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} \text{)}
+> \\ &= \frac{\partial}{\partial x}(\eta_0 + \beta_C\gamma_0) + \frac{\partial}{\partial x}\mathopen{}\left\{(\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) x\right\}\mathclose{}
+> \\ &\quad + \frac{\partial}{\partial x}\mathopen{}\left(\beta_{XC}\gamma_xx^2\right)\mathclose{}
+> \\ &\quad \text{(linearity of differentiation)}
+> \\ &= \frac{\partial}{\partial x}\mathopen{}\left\{(\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) x\right\}\mathclose{} + \frac{\partial}{\partial x}\mathopen{}\left(\beta_{XC}\gamma_xx^2\right)\mathclose{}
+> \\ &\quad \text{(derivative of a constant)}
+> \\ &= (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) + \frac{\partial}{\partial x}\mathopen{}\left(\beta_{XC}\gamma_xx^2\right)\mathclose{}
+> \\ &\quad \text{(derivative of a linear term)}
+> \\ &= (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) + 2\beta_{XC}\gamma_xx
+> \\ &\quad \text{(power rule)}
+> \end{aligned}
+> \tag{16}$$
 >
-> So, answering the hint: yes — adding the interaction term changes the functional form of ${\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}$. The marginal mean is now quadratic in $x$ (whenever $\beta_{XC} \neq 0$ and $\gamma_x \neq 0$), even though the conditional model is linear in $x$ for each fixed $c$, and the marginal slope now varies with $x$.
+> Adding the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) changes the functional form of ${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$. The [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean is now [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) in $x$ (whenever $\beta_{XC} \neq 0$ and $\gamma_x\neq 0$), even though the model is linear in $x$ at each value of $c$, and the marginal [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) now varies with $x$.
 
 > **NOTE:**
 >
@@ -455,7 +474,7 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 For example, suppose we have a logistic regression model with a binary exposure $A$ and a covariate $Z$:
 
 $${\operatorname{logit}\mathopen{}\left\{\Pr(Y = 1 | A, Z)\right\}\mathclose{}} = \beta_0 + \beta_A A + \beta_Z Z
-\tag{3}$$
+\tag{17}$$
 
 > **NOTE:**
 >
@@ -463,7 +482,7 @@ $${\operatorname{logit}\mathopen{}\left\{\Pr(Y = 1 | A, Z)\right\}\mathclose{}} 
 >
 > $$\pi(a, z) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a, Z = z).$$
 
-Under the logistic model in [Equation 3](#eq-logistic-rr-rd-model), this population risk equals
+Under the logistic model in [Equation 17](#eq-logistic-rr-rd-model), this population risk equals
 
 $$\pi(a, z) = {\operatorname{expit}\mathopen{}\left\{\beta_0 + \beta_A a + \beta_Z z\right\}\mathclose{}}.$$
 
@@ -567,7 +586,7 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 
 > **NOTE:**
 >
-> **Theorem 3 (Marginal risk as a conditional expectation)** $$\pi(a) = {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}} \mid {{\color{red}{A = a}}}\right]\mathclose{}}$$
+> **Theorem 3 (Marginal risk as a conditional expectation)** $$\pi(a) = {{\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}} \mid{{\color{red}{A = a}}}\right]\mathclose{}}} \tag{18}$$
 >
 > where ${{\color{teal}{\pi(a, z)}}}$ is the conditional predicted risk ([Definition 1](#def-cond-predicted-risk)).
 >
@@ -575,18 +594,19 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 > >
 > > *Proof*. $$\begin{aligned}
 > > \pi(a)
-> > &= \Pr(Y = 1 \mid A = a)
+> > &= {{\Pr\mathopen{}\left(Y= 1 \mid A = a\right)\mathclose{}}}
 > > && \text{[definition of observed marginal risk]}
 > > \\
-> > &= \int \Pr(Y = 1 \mid Z=z, A = a)\, {{\color{red}{f_{Z \mid A}(z \mid a)}}}\, dz
+> > &= \int_{z \in \mathcal{R}(Z)} {{\Pr\mathopen{}\left(Y= 1 \mid Z = z, A = a\right)\mathclose{}}}\, {{\color{red}{{{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}}}}\, dz
 > > && \text{[law of total probability]}
 > > \\
-> > &= \int {{\color{teal}{\pi(a, z)}}}\, {{\color{red}{f_{Z \mid A}(z \mid a)}}}\, dz
+> > &= \int_{z \in \mathcal{R}(Z)} {{\color{teal}{\pi(a, z)}}}\, {{\color{red}{{{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}}}}\, dz
 > > && \text{[definition of conditional risk]}
 > > \\
-> > &= {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}} \mid {{\color{red}{A = a}}}\right]\mathclose{}}
+> > &= {{\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}} \mid{{\color{red}{A = a}}}\right]\mathclose{}}}
 > > && \text{[definition of conditional expectation]}
-> > \end{aligned}$$
+> > \end{aligned}
+> > \tag{19}$$
 
 > **NOTE:**
 >
@@ -690,32 +710,33 @@ Under causal identification assumptions (see [Consistency](../chapters/causal-in
 >
 > $$\pi_a = {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}}$$
 >
-> where the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is over the **marginal** distribution of $Z$ (not the conditional distribution $f_{Z \mid A}(z \mid a)$).
+> where the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is over the **marginal** distribution of $Z$ (not the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) ${{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}$).
 >
 > > **NOTE:**
 > >
 > > *Proof*. $$\begin{aligned}
 > > \pi_a
-> > &= \Pr(Y^a = 1)
+> > &= {\Pr\mathopen{}\left(Y^a = 1\right)\mathclose{}}
 > > && \text{[definition of causal marginal risk]}
 > > \\
-> > &= \int \Pr(Y^a = 1 \mid Z=z)\, {{\color{red}{f_Z(z)}}}\, dz
+> > &= \int_{z \in \mathcal{R}(Z)} {{\Pr\mathopen{}\left(Y^a = 1 \mid Z = z\right)\mathclose{}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
 > > && \text{[law of total probability]}
 > > \\
-> > &= \int \Pr(Y^a = 1 \mid A=a, Z=z)\, {{\color{red}{f_Z(z)}}}\, dz
+> > &= \int_{z \in \mathcal{R}(Z)} {{\Pr\mathopen{}\left(Y^a = 1 \mid A = a, Z = z\right)\mathclose{}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
 > > && \text{[by conditional exchangeability]}
 > > \\
-> > &= \int \Pr(Y=1 \mid A=a, Z=z)\, {{\color{red}{f_Z(z)}}}\, dz
+> > &= \int_{z \in \mathcal{R}(Z)} {{\Pr\mathopen{}\left(Y= 1 \mid A = a, Z = z\right)\mathclose{}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
 > > && \text{[by consistency]}
 > > \\
-> > &= \int {{\color{teal}{\pi(a, z)}}}\, {{\color{red}{f_Z(z)}}}\, dz
+> > &= \int_{z \in \mathcal{R}(Z)} {{\color{teal}{\pi(a, z)}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
 > > && \text{[definition of conditional risk]}
 > > \\
 > > &= {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}}
 > > && \text{[definition of expectation]}
-> > \end{aligned}$$
+> > \end{aligned}
+> > \tag{20}$$
 > >
-> > Conditional exchangeability licenses adding the conditioning on $A = a$; positivity ($\Pr(A = a \mid Z = z) > 0$ wherever $f_Z(z) > 0$) guarantees that conditional risk is defined in every stratum; and consistency replaces the [potential outcome](../chapters/causal-inference.llms.md#def-potential-outcomes) $Y^a$ with the observed $Y$.
+> > [Conditional exchangeability](../chapters/causal-inference.llms.md#def-exchangeability) licenses adding the conditioning on $A = a$. [Positivity](../chapters/causal-inference.llms.md#def-positivity) (${{\Pr\mathopen{}\left(A = a \mid Z = z\right)\mathclose{}}} > 0$ wherever ${\mathbb{p}\mathopen{}\left(z\right)\mathclose{}} > 0$) guarantees that [conditional risk](#def-cond-predicted-risk) is defined in every [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum). [Consistency](../chapters/causal-inference.llms.md#def-consistency) replaces the [potential outcome](../chapters/causal-inference.llms.md#def-potential-outcomes) $Y^a$ with the observed $Y$.
 
 > **NOTE:**
 >
@@ -748,23 +769,36 @@ We can now place the observed and causal marginal risks side by side:
 
 > **NOTE:**
 >
-> *Remark 4* (Observed vs. causal marginal risk). The two risks differ in what they define — one conditions on the **observed** exposure $A = a$, the other on a **[potential outcome](../chapters/causal-inference.llms.md#def-potential-outcomes)** $Y^a$ — and, once unpacked through ${{\color{teal}{\pi(a, z)}}} = \Pr(Y = 1 \mid A = a, Z = z)$, in the distribution of $Z$ they average over:
+> *Remark 4* (Observed vs. causal marginal risk).
+>
+> The two risks differ in what they define — one conditions on the **observed** exposure $A = a$, the other on a **[potential outcome](../chapters/causal-inference.llms.md#def-potential-outcomes)** $Y^a$ — and, once unpacked through ${{\color{teal}{\pi(a, z)}}} = {{\Pr\mathopen{}\left(Y= 1 \mid A = a, Z = z\right)\mathclose{}}}$, in the distribution of $Z$ they average over:
 >
 > $$\begin{aligned}
 > \text{observed: } \quad \pi(a)
-> &= \Pr(Y=1 \mid {{\color{red}{A=a}}})
-> &&= {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}} \mid {{\color{red}{A = a}}}\right]\mathclose{}}
-> &&= \int {{\color{teal}{\pi(a, z)}}}\, {{\color{red}{f_{Z \mid A}(z \mid a)}}}\, dz
+> &= {{\Pr\mathopen{}\left(Y= 1 \mid{{\color{red}{A = a}}}\right)\mathclose{}}}
+> && \text{(definition)}
+> \\
+> &= {{\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}} \mid{{\color{red}{A = a}}}\right]\mathclose{}}}
+> && \text{(observed marginal risk theorem)}
+> \\
+> &= \int_{z \in \mathcal{R}(Z)} {{\color{teal}{\pi(a, z)}}}\, {{\color{red}{{{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}}}}\, dz
+> && \text{(definition of expectation)}
 > \\
 > \text{causal: } \quad \pi_a
-> &= \Pr({{\color{red}{Y^a}}}=1)
-> &&= {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}}
-> &&= \int {{\color{teal}{\pi(a, z)}}}\, {{\color{red}{f_{Z}(z)}}}\, dz
-> \end{aligned}$$
+> &= {\Pr\mathopen{}\left({{\color{red}{Y^a}}} = 1\right)\mathclose{}}
+> && \text{(definition)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}}
+> && \text{(causal marginal risk theorem)}
+> \\
+> &= \int_{z \in \mathcal{R}(Z)} {{\color{teal}{\pi(a, z)}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
+> && \text{(definition of expectation)}
+> \end{aligned}
+> \tag{21}$$
 >
-> The [observed marginal risk](#def-observed-marginal-risk) $\pi(a)$ ([Theorem 3](#thm-observed-marginal-risk)) weights ${{\color{teal}{\pi(a, z)}}}$ by the covariate distribution ${{\color{red}{f_{Z \mid A}(z \mid a)}}}$ **among those actually exposed to** $A = a$, so it inherits any association between $A$ and $Z$ (that is, any [confounding](../chapters/causal-inference.llms.md#def-confounding-obs)).
+> The [observed marginal risk](#def-observed-marginal-risk) $\pi(a)$ ([Theorem 3](#thm-observed-marginal-risk)) weights ${{\color{teal}{\pi(a, z)}}}$ by the covariate distribution ${{\color{red}{{{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}}}}$ among those actually exposed to $A = a$, so it inherits any association between $A$ and $Z$ (that is, any [confounding](../chapters/causal-inference.llms.md#def-confounding-obs)).
 >
-> The [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ ([Theorem 5](#thm-causal-marginal-risk)) weights ${{\color{teal}{\pi(a, z)}}}$ by the **whole population’s** covariate distribution ${{\color{red}{f_{Z}(z)}}}$, which is the *same* for every exposure level $a$; that common weighting is what makes the causal contrast $\pi_1 - \pi_0$ an apples-to-apples comparison.
+> The [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ ([Theorem 5](#thm-causal-marginal-risk)) weights ${{\color{teal}{\pi(a, z)}}}$ by the **whole population’s** covariate distribution ${{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}$, which does not depend on the exposure level $a$. That common weighting is what makes the causal contrast $\pi_1 - \pi_0$ an apples-to-apples comparison.
 >
 > When $A$ and $Z$ are associated, the two risks diverge; they coincide in the absence of such association.
 
@@ -1044,7 +1078,7 @@ The WCGS exposed-subgroup predictive margin from [Example 15](#exm-subgroup-pm)
 > > $$\sum_{i : A_i = a} (Y_i - \hat{\mu}_i) = 0,
 > > \quad\text{i.e.}\quad
 > > \sum_{i : A_i = a} \hat{\mu}_i = \sum_{i : A_i = a} Y_i.
-> > \tag{4}$$
+> > \tag{22}$$
 > >
 > > (For the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), which has no indicator column of its own, the same identity follows by subtracting the non-reference indicator score equations from the intercept score equation $\sum_{i=1}^{n} (Y_i - \hat{\mu}_i) = 0$.)
 > >
@@ -1341,7 +1375,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 >
 > ##### Visualize the bootstrap distribution
 >
-> We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) to assess the sampling distribution of our estimate:
+> We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) to assess the [sampling distribution](https://morrison-lab.github.io/sds/estimation.html#def-sampling-distribution) of our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ([Figure 1](#fig-bootstrap-dist)):
 >
 > > **NOTE:**
 > >
@@ -1383,7 +1417,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 > >   theme_minimal()
 > > ```
 > >
-> > [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png "Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.")
+> > [![Histogram of 300 bootstrap estimates of the marginal risk difference, from about 0.03 to 0.08, with most between 0.045 and 0.07. A dashed red line marks the point estimate, about 0.056. Dotted green lines mark the 95% confidence limits, about 0.037 and 0.073.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png "Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.")
 > >
 > > Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.
 >
@@ -1575,13 +1609,13 @@ cat("95% Percentile CI: (",
 > **Definition 16 (Collapsibility)** An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is **collapsible** with respect to a covariate $Z$ if the population-level estimand equals the marginal-distribution-weighted average of stratum-specific estimands:
 >
 > $$\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}.
-> \tag{5}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
 > **Definition 17 (Collapsibility bias)** In the setting of [Definition 16](#def-collapsibility), **collapsibility bias** is the discrepancy that arises when $\theta \neq {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}$.
 
-By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus)), [Equation 5](#eq-def-collapsibility) expands into a weighted sum or integral over $Z$’s distribution, depending on whether $Z$ is discrete or continuous:
+By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus)), [Equation 23](#eq-def-collapsibility) expands into a weighted sum or integral over $Z$’s distribution, depending on whether $Z$ is discrete or continuous:
 
 $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 \begin{cases}
@@ -1589,7 +1623,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 \\
 \int_{z \in \mathcal{R}(Z)} \theta(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
 \end{cases}
-\tag{6}$$
+\tag{24}$$
 
 > **NOTE:**
 >
@@ -1610,7 +1644,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 > > && \text{[linearity of expectation]}
 > > \end{aligned}$$
 > >
-> > Ratio and log-odds measures are not collapsible in general: [Example 22](#exm-collapsibility) gives a counterexample in which the marginal risk ratio and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) differ from the marginal-distribution-weighted average of their stratum-specific values, and [Equation 8](#eq-rr-not-collapsible) derives the discrepancy algebraically for the risk-ratio case.
+> > Ratio and log-odds measures are not collapsible in general: [Example 22](#exm-collapsibility) gives a counterexample in which the marginal risk ratio and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) differ from the marginal-distribution-weighted average of their stratum-specific values, and [Equation 26](#eq-rr-not-collapsible) derives the discrepancy algebraically for the risk-ratio case.
 > >
 > > For the **observational** case, when $Z \perp\!\!\!\perp A$ the conditional weights coincide with the marginal ones, $f_{Z \mid A}(z \mid a) = f_Z(z)$, so by [Theorem 3](#thm-observed-marginal-risk):
 > >
@@ -1684,7 +1718,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 
 1.  **Target population**: The marginal effect is specific to the covariate distribution in your sample. If your sample is not representative of your target population, you may want to use standardization or weighting.
 
-2.  **Collapsibility** (see [Definition 16](#def-collapsibility)): [Equation 7](#eq-rd-collapsible) and [Equation 8](#eq-rr-not-collapsible) re-derive [Theorem 8](#thm-collapsibility) concretely for the risk-difference and risk-ratio/odds-ratio cases. [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are **[collapsible](#def-collapsibility)**: the causal marginal RD ($\pi_1 - \pi_0$) equals the average of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$) weighted by the [marginal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $f_Z$,
+2.  **Collapsibility** (see [Definition 16](#def-collapsibility)): [Equation 25](#eq-rd-collapsible) and [Equation 26](#eq-rr-not-collapsible) re-derive [Theorem 8](#thm-collapsibility) concretely for the risk-difference and risk-ratio/odds-ratio cases. [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are **[collapsible](#def-collapsibility)**: the causal marginal RD ($\pi_1 - \pi_0$) equals the average of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$) weighted by the [marginal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $f_Z$,
 
     $$\begin{aligned}
     \pi_1 - \pi_0
@@ -1697,7 +1731,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
     &= {\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}},
     && \text{[definition of conditional risk difference]}
     \end{aligned}
-    \tag{7}$$
+    \tag{25}$$
 
     so there is no collapsibility bias from averaging over a covariate $Z$. [Risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) are **not** collapsible in general: when the conditional RR varies across strata, the marginal RR does not equal the marginal-distribution-weighted average of conditional RRs, ${\mathbb{E}\mathopen{}\left[\text{RR}(Z)\right]\mathclose{}}$, because a ratio of [expectations](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is not the same as an expectation of ratios:
 
@@ -1712,7 +1746,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
     &= {\mathbb{E}\mathopen{}\left[\text{RR}(Z)\right]\mathclose{}}.
     && \text{[definition of conditional risk ratio]}
     \end{aligned}
-    \tag{8}$$
+    \tag{26}$$
 
     Unlike the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), though, this discrepancy is entirely a consequence of the conditional RR *varying* across strata: when the [conditional risk ratio](#def-cond-rrr) is instead **constant**, $\text{RR}(z) = r$ for every $z$, the marginal RR reproduces it exactly:
 
@@ -1769,7 +1803,7 @@ Counterparts in the lab’s other notes:
 > **Theorem 9 (In a logistic model, the risk ratio depends on the reference risk)** Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be the reference pattern, and let $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ be the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) that compares them. Then the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is:
 >
 > $$\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> \tag{9}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -1789,7 +1823,7 @@ Counterparts in the lab’s other notes:
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
 > && \text{(multiply by } \tfrac{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{28}$$
 >
 > Dividing by $\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ gives the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR):
 >
@@ -1804,7 +1838,7 @@ Counterparts in the lab’s other notes:
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
 > && \text{(cancel } \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -1861,14 +1895,14 @@ Counterparts in the lab’s other notes:
 > A **log-binomial model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) ${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[19, Sec. 7.9\]](#ref-dobson4e), p. 172:
 >
 > $${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \tag{12}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
 > **Theorem 10 (In a log-binomial model, exponentiated coefficients are risk ratios)** In a [log-binomial model](#def-log-binomial-model), the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) that compares [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
 >
 > $$\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{13}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
@@ -1886,7 +1920,7 @@ Counterparts in the lab’s other notes:
 > &= {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{32}$$
 >
 > If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ differ only by one unit of [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x_j$, the last line is ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$.
 
@@ -1982,7 +2016,7 @@ Counterparts in the lab’s other notes:
 > By [Theorem 10](#thm-log-binomial-rr), the exponentiated [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [log-binomial model](#def-log-binomial-model) in [Table 3](#tbl-anthers-links) is a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR). It agrees with the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) in [Table 2](#tbl-anthers-sum):
 >
 > $$\hat{\text{ϙ}}_{\pi}\approx \frac{0.628}{0.531} \approx 1.182
-> \tag{15}$$
+> \tag{33}$$
 >
 > The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) gives the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the same two proportions, 1.490, which is farther from 1 ([Figure 3](#fig-anthers-links)). Both models fit the two proportions exactly, because each has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for two groups.
 >
@@ -2112,14 +2146,14 @@ Counterparts in the lab’s other notes:
 > An **additive risk model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with an [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[11, Sec. 5.5.3\]](#ref-vittinghoff2e), p. 186:
 >
 > $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \tag{16}$$
+> \tag{34}$$
 
 > **NOTE:**
 >
 > **Theorem 11 (In an additive risk model, coefficients are risk differences)** In an [additive risk model](#def-additive-risk-model), the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
 >
 > $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \tag{17}$$
+> \tag{35}$$
 
 > **NOTE:**
 >
@@ -2131,7 +2165,7 @@ Counterparts in the lab’s other notes:
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{36}$$
 >
 > If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ differ only by one unit of [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x_j$, the last line is $\beta_j$.
 
@@ -2179,7 +2213,7 @@ Counterparts in the lab’s other notes:
 > By [Theorem 11](#thm-additive-risk-rd) and [Table 4](#tbl-wcgs-identity), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between Type A and Type B behavior at age $a$ is:
 >
 > $$\hat{\pi}(\text{Type A}, a) - \hat{\pi}(\text{Type B}, a) = -0.1374 + 0.0042 \cdot a
-> \tag{19}$$
+> \tag{37}$$
 >
 > This [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) is 3.0 [percentage points](https://en.wikipedia.org/wiki/Percentage_point) at age 40, and 9.3 at age 55. [Figure 5](#fig-wcgs-links) shows that the two models give nearly the same [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over the ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
@@ -2310,35 +2344,35 @@ See [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes](https://ucla-bio
 
 ## Marginal risks from logistic regression
 
-**Conditional predicted risk** ([def](../chapters/odds-ratio-alternatives.llms.md#def-cond-predicted-risk)) $$\pi(a, z) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a, Z = z)$$
+**Conditional predicted risk** ([def](#def-cond-predicted-risk)) $$\pi(a, z) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a, Z = z)$$
 
-**Conditional RD and RR** ([def](../chapters/odds-ratio-alternatives.llms.md#def-cond-rd), [def](../chapters/odds-ratio-alternatives.llms.md#def-cond-rrr)) $$\text{RD}(z) \stackrel{\text{def}}{=}\pi(1, z) - \pi(0, z),
+**Conditional RD and RR** ([def](#def-cond-rd), [def](#def-cond-rrr)) $$\text{RD}(z) \stackrel{\text{def}}{=}\pi(1, z) - \pi(0, z),
 \qquad \text{RR}(z) \stackrel{\text{def}}{=}\frac{\pi(1, z)}{\pi(0, z)}$$
 
-**Observed marginal risk** ([def](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-risk); standardization form by [thm](../chapters/odds-ratio-alternatives.llms.md#thm-observed-marginal-risk)) $$\pi(a) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a) = {\mathbb{E}\mathopen{}\left[\pi(a, Z) \mid A = a\right]\mathclose{}}$$
+**Observed marginal risk** ([def](#def-observed-marginal-risk); standardization form by [thm](#thm-observed-marginal-risk)) $$\pi(a) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a) = {\mathbb{E}\mathopen{}\left[\pi(a, Z) \mid A = a\right]\mathclose{}}$$
 
-**[Potential mean](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) and [causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-risk)** (identification form by [thm](../chapters/odds-ratio-alternatives.llms.md#thm-causal-marginal-risk)) $$\mu_a \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y^a\right]\mathclose{}},
+**[Potential mean](#def-potential-mean) and [causal marginal risk](#def-causal-marginal-risk)** (identification form by [thm](#thm-causal-marginal-risk)) $$\mu_a \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y^a\right]\mathclose{}},
 \qquad \pi_a \stackrel{\text{def}}{=}\Pr(Y^a = 1) = {\mathbb{E}\mathopen{}\left[\pi(a, Z)\right]\mathclose{}}$$
 
-**No confounding: observed = causal** ([cor](../chapters/odds-ratio-alternatives.llms.md#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](../chapters/odds-ratio-alternatives.llms.md#rem-observed-vs-causal-marginal-risk)) $$Z \perp\!\!\!\perp A \implies \pi(a) = \pi_a$$
+**No confounding: observed = causal** ([cor](#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk)) $$Z \perp\!\!\!\perp A \implies \pi(a) = \pi_a$$
 
-**G-computation estimator** ([def](../chapters/odds-ratio-alternatives.llms.md#def-g-computation); consistent for $\pi_a$ by [thm](../chapters/odds-ratio-alternatives.llms.md#thm-g-computation-consistency)) $$\hat\pi_a \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i},
+**G-computation estimator** ([def](#def-g-computation); consistent for $\pi_a$ by [thm](#thm-g-computation-consistency)) $$\hat\pi_a \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i},
 \qquad \hat\pi_{a,i} \stackrel{\text{def}}{=}\hat\pi(a, z_i)$$
 
-**[Predictive margins](../chapters/odds-ratio-alternatives.llms.md#def-predictive-margins)** (full-sample form [def](../chapters/odds-ratio-alternatives.llms.md#def-full-sample-predictive-margin) is consistent for $\pi_a$ by [cor](../chapters/odds-ratio-alternatives.llms.md#cor-full-sample-pm)) $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i},
+**[Predictive margins](#def-predictive-margins)** (full-sample form [def](#def-full-sample-predictive-margin) is consistent for $\pi_a$ by [cor](#cor-full-sample-pm)) $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i},
 \qquad \widehat{\text{PM}}(a) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i} = \hat\pi_a$$
 
-**[Exposed-subgroup predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-subgroup-predictive-margin)** (consistent for $\pi(a)$ by [thm](../chapters/odds-ratio-alternatives.llms.md#thm-subgroup-pm); exactly $\bar Y_a$ by [lem](../chapters/odds-ratio-alternatives.llms.md#lem-subgroup-pm-proportion)) $$\hat\pi_a(a) \stackrel{\text{def}}{=}\frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a$$
+**[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)** (consistent for $\pi(a)$ by [thm](#thm-subgroup-pm); exactly $\bar Y_a$ by [lem](#lem-subgroup-pm-proportion)) $$\hat\pi_a(a) \stackrel{\text{def}}{=}\frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a$$
 
-**Observed marginal RD and RR** ([def](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-rd), [def](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-rr)) $$\text{OMRD} \stackrel{\text{def}}{=}\pi(1) - \pi(0),
+**Observed marginal RD and RR** ([def](#def-observed-marginal-rd), [def](#def-observed-marginal-rr)) $$\text{OMRD} \stackrel{\text{def}}{=}\pi(1) - \pi(0),
 \qquad \text{OMRR} \stackrel{\text{def}}{=}\frac{\pi(1)}{\pi(0)}$$
 
-**Causal marginal RD and RR** ([def](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-rd), [def](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-rr)) $$\text{CMRD} \stackrel{\text{def}}{=}\pi_1 - \pi_0,
+**Causal marginal RD and RR** ([def](#def-causal-marginal-rd), [def](#def-causal-marginal-rr)) $$\text{CMRD} \stackrel{\text{def}}{=}\pi_1 - \pi_0,
 \qquad \text{CMRR} \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_0}$$
 
-**Bootstrap SE and CI for marginal contrasts** ([def](../chapters/odds-ratio-alternatives.llms.md#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](../chapters/odds-ratio-alternatives.llms.md#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
+**Bootstrap SE and CI for marginal contrasts** ([def](#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 
-**Collapsibility** ([def](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility)): an estimand $\theta$ is collapsible with respect to $Z$ if $$\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}$$ [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](../chapters/odds-ratio-alternatives.llms.md#thm-collapsibility); counterexample in [exm](../chapters/odds-ratio-alternatives.llms.md#exm-collapsibility)).
+**Collapsibility** ([def](#def-collapsibility)): an estimand $\theta$ is collapsible with respect to $Z$ if $$\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}$$ [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](#thm-collapsibility); counterexample in [exm](#exm-collapsibility)).
 
 # References
 
