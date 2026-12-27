@@ -1,10 +1,10 @@
 :::{#thm-emm-scale}
 #### A constant nonzero risk difference implies that the risk ratio varies with the baseline risk
 
-Let $\risk(a, z)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [risk](binary-outcome-associations.qmd#def-risk-epi) of the [outcome](Intro-to-GLMs.qmd#def-outcome) among people with $A = a$ and $Z = z$. <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
+Let $\risk(a, z)$ [denote](@mcs:def-denotes) the [risk](#def-risk-epi) of the [outcome](#def-outcome) among people with $A = a$ and $Z = z$. <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
 Suppose that the untreated risks $\risk(0, z)$ and $\risk(0, z')$ are positive and different,
-and that both groups have the same nonzero [risk difference](binary-outcome-associations.qmd#def-RD) $d$.
-Then the two groups have different [risk ratios](binary-outcome-associations.qmd#def-RR):
+and that both groups have the same nonzero [risk difference](#def-RD) $d$.
+Then the two groups have different [risk ratios](#def-RR):
 
 $$
 \frac{\risk(1, z)}{\risk(0, z)} \ne \frac{\risk(1, z')}{\risk(0, z')}
@@ -26,7 +26,7 @@ $$
 \ea
 $$ {#eq-emm-scale-ratio}
 
-Subtracting one [risk ratio](binary-outcome-associations.qmd#def-RR) from the other gives:
+Subtracting one [risk ratio](#def-RR) from the other gives:
 
 $$
 \ba
@@ -41,7 +41,7 @@ $$ {#eq-emm-scale-difference}
 
 The first factor is not 0 by assumption.
 The second factor is not 0,
-because the untreated [risks](binary-outcome-associations.qmd#def-risk-epi) differ.
+because the untreated [risks](#def-risk-epi) differ.
 So the product is not 0,
 and the risk ratios differ.
 :::

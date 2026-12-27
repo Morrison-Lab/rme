@@ -5,7 +5,7 @@
 
 ::: notes
 We instantiate @thm-est-se-logodds
-for the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+for the `beetles` [logistic regression model](#def-logistic-regression)
 ([fitted here](logistic-regression.qmd#tbl-beetles-model-ungrouped)).
 :::
 
@@ -23,12 +23,12 @@ ci_logodds <- logodds_hat + c(-1, 1) * 1.96 * se_logodds
 ```
 
 By @eq-est-se-logodds,
-the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log-odds](binary-outcome-associations.qmd#def-logodds) is
+the estimated [standard error](@sds:def-SE) of the [log-odds](#def-logodds) is
 $\HSE{\hat\logodds(\vx)} = \sqrt{\tp{\vx}\eS\vx} = `r se_logodds`$,
 while the estimated log-odds itself is
 $\hat\logodds(\vx) = \vx'\eb = `r logodds_hat`$.
 
-The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is
+The resulting 95% [confidence interval](@sds:def-confidence-interval) for the log-odds is
 $(`r ci_logodds[1]`, `r ci_logodds[2]`)$,
 and applying $\expit$ to its endpoints (@eq-ci-prob-exp)
 gives a 95% confidence interval for $\pi(\vx)$ of
