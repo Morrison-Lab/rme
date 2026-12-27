@@ -1,0 +1,13 @@
+@tbl-sum-obs-exp shows $O_g$ and $E_g$ for each group:
+
+:::{#tbl-sum-obs-exp}
+```{r}
+#| code-fold: true
+o_e_summ <- o_e |>
+  select(expected_6mp, expected_plc, `n_events_6-MP`, n_events_placebo) |>
+  colSums() |>
+  tibble::as_tibble_row()
+pander::pander(o_e_summ)
+```
+Sums of observed and expected events for the 6-MP data.
+:::
