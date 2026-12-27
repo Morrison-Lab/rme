@@ -77,7 +77,7 @@ several [basis functions](@lds:def-basis-function) in the left panel have nearly
 Each one in the right panel is a hump that is 0 away from its own [knots](#def-knot),
 so no two of them look alike.
 
-The [condition number](https://en.wikipedia.org/wiki/Condition_number) of a [design matrix](@sds:def-design-matrix)
+The [condition number](@lds:def-condition-number) of a [design matrix](@sds:def-design-matrix)
 shows how close it comes to being singular.
 Its smallest possible value is 1.
 When it is large,
