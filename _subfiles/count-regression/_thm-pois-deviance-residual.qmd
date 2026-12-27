@@ -2,7 +2,7 @@
 #### Deviance residuals in Poisson regression
 
 In a [Poisson regression model](#def-poisson-reg),
-the [deviance residual](#def-deviance-residual) of [observation](@sds:def-observation) $\iobs$ is <!-- check-forward-crossrefs: allow: the theorem gives the formula here, and the link leads to the general definition -->
+the [deviance residual](#def-pois-deviance-residual) of [observation](@sds:def-observation) $\iobs$ is
 
 $$
 d_\iobs = \signt(\outvar_\iobs - \emean_\iobs)
@@ -62,12 +62,5 @@ $$
 \ea
 $$ {#eq-pois-deviance-residual-zero}
 
-Substituting either case into the deviance residual definition
-
-$$
-d_\iobs \eqdef \signt(\outvar_\iobs - \emean_\iobs)
-\sqrt{2\sb{\llik_{\text{full}}(\outvar_\iobs) - \llik(\evb; \outvar_\iobs)}}
-$$ {#eq-pois-deviance-residual-def}
-
-gives @eq-pois-deviance-residual.
+Substituting either case into @eq-pois-deviance-residual-def gives @eq-pois-deviance-residual.
 :::
