@@ -10,7 +10,7 @@ Then the [slope of](#def-coef-interp-procedure) $\delta$ is the difference betwe
 and both are equal to $\b_{AM}$:
 
 $$
-\deriv{a}\delta(a)
+\dif{}{a}\delta(a)
 = \deriv{a}\mean(1,a) - \deriv{a}\mean(0,a)
 = \b_{AM}
 $$ {#eq-intxn-two-readings}
@@ -23,7 +23,7 @@ which gives the first equality in @eq-intxn-two-readings:
 
 $$
 \ba
-\deriv{a}\delta(a)
+\dif{}{a}\delta(a)
 &= \deriv{a}\paren{\mean(1,a) - \mean(0,a)}
 && \text{(definition of } \delta\text{)}
 \\
@@ -57,10 +57,11 @@ Then we [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.
 
 $$
 \ba
-\deriv{a}\delta(a)
-&= \deriv{a}\paren{\b_M + \b_{AM} a}
+\dif{}{a}\delta(a)
+&= \dif{}{a}\paren{\b_M + \b_{AM} a}
+&& \text{(the simplified difference)}
 \\
-&= \deriv{a}\b_M + \deriv{a}\paren{\b_{AM} a}
+&= \dif{}{a}\b_M + \dif{}{a}\paren{\b_{AM} a}
 && \text{(linearity)}
 \\
 &= 0 + \b_{AM}

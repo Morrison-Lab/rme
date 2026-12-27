@@ -75,19 +75,24 @@ From [Model @eq-BW-lm-interact-rescaled], $\g_{A^*}$ is the slope of mean birthw
 $$
 \ba
 \g_{A^*}
-&= \frac{d}{da^*}\E{Y|M=0, A^*=a^*}\\
-&= \frac{d}{da^*}\E{Y|M=0, A=a^*+32}\\
-&= \frac{d}{da}\E{Y|M=0, A=a}
+&= \deriv{a^*}\condE{\Outvar}{M=0, A^*=a^*}
+\\ &\quad \text{(slope in the rescaled model)}
+\\ &= \deriv{a^*}\condE{\Outvar}{M=0, A=a^*+32}
+\\ &\quad \text{(} A = A^* + 32 \text{)}
+\\ &= \deriv{a}\condE{\Outvar}{M=0, A=a}
+\\ &\quad \text{(chain rule, with } a = a^* + 32 \text{)}
 \ea
-$$
+$$ {#eq-lm-rescaled-age-slope}
 
 Substituting into [Model @eq-BW-lm-interact]:
 
 $$
 \ba
 \g_{A^*}
-&= \frac{d}{da}\paren{\b_0 + \b_A \cdot a}\\
-&= \b_A
+&= \deriv{a}\paren{\b_0 + \b_A \cdot a}
+\\ &\quad \text{(the model, for females)}
+\\ &= \b_A
+\\ &\quad \text{(differentiate each term)}
 \ea
 $$
 
@@ -102,10 +107,14 @@ From [Model @eq-BW-lm-interact-rescaled], $\g_{A^*M}$ is the difference in slope
 $$
 \ba
 \g_{A^*M}
-&= \frac{d}{da^*}\E{Y|M=1, A^*=a^*} - \frac{d}{da^*}\E{Y|M=0, A^*=a^*}\\
-&= \frac{d}{da}\E{Y|M=1, A=a} - \frac{d}{da}\E{Y|M=0, A=a}
+&= \deriv{a^*}\condE{\Outvar}{M=1, A^*=a^*}
+\\ &\quad - \deriv{a^*}\condE{\Outvar}{M=0, A^*=a^*}
+\\ &\quad \text{(difference in slopes in the rescaled model)}
+\\ &= \deriv{a}\condE{\Outvar}{M=1, A=a}
+\\ &\quad - \deriv{a}\condE{\Outvar}{M=0, A=a}
+\\ &\quad \text{(chain rule, with } a = a^* + 32 \text{)}
 \ea
-$$
+$$ {#eq-lm-rescaled-age-slope-diff}
 
 Substituting into [Model @eq-BW-lm-interact]:
 
