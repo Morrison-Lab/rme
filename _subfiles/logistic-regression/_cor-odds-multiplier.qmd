@@ -11,7 +11,7 @@ $$\odds(\vx) = \odds(\vxs) \cdot \expf{\diffvx \cdot \vb}$${#eq-odds-multiplier}
 :::
 
 ::: proof
-The second step uses the definition of the odds ratio (@eq-def-ror),
+The second step uses @eq-def-ror for the [odds ratio](#def-OR),
 and the third step uses @thm-logistic-OR:
 
 $$
