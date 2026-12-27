@@ -5,7 +5,7 @@ The `pbc` dataset from the `rmb` package
 contains data from a clinical trial
 of D-penicillamine treatment in primary biliary cholangitis (PBC)
 [@dickson1989prognosis].
-If we measure time by age,
+If time is the patient's age,
 the ages at death are [left-truncated](#def-left-truncation),
 because each patient is only observed from the age at enrollment.
 We compute the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry at that age,
@@ -23,9 +23,10 @@ km_age <- survfit(Surv(age_entry, age_exit, died) ~ 1, data = pbc_ages)
 km_age_ignored <- survfit(Surv(age_exit, died) ~ 1, data = pbc_ages)
 age_60 <- summary(km_age, times = 60)
 age_60_ignored <- summary(km_age_ignored, times = 60)
-tibble(
-  method = c("With delayed entry", "Entry ages ignored"),
-  survival_to_60 = c(age_60$surv, age_60_ignored$surv)
+tribble(
+  ~method, ~survival_to_60,
+  "With delayed entry", age_60$surv,
+  "Entry ages ignored", age_60_ignored$surv
 )
 ```
 
@@ -34,17 +35,16 @@ tibble(
 ```{r}
 #| code-fold: true
 #| fig-alt: "Two Kaplan-Meier curves by age, from about 26 to 80 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death."
-pbc_curves <- bind_rows(
-  tibble(
-    age = km_age$time, estimate = km_age$surv,
-    method = "With delayed entry"
-  ),
-  tibble(
-    age = km_age_ignored$time, estimate = km_age_ignored$surv,
-    method = "Entry ages ignored"
-  )
+curve_with <- tibble(
+  age = km_age$time, estimate = km_age$surv,
+  method = "With delayed entry"
 )
-ggplot(pbc_curves) +
+curve_ignored <- tibble(
+  age = km_age_ignored$time, estimate = km_age_ignored$surv,
+  method = "Entry ages ignored"
+)
+bind_rows(curve_with, curve_ignored) |>
+  ggplot() +
   aes(x = age, y = estimate, color = method, linetype = method) +
   geom_step(linewidth = 1) +
   expand_limits(y = 0) +

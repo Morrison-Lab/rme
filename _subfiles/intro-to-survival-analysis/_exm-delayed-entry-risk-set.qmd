@@ -27,11 +27,15 @@ The axis has a tick at every year, because all times are whole years.
 ```{r}
 #| code-fold: true
 #| fig-alt: "Four horizontal lines, one for each patient, from entry to the end of follow-up. Patient A is observed from 0 to 4, B from 0 to 9, C from 2 to 6, and D from 7 to 8. A, C, and D end in death, and B is censored. Vertical dashed lines mark the death times 4, 6, and 8. The line at 6 crosses only patients B and C."
+four_deaths <- filter(four_patients, died == 1)
 four_patients |>
   mutate(outcome = if_else(died == 1, "died", "censored")) |>
   ggplot() +
   aes(y = patient) +
-  geom_vline(xintercept = c(4, 6, 8), linetype = "dashed", color = "gray50") +
+  geom_vline(
+    aes(xintercept = exit),
+    data = four_deaths, linetype = "dashed", color = "gray50"
+  ) +
   geom_segment(aes(x = entry, xend = exit, yend = patient), linewidth = 1) +
   geom_point(aes(x = exit, shape = outcome), size = 3) +
   scale_y_discrete(limits = rev) +

@@ -3,6 +3,7 @@
 
 Let the [event](@pds:def-event) time $T$ be [independently truncated](#def-independent-truncation) by the entry time $V$.
 At any time $t$ at which it is possible to be [under observation](#def-delayed-entry-risk-set), so that $\Prf{t \in (V, T]} > 0$,
+<!-- check-prose-symbols: allow: the display equation gives both conditional probabilities -->
 the people under observation have the same [conditional probability](@pds:def-conditional-prob) of an event in the next $\Delta$ units of time
 as everyone in the [population](@sds:def-population) who is still event-free,
 for every positive length $\Delta$:
