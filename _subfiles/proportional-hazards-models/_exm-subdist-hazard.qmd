@@ -12,7 +12,7 @@ year2_fractures <- 1
 still_event_free <- men - year1_deaths
 ```
 
-Follow `r men` men with nobody [censored](intro-to-survival-analysis.qmd#def-right-censor).
+Follow `r men` men with nobody [censored](#def-right-censor).
 In year 1, `r year1_deaths` men die without a fracture.
 In year 2, `r year2_fractures` man has a fracture.
 For year 2:
