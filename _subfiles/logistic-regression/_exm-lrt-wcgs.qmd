@@ -1,0 +1,135 @@
+:::{#exm-lrt-wcgs}
+
+#### Testing the WCGS interaction term with a likelihood ratio test
+
+Our CHD model `chd_glm_contrasts` includes a `dibpat:age` [interaction term](Intro-to-GLMs.qmd#def-interaction-term).
+Does that interaction term improve the fit
+enough to justify its extra parameter?
+Let's fit the nested model without the interaction term
+and compare the two models with a [likelihood ratio test](#def-lrt).
+
+```{r}
+#| label: lrt-wcgs
+
+logit_family <- binomial(link = "logit")
+chd_glm_additive <-
+  wcgs |>
+  glm(
+    "data" = _,
+    "formula" = chd69 == "Yes" ~ dibpat + age,
+    "family" = logit_family
+  )
+
+lrt_chd <- anova(
+  chd_glm_additive,
+  chd_glm_contrasts,
+  test = "LRT"
+)
+lrt_chd
+
+llik_full_chd <- logLik(chd_glm_contrasts) |> as.numeric()
+llik_red_chd <- logLik(chd_glm_additive) |> as.numeric()
+lambda_chd <- lrt_chd$Deviance[2]
+df_chd <- lrt_chd$Df[2]
+pval_lrt_chd <- lrt_chd$`Pr(>Chi)`[2]
+```
+
+:::{#fig-lrt-wcgs}
+
+```{r}
+#| label: lrt-wcgs-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Predicted risk of coronary heart disease against age from 39 to 59,
+#|   with a solid and a dashed curve for each personality type.
+#|   All four curves rise with age,
+#|   and the Type A pair is higher than the Type B pair.
+#|   Within each pair, the solid and dashed curves stay close together.
+lrt_grid <- wcgs |>
+  distinct(dibpat, age)
+
+add_risk <- function(fit, name) {
+  lrt_grid$risk <- predict(fit, newdata = lrt_grid, type = "response")
+  lrt_grid$model <- name
+  lrt_grid
+}
+
+risk_full <- add_risk(chd_glm_contrasts, "Full (with interaction)")
+risk_reduced <- add_risk(chd_glm_additive, "Reduced (no interaction)")
+risk_both <- bind_rows(risk_full, risk_reduced)
+type_colors <- c("#0072B2", "#D55E00")
+
+ggplot(risk_both) +
+  aes(x = age, y = risk, color = dibpat, linetype = model) +
+  geom_line(linewidth = 0.8) +
+  scale_color_manual(values = type_colors) +
+  labs(
+    x = "Age (years)",
+    y = "Predicted risk",
+    color = "Personality",
+    linetype = "Model"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom", legend.box = "vertical")
+```
+
+[Risk](@pds:def-risk) of coronary heart disease by age and personality type in the WCGS [data](@sds:def-data-set),
+[predicted](@sds:def-predicted-probability) by the [full model](#def-full-model) and the [reduced model](#def-reduced-model).
+
+:::
+
+In @fig-lrt-wcgs,
+the two models give nearly the same curve for each personality type.
+
+Here the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) is:
+
+$$
+\ba
+\lrstat
+&\eqdef 2\devof{\llik_{\text{full}}(\eth_{\text{full}})}{\llik_{\text{red}}(\eth_{\text{red}})}
+&& \text{(definition of the LRT statistic)}
+\\ &= 2 \times (`r round(llik_full_chd, 2)` - (`r round(llik_red_chd, 2)`))
+&& \text{(substituting the two maximized log-likelihoods)}
+\\ &= 2 \times `r round(llik_full_chd - llik_red_chd, 2)`
+&& \text{(subtraction)}
+\\ &= `r round(lambda_chd, 2)`
+&& \text{(multiplication)}
+\ea
+$$ {#eq-lrt-wcgs}
+
+The [full model](#def-full-model) has $p_{\text{full}} = `r length(coef(chd_glm_contrasts))`$ [coefficients](#def-linear-predictor)
+and the [reduced model](#def-reduced-model) has $p_{\text{red}} = `r length(coef(chd_glm_additive))`$,
+so the null distribution is
+$\chi^2(p_{\text{full}} - p_{\text{red}}) = \chi^2(`r df_chd`)$,
+and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is
+$p(\chi^2(`r df_chd`) > `r round(lambda_chd, 2)`) = `r round(pval_lrt_chd, 3)`$.
+The LRT finds no significant evidence
+that the interaction term improves the fit.
+
+The `lrtest()` function from the
+[{lmtest}](https://cran.r-project.org/package=lmtest) package
+performs the same test:
+
+```{r}
+#| label: lrt-wcgs-lmtest
+
+lmtest::lrtest(chd_glm_contrasts, chd_glm_additive)
+```
+
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) can also compare these two models:
+
+```{r}
+#| label: aic-bic-wcgs
+
+AIC(chd_glm_additive, chd_glm_contrasts)
+BIC(chd_glm_additive, chd_glm_contrasts)
+```
+
+Both criteria are lower for the additive model
+(AIC: $`r round(AIC(chd_glm_additive), 2)`$ vs $`r round(AIC(chd_glm_contrasts), 2)`$;
+BIC: $`r round(BIC(chd_glm_additive), 2)`$ vs $`r round(BIC(chd_glm_contrasts), 2)`$),
+agreeing with the LRT
+that the interaction term is not worth its extra parameter.
+
+:::

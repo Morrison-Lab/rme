@@ -1,8 +1,8 @@
 :::{#rem-robust-meaning}
 #### Robust to a wrong variance, not to a wrong mean
 
-A [sandwich (robust) variance estimator](#def-sandwich-variance) uses the [residuals](linear-model-diagnostics.qmd#def-resid-fitted),
-but it does not require the model's [variance function](canonical-links.qmd#def-variance-function) to be correct.
+A [sandwich (robust) variance estimator](#def-sandwich-variance) uses the [residuals](#def-resid-fitted),
+but it does not require the model's [variance function](#def-variance-function) to be correct.
 It accumulates the squared residuals across [observations](@sds:def-observation)
 instead of scaling the variance formula the model supplied.
 Its validity therefore does not depend on that variance function

@@ -1,8 +1,8 @@
 ::::{#def-deviance-explained}
 #### Deviance explained
 
-Let $D$ be the [residual deviance](linear-models-fit-and-selection.qmd#def-deviance) of a model,
-and let $D_0$ be the [null deviance](linear-models-fit-and-selection.qmd#def-null-deviance) for the same [data](@sds:def-data-set).
+Let $D$ be the [residual deviance](#def-deviance) of a model,
+and let $D_0$ be the [null deviance](#def-null-deviance) for the same [data](@sds:def-data-set).
 The **deviance explained** by the model is the share of the null deviance
 that the model removes
 [@wiktionary_deviance;

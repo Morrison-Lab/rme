@@ -3,7 +3,7 @@
 
 <!-- def-prose-ok: a list of plots and tests -->
 
-1. [Residuals](linear-model-diagnostics.qmd#def-resid-fitted) versus observation order (or time) plots:
+1. [Residuals](#def-resid-fitted) versus observation order (or time) plots:
 patterns, runs, or drifts can indicate dependence
 [@kutner2005applied, Chapter 12].
 
@@ -14,7 +14,7 @@ to look for serial structure
 [@venables2002modern].
 
 3. [Durbin-Watson test](#def-durbin-watson-diagnostic):
-tests for first-order serial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) in regression residuals
+tests for first-order serial [correlation](@pds:def-correlation) in regression residuals
 [@chatterjee2015regression, Chapter 8; @kutner2005applied, Chapter 12].
 
 4. [Breusch-Godfrey test](#def-breusch-godfrey-diagnostic):

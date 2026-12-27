@@ -4,7 +4,7 @@
 
 #### Setup {#sec-partial-F-test-setup}
 
-Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [linear regression model](Linear-models-overview.qmd#def-lm-general-form) that are [nested](#def-nested-lm) (defined in this section):
+Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [linear regression model](#def-lm-general-form) that are [nested](#def-nested-lm) (defined in this section):
 
 {{< slidebreak >}}
 
@@ -20,7 +20,7 @@ Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [l
 
 ---
 
-The null and [alternative hypotheses](https://morrison-lab.github.io/sds/inference.html#def-alternative-hypothesis) are:
+The null and [alternative hypotheses](@sds:def-alternative-hypothesis) are:
 
 $$H_0: \vec{\g} = \vec 0 \qquad \text{(reduced model)}$$
 $$H_A: \vec{\g} \neq \vec 0 \qquad \text{(full model)}$$
@@ -72,7 +72,7 @@ we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so t
 #### Connection to deviance {#sec-F-test-deviance}
 
 When the [data](@sds:def-data-set) have no [replicates](#def-replicates),
-the [deviance](#def-deviance) of [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) $k$ is
+the [deviance](#def-deviance) of [Gaussian linear regression model](#def-lm-general-form) $k$ is
 $D_k = \text{RSS}_k / \hat\sigma^2$,
 where $\hat\sigma^2$ is an estimate of $\sigma^2$.
 Because $\hat\sigma^2$ appears in both the numerator and denominator
@@ -85,13 +85,13 @@ F
 $${#eq-F-from-deviance}
 
 The denominator $s^2 \eqdef \text{RSS}_1/(n - p_2)$
-is an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimator of $\sigma^2$ under both $H_0$ and $H_A$.
+is an [unbiased](@sds:def-unbiased) estimator of $\sigma^2$ under both $H_0$ and $H_A$.
 
 ---
 
 #### Connection to the likelihood ratio test {#sec-F-test-LRT}
 
-The **approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles)** (LRT) for [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
+The **approximate [likelihood ratio test](@sds:sec-lrt-mles)** (LRT) for [MLEs](@sds:def-mle)
 (see the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests)
 and @sec-compare-lm-glm-deviance) uses the statistic:
 
@@ -102,7 +102,7 @@ $${#eq-LRT-stat}
 
 For Gaussian linear regression,
 the MLE of $\sigma^2$ under model $k$ is $\hat\sigma^2_k = \text{RSS}_k / n$,
-so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) at the MLE is:
+so the [log-likelihood](@sds:def-loglik) at the MLE is:
 
 $$
 \ba

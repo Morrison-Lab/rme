@@ -7,9 +7,12 @@ and suppose that $\haz(t|\vxs) > 0$.
 The **hazard ratio** at time $t$,
 comparing covariate pattern $\vx$ to covariate pattern $\vxs$,
 is the hazard at time $t$ for $\vx$
-divided by the hazard at the same time $t$ for $\vxs$:
+divided by the hazard at the same time $t$ for $\vxs$
+[@wiktionary_hazard_ratio]:
 
 <!-- check-macro-expansions: allow: the definition spells out both sides, so a reader of the source sees the defined symbol -->
 $$\hr(t|\vx : \vxs) \eqdef \frac{\haz(t|\vx)}{\haz(t|\vxs)}$$ {#eq-def-hazard-ratio}
+
+Some papers call it the *relative hazard* [@HulleyStephen1998RToE].
 
 :::

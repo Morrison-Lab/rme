@@ -53,21 +53,21 @@ n_peaks <- tapply(
 stopifnot(nrow(dip) == 1, length(sim_at_dip) == 40, n_lower == 0)
 ```
 
-@fig-qq-alternatives-bw shows both plots for the [interaction](Intro-to-GLMs.qmd#def-interaction) model of birthweight.
+@fig-qq-alternatives-bw shows both plots for the [interaction](#def-interaction) model of birthweight.
 With only `r nrow(bw)` babies,
 even [standardized residuals](#def-stred) from a true [Gaussian](@pds:def-normal) model would not follow the [Gaussian](@pds:def-normal) curve exactly.
 To show how much variation to expect,
-we simulated 40 [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model),
+we simulated 40 [data sets](@sds:def-data-set) from the [fitted model](@sds:def-fitted-model),
 refitted the model to each one,
 and drew their [standardized residuals](#def-stred) in gray.
 
 The [kernel density](@sds:def-density-plot) of the [standardized birthweight residuals](#def-stred) has two peaks,
 with a dip near `r round(dip$r, 1)`.
-The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is nearly level at the same place,
+The [empirical CDF](@sds:def-empirical-cdf) is nearly level at the same place,
 because few residuals have those values.
 Two peaks alone are not surprising:
-`r sum(n_peaks >= 2)` of the 40 simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) also have at least two.
-However, none of the simulated [densities](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) is as low as the birthweight density at the dip,
+`r sum(n_peaks >= 2)` of the 40 simulated [samples](@sds:def-sample) also have at least two.
+However, none of the simulated [densities](@sds:def-density-plot) is as low as the birthweight density at the dip,
 so these plots cast some doubt on the Gaussian model.
 
 ::::{#fig-qq-alternatives-bw}
@@ -91,8 +91,8 @@ ggplot(mapping = aes(x = r, y = height)) +
   theme(legend.position = "bottom")
 ```
 
-[Standardized residuals](#def-stred) of the birthweight [interaction](Intro-to-GLMs.qmd#def-interaction) model, compared with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
-Gray curves show 40 [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) simulated from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+[Standardized residuals](#def-stred) of the birthweight [interaction](#def-interaction) model, compared with a [Gaussian distribution](@pds:def-normal).
+Gray curves show 40 [data sets](@sds:def-data-set) simulated from the [fitted model](@sds:def-fitted-model).
 
 ::::
 :::

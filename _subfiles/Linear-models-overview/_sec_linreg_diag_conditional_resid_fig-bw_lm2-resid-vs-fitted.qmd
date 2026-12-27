@@ -1,8 +1,9 @@
 :::{#fig-bw_lm2-resid-vs-fitted}
 
 ```{r}
+#| fig-alt: "Scatter plot of residuals against fitted values with a dashed line at 0 and a blue smooth curve. The curve wanders between about -55 and 50 grams with no steady trend."
 autoplot(bw_lm2, which = 1, ncol = 1) |> print()
 ```
 
-`birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact): [residuals](linear-model-diagnostics.qmd#def-resid-fitted) versus [fitted values](Linear-models-overview.qmd#def-fitted-value)
+`birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact): [residuals](#def-resid-fitted) versus [fitted values](#def-fitted-value)
 :::

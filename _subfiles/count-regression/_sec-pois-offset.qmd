@@ -1,4 +1,4 @@
-We can also express the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$ directly as a component of the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor):
+We can also express the [exposure magnitude](@pds:def-exposure) $t$ directly as a component of the [linear predictor](#def-linear-predictor):
 
 $$
 \ba
@@ -16,5 +16,5 @@ $$ {#eq-pois-offset}
 In contrast with the other covariates (represented by $\vX$),
 $t$ enters this expression with a $\log{}$ transformation
 and without an estimated $\beta$ coefficient;
-in other words, $\logf{t}$ is an [offset term](https://morrison-lab.github.io/pds/distributions.html#def-offset).
+in other words, $\logf{t}$ is an [offset term](@pds:def-offset).
 :::

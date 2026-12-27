@@ -1,6 +1,6 @@
 ::: proof
 Take $A = 0$ as the baseline.
-Then [the survival function of a proportional hazards model](proportional-hazards-models.qmd#thm-ph-surv), with $\param$ as the [risk score](proportional-hazards-models.qmd#def-risk-score) of the treated group, gives
+Then [the survival function of a proportional hazards model](#thm-ph-surv), with $\param$ as the [risk score](#def-risk-score) of the treated group, gives
 
 $$
 \ba

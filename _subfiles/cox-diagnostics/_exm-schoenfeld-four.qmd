@@ -3,7 +3,7 @@
 
 <!-- no-figure: three subtractions -->
 
-The [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd#tbl-cox-four) chapter fits a [Cox model](proportional-hazards-models.qmd#def-ph-model) to four subjects.
+The [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd#tbl-cox-four) chapter fits a [Cox model](#def-ph-model) to four subjects.
 Subjects A, B, and C fail at years 2, 4, and 5,
 and subject D leaves at year 7 without failing.
 A and C are exposed.
@@ -39,9 +39,9 @@ stopifnot(
 )
 ```
 
-The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](@sds:def-estimate) is `r sprintf("%.3f", cox_four_ratio)`.
+The [hazard ratio](#def-hazard-ratio) [estimate](@sds:def-estimate) is `r sprintf("%.3f", cox_four_ratio)`.
 Subject B fails
-while B, C, and D are [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk).
+while B, C, and D are [at risk](#def-number-at-risk).
 Only C is exposed,
 so the [weighted average](@lads:def-weighted-average) of exposure at year 4 is
 
