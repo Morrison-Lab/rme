@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 15:51:15 (UTC)
+Last modified: 2026-12-27: 18:02:11 (UTC)
 
 This appendix lists the package versions currently recorded in `renv.lock`. [Table 1](#tbl-renv-package-versions) is generated directly from the lockfile.
 
