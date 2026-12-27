@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-27: 15:18:04 (UTC)
+Last modified: 2026-12-27: 17:59:42 (UTC)
 
 # Acknowledgements
 
@@ -914,98 +914,98 @@ irr <- exp(coef(glm1))
 
 > **NOTE:**
 >
-> **Theorem 2 (Poisson regression estimates for two groups)** Suppose we fit the Poisson regression model ([Definition 1](#def-poisson-reg)) $\eta(x) = \beta_0 + \beta_1 x$ with a single binary covariate $x \in \mathopen{}\left\{0, 1\right\}\mathclose{}$ to independent observations $(y_i, x_i, t_i)$, $i = 1, \ldots, n$. For each group $k \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, let
+> **Theorem 2 (Poisson regression estimates for two groups)** Suppose we [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the [Poisson regression model](#def-poisson-reg) ${\operatorname{log}\mathopen{}\left\{{\lambda}(x)\right\}\mathclose{}} = \beta_0 + \beta_1 x$ with a single [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) $x\in \mathopen{}\left\{0, 1\right\}\mathclose{}$ to [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $(y_i, x_i, t_i)$, $i= 1, \ldots, n$. For each group $k \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, let $D_k \stackrel{\text{def}}{=}\sum_{i: x_i= k} y_i$ be the group’s [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [count](https://morrison-lab.github.io/sds/data.html#def-count), and let $T_k \stackrel{\text{def}}{=}\sum_{i: x_i= k} t_i$ be its total [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure). Suppose that the event counts $D_0$ and $D_1$ and the exposures $T_0$ and $T_1$ are all positive. Then the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the two [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) are the groups’ crude event rates:
 >
-> $$D_k \stackrel{\text{def}}{=}\sum_{i: x_i = k} y_i,
+> $$\hat{{\lambda}}(0) = {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0\right\}\mathclose{}} = \frac{D_0}{T_0},
 > \qquad
-> T_k \stackrel{\text{def}}{=}\sum_{i: x_i = k} t_i$$
+> \hat{{\lambda}}(1) = {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1\right\}\mathclose{}} = \frac{D_1}{T_1}
+> \tag{7}$$
 >
-> be the group’s total event count and total exposure, and suppose $D_0 > 0$, $D_1 > 0$, $T_0 > 0$, and $T_1 > 0$. Then the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the two event rates are the groups’ crude event rates:
->
-> $$\hat{\lambda}(0) = {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0\right\}\mathclose{}} = \frac{D_0}{T_0},
-> \qquad
-> \hat{\lambda}(1) = {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1\right\}\mathclose{}} = \frac{D_1}{T_1}$$
->
-> so the estimated rate ratio is the ratio of the crude rates:
+> so the estimated [rate ratio](#def-rate-ratio-patterns) is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the crude rates:
 >
 > $$\hat{\text{ϙ}}_{{\lambda}}(1 : 0) = {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_1\right\}\mathclose{}} = \frac{D_1 / T_1}{D_0 / T_0}
-> \tag{7}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $\mu_i \stackrel{\text{def}}{=}t_i {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$ for observation $i$’s mean. Each $y_i$ has a Poisson distribution with mean $\mu_i$, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+> *Proof*. Let $\mu_i\stackrel{\text{def}}{=}t_i{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$. Each $y_i$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean $\mu_i$, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
 >
 > $$\begin{aligned}
 > \ell(\beta_0, \beta_1)
-> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{y_i!}\right\}\mathclose{}}
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{{{y_i}!}}\right\}\mathclose{}}
 > && \text{(independence; Poisson PMF)} \\
-> &= \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> &= \sum_{i=1}^n\mathopen{}\left(y_i{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
 > && \text{(log of a product and quotient)} \\
-> &= \sum_{i=1}^n\mathopen{}\left(y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \beta_0 + \beta_1 x_i\right)\mathclose{} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
-> && \text{(} {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \beta_0 + \beta_1 x_i \text{)}
-> \end{aligned}$$
+> &= \sum_{i=1}^n\mathopen{}\left(y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \beta_0 + \beta_1 x_i\right)\mathclose{} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(} {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \beta_0 + \beta_1 x_i\text{)}
+> \end{aligned}
+> \tag{9}$$
 >
-> Each mean has derivatives $\frac{\partial}{\partial \beta_0} \mu_i = \mu_i$ and $\frac{\partial}{\partial \beta_1} \mu_i = \mu_i x_i$ (chain rule for ${\operatorname{exp}\mathopen{}\left\{\cdot\right\}\mathclose{}}$), so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) are:
+> Each mean has derivatives $\frac{\partial}{\partial \beta_0} \mu_i= \mu_i$ and $\frac{\partial}{\partial \beta_1} \mu_i= \mu_ix_i$ (chain rule for ${\operatorname{exp}\mathopen{}\left\{\cdot\right\}\mathclose{}}$), so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) are:
 >
 > $$\begin{aligned}
 > 0 = \frac{\partial}{\partial \beta_0} \ell
-> &= \sum_{i=1}^n\mathopen{}\left(y_i - \mu_i\right)\mathclose{}
+> &= \sum_{i=1}^n\mathopen{}\left(y_i- \mu_i\right)\mathclose{}
 > && \text{(differentiate term by term)} \\
 > 0 = \frac{\partial}{\partial \beta_1} \ell
-> &= \sum_{i=1}^nx_i \mathopen{}\left(y_i - \mu_i\right)\mathclose{}
+> &= \sum_{i=1}^nx_i\mathopen{}\left(y_i- \mu_i\right)\mathclose{}
 > && \text{(differentiate term by term)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{10}$$
 >
-> In the second score equation, the terms with $x_i = 0$ vanish, and every remaining term has mean $\mu_i = t_i {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}$:
+> In the second score equation, the terms with $x_i= 0$ vanish, and every remaining term has mean $\mu_i= t_i{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}$:
 >
 > $$\begin{aligned}
 > 0
-> &= \sum_{i: x_i = 1} \mathopen{}\left(y_i - t_i {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}\right)\mathclose{}
-> && \text{(drop the } x_i = 0 \text{ terms)} \\
+> &= \sum_{i: x_i= 1} \mathopen{}\left(y_i- t_i{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(drop the } x_i= 0 \text{ terms)} \\
 > &= D_1 - T_1 {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
 > && \text{(definitions of } D_1 \text{ and } T_1 \text{)} \\
 > {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
 > &= \frac{D_1}{T_1}
 > && \text{(solve for } {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{11}$$
 >
-> Subtracting the second score equation from the first leaves the terms with $x_i = 0$, whose means are $\mu_i = t_i {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$:
+> Subtracting the second score equation from the first leaves the terms with $x_i= 0$, whose [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are $\mu_i= t_i{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$:
 >
 > $$\begin{aligned}
 > 0
-> &= \sum_{i: x_i = 0} \mathopen{}\left(y_i - t_i {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\right)\mathclose{}
+> &= \sum_{i: x_i= 0} \mathopen{}\left(y_i- t_i{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\right)\mathclose{}
 > && \text{(first equation minus second)} \\
 > &= D_0 - T_0 {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
 > && \text{(definitions of } D_0 \text{ and } T_0 \text{)} \\
 > {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
 > &= \frac{D_0}{T_0}
 > && \text{(solve for } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{12}$$
 >
-> Both solutions are positive because $D_k > 0$, so the logarithm gives a unique stationary point $(\hat{\beta}_0, \hat{\beta}_1)$. That stationary point is the maximum, because $\ell$ is strictly concave. To see this concavity, write $x_{i0} \stackrel{\text{def}}{=}1$ and $x_{i1} \stackrel{\text{def}}{=}x_i$, so that both score equations read $\frac{\partial}{\partial \beta_j} \ell= \sum_{i=1}^nx_{ij} \mathopen{}\left(y_i - \mu_i\right)\mathclose{}$. Differentiating again:
+> Both solutions are positive because $D_k > 0$, so the logarithm gives a unique stationary point $(\hat{\beta}_0, \hat{\beta}_1)$. That stationary point is the maximum, because $\ell$ is strictly concave. To see this concavity, let $x_{i0} \stackrel{\text{def}}{=}1$ and $x_{i1} \stackrel{\text{def}}{=}x_i$, so that both score equations read $\frac{\partial}{\partial \beta_j} \ell= \sum_{i=1}^nx_{ij} \mathopen{}\left(y_i- \mu_i\right)\mathclose{}$. Differentiating again:
 >
 > $$\begin{aligned}
 > \frac{\partial^2 \ell}{\partial \beta_j \, \partial \beta_k}
-> &= \frac{\partial}{\partial \beta_k} \sum_{i=1}^nx_{ij} \mathopen{}\left(y_i - \mu_i\right)\mathclose{}
+> &= \frac{\partial}{\partial \beta_k} \sum_{i=1}^nx_{ij} \mathopen{}\left(y_i- \mu_i\right)\mathclose{}
 > && \text{(differentiate the score)} \\
 > &= -\sum_{i=1}^nx_{ij} \frac{\partial}{\partial \beta_k} \mu_i
-> && \text{(} y_i \text{ and } x_{ij} \text{ do not depend on } \beta_k \text{)} \\
+> && \text{(} y_i\text{ and } x_{ij} \text{ do not depend on } \beta_k \text{)} \\
 > &= -\sum_{i=1}^nx_{ij} x_{ik} \mu_i
-> && \text{(} \frac{\partial}{\partial \beta_k} \mu_i = \mu_i x_{ik} \text{)}
-> \end{aligned}$$
+> && \text{(} \frac{\partial}{\partial \beta_k} \mu_i= \mu_ix_{ik} \text{)}
+> \end{aligned}
+> \tag{13}$$
 >
-> Let $\mu_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i = k} \mu_i > 0$ be group $k$’s total mean. Because $x_i^2 = x_i$ for $x_i \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, $\sum_{i=1}^nx_i^2 \mu_i = \sum_{i=1}^nx_i \mu_i = \mu_{\cdot 1}$ and $\sum_{i=1}^n\mu_i = \mu_{\cdot 0} + \mu_{\cdot 1}$, so the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) of $\ell$ is
+> Let $\mu_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i= k} \mu_i> 0$ be group $k$’s [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) mean. Because $x_i^2 = x_i$ for $x_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, $\sum_{i=1}^nx_i^2 \mu_i= \sum_{i=1}^nx_i\mu_i= \mu_{\cdot 1}$ and $\sum_{i=1}^n\mu_i= \mu_{\cdot 0} + \mu_{\cdot 1}$, so the [Hessian](https://morrison-lab.github.io/mds/#def-hessian) of $\ell$ is
 >
 > $$\underbrace{\ell''}_{2 \times 2}
 > = -\underbrace{\begin{bmatrix}
-> \sum_{i=1}^n\mu_i & \sum_{i=1}^nx_i \mu_i \\
-> \sum_{i=1}^nx_i \mu_i & \sum_{i=1}^nx_i^2 \mu_i
+> \sum_{i=1}^n\mu_i& \sum_{i=1}^nx_i\mu_i\\
+> \sum_{i=1}^nx_i\mu_i& \sum_{i=1}^nx_i^2 \mu_i
 > \end{bmatrix}}_{2 \times 2}
 > = -\underbrace{\begin{bmatrix}
 > \mu_{\cdot 0} + \mu_{\cdot 1} & \mu_{\cdot 1} \\
 > \mu_{\cdot 1} & \mu_{\cdot 1}
 > \end{bmatrix}}_{2 \times 2}
-> \tag{8}$$
+> \tag{14}$$
 >
 > Its upper-left entry $-(\mu_{\cdot 0} + \mu_{\cdot 1})$ is negative and its determinant is
 >
@@ -1024,7 +1024,8 @@ irr <- exp(coef(glm1))
 > && \text{(cancel)} \\
 > &> 0
 > && \text{(both group totals are positive)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{15}$$
 >
 > so $\ell''$ is negative definite at every $(\beta_0, \beta_1)$, which makes $\ell$ strictly concave.
 >
@@ -1032,7 +1033,7 @@ irr <- exp(coef(glm1))
 >
 > $$\begin{aligned}
 > \hat{\text{ϙ}}_{{\lambda}}(1 : 0)
-> &= \frac{\hat{\lambda}(1)}{\hat{\lambda}(0)}
+> &= \frac{\hat{{\lambda}}(1)}{\hat{{\lambda}}(0)}
 > && \text{(definition of rate ratio)} \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0\right\}\mathclose{}}}
 > && \text{(fitted rate function)} \\
@@ -1040,21 +1041,24 @@ irr <- exp(coef(glm1))
 > && \text{(quotient rule for exponentials)} \\
 > &= \frac{D_1 / T_1}{D_0 / T_0}
 > && \text{(substitute the two solutions)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{16}$$
 
 > **NOTE:**
 >
-> **Example 4 (Estimating a rate ratio from two cohorts)** An unexposed cohort contributes $D_0 = 12$ events over $T_0 = 4000$ person-years, and an exposed cohort contributes $D_1 = 15$ events over $T_1 = 2500$ person-years. By [Theorem 2](#thm-pois-two-group-mle), the Poisson regression estimates are:
+> **Example 4 (Estimating a rate ratio from two cohorts)**
+>
+> An unexposed cohort contributes $D_0 = 12$ events over $T_0 = 4000$ person-years, and an exposed cohort contributes $D_1 = 15$ events over $T_1 = 2500$ person-years. By [Theorem 2](#thm-pois-two-group-mle), the Poisson regression estimates are:
 >
 > $$\begin{aligned}
-> \hat{\lambda}(0)
+> \hat{{\lambda}}(0)
 > &= \frac{D_0}{T_0}
 > && \text{(crude rate, unexposed)} \\
 > &= \frac{12}{4000}
 > && \text{(substitute)} \\
 > &= 0.003
 > && \text{(divide)} \\
-> \hat{\lambda}(1)
+> \hat{{\lambda}}(1)
 > &= \frac{D_1}{T_1}
 > && \text{(crude rate, exposed)} \\
 > &= \frac{15}{2500}
@@ -1066,7 +1070,8 @@ irr <- exp(coef(glm1))
 > && \text{(ratio of crude rates)} \\
 > &= 2
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{17}$$
 >
 > so $\hat{\beta}_0 = {\operatorname{log}\mathopen{}\left\{0.003\right\}\mathclose{}} \approx -5.809$ and $\hat{\beta}_1 = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$. Fitting the same model in R (with ${\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}}$ as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset)) gives the same estimates:
 >
@@ -1095,49 +1100,54 @@ irr <- exp(coef(glm1))
 
 > **NOTE:**
 >
-> **Theorem 3 (Poisson regression reproduces observed totals)** Suppose we fit the Poisson regression model ([Definition 1](#def-poisson-reg)) with linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p$ to independent observations $(y_i, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i)$, $i = 1, \ldots, n$, and that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ exists. Write $x_{i0} \stackrel{\text{def}}{=}1$ for the intercept’s covariate, and $\hat{\mu}_i \stackrel{\text{def}}{=}t_i {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\right\}\mathclose{}}$ evaluated at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ for the fitted mean of observation $i$. Then, for every $j \in \mathopen{}\left\{0, 1, \ldots, p\right\}\mathclose{}$:
+> **Theorem 3 (Poisson regression reproduces observed totals)**
 >
-> $$\sum_{i=1}^nx_{ij} \, y_i = \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
-> \tag{9}$$
+> Suppose we [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the [Poisson regression model](#def-poisson-reg) with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p$ to [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $(y_i, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i)$, $i= 1, \ldots, n$, and that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ exists. Let $x_{i0} \stackrel{\text{def}}{=}1$ be the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) of the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and let $\hat{\mu}_i$ be the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which is $t_i{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\right\}\mathclose{}}$ evaluated at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Then, for every $j \in \mathopen{}\left\{0, 1, \ldots, p\right\}\mathclose{}$:
 >
-> In particular, taking $j = 0$, the fitted event counts add up to the observed event count: $\sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i$. If $x_j$ is the [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for a group, then the fitted event counts in that group add up to the group’s observed event count.
+> $$\sum_{i=1}^nx_{ij} \, y_i= \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
+> \tag{18}$$
+>
+> In particular, taking $j = 0$, the fitted [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count) add up to the observed event count: $\sum_{i=1}^ny_i= \sum_{i=1}^n\hat{\mu}_i$. If $x_j$ is the [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for a group, then the fitted event counts in that group add up to the group’s observed event count.
 
 > **NOTE:**
 >
-> *Proof*. Write $\mu_i \stackrel{\text{def}}{=}t_i {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\right\}\mathclose{}}$ for observation $i$’s mean. Each $y_i$ has a Poisson distribution with mean $\mu_i$, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+> *Proof*. Let $\mu_i\stackrel{\text{def}}{=}t_i{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\right\}\mathclose{}}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$. Each $y_i$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean $\mu_i$, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
 >
 > $$\begin{aligned}
 > \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{y_i!}\right\}\mathclose{}}
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{{{y_i}!}}\right\}\mathclose{}}
 > && \text{(independence; Poisson PMF)} \\
-> &= \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> &= \sum_{i=1}^n\mathopen{}\left(y_i{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
 > && \text{(log of a product and quotient)} \\
-> &= \sum_{i=1}^n\mathopen{}\left(y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \sum_{k=0}^p x_{ik} \beta_k\right)\mathclose{} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}
+> &= \sum_{i=1}^n\mathopen{}\left(y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \sum_{k=0}^p x_{ik} \beta_k\right)\mathclose{} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
 > && \text{(substitute } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{19}$$
 >
-> Each mean has derivative $\frac{\partial}{\partial \beta_j} \mu_i = \mu_i x_{ij}$ (chain rule for the exponential), so the partial derivative of $\ell$ with respect to $\beta_j$ is:
+> Each mean has derivative $\frac{\partial}{\partial \beta_j} \mu_i= \mu_ix_{ij}$ (chain rule for the exponential), so the partial derivative of $\ell$ with respect to $\beta_j$ is:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \beta_j} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> &= \sum_{i=1}^n\mathopen{}\left(y_i x_{ij} - \mu_i x_{ij}\right)\mathclose{}
+> &= \sum_{i=1}^n\mathopen{}\left(y_ix_{ij} - \mu_ix_{ij}\right)\mathclose{}
 > && \text{(differentiate term by term)} \\
-> &= \sum_{i=1}^nx_{ij} \, y_i - \sum_{i=1}^nx_{ij} \, \mu_i
+> &= \sum_{i=1}^nx_{ij} \, y_i- \sum_{i=1}^nx_{ij} \, \mu_i
 > && \text{(distribute the sum over the terms)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{20}$$
 >
 > The maximum likelihood estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ maximizes $\ell$ over all of $\mathbb{R}^{p+1}$, so it solves the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\frac{\partial}{\partial \beta_j} \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}) = 0$ for every $j$. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, each $\mu_i$ equals $\hat{\mu}_i$, so:
 >
 > $$\begin{aligned}
 > 0
-> &= \sum_{i=1}^nx_{ij} \, y_i - \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
+> &= \sum_{i=1}^nx_{ij} \, y_i- \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
 > && \text{(score equation at } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)} \\
 > \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
 > &= \sum_{i=1}^nx_{ij} \, y_i
-> && \text{(add } \textstyle\sum_{i=1}^nx_{ij} \, \hat{\mu}_i \text{ to both sides)}
-> \end{aligned}$$
+> && \text{(add } \textstyle\sum_{i=1}^nx_{ij} \, \hat{\mu}_i\text{ to both sides)}
+> \end{aligned}
+> \tag{21}$$
 >
-> For $j = 0$, every $x_{i0} = 1$, which gives $\sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i$. If $x_j$ is a group indicator, the terms with $x_{ij} = 0$ vanish from both sides, and the terms with $x_{ij} = 1$ are exactly the group’s observations.
+> For $j = 0$, every $x_{i0} = 1$, so [Equation 21](#eq-prf-fitted-totals-solve) says that the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [counts](https://morrison-lab.github.io/sds/data.html#def-count) and the observed counts have the same [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). If $x_j$ is a group [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable), the terms with $x_{ij} = 0$ vanish from both sides, and the terms with $x_{ij} = 1$ are exactly the group’s observations.
 
 > **NOTE:**
 >
@@ -1189,7 +1199,9 @@ irr <- exp(coef(glm1))
 
 > **NOTE:**
 >
-> **Example 6 (Without an intercept, the totals need not match)** [Theorem 3](#thm-pois-fitted-totals) only matches totals for the covariates that are in the model. If we drop the intercept from the model in [Example 5](#exm-pois-fitted-totals) and use only a numeric age-group score $x_i \in \mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}$ as the covariate, the $j = 0$ equation no longer applies:
+> **Example 6 (Without an intercept, the totals need not match)**
+>
+> [Theorem 3](#thm-pois-fitted-totals) only matches totals for the covariates that are in the model. If we drop the intercept from the model in [Example 5](#exm-pois-fitted-totals) and use only a numeric age-group score $x_i\in \mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}$ as the covariate, the $j = 0$ equation no longer applies:
 >
 > Show R code
 >
@@ -1211,52 +1223,56 @@ irr <- exp(coef(glm1))
 > #>    10656    10656
 > ```
 >
-> The fitted counts add up to about 3655, not the 3151 observed claims. The only score equation this model has is the one for the age score, so only the weighted total $\sum_{i=1}^nx_i y_i = 10656$ is reproduced.
+> The fitted counts add up to about 3655, not the 3151 observed claims. The only score equation this model has is the one for the age score, so only the weighted total $\sum_{i=1}^nx_iy_i= 10656$ is reproduced.
 
 ## 4.3 Confidence intervals for regression coefficients and rate ratios
 
-A [Wald 95% confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for a single coefficient $\beta_j$ is:
+A [Wald 95% confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for a single [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is:
 
-$$\beta_j \in \mathopen{}\left[\hat{\beta}_j \pm z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right]\mathclose{}$$
+$$\beta_j \in \mathopen{}\left[\hat{\beta}_j \pm z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right]\mathclose{}
+\tag{22}$$
 
 where $z_{1-\alpha/2} \approx 1.96$ for $\alpha = 0.05$.
 
-Because the log-rate scale is related to the rate scale by exponentiation, we obtain a confidence interval for the rate ratio ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ by exponentiating both endpoints:
+Because the log-rate scale is related to the rate scale by exponentiation, we obtain a confidence interval for the [rate ratio](#def-rate-ratio-patterns) ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ by exponentiating both endpoints:
 
 $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
   \mathopen{}\left[
     {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j - z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right\}\mathclose{}},\;
     {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j + z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right\}\mathclose{}}
-  \right]\mathclose{}$$
+  \right]\mathclose{}
+\tag{23}$$
 
 > **NOTE:**
 >
 > **Theorem 4 (Standard error of a two-group log rate ratio)** Under the conditions of [Theorem 2](#thm-pois-two-group-mle), the standard error of $\hat{\beta}_1$ estimated from the inverse of the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is
 >
 > $${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} = \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
-> \tag{10}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
-> *Proof*. The observed information matrix is the negative Hessian of $\ell$, so by [Equation 8](#eq-pois-two-group-hessian), evaluated at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+> *Proof*. The observed information matrix is the negative Hessian of $\ell$, so by [Equation 14](#eq-pois-two-group-hessian), evaluated at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 >
 > $$\underbrace{{I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{2 \times 2}
 > = \underbrace{\begin{bmatrix}
 > \hat{\mu}_{\cdot 0} + \hat{\mu}_{\cdot 1} & \hat{\mu}_{\cdot 1} \\
 > \hat{\mu}_{\cdot 1} & \hat{\mu}_{\cdot 1}
-> \end{bmatrix}}_{2 \times 2}$$
+> \end{bmatrix}}_{2 \times 2}
+> \tag{25}$$
 >
-> where $\hat{\mu}_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i = k} t_i \hat{\lambda}(k)$ is group $k$’s total fitted count. By [Theorem 2](#thm-pois-two-group-mle), each group’s total fitted count equals its observed count:
+> where $\hat{\mu}_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i= k} t_i\hat{{\lambda}}(k)$ is group $k$’s total fitted count. By [Theorem 2](#thm-pois-two-group-mle), each group’s total fitted count equals its observed count:
 >
 > $$\begin{aligned}
 > \hat{\mu}_{\cdot k}
-> &= \hat{\lambda}(k) \sum_{i: x_i = k} t_i
+> &= \hat{{\lambda}}(k) \sum_{i: x_i= k} t_i
 > && \text{(factor out the common rate)} \\
 > &= \frac{D_k}{T_k} \cdot T_k
 > && \text{(fitted rate equals crude rate; definition of } T_k \text{)} \\
 > &= D_k
 > && \text{(cancel } T_k \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{26}$$
 >
 > so
 >
@@ -1264,7 +1280,8 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > = \underbrace{\begin{bmatrix}
 > D_0 + D_1 & D_1 \\
 > D_1 & D_1
-> \end{bmatrix}}_{2 \times 2}$$
+> \end{bmatrix}}_{2 \times 2}
+> \tag{27}$$
 >
 > Its determinant is
 >
@@ -1276,7 +1293,8 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > && \text{(distribute)} \\
 > &= D_0 D_1
 > && \text{(cancel)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{28}$$
 >
 > and the $2 \times 2$ inverse formula ${\mathopen{}\left(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\right)\mathclose{}}^{-1}
 > = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$ gives
@@ -1286,7 +1304,8 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \underbrace{\begin{bmatrix}
 > D_1 & -D_1 \\
 > -D_1 & D_0 + D_1
-> \end{bmatrix}}_{2 \times 2}$$
+> \end{bmatrix}}_{2 \times 2}
+> \tag{29}$$
 >
 > The estimated variance of $\hat{\beta}_1$ is the lower-right entry:
 >
@@ -1298,13 +1317,16 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > && \text{(distribute the division over the sum in the numerator)} \\
 > &= \frac{1}{D_1} + \frac{1}{D_0}
 > && \text{(cancel)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{30}$$
 >
-> Taking the square root gives [Equation 10](#eq-pois-two-group-se).
+> Taking the square root gives [Equation 24](#eq-pois-two-group-se).
 
 > **NOTE:**
 >
-> **Example 7 (Confidence interval for a two-cohort rate ratio)** In [Example 4](#exm-pois-two-group-mle), $D_0 = 12$, $D_1 = 15$, and $\hat{\beta}_1 = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$. By [Theorem 4](#thm-pois-two-group-se):
+> **Example 7 (Confidence interval for a two-cohort rate ratio)**
+>
+> In [Example 4](#exm-pois-two-group-mle), $D_0 = 12$, $D_1 = 15$, and $\hat{\beta}_1 = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$. By [Theorem 4](#thm-pois-two-group-se):
 >
 > $$\begin{aligned}
 > {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}
@@ -1316,7 +1338,8 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > && \text{(add)} \\
 > &\approx 0.387
 > && \text{(square root)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{31}$$
 >
 > The Wald 95% confidence interval for $\beta_1$ is then
 >
@@ -1328,7 +1351,8 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > && \text{(multiply)} \\
 > &= \mathopen{}\left[-0.066, 1.452\right]\mathclose{}
 > && \text{(add and subtract)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{32}$$
 >
 > and exponentiating both endpoints gives a 95% confidence interval for the rate ratio of $\mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-0.066\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{1.452\right\}\mathclose{}}\right]\mathclose{} \approx \mathopen{}\left[0.94, 4.27\right]\mathclose{}$. The point estimate doubles the rate, but with only 27 events in total the interval still includes 1.
 >
@@ -1344,9 +1368,10 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 
 ### 4.3.1 Hypothesis tests for regression coefficients
 
-To test $H_0: \beta_j = \beta_{j,0}$ against a one- or [two-sided alternative](https://morrison-lab.github.io/sds/inference.html#def-two-sided-alternative), compute the [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z$-statistic:
+To [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) $H_0: \beta_j = \beta_{j,0}$ against a one- or [two-sided alternative](https://morrison-lab.github.io/sds/inference.html#def-two-sided-alternative), compute the [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z$-statistic:
 
-$$z = \frac{\hat{\beta}_j - \beta_{j,0}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}$$
+$$z = \frac{\hat{\beta}_j - \beta_{j,0}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
+\tag{33}$$
 
 and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The most common [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is $H_0: \beta_j = 0$, i.e., that covariate $j$ has no association with the outcome rate.
 
@@ -1370,7 +1395,8 @@ and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard G
 
 To compare a smaller model $M_0$ (with $p_0$ parameters) to a larger model $M_1$ (with $p_1 > p_0$ parameters), use the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic):
 
-$$G^2 = 2\mathopen{}\left[\hat{\ell}_1 - \hat{\ell}_0\right]\mathclose{}$$
+$$G^2 = 2\mathopen{}\left[\hat{\ell}_1 - \hat{\ell}_0\right]\mathclose{}
+\tag{34}$$
 
 where $\hat{\ell}_1$ and $\hat{\ell}_0$ are the maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $M_1$ and $M_0$ respectively.
 
@@ -1600,7 +1626,7 @@ $$\begin{aligned}
 > **Exercise 5 (A rate ratio that depends on age)** Dobson and Barnett model the coronary death [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}(s, a)$ with a [quadratic function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) of age and an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) between smoking and age [\[1, Ch. 9\]](#ref-dobson4e):
 >
 > $${\operatorname{log}\mathopen{}\left\{{\lambda}(s, a)\right\}\mathclose{}} = \beta_0 + \beta_S s + \beta_A a + \beta_Q a^2 + \beta_I s a
-> \tag{11}$$
+> \tag{35}$$
 >
 > Here $s = 1$ for smokers and $s = 0$ for non-smokers, and $a = 1, \dots, 5$ numbers the age groups from youngest to oldest.
 >
@@ -1619,13 +1645,13 @@ $$\begin{aligned}
 > \\ &= {\operatorname{exp}\mathopen{}\left\{\beta_S + \beta_I a\right\}\mathclose{}}
 > \\ &\quad \text{(cancel the shared terms)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{36}$$
 >
 > Each step up in age group multiplies the [rate ratio](#def-rate-ratio-patterns) by ${\operatorname{exp}\mathopen{}\left\{\beta_I\right\}\mathclose{}}$. If $\beta_I = 0$, the rate ratio is the same at every age.
 
 > **NOTE:**
 >
-> **Example 12 (The rate ratio for smoking falls with age)** We fit the model in [Equation 11](#eq-doctors-interaction):
+> **Example 12 (The rate ratio for smoking falls with age)** We fit the model in [Equation 35](#eq-doctors-interaction):
 >
 > Show R code
 >
@@ -1661,7 +1687,7 @@ $$\begin{aligned}
 >   doctors$rate[doctors$smoking == "non-smoker"]
 > ```
 >
-> The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_{I} = -0.308$ is negative (p = 0.002). By [Equation 12](#eq-sol-doctors-rr-by-age), each step up in age group multiplies the [rate ratio](#def-rate-ratio-patterns) by ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{I}\right\}\mathclose{}} \approx 0.74$. [Figure 7](#fig-doctors-rr-by-age) shows it falling from 3.1 in the youngest group to 0.9 in the oldest. The single rate ratio in [Example 11](#exm-doctors-offset) hides this pattern.
+> The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_{I} = -0.308$ is negative (p = 0.002). By [Equation 36](#eq-sol-doctors-rr-by-age), each step up in age group multiplies the [rate ratio](#def-rate-ratio-patterns) by ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{I}\right\}\mathclose{}} \approx 0.74$. [Figure 7](#fig-doctors-rr-by-age) shows it falling from 3.1 in the youngest group to 0.9 in the oldest. The single rate ratio in [Example 11](#exm-doctors-offset) hides this pattern.
 >
 > > **NOTE:**
 > >
@@ -1679,9 +1705,9 @@ $$\begin{aligned}
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7.](count-regression_files/figure-html/unnamed-chunk-21-1.png)](count-regression_files/figure-html/unnamed-chunk-21-1.png "Figure 7: Rate ratio for smokers against non-smokers by age: fitted by the model in Equation 11, with 95% confidence intervals, and observed in Table 7")
+> > [![Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7.](count-regression_files/figure-html/unnamed-chunk-21-1.png)](count-regression_files/figure-html/unnamed-chunk-21-1.png "Figure 7: Rate ratio for smokers against non-smokers by age: fitted by the model in Equation 35, with 95% confidence intervals, and observed in Table 7")
 > >
-> > Figure 7: [Rate ratio](#def-rate-ratio-patterns) for smokers against non-smokers by age: [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the model in [Equation 11](#eq-doctors-interaction), with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), and observed in [Table 7](#tbl-doctors-rates)
+> > Figure 7: [Rate ratio](#def-rate-ratio-patterns) for smokers against non-smokers by age: [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the model in [Equation 35](#eq-doctors-interaction), with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), and observed in [Table 7](#tbl-doctors-rates)
 
 > **NOTE:**
 >
@@ -1724,9 +1750,9 @@ $$\begin{aligned}
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{-(\mu_0 + \mu_1)\right\}\mathclose{}} \mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}^m}{{{m}!}}
 > \\ &\quad \text{(binomial theorem)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{37}$$
 >
-> Then we divide the [joint probability](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf) of the two counts by [Equation 13](#eq-sol-pois-total):
+> Then we divide the [joint probability](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf) of the two counts by [Equation 37](#eq-sol-pois-total):
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(D_1 = d \mid D_0 + D_1 = m\right)\mathclose{}}}
@@ -1747,9 +1773,9 @@ $$\begin{aligned}
 > \\ &= \frac{{{m}!}}{{{d}!} \, {{(m-d)}!}} \mathopen{}\left(\frac{\mu_1}{\mu_0 + \mu_1}\right)\mathclose{}^{d} \mathopen{}\left(\frac{\mu_0}{\mu_0 + \mu_1}\right)\mathclose{}^{m-d}
 > \\ &\quad \text{(split the power } m = d + (m - d) \text{)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{38}$$
 >
-> The probabilities in [Equation 14](#eq-sol-pois-conditional) are those of a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials. Its success probability is
+> The probabilities in [Equation 38](#eq-sol-pois-conditional) are those of a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials. Its success probability is
 >
 > $$\begin{aligned}
 > \pi
@@ -1759,7 +1785,7 @@ $$\begin{aligned}
 > \\ &= \frac{\text{ϙ}_{{\lambda}}T_1}{T_0 + \text{ϙ}_{{\lambda}}T_1}
 > \\ &\quad \text{(divide top and bottom by } {\lambda}_0 \text{, with } \text{ϙ}_{{\lambda}}\stackrel{\text{def}}{=}{\lambda}_1 / {\lambda}_0 \text{)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{39}$$
 
 > **NOTE:**
 >
@@ -1770,7 +1796,7 @@ $$\begin{aligned}
 > $$D_1 \mid(D_0 + D_1 = m) \sim \operatorname{Bin}(m, \pi),
 > \qquad
 > \pi= \frac{\text{ϙ}_{{\lambda}}T_1}{T_0 + \text{ϙ}_{{\lambda}}T_1}
-> \tag{16}$$
+> \tag{40}$$
 
 > **NOTE:**
 >
@@ -1787,7 +1813,7 @@ $$\begin{aligned}
 > Let $d_0$ and $d_1$ be the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $D_0$ and $D_1$ in [Theorem 5](#thm-pois-conditional-binomial), and let $m$ be their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $d_0 + d_1$. Let $q(d)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $d$ successes in a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials and success probability $T_1 / (T_0 + T_1)$. The **exact test for two rates** is the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $\text{ϙ}_{{\lambda}}= 1$ with this [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) $p$, the sum of the probabilities of all counts that are no more probable than $d_1$ [\[10\]](#ref-wikipedia_binomial_test):
 >
 > $$p \stackrel{\text{def}}{=}\sum_{d \in \mathopen{}\left\{0, \ldots, m\right\}\mathclose{} \,:\, q(d) \le q(d_1)} q(d)
-> \tag{17}$$
+> \tag{41}$$
 
 > **NOTE:**
 >
@@ -1838,7 +1864,7 @@ $$\begin{aligned}
 > >
 > > Figure 8: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each number of smokers’ deaths, if both groups have the same [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate)
 >
-> The same [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) gives a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the rate ratio. The [`poisson.test()`](https://rdrr.io/r/stats/poisson.test.html) function finds the Clopper-Pearson [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for $\pi$, which keeps every value that neither of two one-sided tests at the 2.5% level rejects, and solves [Equation 16](#eq-thm-pois-conditional-binomial) for $\text{ϙ}_{{\lambda}}$ at both ends. We compare it with the [Wald interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci):
+> The same [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) gives a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the rate ratio. The [`poisson.test()`](https://rdrr.io/r/stats/poisson.test.html) function finds the Clopper-Pearson [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for $\pi$, which keeps every value that neither of two one-sided tests at the 2.5% level rejects, and solves [Equation 40](#eq-thm-pois-conditional-binomial) for $\text{ϙ}_{{\lambda}}$ at both ends. We compare it with the [Wald interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci):
 >
 > Show R code
 >
@@ -1911,11 +1937,11 @@ $$\begin{aligned}
 
 ## 6.1 Residuals
 
-#### Observation residuals
+### 6.1.1 Observation residuals
 
 $$e_i \stackrel{\text{def}}{=}y_i - \hat{y}_i$$
 
-#### Pearson residuals
+### 6.1.2 Pearson residuals
 
 > **NOTE:**
 >
@@ -1924,19 +1950,19 @@ $$e_i \stackrel{\text{def}}{=}y_i - \hat{y}_i$$
 > The **Pearson residual** $r_i$ of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [Poisson regression model](#def-poisson-reg) is the general [Pearson residual](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) $r_i$ with the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu_i$:
 >
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i}}
-> \tag{18}$$
+> \tag{42}$$
 >
 > where $\hat{\mu}_i$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which this page also calls $\hat{y}_i$ [\[11, Sec. 8.3.2\]](#ref-dunn2018generalized).
 
 > **NOTE:**
 >
-> *Remark 7* (The Pearson residual does not account for leverage). The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) in [Equation 18](#eq-pois-pearson-residual) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_i$, not of the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_i - \hat{\mu}_i$. The residual varies less than the outcome, because fitting the model pulls $\hat{\mu}_i$ toward $y_i$. That pull is stronger for [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with a higher [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm). [Standardized Pearson residuals](../chapters/multiple-logistic-regression.llms.md#def-standardized-pearson-residual) correct for it.
+> *Remark 7* (The Pearson residual does not account for leverage). The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) in [Equation 42](#eq-pois-pearson-residual) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_i$, not of the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_i - \hat{\mu}_i$. The residual varies less than the outcome, because fitting the model pulls $\hat{\mu}_i$ toward $y_i$. That pull is stronger for [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with a higher [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm). [Standardized Pearson residuals](../chapters/multiple-logistic-regression.llms.md#def-standardized-pearson-residual) correct for it.
 
-#### Standardized Pearson residuals
+### 6.1.3 Standardized Pearson residuals
 
 $$r_{p,i} \stackrel{\text{def}}{=}\frac{r_i}{\sqrt{1-h_{i}}}$$ where $h_{i}$ is the [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) of observation $i$: the $i$-th diagonal element of the weighted [hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix). The leverage definition in the logistic regression chapter is stated for a logistic model, so it uses binomial weights; for Poisson regression the corresponding weight is $\hat{\mu}_i$. The leverage definition also indexes covariate patterns, which here we take to be the individual observations.
 
-#### Deviance residuals
+### 6.1.4 Deviance residuals
 
 $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 \sqrt{2\mathopen{}\left[\ell_{\text{full}}(y_i) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; y_i)\right]\mathclose{}}$$
@@ -1959,7 +1985,7 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 >
 > $$d_i = \operatorname{sign}(y_i - \hat{y}_i)
 > \sqrt{2\mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{y}_i}\right\}\mathclose{}} - (y_i - \hat{y}_i)\right]\mathclose{}}
-> \tag{19}$$
+> \tag{43}$$
 >
 > where $y_i {\operatorname{log}\mathopen{}\left\{y_i / \hat{y}_i\right\}\mathclose{}}$ is taken to be $0$ when $y_i = 0$.
 
@@ -2005,7 +2031,7 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > Substituting either case into the deviance residual definition $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > \sqrt{2\mathopen{}\left[\ell_{\text{full}}(y_i) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; y_i)\right]\mathclose{}}$$
 >
-> gives [Equation 19](#eq-pois-deviance-residual).
+> gives [Equation 43](#eq-pois-deviance-residual).
 
 > **NOTE:**
 >
@@ -2020,7 +2046,7 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &\approx 1.581
 > && \text{(evaluate)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{44}$$
 >
 > and by [Theorem 6](#thm-pois-deviance-residual) its deviance residual is
 >
@@ -2143,16 +2169,16 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > \\ &= 2 \sum_{i=1}^{n} y_i{\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{\mu}_i}\right\}\mathclose{}}
 > \\ &\quad \text{(the difference is 0)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{45}$$
 >
-> The third step uses [Equation 19](#eq-pois-deviance-residual). The step before the last uses [Equation 9](#eq-pois-fitted-totals) for the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+> The third step uses [Equation 43](#eq-pois-deviance-residual). The step before the last uses [Equation 18](#eq-pois-fitted-totals) for the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 
 > **NOTE:**
 >
 > **Theorem 7 (The deviance of a Poisson regression model depends only on the observed and fitted counts)** If a [Poisson regression model](#def-poisson-reg) has an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), then its [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) is twice a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) of the observed [count](https://morrison-lab.github.io/sds/data.html#def-count) times the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the observed count to the [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) one:
 >
 > $$D = 2 \sum_{i=1}^{n} y_i{\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{\mu}_i}\right\}\mathclose{}}
-> \tag{22}$$
+> \tag{46}$$
 >
 > An observation with $y_i= 0$ adds 0 to the sum.
 
@@ -2280,7 +2306,7 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > Consider a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model for the expected number of events $\mu_i$:
 >
 > $${\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \beta_0 + \beta_1 x_i,
-> \tag{23}$$
+> \tag{47}$$
 >
 > where $x_i$ is a [binary indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) ($x_i = 0$ or $x_i = 1$).
 >
@@ -2304,9 +2330,9 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot ({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}})^{x_i}
 > && \text{(the exponential of a product is a power)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{48}$$
 >
-> Write $\mu_0$ and $\mu_1$ for the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) when $x_i = 0$ and when $x_i = 1$. Substituting each value into [Equation 24](#eq-prac-glm-interp-mean) gives:
+> Write $\mu_0$ and $\mu_1$ for the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) when $x_i = 0$ and when $x_i = 1$. Substituting each value into [Equation 48](#eq-prac-glm-interp-mean) gives:
 >
 > $$\begin{aligned}
 > \mu_0
@@ -2323,21 +2349,21 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
 > && \text{(the product of exponentials is the exponential of a sum)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{49}$$
 
 > **NOTE:**
 >
-> **Exercise 9 (Interpreting the exponentiated intercept of a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 23](#eq-prac-glm-interp-model) from [Exercise 8](#exr-prac-glm-interp).
+> **Exercise 9 (Interpreting the exponentiated intercept of a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 47](#eq-prac-glm-interp-model) from [Exercise 8](#exr-prac-glm-interp).
 >
 > Interpret ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Solution*. By [Equation 25](#eq-prac-glm-interp-means), ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) $\mu_0$ when $x_i = 0$. So ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the expected number of events in the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level).
+> *Solution*. By [Equation 49](#eq-prac-glm-interp-means), ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) $\mu_0$ when $x_i = 0$. So ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the expected number of events in the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level).
 
 > **NOTE:**
 >
-> **Exercise 10 (Interpreting the exponentiated slope of a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 23](#eq-prac-glm-interp-model) from [Exercise 8](#exr-prac-glm-interp).
+> **Exercise 10 (Interpreting the exponentiated slope of a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 47](#eq-prac-glm-interp-model) from [Exercise 8](#exr-prac-glm-interp).
 >
 > Interpret ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$.
 
@@ -2356,7 +2382,7 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
 > && \text{(cancel the common factor } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{50}$$
 >
 > So ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the **[rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio)** (or count ratio): the multiplicative factor by which the expected count changes when $x_i$ increases from 0 to 1.
 >
@@ -2364,13 +2390,13 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 
 > **NOTE:**
 >
-> **Exercise 11 (Estimated mean counts from a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 23](#eq-prac-glm-interp-model) from [Exercise 8](#exr-prac-glm-interp). Suppose the estimated coefficients are $\hat{\beta}_{0} = 1.2$ and $\hat{\beta}_{1} = 0.5$.
+> **Exercise 11 (Estimated mean counts from a Poisson regression)** Use the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) log-linear model of [Equation 47](#eq-prac-glm-interp-model) from [Exercise 8](#exr-prac-glm-interp). Suppose the estimated coefficients are $\hat{\beta}_{0} = 1.2$ and $\hat{\beta}_{1} = 0.5$.
 >
 > Compute the estimated mean event count at each value of the binary indicator $x_i$.
 
 > **NOTE:**
 >
-> *Solution*. Substitute the estimated coefficients into [Equation 25](#eq-prac-glm-interp-means):
+> *Solution*. Substitute the estimated coefficients into [Equation 49](#eq-prac-glm-interp-means):
 >
 > $$\begin{aligned}
 > \hat{\mu}_0
@@ -2396,7 +2422,7 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &\approx 5.47
 > && \text{(evaluate the exponential)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{51}$$
 >
 > The estimated rate ratio is ${\operatorname{exp}\mathopen{}\left\{0.5\right\}\mathclose{}} \approx 1.65$, meaning the group with $x_i = 1$ has about 65% more events on average.
 
@@ -2425,7 +2451,7 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &= {\sum_{i=1}^{n} \mathopen{}\left(y_i (\beta_0 + \beta_1 x_i) - {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}\right)\mathclose{}} - {\sum_{i=1}^{n} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}}
 > && \text{(substitute the model for } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{ and } \mu_i \text{)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{52}$$
 >
 > The last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) does not depend on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), so it drops out of the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative).
 
@@ -2450,9 +2476,9 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &= \mu_i x_{ij}
 > && \text{(the exponential is } \mu_i \text{)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{53}$$
 >
-> Apply the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) to the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) with [Equation 29](#eq-prac-glm-score-dmean):
+> Apply the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) to the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) with [Equation 53](#eq-prac-glm-score-dmean):
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \beta_j}\ell
@@ -2465,9 +2491,9 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &= \sum_{i=1}^{n} (y_i - \mu_i) x_{ij}
 > && \text{(distribute } \mu_i \text{ over the parenthesis)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{54}$$
 >
-> Setting [Equation 30](#eq-prac-glm-score-derivative) to zero for $j = 0$ and $j = 1$ gives the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
+> Setting [Equation 54](#eq-prac-glm-score-derivative) to zero for $j = 0$ and $j = 1$ gives the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \beta_0}\ell
@@ -2486,11 +2512,11 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > &= \sum_{i=1}^{n} x_i (y_i - \mu_i)
 > && \text{(set the score to zero)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{55}$$
 
 > **NOTE:**
 >
-> **Exercise 14 (Interpreting the Poisson regression score equations)** Consider the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) of [Equation 31](#eq-prac-glm-score-equations) from [Exercise 13](#exr-prac-glm-score-equations).
+> **Exercise 14 (Interpreting the Poisson regression score equations)** Consider the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) of [Equation 55](#eq-prac-glm-score-equations) from [Exercise 13](#exr-prac-glm-score-equations).
 >
 > State the condition that the score equations imply on the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}_i$.
 
@@ -2505,7 +2531,7 @@ $$d_i \stackrel{\text{def}}{=}\operatorname{sign}(y_i - \hat{y}_i)
 > More generally, these [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) say that the **[residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted)** $(y_i - \hat{\mu}_i)$ are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors) to each predictor column: for each predictor $j$, the residual vector $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}})$ satisfies
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}) = 0,
-> \tag{32}$$
+> \tag{56}$$
 >
 > where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \stackrel{\text{def}}{=}{(x_{1j}, \ldots, x_{nj})}^{\top} \in \mathbb{R}^n$ is the column of $j$-th predictor values across observations. This system of equations is the GLM analogue of the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
 
