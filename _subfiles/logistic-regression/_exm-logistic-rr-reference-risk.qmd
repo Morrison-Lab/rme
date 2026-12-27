@@ -10,9 +10,9 @@ rr_from_or <- function(or, risk_ref) {
 or_exm <- 3
 ```
 
-Suppose that an exposure has an [odds ratio](binary-outcome-associations.qmd#def-OR) of `r or_exm` at every age.
+Suppose that an exposure has an [odds ratio](#def-OR) of `r or_exm` at every age.
 In @fig-logistic-rr-reference-risk,
-its [risk ratio](binary-outcome-associations.qmd#def-RR) is `r round(rr_from_or(or_exm, 0.01), 2)` where the reference [risk](binary-outcome-associations.qmd#def-risk-epi) is 1%,
+its [risk ratio](#def-RR) is `r round(rr_from_or(or_exm, 0.01), 2)` where the reference [risk](#def-risk-epi) is 1%,
 `r round(rr_from_or(or_exm, 0.1), 2)` where it is 10%,
 and `r round(rr_from_or(or_exm, 0.5), 2)` where it is 50%.
 
@@ -44,8 +44,8 @@ ggplot(rr_grid) +
   theme_bw(base_size = 14)
 ```
 
-[Risk ratio](binary-outcome-associations.qmd#def-RR) by the [risk](binary-outcome-associations.qmd#def-risk-epi) at the reference pattern,
-one curve for each [odds ratio](binary-outcome-associations.qmd#def-OR).
+[Risk ratio](#def-RR) by the [risk](#def-risk-epi) at the reference pattern,
+one curve for each [odds ratio](#def-OR).
 Each curve starts at the odds ratio and ends at 1.
 
 :::
