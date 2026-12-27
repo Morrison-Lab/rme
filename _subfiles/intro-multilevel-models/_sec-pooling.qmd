@@ -1,4 +1,4 @@
-A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](Intro-to-GLMs.qmd#def-regression-model)
+A [multilevel model](@sds:def-hierarchical-model) is a [regression model](#def-regression-model)
 whose coefficients are allowed to vary by group,
 with the group-level coefficients themselves given a model
 [@gelman2006data, Chapter 12].

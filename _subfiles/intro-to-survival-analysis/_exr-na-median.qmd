@@ -1,5 +1,5 @@
 :::{#exr-na-median}
-Find the NA estimate of [median survival time](intro-to-survival-analysis.qmd#def-median-survival).
+Find the NA estimate of [median survival time](#def-median-survival).
 :::
 
 :::{#sol-na-median .solution}
