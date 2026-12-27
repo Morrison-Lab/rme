@@ -414,7 +414,7 @@ in trial analyses:
    [variance inflation](#sec-pred-sel-vif) is negligible.
 
 2. **De-attenuation** (binary and survival outcomes).
-   In logistic and [Cox models](#def-ph-model),
+   In logistic and [Cox models](#def-ph-model), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
    omitting important predictors attenuates the treatment effect estimate.
    Adjusting for them moves the estimate closer to the true subject-specific effect.
 
