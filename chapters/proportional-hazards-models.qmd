@@ -27,11 +27,23 @@ format:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_sol-review-exp-dist.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_thm-exp-surv.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_exm-exp-surv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exr-exp-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_sol-exp-hazard.qmd >}}
 
 {{< slidebreak >}}
 
