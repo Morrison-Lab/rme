@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 11:37:42 (UTC)
+Last modified: 2026-12-27: 12:40:14 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1059,9 +1059,9 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 >   labs(x = "Age (years)", y = "Cholesterol (mg/dL)")
 > ```
 >
-> [![Scatter plot of cholesterol against age, from 39 to 59 years, with a LOESS curve. Most cholesterol values are between 120 and 350 mg/dL at every age. The curve is nearly level: it rises from about 221 at age 39 to about 233 near age 52.](generalized-additive-models_files/figure-html/unnamed-chunk-8-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-8-1.png "Figure 4: Cholesterol against age in the WCGS data, with a LOESS curve that uses the nearest half of the data at each age, and its 95% confidence band")
+> [![Scatter plot of cholesterol against age, from 39 to 59 years, with a LOESS curve. Most cholesterol values are between 120 and 350 mg/dL at every age. The curve is nearly level: it rises from about 221 at age 39 to about 233 near age 52.](generalized-additive-models_files/figure-html/unnamed-chunk-8-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-8-1.png "Figure 4: Cholesterol against age in the WCGS data, with a LOESS curve that uses the nearest half of the data at each age, and its 95% confidence band.")
 >
-> Figure 4: Cholesterol against age in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with a LOESS curve that uses the nearest half of the data at each age, and its 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+> Figure 4: Cholesterol against age in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with a LOESS curve that uses the nearest half of the data at each age, and its 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 For most modeling work in this chapter we’ll prefer the smoothing-spline approach via [`mgcv::s()`](https://rdrr.io/pkg/mgcv/man/s.html), which produces a global fit with full inferential machinery. LOESS is best thought of as a **diagnostic smoother** — an unobtrusive way to overlay the local mean of a scatterplot to check whether a parametric fit is missing nonlinearity.
 
@@ -1243,7 +1243,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.02 1.03  total = 4.05 
+  #> 1.00 1.01  total = 4.01 
   #> 
   #> REML score: 16231.9
   ```
@@ -1456,9 +1456,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000404069,-1.352e-05]
+#> Gradient range [-0.000358419,-2.1343e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -1533,9 +1533,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>               Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
-#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
+#>              Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
+#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -1546,9 +1546,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq    p-value
-#> s(age) 1.00156 1.00312 36.3980 0.00000000
-#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
+#>            edf  Ref.df  Chi.sq   p-value
+#> s(age) 1.00107 1.00214 36.4005 0.0000000
+#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
 ```
 
 Each column reports:
@@ -1708,10 +1708,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 5.8e-07 ***
+#> s(age)  1.00   1.00  26.55 1.1e-06 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -1754,9 +1754,9 @@ m_gam2 <- gam(
 > plot(m_gam, pages = 1, scheme = 1, seWithMean = TRUE)
 > ```
 >
-> [![Four plots of partial effects with shaded bands. The smooths of age, BMI, and systolic blood pressure are straight, rising lines, and the band for BMI includes zero throughout. The smooth of cholesterol rises from about -1.6 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png "Figure 9: Estimated smooths in the GAM for heart disease, drawn with plot()")
+> [![Four plots of partial effects with shaded bands. The smooths of age, BMI, and systolic blood pressure are straight, rising lines, and the band for BMI includes zero throughout. The smooth of cholesterol rises from about -1.6 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png "Figure 9: Estimated smooths in the GAM for heart disease, drawn with plot().")
 >
-> Figure 9: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
+> Figure 9: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`plot()`](https://rdrr.io/r/graphics/plot.default.html).
 
 [Figure 9](#fig-gam-partial-effects) has one panel per smooth. Each panel shows the partial effect on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds) with a 2-SE band. Each smooth is centered to have mean zero. By default, the band shows only the uncertainty about the centered smooth. `seWithMean = TRUE` adds the uncertainty about the overall mean, which brings the coverage of the band closer to 95% ([`mgcv` manual, `plot.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
@@ -1770,9 +1770,9 @@ For a cleaner ggplot rendering, use [`gratia::draw()`](https://gavinsimpson.gith
 > gratia::draw(m_gam)
 > ```
 >
-> [![Four plots of partial effects with shaded bands, each on its own vertical scale. The smooths of age, BMI, and systolic blood pressure are straight, rising lines. The smooth of cholesterol also rises, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-20-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-20-1.png "Figure 10: Estimated smooths in the GAM for heart disease, drawn with gratia::draw()")
+> [![Four plots of partial effects with shaded bands, each on its own vertical scale. The smooths of age, BMI, and systolic blood pressure are straight, rising lines. The smooth of cholesterol also rises, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-20-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-20-1.png "Figure 10: Estimated smooths in the GAM for heart disease, drawn with gratia::draw().")
 >
-> Figure 10: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html)
+> Figure 10: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html).
 
 ## Translating to the response scale
 
@@ -1923,9 +1923,9 @@ The ANOVA p-values suggest degree 3 or 4 is adequate.
 >   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 > ```
 >
-> [![Scatter plot of wage against age, from 18 to 80 years, with the degree-4 polynomial curve. The curve rises from about 52 thousand dollars at age 18 to about 120 thousand near age 50, then falls to about 82 thousand at age 80. The band is narrow in middle age and widest at age 80.](generalized-additive-models_files/figure-html/lab-poly-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-poly-plot-r-1.png "Figure 12: Degree-4 polynomial regression of wage on age, with a band of two standard errors on each side")
+> [![Scatter plot of wage against age, from 18 to 80 years, with the degree-4 polynomial curve. The curve rises from about 52 thousand dollars at age 18 to about 120 thousand near age 50, then falls to about 82 thousand at age 80. The band is narrow in middle age and widest at age 80.](generalized-additive-models_files/figure-html/lab-poly-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-poly-plot-r-1.png "Figure 12: Degree-4 polynomial regression of wage on age, with a band of two standard errors on each side.")
 >
-> Figure 12: Degree-4 [polynomial regression](#def-polynomial-regression) of wage on age, with a band of two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side
+> Figure 12: Degree-4 [polynomial regression](#def-polynomial-regression) of wage on age, with a band of two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
 
 ## Python
 
@@ -2805,9 +2805,9 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > >   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 > > ```
 > >
-> > [![Scatter plot of wage against age, from 18 to 80 years, with the fitted polynomial curve and its band. The curve rises from about 63 thousand dollars at age 18 to about 120 thousand near age 40, stays near that level until about age 62, and then falls, with a bump near age 78. The band is narrow up to age 60 and much wider after age 70.](generalized-additive-models_files/figure-html/unnamed-chunk-34-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-34-1.png "Figure 18: Polynomial regression of wage on age, with the degree chosen by cross-validation and a 95% confidence band")
+> > [![Scatter plot of wage against age, from 18 to 80 years, with the fitted polynomial curve and its band. The curve rises from about 63 thousand dollars at age 18 to about 120 thousand near age 40, stays near that level until about age 62, and then falls, with a bump near age 78. The band is narrow up to age 60 and much wider after age 70.](generalized-additive-models_files/figure-html/unnamed-chunk-34-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-34-1.png "Figure 18: Polynomial regression of wage on age, with the degree chosen by cross-validation and a 95% confidence band.")
 > >
-> > Figure 18: [Polynomial regression](#def-polynomial-regression) of wage on age, with the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+> > Figure 18: [Polynomial regression](#def-polynomial-regression) of wage on age, with the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
 > ## Python
 >
