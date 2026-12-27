@@ -11,7 +11,7 @@ $$ {#eq-d-logodds-d-x}
 
 ::: proof
 Differentiating the [linear predictor](#def-linear-predictor) $\logodds(\vx) = \vx \cdot \vb$ with respect to the covariate vector $\vx$,
-using [the derivative of a linear combination](@mds:thm-deriv-lincom):
+using [the derivative of a linear combination](@vcods:thm-deriv-lincom):
 
 $$
 \ba
