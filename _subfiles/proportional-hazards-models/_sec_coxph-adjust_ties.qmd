@@ -1,8 +1,10 @@
 The [Cox partial likelihood](#def-ph-partial-lik) assumes that no two subjects fail at the same time.
-Recorded times are rounded to a day, a week or a month, so tied failure times are common.
+Recorded times are rounded to a day, a week, or a month,
+so tied failure times are common.
 With ties, we do not know which of the tied subjects failed first,
 so we do not know which subjects were still [at risk](#def-number-at-risk) at each failure.
-This section covers two approximations and two exact methods.
+[Breslow's method](#def-breslow-ties) and [Efron's method](#def-efron-ties) are approximations,
+and two [exact methods](#sec-exact-ties) use no approximation.
 
 ## Breslow's method for ties
 
@@ -14,7 +16,14 @@ This section covers two approximations and two exact methods.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_rem-breslow-ties-sum.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_exm-breslow-ties.qmd >}}
+
+[Breslow's method](#def-breslow-ties) works best when few failures are tied.
+It is the default in some software, including PROC PHREG in SAS.
 
 ## Efron's method for ties
 
@@ -24,9 +33,9 @@ This section covers two approximations and two exact methods.
 
 {{< include _subfiles/proportional-hazards-models/_exm-efron-ties.qmd >}}
 
-## Exact methods for ties
+## Exact methods for ties {#sec-exact-ties}
 
-Two exact methods answer two different questions [@therneau2026survival, `coxph` help page]:
+The two methods without an approximation answer two different questions [@therneau2026survival]:
 
 - **Exact marginal likelihood:** the failures happened one at a time, in an order that we did not record.
   This method adds up the [partial likelihood](#def-ph-partial-lik) over all possible orders,
@@ -34,7 +43,7 @@ Two exact methods answer two different questions [@therneau2026survival, `coxph`
   It is the `exact` option in SAS, and R's `coxph()` does not offer it.
 - **Exact partial likelihood:** time is truly discrete, so the failures did happen together.
   This method conditions on how many subjects failed at each time,
-  which gives the same likelihood as matched logistic regression.
+  so it has the same form as [conditional logistic regression](#def-conditional-logistic) for matched data.
   It is the `exact` option in R and the `discrete` option in SAS.
 
 ## Compare the methods on the leukemia trial

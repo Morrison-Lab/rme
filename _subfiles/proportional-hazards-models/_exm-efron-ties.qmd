@@ -2,13 +2,13 @@
 #### Efron's method for the same three subjects
 
 For the three tied failures in @exm-breslow-ties,
-[Efron's partial likelihood](#def-efron-ties) removes a third of $\theta_1+\theta_2+\theta_3$ after each failure:
+[Efron's partial likelihood](#def-efron-ties) removes a third of $\factor_1+\factor_2+\factor_3$ after each failure:
 
 ::: smaller
 $$
-\paren{\frac{\theta_1}{\theta_R+\theta_1+\theta_2+\theta_3}}
-\paren{\frac{\theta_2}{\theta_R+2(\theta_1+\theta_2+\theta_3)/3}}
-\paren{\frac{\theta_3}{\theta_R+(\theta_1+\theta_2+\theta_3)/3}}
+\paren{\frac{\factor_1}{\factor_R+\factor_1+\factor_2+\factor_3}}
+\paren{\frac{\factor_2}{\factor_R+2(\factor_1+\factor_2+\factor_3)/3}}
+\paren{\frac{\factor_3}{\factor_R+(\factor_1+\factor_2+\factor_3)/3}}
 $$ {#eq-efron-ties-three}
 :::
 
@@ -22,9 +22,10 @@ efron_totals <- tibble::tibble(
 )
 efron_three <- prod(tied_scores) / prod(efron_totals$total)
 efron_shortfall <- 1 - efron_three / order_average
+efron_totals
 ```
 
-This contribution is `r signif(efron_three, 3)`,
+This product is `r sprintf("%.6f", efron_three)`,
 only `r round(100 * efron_shortfall, 1)`% below the average over the six orders.
 In @fig-efron-ties, its [denominators](@mds:def-denominator) run through the middle of the six orders.
 

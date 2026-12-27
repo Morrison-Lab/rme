@@ -1,8 +1,8 @@
 ::: {#def-efron-ties}
 #### Efron's partial likelihood for tied failures
 
-With $D_i$, $d_i$ and $S_i$ as in [Breslow's partial likelihood](#def-breslow-ties),
-**Efron's partial likelihood** removes an equal share of the tied subjects' total [risk score](#def-risk-score) after each failure:
+With $D_i$, $d_i$, and $S_i$ as in [Breslow's partial likelihood](#def-breslow-ties),
+**Efron's partial likelihood** removes an equal share of the tied subjects' [risk scores](#def-risk-score) from $S_i$ after each failure:
 
 $$
 \Lik^*_{\text{Efron}}(\vb) \eqdef

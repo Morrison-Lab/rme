@@ -6,11 +6,18 @@
 #| code-fold: true
 library(survival)
 data(drug6mp, package = "KMsurv")
-ties_data <- tibble::tibble(
-  weeks = c(drug6mp$t1, drug6mp$t2),
-  relapse = c(rep(1, times = nrow(drug6mp)), drug6mp$relapse),
-  on_6mp = rep(c(0, 1), each = nrow(drug6mp))
+# every child on placebo relapsed
+placebo_data <- tibble::tibble(
+  weeks = drug6mp$t1,
+  relapse = 1,
+  on_6mp = 0
 )
+treated_data <- tibble::tibble(
+  weeks = drug6mp$t2,
+  relapse = drug6mp$relapse,
+  on_6mp = 1
+)
+ties_data <- dplyr::bind_rows(placebo_data, treated_data)
 
 ties_formula <- Surv(weeks, relapse) ~ on_6mp
 ties_options <- c(
@@ -36,12 +43,12 @@ The [estimated](@sds:def-estimate) [log hazard ratio](#def-loghaz) for 6-MP agai
 
 - **[Breslow's method](#def-breslow-ties):** `r sprintf("%.2f", ties_estimates[["Breslow"]])`
 - **[Efron's method](#def-efron-ties):** `r sprintf("%.2f", ties_estimates[["Efron"]])`
-- **Exact partial likelihood:** `r sprintf("%.2f", ties_estimates[["Exact partial"]])`
+- **[Exact partial likelihood](#sec-exact-ties):** `r sprintf("%.2f", ties_estimates[["Exact partial"]])`
 
 @fig-ties-methods shows the function that each method maximizes.
-R's `coxph()` uses Efron's method unless told otherwise,
-because it is more accurate than Breslow's method and takes no longer to compute
-[@therneau2026survival, `coxph` help page].
+R's `coxph()` uses Efron's method unless told otherwise.
+Its help page says that Efron's method is more accurate than Breslow's
+and takes no longer to compute [@therneau2026survival].
 With few ties, the methods give nearly the same answer.
 
 :::: {#fig-ties-methods}
@@ -56,9 +63,11 @@ With few ties, the methods give nearly the same answer.
 #|   against the log hazard ratio from minus 3 to 0.
 #|   Dotted lines mark the maxima:
 #|   Breslow's is closest to 0, then Efron's, then the exact partial likelihood's.
+ties_methods <- names(ties_options)
+log_hr_grid <- seq(-3, 0, by = 0.05)
 ties_curves <- tidyr::expand_grid(
-  method = names(ties_options),
-  log_hr = seq(-3, 0, by = 0.05)
+  method = ties_methods,
+  log_hr = log_hr_grid
 ) |>
   dplyr::mutate(
     loglik = purrr::map2_dbl(
@@ -96,13 +105,7 @@ ggplot2::ggplot(ties_curves) +
     data = ties_maxima,
     linetype = "dotted"
   ) +
-  ggplot2::scale_colour_manual(
-    values = c(
-      "Breslow" = "#D55E00",
-      "Efron" = "#0072B2",
-      "Exact partial" = "#009E73"
-    )
-  ) +
+  ggplot2::scale_colour_manual(values = ties_colours) +
   ggplot2::labs(
     x = "Log hazard ratio (6-MP vs. placebo)",
     y = "Log partial likelihood\n(difference from its maximum)",
