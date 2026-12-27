@@ -24,8 +24,8 @@ c(
 Radon comes from the decay of uranium in soil and rock [@wikipedia_radon],
 and uranium in the soil has strong [spatial autocorrelation](#def-spatial-autocorrelation):
 [Moran's I](#def-morans-i) of the counties' [natural log](@mds:def-natural-log) uranium is `r sprintf("%.2f", morans_i(counties$log_uranium, neighbors))`.
-We add this uranium variable to the [linear regression model](Linear-models-overview.qmd#def-lm-general-form),
-and average the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) over each county.
+We add this uranium variable to the [linear regression model](#def-lm-general-form),
+and average the [residuals](#def-resid-fitted) over each county.
 
 :::{#fig-uranium-pattern}
 
@@ -40,7 +40,7 @@ and average the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) over 
 plot_counties(counties$after_uranium, "Mean\nresidual")
 ```
 
-Mean [residual](linear-model-diagnostics.qmd#def-resid-fitted) in each Minnesota county,
+Mean [residual](#def-resid-fitted) in each Minnesota county,
 after adjusting for the floor of the measurement and the county's uranium.
 
 :::

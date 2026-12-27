@@ -1,9 +1,11 @@
 :::{#exm-pois-fitted-totals-no-intercept}
 #### Without an intercept, the totals need not match
 
+<!-- no-figure: the example compares two pairs of totals, which the R output prints -->
+
 @thm-pois-fitted-totals only matches totals for the covariates that are in the model.
 If we drop the intercept from the model in @exm-pois-fitted-totals
-and use only a numeric age-group score $x_i \in \cb{1, 2, 3, 4}$ as the covariate,
+and use only a numeric age-group score $\predvar_\iobs \in \cb{1, 2, 3, 4}$ as the covariate,
 the $j = 0$ equation no longer applies:
 
 ```{r}
@@ -25,5 +27,5 @@ c(
 The fitted counts add up to about 3655,
 not the 3151 observed claims.
 The only score equation this model has is the one for the age score,
-so only the weighted total $\sumin x_i y_i = 10656$ is reproduced.
+so only the weighted total $\sumin \predvar_\iobs \outvar_\iobs = 10656$ is reproduced.
 :::

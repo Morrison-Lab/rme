@@ -35,11 +35,13 @@ $$
 
 @fig-eoc-lm-interaction plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
 
-Using the plot,
-write the slope with respect to
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-interaction.qmd >}}
+
+Find the [slope](@sds:def-slr-slope) with respect to
 $X$
 for
 `OJ`
 and for
-`VC`.
+`VC`,
+using the plot.
 :::

@@ -1,0 +1,15 @@
+::: {#fig-gam-smooths}
+
+```{r}
+#| code-fold: true
+#| fig-height: 6
+#| fig-alt: "Three plots of partial effects with shaded bands. The smooths of age and BMI are straight, rising lines. The smooth of cholesterol rises from about -1.8 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values."
+plot(m, pages = 1, scheme = 1)
+```
+
+[Estimated](@sds:def-estimate) smooths of age, BMI, and cholesterol in the GAM `m`,
+on the [log-odds scale](#def-logodds).
+Each smooth has mean zero over the [data](@sds:def-data-set),
+and its band extends two [standard errors](@sds:def-SE) to each side.
+
+:::

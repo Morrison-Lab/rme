@@ -11,7 +11,7 @@ for a dispersion parameter $\theta > 0$,
 without assuming a full distribution for $Y$.
 It estimates $\vb$ with the Poisson regression estimate $\evb$,
 and estimates $\theta$ by the
-[Pearson $\chi^2$ statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm)
+[Pearson $\chi^2$ statistic](#def-pearson-chisq-glm)
 divided by its residual degrees of freedom:
 
 $$

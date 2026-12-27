@@ -32,7 +32,7 @@ run_expected <- sum(run$size * run$x)
 run_observed <- run_expected + sum(run$size * run$residual)
 ```
 
-The model `chd_individual` has `r length(coef(chd_individual)) - 1` [predictors](Intro-to-GLMs.qmd#def-predictors)
+The model `chd_individual` has `r length(coef(chd_individual)) - 1` [predictors](#def-predictors)
 and `r nrow(wcgs_complete)` men,
 and no two of them share a [covariate pattern](@sds:def-covariate-pattern).
 @fig-binned-residuals-wcgs sorts the men by [predicted probability](@sds:def-predicted-probability),
@@ -80,7 +80,7 @@ The dashed lines are 2 [standard errors](@sds:def-standard-error) from 0.
 :::
 
 If the model is right,
-each [outcome](Intro-to-GLMs.qmd#def-outcome) has its [probability](@pds:def-probability) as its [expected value](@pds:def-expectation),
+each [outcome](#def-outcome) has its [probability](@pds:def-probability) as its [expected value](@pds:def-expectation),
 so a [binned residual](#def-binned-residual) should be near 0.
 The [standard errors](@sds:def-standard-error) come from @thm-binned-residual-variance,
 with each [predicted probability](@sds:def-predicted-probability) in place of the true one.

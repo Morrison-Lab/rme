@@ -1,7 +1,7 @@
 ::::{#exm-resid-moments-sim}
 #### Mean and variance of the residuals by simulation
 
-We treat the [fitted](@sds:def-fitted-model) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) and $\es$ of the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the true values,
+We treat the [fitted](@sds:def-fitted-model) [coefficients](#def-linear-predictor) and $\es$ of the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the true values,
 simulate 10,000 new sets of birthweights with the same [covariates](@sds:def-covariate),
 and compute the [residuals](#def-resid-fitted) each time:
 

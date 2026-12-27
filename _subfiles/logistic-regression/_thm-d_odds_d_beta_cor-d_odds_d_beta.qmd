@@ -10,7 +10,7 @@ $$ {#eq-d-odds-d-beta-prob}
 :::
 
 ::: proof
-By @thm-d_odds_d_beta and the definition of [odds](binary-outcome-associations.qmd#def-odds) in terms of probability $\pi$:
+By @thm-d_odds_d_beta and the definition of [odds](#def-odds) in terms of probability $\pi$:
 
 $$
 \ba

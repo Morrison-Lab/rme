@@ -42,8 +42,8 @@ library(KMsurv)
 the three risk groups, ALL, AML Low Risk, and AML High Risk.
 -   We will construct the Kaplan-Meier survival curves, compare them,
 and test for differences.
--   We will construct the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) curves and compare them.
--   We will estimate the [hazard functions](intro-to-survival-analysis.qmd#def-hazard), interpret, and compare them.
+-   We will construct the [cumulative hazard](#def-cuhaz) curves and compare them.
+-   We will estimate the [hazard functions](#def-hazard), interpret, and compare them.
 
 ##### Kaplan-Meier survival curves
 
@@ -70,20 +70,9 @@ km_model1 <- survfit(
 )
 ```
 
-```{r}
-#| label: fig-km-bmt
-#| fig-cap: "Disease-Free Survival by Disease Group"
+@fig-km-bmt shows one curve for each group.
 
-library(ggfortify)
-autoplot(
-  km_model1,
-  conf.int = TRUE,
-  ylab = "Pr(disease-free survival)",
-  xlab = "Time since transplant (days)"
-) +
-  theme_bw() +
-  theme(legend.position = "bottom")
-```
+{{< include _subfiles/intro-to-survival-analysis/_fig-km-bmt.qmd >}}
 
 ##### Test for differences among the disease groups
 
@@ -97,24 +86,13 @@ survdiff(surv ~ group, data = bmt)
 
 ##### Cumulative Hazard Curves for Bone-Marrow Transplant (`bmt`) data {#exm-bmt-cuhaz}
 
-The [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) $\cuhaz(t)$ is defined in the [introductory survival chapter](intro-to-survival-analysis.qmd), and the
+The [cumulative hazard](#def-cuhaz) $\cuhaz(t)$ is defined in the [introductory survival chapter](intro-to-survival-analysis.qmd), and the
 Kaplan-Meier (product-limit) estimator $\hat\cuhaz(t) = -\logf{\esurv(t)}$
 is discussed in @sec-nelson-aalen alongside the [Nelson-Aalen estimator](#def-na-cuhaz-est).
 
 {{< slidebreak >}}
 
 
-```{r}
-#| fig-cap: "Disease-Free Cumulative Hazard by Disease Group"
-#| label: fig-cuhaz-bmt
+@fig-cuhaz-bmt-km draws one curve for each group.
 
-autoplot(
-  fun = "cumhaz",
-  km_model1,
-  conf.int = FALSE,
-  ylab = "Cumulative hazard (disease-free survival)",
-  xlab = "Time since transplant (days)"
-) +
-  theme_bw() +
-  theme(legend.position = "bottom")
-```
+{{< include _subfiles/intro-to-survival-analysis/_fig-cuhaz-bmt-km.qmd >}}

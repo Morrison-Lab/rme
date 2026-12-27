@@ -1,6 +1,6 @@
-The [residuals](linear-model-diagnostics.qmd#def-resid-fitted) of the parallel-planes model have different [means](@sds:def-sample-mean) in the two statin groups (@fig-hers-resid-fitted).
+The [residuals](#def-resid-fitted) of the parallel-planes model have different [means](@sds:def-sample-mean) in the two statin groups (@fig-hers-resid-fitted).
 We therefore add statin use ($V$) to the model,
-together with its [interaction](Intro-to-GLMs.qmd#def-interaction) with BMI from @eq-hers-strat-interact:
+together with its [interaction](#def-interaction) with BMI from @eq-hers-strat-interact:
 
 $$
 \condE{\Outvar}{A=a, B=b, V=v}

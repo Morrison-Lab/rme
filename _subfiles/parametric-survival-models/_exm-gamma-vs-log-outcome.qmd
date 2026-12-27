@@ -1,11 +1,11 @@
 ::: {#exm-gamma-vs-log-outcome}
 #### Gamma regression compared with a model for log copper
 
-Another way to analyze a skewed positive [outcome](Intro-to-GLMs.qmd#def-outcome)
-is to fit a linear model to its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
-Exponentiating that model's [fitted values](Linear-models-overview.qmd#def-fitted-value) does not [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean outcome.
-If the logarithm of the outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
-then the result estimates the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median)
+Another way to analyze a skewed positive [outcome](#def-outcome)
+is to fit a linear model to its [logarithm](@mds:def-natural-log).
+Exponentiating that model's [fitted values](#def-fitted-value) does not [estimate](@sds:def-estimate) the mean outcome.
+If the logarithm of the outcome has a [Gaussian distribution](@pds:def-normal),
+then the result estimates the [median](@sds:def-sample-median)
 [@vittinghoff2e, Section 8.2, p. 314].
 
 ```{r}
@@ -30,10 +30,10 @@ copper_compare$log <- exp(
 copper_4 <- round(copper_compare[4, -1], 1)
 ```
 
-In stage 4, the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is `r copper_4$mean`
-and the [sample median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) is `r copper_4$median`.
+In stage 4, the [sample mean](@sds:def-sample-mean) is `r copper_4$mean`
+and the [sample median](@sds:def-sample-median) is `r copper_4$median`.
 [Gamma regression](#def-gamma-regression) fits `r copper_4$gamma`,
-and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper gives `r copper_4$log`.
+and the model for [log](@mds:def-natural-log) copper gives `r copper_4$log`.
 @fig-gamma-vs-log-outcome shows all four stages.
 
 :::: {#fig-gamma-vs-log-outcome}
@@ -80,7 +80,7 @@ ggplot2::ggplot(copper_long) +
 ```
 
 [Gamma regression](#def-gamma-regression) describes the mean of urinary copper,
-and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper does not.
+and the model for [log](@mds:def-natural-log) copper does not.
 
 ::::
 
