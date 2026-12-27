@@ -14,10 +14,10 @@ $$
 &= \Pr(Y = 1 \mid A = a)
 && \text{[definition of observed marginal risk]}
 \\
-&= \int \Pr(Y = 1 \mid Z=z, A = a)\, \red{f_{Z \mid A}(z \mid a)}\, dz
+&= \int_{z \in \rangef{Z}} \Pr(Y = 1 \mid Z=z, A = a)\, \red{f_{Z \mid A}(z \mid a)}\, dz
 && \text{[law of total probability]}
 \\
-&= \int \teal{\pi(a, z)}\, \red{f_{Z \mid A}(z \mid a)}\, dz
+&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{f_{Z \mid A}(z \mid a)}\, dz
 && \text{[definition of conditional risk]}
 \\
 &= \E{\teal{\pi(a, Z)} \mid \red{A = a}}

@@ -23,17 +23,17 @@ Expanding the survival exponent in @eq-ph-breslow-full-lik and swapping the orde
 
 $$
 \ba
-\sum_j \blue{\cuhaz_0(\tilde{T}_j)}\,\red{\hazfactor(\vx_j)}
-&= \sum_j \red{\hazfactor(\vx_j)} \sum_{i:\ t_i \le \tilde{T}_j} \blue{h_{0i}}
+\sumto{j}{n} \blue{\cuhaz_0(\tilde{T}_j)}\,\red{\hazfactor(\vx_j)}
+&= \sumto{j}{n} \red{\hazfactor(\vx_j)} \sum_{i:\ t_i \le \tilde{T}_j} \blue{h_{0i}}
 && \text{(expand } \blue{\cuhaz_0(\tilde{T}_j)} \text{ as point masses)}
 \\
-&= \sum_i \blue{h_{0i}} \sum_{j:\ \tilde{T}_j \ge t_i} \red{\hazfactor(\vx_j)}
+&= \sumto{i}{K} \blue{h_{0i}} \sum_{j:\ \tilde{T}_j \ge t_i} \red{\hazfactor(\vx_j)}
 && \text{(swap the order of summation)}
 \\
-&= \sum_i \blue{h_{0i}} \sum_{j \in R(t_i)} \red{\hazfactor(\vx_j)}
+&= \sumto{i}{K} \blue{h_{0i}} \sum_{j \in R(t_i)} \red{\hazfactor(\vx_j)}
 && \text{(}R(t_i) = \{j : \tilde{T}_j \ge t_i\}\text{)}
 \\
-&= \sum_i \blue{h_{0i}}\,\red{S_i} .
+&= \sumto{i}{K} \blue{h_{0i}}\,\red{S_i} .
 && \text{(definition of } S_i \text{)}
 \ea
 $$
@@ -58,7 +58,7 @@ $$
 \ea
 $$
 
-Factoring $\expf{-\sum_i \blue{h_{0i}}\,\red{S_i}} = \prod_i \expf{-\blue{h_{0i}}\,\red{S_i}}$
+Factoring $\expf{-\sumto{i}{K} \blue{h_{0i}}\,\red{S_i}} = \prodto{i}{K} \expf{-\blue{h_{0i}}\,\red{S_i}}$
 and combining factor-by-factor with the hazard-density product gives @eq-ph-breslow-profile-lik.
 :::
 

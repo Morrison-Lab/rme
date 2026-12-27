@@ -35,9 +35,9 @@ $$
 && \text{(model definition of } \pi \text{)}
 \\ &= \Expf{\expitf{\eta_0 + \b_X x + \b_C C} | X=x}
 && \text{(conditioning on } X = x \text{ fixes } X \text{ at } x \text{)}
-\\ &= \int_c{\expitf{\eta_0 + \b_X x + \b_C c} ~\p(C=c|X=x)~ \partial c}
+\\ &= \int_{c \in \rangef{C}} \expitf{\eta_0 + \b_X x + \b_C c} ~\p(C=c|X=x)~ dc
 && \text{(conditional expectation as an integral over } C \text{'s conditional distribution)}
-\\ &= \int_c{\red{\pi(x,c)}~ \p(C=c|X=x)~ \partial c}
+\\ &= \int_{c \in \rangef{C}} \red{\pi(x,c)}~ \p(C=c|X=x)~ dc
 && \text{(model definition of } \pi \text{, in reverse)}
 \ea
 $$

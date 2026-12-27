@@ -19,16 +19,16 @@ $$
 &= \Pr(Y^a = 1)
 && \text{[definition of causal marginal risk]}
 \\
-&= \int \Pr(Y^a = 1 \mid Z=z)\, \red{f_Z(z)}\, dz
+&= \int_{z \in \rangef{Z}} \Pr(Y^a = 1 \mid Z=z)\, \red{f_Z(z)}\, dz
 && \text{[law of total probability]}
 \\
-&= \int \Pr(Y^a = 1 \mid A=a, Z=z)\, \red{f_Z(z)}\, dz
+&= \int_{z \in \rangef{Z}} \Pr(Y^a = 1 \mid A=a, Z=z)\, \red{f_Z(z)}\, dz
 && \text{[by conditional exchangeability]}
 \\
-&= \int \Pr(Y=1 \mid A=a, Z=z)\, \red{f_Z(z)}\, dz
+&= \int_{z \in \rangef{Z}} \Pr(Y=1 \mid A=a, Z=z)\, \red{f_Z(z)}\, dz
 && \text{[by consistency]}
 \\
-&= \int \teal{\pi(a, z)}\, \red{f_Z(z)}\, dz
+&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{f_Z(z)}\, dz
 && \text{[definition of conditional risk]}
 \\
 &= \E{\teal{\pi(a, Z)}}

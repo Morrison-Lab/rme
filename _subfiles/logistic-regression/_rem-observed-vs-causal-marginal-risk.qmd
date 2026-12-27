@@ -14,12 +14,12 @@ $$
 \text{observed: } \quad \pi(a)
 &= \Pr(Y=1 \mid \red{A=a})
 &&= \E{\teal{\pi(a, Z)} \mid \red{A = a}}
-&&= \int \teal{\pi(a, z)}\, \red{f_{Z \mid A}(z \mid a)}\, dz
+&&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{f_{Z \mid A}(z \mid a)}\, dz
 \\
 \text{causal: } \quad \pi_a
 &= \Pr(\red{Y^a}=1)
 &&= \E{\teal{\pi(a, Z)}}
-&&= \int \teal{\pi(a, z)}\, \red{f_{Z}(z)}\, dz
+&&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{f_{Z}(z)}\, dz
 \ea
 $$
 
