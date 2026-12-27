@@ -3,15 +3,16 @@
 
 <!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
 
-The data set has three observations:
+Suppose that a [data set](@sds:def-data-set) has three [observations](@sds:def-observation):
 
 - $\predvar_1 = -1$ and $\outvar_1 = 1$
 - $\predvar_2 = 0$ and $\outvar_2 = 0$
 - $\predvar_3 = 1$ and $\outvar_3 = 2$
 
-The two basis functions are $b_0(\predvar) = 1$ and $b_1(\predvar) = \predvar$.
-The penalty matrix $\mat{P} = \sbmat{0 & 0 \\ 0 & 1}$ penalizes only the slope.
-The pieces of @thm-penalized-least-squares are
+Use the [basis expansion](#def-basis-expansion) with $b_0(\predvar) = 1$ and $b_1(\predvar) = \predvar$.
+The penalty [matrix](@lads:def-matrix) $\mat{P} = \sbmat{0 & 0 \\ 0 & 1}$ penalizes only the [slope](@mds:def-slope).
+
+These are the two products in @thm-penalized-least-squares:
 
 $$
 \ba

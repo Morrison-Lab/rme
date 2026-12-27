@@ -9,6 +9,7 @@ $$
 + \l \ub{\int_{t=-\infty}^{\infty} \sqf{g''(t)} \, dt}_{\text{penalty on wiggliness}}
 $$ {#eq-smoothing-spline}
 
-The first term rewards close fit to the data; the second term
-penalizes a large [second derivative](@mds:def-second-derivative), i.e. fast changes in slope.
+The first term rewards close fit to the data.
+The second term penalizes a large [second derivative](@mds:def-second-derivative) $g''(t)$,
+which means a fast change in [slope](@mds:def-slope).
 ::::
