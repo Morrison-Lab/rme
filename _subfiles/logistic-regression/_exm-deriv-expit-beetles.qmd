@@ -34,7 +34,8 @@ $$
 = `r round(beetles_slope_mid, 4)`
 $$ {#eq-expit-slope-beetles}
 
-@fig-expit-slope-beetles draws this [slope](@mds:def-slope) as a line that touches the [expit](#def-expit) curve at the fitted log-odds.
+@fig-expit-slope-beetles draws the [tangent line](@mds:def-tangent-line),
+which has this [slope](@mds:def-slope) and touches the [expit](#def-expit) curve at the fitted log-odds.
 
 :::{#fig-expit-slope-beetles}
 
@@ -77,7 +78,7 @@ ggplot2::ggplot(expit_curve) +
   ggplot2::theme_bw()
 ```
 
-The [expit function](#def-expit) (solid curve) and its [slope](@mds:def-slope) (dashed line)
+The [expit function](#def-expit) (solid curve) and its [tangent line](@mds:def-tangent-line) (dashed)
 at the [fitted log-odds](#def-logodds) of death for the middle dose in the beetles [data](@sds:def-data-set) (dot).
 
 :::
