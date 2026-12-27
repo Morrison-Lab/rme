@@ -183,106 +183,37 @@ plot1 <-
 print(plot1)
 ```
 
-Mortality rates of adult flour beetles after five hours' exposure to gaseous carbon disulphide (Bliss 1935).
+Mortality [rates](@mds:def-rate) of adult flour beetles after five hours' [exposure](@pds:def-exposure) to gaseous carbon disulphide [@bliss1935beetles].
 The `dose` column holds the base-10 logarithm of the dose in mg/L,
-and the models use it as is;
-the figures show the dose itself, in mg/L, on a log-spaced axis.
+and the models use this logarithm.
+The figures show the dose itself, in mg/L, on a log-spaced axis.
 
 :::
 
 ## Why don't we use linear regression?
 
-:::{#fig-beetles-plot1}
+In @fig-beetles-plot1, the observed percentages follow an S shape around the straight line.
 
-```{r}
-beetles_long <-
-  beetles |>
-  reframe(
-    .by = everything(),
-    outcome = c(
-      rep(1, times = died),
-      rep(0, times = survived)
-    )
-  )
-
-lm1 <-
-  beetles_long |>
-  lm(
-    formula = outcome ~ dose,
-    data = _
-  )
-
-f_linear <- function(x) predict(lm1, newdata = data.frame(dose = log10(x)))
-
-plot2 <-
-  plot1 +
-  geom_function(fun = f_linear, aes(col = "Straight line")) +
-  labs(colour = "Model", size = "")
-print(plot2)
-```
-
-Mortality rates of adult flour beetles after five hours' exposure to 
-gaseous carbon disulphide (Bliss 1935)
-
-:::
+{{< include _subfiles/Intro-to-GLMs/_fig-beetles-straight-line.qmd >}}
 
 ## Zoom out
 
-:::{#fig-beetles2}
-```{r}
-#| echo: false
-print(plot2 + expand_limits(x = c(40, 100)))
-```
+In @fig-beetles2, the line is below 0% at low doses and above 100% at high doses.
 
-Mortality rates of adult flour beetles after five hours' exposure to 
-gaseous carbon disulphide (Bliss 1935)
-
-::::
+{{< include _subfiles/Intro-to-GLMs/_fig-beetles-zoom-out.qmd >}}
 
 ## log transformation of dose?
 
-:::{#fig-beetles3}
-```{r}
+The two curves in @fig-beetles3 are almost the same.
 
-lm2 <-
-  beetles_long |>
-  lm(formula = outcome ~ log(dose), data = _)
-
-f_linearlog <- function(x) predict(lm2, newdata = data.frame(dose = log10(x)))
-
-plot3 <- plot2 +
-  expand_limits(x = c(40, 100)) +
-  geom_function(fun = f_linearlog, aes(col = "Log-transform dose"))
-
-print(plot3 + expand_limits(x = c(40, 100)))
-```
-
-Mortality rates of adult flour beetles after five hours' exposure to gaseous carbon disulphide (Bliss 1935)
-
-:::
+{{< include _subfiles/Intro-to-GLMs/_fig-beetles-log-dose.qmd >}}
 
 ## Logistic regression
 
-:::{#fig-beetles4b}
+The curve that this section adds in @fig-beetles4b follows the S shape,
+and its band stays between 0% and 100%.
 
-```{r}
-
-glm1 <- beetles |>
-  glm(formula = cbind(died, survived) ~ dose, family = "binomial")
-
-f <- function(x) {
-  glm1 |> 
-    predict(newdata = data.frame(dose = log10(x)), type = "response")
-}
-
-plot4 <- plot3 + geom_function(fun = f, aes(col = "Logistic regression"))
-print(plot4)
-```
-
-Mortality rates of adult flour beetles 
-after five hours' exposure to gaseous carbon disulphide (Bliss 1935)
-
-:::
+{{< include _subfiles/Intro-to-GLMs/_fig-beetles-logistic.qmd >}}
 
 # Structure of regression models
 
