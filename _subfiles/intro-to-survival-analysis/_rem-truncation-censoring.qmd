@@ -1,0 +1,9 @@
+:::{#rem-truncation-censoring}
+#### Truncation leaves people out, and censoring leaves their times incomplete
+
+A person with a [censored](intro-to-survival-analysis.qmd#def-right-censor) event time is in the data:
+we know that the person exists,
+and we know a range that contains the event time.
+A truncated person is not in the data at all,
+and the study has no record of how many such people there are.
+:::

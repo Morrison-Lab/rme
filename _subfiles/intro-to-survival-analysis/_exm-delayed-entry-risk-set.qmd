@@ -1,0 +1,51 @@
+:::{#exm-delayed-entry-risk-set}
+#### Four patients with different entry times
+
+Four patients enter a study at different times since their diagnosis.
+Patients A, C, and D die, and patient B is [censored](intro-to-survival-analysis.qmd#def-right-censor):
+
+```{r}
+#| code-fold: show
+library(survival)
+library(ggplot2)
+library(dplyr)
+four_patients <- tibble::tribble(
+  ~patient, ~entry, ~exit, ~died,
+  "A", 0, 4, 1,
+  "B", 0, 9, 0,
+  "C", 2, 6, 1,
+  "D", 7, 8, 1
+)
+four_patients
+```
+
+@fig-delayed-entry-risk-set draws the time that each patient was under observation.
+
+::: {#fig-delayed-entry-risk-set}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Four horizontal lines, one for each patient, from entry to the end of follow-up. Patient A is observed from 0 to 4, B from 0 to 9, C from 2 to 6, and D from 7 to 8. A, C, and D end in death, and B is censored. Vertical dashed lines mark the death times 4, 6, and 8. The line at 6 crosses only patients B and C."
+four_patients |>
+  mutate(outcome = if_else(died == 1, "died", "censored")) |>
+  ggplot() +
+  aes(y = patient) +
+  geom_vline(xintercept = c(4, 6, 8), linetype = "dashed", color = "gray50") +
+  geom_segment(aes(x = entry, xend = exit, yend = patient), linewidth = 1) +
+  geom_point(aes(x = exit, shape = outcome), size = 3) +
+  scale_y_discrete(limits = rev) +
+  scale_x_continuous(breaks = 0:9) +
+  labs(x = "Years since diagnosis", y = "Patient", shape = "End of follow-up") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Time under observation for four patients, with dashed lines at the three death times
+
+:::
+
+At time 6, patients B and C are under observation,
+so the [risk set with delayed entry](#def-delayed-entry-risk-set) is $\risksetf{6} = \cb{B, C}$.
+Patient D is still alive at time 6 but has not entered the study yet.
+If D had died at time 6, we would never have known.
+:::

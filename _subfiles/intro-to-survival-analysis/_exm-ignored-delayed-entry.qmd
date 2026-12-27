@@ -1,0 +1,69 @@
+:::{#exm-ignored-delayed-entry}
+#### Kaplan-Meier estimates for the four patients
+
+@tbl-ignored-delayed-entry computes both [Kaplan-Meier estimates](#def-KM-estimator) for the patients of @exm-delayed-entry-risk-set.
+Patient D is in the first two risk sets only if we ignore the entry times,
+and patient C has entered by time 4 either way.
+
+::: {#tbl-ignored-delayed-entry}
+
+| Death time $t_i$ | $r_i$ with delayed entry | $\eskmf{t_i}$ | $r^*_i$ without entry times | $\eskm^*(t_i)$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 4 | 3 (A, B, C) | 2/3 ≈ 0.67 | 4 (A, B, C, D) | 3/4 = 0.75 |
+| 6 | 2 (B, C) | 2/3 · 1/2 ≈ 0.33 | 3 (B, C, D) | 3/4 · 2/3 = 0.50 |
+| 8 | 2 (B, D) | 1/3 · 1/2 ≈ 0.17 | 2 (B, D) | 1/2 · 1/2 = 0.25 |
+
+Kaplan-Meier estimates for four patients, with and without their entry times
+
+:::
+
+As @thm-ignored-delayed-entry says,
+the estimate that ignores the entry times is never the lower one.
+The `survfit()` function gives the same numbers:
+
+```{r}
+#| code-fold: show
+km_four <- survfit(Surv(entry, exit, died) ~ 1, data = four_patients)
+km_four_ignored <- survfit(Surv(exit, died) ~ 1, data = four_patients)
+death_times <- c(4, 6, 8)
+four_with <- summary(km_four, times = death_times)
+four_without <- summary(km_four_ignored, times = death_times)
+tibble(
+  time = death_times,
+  with_entry = four_with$surv,
+  without_entry = four_without$surv
+)
+```
+
+@fig-ignored-delayed-entry draws the two curves.
+
+::: {#fig-ignored-delayed-entry}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Two Kaplan-Meier step curves from 0 to 9 years that both start at 1. The curve that ignores the entry times drops to 0.75, 0.50, and 0.25 at years 4, 6, and 8. The curve with delayed entry drops to 0.67, 0.33, and 0.17 at the same times, so it is lower after year 4."
+four_curves <- tibble(
+  time = rep(c(0, death_times, 9), 2),
+  estimate = c(
+    1, four_with$surv, four_with$surv[3],
+    1, four_without$surv, four_without$surv[3]
+  ),
+  method = rep(c("With delayed entry", "Entry times ignored"), each = 5)
+)
+ggplot(four_curves) +
+  aes(x = time, y = estimate, color = method, linetype = method) +
+  geom_step(linewidth = 1) +
+  scale_x_continuous(breaks = 0:9) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Years since diagnosis", y = "Estimated survival probability",
+    color = NULL, linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Kaplan-Meier](#def-KM-estimator) curves for four patients, with and without their entry times
+
+:::
+:::

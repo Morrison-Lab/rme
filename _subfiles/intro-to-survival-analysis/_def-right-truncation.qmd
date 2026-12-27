@@ -1,0 +1,8 @@
+:::{#def-right-truncation}
+#### Right truncation
+
+<!-- wiktionary-link: allow: the cited textbook defines the phrase as survival studies use it -->
+
+Event times are **right-truncated**
+if the study only includes people whose event has already happened by a certain time [@klein2003survival].
+:::

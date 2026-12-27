@@ -1,0 +1,14 @@
+:::{#exm-dependent-truncation}
+#### Counterexample: referral in the last year of life
+
+<!-- no-figure: the example is one calculation -->
+
+In the population of @exm-delayed-entry-hazard,
+suppose that every patient enters the study one year before death, $V = T - 1$.
+The truncation is not [independent](#def-independent-truncation).
+A patient is under observation at time $t \in \cb{1, 2, 3}$ only if $T - 1 < t \le T$,
+which means that $T = t$.
+Everyone under observation dies at that time,
+so the chance of death among them is 1 at each year,
+although it is 0.2 in the population at year 1.
+:::

@@ -1,0 +1,7 @@
+:::{#def-staggered-entry}
+#### Staggered entry
+
+<!-- wiktionary-link: allow: the sentence defines the phrase as survival studies use it -->
+
+A study has **staggered entry** if its participants enroll on different calendar dates.
+:::

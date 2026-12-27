@@ -1,0 +1,40 @@
+:::{#thm-delayed-entry-hazard}
+#### With independent truncation, the people under observation have the population's hazard
+
+Let the event time $T$ be [independently truncated](#def-independent-truncation) by the entry time $V$.
+At a time $t$ such that some people are under observation, $\Prf{V < t \le T} > 0$,
+the people under observation have the same [probability](@pds:def-probability) of an event in the next $\Delta$ units of time
+as everyone in the [population](@sds:def-population) who is still event-free,
+for every positive length $\Delta$:
+
+$$
+\condPr{t \le T < t + \Delta}{V < t \le T} = \condPr{t \le T < t + \Delta}{T \ge t}
+$$ {#eq-delayed-entry-hazard}
+
+Their [hazard](intro-to-survival-analysis.qmd#def-hazard) at time $t$ is therefore the hazard of the population.
+:::
+
+::: proof
+Everyone with $V < t \le T$ has $T > V$,
+so these people are all in the study.
+Then:
+
+$$
+\ba
+\condPr{t \le T < t + \Delta}{V < t \le T}
+&= \frac{\Prf{t \le T < t + \Delta, V < t \le T}}{\Prf{V < t \le T}}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \frac{\Prf{t \le T < t + \Delta, V < t}}{\Prf{V < t, T \ge t}}
+\\ &\quad \text{(the first event already contains } T \ge t \text{)}
+\\ &= \frac{\Prf{t \le T < t + \Delta} \Prf{V < t}}{\Prf{V < t} \Prf{T \ge t}}
+\\ &\quad \text{(independence of } T \text{ and } V \text{)}
+\\ &= \frac{\Prf{t \le T < t + \Delta}}{\Prf{T \ge t}}
+\\ &\quad \text{(cancel } \Prf{V < t} \text{)}
+\\ &= \condPr{t \le T < t + \Delta}{T \ge t}
+\\ &\quad \text{(definition of conditional probability)}
+\ea
+$$ {#eq-prf-delayed-entry-hazard}
+
+The hazard is the limit of each side divided by $\Delta$ as $\Delta \to 0$,
+so the two hazards are equal.
+:::

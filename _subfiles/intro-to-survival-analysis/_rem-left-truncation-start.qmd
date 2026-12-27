@@ -1,0 +1,10 @@
+:::{#rem-left-truncation-start}
+#### The estimate starts at the first entry time
+
+Nobody is under observation before the first entry time $v_0$,
+so the data say nothing about survival up to $v_0$.
+The [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry estimates $\condPr{T > t}{T > v_0}$,
+the chance of surviving past $t$ among people who survive past $v_0$.
+The first risk sets can also be small,
+so that one early event changes the whole curve by a large amount.
+:::

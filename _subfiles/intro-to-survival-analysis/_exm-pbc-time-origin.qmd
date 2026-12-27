@@ -1,0 +1,15 @@
+:::{#exm-pbc-time-origin}
+#### Time origin choice in the PBC study
+
+<!-- no-figure: the example compares two definitions of time zero, with no data -->
+
+In the @dickson1989prognosis Primary Biliary Cholangitis (PBC) study,
+survival time could be measured from:
+
+- **Cohort enrollment**:
+  time from when the patient entered the study
+- **Diagnosis**:
+  time from PBC diagnosis (more biologically meaningful)
+
+A patient who died between the diagnosis and the enrollment is not in the study.
+:::
