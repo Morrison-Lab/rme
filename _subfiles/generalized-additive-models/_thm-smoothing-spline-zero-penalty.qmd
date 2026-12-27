@@ -35,7 +35,7 @@ $$ {#eq-smoothing-spline-zero-penalty-bound}
 
 The number $\text{Rough}(g_0)$ does not depend on $\l$,
 so $\RSS(\est{g}_\l) \to 0$ as $\l \to 0$.
-Every squared [residual](linear-model-diagnostics.qmd#def-resid-fitted) then goes to 0 too,
+Every squared [residual](#def-resid-fitted) then goes to 0 too,
 so $\est{g}_\l(\predvari) \to \outvari$ for every $i$.
 By @rem-smoothing-spline-natural-cubic,
 $\est{g}_\l$ is a natural cubic spline with knots at the $\predvari$.

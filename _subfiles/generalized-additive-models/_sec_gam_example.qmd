@@ -162,7 +162,7 @@ aic_chd
 ```
 
 The two [AICs](@sds:def-aic) differ by only `r sprintf("%.1f", abs(diff(aic_chd$AIC)))`,
-and the [GLM](Intro-to-GLMs.qmd#def-glm)'s is the smaller.
+and the [GLM](#def-glm)'s is the smaller.
 When most smooths have an EDF near 1,
 as three of the four do here,
 the GLM is the parsimonious choice.

@@ -44,8 +44,8 @@ title-only slide. -->
   and call that the curve at this $\predvar$."
 - **Adaptive to local structure.**
   Regions with rapid change get their own local polynomial, just like flat regions do.
-- **Robust to [outliers](linear-model-diagnostics.qmd#def-lm-outlier), if asked.**
-  With `family = "symmetric"`, `loess()` iteratively down-weights [observations](@sds:def-observation) with large [residuals](linear-model-diagnostics.qmd#def-resid-fitted).
+- **Robust to [outliers](#def-lm-outlier), if asked.**
+  With `family = "symmetric"`, `loess()` iteratively down-weights [observations](@sds:def-observation) with large [residuals](#def-resid-fitted).
   The default, `family = "gaussian"`, does not.
 
 ## Limitations

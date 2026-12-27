@@ -1,12 +1,12 @@
 @dobson4e [§2.3.4] describes checking a fitted model's adequacy
-by examining [residuals](linear-model-diagnostics.qmd#def-resid-fitted):
-summaries of how far each observation falls from its [fitted value](Linear-models-overview.qmd#def-fitted-value).
+by examining [residuals](#def-resid-fitted):
+summaries of how far each observation falls from its [fitted value](#def-fitted-value).
 In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean,
 so raw differences $y_i - \est{\mu}_i$ are not on a common scale;
-dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
+dividing by an estimated [standard deviation](@pds:def-sd) puts them on one.
 
-For many of these models, the outcome [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is a function of the mean,
-its [variance function](canonical-links.qmd#def-variance-function) $V(\mean)$: <!-- check-forward-crossrefs: allow: the list gives the two cases that this section uses -->
+For many of these models, the outcome [variance](@pds:def-variance) is a function of the mean,
+its [variance function](#def-variance-function) $V(\mean)$: <!-- check-forward-crossrefs: allow: the list gives the two cases that this section uses -->
 
-- for a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) outcome, $V(\mean) = \mean$;
-- for a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) outcome, $V(\mean) = \mean(1 - \mean)$.
+- for a [Poisson](@pds:def-poisson) outcome, $V(\mean) = \mean$;
+- for a [Bernoulli](@pds:def-bernoulli) outcome, $V(\mean) = \mean(1 - \mean)$.

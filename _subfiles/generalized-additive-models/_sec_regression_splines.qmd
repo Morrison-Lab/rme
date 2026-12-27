@@ -99,7 +99,7 @@ to $K$, for a natural cubic spline with the same $K$ knots, $\xi_1, \ldots, \xi_
 In R, `ns()` adds two boundary knots to the ones it is given,
 by default at the smallest and largest [observed values](@pds:def-realization).
 So the natural [spline](#def-spline) in @exm-natural-cubic-spline has $K = 5$ knots (39, 45, 50, 55, and 59)
-and 5 [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+and 5 [coefficients](#def-linear-predictor),
 counting the [intercept term](@sds:def-slr-intercept).
 The cubic spline in that example has only the $K = 3$ inner knots,
 and it has $3 + 4 = 7$ coefficients.
