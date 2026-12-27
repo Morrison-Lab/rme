@@ -569,7 +569,7 @@ should look like a censored sample from this exponential distribution.
 
 {{< slidebreak >}}
 
-@fig-cox-snell-cuhaz-hodg2 plots them for the `hodg2` model:
+@fig-cox-snell-cuhaz-hodg2 plots the [cumulative hazard](#def-cuhaz) of the [Cox-Snell residuals](#def-CS-resid) of `hodg_cox1`:
 
 {{< include _subfiles/cox-diagnostics/_fig-cox-snell-cuhaz-hodg2.qmd >}}
 
@@ -668,8 +668,8 @@ Let's use this to examine the `score` and `wtime` variables in the
 {{< include _subfiles/cox-diagnostics/_fig-martingale-score.qmd >}}
 
 The loess curve in @fig-martingale-score is almost straight.
-It could be some modest transformation of the Karnofsky score would help,
-but it might not help much.
+Some modest transformation of the Karnofsky score could improve the fit,
+but perhaps not by much.
 
 #### Waiting time {.unnumbered}
 
