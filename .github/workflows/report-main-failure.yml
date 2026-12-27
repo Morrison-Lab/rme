@@ -6,6 +6,9 @@
 # runs on a push to main or on a schedule. The workflows that themselves run on
 # `workflow_run`, such as the preview deploy, stay out: they run on main's
 # copy for a pull request, so their failure says nothing about main.
+#
+# not-watched: Check Links -- files its own issue
+# not-watched: Quarto Publish -- files its own issue
 name: Report main failure
 
 on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs no code from the triggering run
@@ -18,7 +21,6 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - Check div ids
       - Check duplicate definitions
       - Check junk files
-      - Check Links
       - Check merge commits for dropped content
       - Check new markdown lines for missing semantic breaks
       - Check Non-Standard Characters
@@ -30,7 +32,6 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - Copilot Setup Steps
       - Lint Workflows
       - PR CI watchdog
-      - Quarto Publish
     types: [completed]
     branches: [main]
 
