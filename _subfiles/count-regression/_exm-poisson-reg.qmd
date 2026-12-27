@@ -69,6 +69,6 @@ $$
 &= 1.5
 && \text{(multiply)}
 \ea
-$$ {#eq-poisson-reg-smoking-mean}
+$$ {#eq-poisson-reg-smoker-mean}
 
 :::
