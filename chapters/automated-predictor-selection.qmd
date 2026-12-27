@@ -318,7 +318,8 @@ The optimal $\lambda$ is usually chosen by [cross-validation](predictor-selectio
 #|   from -4 to 2.
 #|   At the smallest penalty, the statins coefficient is about -16.5,
 #|   the diabetes coefficient about -5, and the smoking coefficient about 2.
-#|   The BMI, SBP, age, and hormone therapy coefficients all lie between -0.5 and 0.5.
+#|   The BMI, SBP, age, and hormone therapy coefficients
+#|   all lie between -0.5 and 0.5.
 #|   Every line moves toward zero as the penalty grows.
 #|   The hormone therapy line reaches zero first, near -3, then smoking near 0,
 #|   and diabetes, age, SBP, and BMI between 0.3 and 0.8.
@@ -367,14 +368,16 @@ and rises at larger penalties.
 
 ```{r}
 #| fig-alt: >-
-#|   Plot of cross-validated mean squared error against the log of the penalty,
-#|   from -4 to 2, with an error bar on each dot.
+#|   Plot of cross-validated mean squared error
+#|   against the log of the penalty, from -4 to 2,
+#|   with an error bar on each dot.
 #|   The error stays level near 1355 for log penalties below 0,
 #|   then climbs to about 1430 at the largest penalty.
 #|   The error bars reach about 60 above and below each dot.
 #|   One dashed line stands on the level stretch, below -1,
 #|   and the other on the climb, a little below 2.
-#|   Counts along the top fall from 7 predictors at the left to 1 near the right.
+#|   Counts along the top fall from 7 predictors at the left
+#|   to 1 near the right.
 
 # the folds are random, so fix them
 set.seed(204)
@@ -394,13 +397,13 @@ the right dashed line marks `lambda.1se` (largest $\lambda$ within 1 SE of the m
 
 ```{r}
 
-coef_min <- coef(cv_lasso, s = "lambda.min")
-coef_1se <- coef(cv_lasso, s = "lambda.1se")
+fit_min <- coef(cv_lasso, s = "lambda.min")
+fit_sparse <- coef(cv_lasso, s = "lambda.1se")
 
-term <- rownames(coef_min)
-lambda.min <- as.vector(coef_min)
-lambda.1se <- as.vector(coef_1se)
-tibble::tibble(term, lambda.min, lambda.1se)
+term <- rownames(fit_min)
+coef_min <- as.vector(fit_min)
+coef_sparse <- as.vector(fit_sparse)
+tibble::tibble(term, lambda.min = coef_min, lambda.1se = coef_sparse)
 ```
 
 LASSO coefficients at two values of the regularization parameter.
