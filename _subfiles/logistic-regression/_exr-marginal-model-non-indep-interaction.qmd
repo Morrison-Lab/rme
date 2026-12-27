@@ -39,10 +39,11 @@ $$
 \deriv{\predvar}\condE{\Outvar}{\Predvar=\predvar}
 &= \deriv{\predvar}\cb{(\eta_0 + \b_C\gamma_0) + (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \predvar + \b_{\Predvar C}\gamma_\predvar \predvar^2}
 \\ &\quad \text{(marginal mean from the derivation of } \condE{\Outvar}{\Predvar=\predvar} \text{)}
-\\ &= \deriv{\predvar}(\eta_0 + \b_C\gamma_0) + \deriv{\predvar}\cb{(\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \predvar} + \deriv{\predvar}\paren{\b_{\Predvar C}\gamma_\predvar \predvar^2}
+\\ &= \deriv{\predvar}(\eta_0 + \b_C\gamma_0) + \deriv{\predvar}\cb{(\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \predvar}
+\\ &\quad + \deriv{\predvar}\paren{\b_{\Predvar C}\gamma_\predvar \predvar^2}
 \\ &\quad \text{(linearity of differentiation)}
 \\ &= (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) + 2\b_{\Predvar C}\gamma_\predvar \predvar
-\\ &\quad \text{(constants have derivative 0; derivative of a linear term; power rule)}
+\\ &\quad \text{(differentiate each term)}
 \ea
 $$ {#eq-marginal-slope-nonindep-interaction-steps}
 

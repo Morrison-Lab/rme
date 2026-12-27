@@ -1,5 +1,5 @@
-Some scholars have raised objections to the use of [odds ratios](binary-outcome-associations.qmd#def-OR) as
-an effect measurement [@sackett1996down; @norton2024requiem].
+@sackett1996down and @norton2024requiem object to the use of [odds ratios](#def-OR) as
+an effect measurement.
 
 As we saw in [the figure comparing risk differences, risk ratios, and odds ratios](binary-outcome-associations.qmd#fig-rd-rr-or),
 the odds ratio is not very closely correlated with the [risk difference](binary-outcome-associations.qmd#def-RD),
@@ -36,7 +36,7 @@ $$
 \\ &= \condE{\expitf{\eta_0 + \b_\Predvar \predvar + \b_C C}}{\Predvar=\predvar}
 \\ &\quad \text{(conditioning on } \Predvar = \predvar \text{ fixes } \Predvar \text{ at } \predvar \text{)}
 \\ &= \int_{c \in \rangef{C}} \expitf{\eta_0 + \b_\Predvar \predvar + \b_C c}\, \condp{C=c}{\Predvar=\predvar}\, dc
-\\ &\quad \text{(conditional expectation as an integral over } C \text{'s conditional distribution)}
+\\ &\quad \text{(average over the conditional distribution of } C \text{)}
 \\ &= \int_{c \in \rangef{C}} \red{\risk(\predvar,c)}\, \condp{C=c}{\Predvar=\predvar}\, dc
 \\ &\quad \text{(model definition of } \risk \text{, in reverse)}
 \ea
@@ -78,8 +78,8 @@ $$
 \ea
 $$ {#eq-or-objections-identity-marginal-mean}
 
-If the two covariates are [independent](@pds:def-indpt),
-the conditional mean of $C$ no longer depends on $\predvar$,
+If the two [covariates](@sds:def-covariate) are [independent](@pds:def-indpt),
+the [conditional mean](@pds:def-cond-expectation) of $C$ no longer depends on $\predvar$,
 and we can simplify further:
 
 $$
@@ -133,7 +133,7 @@ $$
 $$ {#eq-or-objections-identity-same-slope}
 
 In other words, for a model with an identity link function,
-if [covariates](@sds:def-covariate) $\Predvar$ and $C$ are [independent](@pds:def-indpt),
+if covariates $\Predvar$ and $C$ are independent,
 then the [slope](@mds:def-slope) with respect to $\Predvar$ doesn't depend on
 whether $C$ is included in the model
 (and an analogous result holds if $\Predvar$ is [discrete](@sds:def-discrete-var) or [categorical](@sds:def-categorical-var)).
