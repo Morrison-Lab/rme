@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:08:36 (UTC)
+Last modified: 2026-12-27: 22:08:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -341,8 +341,8 @@ Polynomial regression and step-function regression look very different, but they
 
 Once we see polynomial and step-function regression as instances of the same template, we can ask: *which other basis functions might be worth trying?* Two answers turn out to be especially useful:
 
-- **Truncated power basis functions** — $b_k(X) = (X - \xi_k)_+^d$ for chosen knots $\xi_k$. These give the **regression spline** family, which enforces piecewise-polynomial structure with continuity and smoothness constraints at the knots (developed in the next section).
-- **B-spline basis functions** — a numerically well-conditioned alternative basis that spans the same space of piecewise polynomials as the truncated power basis, but with locally supported basis functions (each $b_k$ is nonzero only on a small region of the $x$-axis).
+- **[Truncated power basis functions](https://morrison-lab.github.io/lds/chapters/splines.html#def-truncated-power-basis)** — $b_k(X) = (X - \xi_k)_+^d$ for chosen knots $\xi_k$. These give the **regression spline** family, which enforces piecewise-polynomial structure with continuity and smoothness constraints at the knots (developed in the next section).
+- **[B-spline basis functions](#def-b-spline-basis)** — a numerically well-conditioned alternative basis that spans the same space of piecewise polynomials as the truncated power basis, but with locally supported basis functions (each $b_k$ is nonzero only on a small region of the $x$-axis).
 
 Both of these are still **linear** in the coefficients, so all of the GLM machinery — likelihood, standard errors, Wald tests, AIC, etc. — applies unchanged. The only thing that changes is the design matrix: each row $i$ of the design matrix has entries $1, b_1(x_i), \ldots, b_K(x_i)$ instead of $1, x_i$.
 
@@ -369,7 +369,7 @@ The remaining design decision is **which basis functions to use** — and that c
 
 Adapted from James et al. [\[1, Sec. 7.4\]](#ref-james2021islr2e) and Wood [\[2, Sec. 5\]](#ref-wood2017generalized).
 
-A **regression spline** is a piecewise polynomial that’s constrained to be smooth at the points where the pieces meet (“knots”). The result is much more flexible than a single global polynomial but much smoother than a step function.
+A [regression spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-regression-spline) is a [piecewise polynomial](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-piecewise-polynomial) that’s constrained to be smooth at the [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot), where the pieces meet. The result is much more flexible than a single global polynomial but much smoother than a step function.
 
 ## 5.1 Piecewise polynomials and knots
 
@@ -399,17 +399,19 @@ Splines limit the flexibility of piecewise polynomials by imposing **smoothness 
 
 > **NOTE:**
 >
-> **Definition 7 (Spline)** A **spline of degree** $d$ with knots $\xi_1, \ldots, \xi_K$ is a piecewise polynomial of degree $d$ that is continuous, has continuous first derivative, …, has continuous $(d-1)$-th derivative at every knot.
+> **Definition 7 (Spline)**
+>
+> A **spline of degree** $d$ with [knots](#def-knot) $\xi_1, \ldots, \xi_K$ is a [piecewise polynomial of degree](#def-piecewise-polynomial) $d$ that is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and whose first $d - 1$ [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) are also continuous [\[8\]](#ref-wikipedia_spline_mathematics).
 
 > **NOTE:**
 >
 > **Example 11 (Effective parameter count for a cubic spline)** Each continuity constraint removes one degree of freedom. A piecewise-cubic ($d = 3$) with $K$ knots has $(K+1) \cdot 4 = 4K + 4$ unconstrained parameters. Requiring continuity of the function and its first two derivatives at each of the $K$ knots imposes $3K$ constraints, leaving $4K + 4 - 3K = K + 4$ effective parameters.
 
-The most common choice in practice is $d = 3$ — the **cubic spline** — because human eyes can’t see discontinuities in third or higher derivatives, so a cubic spline already looks “smooth” to the viewer.
+The most common choice in practice is $d = 3$ — the [cubic spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-cubic-spline) — because human eyes can’t see discontinuities in third or higher derivatives, so a cubic spline already looks “smooth” to the viewer.
 
 ## 5.3 Truncated power basis
 
-One concrete way to construct a degree-$d$ spline with knots $\xi_1, \ldots, \xi_K$ is the **truncated power basis**:
+One concrete way to construct a degree-$d$ spline with knots $\xi_1, \ldots, \xi_K$ is the [truncated power basis](https://morrison-lab.github.io/lds/chapters/splines.html#def-truncated-power-basis):
 
 $$\beta_0 + \beta_1 X + \beta_2 X^2 + \cdots + \beta_d X^d
 + \sum_{k=1}^K \beta_{d+k} (X - \xi_k)_+^d,$$
@@ -483,7 +485,114 @@ where $(u)_+ = \max(u, 0)$. The first $d+1$ terms are a global polynomial; each 
 >
 > The function $u$ is piecewise cubic (each piece has degree at most 3), but it is not a cubic spline. Its second derivative is 0 to the left of $\xi = 2$ and $0.5 \cdot 2 = 1$ to the right of $\xi = 2$, so the second derivative jumps at the knot, violating the continuity of derivatives through order $d - 1 = 2$ required by [Definition 7](#def-spline).
 
-The truncated power basis is conceptually clean — every basis function has an obvious geometric meaning — but **numerically poorly conditioned** when knots are close together or far from zero. The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{B}}^{\top} \mathbf{B}$ can be nearly singular, so [OLS estimates](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) are unstable. For numerical work, the **B-spline basis** (equivalent space of splines, locally supported basis functions) is the standard choice. R’s [`splines::bs()`](https://rdrr.io/r/splines/bs.html) returns a B-spline basis.
+The truncated power basis is conceptually clean — every basis function has an obvious geometric meaning — but **numerically poorly conditioned** when knots are close together or far from zero. The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{B}}^{\top} \mathbf{B}$ can be nearly singular, so [OLS estimates](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) are unstable. For numerical work, another basis for the same [splines](#def-spline) is the standard choice.
+
+> **NOTE:**
+>
+> **Definition 8 (B-spline basis)** Take a [spline](#def-spline) whose [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) is $d$. List its [knots](#def-knot) in increasing order, with $d + 1$ copies of each boundary knot at the ends, and call the list $t_1, t_2, \ldots$. The **B-spline basis** of degree $d$ is the set of [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function) $B_{k,d}$ that this recursion builds [\[9\]](#ref-wikipedia_b_spline):
+>
+> $$\begin{aligned}
+> B_{k,d}(x)
+> &\stackrel{\text{def}}{=}\frac{x- t_k}{t_{k+d} - t_k} B_{k,d-1}(x)
+> \\ &\quad + \frac{t_{k+d+1} - x}{t_{k+d+1} - t_{k+1}} B_{k+1,d-1}(x)
+> \end{aligned}
+> \tag{2}$$
+>
+> The recursion starts from $B_{k,0}(x)$, which is 1 for $x\in [t_k, t_{k+1})$ and 0 elsewhere. If the recursion divides by 0, take that [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) to be 0.
+
+> **NOTE:**
+>
+> **Example 14 (Two ways to build the same spline of age)** The ages in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) run from 39 to 59. We build two [bases](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) for a [cubic spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-cubic-spline) of age with [knots](#def-knot) at 45, 50, and 55: the [truncated power basis](https://morrison-lab.github.io/lds/chapters/splines.html#def-truncated-power-basis) and the [B-spline basis](#def-b-spline-basis). Each one has $K + d + 1 = 3 + 3 + 1 = 7$ [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > basis_knots <- c(45, 50, 55)
+> > age_grid <- seq(39, 59, by = 0.1)
+> >
+> > make_truncated_power <- function(age) {
+> >   polynomial <- outer(age, 0:3, `^`)
+> >   past_knot <- outer(age, basis_knots, `-`)
+> >   past_knot[past_knot < 0] <- 0
+> >   cbind(polynomial, past_knot^3)
+> > }
+> >
+> > make_b_spline <- function(age) {
+> >   splines::bs(age, knots = basis_knots, intercept = TRUE)
+> > }
+> >
+> > basis_curves <- function(basis, name) {
+> >   largest <- apply(basis, 2, max)
+> >   scaled <- sweep(basis, 2, largest, "/")
+> >   column_index <- col(scaled)
+> >   column <- as.vector(column_index)
+> >   value <- as.vector(scaled)
+> >   data.frame(
+> >     age = age_grid,
+> >     value = value,
+> >     column = column,
+> >     name = name
+> >   )
+> > }
+> >
+> > grid_truncated <- make_truncated_power(age_grid)
+> > grid_b_spline <- make_b_spline(age_grid)
+> > curves_truncated <- basis_curves(grid_truncated, "Truncated power basis")
+> > curves_b_spline <- basis_curves(grid_b_spline, "B-spline basis")
+> > curves <- rbind(curves_truncated, curves_b_spline)
+> > basis_names <- unique(curves$name)
+> > curves$name <- factor(curves$name, levels = basis_names)
+> >
+> > ggplot(curves) +
+> >   aes(x = age, y = value, group = column) +
+> >   geom_vline(xintercept = basis_knots, linetype = "dotted") +
+> >   geom_line(color = "#0072B2", linewidth = 0.8) +
+> >   facet_wrap(~name) +
+> >   labs(x = "Age (years)", y = "Basis function (largest value = 1)") +
+> >   theme_bw()
+> > ```
+> >
+> > [![Two panels of seven curves against age from 39 to 59 years, with dotted vertical lines at ages 45, 50, and 55. In the truncated power panel, one curve is flat at 1, three rise slowly across all ages and nearly overlap, and three are 0 until ages 45, 50, and 55 and then climb to 1. In the B-spline panel, the curves are seven separate humps whose peaks are spread from age 39 to age 59.](generalized-additive-models_files/figure-html/b-spline-basis-functions-1.png)](generalized-additive-models_files/figure-html/b-spline-basis-functions-1.png "Figure 1: The seven basis functions of each basis for a cubic spline of age. The dotted lines mark the knots. Each curve is divided by its largest value, so that all of them fit on one axis.")
+> >
+> > Figure 1: The seven [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function) of each [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) for a [cubic spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-cubic-spline) of age. The dotted lines mark the [knots](#def-knot). Each curve is divided by its largest value, so that all of them fit on one axis.
+>
+> In [Figure 1](#fig-b-spline-basis), several [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function) in the left panel have nearly the same shape. Each one in the right panel is a hump that is 0 away from its own [knots](#def-knot), so no two of them look alike.
+>
+> The [condition number](https://morrison-lab.github.io/lds/chapters/linear-regression-rank.html#def-condition-number) of a [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) shows how close it comes to being singular. Its smallest possible value is 1. When it is large, rounding in the computer’s arithmetic can change the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ a lot:
+>
+> Show R code
+>
+> ``` downlit
+> design_truncated <- make_truncated_power(wcgs$age)
+> design_b_spline <- make_b_spline(wcgs$age)
+> condition_truncated <- kappa(design_truncated, exact = TRUE)
+> condition_b_spline <- kappa(design_b_spline, exact = TRUE)
+> condition_numbers <- c(
+>   truncated_power = condition_truncated,
+>   b_spline = condition_b_spline
+> )
+> signif(condition_numbers, 2)
+> #> truncated_power        b_spline 
+> #>         7.1e+08         5.7e+00
+> ```
+>
+> Both bases describe the same [splines](#def-spline), so they give the same [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of cholesterol, up to rounding:
+>
+> Show R code
+>
+> ``` downlit
+> fit_truncated <- lm(wcgs$chol ~ design_truncated - 1)
+> fit_b_spline <- lm(wcgs$chol ~ design_b_spline - 1)
+> fit_gap <- fitted(fit_truncated) - fitted(fit_b_spline)
+> absolute_gap <- abs(fit_gap)
+> largest_gap <- max(absolute_gap)
+> signif(largest_gap, 1)
+> #> [1] 3e-10
+> ```
+
+R’s [`splines::bs()`](https://rdrr.io/r/splines/bs.html) returns a [B-spline basis](#def-b-spline-basis).
 
 ## 5.4 Natural cubic splines
 
@@ -491,15 +600,15 @@ Cubic splines often **misbehave at the boundary**: with no data beyond the outer
 
 > **NOTE:**
 >
-> **Definition 8 (Natural cubic spline)**
+> **Definition 9 (Natural cubic spline)**
 >
-> A **[natural cubic spline](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline)** with [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) $\xi_1, \ldots, \xi_K$ is a [cubic spline](#def-spline) that is a straight line below $\xi_1$ and a straight line above $\xi_K$, so its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''$ is 0 there [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[8\]](#ref-wikipedia_natural_cubic_spline):
+> A **[natural cubic spline](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline)** with [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) $\xi_1, \ldots, \xi_K$ is a [cubic spline](#def-spline) that is a straight line below $\xi_1$ and a straight line above $\xi_K$, so its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''$ is 0 there [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[10\]](#ref-wikipedia_natural_cubic_spline):
 >
-> $$f''(x) = 0 \quad \text{for } x\notin [\xi_1, \xi_K] \tag{2}$$
+> $$f''(x) = 0 \quad \text{for } x\notin [\xi_1, \xi_K] \tag{3}$$
 
 > **NOTE:**
 >
-> **Example 14 (Two splines beyond the ages in the WCGS data)** Men aged 39 to 59 took part in the Western Collaborative Group Study (WCGS). [Figure 1](#fig-natural-cubic-spline) shows a [cubic spline](#def-spline) and a [natural cubic spline](#def-natural-cubic-spline) of cholesterol on age, both drawn from age 30 to age 70. Both [splines](#def-spline) have [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) at ages 45, 50, and 55. The natural spline has two more knots, at 39 and 59. They are the smallest and largest ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> **Example 15 (Two splines beyond the ages in the WCGS data)** Men aged 39 to 59 took part in the Western Collaborative Group Study (WCGS). [Figure 2](#fig-natural-cubic-spline) shows a [cubic spline](#def-spline) and a [natural cubic spline](#def-natural-cubic-spline) of cholesterol on age, both drawn from age 30 to age 70. Both [splines](#def-spline) have [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) at ages 45, 50, and 55. The natural spline has two more knots, at 39 and 59. They are the smallest and largest ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > > **NOTE:**
 > >
@@ -539,11 +648,11 @@ Cubic splines often **misbehave at the boundary**: with no data beyond the outer
 > >   theme_bw()
 > > ```
 > >
-> > [![Two panels of mean cholesterol against age from 30 to 70 years, each with a curve and a confidence band. Between ages 39 and 59 the two curves are nearly the same, close to 225 mg/dL, with narrow bands. Past age 59 the cubic spline climbs steeply and its band widens until it leaves the panel, and before age 39 its band also widens quickly. At age 30 the cubic curve has dropped to about 190 mg/dL. The natural cubic spline stays nearly flat on both sides, and its band widens slowly. A gray region marks ages 39 to 59.](generalized-additive-models_files/figure-html/natural-cubic-spline-tails-1.png)](generalized-additive-models_files/figure-html/natural-cubic-spline-tails-1.png "Figure 1: A cubic spline swings away beyond the data, and a natural cubic spline continues in a straight line. The gray region holds the ages in the data. The vertical axis stops at 400 mg/dL, so part of the cubic spline and its band is cut off. The blue bands are 95% confidence bands.")
+> > [![Two panels of mean cholesterol against age from 30 to 70 years, each with a curve and a confidence band. Between ages 39 and 59 the two curves are nearly the same, close to 225 mg/dL, with narrow bands. Past age 59 the cubic spline climbs steeply and its band widens until it leaves the panel, and before age 39 its band also widens quickly. At age 30 the cubic curve has dropped to about 190 mg/dL. The natural cubic spline stays nearly flat on both sides, and its band widens slowly. A gray region marks ages 39 to 59.](generalized-additive-models_files/figure-html/natural-cubic-spline-tails-1.png)](generalized-additive-models_files/figure-html/natural-cubic-spline-tails-1.png "Figure 2: A cubic spline swings away beyond the data, and a natural cubic spline continues in a straight line. The gray region holds the ages in the data. The vertical axis stops at 400 mg/dL, so part of the cubic spline and its band is cut off. The blue bands are 95% confidence bands.")
 > >
-> > Figure 1: A [cubic spline](#def-spline) swings away beyond the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and a [natural cubic spline](#def-natural-cubic-spline) continues in a straight line. The gray region holds the ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The vertical axis stops at 400 mg/dL, so part of the cubic spline and its band is cut off. The blue bands are 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 2: A [cubic spline](#def-spline) swings away beyond the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and a [natural cubic spline](#def-natural-cubic-spline) continues in a straight line. The gray region holds the ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The vertical axis stops at 400 mg/dL, so part of the cubic spline and its band is cut off. The blue bands are 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
-Each of the two outer pieces of a [natural cubic spline](#def-natural-cubic-spline) has no [quadratic or cubic term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial). These four constraints reduce the effective parameter count from $K + 4$, for a cubic spline with $K$ knots, to $K$, for a natural cubic spline with the same $K$ knots, $\xi_1, \ldots, \xi_K$. In R, [`ns()`](https://rdrr.io/r/splines/ns.html) adds two boundary knots to the ones it is given, by default at the smallest and largest [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization). So the natural [spline](#def-spline) in [Example 14](#exm-natural-cubic-spline) has $K = 5$ knots (39, 45, 50, 55, and 59) and 5 [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), counting the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The cubic spline in that example has only the $K = 3$ inner knots, and it has $3 + 4 = 7$ coefficients. Between the outermost knots, the function is still a cubic spline. The constraints change the [least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit there too, so the curve is not the same as the unconstrained one. Beyond the outermost knots, the straight line is almost always a better-behaved extrapolation than an unconstrained cubic.
+Each of the two outer pieces of a [natural cubic spline](#def-natural-cubic-spline) has no [quadratic or cubic term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial). These four constraints reduce the effective parameter count from $K + 4$, for a cubic spline with $K$ knots, to $K$, for a natural cubic spline with the same $K$ knots, $\xi_1, \ldots, \xi_K$. In R, [`ns()`](https://rdrr.io/r/splines/ns.html) adds two boundary knots to the ones it is given, by default at the smallest and largest [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization). So the natural [spline](#def-spline) in [Example 15](#exm-natural-cubic-spline) has $K = 5$ knots (39, 45, 50, 55, and 59) and 5 [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), counting the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The cubic spline in that example has only the $K = 3$ inner knots, and it has $3 + 4 = 7$ coefficients. Between the outermost knots, the function is still a cubic spline. The constraints change the [least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit there too, so the curve is not the same as the unconstrained one. Beyond the outermost knots, the straight line is almost always a better-behaved extrapolation than an unconstrained cubic.
 
 R provides natural cubic splines via [`splines::ns()`](https://rdrr.io/r/splines/ns.html). For routine work, **natural cubic splines are the default recommendation** over unconstrained cubic splines.
 
@@ -600,17 +709,17 @@ Regression splines force the modeler to make several choices — basis type, num
 
 > **NOTE:**
 >
-> **Definition 9 (Smoothing spline (penalized least squares))** Among all twice-differentiable functions $g$, the **smoothing spline with smoothing parameter** $\lambda\ge 0$ is the minimizer of [\[9\]](#ref-wikipedia_smoothing_spline):
+> **Definition 10 (Smoothing spline (penalized least squares))** Among all twice-differentiable functions $g$, the **smoothing spline with smoothing parameter** $\lambda\ge 0$ is the minimizer of [\[11\]](#ref-wikipedia_smoothing_spline):
 >
 > $$\underbrace{\sum_{i=1}^n{\mathopen{}\left(y_{i} - g(x_{i})\right)\mathclose{}}^2}_{\text{fit to data}}
 > + \lambda\underbrace{\int_{t=-\infty}^{\infty} {\mathopen{}\left(g''(t)\right)\mathclose{}}^{2} \, dt}_{\text{penalty on wiggliness}}
-> \tag{3}$$
+> \tag{4}$$
 >
 > The first term rewards close fit to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The second term penalizes a large [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $g''(t)$, that is, a fast change in [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
 
 > **NOTE:**
 >
-> **Example 15 (Effect of the smoothing parameter on a fitted curve)** Consider fitting a smoothing spline to a scatterplot of 200 observations from a U-shaped exposure–outcome relationship.
+> **Example 16 (Effect of the smoothing parameter on a fitted curve)** Consider fitting a smoothing spline to a scatterplot of 200 observations from a U-shaped exposure–outcome relationship.
 >
 > - With $\lambda$ very small (near zero), the fitted curve passes through every point — it wiggles through the noise and overfits.
 > - With $\lambda$ very large, the fitted curve is a straight line — it misses the U-shape entirely.
@@ -652,7 +761,7 @@ Regression splines force the modeler to make several choices — basis type, num
 > \underbrace{\mathopen{}\left({\mathbf{B}}^{\top}\mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}^{-1}}_{q \times q}
 > \underbrace{{\mathbf{B}}^{\top}}_{q \times n}$$
 >
-> [\[2, Sec. 4.2\]](#ref-wood2017generalized), [\[10, Sec. 5.4\]](#ref-hastie2009esl2e).
+> [\[2, Sec. 4.2\]](#ref-wood2017generalized), [\[12, Sec. 5.4\]](#ref-hastie2009esl2e).
 
 > **NOTE:**
 >
@@ -711,11 +820,11 @@ Regression splines force the modeler to make several choices — basis type, num
 > && \text{(definition of } \mathbf{S}_\lambda\text{)}
 > \end{aligned}$$
 
-The smoothing spline of [Definition 9](#def-smoothing-spline) is a special case. By [Remark 4](#rem-smoothing-spline-natural-cubic), its minimizer is a natural cubic spline, so it has the form $g(x) = \sum_{k=1}^{q} \beta_k b_k(x)$ in a natural cubic spline [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis), and its penalty is $\int_{t=-\infty}^{\infty} g''(t)^2\,dt = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with $P_{jk} = \int_{t=-\infty}^{\infty} b_j''(t)\, b_k''(t)\,dt$.
+The smoothing spline of [Definition 10](#def-smoothing-spline) is a special case. By [Remark 4](#rem-smoothing-spline-natural-cubic), its minimizer is a natural cubic spline, so it has the form $g(x) = \sum_{k=1}^{q} \beta_k b_k(x)$ in a natural cubic spline [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis), and its penalty is $\int_{t=-\infty}^{\infty} g''(t)^2\,dt = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with $P_{jk} = \int_{t=-\infty}^{\infty} b_j''(t)\, b_k''(t)\,dt$.
 
 > **NOTE:**
 >
-> **Example 16 (Penalizing the slope of a three-point fit)**
+> **Example 17 (Penalizing the slope of a three-point fit)**
 >
 > Suppose that a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation):
 >
@@ -739,7 +848,7 @@ The smoothing spline of [Definition 9](#def-smoothing-spline) is a special case
 > \\ &= \begin{bmatrix}3 \\ 1\end{bmatrix}
 > && \text{(} 1 + 0 + 2 = 3,\ -1 + 0 + 2 = 1\text{)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
 > Then ${\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P} = \begin{bmatrix}3 & 0 \\ 0 & 2 + \lambda\end{bmatrix}$. This matrix is diagonal, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is diagonal too:
 >
@@ -750,7 +859,7 @@ The smoothing spline of [Definition 9](#def-smoothing-spline) is a special case
 > \\ &= \begin{bmatrix}1 \\ 1/(2 + \lambda)\end{bmatrix}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > - With $\lambda= 0$, the slope is $1/2 = 0.5$: the ordinary least-squares slope.
 > - With $\lambda= 2$, the slope shrinks to $1/4 = 0.25$.
@@ -766,14 +875,14 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 
 > **NOTE:**
 >
-> **Definition 10 (Effective degrees of freedom)** $$\text{EDF}(\lambda) \stackrel{\text{def}}{=}\text{tr}(\mathbf{S}_\lambda)
+> **Definition 11 (Effective degrees of freedom)** $$\text{EDF}(\lambda) \stackrel{\text{def}}{=}\text{tr}(\mathbf{S}_\lambda)
 > = \sum_{i=1}^n \frac{\partial \hat{y}_i}{\partial y_i}.$$
 
 > **NOTE:**
 >
-> **Example 17 (Effective degrees of freedom of the three-point fit)**
+> **Example 18 (Effective degrees of freedom of the three-point fit)**
 >
-> In [Example 16](#exm-penalized-least-squares), the smoother matrix has entries
+> In [Example 17](#exm-penalized-least-squares), the smoother matrix has entries
 >
 > $$\begin{aligned}
 > (\mathbf{S}_\lambda)_{ij}
@@ -794,7 +903,7 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 > \\ &= 1 + \frac{2}{2 + \lambda}
 > && \text{(} \textstyle\sum_{i=1}^3 x_{i}^2 = 2\text{)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 >
 > - With $\lambda= 0$, $\text{EDF} = 2$: an unpenalized line has two parameters.
 > - With $\lambda= 2$, $\text{EDF} = 1.5$: the penalized slope counts as half a parameter.
@@ -883,10 +992,26 @@ summary(m_ss)  # reports EDF of the s(age) term
 #> 
 #> R-sq.(adj) =  0.0085   Deviance explained = 0.901%
 #> -REML =  16239  Scale est. = 1814.6    n = 3141
-plot(m_ss)     # plots the fitted smooth with CI band
 ```
 
-[![](generalized-additive-models_files/figure-html/unnamed-chunk-5-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-5-1.png)
+[Figure 3](#fig-smoothing-spline-age) plots the smooth of age from `m_ss`.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> plot(
+>   m_ss,
+>   scheme = 1,
+>   xlab = "Age (years)",
+>   ylab = "Smooth of age (mg/dL)"
+> )
+> ```
+>
+> [![Smooth of age in the cholesterol model, from age 39 to 59, with a shaded band. The curve rises from about -6 at age 39 to about 8 at age 59, and is less steep after age 52. The band is widest at the oldest ages.](generalized-additive-models_files/figure-html/unnamed-chunk-6-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-6-1.png "Figure 3: Estimated smooth of age in the model of cholesterol. The smooth has mean zero over the data, and the band extends two standard errors to each side.")
+>
+> Figure 3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooth of age in the model of cholesterol. The smooth has mean zero over the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and the band extends two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side.
 
 We’ll return to [`mgcv::s()`](https://rdrr.io/pkg/mgcv/man/s.html) in [Section 10](#sec-gam-fitting) — the same [`s()`](https://rdrr.io/pkg/mgcv/man/s.html) syntax extends to multi-predictor additive models with no additional machinery.
 
@@ -900,15 +1025,77 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> **Definition 11 (Local regression at** $x_0$) To estimate the regression function $f(x_0)$ at a target point $x_0$:
+> **Definition 12 (Tricube kernel)**
 >
-> 1.  Choose a **bandwidth** $s \in (0, 1]$, also called the **span**. Take the fraction $s$ of training observations with $x_i$ closest to $x_0$ — this is the **local neighborhood**.
-> 2.  **Weight** the neighborhood observations using a kernel that gives higher weight to points closer to $x_0$ and zero weight to points outside the neighborhood. The tricube kernel $K(u) = (1 - |u|^3)^3 {\mathbb{1}\mathopen{}\left(|u| \le 1\right)\mathclose{}}$ is the standard choice.
-> 3.  **Fit a low-degree polynomial** (constant, linear, or quadratic) by weighted least squares to the neighborhood, using the kernel weights. The fitted value at $x_0$ is the prediction $\hat{f}(x_0)$.
+> The **tricube kernel** is the function that gives weight 1 to $u = 0$, less weight to a $u$ with a larger [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) $\mathopen{}\left|u\right|\mathclose{}$, and weight 0 once $\mathopen{}\left|u\right|\mathclose{}$ reaches 1 [\[13\]](#ref-wikipedia_local_regression):
+>
+> $$K(u) \stackrel{\text{def}}{=}(1 - \mathopen{}\left|u\right|\mathclose{}^3)^3 {\mathbb{1}\mathopen{}\left(\mathopen{}\left|u\right|\mathclose{} \le 1\right)\mathclose{}} \tag{8}$$
 
 > **NOTE:**
 >
-> **Example 18 (LOESS fit on age–cholesterol)** To smooth the relationship between age and total cholesterol in the WCGS data using LOESS with a span of 0.5:
+> **Example 19 (Weights from the tricube kernel)** Here are three weights from the [tricube kernel](#def-tricube-kernel):
+>
+> $$\begin{aligned}
+> K(0) &= (1 - 0)^3 = 1
+> \\
+> K(0.5) &= (1 - 0.125)^3 \approx 0.67
+> \\
+> K(2) &= 0
+> && \text{(because } \mathopen{}\left|2\right|\mathclose{} > 1 \text{)}
+> \end{aligned}
+> \tag{9}$$
+>
+> [Figure 4](#fig-tricube-kernel) shows the weight for every $u$ from $-2$ to 2.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > tricube <- function(u) {
+> >   inside <- abs(u) <= 1
+> >   inside * (1 - abs(u)^3)^3
+> > }
+> > u_grid <- seq(-2, 2, by = 0.01)
+> > tricube_curve <- data.frame(u = u_grid)
+> > tricube_curve$weight <- tricube(tricube_curve$u)
+> > u_dots <- c(0, 0.5, 2)
+> > tricube_dots <- data.frame(u = u_dots)
+> > tricube_dots$weight <- tricube(tricube_dots$u)
+> >
+> > ggplot(tricube_curve) +
+> >   aes(x = u, y = weight) +
+> >   geom_line(color = "#0072B2", linewidth = 0.8) +
+> >   geom_point(data = tricube_dots, size = 3) +
+> >   labs(x = "Kernel input, u", y = "Weight K(u)") +
+> >   theme_bw()
+> > ```
+> >
+> > [![The tricube kernel weight against u, for u from -2 to 2. The curve is 0 up to -1, rises to a flat top of 1 at 0, and falls back to 0 at 1, where it stays. Dots mark a weight of 1 at 0, about 0.67 at 0.5, and 0 at 2.](generalized-additive-models_files/figure-html/tricube-kernel-1.png)](generalized-additive-models_files/figure-html/tricube-kernel-1.png "Figure 4: The tricube kernel K(u). The dots are the three values in Equation 9.")
+> >
+> > Figure 4: The [tricube kernel](#def-tricube-kernel) $K(u)$. The dots are the three values in [Equation 9](#eq-tricube-values).
+
+> **NOTE:**
+>
+> **Definition 13 (Local regression estimate at** $x_0$)
+>
+> To [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the regression function $f(x_0)$ at a value $x_0$ of the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$:
+>
+> 1.  Choose a bandwidth $s \in (0, 1]$, also called the [span](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#def-span). Take the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) $s$ of the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in the [training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) with $x_{i}$ closest to $x_0$. These observations are the local neighborhood. Let $h$ be the largest $\mathopen{}\left|x_{i}- x_0\right|\mathclose{}$ among them.
+> 2.  Weight each observation, with higher weight for values closer to $x_0$ and zero weight for values outside the neighborhood. The standard choice is the [tricube kernel](#def-tricube-kernel) $K$, which gives the weight $w_i = K\mathopen{}\left((x_{i}- x_0)/h\right)\mathclose{}$.
+> 3.  Fit a [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) of low [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d$ (constant, linear, or [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial)) by weighted [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), using those weights.
+>
+> The **local regression estimate** at $x_0$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) there, which is the constant term $\hat{a}_0$ of that polynomial [\[13\]](#ref-wikipedia_local_regression):
+>
+> $$\hat{f}(x_0) \stackrel{\text{def}}{=}\hat{a}_0,
+> \qquad
+> (\hat{a}_0, \ldots, \hat{a}_d) = \arg \min_{a_0, \ldots, a_d}
+> \sum_{i=1}^nw_i {\mathopen{}\left(y_{i} - \sum_{j=0}^{d} a_j (x_{i}- x_0)^j\right)\mathclose{}}^2
+> \tag{10}$$
+
+> **NOTE:**
+>
+> **Example 20 (LOESS fit on age–cholesterol)** To smooth the relationship between age and total cholesterol in the WCGS data using LOESS with a span of 0.5:
 >
 > Show R code
 >
@@ -916,7 +1103,7 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 > m_loess <- loess(chol ~ age, data = wcgs, span = 0.5)
 > ```
 >
-> At age 50, the local neighborhood is the 50% of observations with ages closest to 50. Each observation in that window is weighted by the tricube kernel — down-weighted as its age moves away from 50, zero weight outside the window. By default, [`loess()`](https://rdrr.io/r/stats/loess.html) fits a [quadratic polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) (`degree = 2`). So the predicted cholesterol at age 50 is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) from a weighted [least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) regression on age and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over that neighborhood, as [Figure 2](#fig-local-regression) shows.
+> At age 50, the local neighborhood is the 50% of observations with ages closest to 50. Each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in that window is weighted by the [tricube kernel](#def-tricube-kernel) — down-weighted as its age moves away from 50, with zero weight outside the window. By default, [`loess()`](https://rdrr.io/r/stats/loess.html) fits a [quadratic polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) (`degree = 2`). So the predicted cholesterol at age 50 is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) from a weighted [least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) regression on age and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over that neighborhood, as [Figure 5](#fig-local-regression) shows.
 >
 > > **NOTE:**
 > >
@@ -955,9 +1142,9 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Mean cholesterol against age from 39 to 59 years, one gray dot per age. The dots are largest near age 50 and shrink to the smallest size at ages 44 and 56. A solid orange parabola runs from age 44 to age 56 and peaks near age 53. A dashed curve for the whole age range meets the parabola at age 50, where a diamond marks the prediction of about 232 mg/dL.](generalized-additive-models_files/figure-html/local-regression-at-50-1.png)](generalized-additive-models_files/figure-html/local-regression-at-50-1.png "Figure 2: LOESS predicts cholesterol at age 50 from a curve fit to the nearby ages. Each dot is the mean cholesterol at one age. The solid curve is the local fit for age 50, and the diamond is its value there. The dashed curve joins the LOESS predictions at all the ages.")
+> > [![Mean cholesterol against age from 39 to 59 years, one gray dot per age. The dots are largest near age 50 and shrink to the smallest size at ages 44 and 56. A solid orange parabola runs from age 44 to age 56 and peaks near age 53. A dashed curve for the whole age range meets the parabola at age 50, where a diamond marks the prediction of about 232 mg/dL.](generalized-additive-models_files/figure-html/local-regression-at-50-1.png)](generalized-additive-models_files/figure-html/local-regression-at-50-1.png "Figure 5: LOESS predicts cholesterol at age 50 from a curve fit to the nearby ages. Each dot is the mean cholesterol at one age. The solid curve is the local fit for age 50, and the diamond is its value there. The dashed curve joins the LOESS predictions at all the ages.")
 > >
-> > Figure 2: LOESS [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value) cholesterol at age 50 from a curve fit to the nearby ages. Each dot is the mean cholesterol at one age. The solid curve is the local fit for age 50, and the diamond is its value there. The dashed curve joins the LOESS [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) at all the ages.
+> > Figure 5: LOESS [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value) cholesterol at age 50 from a curve fit to the nearby ages. Each dot is the mean cholesterol at one age. The solid curve is the local fit for age 50, and the diamond is its value there. The dashed curve joins the LOESS [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) at all the ages.
 
 > **NOTE:**
 >
@@ -965,11 +1152,11 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> **Theorem 3 (A local constant fit is a kernel-weighted average)** In [Definition 11](#def-local-regression), suppose the local polynomial has degree 0 (a constant $a$), and let $w_i \ge 0$ be the kernel weight of observation $i$ at the target point $x_0$, with $\sum_{i=1}^n w_i > 0$. Then the weighted least-squares fit at $x_0$ is the weighted average
+> **Theorem 3 (A local constant fit is a kernel-weighted average)** In [Definition 13](#def-local-regression), suppose the local polynomial has degree 0 (a constant $a$), and let $w_i \ge 0$ be the kernel weight of observation $i$ at the target point $x_0$, with $\sum_{i=1}^n w_i > 0$. Then the weighted least-squares fit at $x_0$ is the weighted average
 >
 > $$\hat{f}(x_0) = \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}$$
 >
-> [\[10, Sec. 6.1\]](#ref-hastie2009esl2e).
+> [\[12, Sec. 6.1\]](#ref-hastie2009esl2e).
 
 > **NOTE:**
 >
@@ -993,13 +1180,13 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 > \\ a &= \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}
 > && \text{(divide by } 2 \textstyle\sum_{i=1}^nw_i > 0\text{)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{11}$$
 >
 > The second derivative $Q''(a) = 2\sum_{i=1}^n w_i$ is positive, so this stationary point is the minimizer.
 
 > **NOTE:**
 >
-> **Example 19 (A tricube-weighted average)** Take the target point $x_0 = 0$ and a local neighborhood of five observations whose farthest member lies at distance 1 from $x_0$, so the scaled distances are $u_i = x_i - x_0 = x_i$:
+> **Example 21 (A tricube-weighted average)** Take the target point $x_0 = 0$ and a local neighborhood of five observations whose farthest member lies at distance 1 from $x_0$, so the scaled distances are $u_i = x_i - x_0 = x_i$:
 >
 > | $x_i$ | $y_i$ | $w_i = K(u_i) = (1 - \mathopen{}\left|u_i\right|\mathclose{}^3)^3$ |
 > |----|----|----|
@@ -1040,21 +1227,29 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 
 ## 7.4 Local regression in R
 
-Show R code
+[Figure 6](#fig-loess-cholesterol-age) adds a LOESS curve to a [scatter plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) of the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-``` downlit
-m_loess <- loess(chol ~ age, data = wcgs, span = 0.5)
-grid <- data.frame(age = seq(min(wcgs$age), max(wcgs$age), length.out = 200))
-grid$fit <- predict(m_loess, newdata = grid)
-
-# Inside ggplot2, geom_smooth() with method = "loess"
-# is the standard scatterplot smoother:
-ggplot(wcgs, aes(x = age, y = chol)) +
-  geom_point(alpha = 0.2) +
-  geom_smooth(method = "loess", span = 0.5)
-```
-
-[![](generalized-additive-models_files/figure-html/unnamed-chunk-7-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-7-1.png)
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> # loess() and predict() give the numbers;
+> # in a plot, ggplot2 can fit the same curve.
+> m_loess <- loess(chol ~ age, data = wcgs, span = 0.5)
+> ages <- data.frame(age = 39:59)
+> ages$fit <- predict(m_loess, newdata = ages)
+>
+> ggplot(wcgs) +
+>   aes(x = age, y = chol) +
+>   geom_point(alpha = 0.2) +
+>   geom_smooth(method = "loess", formula = y ~ x, span = 0.5) +
+>   labs(x = "Age (years)", y = "Cholesterol (mg/dL)")
+> ```
+>
+> [![Scatter plot of cholesterol against age, from 39 to 59 years, with a LOESS curve. Most cholesterol values are between 120 and 350 mg/dL at every age. The curve is nearly level: it rises from about 221 at age 39 to about 233 near age 52.](generalized-additive-models_files/figure-html/unnamed-chunk-8-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-8-1.png "Figure 6: Cholesterol against age in the WCGS data, with a LOESS curve that uses the nearest half of the data at each age, and its 95% confidence band.")
+>
+> Figure 6: Cholesterol against age in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with a LOESS curve that uses the nearest half of the data at each age, and its 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 For most modeling work in this chapter we’ll prefer the smoothing-spline approach via [`mgcv::s()`](https://rdrr.io/pkg/mgcv/man/s.html), which produces a global fit with full inferential machinery. LOESS is best thought of as a **diagnostic smoother** — an unobtrusive way to overlay the local mean of a scatterplot to check whether a parametric fit is missing nonlinearity.
 
@@ -1064,11 +1259,11 @@ This section illustrates the methods of [Section 2](#sec-polynomial-regression)
 
 We generate $n = 200$ noisy [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from a smooth nonlinear [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)
 
-$$f(x) = {\sin\mathopen{}\left(x\right)\mathclose{}} + 0.3 {\sin\mathopen{}\left(3 x\right)\mathclose{}}, \quad x\in [0, 2\pi] \tag{8}$$
+$$f(x) = {\sin\mathopen{}\left(x\right)\mathclose{}} + 0.3 {\sin\mathopen{}\left(3 x\right)\mathclose{}}, \quad x\in [0, 2\pi] \tag{12}$$
 
 with additive [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) noise ($\sigma= 0.4$). The truth is bumpy enough to show how the methods differ.
 
-We fit seven models. We chose 5 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) with equal [counts](https://morrison-lab.github.io/sds/data.html#def-count) for the step function, so that each bin mean is an [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of 40 observations. To compare a stiff curve with a flexible one, we gave the natural [cubic spline](#def-spline) 6 [degrees of freedom](#def-effective-degrees-of-freedom) and the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) twice as many (not counting the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept)). [Figure 3](#fig-method-comparison-overlay) shows the fits with their 95% bands.
+We fit seven models. We chose 5 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) with equal [counts](https://morrison-lab.github.io/sds/data.html#def-count) for the step function, so that each bin mean is an [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of 40 observations. To compare a stiff curve with a flexible one, we gave the natural [cubic spline](#def-spline) 6 [degrees of freedom](#def-effective-degrees-of-freedom) and the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) twice as many (not counting the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept)). [Figure 7](#fig-method-comparison-overlay) shows the fits with their 95% bands.
 
 Show R code
 
@@ -1122,13 +1317,13 @@ bands$method <- factor(bands$method, levels = names(fits))
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Seven panels, one per method. Each shows the same scattered dots, the true curve in black, and a fitted curve with a band in orange. The true curve has two humps up to about x = 3 and two dips after it. The straight line and the quadratic slope down through the middle and miss the humps. The degree-12 polynomial follows the curve but wiggles, and its band widens sharply at both ends. The step function has flat pieces with two large jumps. The natural cubic spline misses the rise at the left end and the rise at the right end. The smoothing spline follows the curve closely, and LOESS follows it with flatter humps.](generalized-additive-models_files/figure-html/method-comparison-plot-1.png)](generalized-additive-models_files/figure-html/method-comparison-plot-1.png "Figure 3: Seven ways to fit the same 200 observations differ most where the true curve bends. The dots are the observations, and the shaded regions are 95% pointwise confidence bands for the mean.")
+> [![Seven panels, one per method. Each shows the same scattered dots, the true curve in black, and a fitted curve with a band in orange. The true curve has two humps up to about x = 3 and two dips after it. The straight line and the quadratic slope down through the middle and miss the humps. The degree-12 polynomial follows the curve but wiggles, and its band widens sharply at both ends. The step function has flat pieces with two large jumps. The natural cubic spline misses the rise at the left end and the rise at the right end. The smoothing spline follows the curve closely, and LOESS follows it with flatter humps.](generalized-additive-models_files/figure-html/method-comparison-plot-1.png)](generalized-additive-models_files/figure-html/method-comparison-plot-1.png "Figure 7: Seven ways to fit the same 200 observations differ most where the true curve bends. The dots are the observations, and the shaded regions are 95% pointwise confidence bands for the mean.")
 >
-> Figure 3: Seven ways to fit the same 200 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) differ most where the true curve bends. The dots are the observations, and the shaded regions are 95% pointwise [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the mean.
+> Figure 7: Seven ways to fit the same 200 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) differ most where the true curve bends. The dots are the observations, and the shaded regions are 95% pointwise [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the mean.
 
 To put a number on each fit, we use the [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) (RMSE) over $m = 400$ equally spaced values $x_1, \ldots, x_m$ from the smallest to the largest [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $x$:
 
-$$\text{RMSE} = \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{9}$$
+$$\text{RMSE} = \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{13}$$
 
 Here the RMSE compares each fit with the true curve, which we know because we simulated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). [Table 1](#tbl-method-comparison) reports it, with the share of those values at which the band contains the true curve.
 
@@ -1182,19 +1377,19 @@ We’re now ready to assemble the **generalized additive model**. The idea is to
 
 > **NOTE:**
 >
-> **Definition 12 (Generalized additive model)** Let $Y$ be a response variable with conditional distribution from an exponential family (Gaussian, [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), Poisson, etc.), and let $X = (X_1, \ldots, X_p)$ be predictors. A **generalized additive model** (GAM) specifies
+> **Definition 14 (Generalized additive model)**
 >
-> $$g({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}) = \beta_0 + f_1(x_1) + f_2(x_2) + \cdots + f_p(x_p),$$
+> Let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) whose [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) comes from an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family) ([Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), etc.), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_p)$ be [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **generalized additive model** (GAM) specifies [\[14\]](#ref-wikipedia_generalized_additive_model):
 >
-> where:
+> $${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \beta_0 + f_1(x_1) + f_2(x_2) + \cdots + f_p(x_p) \tag{14}$$
 >
-> - $g$ is a link function (identity for Gaussian, logit for binary, log for Poisson — same as in a GLM).
-> - Each $f_j$ is a **smooth function** of the $j$-th predictor, estimated from the data.
-> - $\beta_0$ is an intercept (sometimes absorbed into one of the $f_j$’s via a centering constraint).
+> - $g$ is a [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) as in a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm): the identity for Gaussian, the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) for binary, and the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) for Poisson.
+> - Each $f_j$ is a smooth function of predictor $j$, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> - $\beta_0$ is an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), sometimes absorbed into one of the $f_j$ by a centering constraint.
 
 > **NOTE:**
 >
-> **Example 20 (GAM for CHD risk)** For the WCGS data with continuous predictors age, systolic blood pressure, and cholesterol, a GAM for CHD on the logit scale is
+> **Example 22 (GAM for CHD risk)** For the WCGS data with continuous predictors age, systolic blood pressure, and cholesterol, a GAM for CHD on the logit scale is
 >
 > $${\operatorname{logit}\mathopen{}\left\{\Pr(\text{chd69} = 1 \mid \text{age}, \text{sbp}, \text{chol})\right\}\mathclose{}}
 > = \beta_0 + f_1(\text{age}) + f_2(\text{sbp}) + f_3(\text{chol}),$$
@@ -1205,7 +1400,7 @@ We’re now ready to assemble the **generalized additive model**. The idea is to
 >
 > *Remark 7* (What counts as a smooth function). A “smooth function” in practice means a regression spline, [smoothing spline](#def-smoothing-spline), or other smoother — anything that is a [basis expansion](#def-basis-expansion) in one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), with the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_{jk}$ [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) jointly across all predictors:
 >
-> $$f_j(x_j) = \sum_{k=1}^{K_j} \beta_{jk} b_{jk}(x_j) \tag{10}$$
+> $$f_j(x_j) = \sum_{k=1}^{K_j} \beta_{jk} b_{jk}(x_j) \tag{15}$$
 
 The model class includes ordinary linear regression as a special case (every $f_j$ is just $\beta_j x_j$) and ordinary GLMs as another special case (same — every $f_j$ linear, with the right link function). The point of the GAM extension is to let *some* $f_j$ be nonlinear while keeping the predictor contributions additive.
 
@@ -1255,15 +1450,15 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 
 > **NOTE:**
 >
-> **Definition 13 (Distributional regression model, GAMLSS)** Let the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, given the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with $K$ parameters, $\theta_1, \ldots, \theta_K$. A **distributional regression model** gives each parameter $\theta_k$ its own [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g_k$, its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_{0k}$, and its own [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) $f_{jk}$ of each predictor $x_j$:
+> **Definition 15 (Distributional regression model, GAMLSS)** Let the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, given the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with $K$ parameters, $\theta_1, \ldots, \theta_K$. A **distributional regression model** gives each parameter $\theta_k$ its own [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g_k$, its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_{0k}$, and its own [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) $f_{jk}$ of each predictor $x_j$:
 >
-> $$g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{11}$$
+> $$g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{16}$$
 >
-> The model is also called a **generalized additive model for location, scale, and shape** (GAMLSS) [\[11\]](#ref-rigby2005gamlss).
+> The model is also called a **generalized additive model for location, scale, and shape** (GAMLSS) [\[15\]](#ref-rigby2005gamlss).
 
 > **NOTE:**
 >
-> **Example 21 (Blood pressure varies more among older men)** In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), older men have higher systolic blood pressure on average, and their blood pressures are also more spread out. We compare two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models: one with the same [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at every age, and one with a [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) of age for the mean and another for the standard deviation. The [`gaulss()`](https://rdrr.io/pkg/mgcv/man/gaulss.html) family in `mgcv` fits the second model from a list. The first `formula` in the list is for the mean, and the second is for the standard deviation.
+> **Example 23 (Blood pressure varies more among older men)** In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), older men have higher systolic blood pressure on average, and their blood pressures are also more spread out. We compare two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models: one with the same [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at every age, and one with a [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) of age for the mean and another for the standard deviation. The [`gaulss()`](https://rdrr.io/pkg/mgcv/man/gaulss.html) family in `mgcv` fits the second model from a list. The first `formula` in the list is for the mean, and the second is for the standard deviation.
 >
 > Show R code
 >
@@ -1291,7 +1486,7 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 > }
 > ```
 >
-> Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) standard deviation rises from 11.9 mm Hg at age 39 to 17.5 mm Hg at age 59 ([Figure 4](#fig-gam-sbp-distributional)).
+> Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) standard deviation rises from 11.9 mm Hg at age 39 to 17.5 mm Hg at age 59 ([Figure 8](#fig-gam-sbp-distributional)).
 >
 > > **NOTE:**
 > >
@@ -1367,9 +1562,9 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two panels against age from 39 to 59 years. In the left panel, the mean systolic blood pressure rises from about 125 to 134 mm Hg, and the curves of the two models nearly coincide. In the right panel, the standard deviation in the second model rises from about 12 to 17.5 mm Hg, through the middle of the scattered sample values, while the first model is flat at 14.8 mm Hg. In the left panel, the confidence bands of the two models overlap at every age. In the right panel, the bands overlap only near age 45.](generalized-additive-models_files/figure-html/gam-sbp-mean-sd-1.png)](generalized-additive-models_files/figure-html/gam-sbp-mean-sd-1.png "Figure 4: Mean and standard deviation of systolic blood pressure by age, in two normal models. Each dot is the sample value for one year of age. The shaded bands are 95% confidence bands.")
+> > [![Two panels against age from 39 to 59 years. In the left panel, the mean systolic blood pressure rises from about 125 to 134 mm Hg, and the curves of the two models nearly coincide. In the right panel, the standard deviation in the second model rises from about 12 to 17.5 mm Hg, through the middle of the scattered sample values, while the first model is flat at 14.8 mm Hg. In the left panel, the confidence bands of the two models overlap at every age. In the right panel, the bands overlap only near age 45.](generalized-additive-models_files/figure-html/gam-sbp-mean-sd-1.png)](generalized-additive-models_files/figure-html/gam-sbp-mean-sd-1.png "Figure 8: Mean and standard deviation of systolic blood pressure by age, in two normal models. Each dot is the sample value for one year of age. The shaded bands are 95% confidence bands.")
 > >
-> > Figure 4: Mean and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of systolic blood pressure by age, in two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models. Each dot is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) value for one year of age. The shaded bands are 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) bands.
+> > Figure 8: Mean and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of systolic blood pressure by age, in two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models. Each dot is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) value for one year of age. The shaded bands are 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) bands.
 >
 > The two models give nearly the same mean at every age, but they disagree about high blood pressures. At age 59, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a blood pressure over 160 mm Hg is 0.039 with a constant [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), and 0.069 with a standard deviation that varies with age.
 
@@ -1377,7 +1572,7 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 >
 > *Remark 8* (More distributions with `gamlss2`). A [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model has a mean and a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), but no parameter for skewness. In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), blood pressures among men of the same age are skewed to the right, so a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with a skewness parameter could fit them better.
 >
-> The [`gamlss2`](https://gamlss-dev.github.io/gamlss2/) package fits [distributional regression models](#def-distributional-regression) with many families, and it accepts every smooth term from `mgcv`. In a model `formula`, `|` separates the parameters. The model in [Example 21](#exm-distributional-sbp) becomes:
+> The [`gamlss2`](https://gamlss-dev.github.io/gamlss2/) package fits [distributional regression models](#def-distributional-regression) with many families, and it accepts every smooth term from `mgcv`. In a model `formula`, `|` separates the parameters. The model in [Example 23](#exm-distributional-sbp) becomes:
 >
 > Show R code
 >
@@ -1387,7 +1582,7 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 > gamlss2(sbp ~ s(age) | s(age), data = wcgs, family = Normal)
 > ```
 >
-> As of December 2026, the package is not on CRAN. Its [website](https://gamlss-dev.github.io/gamlss2/#installation) explains how to install it. Merder et al. [\[12\]](#ref-merder2026gamlss) review the methods.
+> As of December 2026, the package is not on CRAN. Its [website](https://gamlss-dev.github.io/gamlss2/#installation) explains how to install it. Merder et al. [\[16\]](#ref-merder2026gamlss) review the methods.
 
 # 10 Fitting GAMs in R
 
@@ -1448,27 +1643,38 @@ Show R code
 
 ``` downlit
 gam.check(m)
+#> 
+#> Method: REML   Optimizer: outer newton
+#> full convergence after 7 iterations.
+#> Gradient range [-0.000358419,-2.1343e-05]
+#> (score 821.975 & scale 1).
+#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
+#> Model rank =  29 / 29 
+#> 
+#> Basis dimension (k) checking results. Low p-value (k-index<1) may
+#> indicate that k is too low, especially if edf is close to k'.
+#> 
+#>           k'  edf k-index p-value  
+#> s(age)  9.00 1.00    0.94   0.600  
+#> s(bmi)  9.00 1.00    0.91   0.070 .
+#> s(chol) 9.00 1.82    0.92   0.055 .
+#> ---
+#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 ```
 
-[![](generalized-additive-models_files/figure-html/unnamed-chunk-10-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-10-1.png)
+It also draws the four plots in [Figure 9](#fig-gam-check).
 
-    #> 
-    #> Method: REML   Optimizer: outer newton
-    #> full convergence after 7 iterations.
-    #> Gradient range [-0.000358419,-2.1343e-05]
-    #> (score 821.975 & scale 1).
-    #> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
-    #> Model rank =  29 / 29 
-    #> 
-    #> Basis dimension (k) checking results. Low p-value (k-index<1) may
-    #> indicate that k is too low, especially if edf is close to k'.
-    #> 
-    #>           k'  edf k-index p-value  
-    #> s(age)  9.00 1.00    0.94   0.600  
-    #> s(bmi)  9.00 1.00    0.91   0.070 .
-    #> s(chol) 9.00 1.82    0.92   0.055 .
-    #> ---
-    #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> gam.check(m)
+> ```
+>
+> [![Four diagnostic plots. In the QQ plot of the deviance residuals, the points are close to the reference line except near its middle. The residuals against the linear predictor form two separate curves, one for each value of the outcome. The histogram of the residuals has a tall group of bars below 0 and a short group near 2. The plot of the outcome against the fitted values has two rows, at 0 and 1.](generalized-additive-models_files/figure-html/unnamed-chunk-12-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-12-1.png "Figure 9: Diagnostic plots from gam.check() for the logistic GAM m. The outcome is binary, so its residuals form two groups.")
+>
+> Figure 9: Diagnostic plots from [`gam.check()`](https://rdrr.io/pkg/mgcv/man/gam.check.html) for the [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) GAM `m`. The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is binary, so its [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) form two groups.
 
 Output includes:
 
@@ -1478,15 +1684,19 @@ Output includes:
 
 ## 10.5 Plotting smooths
 
-Show R code
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> plot(m, pages = 1, scheme = 1)
+> ```
+>
+> [![Three plots of partial effects with shaded bands. The smooths of age and BMI are straight, rising lines. The smooth of cholesterol rises from about -1.8 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-13-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-13-1.png "Figure 10: Estimated smooths of age, BMI, and cholesterol in the GAM m, on the log-odds scale. Each smooth has mean zero over the data, and its band extends two standard errors to each side.")
+>
+> Figure 10: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths of age, BMI, and cholesterol in the GAM `m`, on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds). Each smooth has mean zero over the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and its band extends two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side.
 
-``` downlit
-plot(m, pages = 1, shade = TRUE)
-```
-
-[![](generalized-additive-models_files/figure-html/unnamed-chunk-11-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-11-1.png)
-
-produces a panel of partial-effect plots — one per smooth term — with a 2-SE pointwise confidence band. The y-axis is on the **linear predictor scale** by default, centered to mean zero (the smooth’s contribution to $g({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})$ above its mean), not on the response scale.
+[Figure 10](#fig-gam-smooths) has one partial-effect plot for each smooth term, with a 2-SE pointwise [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The y-axis is on the **linear predictor scale** by default, centered to mean zero (the smooth’s contribution to $g({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}})$ above its mean), not on the response scale.
 
 For a publication-quality plot on the response scale, use `predict(m, type = "response", se.fit = TRUE)` on a grid of $X$ values with the other predictors held at typical values.
 
@@ -1533,24 +1743,24 @@ sm_inf$s.table  # smooth terms
 
 Each column reports:
 
-- **`edf`** — effective degrees of freedom of the smooth, as defined in [Definition 10](#def-effective-degrees-of-freedom). An EDF of 1.0 means the smooth has been penalized down to a straight line; higher values mean more wiggliness.
+- **`edf`** — effective degrees of freedom of the smooth, as defined in [Definition 11](#def-effective-degrees-of-freedom). An EDF of 1.0 means the smooth has been penalized down to a straight line; higher values mean more wiggliness.
 - **`Ref.df`** — a reference degrees of freedom used in constructing the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
 - **`Chi.sq`** — the test statistic for “is this smooth different from zero?”.
-- **`p-value`** — an *approximate* p-value for that null. The test statistic doesn’t have an exact $\chi^2$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so `mgcv` uses an approximation [\[13\]](#ref-wood2013pvalues). The approximation treats $\lambda$ as known, although $\lambda$ was selected from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the p-value may be somewhat too low when $\lambda$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) poorly ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
+- **`p-value`** — an *approximate* p-value for that null. The test statistic doesn’t have an exact $\chi^2$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so `mgcv` uses an approximation [\[17\]](#ref-wood2013pvalues). The approximation treats $\lambda$ as known, although $\lambda$ was selected from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the p-value may be somewhat too low when $\lambda$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) poorly ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
 ### 11.1.3 Adjusted $R^2$ and deviance explained
 
 > **NOTE:**
 >
-> **Definition 14 (Deviance explained)** Let $D$ be the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of a model, and let $D_0$ be the [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The **deviance explained** by the model is the share of the null deviance that the model removes [\[14\]](#ref-wiktionary_deviance), [\[15\]](#ref-wiktionary_explained):
+> **Definition 16 (Deviance explained)** Let $D$ be the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of a model, and let $D_0$ be the [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The **deviance explained** by the model is the share of the null deviance that the model removes [\[18\]](#ref-wiktionary_deviance), [\[19\]](#ref-wiktionary_explained):
 >
-> $$\text{deviance explained} \stackrel{\text{def}}{=}\frac{D_0 - D}{D_0} \tag{12}$$
+> $$\text{deviance explained} \stackrel{\text{def}}{=}\frac{D_0 - D}{D_0} \tag{17}$$
 
 > **NOTE:**
 >
-> **Example 22 (Deviance explained by a GAM for coronary heart disease)**
+> **Example 24 (Deviance explained by a GAM for coronary heart disease)**
 >
-> A [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) GAM for coronary heart disease with `dibpat`, `s(age)`, and `s(bmi)` has [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) 1774.2 and [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) 1687.1. By [Equation 12](#eq-deviance-explained), the [deviance explained](#def-deviance-explained) is:
+> A [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) GAM for coronary heart disease with `dibpat`, `s(age)`, and `s(bmi)` has [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) 1774.2 and [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) 1687.1. By [Equation 17](#eq-deviance-explained), the [deviance explained](#def-deviance-explained) is:
 >
 > $$\begin{aligned}
 > \frac{D_0 - D}{D_0}
@@ -1561,7 +1771,7 @@ Each column reports:
 > \\ &\approx 0.049
 > && \text{(divide)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{18}$$
 >
 > So the model explains about 4.9% of the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance).
 
@@ -1602,7 +1812,7 @@ A reasonable workflow:
 
 # 12 Worked example
 
-We’ll fit a logistic GAM to the Western Collaborative Group Study (WCGS) data [\[16\]](#ref-rosenman1975coronary), the coronary-heart-disease cohort introduced in the [logistic regression chapter](../chapters/logistic-regression.llms.md). The outcome is incident coronary heart disease (`chd69`); the continuous risk factors we smooth are age (`age`), body mass index (`bmi`), serum cholesterol (`chol`), and systolic blood pressure (`sbp`) — predictors whose effect on CHD risk need not be linear on the log-odds scale.
+We’ll fit a logistic GAM to the Western Collaborative Group Study (WCGS) data [\[20\]](#ref-rosenman1975coronary), the coronary-heart-disease cohort introduced in the [logistic regression chapter](../chapters/logistic-regression.llms.md). The outcome is incident coronary heart disease (`chd69`); the continuous risk factors we smooth are age (`age`), body mass index (`bmi`), serum cholesterol (`chol`), and systolic blood pressure (`sbp`) — predictors whose effect on CHD risk need not be linear on the log-odds scale.
 
 ## Setup
 
@@ -1726,55 +1936,70 @@ m_gam2 <- gam(
 
 ## Plotting partial-effect curves
 
-Show R code
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> plot(m_gam, pages = 1, scheme = 1, seWithMean = TRUE)
+> ```
+>
+> [![Four plots of partial effects with shaded bands. The smooths of age, BMI, and systolic blood pressure are straight, rising lines, and the band for BMI includes zero throughout. The smooth of cholesterol rises from about -1.6 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png "Figure 11: Estimated smooths in the GAM for heart disease, drawn with plot().")
+>
+> Figure 11: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`plot()`](https://rdrr.io/r/graphics/plot.default.html).
 
-``` downlit
-plot(m_gam, pages = 1, shade = TRUE, seWithMean = TRUE)
-```
+[Figure 11](#fig-gam-partial-effects) has one panel per smooth. Each panel shows the partial effect on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds) with a 2-SE band. Each smooth is centered to have mean zero. By default, the band shows only the uncertainty about the centered smooth. `seWithMean = TRUE` adds the uncertainty about the overall mean, which brings the coverage of the band closer to 95% ([`mgcv` manual, `plot.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
-[![](generalized-additive-models_files/figure-html/unnamed-chunk-17-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-17-1.png)
+For a cleaner ggplot rendering, use [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html), as in [Figure 12](#fig-gam-partial-effects-gratia):
 
-produces one panel per smooth, each showing the partial effect on the log-odds scale with a 2-SE band. Each smooth is centered to have mean zero. By default, the band shows only the uncertainty about the centered smooth. `seWithMean = TRUE` adds the uncertainty about the overall mean, which brings the coverage of the band closer to 95% ([`mgcv` manual, `plot.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
-
-For a cleaner ggplot rendering, [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html) is a one-line alternative:
-
-Show R code
-
-``` downlit
-gratia::draw(m_gam)
-```
-
-[![](generalized-additive-models_files/figure-html/unnamed-chunk-18-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-18-1.png)
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> gratia::draw(m_gam)
+> ```
+>
+> [![Four plots of partial effects with shaded bands, each on its own vertical scale. The smooths of age, BMI, and systolic blood pressure are straight, rising lines. The smooth of cholesterol also rises, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-20-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-20-1.png "Figure 12: Estimated smooths in the GAM for heart disease, drawn with gratia::draw().")
+>
+> Figure 12: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html).
 
 ## Translating to the response scale
 
 Partial-effect plots are on the **link scale** (log-odds for binary). To plot predicted probability against a single predictor — here cholesterol, the predictor with the clearest curvature — hold the others at typical values, build the Wald CI on the **link** scale, then back-transform with [`plogis()`](https://rdrr.io/r/stats/Logistic.html):
 
-Show R code
+[Figure 13](#fig-gam-chol-probability) shows the result.
 
-``` downlit
-grid <- data.frame(
-  chol = seq(min(wcgs$chol), max(wcgs$chol), length.out = 200),
-  age  = median(wcgs$age),
-  bmi  = median(wcgs$bmi),
-  sbp  = median(wcgs$sbp)
-)
-pred <- predict(m_gam, newdata = grid,
-                type = "link", se.fit = TRUE)
-grid$prob  <- plogis(pred$fit)
-grid$lower <- plogis(pred$fit - 1.96 * pred$se.fit)
-grid$upper <- plogis(pred$fit + 1.96 * pred$se.fit)
-
-ggplot(grid, aes(x = chol, y = prob)) +
-  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
-  geom_line() +
-  labs(x = "Serum cholesterol (mg/dL)",
-       y = "Predicted probability of CHD",
-       caption = "Other predictors held at sample medians") +
-  theme_minimal()
-```
-
-[![](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-19-1.png)
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> chol_ends <- range(wcgs$chol)
+> chol_grid <- seq(chol_ends[1], chol_ends[2], length.out = 200)
+> held_fixed <- c("age", "bmi", "sbp")
+> typical_values <- lapply(wcgs[held_fixed], median)
+> grid <- data.frame(chol = chol_grid, typical_values)
+> pred <- predict(m_gam, newdata = grid,
+>                 type = "link", se.fit = TRUE)
+> grid$prob  <- plogis(pred$fit)
+> grid$lower <- plogis(pred$fit - 1.96 * pred$se.fit)
+> grid$upper <- plogis(pred$fit + 1.96 * pred$se.fit)
+>
+> ggplot(grid) +
+>   aes(x = chol, y = prob) +
+>   geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
+>   geom_line() +
+>   labs(
+>     x = "Serum cholesterol (mg/dL)",
+>     y = "Predicted probability of CHD"
+>   ) +
+>   theme_minimal()
+> ```
+>
+> [![Predicted probability of heart disease against cholesterol, with a shaded band. The curve rises from about 0.01 at 103 mg/dL to 0.04 at 200, 0.12 at 300, and 0.27 at 400. The band is narrow up to 300 mg/dL and much wider at higher values: at 400, it extends from about 0.15 to 0.44.](generalized-additive-models_files/figure-html/unnamed-chunk-21-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-21-1.png "Figure 13: Predicted probability of coronary heart disease against cholesterol, with a 95% confidence band. Age, BMI, and blood pressure are held at their sample medians.")
+>
+> Figure 13: [Predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of coronary heart disease against cholesterol, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Age, BMI, and blood pressure are held at their [sample medians](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median).
 
 We compute the CI on the link scale and back-transform because the delta-method SE on `type = "response"` doesn’t respect the \[0, 1\] boundary — Wald intervals built from it can extend outside (0, 1) near the tails of the curve and have non-symmetric coverage. Working on the link scale and applying the monotone [`plogis()`](https://rdrr.io/r/stats/Logistic.html) transformation keeps the interval inside (0, 1) by construction. It also makes the interval asymmetric near a boundary: the side toward 0 or 1 is shorter than the side toward the middle.
 
@@ -1807,7 +2032,7 @@ Pair this with a table giving each smooth’s EDF and approximate p-value, plus 
 
 ## Setup
 
-Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[17, Sec. 7.8\]](#ref-james2023islp).
+Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[21, Sec. 7.8\]](#ref-james2023islp).
 
 ## R
 
@@ -1862,26 +2087,35 @@ anova(fit1, fit2, fit3, fit4, fit5)
 
 The ANOVA p-values suggest degree 3 or 4 is adequate.
 
-Show R code
+[Figure 14](#fig-lab-polynomial) shows the degree-4 fit.
 
-``` downlit
-age_grid <- seq(min(Wage$age), max(Wage$age), length.out = 200)
-pred <- predict(fit4, newdata = data.frame(age = age_grid), se.fit = TRUE)
-df_pred <- data.frame(
-  age = age_grid,
-  fit = pred$fit,
-  lo  = pred$fit - 2 * pred$se.fit,
-  hi  = pred$fit + 2 * pred$se.fit
-)
-ggplot(Wage, aes(age, wage)) +
-  geom_point(alpha = 0.2, size = 0.8) +
-  geom_ribbon(data = df_pred, aes(y = fit, ymin = lo, ymax = hi),
-              alpha = 0.3, fill = "steelblue") +
-  geom_line(data = df_pred, aes(y = fit), colour = "steelblue", linewidth = 1) +
-  labs(title = "Degree-4 polynomial fit", x = "Age", y = "Wage")
-```
-
-[![](generalized-additive-models_files/figure-html/lab-poly-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-poly-plot-r-1.png)
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> age_ends <- range(Wage$age)
+> age_grid <- seq(age_ends[1], age_ends[2], length.out = 200)
+> grid_df <- data.frame(age = age_grid)
+> pred <- predict(fit4, newdata = grid_df, se.fit = TRUE)
+> df_pred <- data.frame(
+>   age = age_grid,
+>   fit = pred$fit,
+>   lo  = pred$fit - 2 * pred$se.fit,
+>   hi  = pred$fit + 2 * pred$se.fit
+> )
+> ggplot(Wage) +
+>   aes(x = age, y = wage) +
+>   geom_point(alpha = 0.2, size = 0.8) +
+>   geom_ribbon(data = df_pred, aes(y = fit, ymin = lo, ymax = hi),
+>               alpha = 0.3, fill = "steelblue") +
+>   geom_line(data = df_pred, aes(y = fit), colour = "steelblue", linewidth = 1) +
+>   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
+> ```
+>
+> [![Scatter plot of wage against age, from 18 to 80 years, with the degree-4 polynomial curve. The curve rises from about 52 thousand dollars at age 18 to about 120 thousand near age 50, then falls to about 82 thousand at age 80. The band is narrow in middle age and widest at age 80.](generalized-additive-models_files/figure-html/lab-poly-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-poly-plot-r-1.png "Figure 14: Degree-4 polynomial regression of wage on age, with a band of two standard errors on each side.")
+>
+> Figure 14: Degree-4 [polynomial regression](#def-polynomial-regression) of wage on age, with a band of two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
 
 ## Python
 
@@ -1960,34 +2194,57 @@ Fit a cubic B-spline with knots at ages 25, 40, and 60, and a natural cubic spli
 
 ## R
 
-Show R code
+[Figure 15](#fig-lab-regression-splines) shows the two fits.
 
-``` downlit
-# Redefine age_grid so the splines section runs in isolation
-# (it's also defined in the poly-plot chunk above).
-age_grid <- seq(min(Wage$age), max(Wage$age), length.out = 200)
-knots <- c(25, 40, 60)
-fit_bs <- lm(wage ~ bs(age, knots = knots), data = Wage)
-fit_ns <- lm(wage ~ ns(age, knots = knots), data = Wage)
-
-pred_bs <- predict(fit_bs, newdata = data.frame(age = age_grid), se.fit = TRUE)
-pred_ns <- predict(fit_ns, newdata = data.frame(age = age_grid), se.fit = TRUE)
-
-df_sp <- data.frame(
-  age = rep(age_grid, 2),
-  fit = c(pred_bs$fit, pred_ns$fit),
-  lo  = c(pred_bs$fit - 2*pred_bs$se.fit, pred_ns$fit - 2*pred_ns$se.fit),
-  hi  = c(pred_bs$fit + 2*pred_bs$se.fit, pred_ns$fit + 2*pred_ns$se.fit),
-  type = rep(c("B-spline", "Natural spline"), each = 200)
-)
-ggplot(Wage, aes(age, wage)) +
-  geom_point(alpha = 0.15, size = 0.6) +
-  geom_ribbon(data = df_sp, aes(y = fit, ymin = lo, ymax = hi, fill = type), alpha = 0.25) +
-  geom_line(data = df_sp, aes(y = fit, colour = type), linewidth = 1) +
-  labs(x = "Age", y = "Wage", colour = NULL, fill = NULL)
-```
-
-[![](generalized-additive-models_files/figure-html/lab-splines-r-1.png)](generalized-additive-models_files/figure-html/lab-splines-r-1.png)
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> # Redefine age_grid so the splines section runs in isolation
+> # (it's also defined in the poly-plot chunk).
+> age_ends <- range(Wage$age)
+> age_grid <- seq(age_ends[1], age_ends[2], length.out = 200)
+> grid_df <- data.frame(age = age_grid)
+> knots <- c(25, 40, 60)
+> fit_bs <- lm(wage ~ bs(age, knots = knots), data = Wage)
+> fit_ns <- lm(wage ~ ns(age, knots = knots), data = Wage)
+>
+> spline_band <- function(fit, type) {
+>   pred <- predict(fit, newdata = grid_df, se.fit = TRUE)
+>   data.frame(
+>     grid_df,
+>     type = type,
+>     fit = pred$fit,
+>     lo  = pred$fit - 2 * pred$se.fit,
+>     hi  = pred$fit + 2 * pred$se.fit
+>   )
+> }
+> df_bs <- spline_band(fit_bs, "B-spline")
+> df_ns <- spline_band(fit_ns, "Natural spline")
+> df_sp <- rbind(df_bs, df_ns)
+>
+> ggplot(Wage) +
+>   aes(x = age, y = wage) +
+>   geom_point(alpha = 0.15, size = 0.6) +
+>   geom_ribbon(
+>     data = df_sp,
+>     aes(y = fit, ymin = lo, ymax = hi, fill = type),
+>     alpha = 0.25
+>   ) +
+>   geom_line(data = df_sp, aes(y = fit, colour = type), linewidth = 1) +
+>   labs(
+>     x = "Age (years)",
+>     y = "Wage (thousands of dollars)",
+>     colour = NULL,
+>     fill = NULL
+>   ) +
+>   theme(legend.position = "bottom")
+> ```
+>
+> [![Scatter plot of wage against age, from 18 to 80 years, with two fitted curves that almost coincide between ages 25 and 65. Both rise from under 65 thousand dollars at age 18 to about 120 thousand near age 50. At age 80, the B-spline curve falls to about 77 thousand and the natural spline to about 93 thousand, and the B-spline band is wider.](generalized-additive-models_files/figure-html/lab-splines-r-1.png)](generalized-additive-models_files/figure-html/lab-splines-r-1.png "Figure 15: Cubic B-spline and natural cubic spline fits of wage on age, with knots at ages 25, 40, and 60. Each band extends two standard errors to each side.")
+>
+> Figure 15: [Cubic B-spline](#def-spline) and [natural cubic spline](#def-natural-cubic-spline) fits of wage on age, with [knots](#def-knot) at ages 25, 40, and 60. Each band extends two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side.
 
 ## Python
 
@@ -2025,12 +2282,12 @@ A smoothing spline selects the penalty parameter $\lambda$ by generalized cross-
 [`smooth.spline()`](https://rdrr.io/r/stats/smooth.spline.html) doesn’t return [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE), but we can compute them. If the penalty stays the same, each [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the wages:
 
 $$\hat{g}(x) = \sum_{i=1}^nw_i(x) \, y_i
-\tag{14}$$
+\tag{19}$$
 
 If the wages are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, then the standard error of the fitted value is:
 
 $${\operatorname{se}\mathopen{}\left(\hat{g}(x)\right)\mathclose{}} = \sigma\sqrt{\sum_{i=1}^nw_i(x)^2}
-\tag{15}$$
+\tag{20}$$
 
 To find each $w_i(x)$, we refit the [spline](#def-spline) to an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) that is 1 at one age and 0 at every other age.
 
@@ -2079,7 +2336,7 @@ df_sm <- data.frame(
 )
 ```
 
-[Figure 5](#fig-lab-smoothers) shows the three curves.
+[Figure 16](#fig-lab-smoothers) shows the three curves.
 
 > **NOTE:**
 >
@@ -2097,9 +2354,9 @@ df_sm <- data.frame(
 >   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 > ```
 >
-> [![Three panels of estimated mean wage against age from 18 to 80 years, one for each smoother. Each curve rises from about 60 thousand dollars at age 18 to about 120 thousand dollars in middle age, then falls to about 85 to 90 thousand dollars at age 80. The spline chosen by GCV is the smoothest and has the narrowest band. The spline with 16 degrees of freedom and the LOESS curve have small bumps in middle age. All three bands are widest at the oldest ages.](generalized-additive-models_files/figure-html/lab-smooth-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-smooth-plot-r-1.png "Figure 5: Estimated mean wage by age from three smoothers, with bands of two standard errors on each side. The bands treat the amount of smoothing as known in advance.")
+> [![Three panels of estimated mean wage against age from 18 to 80 years, one for each smoother. Each curve rises from about 60 thousand dollars at age 18 to about 120 thousand dollars in middle age, then falls to about 85 to 90 thousand dollars at age 80. The spline chosen by GCV is the smoothest and has the narrowest band. The spline with 16 degrees of freedom and the LOESS curve have small bumps in middle age. All three bands are widest at the oldest ages.](generalized-additive-models_files/figure-html/lab-smooth-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-smooth-plot-r-1.png "Figure 16: Estimated mean wage by age from three smoothers, with bands of two standard errors on each side. The bands treat the amount of smoothing as known in advance.")
 >
-> Figure 5: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean wage by age from three smoothers, with bands of two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side. The bands treat the amount of smoothing as known in advance.
+> Figure 16: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean wage by age from three smoothers, with bands of two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side. The bands treat the amount of smoothing as known in advance.
 
 ## Python
 
@@ -2159,7 +2416,7 @@ gam0 <- gam(wage ~ s(age, k = 5) + education, data = Wage)
 anova(gam0, gam2, gam1, test = "F")
 ```
 
-[Figure 6](#fig-lab-gam-continuous) shows the two smooths of `gam1`.
+[Figure 17](#fig-lab-gam-continuous) shows the two smooths of `gam1`.
 
 > **NOTE:**
 >
@@ -2170,9 +2427,9 @@ anova(gam0, gam2, gam1, test = "F")
 > plot(gam1, scheme = 1, seWithMean = TRUE)
 > ```
 >
-> [![Two panels of partial effects on wage, with bands. The effect of year rises in nearly a straight line, from about 3 thousand dollars below average in 2003 to about 4 thousand above in 2009. The effect of age rises from about 37 thousand dollars below average at age 18 to about 7 thousand above near age 47, then falls to about 14 thousand below at age 80, where the band is widest.](generalized-additive-models_files/figure-html/lab-gam-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-plot-r-1.png "Figure 6: Partial effects of year and age on wage, in thousands of dollars, in the model gam1, which also adjusts for education. The shaded bands are two standard errors on each side.")
+> [![Two panels of partial effects on wage, with bands. The effect of year rises in nearly a straight line, from about 3 thousand dollars below average in 2003 to about 4 thousand above in 2009. The effect of age rises from about 37 thousand dollars below average at age 18 to about 7 thousand above near age 47, then falls to about 14 thousand below at age 80, where the band is widest.](generalized-additive-models_files/figure-html/lab-gam-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-plot-r-1.png "Figure 17: Partial effects of year and age on wage, in thousands of dollars, in the model gam1, which also adjusts for education. The shaded bands are two standard errors on each side.")
 >
-> Figure 6: Partial effects of year and age on wage, in thousands of dollars, in the model `gam1`, which also adjusts for education. The shaded bands are two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
+> Figure 17: Partial effects of year and age on wage, in thousands of dollars, in the model `gam1`, which also adjusts for education. The shaded bands are two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
 
 ## Python
 
@@ -2252,7 +2509,7 @@ summary(fit_logit_gam)
 #> UBRE = -0.77287  Scale est. = 1         n = 2732
 ```
 
-[Figure 7](#fig-lab-gam-binary) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) for a worker whose education ended with high school. We calculate each curve and its band in [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds), then apply the [inverse logit](../chapters/binary-outcome-associations.llms.md#def-expit), [`plogis()`](https://rdrr.io/r/stats/Logistic.html).
+[Figure 18](#fig-lab-gam-binary) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) for a worker whose education ended with high school. We calculate each curve and its band in [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds), then apply the [inverse logit](../chapters/binary-outcome-associations.llms.md#def-expit), [`plogis()`](https://rdrr.io/r/stats/Logistic.html).
 
 > **NOTE:**
 >
@@ -2291,9 +2548,9 @@ summary(fit_logit_gam)
 >   theme_bw()
 > ```
 >
-> [![Two panels of the estimated probability of a wage over \$250k, with bands. Against age, the curve is near 0 at age 18, stays between 0.6 and 0.9 percent from about age 38 to age 65, and is near 0 again at age 80, where the band reaches above 7 percent. Against year, from 2003 to 2009, the curve is almost flat near 0.7 percent, inside a band from about 0.3 to 2 percent.](generalized-additive-models_files/figure-html/lab-gam-logistic-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-logistic-plot-r-1.png "Figure 7: Estimated probability of earning more than $250k, for a worker whose education ended with high school. In each panel, the other predictor is at its median: 42 years of age, or the year 2006. The shaded bands are 95% pointwise confidence bands.")
+> [![Two panels of the estimated probability of a wage over \$250k, with bands. Against age, the curve is near 0 at age 18, stays between 0.6 and 0.9 percent from about age 38 to age 65, and is near 0 again at age 80, where the band reaches above 7 percent. Against year, from 2003 to 2009, the curve is almost flat near 0.7 percent, inside a band from about 0.3 to 2 percent.](generalized-additive-models_files/figure-html/lab-gam-logistic-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-logistic-plot-r-1.png "Figure 18: Estimated probability of earning more than $250k, for a worker whose education ended with high school. In each panel, the other predictor is at its median: 42 years of age, or the year 2006. The shaded bands are 95% pointwise confidence bands.")
 >
-> Figure 7: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of earning more than \$250k, for a worker whose education ended with high school. In each panel, the other [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median): 42 years of age, or the year 2006. The shaded bands are 95% pointwise [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 18: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of earning more than \$250k, for a worker whose education ended with high school. In each panel, the other [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median): 42 years of age, or the year 2006. The shaded bands are 95% pointwise [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## Python
 
@@ -2343,7 +2600,7 @@ plt.tight_layout(); plt.show()
 
 ## 14.1 Conceptual exercises
 
-Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[10, Sec. 9.1\]](#ref-hastie2009esl2e).
+Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[12, Sec. 9.1\]](#ref-hastie2009esl2e).
 
 ### 14.1.1 Piecewise polynomial continuity (ISLRv2 Conceptual 1)
 
@@ -2351,7 +2608,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 >
 > **Exercise 1** A cubic polynomial with one interior knot at $\xi$ uses the truncated power basis:
 >
-> $$f(X) = \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 (X-\xi)_+^3  \tag{16}$$
+> $$f(X) = \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 (X-\xi)_+^3  \tag{21}$$
 >
 > Here $(u)_+ = \max(u,0)$ is the positive part of $u$.
 >
@@ -2361,7 +2618,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 >
 > *Solution 1*.
 >
-> For $X< \xi$, the positive part is zero. Substituting that value into [Equation 16](#eq-spline-truncated-basis) leaves the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f_1$:
+> For $X< \xi$, the positive part is zero. Substituting that value into [Equation 21](#eq-spline-truncated-basis) leaves the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f_1$:
 >
 > $$\begin{aligned}
 > f_1(X)
@@ -2370,9 +2627,9 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > &= \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3
 > && \text{(} 0^3 = 0 \text{, so the last term drops out)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{22}$$
 >
-> For $X\ge \xi$, the positive part is $X- \xi$. Substituting that value into [Equation 16](#eq-spline-truncated-basis) adds one cubic term to $f_1$:
+> For $X\ge \xi$, the positive part is $X- \xi$. Substituting that value into [Equation 21](#eq-spline-truncated-basis) adds one cubic term to $f_1$:
 >
 > $$\begin{aligned}
 > f_2(X)
@@ -2381,7 +2638,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > &= f_1(X) + \beta_4 (X-\xi)^3
 > && \text{(the first four terms are } f_1(X) \text{)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
@@ -2404,9 +2661,9 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > &= 0
 > && \text{(} 0^3 = 0 \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{24}$$
 >
-> Adding $f_1(\xi)$ to both sides of [Equation 19](#eq-spline-continuity-value-diff) gives $f_2(\xi) = f_1(\xi)$. The function $f$ is therefore [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the knot.
+> Adding $f_1(\xi)$ to both sides of [Equation 24](#eq-spline-continuity-value-diff) gives $f_2(\xi) = f_1(\xi)$. The function $f$ is therefore [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the knot.
 
 > **NOTE:**
 >
@@ -2432,9 +2689,9 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > &= 0
 > && \text{(} 0^2 = 0 \text{)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{25}$$
 >
-> Adding $f_1^{\prime}(\xi)$ to both sides of [Equation 20](#eq-spline-continuity-first-derivative-diff) gives $f_2^{\prime}(\xi) = f_1^{\prime}(\xi)$.
+> Adding $f_1^{\prime}(\xi)$ to both sides of [Equation 25](#eq-spline-continuity-first-derivative-diff) gives $f_2^{\prime}(\xi) = f_1^{\prime}(\xi)$.
 
 > **NOTE:**
 >
@@ -2462,9 +2719,9 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > &= 0
 > && \text{(anything times zero is zero)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{26}$$
 >
-> Adding $f_1^{\prime\prime}(\xi)$ to both sides of [Equation 21](#eq-spline-continuity-second-derivative-diff) gives $f_2^{\prime\prime}(\xi) = f_1^{\prime\prime}(\xi)$.
+> Adding $f_1^{\prime\prime}(\xi)$ to both sides of [Equation 26](#eq-spline-continuity-second-derivative-diff) gives $f_2^{\prime\prime}(\xi) = f_1^{\prime\prime}(\xi)$.
 
 > **NOTE:**
 >
@@ -2489,9 +2746,9 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > &= 6 \beta_4
 > && \text{(subtract } 6 \beta_3 \text{)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{27}$$
 >
-> The difference in [Equation 22](#eq-spline-continuity-third-derivative-diff) is nonzero whenever $\beta_4 \ne 0$. So the third [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) jumps at the knot. The function and its first and [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the knot. Therefore the truncated power basis gives a cubic spline, which is continuous with continuous first and second derivatives and a jump in the third derivative at each knot.
+> The difference in [Equation 27](#eq-spline-continuity-third-derivative-diff) is nonzero whenever $\beta_4 \ne 0$. So the third [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) jumps at the knot. The function and its first and [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) the knot. Therefore the truncated power basis gives a cubic spline, which is continuous with continuous first and second derivatives and a jump in the third derivative at each knot.
 
 ### 14.1.2 Smoothing spline penalty behavior (ISLRv2 Conceptual 2)
 
@@ -2499,7 +2756,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 >
 > **Exercise 6** The [smoothing spline](#def-smoothing-spline) minimizes the penalized [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss):
 >
-> $$\hat{g} = \arg \min_g \mathopen{}\left\{\sum_{i=1}^n(y_i - g(x_i))^2 + \lambda\int_{t=-\infty}^{\infty} g^{\prime\prime}(t)^2 \, dt\right\}\mathclose{} \tag{23}$$
+> $$\hat{g} = \arg \min_g \mathopen{}\left\{\sum_{i=1}^n(y_i - g(x_i))^2 + \lambda\int_{t=-\infty}^{\infty} g^{\prime\prime}(t)^2 \, dt\right\}\mathclose{} \tag{28}$$
 >
 > Here $\lambda\ge 0$ is the penalty weight, and $g^{\prime\prime}$ is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $g$.
 >
@@ -2507,21 +2764,21 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 
 > **NOTE:**
 >
-> *Solution 6*. As $\lambda\to \infty$, the roughness penalty in [Equation 23](#eq-smoothing-spline-objective) dominates the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss). The penalty is zero only when $g^{\prime\prime}(t) = 0$ for all $t$. The only functions with a zero [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) everywhere are [linear functions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function), $g(x) = a + b x$. So $\hat{g}$ converges to the ordinary least-squares line.
+> *Solution 6*. As $\lambda\to \infty$, the roughness penalty in [Equation 28](#eq-smoothing-spline-objective) dominates the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss). The penalty is zero only when $g^{\prime\prime}(t) = 0$ for all $t$. The only functions with a zero [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) everywhere are [linear functions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function), $g(x) = a + b x$. So $\hat{g}$ converges to the ordinary least-squares line.
 
 > **NOTE:**
 >
-> **Exercise 7** Use the [smoothing spline](#def-smoothing-spline) in [Equation 23](#eq-smoothing-spline-objective), defined in [Exercise 6](#exr-smoothing-penalty).
+> **Exercise 7** Use the [smoothing spline](#def-smoothing-spline) in [Equation 28](#eq-smoothing-spline-objective), defined in [Exercise 6](#exr-smoothing-penalty).
 >
 > Determine the limiting form of $\hat{g}$ as $\lambda\to 0$.
 
 > **NOTE:**
 >
-> *Solution 7*. As $\lambda\to 0$, the roughness penalty in [Equation 23](#eq-smoothing-spline-objective) vanishes. Only the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is left to minimize. That sum is smallest when $g(x_i) = y_i$ for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). So $\hat{g}$ becomes a function that interpolates every training point.
+> *Solution 7*. As $\lambda\to 0$, the roughness penalty in [Equation 28](#eq-smoothing-spline-objective) vanishes. Only the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is left to minimize. That sum is smallest when $g(x_i) = y_i$ for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). So $\hat{g}$ becomes a function that interpolates every training point.
 
 > **NOTE:**
 >
-> **Exercise 8** Use the [smoothing spline](#def-smoothing-spline) in [Equation 23](#eq-smoothing-spline-objective), defined in [Exercise 6](#exr-smoothing-penalty).
+> **Exercise 8** Use the [smoothing spline](#def-smoothing-spline) in [Equation 28](#eq-smoothing-spline-objective), defined in [Exercise 6](#exr-smoothing-penalty).
 >
 > Determine the training [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of $\hat{g}$ as $\lambda\to 0$.
 
@@ -2538,7 +2795,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > &= 0
 > && \text{(a sum of zeros is zero)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{29}$$
 >
 > So the training [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is zero, which is the overfit extreme.
 
@@ -2547,7 +2804,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > **Theorem 4 (Smoothing spline with an infinite penalty is the least-squares line)** Let $(x_1, y_1), \ldots, (x_n, y_n)$ be data with at least two distinct values of $x_i$. For $\lambda\ge 0$, let $\hat{g}_\lambda$ be the [smoothing spline](#def-smoothing-spline) that minimizes
 >
 > $$\sum_{i=1}^n{\mathopen{}\left(y_{i} - g(x_{i})\right)\mathclose{}}^2 + \lambda\int_{t=-\infty}^{\infty} {\mathopen{}\left(g^{\prime\prime}(t)\right)\mathclose{}}^{2} \, dt
-> \tag{25}$$
+> \tag{30}$$
 >
 > As $\lambda\to \infty$, $\hat{g}_\lambda$ converges to the ordinary least-squares line $g(x) = a + bx$.
 
@@ -2562,7 +2819,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > \\ &= \operatorname{RSS}(g_{\text{line}})
 > && \text{(} \text{Rough}(g_{\text{line}}) = 0 \text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{31}$$
 >
 > Neither term on the left is negative, so each is at most $\operatorname{RSS}(g_{\text{line}})$. Therefore $\operatorname{RSS}(\hat{g}_\lambda) \le \operatorname{RSS}(g_{\text{line}})$, and $\text{Rough}(\hat{g}_\lambda) \le \operatorname{RSS}(g_{\text{line}}) / \lambda$, which goes to 0 as $\lambda\to \infty$.
 >
@@ -2572,7 +2829,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 
 > **NOTE:**
 >
-> **Example 23 (A heavily penalized smoothing spline matches the least-squares line)** In the built-in `cars` data, the code below fits a smoothing spline of stopping distance on speed with a very large penalty, and compares its fitted values with those of the least-squares line:
+> **Example 25 (A heavily penalized smoothing spline matches the least-squares line)** In the built-in `cars` data, the code below fits a smoothing spline of stopping distance on speed with a very large penalty, and compares its fitted values with those of the least-squares line:
 >
 > Show R code
 >
@@ -2601,13 +2858,13 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > \\ &= \lambda\text{Rough}(g_0)
 > && \text{(} \operatorname{RSS}(g_0) = 0 \text{)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{32}$$
 >
 > The number $\text{Rough}(g_0)$ does not depend on $\lambda$, so $\operatorname{RSS}(\hat{g}_\lambda) \to 0$ as $\lambda\to 0$. Every squared [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) then goes to 0 too, so $\hat{g}_\lambda(x_{i}) \to y_{i}$ for every $i$. By [Remark 4](#rem-smoothing-spline-natural-cubic), $\hat{g}_\lambda$ is a natural cubic spline with knots at the $x_{i}$. At any $x$, $\hat{g}_\lambda(x)$ is a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) of the values of $\hat{g}_\lambda$ at the knots. Those values approach the $y_{i}$, which are the values of $g_0$, so $\hat{g}_\lambda$ approaches $g_0$.
 
 > **NOTE:**
 >
-> **Example 24 (A barely penalized smoothing spline interpolates the data)** The code below simulates 20 noisy observations of a sine curve at distinct values of $x$, fits a smoothing spline with a tiny penalty, and computes its training residual sum of squares:
+> **Example 26 (A barely penalized smoothing spline interpolates the data)** The code below simulates 20 noisy observations of a sine curve at distinct values of $x$, fits a smoothing spline with a tiny penalty, and computes its training residual sum of squares:
 >
 > Show R code
 >
@@ -2623,7 +2880,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 
 ## 14.2 Applied exercises
 
-Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[10, Sec. 9.1\]](#ref-hastie2009esl2e).
+Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[12, Sec. 9.1\]](#ref-hastie2009esl2e).
 
 ### 14.2.1 Polynomial regression and step functions (ISLRv2 Applied 6)
 
@@ -2652,12 +2909,27 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > best_d <- which.min(cv_poly)
 > cat("CV-selected degree:", best_d, "\n")
 > #> CV-selected degree: 9
-> plot(1:10, cv_poly, type = "b", xlab = "Degree", ylab = "CV MSE",
->      main = "Polynomial degree selection")
-> points(best_d, cv_poly[best_d], col = "red", pch = 19)
 > ```
 >
-> [![](generalized-additive-models_files/figure-html/unnamed-chunk-29-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-29-1.png)
+> [Figure 19](#fig-wage-polynomial-cv) shows the [CV errors](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > plot(
+> >   cv_poly,
+> >   type = "b",
+> >   xlab = "Degree",
+> >   ylab = "Cross-validation error"
+> > )
+> > points(best_d, cv_poly[best_d], col = "red", pch = 19)
+> > ```
+> >
+> > [![Cross-validation error against polynomial degree, from 1 to 10. The error falls from about 1677 at degree 1 to about 1601 at degree 2, and then stays between about 1594 and 1598. A red dot marks the smallest error, at degree 9.](generalized-additive-models_files/figure-html/unnamed-chunk-32-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-32-1.png "Figure 19: Cross-validation error of polynomial regression of wage on age, by degree. The red dot marks the smallest one.")
+> >
+> > Figure 19: [Cross-validation error](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) of [polynomial regression](#def-polynomial-regression) of wage on age, by [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree). The red dot marks the smallest one.
 >
 > ## Python
 >
@@ -2703,22 +2975,30 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 >
 > ## R
 >
-> Show R code
+> [Figure 20](#fig-wage-poly-band) shows the fit.
 >
-> ``` downlit
-> age_grid <- data.frame(age = seq(min(Wage$age), max(Wage$age)))
-> fit_best <- lm(wage ~ poly(age, best_d), data = Wage)
-> band <- cbind(age_grid,
->               predict(fit_best, age_grid, interval = "confidence"))
-> ggplot(Wage, aes(age, wage)) +
->   geom_point(alpha = 0.15) +
->   geom_ribbon(data = band, aes(y = fit, ymin = lwr, ymax = upr),
->               alpha = 0.3) +
->   geom_line(data = band, aes(y = fit), colour = "steelblue", linewidth = 1) +
->   labs(x = "Age", y = "Wage")
-> ```
->
-> [![](generalized-additive-models_files/figure-html/unnamed-chunk-31-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-31-1.png)
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > age_ends <- range(Wage$age)
+> > age_grid <- data.frame(age = age_ends[1]:age_ends[2])
+> > fit_best <- lm(wage ~ poly(age, best_d), data = Wage)
+> > best_pred <- predict(fit_best, age_grid, interval = "confidence")
+> > band <- cbind(age_grid, best_pred)
+> > ggplot(Wage) +
+> >   aes(x = age, y = wage) +
+> >   geom_point(alpha = 0.15) +
+> >   geom_ribbon(data = band, aes(y = fit, ymin = lwr, ymax = upr),
+> >               alpha = 0.3) +
+> >   geom_line(data = band, aes(y = fit), colour = "steelblue", linewidth = 1) +
+> >   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
+> > ```
+> >
+> > [![Scatter plot of wage against age, from 18 to 80 years, with the fitted polynomial curve and its band. The curve rises from about 63 thousand dollars at age 18 to about 120 thousand near age 40, stays near that level until about age 62, and then falls, with a bump near age 78. The band is narrow up to age 60 and much wider after age 70.](generalized-additive-models_files/figure-html/unnamed-chunk-34-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-34-1.png "Figure 20: Polynomial regression of wage on age, with the degree chosen by cross-validation and a 95% confidence band.")
+> >
+> > Figure 20: [Polynomial regression](#def-polynomial-regression) of wage on age, with the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
 > ## Python
 >
@@ -2772,7 +3052,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > )
 > ```
 >
-> [Figure 8](#fig-wage-step-cv) shows the chosen fit.
+> [Figure 21](#fig-wage-step-cv) shows the chosen fit.
 >
 > > **NOTE:**
 > >
@@ -2789,9 +3069,9 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > >   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 > > ```
 > >
-> > [![Scatterplot of wage against age from 18 to 80 years, with the step-function fit. The fitted wage rises from about 75 thousand dollars before age 25 to about 120 thousand dollars between ages 35 and 64, then falls to about 90 thousand dollars after age 72. The confidence band is narrow up to age 64 and much wider in the last two steps.](generalized-additive-models_files/figure-html/wage-step-cv-plot-1.png)](generalized-additive-models_files/figure-html/wage-step-cv-plot-1.png "Figure 8: Step-function fit of wage on age, with the number of cut-points chosen by cross-validation and a 95% confidence band.")
+> > [![Scatterplot of wage against age from 18 to 80 years, with the step-function fit. The fitted wage rises from about 75 thousand dollars before age 25 to about 120 thousand dollars between ages 35 and 64, then falls to about 90 thousand dollars after age 72. The confidence band is narrow up to age 64 and much wider in the last two steps.](generalized-additive-models_files/figure-html/wage-step-cv-plot-1.png)](generalized-additive-models_files/figure-html/wage-step-cv-plot-1.png "Figure 21: Step-function fit of wage on age, with the number of cut-points chosen by cross-validation and a 95% confidence band.")
 > >
-> > Figure 8: Step-function fit of wage on age, with the number of cut-points chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) band.
+> > Figure 21: Step-function fit of wage on age, with the number of cut-points chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) band.
 >
 > ## Python
 >
@@ -2826,9 +3106,9 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> **Exercise 12** The **backfitting algorithm** [\[10, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model by iteratively smoothing partial residuals:
+> **Exercise 12** The **backfitting algorithm** [\[12, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model by iteratively smoothing partial residuals:
 >
-> $$Y= \alpha+ \sum_{j=1}^{p} f_j(X_j) + \varepsilon \tag{28}$$
+> $$Y= \alpha+ \sum_{j=1}^{p} f_j(X_j) + \varepsilon \tag{33}$$
 >
 > Consider $p=2$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with linear component smoothers $\hat{f_j}(X_j) = \hat{\beta}_j X_j$. The backfitting algorithm starts from $\hat{\alpha} = {\bar{y}}$ and $\hat{f_1} = \hat{f_2} = 0$.
 >
@@ -2841,7 +3121,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > \hat{f_1} &\gets \text{linear fit of } r_1 \text{ on } x_1, \\
 > \hat{f_1} &\gets \hat{f_1} - \overline{\hat{f_1}}.
 > \end{aligned}
-> \tag{29}$$
+> \tag{34}$$
 >
 > The second update computes the partial residuals $r_2$ and regresses them on $x_2$:
 >
@@ -2850,7 +3130,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > \hat{f_2} &\gets \text{linear fit of } r_2 \text{ on } x_2, \\
 > \hat{f_2} &\gets \hat{f_2} - \overline{\hat{f_2}}.
 > \end{aligned}
-> \tag{30}$$
+> \tag{35}$$
 >
 > Implement this algorithm on simulated data with known true coefficients.
 
@@ -2942,7 +3222,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > print(f"OLS:         b1={b_ols[1]:.4f}, b2={b_ols[2]:.4f}")
 > ```
 >
-> The coefficients agree, confirming backfitting converges to OLS when all component smoothers are linear [\[10, Sec. 9.1.1\]](#ref-hastie2009esl2e).
+> The coefficients agree, confirming backfitting converges to OLS when all component smoothers are linear [\[12, Sec. 9.1.1\]](#ref-hastie2009esl2e).
 
 Back to top
 
@@ -2978,40 +3258,56 @@ Wiktionary contributors, “Knot — Wiktionary, the free dictionary.” 2026. A
 
 \[8\]
 
-Wikipedia contributors, “Natural cubic spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Natural_cubic_spline>
+Wikipedia contributors, “Spline (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Spline_(mathematics)>
 
 \[9\]
 
-Wikipedia contributors, “Smoothing spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Smoothing_spline>
+Wikipedia contributors, “B-spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/B-spline>
 
 \[10\]
 
-T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
+Wikipedia contributors, “Natural cubic spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Natural_cubic_spline>
 
 \[11\]
 
-R. A. Rigby and D. M. Stasinopoulos, “Generalized additive models for location, scale and shape,” *Journal of the Royal Statistical Society Series C: Applied Statistics*, vol. 54, no. 3, pp. 507–554, 2005, doi: [10.1111/j.1467-9876.2005.00510.x](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
+Wikipedia contributors, “Smoothing spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Smoothing_spline>
 
 \[12\]
 
-J. Merder *et al.*, “Distributional regression using generalized additive models for location, scale and shape,” *Nature Reviews Methods Primers*, vol. 6, no. 1, 2026, doi: [10.1038/s43586-026-00498-z](https://doi.org/10.1038/s43586-026-00498-z).
+T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 
 \[13\]
 
-S. N. Wood, “On p-values for smooth components of an extended generalized additive model,” *Biometrika*, vol. 100, no. 1, pp. 221–228, 2013, doi: [10.1093/biomet/ass048](https://doi.org/10.1093/biomet/ass048).
+Wikipedia contributors, “Local regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Local_regression>
 
 \[14\]
 
-Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
+Wikipedia contributors, “Generalized additive model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_additive_model>
 
 \[15\]
 
-Wiktionary contributors, “Explained — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explained>
+R. A. Rigby and D. M. Stasinopoulos, “Generalized additive models for location, scale and shape,” *Journal of the Royal Statistical Society Series C: Applied Statistics*, vol. 54, no. 3, pp. 507–554, 2005, doi: [10.1111/j.1467-9876.2005.00510.x](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
 
 \[16\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+J. Merder *et al.*, “Distributional regression using generalized additive models for location, scale and shape,” *Nature Reviews Methods Primers*, vol. 6, no. 1, 2026, doi: [10.1038/s43586-026-00498-z](https://doi.org/10.1038/s43586-026-00498-z).
 
 \[17\]
+
+S. N. Wood, “On p-values for smooth components of an extended generalized additive model,” *Biometrika*, vol. 100, no. 1, pp. 221–228, 2013, doi: [10.1093/biomet/ass048](https://doi.org/10.1093/biomet/ass048).
+
+\[18\]
+
+Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
+
+\[19\]
+
+Wiktionary contributors, “Explained — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explained>
+
+\[20\]
+
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+
+\[21\]
 
 G. James, D. Witten, T. Hastie, R. Tibshirani, and J. Taylor, *An introduction to statistical learning: With applications in Python*. New York: Springer, 2023. Available: <https://www.statlearning.com>
