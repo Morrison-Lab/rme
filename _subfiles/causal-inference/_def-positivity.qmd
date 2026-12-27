@@ -1,10 +1,16 @@
 :::{#def-positivity}
 #### Positivity
 
-The **positivity** assumption states that
-every individual has a positive probability of receiving
-each treatment level,
-at every covariate value $\vec{l}$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of $\vec{L}$:
-$$0 < \Pf{A = 1 \mid \vec{L} = \vec{l}} < 1
-\quad \text{for all } \vec{l} \text{ in the support of } \vec{L}$$
+<!-- wiktionary-link: wrong-sense: positivity -->
+<!-- wiktionary-link: no-entry: positivity -->
+The **positivity** assumption says that some people receive the [treatment](@pds:def-exposure) and some do not,
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
+at every value $\vec{l}$ in the [support](@mds:def-support) of the [covariates](#def-predictors) $\vec{L}$
+[@hernan2020causal, Section 3.3]:
+
+<!-- def-lhs-ok: a condition on a probability -->
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
+$$\condPr{\Trtvar = 1}{\vec{L} = \vec{l}} \in \paren{0, 1}$$ {#eq-positivity}
+
+So at every such value, a person can receive the treatment or go without it.
 :::
