@@ -4,23 +4,38 @@ Add the NA estimated survival curve to the graph from @exr-km-graph-1.
 
 :::{#sol-km-na-graph .solution}
 
+@fig-sol-km-na draws both curves:
+
+::: {#fig-sol-km-na}
+
 ```{r}
 #| label: km-na-fig
+#| fig-alt: "Two decreasing step curves from time 1 to 16, which drop at times 3, 7, 10, and 15. The Nelson-Aalen curve is always the higher one. The gap grows from less than 0.01 at time 1 to about 0.03 at time 15."
+km_points <- fortify(KM_model, surv.connect = FALSE)
+na_points <- fortify(NA_model, surv.connect = FALSE)
 km_and_na <-
   bind_rows(
     .id = "model",
-    "Kaplan-Meier" = KM_model |> fortify(surv.connect = FALSE),
-    "Nelson-Aalen" = NA_model |> fortify(surv.connect = FALSE)
+    "Kaplan-Meier" = km_points,
+    "Nelson-Aalen" = na_points
   ) |>
   as_tibble()
 
 km_and_na |>
-  ggplot(aes(x = time, y = surv, col = model)) +
+  ggplot() +
+  aes(x = time, y = surv, col = model) +
   geom_step() +
   theme_bw() +
-  ylab("Survival probability, S(t) = P(T>t)") +
-  xlab("Survival time (t, days)") +
+  labs(
+    x = "Survival time (t, days)",
+    y = "Survival probability, S(t) = P(T>t)",
+    col = NULL
+  ) +
   theme(legend.position = "bottom")
 ```
+
+[Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen](#def-na-cuhaz-est) estimates of the [survival function](#def-surv-fn) for the nine subjects of @tbl-surv1
+
+:::
 
 :::

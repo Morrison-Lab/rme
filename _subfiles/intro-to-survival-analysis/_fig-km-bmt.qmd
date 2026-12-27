@@ -1,0 +1,21 @@
+::: {#fig-km-bmt}
+
+```{r}
+#| label: km-bmt-plot
+#| code-fold: true
+#| fig-alt: "Three decreasing step curves with shaded bands over about 2600 days. The curve for low-risk AML is highest: it levels off near 55%, then drops to 46% near day 2200. The curve for ALL levels off near 35%, and the curve for high-risk AML near 24%. The band for ALL overlaps both others."
+library(ggfortify)
+autoplot(
+  km_model1,
+  conf.int = TRUE,
+  ylab = "Pr(disease-free survival)",
+  xlab = "Time since transplant (days)"
+) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Kaplan-Meier curves](#def-KM-estimator) of disease-free survival by disease group, with 95% [confidence bands](@sds:def-confidence-interval).
+Plus signs mark [censored](#def-right-censor) patients.
+
+:::

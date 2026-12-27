@@ -12,9 +12,6 @@ km_model2 <-
 
 {{< slidebreak >}}
 
-We can plot the curves in the same graph:
+@fig-km-6mp-placebo plots both curves in the same graph:
 
-```{r}
-#| code-fold: true
-km_model2 |> autoplot()
-```
+{{< include _subfiles/intro-to-survival-analysis/_fig-km-6mp-placebo.qmd >}}

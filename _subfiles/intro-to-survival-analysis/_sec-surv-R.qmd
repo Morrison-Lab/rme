@@ -111,15 +111,10 @@ summary(
 ## Plotting estimated survival functions
 
 We can plot `survfit` objects with `plot()`, `autoplot()`, or
-`ggsurvplot()`:
+`ggsurvplot()`.
+@fig-km-6mp uses `autoplot()`:
 
-```{r}
-#| code-fold: show
-#| fig-cap: "Kaplan-Meier Survival Curve for 6-MP Patients"
-
-library(ggfortify)
-autoplot(km_model)
-```
+{{< include _subfiles/intro-to-survival-analysis/_fig-km-6mp.qmd >}}
 
 {{< slidebreak >}}
 
