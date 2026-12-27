@@ -1,0 +1,12 @@
+:::{#exm-average-effect-difference}
+#### The ATT of the toy population from two means
+<!-- no-figure: three units, whose values the text lists -->
+
+In @exm-causal-estimands-toy,
+individuals 1 and 3 received the treatment.
+Their [potential outcomes](#def-potential-outcomes) with the treatment average $(15 + 12) / 2 = 13.5$ mmHg,
+and those without it average $(5 + 10) / 2 = 7.5$ mmHg.
+By @thm-average-effect-difference,
+the [ATT](#def-att) is $13.5 - 7.5 = 6$ mmHg,
+which is also the mean of their two [individual causal effects](#def-individual-causal-effect), $(10 + 2) / 2$.
+:::
