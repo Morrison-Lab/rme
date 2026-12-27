@@ -6,23 +6,33 @@ $$ \condE{\Outvar}{M=m, A=a} = \mean(m,a) = \regcoef_0 + \regcoef_M m + \regcoef
 Slope (of the mean with respect to age) for males:
 $$
 \begin{aligned}
-\frac{d}{da}\mu(1,a) &= \frac{d}{da}(\b_0 + \b_M \cdot 1 + \red{\b_A} \cdot a)\\
-&= \paren{\frac{d}{da}\b_0 + \frac{d}{da}\b_M \cdot 1 + \frac{d}{da}(\red{\b_A} \cdot a)}\\
-&= (0 + 0 + \red{\b_A}) \\
-&= \red{\b_A}
+\deriv{a}\mean(1,a)
+&= \deriv{a}(\b_0 + \b_M \cdot 1 + \red{\b_A} \cdot a)
+\\ &\quad \text{(the model)}
+\\ &= \deriv{a}\b_0 + \deriv{a}(\b_M \cdot 1) + \deriv{a}(\red{\b_A} \cdot a)
+\\ &\quad \text{(linearity)}
+\\ &= 0 + 0 + \red{\b_A}
+\\ &\quad \text{(differentiate each term)}
+\\ &= \red{\b_A}
+\\ &\quad \text{(drop the zeros)}
 \end{aligned}
-$$
+$$ {#eq-lm-parallel-age-slope-males}
 
 Slope for females:
 
 $$
 \begin{aligned}
-\frac{d}{da}\mu(0,a) &= \frac{d}{da}(\b_0 + \b_M \cdot 0 + \red{\b_A} \cdot a)\\
-&= \paren{\frac{d}{da}\b_0 + \frac{d}{da}\b_M \cdot 0 + \frac{d}{da}(\red{\b_A} \cdot a)}\\
-&= (0 + 0 + \red{\b_A}) \\
-&= \red{\b_A}
+\deriv{a}\mean(0,a)
+&= \deriv{a}(\b_0 + \b_M \cdot 0 + \red{\b_A} \cdot a)
+\\ &\quad \text{(the model)}
+\\ &= \deriv{a}\b_0 + \deriv{a}(\b_M \cdot 0) + \deriv{a}(\red{\b_A} \cdot a)
+\\ &\quad \text{(linearity)}
+\\ &= 0 + 0 + \red{\b_A}
+\\ &\quad \text{(differentiate each term)}
+\\ &= \red{\b_A}
+\\ &\quad \text{(drop the zeros)}
 \end{aligned}
-$$
+$$ {#eq-lm-parallel-age-slope-females}
 
 {{< slidebreak >}}
 
