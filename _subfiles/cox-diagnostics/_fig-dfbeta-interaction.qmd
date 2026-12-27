@@ -1,0 +1,12 @@
+::: {#fig-dfbeta-interaction}
+
+```{r}
+#| label: dfbeta-interaction-plot
+#| code-fold: true
+#| fig-alt: "Points of dfbeta against observation index, with a dashed line at zero. Observation 16 is near 0.32, observation 1 is near 0.25, and observation 35 is near -0.28."
+plot_dfbeta(hodg_dfb[, 5], "dtype:gtype")
+```
+
+[dfbeta](#def-dfbeta) for the [interaction](#def-interaction) of disease type and graft type in `hodg_cox2`, by [observation](@sds:def-observation)
+
+:::
