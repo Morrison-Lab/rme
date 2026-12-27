@@ -1,0 +1,14 @@
+::: {#fig-zph-gtype}
+
+```{r}
+#| label: zph-gtype-plot
+#| code-fold: true
+#| fig-alt: "Points of scaled residuals against time, with a smooth curve between two dashed curves. The curve rises steadily from about -1 to 3."
+ggcoxzph(hodg_zph, var = "gtype")
+```
+
+[Scaled Schoenfeld residuals](#def-scaled-schoenfeld) for graft type in `hodg_cox1`, against time.
+The curve is a smooth [estimate](@sds:def-estimate) of the [coefficient](#def-linear-predictor) over time.
+The dashed curves are two [standard errors](@sds:def-SE) above and below it.
+
+:::
