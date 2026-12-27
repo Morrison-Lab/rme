@@ -38,7 +38,7 @@ so increasing $\b_1$ from 1 would increase the log-likelihood.
 ::: notes
 The [logistic regression chapter](fitting-logistic-regression-models.qmd)
 derives this score directly from the Bernoulli likelihood,
-and the [Poisson score exercise](#exr-prac-glm-score)
+and the [Poisson score exercise](#exr-prac-glm-score) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 gives the same form for the log link.
 :::
 

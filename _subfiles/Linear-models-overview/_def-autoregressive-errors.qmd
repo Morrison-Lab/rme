@@ -3,7 +3,7 @@
 
 <!-- check-example-placement: allow: @exm-durbin-watson-nile, at the end of this section, uses all four ideas -->
 
-Let $\eps_t$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [error](@pds:def-deviation-pop-mean) <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
+Let $\eps_t$ [denote](@mcs:def-denotes) the [error](@pds:def-deviation-pop-mean) <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
 of the [observation](@sds:def-observation) at position $t$ of the ordered [data](@sds:def-data-set)
 in a [linear regression model](#def-lm-general-form).
 
