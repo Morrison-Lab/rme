@@ -138,8 +138,11 @@ m_ss_logistic <- gam(chd ~ s(age, k = 20, bs = "tp"),
                      method = "REML")
 
 summary(m_ss)  # reports EDF of the s(age) term
-plot(m_ss)     # plots the fitted smooth with CI band
 ```
+
+@fig-smoothing-spline-age plots the smooth of age from `m_ss`.
+
+{{< include _subfiles/generalized-additive-models/_fig-smoothing-spline-age.qmd >}}
 
 We'll return to `mgcv::s()` in @sec-gam-fitting --- the
 same `s()` syntax extends to multi-predictor additive models with

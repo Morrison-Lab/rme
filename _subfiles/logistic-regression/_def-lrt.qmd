@@ -1,0 +1,14 @@
+:::{#def-lrt}
+
+#### Likelihood ratio test (LRT)
+
+<!-- def-prose-ok: a test is a procedure, and eq-lrt-statistic displays its statistic -->
+The **likelihood ratio test (LRT)** checks the [null hypothesis](@sds:def-null-hypothesis) that the [reduced model](#def-reduced-model) is adequate
+[@wikipedia_likelihood_ratio_test].
+Under that hypothesis,
+the [likelihood ratio test statistic](#def-lrt-statistic) satisfies
+$\lrstat \dsim \chi^2(p_{\text{full}} - p_{\text{red}})$
+by [Wilks' theorem](@sds:thm-wilks).
+It rejects the reduced model
+when $\lrstat$ is large relative to that [$\chi^2$ distribution](@sds:def-chi-square-dist).
+:::

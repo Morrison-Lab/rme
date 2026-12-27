@@ -4,10 +4,10 @@ followed by a corrected version.
 ## Logistic-regression coefficients are log odds ratios
 
 In a logistic regression model,
-a coefficient $\beta_j$ is a difference in [log-odds](binary-outcome-associations.qmd#def-logodds),
-so $\expf{\beta_j}$ is an [odds ratio](binary-outcome-associations.qmd#def-OR)
-(see the [odds ratio theorem for logistic regression](logistic-regression.qmd#thm-logistic-OR)),
-not a [risk ratio](binary-outcome-associations.qmd#def-RR):
+a coefficient $\beta_j$ is a difference in [log-odds](#def-logodds),
+so $\expf{\beta_j}$ is an [odds ratio](#def-OR)
+(see the [odds ratio theorem for logistic regression](#thm-logistic-OR)),
+not a [risk ratio](#def-RR):
 
 :::{.callout-warning}
 
@@ -27,9 +27,9 @@ when $\vx$ and $\vxs$ differ by one unit in $x_1$ only."
 
 ## Odds ratios approximate risk ratios only for rare outcomes
 
-The [odds ratio](binary-outcome-associations.qmd#def-OR) equals the [risk ratio](binary-outcome-associations.qmd#def-RR)
+The [odds ratio](#def-OR) equals the [risk ratio](#def-RR)
 times the correction factor $\frac{1-\pi_2}{1-\pi_1}$
-(see the [odds ratio correction-factor theorem](binary-outcome-associations.qmd#thm-rare-disease-or-rr)).
+(see the [odds ratio correction-factor theorem](#thm-rare-disease-or-rr)).
 That correction factor is close to 1 only when both risks are small.
 
 :::{.callout-warning}
@@ -51,11 +51,11 @@ Report "2.67 times the odds", or estimate the risk ratio directly.
 ## Poisson rate models need an offset
 
 When subjects have different amounts of follow-up time $t$,
-a Poisson model for an event rate includes $\logf{t}$ as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset)
+a Poisson model for an event rate includes $\logf{t}$ as an [offset](@pds:def-offset)
 (see the [Poisson rate model's mean](count-regression.qmd#eq-mean-poisson)).
 Without the offset term,
 the model describes expected counts, not rates,
-and $\expf{\beta_j}$ is a ratio of expected counts rather than a [rate ratio](count-regression.qmd#thm-poisson-rate-ratio).
+and $\expf{\beta_j}$ is a ratio of expected counts rather than a [rate ratio](#thm-poisson-rate-ratio).
 
 :::{.callout-warning}
 
@@ -69,19 +69,19 @@ A Poisson model fit to the counts alone gives $\expf{\hat{\beta}_1} = 10/10 = 1$
 
 ::::{.solution}
 Include $\logf{t}$ as an offset (in R, `offset(log(t))` in the model formula).
-The [incidence rates](intro-to-survival-analysis.qmd#def-incidence-rate) are
+The [incidence rates](#def-incidence-rate) are
 $10/1000 = 0.01$ and $10/500 = 0.02$ events per person-year,
 so the rate ratio for A versus B is $0.01/0.02 = 0.5$.
 ::::
 
 ## Hazard ratios are not ratios of survival probabilities
 
-A [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) compares [hazards](intro-to-survival-analysis.qmd#def-hazard),
+A [hazard ratio](#def-hazard-ratio) compares [hazards](#def-hazard),
 which are instantaneous event rates,
-not [survival probabilities](intro-to-survival-analysis.qmd#def-surv-fn).
+not [survival probabilities](#def-surv-fn).
 Under proportional hazards,
 $\surv(t|\vx) = \sb{\surv_0(t)}^{\hazfactor(\vx)}$
-(see the [proportional hazards survival theorem](proportional-hazards-models.qmd#thm-ph-surv)),
+(see the [proportional hazards survival theorem](#thm-ph-surv)),
 so the hazard ratio enters the survival function as an exponent, not as a multiplier.
 
 :::{.callout-warning}
@@ -102,7 +102,7 @@ Neither ratio equals the hazard ratio of 2.
 
 ## Censored observations are not event-free
 
-A [right-censored](intro-to-survival-analysis.qmd#def-right-censor) observation
+A [right-censored](#def-right-censor) observation
 tells us only that the event had not occurred by the end of that subject's follow-up;
 the subject might have had the event later.
 
@@ -118,8 +118,8 @@ since the censored participants did not have the event."
 ::::{.solution}
 Counting censored participants as event-free for the whole period
 biases the estimated risk downward.
-Use a survival-analysis method that keeps each censored participant in the [risk set](nonparametric-survival-analysis.qmd#def-risk-set)
+Use a survival-analysis method that keeps each censored participant in the [risk set](#def-risk-set)
 only until their censoring time,
-such as the [Kaplan-Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator) or a proportional hazards model,
-under the assumption of [non-informative censoring](intro-to-survival-analysis.qmd#def-noninformative-censoring).
+such as the [Kaplan-Meier estimator](#def-KM-estimator) or a proportional hazards model,
+under the assumption of [non-informative censoring](#def-noninformative-censoring).
 ::::

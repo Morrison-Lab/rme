@@ -105,37 +105,3 @@ $$
 $$
 
 :::
-
-{{< slidebreak >}}
-
-@fig-expit-plot graphs the expit function.
-
-:::{#fig-expit-plot}
-
-```{r}
-#| code-fold: true
-expit <- function(eta) {
-  exp(eta) / (1 + exp(eta))
-}
-library(ggplot2)
-expit_plot <-
-  ggplot() +
-  geom_function(
-    fun = expit,
-    arrow = arrow(ends = "both")
-  ) +
-  xlim(-8, 8) +
-  ylim(0, 1) +
-  ylab(expression("Probability, " * expit(eta))) +
-  xlab(expression("Log-odds, " * eta)) +
-  theme_bw()
-print(expit_plot)
-```
-
-The expit function
-
-:::
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_sec_logit-expit_inverse.qmd >}}

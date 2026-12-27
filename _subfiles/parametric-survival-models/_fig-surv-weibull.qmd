@@ -1,0 +1,37 @@
+:::{#fig-surv-weibull}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Five falling curves of survival probability
+#|   against time t from 0 to 2.5, one for each shape p.
+#|   All start at 1 and cross at time 1, where they are about 0.37.
+#|   The curve for p = 0.25 drops fastest before time 1
+#|   and is highest after it.
+#|   The curve for p = 2 does the opposite.
+library(ggplot2)
+shapes <- c(0.25, 0.5, 1, 1.5, 2)
+times <- seq(0, 2.5, by = 0.01)
+tidyr::expand_grid(shape = shapes, time = times) |>
+  dplyr::mutate(
+    survival = pweibull(
+      time,
+      shape = shape, scale = 1, lower.tail = FALSE
+    ),
+    shape = factor(shape)
+  ) |>
+  ggplot() +
+  aes(x = time, y = survival, color = shape) +
+  geom_line() +
+  labs(x = "Time (t)", y = "Survival probability, S(t)", color = "p") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Survival functions](#def-surv-fn)
+of five [Weibull distributions](@pds:def-weibull)
+with $\lambda = 1$.
+Their shapes $p$ are 0.25, 0.5, 1, 1.5, and 2.
+All five curves cross at $t = 1$.
+
+:::

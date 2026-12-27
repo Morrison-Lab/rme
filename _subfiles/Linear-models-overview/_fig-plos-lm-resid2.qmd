@@ -1,0 +1,31 @@
+::: {#fig-plos-lm-resid2 layout-ncol=2}
+
+::: {#fig-plos-lm-resid2-linear}
+
+```{r}
+#| label: plos-lm-resid2-linear-plot
+#| code-fold: true
+#| fig-alt: "Residuals of the linear model against fitted values. The smooth curve is arched, from about -20 up to 7 and down to -24."
+autoplot(lm_PLOS_linear, which = 1, ncol = 1)
+```
+
+Linear model
+
+:::
+
+::: {#fig-plos-lm-resid2-quad}
+
+```{r}
+#| label: plos-lm-resid2-quad-plot
+#| code-fold: true
+#| fig-alt: "Residuals of the quadratic model against fitted values. The smooth curve is nearly flat, from about -10 up to just above 0 and down to -7."
+autoplot(lm_PLOS_quad, which = 1, ncol = 1)
+```
+
+[Quadratic](@mds:def-quadratic-polynomial) model
+
+:::
+
+[Residuals](#def-resid-fitted) versus [fitted values](#def-fitted-value) for the linear and [quadratic](@mds:def-quadratic-polynomial) models of the *PLOS Medicine* [data](@sds:def-data-set)
+
+:::

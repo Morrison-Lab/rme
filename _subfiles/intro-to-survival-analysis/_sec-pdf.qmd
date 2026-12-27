@@ -1,6 +1,6 @@
 
-For a time-to-event variable $T$ with a [continuous distribution](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), the
-**probability density function** is defined as usual (see [probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)).
+For a [time-to-event variable](#def-time-to-event) $T$ with a [continuous distribution](@pds:def-continuous-rv),
+the [probability density function](@pds:def-pdf) $\pdf(t)$ is defined as usual.
 
 ::: notes
 In most time-to-event models, this density is assumed to be 0 for all $t<0$;
