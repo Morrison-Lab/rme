@@ -1,20 +1,20 @@
 ## Bias--variance trade-off and overfitting {#sec-pred-sel-bias-var}
 
 When building a prediction model,
-adding more predictors generally **reduces [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias)**:
+adding more predictors generally **reduces [bias](@sds:def-bias)**:
 the model better captures the true relationships in the population.
-But it also **increases [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)**:
+But it also **increases [variance](@pds:def-variance)**:
 more parameters to estimate means more sampling variability,
-and the model can start to fit noise in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set).
+and the model can start to fit noise in the [training data](@sds:def-training-set).
 
 <!-- The anchor keeps links to #def-overfitting working; the definition is in sds (rme#1523). -->
 []{#def-overfitting}
 Including too many predictors
-relative to the effective [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size
-causes [overfitting](https://morrison-lab.github.io/sds/model-validation.html#def-overfitting).
+relative to the effective [sample](@sds:def-sample) size
+causes [overfitting](@sds:def-overfitting).
 
 A good prediction model minimizes the sum of bias and variance ---
-the **[bias--variance trade-off](https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff)**.
+the **[bias--variance trade-off](@sds:def-bias-variance-tradeoff)**.
 Adding a predictor helps only if
 the reduction in bias outweighs the increase in variance.
 
@@ -22,36 +22,36 @@ the reduction in bias outweighs the increase in variance.
 
 @tbl-overfit-example gives a simple numerical example.
 A parsimonious model and an intentionally overfit model
-are both trained on the same [development set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set).
+are both trained on the same [development set](@sds:def-training-set).
 The overfit model adds many noise predictors
 that have no true relationship with LDL.
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-prediction_tbl-overfit-example.qmd >}}
 
 In this example,
-the overfit model usually has lower training [sample root mean squared error (sRMSE)](https://morrison-lab.github.io/sds/estimation.html#def-rmse)
+the overfit model usually has lower training [sample root mean squared error (sRMSE)](@sds:def-rmse)
 but higher validation sRMSE,
 which is the defining pattern of [overfitting](#def-overfitting).
 
 ## Measures of prediction error {#sec-pred-sel-pe}
 
-To select a model that minimizes [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error),
+To select a model that minimizes [prediction error](@pds:def-prediction-error),
 we need a measure of PE that does not simply increase
 with the number of predictors.
 
-For **[continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-continuous-var)**:
+For **[continuous outcomes](@sds:def-continuous-var)**:
 
 - **Adjusted $R^2$** penalizes the number of predictors:
 $$\bar R^2 = 1 - \frac{n-1}{n-p-1}(1 - R^2)$$
 Adding a variable increases $\bar R^2$ only if it reduces
 the residual variance more than the penalty.
 
-- **[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)** and **[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)** impose steeper penalties:
+- **[AIC](@sds:def-aic)** and **[BIC](@sds:def-bic)** impose steeper penalties:
 $$\text{AIC} = -2\est{\llik} + 2p, \quad
   \text{BIC} = -2\est{\llik} + p\log n$$
 (see [AIC and BIC](automated-predictor-selection.qmd#sec-pred-sel-aic-bic)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
-For **[binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary)**,
+For **[binary outcomes](@sds:def-binary)**,
 common measures include
 **balanced accuracy** and the **C-statistic**.
 
@@ -97,16 +97,16 @@ $$
 {N_{\text{comparable}}},
 $$
 where pairs are comparable when one subject is observed to fail
-before the other is known to fail or be [censored](intro-to-survival-analysis.qmd#def-right-censor),
+before the other is known to fail or be [censored](#def-right-censor),
 and concordance means the subject with earlier failure
-has the higher predicted [risk score](proportional-hazards-models.qmd#def-risk-score).
+has the higher predicted [risk score](#def-risk-score).
 
 ## Optimism and cross-validation {#sec-pred-sel-cv}
 
 Naive estimates of PE evaluated on the same data used
 to fit the model are **optimistic**:
 they overstate the model's ability to predict new data.
-For example, [$R^2$](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) always increases when a predictor is added,
+For example, [$R^2$](@sds:def-r-squared) always increases when a predictor is added,
 even if the predictor is pure noise.
 
 **Cross-validation** provides a less optimistic estimate of PE
@@ -116,8 +116,8 @@ not used to estimate the model.
 <!-- The anchor keeps links to #def-kfold working; the definition is in sds (rme#1523). -->
 []{#def-kfold}
 Here, cross-validation means <!-- check-term-links: allow: "means" is the verb here, not the statistical mean -->
-[$k$-fold cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold),
-with the summary PE measure computed across all [folds](https://morrison-lab.github.io/sds/model-validation.html#def-folds). <!-- check-term-links: allow: "measure" is an ordinary noun here, not the measure-theory term -->
+[$k$-fold cross-validation](@sds:def-kfold),
+with the summary PE measure computed across all [folds](@sds:def-folds). <!-- check-term-links: allow: "measure" is an ordinary noun here, not the measure-theory term -->
 
 
 {{< slidebreak >}}
@@ -125,21 +125,21 @@ with the summary PE measure computed across all [folds](https://morrison-lab.git
 {{< include _subfiles/predictor-selection/_sec-pred-sel-prediction_rem-kfold-choice-of-k.qmd >}}
 
 Using cross-validation to select predictors avoids overfitting
-because the predictive performance is evaluated on [held-out data](https://morrison-lab.github.io/sds/model-validation.html#def-held-out-set)
+because the predictive performance is evaluated on [held-out data](@sds:def-held-out-set)
 that did not influence the model fit.
 
 ## Cross-validation for LASSO in the HERS data {#sec-pred-sel-cv-hers}
 
 <!-- removed-content-ok: the LASSO section is on its own page now, so the sentence links to it -->
 [The LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso) uses [cross-validation](#def-kfold) <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
-to select the [penalty parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$
+to select the [penalty parameter](@sds:def-tuning-parameter) $\lambda$
 that minimizes prediction error.
 The `cv.glmnet` function implements 10-fold cross-validation,
 fitting the LASSO for a grid of $\lambda$ values and evaluating
-[mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse) on held-out folds.
+[mean squared error](@lds:def-prediction-mse) on held-out folds.
 The fitted object provides two key $\lambda$ values:
 `lambda.min` (minimizes CV mean squared error) and
-`lambda.1se` (largest $\lambda$ within [one standard error](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) of the minimum).
+`lambda.1se` (largest $\lambda$ within [one standard error](@sds:def-one-se-rule) of the minimum).
 See [the LASSO section](automated-predictor-selection.qmd#sec-pred-sel-lasso) for the HERS example <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 with coefficient paths and CV results.
 
@@ -148,9 +148,9 @@ with coefficient paths and CV results.
 ## Development and validation sets {#sec-pred-sel-split}
 
 The most transparent approach to measuring prediction error
-is to split the data into a **[development set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)**
+is to split the data into a **[development set](@sds:def-training-set)**
 (used to fit the model)
-and a **[validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set)**
+and a **[validation set](@sds:def-validation-set)**
 (used only to evaluate predictions).
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-prediction_notes-2.qmd >}}

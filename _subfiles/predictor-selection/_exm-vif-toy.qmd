@@ -1,8 +1,8 @@
 :::{#exm-vif-toy}
 #### Variance inflation and standard error inflation
 
-Suppose a [linear regression model](Linear-models-overview.qmd#def-lm-general-form) has two [predictors](Intro-to-GLMs.qmd#def-predictors), $\predvar_1$ and $\predvar_2$,
-with [sample correlation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) $r = 0.95$.
+Suppose a [linear regression model](#def-lm-general-form) has two [predictors](#def-predictors), $\predvar_1$ and $\predvar_2$,
+with [sample correlation](@sds:def-pearson-r) $r = 0.95$.
 Regressing $\predvar_1$ on $\predvar_2$ gives $R_1^2 = r^2 = 0.95^2 = 0.9025$.
 The [variance inflation factor](#def-vif) of $\predvar_1$ is:
 
@@ -16,12 +16,12 @@ $$
 \ea
 $$ {#eq-vif-toy}
 
-By @thm-vif-variance, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) $\eb_1$ is `r round(1 / (1 - 0.9025), 2)` times
-what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated),
+By @thm-vif-variance, the [variance](@pds:def-variance) of the [estimated](@sds:def-estimate) [coefficient](#def-linear-predictor) $\eb_1$ is `r round(1 / (1 - 0.9025), 2)` times
+what it would be if the two predictors were [uncorrelated](@pds:def-uncorrelated),
 so that $R_1^2 = 0$.
-The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\eb_1$ is $\sqrt{`r round(1 / (1 - 0.9025), 2)`} \approx `r sprintf("%.2f", sqrt(1 / (1 - 0.9025)))`$ times as large.
+The [standard error](@sds:def-SE) of $\eb_1$ is $\sqrt{`r round(1 / (1 - 0.9025), 2)`} \approx `r sprintf("%.2f", sqrt(1 / (1 - 0.9025)))`$ times as large.
 @fig-vif-curve shows that the standard error increases slowly at first,
-and steeply when the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is near 1.
+and steeply when the [correlation](@pds:def-correlation) is near 1.
 
 :::{#fig-vif-curve}
 
@@ -48,7 +48,7 @@ ggplot2::ggplot() +
   ggplot2::theme_bw()
 ```
 
-The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) grows with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two [predictors](Intro-to-GLMs.qmd#def-predictors).
+The [standard error](@sds:def-SE) grows with the [correlation](@pds:def-correlation) between two [predictors](#def-predictors).
 The dot marks a correlation of 0.95.
 :::
 :::
