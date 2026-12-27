@@ -114,8 +114,8 @@ is between **prediction** (forecasting future outcomes)
 and **[causal inference](causal-inference.qmd)** (estimating the effect of a specific predictor).
 This distinction has important implications for model building strategy:
 prediction models can include any variables that improve predictive accuracy,
-while causal inference requires careful consideration of [confounding](causal-inference.qmd#def-confounding-obs),
-[mediation](causal-inference.qmd#def-mediator), and the causal structure of the data.
+while causal inference requires careful consideration of [confounding](#def-confounding-obs), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[mediation](#def-mediator), and the causal structure of the [data](@sds:def-data-set). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 ### Prediction, Inference, and Causal Inference {#sec-pred-inf-causal}
 

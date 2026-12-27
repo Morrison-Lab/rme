@@ -1,0 +1,36 @@
+:::{#thm-ignored-delayed-entry}
+#### Ignoring delayed entry never lowers the Kaplan-Meier estimate
+
+In a [data set](@sds:def-data-set) with delayed entry,
+let $\eskmf{t}$ be the [Kaplan-Meier estimate](#def-KM-estimator) from the [risk sets with delayed entry](#def-delayed-entry-risk-set),
+and let $\eskm^*\paren{t}$ be the [estimate](@sds:def-estimate) that treats everyone as if they had entered at time 0.
+At every time $t$, the estimate that ignores the entry times is at least as large as the one that uses them:
+
+$$
+\eskm^*\paren{t} \ge \eskmf{t}
+$$ {#eq-ignored-delayed-entry}
+:::
+
+::: proof
+Let $t_1, t_2, \lds$ be the [event](@pds:def-event) times, in increasing order.
+Both [estimates](@sds:def-estimate) use the same event times and the same numbers of events $d_i$.
+They differ in the [numbers at risk](#def-number-at-risk) $r_i$ and $r^*_i$.
+Everyone in the [risk set with delayed entry](#def-delayed-entry-risk-set) at $t_i$ is also in the one that ignores the entry times,
+so $r^*_i$ is at least $r_i$.
+The people with an event at $t_i$ are in both sets,
+so both numbers are at least $d_i$, which is positive.
+Each factor of the [Kaplan-Meier estimate](#def-KM-estimator) then satisfies
+
+$$
+\ba
+1 - \frac{d_i}{r^*_i}
+&\ge 1 - \frac{d_i}{r_i}
+\\ &\quad \text{(a larger denominator makes the fraction smaller)}
+\\ &\ge 0
+\\ &\quad \text{(} d_i \le r_i \text{)}
+\ea
+$$ {#eq-prf-ignored-delayed-entry}
+
+A product of nonnegative factors does not get smaller if some of the factors get larger.
+The products over the event times $t_i \le t$ then give @eq-ignored-delayed-entry.
+:::

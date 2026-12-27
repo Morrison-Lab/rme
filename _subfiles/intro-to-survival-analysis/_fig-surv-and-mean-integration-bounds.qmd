@@ -1,0 +1,73 @@
+:::{#fig-surv-and-mean-integration-bounds layout-ncol=2}
+
+```{r}
+#| label: fig-integration-before
+#| fig-cap: "Original order: for each $u$, $t$ ranges over $[0, u]$."
+#| fig-alt: >
+#|   The region above the diagonal line u = t,
+#|   with t on the horizontal axis and u on the vertical axis.
+#|   Labels say that u runs from 0 to infinity and t runs from 0 to u.
+#| code-fold: true
+library(ggplot2)
+u_max <- 6
+t_corners <- c(0, u_max, 0)
+u_corners <- c(0, u_max, u_max)
+tri_df <- data.frame(t = t_corners, u = u_corners)
+ggplot(tri_df, aes(x = t, y = u)) +
+  geom_polygon(fill = "steelblue", alpha = 0.3) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
+  annotate(
+    "text",
+    x = 0.65 * u_max,
+    y = 0.15 * u_max,
+    label = "0 ≤ t ≤ u"
+  ) +
+  annotate(
+    "text",
+    x = 0.15 * u_max,
+    y = 0.9 * u_max,
+    label = "0 ≤ u < ∞"
+  ) +
+  coord_fixed() +
+  theme_bw() +
+  labs(x = "Time, t", y = "Integration variable, u")
+```
+
+```{r}
+#| label: fig-integration-after
+#| fig-cap: "Reversed order: for each $t$, $u$ ranges over $[t, \\infty)$."
+#| fig-alt: >
+#|   The same region above the diagonal line u = t, in another color.
+#|   Labels say that t runs from 0 to infinity
+#|   and u runs from t to infinity.
+#| code-fold: true
+library(ggplot2)
+u_max <- 6
+t_corners <- c(0, u_max, 0)
+u_corners <- c(0, u_max, u_max)
+tri_df <- data.frame(t = t_corners, u = u_corners)
+ggplot(tri_df, aes(x = t, y = u)) +
+  geom_polygon(fill = "tomato", alpha = 0.3) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
+  annotate(
+    "text",
+    x = 0.15 * u_max,
+    y = 0.9 * u_max,
+    label = "0 ≤ t < ∞"
+  ) +
+  annotate(
+    "text",
+    x = 0.65 * u_max,
+    y = 0.15 * u_max,
+    label = "t ≤ u < ∞"
+  ) +
+  coord_fixed() +
+  theme_bw() +
+  labs(x = "Time, t", y = "Integration variable, u")
+```
+
+The same triangular region in the $(t, u)$-plane, described in two orders:
+$t$ inside $u$ (@fig-integration-before)
+and $u$ inside $t$ (@fig-integration-after).
+
+:::

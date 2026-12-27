@@ -1,0 +1,23 @@
+::: {#fig-rstandard-compare}
+
+```{r}
+#| label: rstandard-compare-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of the standardized residuals from rstandard() against the ones computed by hand. Every point lies on the diagonal line."
+r_std_resid <- rstandard(bw_lm2)
+tibble(manual = manual_std_resid, automatic = r_std_resid) |>
+  ggplot() +
+  aes(x = manual, y = automatic) +
+  geom_abline(intercept = 0, slope = 1, col = "red") +
+  geom_point() +
+  theme_bw() +
+  coord_equal() +
+  labs(
+    x = "resid(bw_lm2) / (sigma(bw_lm2) * sqrt(1 - h_ii))",
+    y = "rstandard(bw_lm2)"
+  )
+```
+
+[Standardized residuals](#def-stred) computed by hand and by `rstandard()` for the `birthweight` [data](@sds:def-data-set), with the line of equality in red
+
+:::

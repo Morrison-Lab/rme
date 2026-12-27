@@ -4,7 +4,7 @@
 <!-- no-figure: the reference grid is a table of four rows. -->
 
 We model LDL cholesterol after one year in the HERS [data](#tbl-hers-ch4),
-with an [interaction](Intro-to-GLMs.qmd#def-interaction) between hormone therapy and statin use:
+with an [interaction](#def-interaction) between hormone therapy and statin use:
 
 ```{r}
 #| label: hers-emm-fit
@@ -13,7 +13,7 @@ hers_ht_lm <- lm(LDL1 ~ HT * statins + age, data = hers)
 ```
 
 @tbl-hers-reference-grid shows the [reference grid](#def-reference-grid),
-with the [fitted mean](Linear-models-overview.qmd#def-fitted-value) for each pattern.
+with the [fitted mean](#def-fitted-value) for each pattern.
 
 ::: {#tbl-hers-reference-grid}
 
