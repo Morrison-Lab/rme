@@ -21,6 +21,6 @@ knitr::kable(
 )
 ```
 
-Adding statin use improves the `hers` parallel-planes model much more than adding the [interaction](Intro-to-GLMs.qmd#def-interaction) does.
+Adding statin use improves the `hers` parallel-planes model much more than adding the [interaction](#def-interaction) does.
 
 :::

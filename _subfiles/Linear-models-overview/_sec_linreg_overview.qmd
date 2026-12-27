@@ -10,7 +10,7 @@
 
 * @sec-understand-LMs: how to interpret [linear regression models](#def-lm-general-form)
 
-* @sec-est-LMs: how to estimate linear [regression models](Intro-to-GLMs.qmd#def-regression-model)
+* @sec-est-LMs: how to estimate linear [regression models](#def-regression-model)
 
 * [Assessing model fit](linear-models-fit-and-selection.qmd#sec-assess-LMs): how to tell if your model is insufficiently complex
 

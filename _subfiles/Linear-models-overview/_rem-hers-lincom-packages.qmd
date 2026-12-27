@@ -5,8 +5,8 @@
 
 Stata's `lincom` command does the calculation in @exm-hers-lincom.
 In R, [`marginaleffects::hypotheses()`](https://marginaleffects.com/bonus/hypothesis.html)
-takes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) as text,
-where `b2` is the second [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) and `b4` is the fourth:
+takes the [sum](@mds:def-summation) as text,
+where `b2` is the second [coefficient](#def-linear-predictor) and `b4` is the fourth:
 
 ```{r}
 #| eval: false
@@ -18,6 +18,6 @@ marginaleffects::hypotheses(
 )
 ```
 
-Without the `df` [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument),
-the function uses the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) instead of the $t$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+Without the `df` [argument](@mcs:def-argument),
+the function uses the [standard Gaussian distribution](@pds:def-std-normal) instead of the $t$ [distribution](@pds:def-distribution).
 :::
