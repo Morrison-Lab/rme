@@ -15,6 +15,7 @@
 #|   Both lines fall to about -9 at age 10, where they meet.
 #|   After age 12 the line for males is above the line for females,
 #|   and the gap between them is widest in the early twenties.
+# us_rates comes from the figure code in @exm-cond-hazard-us-sex
 us_rates |>
   mutate(log_hazard = log(hazard)) |>
   ggplot() +

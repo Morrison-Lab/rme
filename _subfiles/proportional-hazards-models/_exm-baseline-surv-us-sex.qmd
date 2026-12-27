@@ -17,6 +17,7 @@ if the 2004 [rates](@mds:def-rate) applied at every age.
 #|   It stays above 0.9 until about age 60,
 #|   drops steeply between ages 75 and 95,
 #|   and is close to 0 by age 105.
+# rate_table comes from the figure code in @exm-cond-hazard-us-sex
 baseline_rates <- rate_table[, "female", "2004"]
 baseline_surv <-
   tibble(yearly = baseline_rates * 365.25) |>
