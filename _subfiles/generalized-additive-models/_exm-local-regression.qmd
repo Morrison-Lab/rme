@@ -11,7 +11,7 @@ m_loess <- loess(chol ~ age, data = wcgs, span = 0.5)
 At age 50, the local neighborhood is the 50% of observations with ages closest to 50.
 Each observation in that window is weighted by the tricube kernel --- down-weighted as its age moves away from 50, zero weight outside the window.
 By default, `loess()` fits a [quadratic polynomial](@mds:def-quadratic-polynomial) (`degree = 2`).
-So the predicted cholesterol at age 50 is the [fitted value](Linear-models-overview.qmd#def-fitted-value)
+So the predicted cholesterol at age 50 is the [fitted value](#def-fitted-value)
 from a weighted [least-squares](@sds:def-ols) regression on age and its [square](@mds:def-square) over that neighborhood,
 as @fig-local-regression shows.
 
@@ -54,11 +54,11 @@ ggplot(mean_by_age) +
   theme(legend.position = "bottom")
 ```
 
-LOESS [predicts](Linear-models-overview.qmd#def-predicted-value) cholesterol at age 50 from a curve fit to the nearby ages.
+LOESS [predicts](#def-predicted-value) cholesterol at age 50 from a curve fit to the nearby ages.
 Each dot is the mean cholesterol at one age.
 The solid curve is the local fit for age 50,
 and the diamond is its value there.
-The dashed curve joins the LOESS [predictions](Linear-models-overview.qmd#def-predicted-value) at all the ages.
+The dashed curve joins the LOESS [predictions](#def-predicted-value) at all the ages.
 
 :::
 ::::
