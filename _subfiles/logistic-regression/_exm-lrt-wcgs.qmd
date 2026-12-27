@@ -87,7 +87,7 @@ Here the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-
 $$
 \ba
 \lrstat
-&\eqdef 2\devof{\llik_{\text{full}}(\eth_1)}{\llik_{\text{red}}(\eth_0)}
+&\eqdef 2\devof{\llik_{\text{full}}(\eth_{\text{full}})}{\llik_{\text{red}}(\eth_{\text{red}})}
 && \text{(definition of the LRT statistic)}
 \\ &= 2 \times (`r round(llik_full_chd, 2)` - (`r round(llik_red_chd, 2)`))
 && \text{(substituting the two maximized log-likelihoods)}
@@ -98,10 +98,10 @@ $$
 \ea
 $$ {#eq-lrt-wcgs}
 
-The full model has $p_1 = `r length(coef(chd_glm_contrasts))`$ parameters
-and the reduced model has $p_0 = `r length(coef(chd_glm_additive))`$,
+The [full model](#def-full-model) has $p_{\text{full}} = `r length(coef(chd_glm_contrasts))`$ [coefficients](#def-linear-predictor)
+and the [reduced model](#def-reduced-model) has $p_{\text{red}} = `r length(coef(chd_glm_additive))`$,
 so the null distribution is
-$\chi^2(p_1 - p_0) = \chi^2(`r df_chd`)$,
+$\chi^2(p_{\text{full}} - p_{\text{red}}) = \chi^2(`r df_chd`)$,
 and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is
 $p(\chi^2(`r df_chd`) > `r round(lambda_chd, 2)`) = `r round(pval_lrt_chd, 3)`$.
 The LRT finds no significant evidence
