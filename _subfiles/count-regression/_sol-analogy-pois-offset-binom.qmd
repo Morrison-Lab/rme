@@ -1,13 +1,13 @@
 :::{#sol-analogy-pois-offset-binom}
 The [mean](@pds:def-expectation) of a [binomial](@pds:def-binomial) [count](@sds:def-count) has the same form,
-with $n$ trials and success [probability](@pds:def-probability) $\probs$:
+with $\nobs$ trials and success [probability](@pds:def-probability) $\probs$:
 
 $$
-\mean = n \cdot \probs
+\mean = \nobs \cdot \probs
 $$ {#eq-binom-mean-trials}
 
 Each trial is one chance for a success,
-so $n$ is an [exposure magnitude](@pds:def-exposure) in the binomial model.
+so $\nobs$ is an [exposure magnitude](@pds:def-exposure) in the binomial model.
 @tbl-exposure-trials compares it with the exposure in a [Poisson model](#def-poisson-reg).
 
 The two models nearly agree when successes are rare.
@@ -19,11 +19,11 @@ and the [Poisson](@pds:def-poisson) probability with the same mean is 0.0498.
 
 | Quantity | [Poisson](#def-poisson-reg) | [Binomial](@pds:def-binomial) |
 |:---------|:-------:|:--------:|
-| [Exposure magnitude](@pds:def-exposure) | time, $t$ | trials, $n$ |
-| Mean per unit of exposure | [rate](@pds:def-event-rate), $\rate$ | [probability](@pds:def-probability), $\probs$ |
-| [Offset](@pds:def-offset) with a [log](@mds:def-natural-log) link | $\logf{t}$ | $\logf{n}$ |
-| Largest possible value | none | $n$ |
-| [Variance](@pds:def-variance) | $\rate \cdot t$ | $n \cdot \probs \cdot (1 - \probs)$ |
+| [Exposure magnitude](@pds:def-exposure) | time, $t$ | trials, $\nobs$ |
+| Mean for one unit of [exposure](@pds:def-exposure) | [rate](@pds:def-event-rate), $\rate$ | [probability](@pds:def-probability), $\probs$ |
+| [Offset](@pds:def-offset) with a [log](@mds:def-natural-log) link | $\logf{t}$ | $\logf{\nobs}$ |
+| Largest possible value | none | $\nobs$ |
+| [Variance](@pds:def-variance) | $\rate \cdot t$ | $\nobs \cdot \probs \cdot (1 - \probs)$ |
 
 Exposure in Poisson and binomial models
 :::

@@ -1,6 +1,8 @@
 :::{#exm-pois-two-group-wald}
 #### Wald test for a two-cohort rate ratio
 
+<!-- no-figure: the example is a short calculation from two fitted coefficients -->
+
 To test $H_0: \b_1 = 0$
 (equal event rates in the two cohorts of @exm-pois-two-group-mle),
 use $\eb_1 \approx 0.693$ and $\ese{\eb_1} \approx 0.387$

@@ -1,10 +1,10 @@
-The [predicted](Linear-models-overview.qmd#def-predicted-value) count for a covariate pattern $\vx$ and exposure $t$ is the estimated mean:
+Let $\ey \eqdef \eExp{\Outvar \given \vX = \vx, T = t}$ be the [predicted](#def-predicted-value) [count](@sds:def-count)
+for [covariate pattern](@sds:def-covariate-pattern) $\vx$ and [exposure magnitude](@pds:def-exposure) $t$.
+Then:
 
 $$
 \ba
 \ey
-&\eqdef \eExp{\Outvar \given \vX = \vx, T = t} \\
-&\quad \text{(definition of estimated conditional expectation)} \\
 &= \emean(\vx, t) \\
 &\quad \text{(estimated mean count function)} \\
 &= \el(\vx) \cdot t \\

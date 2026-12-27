@@ -14,7 +14,7 @@ $$ {#eq-pois-offset}
 
 ::: notes
 In contrast with the other covariates (represented by $\vX$),
-$t$ enters this expression with a $\logf{}$ transformation
-and without an estimated $\b$ coefficient;
-in other words, $\logf{t}$ is an [offset term](@pds:def-offset).
+$t$ enters @eq-pois-offset with a $\logf{}$ transformation
+and without a [coefficient](#def-linear-predictor) $\b$ to estimate.
+In other words, $\logf{t}$ is an [offset term](@pds:def-offset).
 :::

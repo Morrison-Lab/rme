@@ -1,6 +1,8 @@
 :::{#exm-pois-two-group-pred}
 #### Predicted count for a new exposed cohort
 
+<!-- no-figure: the example is a short calculation from two fitted coefficients -->
+
 Using the two-cohort fit from @exm-pois-two-group-mle,
 the predicted number of events
 for a new exposed cohort ($\predvar = 1$)

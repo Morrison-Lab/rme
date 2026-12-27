@@ -3,15 +3,15 @@
 
 <!-- local-definition-ok: restates the sds Poisson regression model with the coefficient and exposure notation this chapter uses (rme#1523) -->
 
-Let $\Outvar$ be a count outcome,
+Let $\Outvar$ be a [count](@sds:def-count) [outcome](#def-outcome),
 $\vX$ a covariate vector,
-and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure)
+and $T$ the [exposure magnitude](@pds:def-exposure)
 (such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time)
-over which the events in $\Outvar$ are counted.
+over which the [events](@pds:def-event) in $\Outvar$ are counted.
 A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that,
 given $\vX = \vx$ and $T = t$,
-$\Outvar$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
-whose mean is the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\rate(\vx)$ multiplied by the exposure $t$,
+$\Outvar$ has a [Poisson distribution](@pds:def-poisson)
+whose mean is the [event rate](@pds:def-event-rate) $\rate(\vx)$ multiplied by the exposure magnitude $t$,
 where the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate is a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
 [@wikipedia_poisson_regression;
 @wiktionary_model]:

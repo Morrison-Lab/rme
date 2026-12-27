@@ -1,6 +1,6 @@
 :::{#sol-eq-mean-poisson}
 $\mean$ is the [expected value](@pds:def-expectation) of $\Outvar$.
-Because $\Outvar$ represents a count of events,
+Because $\Outvar$ represents a [count](@sds:def-count) of [events](@pds:def-event),
 $\mean$ is expressed in units of event counts;
 for example:
 
