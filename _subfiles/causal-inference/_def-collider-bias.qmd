@@ -6,5 +6,5 @@
 **Collider bias** is the [bias](@sds:def-bias) from the noncausal [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path)
 that adjusting for a [collider](#def-collider) opens
 between the [exposure](@pds:def-exposure) $\Predvar$ and the [outcome](#def-outcome) $\Outvar$
-[@catalogofbias_collider].
+[@catalogofbias_collider; @wikipedia_berksons_paradox].
 :::
