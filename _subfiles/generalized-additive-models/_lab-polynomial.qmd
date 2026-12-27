@@ -13,24 +13,38 @@ anova(fit1, fit2, fit3, fit4, fit5)
 
 The ANOVA p-values suggest degree 3 or 4 is adequate.
 
+@fig-lab-polynomial shows the degree-4 fit.
+
+:::: {#fig-lab-polynomial}
+
 ```{r}
 #| label: lab-poly-plot-r
 #| code-fold: true
-age_grid <- seq(min(Wage$age), max(Wage$age), length.out = 200)
-pred <- predict(fit4, newdata = data.frame(age = age_grid), se.fit = TRUE)
+#| fig-alt: "Scatter plot of wage against age, from 18 to 80 years, with the degree-4 polynomial curve. The curve rises from about 52 thousand dollars at age 18 to about 120 thousand near age 50, then falls to about 82 thousand at age 80. The band is narrow in middle age and widest at age 80."
+age_ends <- range(Wage$age)
+age_grid <- seq(age_ends[1], age_ends[2], length.out = 200)
+grid_df <- data.frame(age = age_grid)
+pred <- predict(fit4, newdata = grid_df, se.fit = TRUE)
 df_pred <- data.frame(
   age = age_grid,
   fit = pred$fit,
   lo  = pred$fit - 2 * pred$se.fit,
   hi  = pred$fit + 2 * pred$se.fit
 )
-ggplot(Wage, aes(age, wage)) +
+ggplot(Wage) +
+  aes(x = age, y = wage) +
   geom_point(alpha = 0.2, size = 0.8) +
   geom_ribbon(data = df_pred, aes(y = fit, ymin = lo, ymax = hi),
               alpha = 0.3, fill = "steelblue") +
   geom_line(data = df_pred, aes(y = fit), colour = "steelblue", linewidth = 1) +
-  labs(title = "Degree-4 polynomial fit", x = "Age", y = "Wage")
+  labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 ```
+
+Degree-4 [polynomial regression](#def-polynomial-regression) of wage on age,
+with a band of two [standard errors](@sds:def-SE) on each side.
+
+::::
+
 #### Python
 ```{python}
 #| eval: false

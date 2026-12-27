@@ -1,5 +1,6 @@
 :::{#rem-fitted-vs-predicted}
 #### Fitted values versus predicted values
+<!-- one-point-remark-ok: the paragraphs all explain the single contrast between fitted and predicted values -->
 
 [Fitted values](#def-fitted-value) and predicted values use the same formula,
 but they answer different questions:
@@ -15,6 +16,7 @@ but they answer different questions:
 Because each observation pulls the fitted line toward itself,
 fitted values tend to be closer to their observed outcomes
 than predicted values are to the outcomes of new observations.
-So the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $y_i - \hat y_i$
+<!-- check-literal-math-letters: allow -->
+So the [residuals](#def-resid-fitted) $y_i - \hat y_i$ <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 tend to understate how far off the model's predictions will be for new data.
 :::

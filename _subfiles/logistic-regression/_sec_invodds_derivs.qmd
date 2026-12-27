@@ -10,7 +10,7 @@ $$\dinvoddsf{\odds} = \derivf{\prob}{\odds} = (1-\prob)^2 = \frac{1}{\sqf{1+\odd
 
 Using the [inverse function rule](https://en.wikipedia.org/wiki/Inverse_function_rule),
 @thm-deriv-odds,
-and [one minus inverse-odds](binary-outcome-associations.qmd#lem-one-minus-odds-inv):
+and [one minus inverse-odds](#lem-one-minus-odds-inv):
 
 $$
 \ba
@@ -30,7 +30,7 @@ $$
 
 :::: notes
 Or for a direct approach,
-use the [quotient rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule) again:
+use the [quotient rule](@mds:thm-quotient-rule) again:
 ::::
 
 $$

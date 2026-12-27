@@ -1,5 +1,7 @@
 :::{#fig-pred-int-centered-comparison}
 ```{r}
+#| code-fold: true
+#| fig-alt: "Two scatter plots of birthweight against gestational age, without and with centering age. Each has a fitted line for each sex, inside a narrow confidence band and a wide prediction band. The two panels look identical."
 comparison_plot_data <-
   dplyr::bind_rows(
     bw_centered |>

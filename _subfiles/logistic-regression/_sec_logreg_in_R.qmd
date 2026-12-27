@@ -33,7 +33,7 @@ beetles_glm_grouped |>
 
 #### Fitted values
 
-[Fitted values](Linear-models-overview.qmd#def-fitted-value) are provided on the probability scale (@tbl-beetles-model-fitted-values)
+[Fitted values](#def-fitted-value) are provided on the probability scale (@tbl-beetles-model-fitted-values)
 
 ```{r}
 #| label: tbl-beetles-model-fitted-values
@@ -66,7 +66,7 @@ predict(beetles_glm_grouped, type = "link")
 
 {{< slidebreak >}}
 
-Converting between [logit](binary-outcome-associations.qmd#def-logit-fn) and probability scales works as expected:
+Converting between [logit](#def-logit-fn) and probability scales works as expected:
 
 ```{r}
 predict(beetles_glm_grouped, type = "link") |> arm::invlogit()
@@ -124,7 +124,7 @@ beetles_glm_ungrouped |>
   print_md()
 ```
 
-[logistic regression model](#def-logistic-regression) for beetles data with individual [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) data
+[logistic regression model](#def-logistic-regression) for beetles data with individual [Bernoulli](@pds:def-bernoulli) data
 
 :::
 

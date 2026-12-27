@@ -136,7 +136,7 @@ stopifnot(
 - **A band is only as good as the shape of its curve.**
   The band around the straight line is narrow,
   yet it contains the truth at only `r round(100 * coverage[["Linear"]])`% of the values.
-  A pointwise [confidence band](@sds:def-confidence-interval) describes the variability of the [fitted curve](Linear-models-overview.qmd#def-fitted-value).
+  A pointwise [confidence band](@sds:def-confidence-interval) describes the variability of the [fitted curve](#def-fitted-value).
   It says nothing about the [bias](@sds:def-bias) from choosing too stiff a shape.
 - **Too few [degrees of freedom](#def-effective-degrees-of-freedom) leave bias, in [splines](#def-spline) too.**
   The natural [cubic spline](#def-spline) with 6 degrees of freedom is too stiff for this curve.
@@ -158,10 +158,10 @@ stopifnot(
   With this [span](@lds:def-span) it flattens the humps,
   so its RMSE is larger (`r fmt2(rmse[["LOESS (span = 0.5)"]])`).
   In practice, the two methods differ most in how a model can grow.
-  `loess()` accepts at most four [predictors](Intro-to-GLMs.qmd#def-predictors)
+  `loess()` accepts at most four [predictors](#def-predictors)
   ([R manual, `loess`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/loess.html))
   and has no way to add other terms.
-  A spline is one more set of [columns](@lads:def-matrix-column) in a [regression model](Intro-to-GLMs.qmd#def-regression-model).
+  A spline is one more set of [columns](@lads:def-matrix-column) in a [regression model](#def-regression-model).
 - **Step functions are for categorization, not smoothing.**
   The 5-bin step function follows the broad shape but jumps at each cutpoint.
   In epidemiologic data where [bins](@sds:def-bin) have substantive meaning (clinical BMI categories, age groups),

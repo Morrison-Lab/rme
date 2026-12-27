@@ -93,7 +93,7 @@ wcgs <- wcgs |>
 
 ### Data by age and personality type
 
-For now, we will look at the [interaction](Intro-to-GLMs.qmd#def-interaction) between age and personality
+For now, we will look at the [interaction](#def-interaction) between age and personality
 type (`dibpat`). 
 To make it easier to visualize the data, 
 we summarize the event rates for each combination of age:
@@ -122,96 +122,27 @@ chd_grouped_data
 
 ### Graphical exploration
 
-```{r}
-#| label: fig-chd-graph-prob-scale
-#| fig-cap: "CHD rates by age group, probability scale"
+@fig-chd-graph-prob-scale shows the [proportion](@mds:def-proportion) of men
+who had coronary heart disease (CHD) by 1969, at each age.
 
-library(ggplot2)
-library(scales)
-chd_plot_probs <-
-  chd_grouped_data |>
-  ggplot() +
-  aes(
-    x = age,
-    y = `p(chd)`,
-    col = dibpat
-  ) +
-  geom_point(aes(size = n), alpha = .7) +
-  scale_size(range = c(1, 4)) +
-  geom_line() +
-  theme_bw() +
-  ylab("P(CHD Event by 1969)") +
-  scale_y_continuous(
-    labels = scales::label_percent(),
-    sec.axis = sec_axis(
-      ~ odds(.),
-      name = "odds(CHD Event by 1969)"
-    )
-  ) +
-  theme(legend.position = "bottom")
-
-print(chd_plot_probs)
-```
+{{< include _subfiles/logistic-regression/_fig-chd-graph-prob-scale.qmd >}}
 
 {{< slidebreak >}}
 
 ## Odds scale
 
-```{r}
-#| label: fig-chd-odds-scale
-#| fig-cap: "CHD rates by age group, odds spacing"
+@fig-chd-odds-scale shows the same [proportions](@mds:def-proportion)
+with the vertical axis spaced evenly in the [odds](#def-odds).
 
-odds_inv <- function(omega) omega / (1 + omega)
-trans_odds <- trans_new(
-  name = "odds",
-  transform = odds,
-  inverse = odds_inv
-)
-
-chd_plot_odds <- chd_plot_probs +
-  scale_y_continuous(
-    trans = trans_odds, # this line changes the vertical spacing
-    name = chd_plot_probs$labels$y,
-    sec.axis = sec_axis(
-      ~ odds(.),
-      name = "odds(CHD Event by 1969)"
-    )
-  )
-
-print(chd_plot_odds)
-```
+{{< include _subfiles/logistic-regression/_fig-chd-odds-scale.qmd >}}
 
 {{< slidebreak >}}
 
 ## Log-odds (logit) scale
 
-```{r}
-#| label: fig-chd_plot_logit
-#| fig-cap: "CHD data (logit-scale)"
+In @fig-chd_plot_logit, the vertical axis is spaced evenly in the [log-odds](#def-logodds).
 
-logit <- function(pi) log(odds(pi))
-expit <- function(eta) odds_inv(exp(eta))
-trans_logit <- trans_new(
-  name = "logit",
-  transform = logit,
-  inverse = expit
-)
-
-chd_plot_logit <-
-  chd_plot_probs +
-  scale_y_continuous(
-    trans = trans_logit, # this line changes the vertical spacing
-    name = chd_plot_probs$labels$y,
-    breaks = c(seq(.01, .1, by = .01), .15, .2),
-    minor_breaks = NULL,
-    sec.axis = sec_axis(
-      ~ logit(.),
-      name = "log(odds(CHD Event by 1969))"
-    )
-  )
-
-print(chd_plot_logit)
-```
+{{< include _subfiles/logistic-regression/_fig-chd_plot_logit.qmd >}}
 
 ### Logistic regression models for CHD data {.smaller}
 
@@ -257,7 +188,7 @@ chd_glm_contrasts |>
 
 {{< slidebreak >}}
 
-We can get the corresponding [odds ratio](binary-outcome-associations.qmd#def-OR) estimates ($e^{\hat{\beta}}$s) 
+We can get the corresponding [odds ratio](#def-OR) estimates ($e^{\hat{\beta}}$s) 
 by passing `exponentiate = TRUE` to `parameters()`:
 
 ```{r}
@@ -303,7 +234,7 @@ chd_glm_strat |>
 
 {{< slidebreak >}}
 
-Again, we can get the corresponding [odds ratios](binary-outcome-associations.qmd#def-OR) ($e^{\beta}$s) by passing
+Again, we can get the corresponding [odds ratios](#def-OR) ($e^{\beta}$s) by passing
 `exponentiate = TRUE` to `parameters()`:
 
 ```{r}

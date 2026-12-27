@@ -4,7 +4,7 @@
 With [covariates](@sds:def-covariate),
 a [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) are different models,
 even when they agree at some [covariate patterns](@sds:def-covariate-pattern).
-The first puts a [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+The first puts a [logistic regression model](#def-logistic-regression)
 on the [probability](@pds:def-probability) $\probs(\vx)$ of a [structural zero](#def-zip-reg).
 The second puts one on the probability $\probs_+(\vx)$ of a positive [count](@sds:def-count).
 When $\probs(\vx)$ follows a logistic regression model,

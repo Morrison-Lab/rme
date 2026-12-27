@@ -1,7 +1,7 @@
 ::: proof
 Let $\vec{r}^S_i$ be the [vector](@lads:def-column-vector) of [Schoenfeld residuals](#def-schoenfeld-residual) of the subject who fails at $t_i$.
-It subtracts the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean), $\samplemean{\vx}{i}(\evb)$, from that subject's [covariate vector](@sds:def-slr-covariate-vector), $\vx_{(i)}$. <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
-So the [sum](@mds:def-summation) of these vectors is the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score) at the [estimates](@sds:def-estimate):
+It subtracts the [risk-set covariate mean](#def-ph-risk-set-mean), $\samplemean{\vx}{i}(\evb)$, from that subject's [covariate vector](@sds:def-slr-covariate-vector), $\vx_{(i)}$. <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+So the [sum](@mds:def-summation) of these vectors is the [partial score](#thm-ph-partial-score) at the [estimates](@sds:def-estimate):
 
 $$
 \ba
