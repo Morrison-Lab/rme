@@ -1,0 +1,59 @@
+::: {#exm-efron-ties}
+#### Efron's method for the same three subjects
+
+For the three tied failures in @exm-breslow-ties,
+[Efron's partial likelihood](#def-efron-ties) removes a third of $\factor_1+\factor_2+\factor_3$ after each failure:
+
+::: smaller
+$$
+\paren{\frac{\factor_1}{\factor_R+\factor_1+\factor_2+\factor_3}}
+\paren{\frac{\factor_2}{\factor_R+2(\factor_1+\factor_2+\factor_3)/3}}
+\paren{\frac{\factor_3}{\factor_R+(\factor_1+\factor_2+\factor_3)/3}}
+$$ {#eq-efron-ties-three}
+:::
+
+```{r}
+#| label: efron-ties-three
+#| code-fold: true
+# `score_total`, `tied_scores`, and `order_average` come from the example
+# of Breslow's method
+efron_totals <- tibble::tibble(
+  failure = 1:3,
+  total = score_total - (failure - 1) / 3 * sum(tied_scores),
+  method = "Efron"
+)
+efron_three <- prod(tied_scores) / prod(efron_totals$total)
+efron_shortfall <- 1 - efron_three / order_average
+efron_totals
+```
+
+This product is `r sprintf("%.6f", efron_three)`,
+only `r round(100 * efron_shortfall, 1)`% below the average over the six orders.
+In @fig-efron-ties, its [denominators](@mds:def-denominator) run through the middle of the six orders.
+
+:::: {#fig-efron-ties}
+
+```{r}
+#| label: efron-ties-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   The plot of denominators against failure number, with a line added
+#|   for Efron's method.
+#|   It falls from 26 to 23 to 20, between the gray lines of the six orders.
+#|   The line for Breslow's method stays at 26.
+ties_plot +
+  ggplot2::geom_line(
+    ggplot2::aes(colour = method),
+    data = efron_totals,
+    linewidth = 1
+  )
+```
+
+[Denominators](@mds:def-denominator) of the three factors for three tied failures
+in [Breslow's](#def-breslow-ties) and [Efron's partial likelihoods](#def-efron-ties),
+and in each of the six possible orders of the failures (gray).
+
+::::
+
+:::

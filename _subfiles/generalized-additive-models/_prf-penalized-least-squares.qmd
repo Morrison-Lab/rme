@@ -79,7 +79,7 @@ $$
 ::: notes
 The smoothing spline of @def-smoothing-spline is a special case.
 By @rem-smoothing-spline-natural-cubic, its minimizer is a natural cubic spline,
-so it can be written $g(x) = \sum_k \b_k b_k(x)$ in a natural cubic spline basis,
-and its penalty is $\int g''(t)^2\,dt = \tp{\vb}\mat{P}\vb$
-with $P_{jk} \eqdef \int b_j''(t)\, b_k''(t)\,dt$.
+so it has the form $g(\predvar) = \sumto{k}{q} \b_k b_k(\predvar)$ in a natural cubic spline [basis](@lads:def-basis),
+and its penalty is $\int_{t=-\infty}^{\infty} g''(t)^2\,dt = \qform{\mat{P}}{\vb}$
+with $P_{jk} = \int_{t=-\infty}^{\infty} b_j''(t)\, b_k''(t)\,dt$.
 :::
