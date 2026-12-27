@@ -1,3 +1,3 @@
 :::{#exr-eq-mean-poisson}
-State the units of $\mean$ in @eq-mean-poisson?
+State the units of $\mean$ in @eq-mean-poisson.
 :::
