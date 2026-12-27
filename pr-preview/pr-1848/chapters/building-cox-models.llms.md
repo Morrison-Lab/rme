@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 20:59:18 (UTC)
+Last modified: 2026-12-27: 22:03:43 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1137,7 +1137,7 @@ If the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimat
 > )
 > ```
 >
-> Take the four subjects in [Example 1](#exm-schoenfeld-four) again. The [Breslow estimate](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) at year 5 is 0.640, and subject C, who is exposed, failed then. So the [Cox-Snell residual](#def-CS-resid) of C is
+> Take the four subjects in [Example 1](#exm-schoenfeld-four) again. The [Breslow estimate](../chapters/exam-formula-sheet.llms.md#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) at year 5 is 0.640, and subject C, who is exposed, failed then. So the [Cox-Snell residual](#def-CS-resid) of C is
 >
 > $$r^{CS}_C
 > = \hat{{\mathbb{H}}}_0(5) \cdot \text{e}^{\hat{\beta}}
@@ -1225,7 +1225,7 @@ In [Figure 13](#fig-cox-snell-cuhaz-hodg2), the line with [slope](https://morri
 
 > **NOTE:**
 >
-> **Theorem 4 (The sum of the martingale residuals is zero)** Let the [Cox-Snell residuals](#def-CS-resid) use the [Breslow estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est), $\hat{{\mathbb{H}}}_0(t)$, of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz). Then the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [martingale residuals](#def-martingale-residual) of all $n$ subjects is zero:
+> **Theorem 4 (The sum of the martingale residuals is zero)** Let the [Cox-Snell residuals](#def-CS-resid) use the [Breslow estimator](../chapters/exam-formula-sheet.llms.md#def-breslow-baseline-cuhaz-est), $\hat{{\mathbb{H}}}_0(t)$, of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz). Then the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [martingale residuals](#def-martingale-residual) of all $n$ subjects is zero:
 >
 > $$\sum_{j=1}^{n} r^M_j = 0
 > \tag{20}$$
@@ -1289,7 +1289,7 @@ In [Figure 13](#fig-cox-snell-cuhaz-hodg2), the line with [slope](https://morri
 > stopifnot(all.equal(sum(hodg_expected), hodg_events))
 > ```
 >
-> In [Table 2](#tbl-martingale-four), the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [martingale residuals](#def-martingale-residual) is $2 \cdot 0.64 - 2 \cdot 0.64 = 0$. In the lymphoma [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 43 patients had 26 deaths or relapses, and the [Cox-Snell residuals](#def-CS-resid) of `hodg_cox1` also add up to 26. Two of the failures were on the same day, and [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) then uses Efron’s correction instead of the plain [Breslow estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est), but the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the same. So a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) always [expects](https://morrison-lab.github.io/pds/expectation.html#def-expectation) as many failures as we observed. We learn about its fit from which patients have positive [martingale residuals](#def-martingale-residual) and which have negative ones.
+> In [Table 2](#tbl-martingale-four), the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [martingale residuals](#def-martingale-residual) is $2 \cdot 0.64 - 2 \cdot 0.64 = 0$. In the lymphoma [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 43 patients had 26 deaths or relapses, and the [Cox-Snell residuals](#def-CS-resid) of `hodg_cox1` also add up to 26. Two of the failures were on the same day, and [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) then uses Efron’s correction instead of the plain [Breslow estimator](../chapters/exam-formula-sheet.llms.md#def-breslow-baseline-cuhaz-est), but the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the same. So a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) always [expects](https://morrison-lab.github.io/pds/expectation.html#def-expectation) as many failures as we observed. We learn about its fit from which patients have positive [martingale residuals](#def-martingale-residual) and which have negative ones.
 
 > **NOTE:**
 >

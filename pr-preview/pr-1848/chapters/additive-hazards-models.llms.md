@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-27: 20:59:18 (UTC)
+Last modified: 2026-12-27: 22:03:43 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -129,12 +129,12 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 >
 > **Definition 1 (Additive hazards model, Aalen’s additive model)**
 >
-> An **additive hazards model**, also called **Aalen’s additive model**, is a model for the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) given a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $p$ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[1\]](#ref-wiktionary_additive), [\[2\]](#ref-wiktionary_hazards), [\[3\]](#ref-wiktionary_model). It adds the covariates’ contributions together, and each [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) is a function of time [\[4, Sec. 2\]](#ref-lu2022additive), [\[5\]](#ref-aalen1989linear):
+> An **additive hazards model**, also called **Aalen’s additive model**, is a model for the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) given a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $p$ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[1\]](#ref-wiktionary_additive), [\[2\]](#ref-wiktionary_hazards), [\[3\]](#ref-wiktionary_model). It adds the covariates’ contributions together, and each [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) is a function of time [\[4, Sec. 2\]](#ref-lu2022additive), [\[5\]](#ref-aalen1989linear):
 >
 > $${\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0(t) + \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)}_{p \times 1}
 > \tag{1}$$
 >
-> Here $\beta_0(t)$ is the hazard at time $t$ when every covariate is 0, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)$ is the vector of the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) $\beta_1(t), \ldots, \beta_p(t)$.
+> Here $\beta_0(t)$ is the hazard at time $t$ when every covariate is 0, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)$ is the vector of the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\beta_1(t), \ldots, \beta_p(t)$.
 
 > **NOTE:**
 >
@@ -378,7 +378,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 >
 > **Definition 3 (Aalen estimator)**
 >
-> The **Aalen estimator** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [cumulative coefficients](#def-cumulative-coef) $B_0(t), B_1(t), \ldots, B_p(t)$ together [\[8\]](#ref-wiktionary_estimator). At each event time, it regresses event [indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), and it adds up the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) from those regressions [\[4, Sec. 3\]](#ref-lu2022additive):
+> The **Aalen estimator** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [cumulative coefficients](#def-cumulative-coef) $B_0(t), B_1(t), \ldots, B_p(t)$ together [\[8\]](#ref-wiktionary_estimator). At each event time, it regresses event [indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), and it adds up the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) from those regressions [\[4, Sec. 3\]](#ref-lu2022additive):
 >
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{B}}\vphantom{B}}}(t) \stackrel{\text{def}}{=}\sum_{i:\, t_i \le t}
 > \underbrace{{\mathopen{}\left({\mathbf{X}_i}^{\top} \mathbf{X}_i\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
