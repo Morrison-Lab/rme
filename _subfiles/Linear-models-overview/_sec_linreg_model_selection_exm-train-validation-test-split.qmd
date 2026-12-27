@@ -142,20 +142,20 @@ The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubi
 are similar to each other,
 and both turn slightly upward at the largest weights.
 
+::: {#fig-linear-model-superimposed}
+
 ```{r}
-#| label: fig-linear-model-superimposed
-#| fig-cap: Linear model fit superimposed on data partitions
-#| fig-alt: Scatterplot of miles per gallon versus vehicle weight.
-#|   Points are colored and shaped by training,
-#|   validation,
-#|   and test partitions.
-#|   The fitted linear regression line is superimposed.
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against weight for 32 cars.
+#|   Color and symbol show the training, validation, and test cars.
+#|   The fitted line falls from about 29 mpg at the lightest cars
+#|   to about 8 at the heaviest, below the three heaviest cars.
 #| code-fold: true
 plot(
   train_dat$wt,
   train_dat$mpg,
-  xlab = "wt",
-  ylab = "mpg",
+  xlab = "Weight (1000 lb)",
+  ylab = "Miles per gallon",
   pch = partition_shapes[["training"]],
   xlim = wt_range,
   ylim = mpg_range,
@@ -185,20 +185,26 @@ legend(
 )
 ```
 
+Linear model,
+fit to the [training set](@sds:def-training-set) only,
+over all three [partitions](@sds:def-data-splits).
+
+:::
+
+::: {#fig-quadratic-model-superimposed}
+
 ```{r}
-#| label: fig-quadratic-model-superimposed
-#| fig-cap: Quadratic model fit superimposed on data partitions
-#| fig-alt: Scatterplot of miles per gallon versus vehicle weight.
-#|   Points are colored and shaped by training,
-#|   validation,
-#|   and test partitions.
-#|   The fitted quadratic curve is superimposed.
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against weight for 32 cars.
+#|   Color and symbol show the training, validation, and test cars.
+#|   The fitted curve falls from about 32 mpg at the lightest cars
+#|   to about 12 at the heaviest, where it is nearly flat.
 #| code-fold: true
 plot(
   train_dat$wt,
   train_dat$mpg,
-  xlab = "wt",
-  ylab = "mpg",
+  xlab = "Weight (1000 lb)",
+  ylab = "Miles per gallon",
   pch = partition_shapes[["training"]],
   xlim = wt_range,
   ylim = mpg_range,
@@ -232,20 +238,26 @@ legend(
 )
 ```
 
+[Quadratic](@mds:def-quadratic-polynomial) model,
+fit to the [training set](@sds:def-training-set) only,
+over all three [partitions](@sds:def-data-splits).
+
+:::
+
+::: {#fig-cubic-model-superimposed}
+
 ```{r}
-#| label: fig-cubic-model-superimposed
-#| fig-cap: Cubic model fit superimposed on data partitions
-#| fig-alt: Scatterplot of miles per gallon versus vehicle weight.
-#|   Points are colored and shaped by training,
-#|   validation,
-#|   and test partitions.
-#|   The fitted cubic curve is superimposed.
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against weight for 32 cars.
+#|   Color and symbol show the training, validation, and test cars.
+#|   The fitted curve falls from about 31 mpg at the lightest cars
+#|   to about 11 near a weight of 5, then rises slightly.
 #| code-fold: true
 plot(
   train_dat$wt,
   train_dat$mpg,
-  xlab = "wt",
-  ylab = "mpg",
+  xlab = "Weight (1000 lb)",
+  ylab = "Miles per gallon",
   pch = partition_shapes[["training"]],
   xlim = wt_range,
   ylim = mpg_range,
@@ -279,20 +291,26 @@ legend(
 )
 ```
 
+[Cubic](@mds:def-cubic-polynomial) model,
+fit to the [training set](@sds:def-training-set) only,
+over all three [partitions](@sds:def-data-splits).
+
+:::
+
+::: {#fig-quartic-model-superimposed}
+
 ```{r}
-#| label: fig-quartic-model-superimposed
-#| fig-cap: Quartic model fit superimposed on data partitions
-#| fig-alt: Scatterplot of miles per gallon versus vehicle weight.
-#|   Points are colored and shaped by training,
-#|   validation,
-#|   and test partitions.
-#|   The fitted quartic curve is superimposed.
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against weight for 32 cars.
+#|   Color and symbol show the training, validation, and test cars.
+#|   The fitted curve falls from about 31 mpg at the lightest cars
+#|   to about 12 near a weight of 5, then rises very slightly.
 #| code-fold: true
 plot(
   train_dat$wt,
   train_dat$mpg,
-  xlab = "wt",
-  ylab = "mpg",
+  xlab = "Weight (1000 lb)",
+  ylab = "Miles per gallon",
   pch = partition_shapes[["training"]],
   xlim = wt_range,
   ylim = mpg_range,
@@ -325,6 +343,12 @@ legend(
   bty = "n"
 )
 ```
+
+Quartic model,
+fit to the [training set](@sds:def-training-set) only,
+over all three [partitions](@sds:def-data-splits).
+
+:::
 
 :::{#tbl-train-validation-results}
 ```{r}
