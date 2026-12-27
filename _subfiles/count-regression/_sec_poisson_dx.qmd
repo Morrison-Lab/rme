@@ -1,10 +1,10 @@
 
 
-#### Observation residuals
+### Observation residuals
 
 $$e_i \eqdef y_i - \ey_i$$
 
-#### Pearson residuals
+### Pearson residuals
 
 <!-- No slidebreak here: the heading shares its slide with the def-pois-pearson-residual div. -->
 
@@ -14,7 +14,7 @@ $$e_i \eqdef y_i - \ey_i$$
 
 {{< include _subfiles/count-regression/_rem-pois-pearson-denominator.qmd >}}
 
-#### Standardized Pearson residuals
+### Standardized Pearson residuals
 
 $$r_{p,i} \eqdef \frac{r_i}{\sqrt{1-\leverage{i}}}$$
 where $\leverage{i}$ is the
@@ -26,7 +26,7 @@ for Poisson regression the corresponding weight is $\emu_i$.
 The leverage definition also indexes covariate patterns,
 which here we take to be the individual observations.
 
-#### Deviance residuals
+### Deviance residuals
 
 $$
 d_i \eqdef \signt(y_i - \ey_i)
