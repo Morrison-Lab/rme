@@ -14,9 +14,9 @@ null_dev_inf <- round(m_inf$null.deviance, 1)
 dev_inf <- round(deviance(m_inf), 1)
 ```
 
-A [logistic](logistic-regression.qmd#def-logistic-regression) GAM for coronary heart disease with `dibpat`, `s(age)`, and `s(bmi)`
-has [null deviance](linear-models-fit-and-selection.qmd#def-null-deviance) `r sprintf("%.1f", null_dev_inf)`
-and [residual deviance](linear-models-fit-and-selection.qmd#def-deviance) `r sprintf("%.1f", dev_inf)`.
+A [logistic](#def-logistic-regression) GAM for coronary heart disease with `dibpat`, `s(age)`, and `s(bmi)`
+has [null deviance](#def-null-deviance) `r sprintf("%.1f", null_dev_inf)`
+and [residual deviance](#def-deviance) `r sprintf("%.1f", dev_inf)`.
 By @eq-deviance-explained, the [deviance explained](#def-deviance-explained) is:
 
 $$
@@ -31,5 +31,5 @@ $$
 \ea
 $$ {#eq-gam-deviance-explained}
 
-So the model explains about `r sprintf("%.1f", 100 * sm_inf$dev.expl)`% of the [deviance](linear-models-fit-and-selection.qmd#def-deviance).
+So the model explains about `r sprintf("%.1f", 100 * sm_inf$dev.expl)`% of the [deviance](#def-deviance).
 ::::
