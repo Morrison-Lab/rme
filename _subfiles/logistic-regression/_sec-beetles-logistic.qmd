@@ -34,7 +34,7 @@ defined by covariates? (outcome model)
 -   How does the combination of covariates relate to the mean? (link
 function)
 
--   How do the covariates combine? ([linear predictor](Intro-to-GLMs.qmd#def-linear-predictor), [interactions](Intro-to-GLMs.qmd#def-interaction))
+-   How do the covariates combine? ([linear predictor](#def-linear-predictor), [interactions](#def-interaction))
 
 ### Fitting and manipulating logistic regression models in R
 
