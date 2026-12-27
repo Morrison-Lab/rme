@@ -6,8 +6,9 @@ had instead been randomized,
 each treated with probability 0.5 regardless of severity.
 Then each treatment group has the population's severity mix,
 60% non-severe and 40% severe
-(treating proportions as probabilities),
-so by consistency
+(treating [proportions](@mds:def-proportion) as probabilities).
+By [consistency](#def-consistency),
+the two groups' mean [outcomes](#def-outcome) are:
 
 $$
 \ba
@@ -22,10 +23,22 @@ $$
 &= 12
 && \text{(multiply and add)}
 \ea
-$$
+$$ {#eq-rct-severity-means}
 
-and @eq-rct-ate gives $\ATE = 14 - 12 = 2$,
-the treatment's effect in every stratum.
+By @eq-rct-ate,
+the [difference](@mds:def-difference) between these two [means](@pds:def-expectation) is the [ATE](#def-ate),
+which is also the treatment's effect in every [stratum](@sds:def-stratum):
+
+$$
+\ba
+\ATE
+&= 14 - 12
+&& \text{(the two group means)} \\
+&= 2
+&& \text{(subtract)}
+\ea
+$$ {#eq-rct-severity-ate}
+
 @fig-rct-severity-mix compares the two populations.
 
 :::{#fig-rct-severity-mix}

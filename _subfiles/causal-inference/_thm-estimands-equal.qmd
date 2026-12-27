@@ -5,5 +5,11 @@ If the treatment is [independent](@pds:def-indpt) of the [potential outcomes](#d
 $\Trtvar \ind (\Outvar(0), \Outvar(1))$,
 and the [probability](@pds:def-probability) of treatment $\Pf{\Trtvar = 1}$ is strictly between 0 and 1,
 then the [ATE](#def-ate), the [ATT](#def-att), and the [ATU](#def-atu) are equal:
-$$\ATE = \ATT = \ATU$$ {#eq-estimands-equal}
+
+$$
+\ba
+\ATE &= \ATT \\
+\ATT &= \ATU
+\ea
+$$ {#eq-estimands-equal}
 :::
