@@ -30,7 +30,7 @@ $$
 &= 2
 && \text{(subtract)}
 \ea
-$$
+$$ {#eq-standardization-severity}
 
 Standardization recovers the true ATE of 2,
 whereas the naive contrast in @exm-rct-identification-fails gave 7.

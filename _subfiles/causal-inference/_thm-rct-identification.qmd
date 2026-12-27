@@ -8,10 +8,12 @@ and that both treatment levels can [occur](@pds:def-occurs):
 $$\Pf{\Trtvar = 1} \in (0, 1)$$ {#eq-rct-positive}
 
 Then for each treatment level $\trtvar \in \cb{0, 1}$,
+the [mean potential outcome](#def-potential-mean)
+is the [mean](@pds:def-expectation) [outcome](#def-outcome) of the participants who had that treatment level:
 
 $$\E{\Outvar(\trtvar)} = \condE{\Outvar}{\Trtvar = \trtvar}$$ {#eq-rct-mean}
 
-and
+The [ATE](#def-ate) is the [difference](@mds:def-difference) between the two groups' mean outcomes:
 
 $$\ATE = \condE{\Outvar}{\Trtvar = 1} - \condE{\Outvar}{\Trtvar = 0}$$ {#eq-rct-ate}
 
@@ -28,7 +30,7 @@ $$
 &= \condE{\Outvar}{\Trtvar = \trtvar}
 && \text{(consistency: } \Outvar = \Outvar(\trtvar) \text{ when } \Trtvar = \trtvar \text{)}
 \ea
-$$
+$$ {#eq-rct-mean-proof}
 
 where @eq-rct-positive
 makes both conditioning [events](@pds:def-event) $\cb{\Trtvar = 1}$ and $\cb{\Trtvar = 0}$
@@ -43,6 +45,6 @@ $$
 &= \condE{\Outvar}{\Trtvar = 1} - \condE{\Outvar}{\Trtvar = 0}
 && \text{(apply the first result with } a = 1 \text{ and } a = 0 \text{)}
 \ea
-$$
+$$ {#eq-rct-ate-proof}
 
 :::

@@ -24,7 +24,7 @@ In a randomized trial, therefore,
 the observed mean difference between treatment groups
 is an [unbiased](@sds:def-unbiased) estimate of the [ATE](#def-ate):
 
-$$\eATE = \samplemean{\Outvar}{\Trtvar = 1} - \samplemean{\Outvar}{\Trtvar = 0}$$
+$$\eATE = \samplemean{\Outvar}{\Trtvar = 1} - \samplemean{\Outvar}{\Trtvar = 0}$$ {#eq-rct-ate-estimate}
 
 ::: notes
 
@@ -50,17 +50,7 @@ the HT and placebo groups estimates the causal effect of HT.
 
 {{< include _subfiles/shared/_sec_hers_conclusions.qmd >}}
 
-::: notes
-
-The HERS result illustrates the gap between
-observational evidence and causal evidence:
-prior observational studies had suggested large benefits of HT,
-but these reflected confounding by
-the "healthy user" effect ---
-women who voluntarily used HT tended to be healthier overall.
-Randomization in HERS removed this confounding.
-
-:::
+{{< include _subfiles/causal-inference/_notes-hers-observational.qmd >}}
 
 ## Covariate adjustment in RCTs {#sec-causal-rct-adjustment}
 
