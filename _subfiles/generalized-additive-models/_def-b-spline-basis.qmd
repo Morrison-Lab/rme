@@ -1,0 +1,23 @@
+::::{#def-b-spline-basis}
+#### B-spline basis
+
+Take a [spline](#def-spline) whose [degree](@mds:def-polynomial-degree) is $d$.
+List its [knots](#def-knot) in increasing order,
+with $d + 1$ copies of each boundary knot at the ends,
+and call the list $t_1, t_2, \ldots$.
+The **B-spline basis** of degree $d$
+is the set of [basis functions](@lds:def-basis-function) $B_{k,d}$
+that this recursion builds [@wikipedia_b_spline]:
+
+$$
+\ba
+B_{k,d}(\predvar)
+&\eqdef \frac{\predvar - t_k}{t_{k+d} - t_k} B_{k,d-1}(\predvar)
+\\ &\quad + \frac{t_{k+d+1} - \predvar}{t_{k+d+1} - t_{k+1}} B_{k+1,d-1}(\predvar)
+\ea
+$$ {#eq-b-spline-recursion}
+
+The recursion starts from $B_{k,0}(\predvar)$,
+which is 1 for $\predvar \in [t_k, t_{k+1})$ and 0 elsewhere.
+If the recursion divides by 0, take that [fraction](@mds:def-fraction) to be 0.
+::::

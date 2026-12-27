@@ -1,0 +1,30 @@
+::: {#fig-eoc-lm-diagnostics layout-ncol=2}
+
+::: {#fig-eoc-lm-diagnostics-resid}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Scatter plot of residuals against fitted values with a U-shaped smooth curve. The curve starts near 2, falls to about -1 at a fitted value of 22, and rises back to about 2. The three largest residuals, near 6, are at the two ends."
+eoc_mtcars_fit <- lm(mpg ~ wt + hp, data = eoc_mtcars)
+autoplot(eoc_mtcars_fit, which = 1, ncol = 1)
+```
+
+[Residuals](#def-resid-fitted) versus [fitted values](#def-fitted-value)
+
+:::
+
+::: {#fig-eoc-lm-diagnostics-qq}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Quantile-quantile plot of the standardized residuals. Most are close to the reference line, but the three largest, near 2.3, are well over it."
+autoplot(eoc_mtcars_fit, which = 2, ncol = 1)
+```
+
+[QQ plot](@sds:def-qq-plot) of the [standardized residuals](#def-stred)
+
+:::
+
+Diagnostic plots for the linear model of fuel economy in the `mtcars` [data](@sds:def-data-set)
+
+:::

@@ -14,14 +14,20 @@ forest fires $\rightarrow$ air pollution,
 and both forest fires and air pollution $\rightarrow$ deaths
 [@dobson4e, §6.3.3].
 
+::: {#fig-dag-heat-deaths}
+
 ```{r}
-#| label: fig-dag-heat-deaths
-#| fig-cap: DAG for the high temperatures and mortality example.
-#| fig-alt: DAG showing high temperatures pointing to deaths,
-#|   blackouts, and forest fires; blackouts pointing to deaths;
-#|   forest fires pointing to air pollution and deaths; and air
-#|   pollution pointing to deaths.
+#| fig-alt: >-
+#|   Causal diagram with five variables.
+#|   High temperatures, at the top, has arrows to deaths,
+#|   blackouts, and forest fires.
+#|   Forest fires has arrows to air pollution and deaths.
+#|   Blackouts and air pollution each have an arrow to deaths, at the bottom.
 #| code-fold: true
+node_x <- c(T = 1, D = 1, B = 0, F = 2, P = 2.4)
+node_y <- c(T = 3, D = 0, B = 1.5, F = 2, P = 1)
+node_positions <- list(x = node_x, y = node_y)
+
 dag_heat_deaths <- ggdag::dagify(
   D ~ T + B + F + P,
   B ~ T,
@@ -35,13 +41,27 @@ dag_heat_deaths <- ggdag::dagify(
     B = "Blackouts",
     F = "Forest fires",
     P = "Air pollution"
-  )
+  ),
+  coords = node_positions
 )
 
 dag_heat_deaths |>
-  ggdag::ggdag(use_labels = "label") +
+  ggdag::tidy_dagitty() |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+  ggdag::geom_dag_edges() +
+  ggdag::geom_dag_label(
+    ggplot2::aes(label = label),
+    colour = "black", fill = "white", size = 4.5
+  ) +
+  ggplot2::xlim(-0.6, 3) +
   ggdag::theme_dag()
 ```
+
+DAG for the high temperatures and mortality example.
+Each cause is drawn higher than its effects.
+
+:::
 
 If our [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is the total effect
 of high temperatures on deaths,

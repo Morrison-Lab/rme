@@ -1,0 +1,40 @@
+::: {#fig-plos-lm layout-ncol=2}
+
+::: {#fig-plos-lm-fit}
+
+```{r}
+#| label: plos-lm-fit-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of title length against number of authors with a straight fitted line, which rises from about 100 characters at 1 author to about 160 at 30 authors."
+fig2 <-
+  fig1 +
+  geom_smooth(
+    method = "lm",
+    fullrange = TRUE,
+    formula = y ~ x,
+    aes(col = "lm(y ~ x)")
+  )
+fig2
+```
+
+Title lengths and [fitted line](@sds:def-fitted-model)
+
+:::
+
+::: {#fig-plos-lm-resid}
+
+```{r}
+#| label: plos-lm-resid-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of residuals against fitted values with an arched smooth curve. The curve starts near -20, rises to about 7, and falls to about -24 at the largest fitted values."
+library(ggfortify)
+autoplot(lm_PLOS_linear, which = 1, ncol = 1)
+```
+
+[Residuals](#def-resid-fitted) versus [fitted values](#def-fitted-value)
+
+:::
+
+Linear model for title length in the *PLOS Medicine* [data](@sds:def-data-set)
+
+:::
