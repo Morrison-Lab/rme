@@ -3,7 +3,7 @@
 #### difference in log-hazard from baseline
 
 <!-- wiktionary-link: no-entry: difference in log-hazard from baseline -->
-The **difference in log-hazard from baseline** at time $t$
+The **difference in log-hazard from baseline** at time $t$ <!-- check-term-links: allow: the bold name is the term this div defines -->
 for [covariate pattern](@sds:def-covariate-pattern) $\vx$,
 denoted $\diffloghaz(t|\vx)$,
 is the [difference in log-hazards](#def-diffloghaz)

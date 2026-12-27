@@ -5,7 +5,7 @@
 The **hazard ratio versus baseline**, or **hazard factor**,
 for [covariate pattern](@sds:def-covariate-pattern) $\vx$ at time $t$,
 denoted $\hazfactor(t|\vx)$,
-is the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio)
+is the [hazard ratio](#def-hazard-ratio)
 comparing $\vx$ to the covariate pattern $\vzero$ of the [baseline hazard](#def-base-hazard):
 
 $$\hazfactor(t|\vx) \eqdef \hr(t| \vx : \vzero)$$ {#eq-def-hr-vs-0}

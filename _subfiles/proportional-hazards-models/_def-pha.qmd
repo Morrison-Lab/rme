@@ -3,7 +3,7 @@
 
 The [conditional distribution](@pds:def-cond-distribution) of an event time $T$ given covariates $\vX$ <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 has **proportional hazards**
-if the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) $\hr(t|\vx_1 : \vx_2)$
+if the [hazard ratio](#def-hazard-ratio) $\hr(t|\vx_1 : \vx_2)$
 between any two [covariate patterns](@sds:def-covariate-pattern) $\vx_1$ and $\vx_2$
 has the same value at every time $t$ [@wikipedia_proportional_hazards].
 We then write that value without $t$:

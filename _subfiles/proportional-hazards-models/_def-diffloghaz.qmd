@@ -8,6 +8,6 @@ denoted $\diffloghaz(t|\vx : \vxs)$,
 is the [conditional log-hazard](#def-cond-loghaz) for $\vx$
 minus the conditional log-hazard for $\vxs$:
 
-{{< include _subfiles/proportional-hazards-models/_eq-def-diffloghaz.qmd >}}
+$$\diffloghaz(t|\vx : \vxs) \eqdef \loghaz(t|\vx) - \loghaz(t|\vxs)$$ {#eq-def-diffloghaz}
 
 :::
