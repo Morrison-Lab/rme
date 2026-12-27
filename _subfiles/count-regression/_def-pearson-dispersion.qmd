@@ -6,11 +6,10 @@ The **Pearson dispersion estimate** of a [Poisson regression model](#def-poisson
 with an [intercept term](#def-linear-predictor) and $p$ [covariate](@sds:def-covariate) [coefficients](#def-linear-predictor),
 [fitted](@sds:def-fitted-model) to $\nobs$ [observations](@sds:def-observation),
 is its [Pearson $\chi^2$ statistic](#def-pearson-chisq-glm)
-divided by its residual degrees of freedom
-[@dunn2018generalized, Chapters 7 and 8]:
+divided by the number of observations minus the number of estimated coefficients:
 
 $$
-\eparam \eqdef \frac{1}{\nobs - (p + 1)} \sumin \frac{\devof{\outvar_i}{\emean_i}^2}{\emean_i}
+\eth \eqdef \frac{1}{\nobs - (p + 1)} \sumin \frac{\devof{\outvar_i}{\emean_i}^2}{\emean_i}
 $$ {#eq-quasipoisson-theta}
 
 :::

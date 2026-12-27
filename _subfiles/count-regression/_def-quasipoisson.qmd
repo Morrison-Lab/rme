@@ -2,16 +2,16 @@
 #### Quasipoisson regression
 
 <!-- wiktionary-link: no-entry: quasipoisson regression -->
-**Quasipoisson regression** assumes the [mean function](@sds:def-mean-function) of a [Poisson regression model](#def-poisson-reg),
-$\mean(\vx, t) = t \expf{\eta(\vx)}$,
-and a [variance](@pds:def-variance) that is [proportional](@mds:def-proportional) to the mean:
+<!-- hybrid-ok: each quantity is named in words beside its symbol -->
+**Quasipoisson regression** uses the [mean function](@sds:def-mean-function) $\mean(\vx, t) = t \expf{\eta(\vx)}$ of a [Poisson regression model](#def-poisson-reg),
+and assumes that the [variance](@pds:def-variance) of $\Outvar$ is [proportional](@mds:def-proportional) to $\mean(\vx, t)$:
 
-$$\condVar{\Outvar}{\vX = \vx, T = t} = \param \, \mean(\vx, t)$$ {#eq-quasipoisson-var}
+$$\condVar{\Outvar}{\vX = \vx, T = t} = \th \, \mean(\vx, t)$$ {#eq-quasipoisson-var}
 
 It does not assume a complete [distribution](@pds:def-distribution) for $\Outvar$.
 It [estimates](@sds:def-estimate) $\vb$ with the Poisson regression estimate $\evb$,
-and $\param$ with the [Pearson dispersion estimate](#def-pearson-dispersion) $\eparam$.
-The quasipoisson [standard error](@sds:def-standard-error) of each $\eb_j$
-is the Poisson regression standard error multiplied by $\sqrt{\eparam}$.
+and $\th$ with the [Pearson dispersion estimate](#def-pearson-dispersion) $\eth$.
+The quasipoisson [standard error](@sds:def-SE) of each $\eb_j$
+is the Poisson regression standard error multiplied by $\sqrt{\eth}$.
 
 :::

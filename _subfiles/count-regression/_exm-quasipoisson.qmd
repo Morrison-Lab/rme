@@ -12,7 +12,7 @@ By @eq-quasipoisson-theta:
 
 $$
 \ba
-\eparam
+\eth
 &= \frac{94}{50 - (2 + 1)}
 && \text{(substitute)} \\
 &= \frac{94}{47}
@@ -26,7 +26,7 @@ so the quasipoisson standard error of $\eb_1$ is
 
 $$
 \ba
-\sqrt{\eparam} \cdot 0.10
+\sqrt{\eth} \cdot 0.10
 &= \sqrt{2} \cdot 0.10
 && \text{(scale the Poisson standard error)} \\
 &\approx 0.141
@@ -36,7 +36,7 @@ $$ {#eq-exm-quasipoisson-se}
 
 The point estimate $\eb_1$ does not change,
 but its 95% confidence interval becomes $\sqrt{2} \approx 1.41$ times as wide.
-If $\eparam$ had been close to $1$,
+If $\eth$ had been close to $1$,
 the quasipoisson and Poisson standard errors would nearly agree.
 
 :::
