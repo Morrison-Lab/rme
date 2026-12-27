@@ -46,14 +46,14 @@ knitr::kable(
 )
 ```
 
-[Estimated](@sds:def-estimate) uranium [coefficient](Intro-to-GLMs.qmd#def-linear-predictor),
+[Estimated](@sds:def-estimate) uranium [coefficient](#def-linear-predictor),
 with its [standard error](@sds:def-standard-error) (SE),
-in two models with the floor of the measurement and a [random effect](intro-multilevel-models.qmd#def-random-effect) for the county.
+in two models with the floor of the measurement and a [random effect](#def-random-effect) for the county.
 
 :::
 
 In @tbl-spatial-confounding,
-adding location changes the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) from `r sprintf("%.2f", uranium_slopes$slope[1])` to `r sprintf("%.2f", uranium_slopes$slope[2])`,
+adding location changes the [coefficient](#def-linear-predictor) from `r sprintf("%.2f", uranium_slopes$slope[1])` to `r sprintf("%.2f", uranium_slopes$slope[2])`,
 and its [standard error](@sds:def-standard-error) grows.
 These two fits can't say why.
 The smooth term may stand for causes of radon other than uranium,

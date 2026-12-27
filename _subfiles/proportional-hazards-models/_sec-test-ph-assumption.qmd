@@ -1,9 +1,9 @@
-If the [hazards](intro-to-survival-analysis.qmd#def-hazard) of several groups are [proportional](#def-pha),
-their [hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) stay constant over time.
+If the [hazards](#def-hazard) of several groups are [proportional](#def-pha),
+their [hazard ratios](#def-hazard-ratio) stay constant over time.
 This section checks that assumption with [graphs](@mcs:def-graph), in three ways:
 
 1. @thm-ph-cuhaz says
-   that the [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) are proportional too,
+   that the [cumulative hazards](#def-cuhaz) are proportional too,
    so their [ratios](@mds:def-ratio) should also be constant.
 2. @thm-log-cuhaz-parallel says
    that the [logarithms](@mds:def-logarithm) of the cumulative hazards should be parallel.
@@ -21,7 +21,7 @@ The three groups are:
 
 ## Ratios of cumulative hazards
 
-The [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) gives each group's [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz):
+The [Nelson-Aalen estimator](#def-na-cuhaz-est) gives each group's [cumulative hazard](#def-cuhaz):
 
 ```{r}
 #| label: bmt-cuhaz-ratios
@@ -96,8 +96,8 @@ although the gap between high-risk and low-risk AML narrows slowly.
 
 ## Smoothed hazard functions
 
-The [hazard](intro-to-survival-analysis.qmd#def-hazard) is the [derivative](@mds:def-derivative) of the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz),
-but the [Nelson-Aalen estimate](nonparametric-survival-analysis.qmd#def-na-cuhaz-est) is a step function,
+The [hazard](#def-hazard) is the [derivative](@mds:def-derivative) of the [cumulative hazard](#def-cuhaz),
+but the [Nelson-Aalen estimate](#def-na-cuhaz-est) is a step function,
 so we have to smooth it first.
 The `muhaz` package does this smoothing.
 
@@ -150,7 +150,7 @@ so the late drops and crossings tell us little about whether the hazards are [pr
 ## Conclusion
 
 The three kinds of [graph](@mcs:def-graph) agree.
-The [hazards](intro-to-survival-analysis.qmd#def-hazard) are roughly [proportional](#def-pha),
+The [hazards](#def-hazard) are roughly [proportional](#def-pha),
 and the clearest departure is that the high-risk group's disadvantage shrinks over time.
 Graphs can't tell us whether a departure this large could be due to chance.
 The [Building Cox Models](#def-schoenfeld-residual) chapter adds a [hypothesis test](@sds:sec-hypothesis-tests) <!-- check-forward-crossrefs: allow: points ahead to the test -->
