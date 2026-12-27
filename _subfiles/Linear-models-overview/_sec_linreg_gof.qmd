@@ -3,11 +3,11 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_gof_rem-source.qmd >}}
 
-When we use [likelihood ratio tests](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles), we are comparing how well different models fit the data.
+When we use [likelihood ratio tests](@sds:sec-lrt-mles), we are comparing how well different models fit the data.
 
 Likelihood ratio tests require **nested** models: one must be a special case of the other.
 
-[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) can be used to compare both nested and non-nested models.
+[AIC](@sds:def-aic) and [BIC](@sds:def-bic) can be used to compare both nested and non-nested models.
 
 ---
 
@@ -17,8 +17,8 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 []{#def-aic}
 []{#def-bic}
 
-The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic)
-and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic)
+The [Akaike information criterion](@sds:def-aic)
+and the [Bayesian information criterion](@sds:def-bic)
 are defined in the [statistics notes](https://morrison-lab.github.io/sds/):
 
 $$
@@ -28,8 +28,8 @@ $$
 \end{aligned}
 $$ {#eq-aic-bic}
 
-where $\llik(\eth)$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) evaluated at the
-[maximum-likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\eth$,
+where $\llik(\eth)$ is the [log-likelihood](@sds:def-loglik) evaluated at the
+[maximum-likelihood estimates](@sds:def-mle) $\eth$,
 $p$ is the number of estimated parameters
 (including $\hat\sigma^2$ for Gaussian models),
 and $n$ is the number of observations.
@@ -45,8 +45,8 @@ Each criterion has two components:
     A model with more parameters will always achieve a higher (or equal)
     log-likelihood on the observed data.
 
--   The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)):
-    penalizes model complexity to guard against [overfitting](predictor-selection.qmd#def-overfitting).
+-   The penalty term ($2 p$ for [AIC](@sds:def-aic); $p \log(n)$ for [BIC](@sds:def-bic)):
+    penalizes model complexity to guard against [overfitting](#def-overfitting).
 
 Together, they balance **goodness of fit** against **parsimony**.
 
@@ -92,7 +92,7 @@ BIC(bw_lm2)
 ### Interpretation
 
 -   **Lower values are better.**
-    There are no [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) or [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) associated with these
+    There are no [hypothesis tests](@sds:sec-hypothesis-tests) or [p-values](@sds:def-p-value) associated with these
     criteria.
 
 -   To compare models, calculate the criterion for each model and

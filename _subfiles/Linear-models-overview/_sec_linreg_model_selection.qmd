@@ -9,14 +9,14 @@ For explanatory models,
 variable inclusion should not rely on automated algorithms alone.
 Directed acyclic graphs (DAGs)
 can help us encode substantive assumptions
-about which variables are [confounders](causal-inference.qmd#def-confounder),
-[mediators](causal-inference.qmd#def-mediator),
-or [colliders](causal-inference.qmd#def-collider).
+about which variables are [confounders](#def-confounder),
+[mediators](#def-mediator),
+or [colliders](#def-collider).
 
 In a Dobson-style workflow,
 we use the DAG first
 to decide a defensible adjustment set,
-then compare candidate [regression models](Intro-to-GLMs.qmd#def-regression-model)
+then compare candidate [regression models](#def-regression-model)
 within that set using predictive or likelihood-based criteria.
 This approach keeps model selection aligned with study design,
 rather than only with numerical fit.
@@ -42,7 +42,7 @@ or induces collider bias
 
 ### Mean squared error
 
-We might want to minimize the **[population mean squared error (pMSE)](https://morrison-lab.github.io/sds/estimation.html#def-mse)**,
+We might want to minimize the **[population mean squared error (pMSE)](@sds:def-mse)**,
 $\E{(y-\hat y)^2}$,
 for new observations
 that weren't in our data set when we fit the model.
@@ -50,18 +50,18 @@ that weren't in our data set when we fit the model.
 Unfortunately,
 $$\frac{1}{n}\sum_{i=1}^n (y_i-\hat y_i)^2$$
 gives a biased estimate of $\E{(y-\hat y)^2}$ for new data.
-If we want an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimate,
+If we want an [unbiased](@sds:def-unbiased) estimate,
 we will have to be clever.
 
 This optimism in sample fit is one reason that $R^2$ is not enough for model selection.
 $R^2$ does not decrease as we add explanatory variables,
 even when those variables do not improve out-of-sample prediction.
-Selecting a model by maximizing $R^2$ alone can lead to [overfitting](predictor-selection.qmd#def-overfitting), since $R^2$ does not penalize this non-decreasing property.
+Selecting a model by maximizing $R^2$ alone can lead to [overfitting](#def-overfitting), since $R^2$ does not penalize this non-decreasing property.
 
 With a training/test split,
-we estimate coefficients in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)
-and compute [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error) in held-out data.
-The root mean squared error in the held-out data is the **[sample root mean squared error (sRMSE)](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse)**:
+we estimate coefficients in the [training data](@sds:def-training-set)
+and compute [prediction error](@sds:def-prediction-error) in held-out data.
+The root mean squared error in the held-out data is the **[sample root mean squared error (sRMSE)](@sds:def-prediction-rmse)**:
 
 $$
 \hat\b_{\text{train}} =
@@ -92,15 +92,15 @@ In many applications,
 we split the data into
 training,
 validation,
-and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set).
+and [test sets](@sds:def-test-set).
 This validation approach extends the basic train/test split
 by separating model tuning
 from final model assessment.
 This framework follows
 [@james2021islr2e, pp. 198-201].
 
-- Use the **[training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)** to estimate model parameters.
-- Use the **[validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set)** to compare candidate models,
+- Use the **[training set](@sds:def-training-set)** to estimate model parameters.
+- Use the **[validation set](@sds:def-validation-set)** to compare candidate models,
   choose transformations,
   or tune hyperparameters.
 - Use the **test set** once at the end
@@ -110,7 +110,7 @@ Keeping the test set untouched during model building
 helps avoid optimistic bias
 from repeatedly trying many models.
 If data are limited,
-[$k$-fold cross-validation](predictor-selection.qmd#def-kfold)
+[$k$-fold cross-validation](#def-kfold)
 can replace a single validation split
 for more stable tuning.
 
@@ -121,8 +121,8 @@ for more stable tuning.
 ## Cross-validation
 
 Rather than one arbitrary split,
-[$k$-fold cross-validation](predictor-selection.qmd#def-kfold) repeatedly partitions the data into training and test folds.
-For each split we compute [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error),
+[$k$-fold cross-validation](#def-kfold) repeatedly partitions the data into training and test folds.
+For each split we compute [prediction error](@sds:def-prediction-error),
 then summarize errors across folds and replications.
 The preferred model has lower prediction error,
 with simpler models favored when errors are similar.
@@ -206,18 +206,18 @@ anova(full_model, reduced_model)
 
 ## Best subset selection
 
-When the number of candidate [predictors](Intro-to-GLMs.qmd#def-predictors) is modest,
+When the number of candidate [predictors](#def-predictors) is modest,
 we can use **best subset selection**.
 For each model size $k = 0, 1, \ldots, p$,
 we fit all $\binom{p}{k}$ models
 and keep the best model of size $k$
-(e.g., by lowest RSS in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)).
+(e.g., by lowest RSS in the [training data](@sds:def-training-set)).
 
 Best subset selection yields at most $p+1$ candidate models to compare across model sizes,
 using criteria such as
-cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error),
+cross-validated [prediction error](@sds:def-prediction-error),
 $C_p$,
-[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC,
+[AIC](@sds:def-aic)/BIC,
 or adjusted $R^2$.
 In that sense,
 best subset selection is more exhaustive
@@ -276,9 +276,9 @@ So lasso both regularizes the model
 and performs variable selection.
 In practice,
 $\lambda$ is usually chosen by [cross-validation](predictor-selection.qmd#sec-pred-sel-cv)
-to minimize [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error).
+to minimize [prediction error](@sds:def-prediction-error).
 
-For [Gaussian linear models](Linear-models-overview.qmd#def-lm-general-form),
+For [Gaussian linear models](#def-lm-general-form),
 the penalized least-squares forms are:
 
 $$
@@ -337,7 +337,7 @@ fit <- glmnet(x, y)
 ---
 
 ::: notes
-@fig-carbs-lasso shows how the lasso [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) change
+@fig-carbs-lasso shows how the lasso [coefficients](#def-linear-predictor) for the `carbohydrate` [data](@sds:def-data-set) change
 as $\lambda$ increases from left to right.
 All three coefficients shrink to zero:
 `age` gets there first, then `weight`, and finally `protein`.
@@ -367,10 +367,10 @@ coef(cvfit, s = "lambda.1se")
 ### Likelihood ratio test for nested models {#sec-linreg-LRT}
 
 For a general MLE-focused discussion of likelihood-ratio tests,
-see [Likelihood ratio tests for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
+see [Likelihood ratio tests for MLEs](@sds:sec-lrt-mles).
 
-A **[likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) (LRT)** compares two [nested models](#def-nested-lm)
-by computing twice the difference in their [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
+A **[likelihood ratio test](@sds:sec-lrt-mles) (LRT)** compares two [nested models](#def-nested-lm)
+by computing twice the difference in their [log-likelihoods](@sds:def-loglik):
 
 $$2(\llik_1 - \llik_0) \dot \sim \chi^2_q \quad \text{(asymptotically under } H_0 \text{)}$$
 
@@ -427,7 +427,7 @@ chisq_plot |> print()
 
 ---
 
-Now we can get the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value):
+Now we can get the [p-value](@sds:def-p-value):
 
 ```{r}
 #| label: LRT-pval
