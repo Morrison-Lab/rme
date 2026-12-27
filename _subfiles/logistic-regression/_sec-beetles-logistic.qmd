@@ -4,11 +4,20 @@
 
 #### Why don't we use linear regression? <!-- check-heading-titles: allow -->
 
+@fig-beetles_2 fits a straight line to the mortality [rates](@mds:def-rate).
+Its [confidence band](@sds:def-confidence-interval) is narrow,
+but the observed rates follow an S shape around the line.
+The band shows how precisely the [data](@sds:def-data-set) place the line, if a line is the right shape.
+It does not show whether a line is the right shape.
+
 {{< include _subfiles/logistic-regression/_fig-beetles-straight-line.qmd >}}
 
 {{< slidebreak >}}
 
 #### Zoom out
+
+In @fig-beetles_3, the line is below 0% at low doses and above 100% at high doses.
+At both ends, every value in the [confidence band](@sds:def-confidence-interval) is impossible for a percentage of beetles.
 
 {{< include _subfiles/logistic-regression/_fig-beetles-zoom-out.qmd >}}
 
@@ -16,11 +25,18 @@
 
 #### log transformation of dose? <!-- check-heading-titles: allow -->
 
+Taking the [logarithm](@mds:def-natural-log) of the dose variable hardly changes the fit in @fig-beetles_4.
+
 {{< include _subfiles/logistic-regression/_fig-beetles-log-dose.qmd >}}
 
 {{< slidebreak >}}
 
 #### Logistic regression
+
+The [logistic regression](#def-logistic-regression) curve in @fig-beetles_5 follows the S shape of the observed [rates](@mds:def-rate).
+We compute its [confidence band](@sds:def-confidence-interval) on the [log-odds scale](#def-logodds)
+and convert its two ends to [probabilities](@pds:def-probability),
+so the band stays between 0% and 100%.
 
 {{< include _subfiles/logistic-regression/_fig-beetles-logistic.qmd >}}
 

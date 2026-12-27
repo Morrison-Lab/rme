@@ -1,15 +1,24 @@
 :::{#fig-beetles_4}
 
 ```{r}
+#| label: beetles-log-dose
+#| fig-alt: >-
+#|   Two fitted curves with shaded bands for doses of 40 to 100 mg/L.
+#|   The curve for the log-transformed dose lies almost on top of
+#|   the straight line,
+#|   and both bands leave the range from 0% to 100% at both ends.
 lm2 <- beetles_long |> lm(formula = outcome ~ log(dose))
-f_linearlog <- function(x) predict(lm2, newdata = data.frame(dose = log10(x)))
+log_dose_band <- lm2 |>
+  predict(newdata = dose_grid, interval = "confidence") |>
+  as_tibble() |>
+  bind_cols(dose_grid, model = "Log-transform dose")
 
 plot3 <- plot2 +
-  expand_limits(x = c(40, 100)) +
-  geom_function(fun = f_linearlog, aes(col = "Log-transform dose"))
-(plot3 + expand_limits(x = c(40, 100))) |> print()
+  stat_identity(band_aes, log_dose_band, geom = "smooth", inherit.aes = FALSE)
+plot3
 ```
 
-Mortality rates of adult flour beetles after five hours' exposure to gaseous carbon disulphide [@bliss1935beetles]
+Models of beetle mortality that are linear in the dose variable and in its [logarithm](@mds:def-natural-log),
+with pointwise 95% [confidence bands](@sds:def-confidence-interval).
 
 :::
