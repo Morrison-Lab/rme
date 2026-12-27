@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 17:27:09 (UTC)
+Last modified: 2026-12-27: 18:18:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -880,9 +880,9 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 
 > **NOTE:**
 >
-> **Definition 11 (Complete pooling)** Suppose that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$, and that all the groups together have $n$. **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes [\[12\]](#ref-wiktionary_complete), [\[13\]](#ref-wiktionary_pooling):
+> **Definition 11 (Complete pooling)** Suppose that there are $G$ groups, that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$, and that all the groups together have $n$. **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes [\[12\]](#ref-wiktionary_complete), [\[13\]](#ref-wiktionary_pooling):
 >
-> $$\hat{\mu}_j^{\text{complete}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_j \sum_{i=1}^{n_j} y_{ij}
+> $$\hat{\mu}_j^{\text{complete}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{j=1}^{G} \sum_{i=1}^{n_j} y_{ij}
 > \tag{25}$$
 
 > **NOTE:**
@@ -1784,7 +1784,7 @@ For more, see:
   - [`rstanarm`](https://mc-stan.org/rstanarm/), which fits multilevel [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with Stan using `lme4`-style formulas
   - [JAGS](https://mcmc-jags.sourceforge.io/), which the statistics notes use for their Bayesian examples
 - Books:
-  - Dobson and Barnett [\[2\]](#ref-dobson4e) [Chapter 11](https://www.taylorfrancis.com/chapters/mono/10.1201/9781315182780-11/clustered-longitudinal-data-annette-dobson-adrian-barnett?context=ubx&refId=95f6c50e-093a-4488-a042-92a9f151a4b5)
+  - Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 11, on clustered and longitudinal data
   - Vittinghoff et al. [\[21\]](#ref-vittinghoff2e) [Chapter 7](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_7)
   - Gelman and Hill [\[10\]](#ref-gelman2006data)
   - Jiang and Nguyen [\[22\]](#ref-jiming2021)
