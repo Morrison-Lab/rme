@@ -11,6 +11,8 @@ $$\odds(\vx) = \odds(\vxs) \cdot \expf{\diffvx \cdot \vb}$${#eq-odds-multiplier}
 :::
 
 ::: proof
+The second step uses the definition of the odds ratio (@eq-def-ror),
+and the third step uses @thm-logistic-OR:
 
 $$
 \ba
@@ -19,11 +21,11 @@ $$
 && \text{(multiply and divide by } \odds(\vxs) > 0 \text{)}
 \\
 &= \odds(\vxs) \cdot \ror(\vx,\vxs)
-&& \text{(definition of the odds ratio, @eq-def-ror)}
+&& \text{(definition of the odds ratio)}
 \\
 &= \odds(\vxs) \cdot \expf{\diffvx \cdot \vb}
-&& \text{(@thm-logistic-OR)}
+&& \text{(odds ratio in a logistic model)}
 \ea
-$$
+$$ {#eq-odds-multiplier-proof}
 
 :::
