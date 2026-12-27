@@ -39,8 +39,28 @@ Each [hazard](#def-cond-hazard) is in deaths per [person-year](@mds:def-person-y
 The curve for females is the [baseline log-hazard](#def-base-loghaz).
 At age 22,
 the hazard for females is `r signif(haz_female_22 / 1000, 3)` deaths per [person-year](@mds:def-person-years),
-so $\loghaz_0(22) = \logf{`r signif(haz_female_22 / 1000, 3)`} = `r round(log(haz_female_22 / 1000), 2)`$.
-For males,
-$\loghaz(22 | \predvar = 1) = \logf{`r signif(haz_male_22 / 1000, 3)`} = `r round(log(haz_male_22 / 1000), 2)`$.
+so the log-hazard is:
+
+$$
+\ba
+\loghaz_0(22)
+&= \logf{`r signif(haz_female_22 / 1000, 3)`}
+&& \text{(substitute the hazard)} \\
+&= `r round(log(haz_female_22 / 1000), 2)`
+&& \text{(evaluate)}
+\ea
+$$ {#eq-loghaz-us-female}
+
+For males, the log-hazard at age 22 is:
+
+$$
+\ba
+\loghaz(22 | \predvar = 1)
+&= \logf{`r signif(haz_male_22 / 1000, 3)`}
+&& \text{(substitute the hazard)} \\
+&= `r round(log(haz_male_22 / 1000), 2)`
+&& \text{(evaluate)}
+\ea
+$$ {#eq-loghaz-us-male}
 
 :::
