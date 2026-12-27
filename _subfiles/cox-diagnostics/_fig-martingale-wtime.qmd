@@ -1,0 +1,18 @@
+::: {#fig-martingale-wtime}
+
+```{r}
+#| label: martingale-wtime-plot
+#| code-fold: true
+#| fig-alt: "Points of martingale residuals against waiting time, with a straight line and a loess curve. The loess curve rises to about 0.4 near 40 months, then falls below -0.9 near 140 months. Only a few patients waited longer than 80 months."
+hodg2$mres <-
+  hodg_cox1 |>
+  update(. ~ . - wtime) |>
+  residuals(type = "martingale")
+
+# `plot_martingale()` is defined in _fig-martingale-score.qmd
+plot_martingale(hodg2, wtime, "Waiting time (months)")
+```
+
+[Martingale residuals](#def-martingale-residual) of the model without waiting time, against waiting time
+
+:::
