@@ -16,6 +16,14 @@ each point on the $x$-axis where we want a prediction.
 heading and the div that follows. The preceding slidebreak already opens a fresh
 slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
+{{< include _subfiles/generalized-additive-models/_def-tricube-kernel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-tricube-kernel.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generalized-additive-models/_def-local-regression.qmd >}}
 
 {{< slidebreak >}}
