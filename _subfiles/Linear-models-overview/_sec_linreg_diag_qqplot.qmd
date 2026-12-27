@@ -1,19 +1,8 @@
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_notes.qmd >}}
 
-```{r}
-library(ggfortify)
-# needed to make ggplot2::autoplot() work for `lm` objects
+@fig-bw-qqplot shows the [QQ plot](@sds:def-qq-plot) for the [interaction](#def-interaction) model of the `birthweight` [data](@sds:def-data-set):
 
-qqplot_lm2_auto <-
-  bw_lm2 |>
-  autoplot(
-    which = 2, # options are 1:6; can do multiple at once
-    ncol = 1
-  ) +
-  theme_classic()
-
-print(qqplot_lm2_auto)
-```
+{{< include _subfiles/Linear-models-overview/_fig-bw-qqplot.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_qqplot_notes-2.qmd >}}
 

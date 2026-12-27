@@ -1,0 +1,32 @@
+::: {#fig-gam-chol-probability}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Predicted probability of heart disease against cholesterol, with a shaded band. The curve rises from about 0.01 at 103 mg/dL to 0.04 at 200, 0.12 at 300, and 0.27 at 400. The band is narrow up to 300 mg/dL and much wider at higher values: at 400, it extends from about 0.15 to 0.44."
+chol_ends <- range(wcgs$chol)
+chol_grid <- seq(chol_ends[1], chol_ends[2], length.out = 200)
+held_fixed <- c("age", "bmi", "sbp")
+typical_values <- lapply(wcgs[held_fixed], median)
+grid <- data.frame(chol = chol_grid, typical_values)
+pred <- predict(m_gam, newdata = grid,
+                type = "link", se.fit = TRUE)
+grid$prob  <- plogis(pred$fit)
+grid$lower <- plogis(pred$fit - 1.96 * pred$se.fit)
+grid$upper <- plogis(pred$fit + 1.96 * pred$se.fit)
+
+ggplot(grid) +
+  aes(x = chol, y = prob) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
+  geom_line() +
+  labs(
+    x = "Serum cholesterol (mg/dL)",
+    y = "Predicted probability of CHD"
+  ) +
+  theme_minimal()
+```
+
+[Predicted probability](@sds:def-predicted-probability) of coronary heart disease against cholesterol,
+with a 95% [confidence band](@sds:def-confidence-interval).
+Age, BMI, and blood pressure are held at their [sample medians](@sds:def-sample-median).
+
+:::

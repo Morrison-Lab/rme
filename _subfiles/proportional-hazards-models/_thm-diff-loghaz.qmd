@@ -13,7 +13,7 @@ $$\diffloghaz(t|\vx : \vxs)= \logf{\hr(t| \vx : \vxs)}$$
 
 ::: proof
 
-Using the [hazard ratio definition](intro-to-survival-analysis.qmd#def-hazard-ratio):
+Using the [hazard ratio definition](#def-hazard-ratio):
 
 $$
 \ba

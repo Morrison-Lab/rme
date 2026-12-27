@@ -1,0 +1,39 @@
+::: {#fig-plos-lm-quad layout-ncol=2}
+
+::: {#fig-plos-lm-quad-fit}
+
+```{r}
+#| label: plos-lm-quad-fit-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of title length against number of authors with the straight line and a quadratic curve. The quadratic curve rises from about 87 characters, peaks near 140 at about 20 authors, and falls to about 125 at 30 authors."
+fig3 <-
+  fig2 +
+  geom_smooth(
+    method = "lm",
+    fullrange = TRUE,
+    formula = y ~ x + I(x^2),
+    aes(col = "lm(y ~ x + I(x^2))")
+  )
+fig3
+```
+
+Title lengths and [fitted curves](@sds:def-fitted-model)
+
+:::
+
+::: {#fig-plos-lm-quad-resid}
+
+```{r}
+#| label: plos-lm-quad-resid-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of residuals against fitted values. The smooth curve is nearly flat: it starts near -10, rises just above 0, and ends near -7."
+autoplot(lm_PLOS_quad, which = 1, ncol = 1)
+```
+
+[Residuals](#def-resid-fitted) versus [fitted values](#def-fitted-value)
+
+:::
+
+[Quadratic](@mds:def-quadratic-polynomial) model for title length in the *PLOS Medicine* [data](@sds:def-data-set)
+
+:::

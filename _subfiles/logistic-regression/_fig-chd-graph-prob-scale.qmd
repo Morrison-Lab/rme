@@ -1,0 +1,42 @@
+:::{#fig-chd-graph-prob-scale}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Two jagged lines of the rate of heart disease against age,
+#|   from 39 to 59 years, one for each behavior pattern.
+#|   The rate for Type A rises from about 9% at age 39 to 23% at age 59.
+#|   The rate for Type B is lower at nearly every age,
+#|   mostly under 10%, and jumps to 24% at age 59.
+#|   The points for the older ages are smaller.
+# `_sec_exm_wcgs.qmd` makes `chd_grouped_data` and `odds()`
+library(ggplot2)
+library(scales)
+size_range <- c(1, 4)
+percent_labels <- scales::label_percent()
+odds_axis <- sec_axis(~ odds(.), name = "odds(CHD Event by 1969)")
+chd_plot_probs <-
+  chd_grouped_data |>
+  ggplot() +
+  aes(
+    x = age,
+    y = `p(chd)`,
+    col = dibpat
+  ) +
+  geom_point(aes(size = n), alpha = .7) +
+  scale_size(range = size_range) +
+  geom_line() +
+  theme_bw() +
+  ylab("P(CHD Event by 1969)") +
+  scale_y_continuous(labels = percent_labels, sec.axis = odds_axis) +
+  theme(legend.position = "bottom")
+
+print(chd_plot_probs)
+```
+
+[Proportion](@mds:def-proportion) of men in the WCGS who had CHD by 1969,
+by age and behavior pattern.
+Larger marks stand for more men.
+The right axis gives the matching [odds](#def-odds).
+
+:::
