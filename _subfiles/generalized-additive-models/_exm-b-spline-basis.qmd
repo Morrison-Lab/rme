@@ -77,9 +77,11 @@ several [basis functions](@lds:def-basis-function) in the left panel have nearly
 Each one in the right panel is a hump that is 0 away from its own [knots](#def-knot),
 so no two of them look alike.
 
-The [condition number](https://en.wikipedia.org/wiki/Condition_number) of a [design matrix](#def-design-matrix)
+The [condition number](https://en.wikipedia.org/wiki/Condition_number) of a [design matrix](@sds:def-design-matrix)
 shows how close it comes to being singular.
-Its smallest possible value is 1, and large values mean trouble:
+Its smallest possible value is 1.
+When it is large,
+rounding in the computer's arithmetic can change the [estimates](@sds:def-estimate) $\evb$ a lot:
 
 ```{r}
 #| label: b-spline-condition-number
@@ -96,7 +98,7 @@ signif(condition_numbers, 2)
 ```
 
 Both bases describe the same [splines](#def-spline),
-so they give the same [fitted values](#def-fitted-value) of cholesterol:
+so they give the same [fitted values](#def-fitted-value) of cholesterol, up to rounding:
 
 ```{r}
 #| label: b-spline-same-fit
@@ -105,7 +107,8 @@ fit_truncated <- lm(wcgs$chol ~ design_truncated - 1)
 fit_b_spline <- lm(wcgs$chol ~ design_b_spline - 1)
 fit_gap <- fitted(fit_truncated) - fitted(fit_b_spline)
 absolute_gap <- abs(fit_gap)
-all(absolute_gap < 1e-6)
+largest_gap <- max(absolute_gap)
+signif(largest_gap, 1)
 ```
 
 ::::
