@@ -1,9 +1,9 @@
 :::{#fig-beetles_3}
 
-```{r}
-(plot2 + expand_limits(x = c(40, 100))) |> print()
-```
+{{< include _subfiles/logistic-regression/_code-beetles-zoom-out.qmd >}}
 
-Mortality rates of adult flour beetles after five hours' exposure to gaseous carbon disulphide [@bliss1935beetles]
+The straight-line model of beetle mortality in @fig-beetles_2,
+drawn for doses from 40 to 100 mg/L,
+with its pointwise 95% [confidence band](@sds:def-confidence-interval).
 
 :::
