@@ -26,9 +26,15 @@ $$
     \prod_{m \in R(t_i),\, m \ne k} \Pr\sb{m \text{ survives} \mid R(t_i)}.
 $$
 
-By @lem-ph-single-subj-fail, $\Pr\sb{m \text{ fails} \mid R(t_i)} = q_m(t_i) = O(\Delta t)$,
-so each surviving product is $\prod_{m \in R(t_i),\, m \ne k}(1 - O(\Delta t)) = 1 - O(\Delta t)$,
-and dropping the $O(\Delta t^2)$ cross-terms (each pair of co-failures has probability $O(\Delta t^2)$)
+By @lem-ph-single-subj-fail, the failure probability of each subject $m$ is $q_m(t_i)$,
+which is $O(\Delta t)$.
+The product of the survival probabilities is therefore close to 1:
+
+$$
+\prod_{m \in R(t_i),\, m \ne k} \paren{1 - O(\Delta t)} = 1 - O(\Delta t)
+$$ {#eq-ph-survivors-product}
+
+Dropping the $O(\Delta t^2)$ cross-terms (each pair of co-failures has probability $O(\Delta t^2)$)
 leaves the sum of the single-subject pieces.
 Factoring out the shared baseline,
 
