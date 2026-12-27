@@ -1,9 +1,8 @@
 :::{#exr-odds-to-prob}
+#### Solving for the probability
 
-If $\prob$ is the probability of an event $A$
-and $\odds$ is the corresponding [odds](#def-odds) of $A$,
-how can we compute $\prob$ from $\odds$?
+Suppose an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob$ and [odds](#def-odds) $\odds$,
+and $\prob$ is less than 1.
 
-For example, if $\odds = 3/2$, what is $\prob$?
-
+Solve for $\prob$ in terms of $\odds$.
 :::

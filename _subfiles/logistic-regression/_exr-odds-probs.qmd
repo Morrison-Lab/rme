@@ -1,5 +1,5 @@
 :::{#exr-odds-probs}
+#### Probability of an event with odds of 1
 
-What probability corresponds to an odds of $\odds = 1$, and what is the numerical difference between these two values?
-
+What [probability](@pds:def-probability) corresponds to an [odds](#def-odds) of $\odds = 1$?
 :::
