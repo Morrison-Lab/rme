@@ -2,7 +2,7 @@
 #### Deviance residuals in Poisson regression
 
 In a [Poisson regression model](#def-poisson-reg),
-the [deviance residual](#def-deviance-residual) of [observation](@sds:def-observation) $\iobs$ is
+the [deviance residual](#def-deviance-residual) of [observation](@sds:def-observation) $\iobs$ is <!-- check-forward-crossrefs: allow: the theorem gives the formula here, and the link leads to the general definition -->
 
 $$
 d_\iobs = \signt(\outvar_\iobs - \emean_\iobs)
@@ -29,7 +29,7 @@ $$
 \ea
 $$ {#eq-pois-llik-one-obs}
 
-For $\outvar_\iobs > 0$, the [difference](@mds:def-difference) between the saturated and fitted terms is
+For $\outvar_\iobs > 0$, the [difference](@mds:def-difference) between the saturated and [fitted](@sds:def-fitted-model) terms is
 
 $$
 \ba

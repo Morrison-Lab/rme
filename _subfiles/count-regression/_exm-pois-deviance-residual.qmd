@@ -2,7 +2,7 @@
 #### Residuals for two observations
 
 Suppose an [observation](@sds:def-observation) has $\outvar_i = 5$ [events](@pds:def-event)
-and [fitted](#def-fitted-value) mean $\emean_i = 2.5$. <!-- check-hardcoded-values: allow: the worked example states its input, which the later figure reuses -->
+and [fitted value](#def-fitted-value) $\emean_i = 2.5$. <!-- check-hardcoded-values: allow: the worked example states its input, which the later figure reuses -->
 Its Pearson residual is
 
 $$
