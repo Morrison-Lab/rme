@@ -1,7 +1,7 @@
 :::{#exr-se-diff-logodds}
 
 ::: notes
-How can we estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of
+How can we estimate the [standard error](@sds:def-SE) of
 $\edifflogodds$?
 :::
 
@@ -18,7 +18,7 @@ $$
 \sqrt{\red{\Var{\edifflogodds}}}
 $${#eq-se-sqrt-var}
 
-By [the formula for the difference in log-odds](logistic-regression.qmd#lem-diff-logodds) and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
+By [the formula for the difference in log-odds](#lem-diff-logodds) and [the variance of a linear combination](@pds:thm-var-lincom):
 
 $$
 \ba

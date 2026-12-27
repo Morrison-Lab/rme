@@ -4,7 +4,7 @@
 Consider the two models of
 [Exercise @exr-link-function-choice].
 
-Give one practical advantage of the [link](Intro-to-GLMs.qmd#def-link-function)
+Give one practical advantage of the [link](#def-link-function)
 that is more commonly used for [binary outcomes](@sds:def-binary-var).
 :::
 
@@ -18,7 +18,7 @@ One practical advantage:
 the logit link **automatically constrains** $\pi(x) \in (0,1)$
 for any real values of $\beta_0$, $\beta_1$, and $x$,
 eliminating the risk of predicted probabilities outside $[0,1]$.
-Additionally, the logit link yields [odds ratios](binary-outcome-associations.qmd#def-OR) as
+Additionally, the logit link yields [odds ratios](#def-OR) as
 the natural measure of association,
 which are widely used in epidemiology
 (see @vittinghoff2e [Chapter 5]).

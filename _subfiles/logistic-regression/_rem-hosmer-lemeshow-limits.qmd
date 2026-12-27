@@ -19,7 +19,7 @@ of the [Hosmer-Lemeshow test](#def-hosmer-lemeshow):
   a small p-value can come from a lack of fit too small to matter.
 
 They recommend it only as a crude screen,
-alongside an examination of [residuals](linear-model-diagnostics.qmd#def-resid-fitted) and influential [observations](@sds:def-observation).
+alongside an examination of [residuals](#def-resid-fitted) and influential [observations](@sds:def-observation).
 @hosmer1997comparison compare the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) with several alternatives.
 
 :::

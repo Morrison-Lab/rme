@@ -1,7 +1,7 @@
 ::: notes
 
 The method makes a series of guesses.
-Each guess improves on the previous one by raising the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
-Setting `glm.control(trace = TRUE)` prints the [deviance](linear-models-fit-and-selection.qmd#def-deviance) after each iteration:
+Each guess improves on the previous one by raising the [log-likelihood](@sds:def-loglik).
+Setting `glm.control(trace = TRUE)` prints the [deviance](#def-deviance) after each iteration:
 
 :::
