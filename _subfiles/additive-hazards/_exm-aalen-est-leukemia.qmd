@@ -58,7 +58,7 @@ The dashed curves are pointwise 95% [confidence limits](@sds:def-confidence-inte
 :::
 
 @tbl-aalen-est-leukemia gives the [p-values](@sds:def-p-value) from `aareg()`.
-The signs of the [test statistics](@sds:def-test-statistic) agree with the signs of the [coefficients](@mds:def-linear-combination) in `anderson_cox1`:
+The signs of the [test statistics](@sds:def-test-statistic) agree with the signs of the [coefficients](@lads:def-linear-combination) in `anderson_cox1`:
 the [estimated](@sds:def-estimate) [hazard](#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
 
 :::{#tbl-aalen-est-leukemia}

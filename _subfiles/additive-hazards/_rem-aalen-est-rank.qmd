@@ -8,5 +8,5 @@ that term of the [sum](@mds:def-summation) is set to 0
 [@lu2022additive, Section 3].
 For example, <!-- check-inline-examples: allow: one sentence that says where the rule applies in this section -->
 only men are still [at risk](#def-number-at-risk) in week 23 of the leukemia [data](@sds:def-data-set),
-so the [design matrix](@sds:def-design-matrix) for that week cannot separate the [coefficient](@mds:def-linear-combination) for sex from the [intercept term](@mds:def-intercept).
+so the [design matrix](@sds:def-design-matrix) for that week cannot separate the [coefficient](@lads:def-linear-combination) for sex from the [intercept term](@mds:def-intercept).
 :::

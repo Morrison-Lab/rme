@@ -25,7 +25,7 @@ n_women <- sum(anderson_week1$sex == "female")
 n_relapse <- sum(anderson_week1$relapse_now)
 ```
 
-The [coefficient](@mds:def-linear-combination) for men is $`r n_relapse` / `r n_men` = `r sprintf("%.1f", n_relapse / n_men)`$,
+The [coefficient](@lads:def-linear-combination) for men is $`r n_relapse` / `r n_men` = `r sprintf("%.1f", n_relapse / n_men)`$,
 because `r n_relapse` of the `r n_men` men and none of the `r n_women` women relapse in week 1.
 @fig-aalen-est-first-step shows the [least squares](@sds:def-ols) line.
 

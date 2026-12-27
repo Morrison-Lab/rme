@@ -3,7 +3,7 @@
 
 At time $t$, the curve $B_j(t)$ has [slope](@mds:def-slope) $\regcoef_j(t)$.
 In @exm-additive-haz,
-the [coefficient](@mds:def-linear-combination) of exposure is constant,
+the [coefficient](@lads:def-linear-combination) of exposure is constant,
 and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
 
 $$
