@@ -1,16 +1,16 @@
-Some scholars have raised objections to the use of [odds ratios](binary-outcome-associations.qmd#def-OR) as 
-an effect measurement [@sackett1996down; @norton2024requiem]. 
+Some scholars have raised objections to the use of [odds ratios](binary-outcome-associations.qmd#def-OR) as
+an effect measurement [@sackett1996down; @norton2024requiem].
 
 As we saw in [the figure comparing risk differences, risk ratios, and odds ratios](binary-outcome-associations.qmd#fig-rd-rr-or),
-the odds ratio is not very closely correlated with the [risk difference](binary-outcome-associations.qmd#def-RD), 
-and the risk difference is typically the metric 
+the odds ratio is not very closely correlated with the [risk difference](binary-outcome-associations.qmd#def-RD),
+and the risk difference is typically the metric
 that ultimately matters for policy decisions.
 
 {{< slidebreak >}}
 
 ::: notes
 
-Another objection is that odds ratios (and [risk ratios](binary-outcome-associations.qmd#def-RR), and risk differences) 
+Another objection is that odds ratios (and [risk ratios](binary-outcome-associations.qmd#def-RR), and risk differences)
 depend on the set of covariates
 in a [logistic regression model](logistic-regression.qmd#def-logistic-regression),
 even when those covariates are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the exposure of interest
@@ -28,24 +28,22 @@ Then:
 $$
 \ba
 \condE{\Outvar}{\Predvar=\predvar} &= \condE{\condE{\Outvar}{\Predvar, C}}{\Predvar=\predvar}
-&& \text{(law of total expectation)}
+\\ &\quad \text{(law of total expectation)}
 \\ &= \condE{\red{\risk(\Predvar,C)}}{\Predvar=\predvar}
-&& \text{(Bernoulli conditional mean: } \condE{\Outvar}{\Predvar,C} = \risk(\Predvar,C) \text{)}
+\\ &\quad \text{(Bernoulli conditional mean: } \condE{\Outvar}{\Predvar,C} = \risk(\Predvar,C) \text{)}
 \\ &= \condE{\expitf{\eta_0 + \b_\Predvar \Predvar + \b_C C}}{\Predvar=\predvar}
-&& \text{(model definition of } \risk \text{)}
+\\ &\quad \text{(model definition of } \risk \text{)}
 \\ &= \condE{\expitf{\eta_0 + \b_\Predvar \predvar + \b_C C}}{\Predvar=\predvar}
-&& \text{(conditioning on } \Predvar = \predvar \text{ fixes } \Predvar \text{ at } \predvar \text{)}
+\\ &\quad \text{(conditioning on } \Predvar = \predvar \text{ fixes } \Predvar \text{ at } \predvar \text{)}
 \\ &= \int_{c \in \rangef{C}} \expitf{\eta_0 + \b_\Predvar \predvar + \b_C c}\, \condp{C=c}{\Predvar=\predvar}\, dc
-&& \text{(conditional expectation as an integral over } C \text{'s conditional distribution)}
+\\ &\quad \text{(conditional expectation as an integral over } C \text{'s conditional distribution)}
 \\ &= \int_{c \in \rangef{C}} \red{\risk(\predvar,c)}\, \condp{C=c}{\Predvar=\predvar}\, dc
-&& \text{(model definition of } \risk \text{, in reverse)}
+\\ &\quad \text{(model definition of } \risk \text{, in reverse)}
 \ea
 $$ {#eq-or-objections-logistic-marginal-mean}
 
-::: notes
-Since the $\expitf{}$ function is nonlinear, 
-we can't change the order of the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and $\expitf{}$ operators:
-:::
+Since the $\expitf{}$ function is nonlinear,
+we can't change the order of the [expectation](@pds:def-expectation) and $\expitf{}$ operators:
 
 $$\condE{\expitf{\eta_0 + \b_\Predvar\Predvar + \b_CC}}{\Predvar} \neq \expitf{\condE{\eta_0 + \b_\Predvar\Predvar + \b_CC}{\Predvar}}$$ {#eq-or-objections-expit-not-linear}
 
@@ -62,36 +60,37 @@ Then:
 $$
 \ba
 \condE{\Outvar}{\Predvar=\predvar} &= \condE{\condE{\Outvar}{\Predvar, C}}{\Predvar=\predvar}
-&& \text{(law of total expectation)}
+\\ &\quad \text{(law of total expectation)}
 \\ &= \condE{\red{\risk(\Predvar,C)}}{\Predvar=\predvar}
-&& \text{(Bernoulli conditional mean: } \condE{\Outvar}{\Predvar,C} = \risk(\Predvar,C) \text{)}
+\\ &\quad \text{(Bernoulli conditional mean: } \condE{\Outvar}{\Predvar,C} = \risk(\Predvar,C) \text{)}
 \\ &= \condE{\eta_0 + \b_\Predvar \Predvar + \b_C C}{\Predvar=\predvar}
-&& \text{(identity-link model definition of } \risk \text{)}
+\\ &\quad \text{(identity-link model definition of } \risk \text{)}
 \\ &= \condE{\eta_0}{\Predvar=\predvar} + \condE{\b_\Predvar \Predvar}{\Predvar=\predvar} + \condE{\b_C C}{\Predvar=\predvar}
-&& \text{(linearity of expectation)}
+\\ &\quad \text{(linearity of expectation)}
 \\ &= \eta_0 + \condE{\b_\Predvar \Predvar}{\Predvar=\predvar} + \condE{\b_C C}{\Predvar=\predvar}
-&& \text{(expectation of a constant)}
+\\ &\quad \text{(expectation of a constant)}
 \\ &= \eta_0 + \b_\Predvar \condE{\Predvar}{\Predvar=\predvar} + \b_C \condE{C}{\Predvar=\predvar}
-&& \text{(constant factors move outside expectations)}
+\\ &\quad \text{(constant factors move outside expectations)}
 \\ &= \eta_0 + \b_\Predvar \predvar + \b_C \condE{C}{\Predvar=\predvar}
-&& \text{(} \condE{\Predvar}{\Predvar=\predvar} = \predvar \text{)}
+\\ &\quad \text{(} \condE{\Predvar}{\Predvar=\predvar} = \predvar \text{)}
 \\ &= \red{(\eta_0 + \b_C\condE{C}{\Predvar=\predvar})} + \teal{\b_\Predvar\predvar}
-&& \text{(commute and regroup the terms)}
+\\ &\quad \text{(commute and regroup the terms)}
 \ea
 $$ {#eq-or-objections-identity-marginal-mean}
 
-If $C \ind \Predvar$, then $\condE{C}{\Predvar=\predvar} = \E{C}$,
+If the two covariates are [independent](@pds:def-indpt),
+the conditional mean of $C$ no longer depends on $\predvar$,
 and we can simplify further:
 
 $$
 \ba
 \condE{\Outvar}{\Predvar=\predvar} &= \red{(\eta_0 + \b_C \condE{C}{\Predvar=\predvar})} + \teal{\b_\Predvar\predvar}
-&& \text{(marginal mean under the identity link)}
+\\ &\quad \text{(marginal mean under the identity link)}
 \\
 &= \red{(\eta_0 + \b_C \E{C})} + \teal{\b_\Predvar\predvar}
-&& \text{(} C \ind \Predvar \text{, so } \condE{C}{\Predvar=\predvar} = \E{C} \text{)}
+\\ &\quad \text{(} C \ind \Predvar \text{, so } \condE{C}{\Predvar=\predvar} = \E{C} \text{)}
 \\&= \red{\eta_0^*}  + \teal{\b_\Predvar\predvar}
-&& \text{(definition: } \eta_0^* \eqdef \eta_0 + \b_C \E{C} \text{)}
+\\ &\quad \text{(name the new intercept: } \eta_0^* = \eta_0 + \b_C \E{C} \text{)}
 \ea
 $$ {#eq-or-objections-identity-independent-mean}
 
@@ -101,15 +100,15 @@ $$
 \ba
 \deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar}
 &= \deriv{\predvar} \paren{\red{\eta_0^*} + \teal{\b_\Predvar\predvar}}
-&& \text{(marginal mean when } C \ind \Predvar \text{)}
+\\ &\quad \text{(marginal mean when } C \ind \Predvar \text{)}
 \\ &= \deriv{\predvar}\eta_0^* + \deriv{\predvar}\paren{\b_\Predvar \predvar}
-&& \text{(linearity of differentiation)}
+\\ &\quad \text{(linearity of differentiation)}
 \\ &= 0 + \deriv{\predvar}\paren{\b_\Predvar \predvar}
-&& \text{(} \eta_0^* \text{ does not depend on } \predvar \text{)}
+\\ &\quad \text{(} \eta_0^* \text{ does not depend on } \predvar \text{)}
 \\ &= 0 + \b_\Predvar
-&& \text{(derivative of a linear term)}
+\\ &\quad \text{(derivative of a linear term)}
 \\ &= \teal{\b_\Predvar}
-&& \text{(additive identity)}
+\\ &\quad \text{(additive identity)}
 \ea
 $$ {#eq-or-objections-identity-marginal-slope}
 
@@ -119,11 +118,11 @@ $$
 \ba
 \deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar,C=c}
 &= \deriv{\predvar} \paren{\eta_0 + \b_\Predvar\predvar + \b_Cc}
-&& \text{(identity-link model definition of } \risk \text{)}
+\\ &\quad \text{(identity-link model definition of } \risk \text{)}
 \\ &= 0 + \b_\Predvar + 0
-&& \text{(term-by-term: only } \b_\Predvar \predvar \text{ depends on } \predvar \text{)}
+\\ &\quad \text{(term-by-term: only } \b_\Predvar \predvar \text{ depends on } \predvar \text{)}
 \\ &= \teal{\b_\Predvar}
-&& \text{(additive identity)}
+\\ &\quad \text{(additive identity)}
 \ea
 $$ {#eq-or-objections-identity-conditional-slope}
 
@@ -134,10 +133,10 @@ $$
 $$ {#eq-or-objections-identity-same-slope}
 
 In other words, for a model with an identity link function,
-if covariates $\Predvar$ and $C$ are independent, 
-then the slope with respect to $\Predvar$ doesn't depend on 
+if [covariates](@sds:def-covariate) $\Predvar$ and $C$ are [independent](@pds:def-indpt),
+then the [slope](@mds:def-slope) with respect to $\Predvar$ doesn't depend on
 whether $C$ is included in the model
-(and an analogous result holds if $\Predvar$ is discrete or categorical).
+(and an analogous result holds if $\Predvar$ is [discrete](@sds:def-discrete-var) or [categorical](@sds:def-categorical-var)).
 
 {{< slidebreak >}}
 

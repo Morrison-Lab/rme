@@ -1,8 +1,8 @@
 :::{#exr-marginal-model-non-indep}
 
-What are the expressions for $\condE{\Outvar}{\Predvar=\predvar}$ and $\deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar}$
+Derive $\condE{\Outvar}{\Predvar=\predvar}$ and $\deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar}$
 for the identity-link model in @eq-or-objections-identity-model,
-if $\condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar$?
+if $\condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar$.
 
 :::
 
@@ -14,17 +14,17 @@ $$
 \ba
 \condE{\Outvar}{\Predvar=\predvar}
 &= \condE{\risk(\predvar, C)}{\Predvar=\predvar}
-&& \text{(law of total expectation, conditional on } \Predvar = \predvar \text{)}
+\\ &\quad \text{(law of total expectation, conditional on } \Predvar = \predvar \text{)}
 \\ &= \condE{\eta_0 + \b_\Predvar\predvar + \b_C C}{\Predvar=\predvar}
-&& \text{(identity-link model)}
+\\ &\quad \text{(identity-link model)}
 \\ &= \eta_0 + \b_\Predvar\predvar + \b_C \condE{C}{\Predvar=\predvar}
-&& \text{(linearity of expectation)}
+\\ &\quad \text{(linearity of expectation)}
 \\ &= \eta_0 + \b_\Predvar\predvar + \b_C (\gamma_0 + \gamma_\predvar \predvar)
-&& \text{(substitute } \condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar \text{)}
+\\ &\quad \text{(substitute } \condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar \text{)}
 \\ &= \eta_0 + \b_\Predvar\predvar + \b_C \gamma_0 + \b_C \gamma_\predvar \predvar
-&& \text{(distribute)}
+\\ &\quad \text{(distribute)}
 \\ &= (\eta_0 + \b_C \gamma_0) + (\b_\Predvar + \b_C \gamma_\predvar) \predvar
-&& \text{(commute and regroup the terms)}
+\\ &\quad \text{(commute and regroup the terms)}
 \ea
 $$ {#eq-marginal-mean-nonindep-steps}
 
@@ -32,17 +32,17 @@ $$
 \ba
 \deriv{\predvar}\condE{\Outvar}{\Predvar=\predvar}
 &= \deriv{\predvar}\cb{(\eta_0 + \b_C \gamma_0) + (\b_\Predvar + \b_C \gamma_\predvar) \predvar}
-&& \text{(marginal mean from the derivation of } \condE{\Outvar}{\Predvar=\predvar} \text{)}
+\\ &\quad \text{(marginal mean from the derivation of } \condE{\Outvar}{\Predvar=\predvar} \text{)}
 \\ &= \deriv{\predvar}(\eta_0 + \b_C \gamma_0) + \deriv{\predvar}\cb{(\b_\Predvar + \b_C \gamma_\predvar) \predvar}
-&& \text{(linearity of differentiation)}
+\\ &\quad \text{(linearity of differentiation)}
 \\ &= \b_\Predvar + \b_C \gamma_\predvar
-&& \text{(constants have derivative 0; derivative of a linear term)}
+\\ &\quad \text{(constants have derivative 0; derivative of a linear term)}
 \ea
 $$ {#eq-marginal-slope-nonindep-steps}
 
-The marginal mean is still linear in $\predvar$,
-but its slope $\b_\Predvar + \b_C \gamma_\predvar$ differs from
-the conditional slope $\b_\Predvar$
+The [marginal](@pds:def-marginal) mean is still linear in $\predvar$,
+but its [slope](@mds:def-slope) $\b_\Predvar + \b_C \gamma_\predvar$ differs from
+the slope $\b_\Predvar$ at a given value of $C$,
 unless $\b_C = 0$ or $\gamma_\predvar = 0$.
 
 :::

@@ -1,13 +1,12 @@
 :::{#exr-marginal-model-non-indep-interaction}
 
-What are the expressions for $\condE{\Outvar}{\Predvar=\predvar}$ and $\deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar}$,
+Derive $\condE{\Outvar}{\Predvar=\predvar}$ and $\deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar}$,
 if instead of the identity-link model in @eq-or-objections-identity-model,
-the risk is
+the [risk](#def-risk-epi) is
 
 $$\risk(\predvar,c) = \eta_0 + \b_\Predvar\predvar + \b_Cc +\b_{\Predvar C}\predvar c$$ {#eq-identity-link-interaction-model}
 
-and $\condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar$?
-
+and $\condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar$.
 
 :::
 
@@ -19,19 +18,19 @@ $$
 \ba
 \condE{\Outvar}{\Predvar=\predvar}
 &= \condE{\risk(\predvar, C)}{\Predvar=\predvar}
-&& \text{(law of total expectation, conditional on } \Predvar = \predvar \text{)}
+\\ &\quad \text{(law of total expectation, conditional on } \Predvar = \predvar \text{)}
 \\ &= \condE{\eta_0 + \b_\Predvar\predvar + \b_C C + \b_{\Predvar C}\predvar C}{\Predvar=\predvar}
-&& \text{(interaction model)}
+\\ &\quad \text{(interaction model)}
 \\ &= \eta_0 + \b_\Predvar\predvar + \b_C \condE{C}{\Predvar=\predvar} + \b_{\Predvar C}\predvar \condE{C}{\Predvar=\predvar}
-&& \text{(linearity of expectation)}
+\\ &\quad \text{(linearity of expectation)}
 \\ &= \eta_0 + \b_\Predvar\predvar + (\b_C + \b_{\Predvar C}\predvar)\condE{C}{\Predvar=\predvar}
-&& \text{(factor out } \condE{C}{\Predvar=\predvar} \text{)}
+\\ &\quad \text{(factor out } \condE{C}{\Predvar=\predvar} \text{)}
 \\ &= \eta_0 + \b_\Predvar\predvar + (\b_C + \b_{\Predvar C}\predvar)(\gamma_0 + \gamma_\predvar \predvar)
-&& \text{(substitute } \condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar \text{)}
+\\ &\quad \text{(substitute } \condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar \text{)}
 \\ &= \eta_0 + \b_\Predvar\predvar + \b_C\gamma_0 + \b_C\gamma_\predvar \predvar + \b_{\Predvar C}\gamma_0 \predvar + \b_{\Predvar C}\gamma_\predvar \predvar^2
-&& \text{(distribute)}
+\\ &\quad \text{(distribute)}
 \\ &= (\eta_0 + \b_C\gamma_0) + (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \predvar + \b_{\Predvar C}\gamma_\predvar \predvar^2
-&& \text{(commute and regroup the terms)}
+\\ &\quad \text{(commute and regroup the terms)}
 \ea
 $$ {#eq-marginal-mean-nonindep-interaction-steps}
 
@@ -39,18 +38,18 @@ $$
 \ba
 \deriv{\predvar}\condE{\Outvar}{\Predvar=\predvar}
 &= \deriv{\predvar}\cb{(\eta_0 + \b_C\gamma_0) + (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \predvar + \b_{\Predvar C}\gamma_\predvar \predvar^2}
-&& \text{(marginal mean from the derivation of } \condE{\Outvar}{\Predvar=\predvar} \text{)}
+\\ &\quad \text{(marginal mean from the derivation of } \condE{\Outvar}{\Predvar=\predvar} \text{)}
 \\ &= \deriv{\predvar}(\eta_0 + \b_C\gamma_0) + \deriv{\predvar}\cb{(\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \predvar} + \deriv{\predvar}\paren{\b_{\Predvar C}\gamma_\predvar \predvar^2}
-&& \text{(linearity of differentiation)}
+\\ &\quad \text{(linearity of differentiation)}
 \\ &= (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) + 2\b_{\Predvar C}\gamma_\predvar \predvar
-&& \text{(constants have derivative 0; derivative of a linear term; power rule)}
+\\ &\quad \text{(constants have derivative 0; derivative of a linear term; power rule)}
 \ea
 $$ {#eq-marginal-slope-nonindep-interaction-steps}
 
-Adding the interaction term changes the functional form of $\condE{\Outvar}{\Predvar=\predvar}$.
-The marginal mean is now quadratic in $\predvar$
+Adding the [interaction term](#def-interaction-term) changes the functional form of $\condE{\Outvar}{\Predvar=\predvar}$.
+The [marginal](@pds:def-marginal) mean is now [quadratic](@mds:def-quadratic-polynomial) in $\predvar$
 (whenever $\b_{\Predvar C} \neq 0$ and $\gamma_\predvar \neq 0$),
-even though the conditional model is linear in $\predvar$ for each fixed $c$,
-and the marginal slope now varies with $\predvar$.
+even though the model is linear in $\predvar$ at each value of $c$,
+and the marginal [slope](@mds:def-slope) now varies with $\predvar$.
 
 :::
