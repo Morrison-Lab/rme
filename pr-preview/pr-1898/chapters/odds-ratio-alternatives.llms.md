@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:15:43 (UTC)
+Last modified: 2026-12-27: 21:44:49 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1375,7 +1375,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 >
 > ##### Visualize the bootstrap distribution
 >
-> We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) to assess the sampling distribution of our estimate:
+> We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) to assess the [sampling distribution](https://morrison-lab.github.io/sds/estimation.html#def-sampling-distribution) of our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ([Figure 1](#fig-bootstrap-dist)):
 >
 > > **NOTE:**
 > >
@@ -1417,7 +1417,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 > >   theme_minimal()
 > > ```
 > >
-> > [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png "Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.")
+> > [![Histogram of 300 bootstrap estimates of the marginal risk difference, from about 0.03 to 0.08, with most between 0.045 and 0.07. A dashed red line marks the point estimate, about 0.056. Dotted green lines mark the 95% confidence limits, about 0.037 and 0.073.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png "Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.")
 > >
 > > Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.
 >
@@ -2344,35 +2344,35 @@ See [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes](https://ucla-bio
 
 ## Marginal risks from logistic regression
 
-**Conditional predicted risk** ([def](../chapters/odds-ratio-alternatives.llms.md#def-cond-predicted-risk)) $$\pi(a, z) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a, Z = z)$$
+**Conditional predicted risk** ([def](#def-cond-predicted-risk)) $$\pi(a, z) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a, Z = z)$$
 
-**Conditional RD and RR** ([def](../chapters/odds-ratio-alternatives.llms.md#def-cond-rd), [def](../chapters/odds-ratio-alternatives.llms.md#def-cond-rrr)) $$\text{RD}(z) \stackrel{\text{def}}{=}\pi(1, z) - \pi(0, z),
+**Conditional RD and RR** ([def](#def-cond-rd), [def](#def-cond-rrr)) $$\text{RD}(z) \stackrel{\text{def}}{=}\pi(1, z) - \pi(0, z),
 \qquad \text{RR}(z) \stackrel{\text{def}}{=}\frac{\pi(1, z)}{\pi(0, z)}$$
 
-**Observed marginal risk** ([def](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-risk); standardization form by [thm](../chapters/odds-ratio-alternatives.llms.md#thm-observed-marginal-risk)) $$\pi(a) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a) = {\mathbb{E}\mathopen{}\left[\pi(a, Z) \mid A = a\right]\mathclose{}}$$
+**Observed marginal risk** ([def](#def-observed-marginal-risk); standardization form by [thm](#thm-observed-marginal-risk)) $$\pi(a) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a) = {\mathbb{E}\mathopen{}\left[\pi(a, Z) \mid A = a\right]\mathclose{}}$$
 
-**[Potential mean](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) and [causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-risk)** (identification form by [thm](../chapters/odds-ratio-alternatives.llms.md#thm-causal-marginal-risk)) $$\mu_a \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y^a\right]\mathclose{}},
+**[Potential mean](#def-potential-mean) and [causal marginal risk](#def-causal-marginal-risk)** (identification form by [thm](#thm-causal-marginal-risk)) $$\mu_a \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y^a\right]\mathclose{}},
 \qquad \pi_a \stackrel{\text{def}}{=}\Pr(Y^a = 1) = {\mathbb{E}\mathopen{}\left[\pi(a, Z)\right]\mathclose{}}$$
 
-**No confounding: observed = causal** ([cor](../chapters/odds-ratio-alternatives.llms.md#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](../chapters/odds-ratio-alternatives.llms.md#rem-observed-vs-causal-marginal-risk)) $$Z \perp\!\!\!\perp A \implies \pi(a) = \pi_a$$
+**No confounding: observed = causal** ([cor](#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk)) $$Z \perp\!\!\!\perp A \implies \pi(a) = \pi_a$$
 
-**G-computation estimator** ([def](../chapters/odds-ratio-alternatives.llms.md#def-g-computation); consistent for $\pi_a$ by [thm](../chapters/odds-ratio-alternatives.llms.md#thm-g-computation-consistency)) $$\hat\pi_a \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i},
+**G-computation estimator** ([def](#def-g-computation); consistent for $\pi_a$ by [thm](#thm-g-computation-consistency)) $$\hat\pi_a \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i},
 \qquad \hat\pi_{a,i} \stackrel{\text{def}}{=}\hat\pi(a, z_i)$$
 
-**[Predictive margins](../chapters/odds-ratio-alternatives.llms.md#def-predictive-margins)** (full-sample form [def](../chapters/odds-ratio-alternatives.llms.md#def-full-sample-predictive-margin) is consistent for $\pi_a$ by [cor](../chapters/odds-ratio-alternatives.llms.md#cor-full-sample-pm)) $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i},
+**[Predictive margins](#def-predictive-margins)** (full-sample form [def](#def-full-sample-predictive-margin) is consistent for $\pi_a$ by [cor](#cor-full-sample-pm)) $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i},
 \qquad \widehat{\text{PM}}(a) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i} = \hat\pi_a$$
 
-**[Exposed-subgroup predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-subgroup-predictive-margin)** (consistent for $\pi(a)$ by [thm](../chapters/odds-ratio-alternatives.llms.md#thm-subgroup-pm); exactly $\bar Y_a$ by [lem](../chapters/odds-ratio-alternatives.llms.md#lem-subgroup-pm-proportion)) $$\hat\pi_a(a) \stackrel{\text{def}}{=}\frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a$$
+**[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)** (consistent for $\pi(a)$ by [thm](#thm-subgroup-pm); exactly $\bar Y_a$ by [lem](#lem-subgroup-pm-proportion)) $$\hat\pi_a(a) \stackrel{\text{def}}{=}\frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a$$
 
-**Observed marginal RD and RR** ([def](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-rd), [def](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-rr)) $$\text{OMRD} \stackrel{\text{def}}{=}\pi(1) - \pi(0),
+**Observed marginal RD and RR** ([def](#def-observed-marginal-rd), [def](#def-observed-marginal-rr)) $$\text{OMRD} \stackrel{\text{def}}{=}\pi(1) - \pi(0),
 \qquad \text{OMRR} \stackrel{\text{def}}{=}\frac{\pi(1)}{\pi(0)}$$
 
-**Causal marginal RD and RR** ([def](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-rd), [def](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-rr)) $$\text{CMRD} \stackrel{\text{def}}{=}\pi_1 - \pi_0,
+**Causal marginal RD and RR** ([def](#def-causal-marginal-rd), [def](#def-causal-marginal-rr)) $$\text{CMRD} \stackrel{\text{def}}{=}\pi_1 - \pi_0,
 \qquad \text{CMRR} \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_0}$$
 
-**Bootstrap SE and CI for marginal contrasts** ([def](../chapters/odds-ratio-alternatives.llms.md#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](../chapters/odds-ratio-alternatives.llms.md#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
+**Bootstrap SE and CI for marginal contrasts** ([def](#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 
-**Collapsibility** ([def](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility)): an estimand $\theta$ is collapsible with respect to $Z$ if $$\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}$$ [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](../chapters/odds-ratio-alternatives.llms.md#thm-collapsibility); counterexample in [exm](../chapters/odds-ratio-alternatives.llms.md#exm-collapsibility)).
+**Collapsibility** ([def](#def-collapsibility)): an estimand $\theta$ is collapsible with respect to $Z$ if $$\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}$$ [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](#thm-collapsibility); counterexample in [exm](#exm-collapsibility)).
 
 # References
 

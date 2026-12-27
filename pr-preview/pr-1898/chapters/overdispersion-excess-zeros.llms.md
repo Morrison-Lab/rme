@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-27: 18:15:43 (UTC)
+Last modified: 2026-12-27: 21:44:49 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -547,7 +547,7 @@ Another way to handle overdispersion — rather than switching to the [negative 
 
 While point estimates for regression coefficients $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ remain identical to standard Poisson regression, their estimated [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are scaled by $\sqrt{\hat{\theta}}$. This approach provides valid standard errors and $p$-values when overdispersion is multiplicative. That validity comes from the assumed mean-variance relationship itself: if the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is not [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the mean, the scaled standard errors are simply wrong.
 
-The quasipoisson approach is simpler to implement than the negative binomial model, but provides less information than a full negative binomial [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik): it does not specify a full parametric distribution for [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) or model likelihood comparisons.
+The quasipoisson approach is simpler to implement than the negative binomial model, but provides less information than a full negative binomial [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik): it does not specify a full parametric distribution for [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) or model likelihood comparisons.
 
 See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementation details.
 
