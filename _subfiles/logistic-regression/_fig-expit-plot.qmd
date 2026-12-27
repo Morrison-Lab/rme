@@ -1,0 +1,31 @@
+:::{#fig-expit-plot}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   The expit function rises in an S shape from near 0 at log-odds -8
+#|   to near 1 at log-odds 8.
+#|   It crosses probability 0.5 at log-odds 0, where it is steepest.
+#|   Arrows at both ends show that the curve continues.
+library(ggplot2)
+expit <- function(eta) {
+  exp(eta) / (1 + exp(eta))
+}
+both_ends <- arrow(ends = "both")
+y_title <- expression("Probability, " * expit(eta))
+x_title <- expression("Log-odds, " * eta)
+expit_plot <-
+  ggplot() +
+  geom_function(fun = expit, arrow = both_ends) +
+  xlim(-8, 8) +
+  ylim(0, 1) +
+  labs(x = x_title, y = y_title) +
+  theme_bw()
+print(expit_plot)
+```
+
+The [expit function](#def-expit) $\expitf{\logodds}$.
+It is 0.5 at $\logodds = 0$
+and stays between 0 and 1.
+
+:::
