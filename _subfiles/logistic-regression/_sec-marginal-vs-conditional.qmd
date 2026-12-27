@@ -20,7 +20,7 @@ that are formally defined and developed fully in
 In causal inference,
 [potential outcomes](#def-potential-outcomes) $\Outvar^a$ <!-- check-forward-crossrefs: allow: this section previews a concept that the causal inference chapter defines -->
 represent the outcome each unit would have under exposure level $a$.
-Population-level causal [estimands](@sds:def-estimand) summarize these potential outcomes:
+Population-level causal [estimands](@sds:def-estimand) summarize these potential outcomes: <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 {{< slidebreak >}}
 
