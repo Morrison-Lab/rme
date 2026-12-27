@@ -1,0 +1,16 @@
+::: {#fig-resid-dx-wcgs-ungrouped}
+
+```{r}
+#| label: resid-dx-wcgs-ungrouped-plot
+#| code-fold: true
+#| fig-width: 8.5
+#| fig-height: 7
+#| fig-alt: "Four panels: Pearson residuals against predicted values, Q-Q plot, scale-location, and residuals against leverage. In every panel the points fall into two separate groups. In the first panel, one band falls from about 5.5 to 1.9, and the other falls from about -0.2 to -0.5."
+panels <- c(2, 2)
+par(mfrow = panels)
+plot(chd_glm_contrasts)
+```
+
+Diagnostic plots for the CHD model, [fitted](@sds:def-fitted-model) to individual-level [data](@sds:def-data-set)
+
+:::

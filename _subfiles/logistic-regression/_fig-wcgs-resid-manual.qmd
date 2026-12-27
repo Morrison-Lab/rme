@@ -1,0 +1,13 @@
+::: {#fig-wcgs-resid-manual}
+
+```{r}
+#| label: wcgs-resid-manual-plot
+#| code-fold: true
+#| fig-height: 6
+#| fig-alt: "Response residuals against fitted probabilities from about 0.03 to 0.22, with points colored by behavioral pattern. The residuals lie between about -0.09 and 0.13, and they are closest to zero at the smallest fitted probabilities. The smooth curve stays near zero, inside a gray band."
+wcgs_response_resid_plot
+```
+
+[Response residuals](#def-response-residual-logistic) of the CHD model against its [fitted values](#def-fitted-value), with a smooth curve and its 95% [confidence band](@sds:def-confidence-interval)
+
+:::

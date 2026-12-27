@@ -24,19 +24,19 @@ $$
 &= \frac{\dens(t \given a)}{\surv(t \given a)}
 && \text{(hazard)}
 \\
-&= \frac{\sum_{g} \P(G = g \given a) \, \dens(t \given g, a)}{\surv(t \given a)}
+&= \frac{\sumto{g}{K} \P(G = g \given a) \, \dens(t \given g, a)}{\surv(t \given a)}
 && \text{(total prob.)}
 \\
-&= \frac{\sum_{g} \P(G = g \given a) \, \surv(t \given g, a) \, \haz(t \given g, a)}{\surv(t \given a)}
+&= \frac{\sumto{g}{K} \P(G = g \given a) \, \surv(t \given g, a) \, \haz(t \given g, a)}{\surv(t \given a)}
 && (\dens = \surv \haz)
 \\
-&= \sum_{g} \frac{\P(G = g \given a) \, \surv(t \given g, a)}{\surv(t \given a)} \, \haz(t \given g, a)
+&= \sumto{g}{K} \frac{\P(G = g \given a) \, \surv(t \given g, a)}{\surv(t \given a)} \, \haz(t \given g, a)
 && \text{(distribute)}
 \\
-&= \sum_{g} \frac{\P(G = g \given a) \, \P(T \ge t \given g, a)}{\P(T \ge t \given a)} \, \haz(t \given g, a)
+&= \sumto{g}{K} \frac{\P(G = g \given a) \, \P(T \ge t \given g, a)}{\P(T \ge t \given a)} \, \haz(t \given g, a)
 && \text{(continuous)}
 \\
-&= \sum_{g} \P(G = g \given T \ge t, a) \, \haz(t \given g, a)
+&= \sumto{g}{K} \P(G = g \given T \ge t, a) \, \haz(t \given g, a)
 && \text{(Bayes)}
 \ea
 $$ {#eq-population-hazard-proof}
