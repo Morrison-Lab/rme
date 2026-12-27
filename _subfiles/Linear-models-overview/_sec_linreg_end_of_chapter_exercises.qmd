@@ -14,32 +14,7 @@ eoc_tg
 glimpse(eoc_tg)
 ```
 
-```{r}
-#| label: fig-eoc-lm-main-effects
-#| fig-cap: "ToothGrowth data with additive (parallel-lines) fit"
-#| code-fold: true
-
-eoc_tg_add <-
-  lm(len ~ dose + supp, data = eoc_tg)
-
-eoc_tg_grid <-
-  expand_grid(
-    dose = seq(min(eoc_tg$dose), max(eoc_tg$dose), length.out = 100),
-    supp = levels(eoc_tg$supp)
-  )
-
-eoc_tg_grid <-
-  eoc_tg_grid |>
-  mutate(len_hat = predict(eoc_tg_add, newdata = eoc_tg_grid))
-
-ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
-  geom_point(alpha = 0.7) +
-  geom_line(
-    data = eoc_tg_grid,
-    aes(y = len_hat)
-  ) +
-  labs(color = "supplement")
-```
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-main-effects.qmd >}}
 
 ::: {.solution}
 \ 
@@ -92,32 +67,6 @@ $\b_Z$.
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-interaction.qmd >}}
-
-```{r}
-#| label: fig-eoc-lm-interaction
-#| fig-cap: "ToothGrowth data with interaction (non-parallel-lines) fit"
-#| code-fold: true
-eoc_tg_int <-
-  lm(len ~ dose * supp, data = eoc_tg)
-
-eoc_tg_grid2 <-
-  expand_grid(
-    dose = seq(min(eoc_tg$dose), max(eoc_tg$dose), length.out = 100),
-    supp = levels(eoc_tg$supp)
-  )
-
-eoc_tg_grid2 <-
-  eoc_tg_grid2 |>
-  mutate(len_hat = predict(eoc_tg_int, newdata = eoc_tg_grid2))
-
-ggplot(eoc_tg, aes(x = dose, y = len, color = supp)) +
-  geom_point(alpha = 0.7) +
-  geom_line(
-    data = eoc_tg_grid2,
-    aes(y = len_hat)
-  ) +
-  labs(color = "supplement")
-```
 
 ::: {.solution}
 \ 
@@ -178,47 +127,7 @@ eoc_plos
 glimpse(eoc_plos)
 ```
 
-```{r}
-#| label: fig-eoc-lm-centering
-#| fig-cap: "PLOS data with original and centered parameterizations"
-#| code-fold: true
-
-eoc_plos_orig <-
-  lm(nchar ~ authors, data = eoc_plos)
-
-eoc_plos_cent <-
-  lm(nchar ~ authors_centered, data = eoc_plos)
-
-eoc_plos_grid <-
-  tibble(
-    authors = seq(
-      min(eoc_plos$authors),
-      max(eoc_plos$authors),
-      length.out = 100
-    )
-  ) |>
-  mutate(authors_centered = authors - 10)
-
-eoc_plos_grid <-
-  eoc_plos_grid |>
-  mutate(
-    fit_original = predict(eoc_plos_orig, newdata = eoc_plos_grid),
-    fit_centered = predict(eoc_plos_cent, newdata = eoc_plos_grid)
-  )
-
-ggplot(eoc_plos, aes(x = authors, y = nchar)) +
-  geom_point(alpha = 0.7) +
-  geom_line(
-    data = eoc_plos_grid,
-    aes(y = fit_original, color = "original parameterization")
-  ) +
-  geom_line(
-    data = eoc_plos_grid,
-    aes(y = fit_centered, color = "centered parameterization"),
-    linetype = 2
-  ) +
-  labs(color = "")
-```
+{{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-centering.qmd >}}
 
 ::: {.solution}
 \ 
@@ -251,30 +160,6 @@ so their lines coincide in @fig-eoc-lm-centering.
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-diagnostics.qmd >}}
-
-```{r}
-eoc_mtcars <-
-  mtcars |>
-  as_tibble()
-
-eoc_mtcars
-glimpse(eoc_mtcars)
-```
-
-```{r}
-#| label: fig-eoc-lm-diagnostics
-#| fig-cap: "Diagnostic plots for linear model fit to mtcars data"
-#| code-fold: true
-#| layout-ncol: 2
-#| fig-subcap:
-#| - "Residuals versus fitted"
-#| - "Normal Q-Q"
-eoc_mtcars_fit <-
-  lm(mpg ~ wt + hp, data = eoc_mtcars)
-
-autoplot(eoc_mtcars_fit, which = 1, ncol = 1)
-autoplot(eoc_mtcars_fit, which = 2, ncol = 1)
-```
 
 ::: {.solution}
 \ 

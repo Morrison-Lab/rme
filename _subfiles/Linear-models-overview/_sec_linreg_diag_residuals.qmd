@@ -247,20 +247,7 @@ hers <- hers |>
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_notes-2.qmd >}}
 
 
-```{r}
-#| label: fig-resids-intxn-hers
-#| fig-cap: "Residuals of interaction model for `hers` data"
-
-library(ggfortify)
-hers_lm_no_int |>
-  update(na.action = na.omit) |>
-  autoplot(
-    which = 1,
-    ncol = 1,
-    smooth.colour = NA
-  ) +
-  geom_hline(yintercept = 0, col = "red")
-```
+{{< include _subfiles/Linear-models-overview/_fig-resids-intxn-hers.qmd >}}
 
 ---
 
@@ -269,19 +256,7 @@ In @fig-resids-intxn-hers-smooth-no-int,
 the smooth (blue) declines steadily and crosses the zero line (red)
 near the middle of the [fitted values](Linear-models-overview.qmd#def-fitted-value):
 
-```{r}
-#| label: fig-resids-intxn-hers-smooth-no-int
-#| fig-cap: "Residuals of interaction model for `hers` data, no intercept term"
-
-library(ggfortify)
-hers_lm_no_int |>
-  update(na.action = na.omit) |>
-  autoplot(
-    which = 1,
-    ncol = 1
-  ) +
-  geom_hline(yintercept = 0, col = "red")
-```
+{{< include _subfiles/Linear-models-overview/_fig-resids-intxn-hers-smooth-no-int.qmd >}}
 
 ---
 

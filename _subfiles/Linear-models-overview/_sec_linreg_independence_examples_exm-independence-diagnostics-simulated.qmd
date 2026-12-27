@@ -30,43 +30,14 @@ summary(serial_dep_exm_lm)
 They tend to stay on one side of zero for several observations in succession
 instead of switching sides often:
 
-```{r}
-#| label: fig-independence-resid-order
-#| fig-cap: "Residuals versus observation order for simulated data"
-serial_dep_exm |>
-  dplyr::mutate(resid = resid(serial_dep_exm_lm)) |>
-  ggplot(aes(x = time_index, y = resid)) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
-  geom_line(color = "steelblue") +
-  theme_classic() +
-  labs(
-    x = "Observation order",
-    y = "Residual"
-  )
-```
+{{< include _subfiles/Linear-models-overview/_fig-independence-resid-order.qmd >}}
 
 @fig-independence-correlogram shows the correlogram diagnostics.
 The autocorrelations are positive at short lags and shrink gradually,
 while the partial autocorrelation is large at lag 1 and small at later lags,
 the pattern of an AR(1) process:
 
-```{r}
-#| label: fig-independence-correlogram
-#| fig-cap: "Residual ACF and PACF for simulated data"
-local({
-  op <- par(no.readonly = TRUE)
-  on.exit(par(op), add = TRUE)
-  par(mfrow = c(1, 2))
-  acf(
-    resid(serial_dep_exm_lm),
-    main = "Residual ACF"
-  )
-  pacf(
-    resid(serial_dep_exm_lm),
-    main = "Residual PACF"
-  )
-})
-```
+{{< include _subfiles/Linear-models-overview/_fig-independence-correlogram.qmd >}}
 
 [Durbin-Watson](#def-durbin-watson-diagnostic) and [Breusch-Godfrey](#def-breusch-godfrey-diagnostic) tests:
 

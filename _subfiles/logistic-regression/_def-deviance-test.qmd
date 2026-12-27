@@ -1,0 +1,24 @@
+:::{#def-deviance-test}
+
+#### Deviance goodness-of-fit test (deviance test)
+
+<!-- wiktionary-link: no-entry: deviance goodness-of-fit test -->
+<!-- wiktionary-link: no-entry: deviance test -->
+Suppose the [data](@sds:def-data-set) have $q$ distinct [covariate patterns](@sds:def-covariate-pattern),
+and our model has $p$ [coefficients](#def-linear-predictor).
+Let $\llik(\evb; \vx)$ be the maximized [log-likelihood](@sds:def-loglik) of our model,
+and let $\llik_{\text{full}}$ be the maximized log-likelihood of the [saturated model](#def-saturated-model),
+which has one parameter per covariate pattern.
+The **deviance goodness-of-fit test**,
+also called the **deviance test**,
+uses the [deviance](#def-deviance) of our model as its [test statistic](@sds:def-test-statistic)
+[@wikipedia_deviance_statistics]:
+
+$$D \eqdef 2\devof{\llik_{\text{full}}}{\llik(\evb; \vx)}$$ {#eq-deviance-test-stat}
+
+If our model is correct
+and there are enough data,
+then $D \dsim \chi^2(q - p)$.
+We compare $D$ to that [$\chi^2$ distribution](@sds:def-chi-square-dist),
+and a large $D$ suggests that our model is wrong.
+:::
