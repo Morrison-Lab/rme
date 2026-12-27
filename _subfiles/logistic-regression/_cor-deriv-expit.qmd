@@ -19,7 +19,7 @@ Use the [expit form of the probability](#thm-expit-prob-logodds):
 $$
 \ba
 \dexpitf{\logodds} &= \dif{\prob}{\logodds}
-\\ &\quad \text{(probability via the expit function)}
+\\ &\quad \text{(probability via the expit function: } \prob = \expitf{\logodds} \text{)}
 \\ &= \prob(1-\prob)
 \\ &\quad \text{(derivative of probability w.r.t. log-odds)}
 \\ &= \expitf{\logodds}(1 - \expitf{\logodds})

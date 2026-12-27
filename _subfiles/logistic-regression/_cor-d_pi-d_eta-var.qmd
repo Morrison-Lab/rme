@@ -4,7 +4,7 @@
 
 Suppose the [outcome](#def-outcome) $\Outvar$ is [Bernoulli](@pds:def-bernoulli)
 for people with [covariates](@sds:def-covariate) $\vx$.
-Let the [probability](@pds:def-probability) that $\Outvar = 1$ be $\prob$, neither 0 nor 1,
+Let the [probability](@pds:def-probability) of $\Outvar = 1$ be $\prob = \condPr{\Outvar = 1}{\vX = \vx}$, neither 0 nor 1,
 and let the [linear predictor](#def-linear-predictor) $\eta$ equal the [log-odds](#def-logodds).
 Then by @thm-d_prob-d_logodds,
 the [derivative](@mds:def-derivative) $\dif{\prob}{\eta}$ of the probability $\prob$ with respect to the linear predictor
@@ -28,9 +28,9 @@ $$
 \condVar{\Outvar}{\vX = \vx} &= \condE{\Outvar^2}{\vX = \vx} - \sqf{\condE{\Outvar}{\vX = \vx}}
 \\ &\quad \text{(simplified variance)}
 \\ &= \prob - \sqf{\condE{\Outvar}{\vX = \vx}}
-\\ &\quad \text{(expected square)}
+\\ &\quad \text{(expected square: } \condE{\Outvar^2}{\vX = \vx} = \prob \text{)}
 \\ &= \prob - \sqf{\prob}
-\\ &\quad \text{(Bernoulli mean)}
+\\ &\quad \text{(Bernoulli mean: } \condE{\Outvar}{\vX = \vx} = \prob \text{)}
 \\ &= \prob(1-\prob)
 \\ &\quad \text{(factor out } \prob \text{)}
 \ea

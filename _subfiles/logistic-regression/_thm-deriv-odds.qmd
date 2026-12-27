@@ -6,7 +6,7 @@ If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob$, n
 then the [derivative](@mds:def-derivative) $\dif{\odds}{\prob}$ of the odds with respect to the probability
 is the [reciprocal](@mds:def-reciprocal) of the squared probability $\sqf{1-\prob}$ of no event:
 
-$$\dif{\odds}{\prob} = \frac{1}{\sqf{1-\prob}}$$ {#eq-deriv-odds}
+$$\doddsf{\prob} = \dif{\odds}{\prob} = \frac{1}{\sqf{1-\prob}}$$ {#eq-deriv-odds}
 
 :::
 

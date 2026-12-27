@@ -21,7 +21,7 @@ $$
 \logit'(\prob) &= \dif{}{\prob} \logitf{\prob}
 \\ &\quad \text{(Lagrange notation rewritten in Leibniz notation)}
 \\ &= \dif{\logodds}{\prob}
-\\ &\quad \text{(log-odds via the logit function)}
+\\ &\quad \text{(log-odds via the logit function: } \logitf{\prob} = \logodds \text{)}
 \\ &= \frac{1}{\prob(1-\prob)}
 \\ &\quad \text{(derivative of log-odds by probability)}
 \ea

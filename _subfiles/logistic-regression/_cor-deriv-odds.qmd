@@ -23,7 +23,7 @@ $$
 \\ &= \sqf{\frac{1}{1-\prob}}
 && \text{(square of a reciprocal)}
 \\ &= \sqf{1+\odds}
-&& \text{(one plus the odds)}
+&& \text{(substitute } \frac{1}{1-\prob} = 1+\odds \text{)}
 \ea
 $$ {#eq-prf-deriv-odds-odds}
 
