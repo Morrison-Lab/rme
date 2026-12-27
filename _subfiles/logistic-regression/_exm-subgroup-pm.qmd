@@ -39,11 +39,10 @@ $\pi_1 = `r round((1 - p_z1_pop) * pi1_z0 + p_z1_pop * pi1_z1, 3)`$
 #|   Men under 50 are about two thirds of the width, with risk about 0.09.
 #|   Men 50 or older are the other third, with risk about 0.16.
 #|   A red horizontal line marks the average risk, about 0.11.
-age_strata <- tibble::tibble(
-  age_group = c("Under 50", "50 or older"),
-  risk = c(pi1_z0, pi1_z1),
-  start = c(0, 1 - p_z1_a1),
-  end = c(1 - p_z1_a1, 1)
+age_strata <- tibble::tribble(
+  ~age_group, ~risk, ~start, ~end,
+  "Under 50", pi1_z0, 0, 1 - p_z1_a1,
+  "50 or older", pi1_z1, 1 - p_z1_a1, 1
 )
 exposed_margin <- (1 - p_z1_a1) * pi1_z0 + p_z1_a1 * pi1_z1
 
