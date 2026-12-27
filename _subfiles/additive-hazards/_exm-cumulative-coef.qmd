@@ -1,9 +1,9 @@
 :::{#exm-cumulative-coef}
 #### Reading a cumulative coefficient from its slope
 
-At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\regcoef_j(t)$.
+At time $t$, the curve $B_j(t)$ has [slope](@mds:def-slope) $\regcoef_j(t)$.
 In @exm-additive-haz,
-the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of exposure is constant,
+the [coefficient](@mds:def-linear-combination) of exposure is constant,
 and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
 
 $$
@@ -11,7 +11,7 @@ B_1(t) = \int_0^t `r sprintf("%.2f", added_haz)` \, du = `r sprintf("%.2f", adde
 $$ {#eq-cumulative-coef-exm}
 
 @fig-cumulative-coef compares this line with the cumulative coefficient of a second exposure,
-which adds `r sprintf("%.2f", added_haz)` to the [hazard](intro-to-survival-analysis.qmd#def-hazard) for two years and adds nothing in later years.
+which adds `r sprintf("%.2f", added_haz)` to the [hazard](#def-hazard) for two years and adds nothing in later years.
 The second curve is horizontal after year 2.
 
 :::{#fig-cumulative-coef}
@@ -42,7 +42,7 @@ data.frame(
 ```
 
 [Cumulative coefficients](#def-cumulative-coef) of two exposures.
-The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the amount that the exposure adds to the [hazard](intro-to-survival-analysis.qmd#def-hazard) at that time.
+The [slope](@mds:def-slope) is the amount that the exposure adds to the [hazard](#def-hazard) at that time.
 
 :::
 
