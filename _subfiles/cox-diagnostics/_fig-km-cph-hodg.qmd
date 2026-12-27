@@ -1,0 +1,21 @@
+::: {#fig-km-cph-hodg}
+
+```{r}
+#| label: km-cph-hodg-plot
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: "Four panels of survival probability against days, each with a Cox model and a Kaplan-Meier step curve. In the Hodgkins allogenic panel both drop to 0 within 100 days. In the others they level off 0.06 to 0.13 apart."
+km_and_cph |>
+  ggplot(aes(x = time, y = surv, col = model)) +
+  geom_step() +
+  facet_wrap(~strata) +
+  theme_bw() +
+  ylab("Survival probability, S(t) = P(T > t)") +
+  xlab("Survival time (t, days)") +
+  theme(legend.position = "bottom")
+```
+
+[Kaplan-Meier](#def-KM-estimator) (KM) and [Cox model](#def-ph-model) [estimates](@sds:def-estimate) of the [survival function](#def-surv-fn), by disease type and graft type.
+The two curves agree more closely in some groups than in others.
+
+:::
