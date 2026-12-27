@@ -17,6 +17,6 @@ ggplot(wcgs) +
 
 Cholesterol against age in the WCGS [data](@sds:def-data-set),
 with a LOESS curve that uses the nearest half of the data at each age,
-and its 95% [confidence band](@sds:def-confidence-interval)
+and its 95% [confidence band](@sds:def-confidence-interval).
 
 :::

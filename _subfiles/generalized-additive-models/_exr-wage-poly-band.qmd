@@ -40,7 +40,7 @@ ggplot(Wage) +
 
 [Polynomial regression](#def-polynomial-regression) of wage on age,
 with the [degree](@mds:def-polynomial-degree) chosen by [cross-validation](@sds:def-kfold)
-and a 95% [confidence band](@sds:def-confidence-interval)
+and a 95% [confidence band](@sds:def-confidence-interval).
 
 :::::
 

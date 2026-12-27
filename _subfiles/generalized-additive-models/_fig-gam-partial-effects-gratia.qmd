@@ -8,6 +8,6 @@ gratia::draw(m_gam)
 ```
 
 [Estimated](@sds:def-estimate) smooths in the GAM for heart disease,
-drawn with `gratia::draw()`
+drawn with `gratia::draw()`.
 
 :::

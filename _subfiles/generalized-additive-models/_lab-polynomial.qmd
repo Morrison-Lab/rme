@@ -41,7 +41,7 @@ ggplot(Wage) +
 ```
 
 Degree-4 [polynomial regression](#def-polynomial-regression) of wage on age,
-with a band of two [standard errors](@sds:def-SE) on each side
+with a band of two [standard errors](@sds:def-SE) on each side.
 
 ::::
 

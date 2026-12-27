@@ -8,6 +8,6 @@ plot(m_gam, pages = 1, scheme = 1, seWithMean = TRUE)
 ```
 
 [Estimated](@sds:def-estimate) smooths in the GAM for heart disease,
-drawn with `plot()`
+drawn with `plot()`.
 
 :::
