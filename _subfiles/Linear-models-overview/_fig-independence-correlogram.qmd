@@ -1,0 +1,17 @@
+::: {#fig-independence-correlogram}
+
+```{r}
+#| label: independence-correlogram-plot
+#| code-fold: true
+#| fig-alt: "Two bar plots by lag. The autocorrelations fall gradually from about 0.6 at lag 1 and are inside the dashed limits from lag 5 on. The partial autocorrelation is about 0.6 at lag 1, and at later lags the values stay near or inside the limits."
+sim_resid <- resid(serial_dep_exm_lm)
+two_panels <- c(1, 2)
+old_par <- par(mfrow = two_panels)
+acf(sim_resid, main = "Residual ACF")
+pacf(sim_resid, main = "Residual PACF")
+par(old_par)
+```
+
+Autocorrelation function (left) and partial autocorrelation function (right) of the [residuals](#def-resid-fitted) for the simulated [data](@sds:def-data-set)
+
+:::

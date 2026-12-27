@@ -2,7 +2,8 @@
 Adapted from @james2021islr2e [§7.4] and @wood2017generalized [§5].
 :::
 
-A **regression spline** is a piecewise polynomial that's constrained to be smooth at the points where the pieces meet ("knots").
+A [regression spline](@lds:def-regression-spline) is a [piecewise polynomial](@lds:def-piecewise-polynomial)
+that's constrained to be smooth at the [knots](@lds:def-knot), where the pieces meet.
 The result is much more flexible than a single global polynomial but much smoother than a step function.
 
 {{< slidebreak >}}
@@ -42,15 +43,15 @@ so the knots are the only places where a constraint is needed.
 
 {{< include _subfiles/generalized-additive-models/_exm-spline.qmd >}}
 
-The most common choice in practice is $d = 3$ --- the **cubic
-spline** --- because human eyes can't see discontinuities in third or
+The most common choice in practice is $d = 3$ --- the
+[cubic spline](@lds:def-cubic-spline) --- because human eyes can't see discontinuities in third or
 higher derivatives, so a cubic spline already looks "smooth" to the
 viewer.
 
 ## Truncated power basis
 
 One concrete way to construct a degree-$d$ spline with knots
-$\xi_1, \ldots, \xi_K$ is the **truncated power basis**:
+$\xi_1, \ldots, \xi_K$ is the [truncated power basis](@lds:def-truncated-power-basis):
 
 $$\b_0 + \b_1 X + \b_2 X^2 + \cdots + \b_d X^d
 + \sum_{k=1}^K \b_{d+k} (X - \xi_k)_+^d,$$
@@ -75,8 +76,17 @@ The basis has $K + d + 1$ columns --- one for the intercept, $d$ for the global 
 The truncated power basis is conceptually clean --- every basis function has an obvious geometric meaning --- but **numerically poorly conditioned** when knots are close together or far from zero.
 The [matrix](@lads:def-matrix) $\gram{\mat{B}}$ can be nearly singular,
 so [OLS estimates](@sds:def-ols) are unstable.
-For numerical work, the **B-spline basis** (equivalent space of splines, locally supported basis functions) is the standard choice.
-R's `splines::bs()` returns a B-spline basis.
+For numerical work, another basis for the same [splines](#def-spline) is the standard choice.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_def-b-spline-basis.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-b-spline-basis.qmd >}}
+
+R's `splines::bs()` returns a [B-spline basis](#def-b-spline-basis).
 
 ## Natural cubic splines
 
@@ -99,7 +109,7 @@ to $K$, for a natural cubic spline with the same $K$ knots, $\xi_1, \ldots, \xi_
 In R, `ns()` adds two boundary knots to the ones it is given,
 by default at the smallest and largest [observed values](@pds:def-realization).
 So the natural [spline](#def-spline) in @exm-natural-cubic-spline has $K = 5$ knots (39, 45, 50, 55, and 59)
-and 5 [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+and 5 [coefficients](#def-linear-predictor),
 counting the [intercept term](@sds:def-slr-intercept).
 The cubic spline in that example has only the $K = 3$ inner knots,
 and it has $3 + 4 = 7$ coefficients.

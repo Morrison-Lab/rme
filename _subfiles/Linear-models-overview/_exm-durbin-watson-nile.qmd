@@ -4,7 +4,7 @@
 R's `datasets::Nile` holds the annual flow of the Nile river at Aswan
 from 1871 to 1970.
 We regress flow on year,
-and pair each [residual](linear-model-diagnostics.qmd#def-resid-fitted) with the residual of the year before:
+and pair each [residual](#def-resid-fitted) with the residual of the year before:
 
 ```{r}
 #| label: exm-durbin-watson-nile-fit
@@ -24,7 +24,7 @@ nile_ends <- sum(nile_resid[c(1, 100)]^2) / nile_ss
 nile_same_sign <- with(nile_pairs, sum(current * previous > 0))
 ```
 
-@fig-durbin-watson-nile plots the [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair).
+@fig-durbin-watson-nile plots the [pairs](@mcs:def-ordered-pair).
 In `r nile_same_sign` of the `r nrow(nile_pairs)` pairs,
 the two residuals have the same sign.
 
@@ -45,9 +45,9 @@ ggplot(nile_pairs, aes(x = previous, y = current)) +
   )
 ```
 
-[Residuals](linear-model-diagnostics.qmd#def-resid-fitted) from consecutive years of Nile flow tend to have the same sign.
+[Residuals](#def-resid-fitted) from consecutive years of Nile flow tend to have the same sign.
 The solid line passes through the origin,
-and its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the [lag-1 residual autocorrelation](#def-resid-autocorrelation).
+and its [slope](@mds:def-slope) is the [lag-1 residual autocorrelation](#def-resid-autocorrelation).
 
 :::
 
@@ -69,6 +69,6 @@ d
 $$ {#eq-durbin-watson-nile}
 
 This value is well under 2,
-the value for [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) residuals,
-because consecutive residuals are positively [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation).
+the value for [uncorrelated](@pds:def-uncorrelated) residuals,
+because consecutive residuals are positively [correlated](@pds:def-correlation).
 :::

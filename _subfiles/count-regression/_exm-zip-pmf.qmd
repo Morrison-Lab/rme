@@ -2,9 +2,11 @@
 
 #### Zero-inflated Poisson probabilities for the first few counts
 
+<!-- no-figure: the example compares four probabilities computed two ways -->
+
 Suppose that at some covariate pattern and exposure,
 a zero-inflated Poisson regression model (@def-zip-reg)
-has $\pi = 0.3$ and $\mu_0 = 2$.
+has $\probs = 0.3$ and $\mean_0 = 2$.
 The code below applies @thm-zip-pmf to the counts 0 through 3,
 and compares the result with a direct mixture of the two arms:
 

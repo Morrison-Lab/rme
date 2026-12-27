@@ -26,6 +26,12 @@ A larger rate gives an earlier time at every $p$.
 
 ```{r}
 #| code-fold: true
+#| fig-alt: >
+#|   Four falling curves of survival time against the probability p,
+#|   one for each rate 0.5, 1, 2, and 4.
+#|   All reach 0 at p = 1 and climb steeply as p nears 0.
+#|   At every p, the curve for rate 0.5 is highest
+#|   and the curve for rate 4 is lowest.
 library(ggplot2)
 
 p_seq <- seq(0.001, 0.999, length.out = 500)

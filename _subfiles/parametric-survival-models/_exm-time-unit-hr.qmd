@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example compares two estimated numbers that are equal, which the printed output shows directly -->
 
-We fit the [Cox model](proportional-hazards-models.qmd#def-ph-model) for treatment twice,
+We fit the [Cox model](#def-ph-model) for treatment twice,
 first with time in weeks and then with time in years:
 
 ```{r}
@@ -23,7 +23,7 @@ c(
 )
 ```
 
-Both fits [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that the relapse [hazard](intro-to-survival-analysis.qmd#def-hazard) on the standard treatment is
+Both fits [estimate](@sds:def-estimate) that the relapse [hazard](#def-hazard) on the standard treatment is
 `r round(exp(coef(anderson_cox0)[["rxstandard"]]), 2)` times
 the hazard on the new treatment.
 

@@ -18,8 +18,8 @@ summary(fit_logit_gam)
 
 @fig-lab-gam-binary shows the [fitted model](@sds:def-fitted-model) for a worker
 whose education ended with high school.
-We calculate each curve and its band in [log-odds](binary-outcome-associations.qmd#def-logodds),
-then apply the [inverse logit](binary-outcome-associations.qmd#def-expit), `plogis()`.
+We calculate each curve and its band in [log-odds](#def-logodds),
+then apply the [inverse logit](#def-expit), `plogis()`.
 
 ::::{#fig-lab-gam-binary}
 
@@ -63,7 +63,7 @@ ggplot(high_wage) +
 [Estimated](@sds:def-estimate) [probability](@pds:def-probability) of earning more than \$250k,
 for a worker
 whose education ended with high school.
-In each panel, the other [predictor](Intro-to-GLMs.qmd#def-predictors) is at its [median](@sds:def-sample-median): `r median(Wage$age)` years of age, or the year `r median(Wage$year)`.
+In each panel, the other [predictor](#def-predictors) is at its [median](@sds:def-sample-median): `r median(Wage$age)` years of age, or the year `r median(Wage$year)`.
 The shaded bands are 95% pointwise [confidence bands](@sds:def-confidence-interval).
 
 ::::

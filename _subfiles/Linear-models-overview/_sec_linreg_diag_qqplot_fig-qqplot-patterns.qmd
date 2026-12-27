@@ -1,6 +1,7 @@
 :::{#fig-qqplot-patterns}
 
 ```{r}
+#| fig-alt: "Six QQ plots, each above a histogram of the same data. Right skewed: both ends of the points lie above the line. Left skewed: both ends lie below it. Tails too heavy: the left end lies below the line and the right end lies above it. Tails too light: the left end lies above the line and the right end lies below it. True normal: the points follow the line. Bimodal: the points make an S shape with a steep middle."
 #| fig-height: 5
 #| fig-width: 10
 set.seed(36) # seed chosen for Fig. 3.6 reproduction

@@ -2,10 +2,10 @@
 
 #### The link chooses which ratio stays constant
 
-In a [logistic model](logistic-regression.qmd#def-logistic-regression),
-the [odds ratio](binary-outcome-associations.qmd#def-OR) is the same at every reference [risk](binary-outcome-associations.qmd#def-risk-epi),
-and the [risk ratio](binary-outcome-associations.qmd#def-RR) changes.
-A model with a [log link](Intro-to-GLMs.qmd#def-link-function) reverses the two:
+In a [logistic model](#def-logistic-regression),
+the [odds ratio](#def-OR) is the same at every reference [risk](#def-risk-epi),
+and the [risk ratio](#def-RR) changes.
+A model with a [log link](#def-link-function) reverses the two:
 the risk ratio $\expf{\b_1}$ is the same at every reference risk,
 and the odds ratio changes.
 Neither assumption follows from the definitions,

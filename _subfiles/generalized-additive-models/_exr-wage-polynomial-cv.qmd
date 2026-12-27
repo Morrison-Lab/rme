@@ -1,11 +1,11 @@
 ::::{#exr-wage-polynomial-cv}
 
 Use the `Wage` dataset from the `ISLR2` package [@james2021islr2e],
-with [outcome](Intro-to-GLMs.qmd#def-outcome) `wage` and [predictor](Intro-to-GLMs.qmd#def-predictors) `age`.
+with [outcome](#def-outcome) `wage` and [predictor](#def-predictors) `age`.
 
-Use [10-fold cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) to choose the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$
-for [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) `wage` from `age`,
-and plot the [CV errors](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) for degrees 1 through 10.
+Use [10-fold cross-validation](@sds:def-kfold) to choose the [polynomial](@mds:def-polynomial) [degree](@mds:def-polynomial-degree) $d^*$
+for [predicting](@pds:def-prediction) `wage` from `age`,
+and plot the [CV errors](@sds:def-cv-estimate) for degrees 1 through 10.
 
 ::::
 
@@ -29,10 +29,28 @@ cv_poly <- vapply(1:10, function(d) {
 }, numeric(1))
 best_d <- which.min(cv_poly)
 cat("CV-selected degree:", best_d, "\n")
-plot(1:10, cv_poly, type = "b", xlab = "Degree", ylab = "CV MSE",
-     main = "Polynomial degree selection")
+```
+
+@fig-wage-polynomial-cv shows the [CV errors](@sds:def-cv-estimate).
+
+::::: {#fig-wage-polynomial-cv}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Cross-validation error against polynomial degree, from 1 to 10. The error falls from about 1677 at degree 1 to about 1601 at degree 2, and then stays between about 1594 and 1598. A red dot marks the smallest error, at degree 9."
+plot(
+  cv_poly,
+  type = "b",
+  xlab = "Degree",
+  ylab = "Cross-validation error"
+)
 points(best_d, cv_poly[best_d], col = "red", pch = 19)
 ```
+
+[Cross-validation error](@sds:def-cv-estimate) of [polynomial regression](#def-polynomial-regression) of wage on age, by [degree](@mds:def-polynomial-degree).
+The red dot marks the smallest one.
+
+:::::
 
 #### Python
 

@@ -64,7 +64,7 @@ The IRR [column](@lads:def-matrix-column) gives the [rate ratios](#def-rate-rati
 Two simpler comparisons give larger numbers (@fig-doctors-three-ratios):
 
 - Without the age groups, the rate ratio is `r sprintf("%.2f", rr_crude["rr"])`.
-  Age [confounds](causal-inference.qmd#def-confounding-obs) this comparison: <!-- check-forward-crossrefs: allow: the next line says what confounding does here -->
+  Age [confounds](#def-confounding-obs) this comparison: <!-- check-forward-crossrefs: allow: the next line says what confounding does here -->
   the smokers spent more of their follow-up at ages 65 and over,
   `r sprintf("%.1f", 100 * smokers$share_old)`% against `r sprintf("%.1f", 100 * nonsmokers$share_old)`%.
 - Without the offset too, the model compares numbers of deaths, `r smokers$deaths` against `r nonsmokers$deaths`.

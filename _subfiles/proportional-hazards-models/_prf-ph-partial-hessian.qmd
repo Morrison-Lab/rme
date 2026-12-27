@@ -1,8 +1,8 @@
 :::{.proof}
 
-The [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\vx_{(i)}$ in @eq-ph-partial-score do not depend on $\vb$, <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
-so the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) is minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [risk-set covariate means](#def-ph-risk-set-mean).
-The derivative of the [risk score](proportional-hazards-models.qmd#def-risk-score) is found as in the proof of @thm-ph-partial-score:
+The [covariate vectors](@sds:def-slr-covariate-vector) $\vx_{(i)}$ in @eq-ph-partial-score do not depend on $\vb$, <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+so the [Hessian](@sds:def-hessian) is minus the [sum](@mds:def-summation) of the [derivatives](@mds:def-derivative) of the [risk-set covariate means](#def-ph-risk-set-mean).
+The derivative of the [risk score](#def-risk-score) is found as in the proof of @thm-ph-partial-score:
 
 $$
 \ba

@@ -1,10 +1,10 @@
 :::{#exr-ci-OR}
 Given
-a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\eb$
+a [maximum likelihood estimate](@sds:def-mle) $\eb$
 and
-a corresponding estimated [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) 
+a corresponding estimated [covariance matrix](@pds:def-cov-vec-x) 
 $\eS \eqdef \widehat{\Covt}(\eb)$, 
-calculate a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [odds ratio](binary-outcome-associations.qmd#def-OR) 
+calculate a 95% [confidence interval](@sds:def-confidence-interval) for the [odds ratio](#def-OR) 
 comparing covariate patterns $\vx$ and $\vxs$, $\ror(\vx,\vxs)$.
 :::
 
@@ -13,7 +13,7 @@ comparing covariate patterns $\vx$ and $\vxs$, $\ror(\vx,\vxs)$.
 :::{#sol-ci-OR}
 
 ::: notes
-By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle),
+By [the central limit theorem for MLEs](@sds:thm-dist-mle),
 a 95% confidence interval for $\ror(\vx,\vxs)$
 can be constructed as:
 

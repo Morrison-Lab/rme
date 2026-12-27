@@ -17,10 +17,11 @@ $$ {#eq-surv-dist-loglogistic-surv}
 
 $$
 \ba
-\haz(t) &= \deriv{t} \cb{-\logf{\frac{25}{25 + t^2}}}
-\\ &= \deriv{t} \cb{-\paren{\logf{25} - \logf{25 + t^2}}}
+\haz(t) &= \dif{}{t} \cb{-\logf{\frac{25}{25 + t^2}}}
+\\ &\quad \text{(hazard from the survival function)}
+\\ &= \dif{}{t} \cb{-\paren{\logf{25} - \logf{25 + t^2}}}
 \\ &\quad \text{(logarithm of a ratio)}
-\\ &= \deriv{t} \cb{\logf{25 + t^2} - \logf{25}}
+\\ &= \dif{}{t} \cb{\logf{25 + t^2} - \logf{25}}
 \\ &\quad \text{(distribute the minus sign)}
 \\ &= \frac{2t}{25 + t^2}
 \\ &\quad \text{(chain rule)}
@@ -31,7 +32,7 @@ Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#de
 
 $$
 \ba
-\deriv{t} \haz(t) &= \frac{2 (25 + t^2) - 2t \cdot 2t}{(25 + t^2)^2}
+\dif{}{t} \haz(t) &= \frac{2 (25 + t^2) - 2t \cdot 2t}{(25 + t^2)^2}
 \\ &\quad \text{(quotient rule)}
 \\ &= \frac{50 + 2t^2 - 4t^2}{(25 + t^2)^2}
 \\ &\quad \text{(multiply out)}

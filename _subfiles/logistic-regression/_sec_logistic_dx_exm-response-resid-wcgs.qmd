@@ -3,7 +3,7 @@
 #### Response residuals for the WCGS CHD model
 
 We can graph these residuals $e_k$ (@def-response-residual-logistic)
-against the [fitted values](Linear-models-overview.qmd#def-fitted-value)
+against the [fitted values](#def-fitted-value)
 $\hat\pi(x_k)$:
 
 ```{r}
@@ -52,7 +52,7 @@ hard to use with `geom_smooth`, and hard to match exactly with
 
 We can see a slight fan-shape in @fig-wcgs-resid-manual:
 [observations](@sds:def-observation) on the right have
-larger [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) (as expected since $var(\bar y) = \pi(1-\pi)/n$ is
+larger [variance](@pds:def-variance) (as expected since $var(\bar y) = \pi(1-\pi)/n$ is
 maximized when $\pi = 0.5$).
 
 :::

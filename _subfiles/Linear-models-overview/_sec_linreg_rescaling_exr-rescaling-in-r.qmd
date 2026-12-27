@@ -1,6 +1,8 @@
 :::{#exr-rescaling-in-r}
-Using R, fit the rescaled interaction model with $A^* = A - 36$ weeks
+#### Rescaled interaction model in R
+
+Use R to fit the rescaled [interaction](#def-interaction) model, with $A^* = A - 36$ weeks
 in place of $A$ in [Model @eq-BW-lm-interact].
-Compare the coefficient estimates with those from the original model.
-Which coefficients change, and which remain the same?
+
+Which [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) differ from those of the original model?
 :::

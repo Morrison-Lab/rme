@@ -10,6 +10,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_exm-odds-to-prob.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_def-inv-odds.qmd >}}
 
 {{< slidebreak >}}
@@ -33,6 +37,14 @@
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_sol-odds-probs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exr-odds-probs-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-odds-probs-difference.qmd >}}
 
 {{< slidebreak >}}
 

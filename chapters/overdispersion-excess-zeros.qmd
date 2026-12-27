@@ -96,7 +96,11 @@ The [Poisson regression model](count-regression.qmd#def-poisson-reg) and its pre
 
 ## Quasipoisson regression
 
-<!-- No slidebreak here: the heading shares its slide with the def-quasipoisson div. -->
+<!-- No slidebreak here: the heading shares its slide with the def-pearson-dispersion div. -->
+
+{{< include _subfiles/count-regression/_def-pearson-dispersion.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_def-quasipoisson.qmd >}}
 
