@@ -2,13 +2,14 @@
 #### A quadratic model for cholesterol by age
 
 <!-- no-figure: the example states which model a basis gives, before any data are fit -->
-Suppose that $\Predvar$ is age in years, $\Outvar$ is cholesterol in mg/dL,
-and the [basis functions](@lds:def-basis-function) are those of @exm-basis-polynomial with $d = 2$:
+Suppose that $\Predvar$ is age in years
+and $\Outvar$ is cholesterol in mg/dL.
+Suppose also that the [basis functions](@lds:def-basis-function) are those of @exm-basis-polynomial with $d = 2$:
 $b_1(\Predvar) = \Predvar$ and $b_2(\Predvar) = \Predvar^2$.
 The [basis-expansion regression model](#def-basis-expansion-model) is
 
 $$\outvari = \b_0 + \b_1 \predvari + \b_2 \predvari^2 + \noise_i$$ {#eq-basis-expansion-model-quadratic}
 
-Its mean is a curve in age,
+The mean of this model is a curve in age,
 but it is still linear in the [coefficients](#def-linear-predictor) $\b_0$, $\b_1$, and $\b_2$.
 ::::
