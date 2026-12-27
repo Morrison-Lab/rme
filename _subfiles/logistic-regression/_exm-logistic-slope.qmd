@@ -24,7 +24,8 @@ The central difference gives `r round(ex_numeric, 5)`.
 The formula $\prob(1-\prob)\regcoef$ gives `r round(ex_formula, 5)`,
 so the two agree.
 
-@fig-logistic-slope draws this [slope](@mds:def-slope) as a line that touches the [probability](@pds:def-probability) curve at $\predvar = 1$.
+@fig-logistic-slope draws the [tangent line](@mds:def-tangent-line),
+which has this [slope](@mds:def-slope) and touches the [probability](@pds:def-probability) curve at $\predvar = 1$.
 
 :::{#fig-logistic-slope}
 
@@ -65,7 +66,7 @@ ggplot2::ggplot(ex_curve) +
 ```
 
 The [probability](@pds:def-probability) of the [outcome](#def-outcome) in a [logistic model](#def-logistic-regression) with [intercept term](@mds:def-intercept) $-2$ and [coefficient](#def-linear-predictor) $0.5$ (solid curve),
-and its [slope](@mds:def-slope) (dashed line) where the [predictor](#def-predictors) is 1 (dot).
+and its [tangent line](@mds:def-tangent-line) (dashed) where the [predictor](#def-predictors) is 1 (dot).
 
 :::
 
