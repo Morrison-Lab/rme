@@ -1,9 +1,9 @@
 :::{#rem-truncation-censoring}
 #### A truncated person is missing from the data, unlike a censored one
 
-A person with a [censored](#def-right-censor) event time is in the data:
-we know that the person exists,
-and we know a range that contains the event time.
-A truncated person is not in the data at all,
+A person with a [censored](#def-right-censor) [event](@pds:def-event) time is in the [data set](@sds:def-data-set):
+the study knows about the person,
+and it knows a time that the person survived.
+A truncated person is not in the data set at all,
 and the study has no record of how many such people there are.
 :::

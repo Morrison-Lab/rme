@@ -1,10 +1,10 @@
 :::{#thm-ignored-delayed-entry}
 #### Ignoring delayed entry never lowers the Kaplan-Meier estimate
 
-In a data set with delayed entry,
+In a [data set](@sds:def-data-set) with delayed entry,
 let $\eskmf{t}$ be the [Kaplan-Meier estimate](#def-KM-estimator) from the [risk sets with delayed entry](#def-delayed-entry-risk-set),
-and let $\eskm^*(t)$ be the estimate that treats everyone as if they had entered at time 0.
-Ignoring the entry times never lowers the estimate, at any time $t$:
+and let $\eskm^*(t)$ be the [estimate](@sds:def-estimate) that treats everyone as if they had entered at time 0.
+At every time $t$, the estimate that ignores the entry times is at least as large as the one that uses them:
 
 $$
 \eskm^*(t) \ge \eskmf{t}
@@ -12,7 +12,7 @@ $$ {#eq-ignored-delayed-entry}
 :::
 
 ::: proof
-Let $t_1, t_2, \lds$ be the event times, in increasing order.
+Let $t_1, t_2, \lds$ be the [event](@pds:def-event) times, in increasing order.
 Both estimates use the same event times and the same numbers of events $d_i$.
 They differ in the [numbers at risk](#def-number-at-risk) $r_i$ and $r^*_i$.
 Everyone in the risk set with delayed entry at $t_i$ is also in the one that ignores the entry times,

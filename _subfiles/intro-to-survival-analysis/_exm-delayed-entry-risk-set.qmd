@@ -41,12 +41,12 @@ four_patients |>
   theme(legend.position = "bottom")
 ```
 
-Time under observation for four patients, with dashed lines at the three death times
+Time from entry to exit for four patients, with dashed lines at the three death times
 
 :::
 
-At time 6, only patients B and C are under observation,
-so the risk set with delayed entry is $\risksetf{6} = \cb{B, C}$.
+At time 6, only patients B and C are between their entry and their exit,
+so the [risk set with delayed entry](#def-delayed-entry-risk-set) is $\risksetf{6} = \cb{B, C}$.
 Patient D is still alive at time 6 but has not entered the study yet.
 If D had died at time 6, we would never have known.
 :::

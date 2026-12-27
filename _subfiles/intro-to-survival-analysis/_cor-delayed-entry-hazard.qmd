@@ -13,5 +13,5 @@ $$ {#eq-cor-delayed-entry-hazard}
 ::: proof
 Divide both sides of @eq-delayed-entry-hazard by $\Delta$,
 and let $\Delta$ go to 0.
-The right side becomes the definition of the [hazard](#def-hazard).
+The right side becomes the [hazard](#def-hazard) $\haz(t)$, by its definition.
 :::

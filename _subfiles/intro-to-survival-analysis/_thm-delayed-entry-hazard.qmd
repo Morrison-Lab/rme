@@ -2,7 +2,7 @@
 #### With independent truncation, the people under observation have the population's chance of an event
 
 Let the [event](@pds:def-event) time $T$ be [independently truncated](#def-independent-truncation) by the entry time $V$.
-At a time $t$ at which some people are [under observation](#def-delayed-entry-risk-set), $\Prf{t \in (V, T]} > 0$,
+At any time $t$ at which it is possible to be [under observation](#def-delayed-entry-risk-set), so that $\Prf{t \in (V, T]} > 0$,
 the people under observation have the same [conditional probability](@pds:def-conditional-prob) of an event in the next $\Delta$ units of time
 as everyone in the [population](@sds:def-population) who is still event-free,
 for every positive length $\Delta$:

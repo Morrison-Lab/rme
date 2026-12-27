@@ -5,11 +5,11 @@ The `pbc` dataset from the `rmb` package
 contains data from a clinical trial
 of D-penicillamine treatment in primary biliary cholangitis (PBC)
 [@dickson1989prognosis].
-If we use age as the time scale,
+If we measure time by age,
 the ages at death are [left-truncated](#def-left-truncation),
 because each patient is only observed from the age at enrollment.
 We compute the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry at that age,
-and the estimate that ignores it:
+and the [estimate](@sds:def-estimate) that ignores it:
 
 ```{r}
 #| code-fold: show
@@ -56,16 +56,16 @@ ggplot(pbc_curves) +
   theme(legend.position = "bottom")
 ```
 
-[Kaplan-Meier](#def-KM-estimator) estimates of survival by age in the PBC study, with and without the ages at enrollment
+[Kaplan-Meier estimates](#def-KM-estimator) of [survival](#def-surv-fn) by age in the PBC study, with and without the ages at enrollment
 
 :::
 
-The estimate of survival to age 60 is `r scales::percent(age_60_ignored$surv, accuracy = 0.1)` if we ignore the entry ages,
+The estimate of [survival](#def-surv-fn) to age 60 is `r scales::percent(age_60_ignored$surv, accuracy = 0.1)` if we ignore the entry ages,
 and `r scales::percent(age_60$surv, accuracy = 0.1)` if we use them.
 The first estimate is too high,
-because it counts patients as at risk at ages before they enrolled,
+because it includes patients [at risk](#def-number-at-risk) at ages before they enrolled,
 when their deaths could not have been recorded.
-@fig-pbc-km-truncation shows the difference at every age.
+@fig-pbc-km-truncation shows both curves.
 
 If time 0 is the enrollment instead,
 every patient enters at time 0,

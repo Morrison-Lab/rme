@@ -35,7 +35,8 @@ tibble(
 )
 ```
 
-@fig-ignored-delayed-entry draws the two curves, with a tick at every year again.
+@fig-ignored-delayed-entry draws the two curves.
+The axis has a tick at every year, because all times are whole years.
 
 ::: {#fig-ignored-delayed-entry}
 

@@ -5,5 +5,5 @@
 
 <!-- def-prose-ok: the term describes how people enroll, with no symbol -->
 
-A study has **staggered entry** if its participants enroll on different calendar dates.
+A study has **staggered entry** if its participants start their [follow-up](@mds:def-follow-up) on different calendar dates.
 :::
