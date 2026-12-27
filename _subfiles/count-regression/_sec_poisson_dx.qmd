@@ -18,8 +18,8 @@ $$e_i \eqdef y_i - \ey_i$$
 
 $$r_{p,i} \eqdef \frac{r_i}{\sqrt{1-\leverage{i}}}$$
 where $\leverage{i}$ is the
-[leverage](multiple-logistic-regression.qmd#def-leverage-glm) of observation $i$:
-the $i$-th diagonal element of the weighted [hat matrix](linear-model-diagnostics.qmd#def-hat-matrix).
+[leverage](#def-leverage-glm) of observation $i$:
+the $i$-th diagonal element of the weighted [hat matrix](#def-hat-matrix).
 The leverage definition in the logistic regression chapter is stated for a logistic model,
 so it uses binomial weights;
 for Poisson regression the corresponding weight is $\emu_i$.

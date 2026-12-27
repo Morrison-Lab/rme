@@ -3,7 +3,7 @@
 
 Consider the [score equations](@sds:def-score-equation) of @eq-prac-glm-score-equations from [Exercise @exr-prac-glm-score-equations].
 
-State the condition that the score equations imply on the [fitted values](Linear-models-overview.qmd#def-fitted-value) $\emean_i$.
+State the condition that the score equations imply on the [fitted values](#def-fitted-value) $\emean_i$.
 :::
 
 {{< slidebreak >}}
@@ -22,8 +22,8 @@ the fitted counts are balanced against observed counts,
 weighted by $\predvar_i$.
 
 More generally,
-these [score equations](@sds:def-score-equation) say that the **[residuals](linear-model-diagnostics.qmd#def-resid-fitted) $(\outvar_i - \emean_i)$
-are [orthogonal](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-orthogonal-vectors)
+these [score equations](@sds:def-score-equation) say that the **[residuals](#def-resid-fitted) $(\outvar_i - \emean_i)$
+are [orthogonal](@mds:def-orthogonal-vectors)
 to each predictor column**:
 for each predictor $j$, the residual vector $(\vy - \est{\vec{\mean}})$ satisfies <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
