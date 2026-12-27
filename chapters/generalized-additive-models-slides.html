@@ -1900,7 +1900,7 @@ title-only slide. -->
 <span id="cb20-7"><a aria-label="7"></a><span class="co">#&gt; chol ~ dibpat + s(age, by = dibpat)</span></span>
 <span id="cb20-8"><a aria-label="8"></a><span class="co">#&gt; </span></span>
 <span id="cb20-9"><a aria-label="9"></a><span class="co">#&gt; Estimated degrees of freedom:</span></span>
-<span id="cb20-10"><a aria-label="10"></a><span class="co">#&gt; 1.00 1.01  total = 4.01 </span></span>
+<span id="cb20-10"><a aria-label="10"></a><span class="co">#&gt; 1.02 1.03  total = 4.05 </span></span>
 <span id="cb20-11"><a aria-label="11"></a><span class="co">#&gt; </span></span>
 <span id="cb20-12"><a aria-label="12"></a><span class="co">#&gt; REML score: 16231.9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -1914,7 +1914,7 @@ title-only slide. -->
 <span class="header-section-number">9.4</span> Modeling more than the mean</h2>
 <p>A GAM describes how the mean of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> depends on the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>. The spread of the outcome can depend on them too.</p>
 </section><section class="slide level2"><div id="def-distributional-regression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Distributional regression model, GAMLSS)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span>, given the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> with <span class="math inline">\(K\)</span> parameters, <span class="math inline">\(\theta_1, \ldots, \theta_K\)</span>. A <strong>distributional regression model</strong> gives each parameter <span class="math inline">\(\theta_k\)</span> its own <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> <span class="math inline">\(g_k\)</span>, its own <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept">intercept term</a> <span class="math inline">\(\beta_{0k}\)</span>, and its own <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function">smooth function</a> <span class="math inline">\(f_{jk}\)</span> of each predictor <span class="math inline">\(x_j\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 15 (Distributional regression model, GAMLSS)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span>, given the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> with <span class="math inline">\(K\)</span> parameters, <span class="math inline">\(\theta_1, \ldots, \theta_K\)</span>. A <strong>distributional regression model</strong> gives each parameter <span class="math inline">\(\theta_k\)</span> its own <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> <span class="math inline">\(g_k\)</span>, its own <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> <span class="math inline">\(\beta_{0k}\)</span>, and its own <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function" class="cross-site-xref">smooth function</a> <span class="math inline">\(f_{jk}\)</span> of each predictor <span class="math inline">\(x_j\)</span>:</p>
 <p><span id="eq-distributional-regression"><span class="math display">\[g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{16}\]</span></span></p>
 <p>The model is also called a <strong>generalized additive model for location, scale, and shape</strong> (GAMLSS) <span class="citation" data-cites="rigby2005gamlss"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
@@ -1930,7 +1930,7 @@ title-only slide. -->
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"4.14373","2":"25858.4","_rn_":"sbp_constant"},{"1":"7.38984","2":"25774.4","_rn_":"sbp_spread"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"4.14363","2":"25858.4","_rn_":"sbp_constant"},{"1":"7.39352","2":"25774.4","_rn_":"sbp_spread"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -2148,9 +2148,9 @@ Figure&nbsp;8: Mean and <a href="https://morrison-lab.github.io/pds/variance-cov
 <span id="cb26-2"><a aria-label="2"></a><span class="co">#&gt; </span></span>
 <span id="cb26-3"><a aria-label="3"></a><span class="co">#&gt; Method: REML   Optimizer: outer newton</span></span>
 <span id="cb26-4"><a aria-label="4"></a><span class="co">#&gt; full convergence after 7 iterations.</span></span>
-<span id="cb26-5"><a aria-label="5"></a><span class="co">#&gt; Gradient range [-0.000358419,-2.1343e-05]</span></span>
+<span id="cb26-5"><a aria-label="5"></a><span class="co">#&gt; Gradient range [-0.000404069,-1.352e-05]</span></span>
 <span id="cb26-6"><a aria-label="6"></a><span class="co">#&gt; (score 821.975 &amp; scale 1).</span></span>
-<span id="cb26-7"><a aria-label="7"></a><span class="co">#&gt; Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].</span></span>
+<span id="cb26-7"><a aria-label="7"></a><span class="co">#&gt; Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].</span></span>
 <span id="cb26-8"><a aria-label="8"></a><span class="co">#&gt; Model rank =  29 / 29 </span></span>
 <span id="cb26-9"><a aria-label="9"></a><span class="co">#&gt; </span></span>
 <span id="cb26-10"><a aria-label="10"></a><span class="co">#&gt; Basis dimension (k) checking results. Low p-value (k-index&lt;1) may</span></span>
@@ -2236,18 +2236,18 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb29-4"><a aria-label="4"></a>             <span class="at">family =</span> <span class="fu">binomial</span>(), <span class="at">data =</span> wcgs, <span class="at">method =</span> <span class="st">"REML"</span>)</span>
 <span id="cb29-5"><a aria-label="5"></a>sm_inf <span class="ot">&lt;-</span> <span class="fu">summary</span>(m_inf)</span>
 <span id="cb29-6"><a aria-label="6"></a>sm_inf<span class="sc">$</span>p.table  <span class="co"># parametric coefficients</span></span>
-<span id="cb29-7"><a aria-label="7"></a><span class="co">#&gt;              Estimate Std. Error   z value     Pr(&gt;|z|)</span></span>
-<span id="cb29-8"><a aria-label="8"></a><span class="co">#&gt; (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141</span></span>
-<span id="cb29-9"><a aria-label="9"></a><span class="co">#&gt; dibpatType A  0.78173   0.141714   5.51627  3.46277e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-7"><a aria-label="7"></a><span class="co">#&gt;               Estimate Std. Error   z value     Pr(&gt;|z|)</span></span>
+<span id="cb29-8"><a aria-label="8"></a><span class="co">#&gt; (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141</span></span>
+<span id="cb29-9"><a aria-label="9"></a><span class="co">#&gt; dibpatType A  0.781729   0.141714   5.51626  3.46292e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Read these exactly as you would GLM coefficients.</p>
 <h3 id="smooth-terms">Smooth terms</h3>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>sm_inf<span class="sc">$</span>s.table  <span class="co"># smooth terms</span></span>
-<span id="cb30-2"><a aria-label="2"></a><span class="co">#&gt;            edf  Ref.df  Chi.sq   p-value</span></span>
-<span id="cb30-3"><a aria-label="3"></a><span class="co">#&gt; s(age) 1.00107 1.00214 36.4005 0.0000000</span></span>
-<span id="cb30-4"><a aria-label="4"></a><span class="co">#&gt; s(bmi) 1.29959 1.54968 10.8386 0.0064354</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-2"><a aria-label="2"></a><span class="co">#&gt;            edf  Ref.df  Chi.sq    p-value</span></span>
+<span id="cb30-3"><a aria-label="3"></a><span class="co">#&gt; s(age) 1.00156 1.00312 36.3980 0.00000000</span></span>
+<span id="cb30-4"><a aria-label="4"></a><span class="co">#&gt; s(bmi) 1.29791 1.54685 10.8353 0.00641275</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Each column reports:</p>
@@ -2397,10 +2397,10 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb33-20"><a aria-label="20"></a><span class="co">#&gt; </span></span>
 <span id="cb33-21"><a aria-label="21"></a><span class="co">#&gt; Approximate significance of smooth terms:</span></span>
 <span id="cb33-22"><a aria-label="22"></a><span class="co">#&gt;          edf Ref.df Chi.sq p-value    </span></span>
-<span id="cb33-23"><a aria-label="23"></a><span class="co">#&gt; s(age)  1.00   1.00  26.55 1.1e-06 ***</span></span>
+<span id="cb33-23"><a aria-label="23"></a><span class="co">#&gt; s(age)  1.00   1.00  26.55 5.8e-07 ***</span></span>
 <span id="cb33-24"><a aria-label="24"></a><span class="co">#&gt; s(bmi)  1.00   1.00   2.18    0.14    </span></span>
 <span id="cb33-25"><a aria-label="25"></a><span class="co">#&gt; s(chol) 1.61   2.02  56.48 &lt; 2e-16 ***</span></span>
-<span id="cb33-26"><a aria-label="26"></a><span class="co">#&gt; s(sbp)  1.00   1.00  22.83 1.4e-06 ***</span></span>
+<span id="cb33-26"><a aria-label="26"></a><span class="co">#&gt; s(sbp)  1.00   1.00  22.83 1.7e-06 ***</span></span>
 <span id="cb33-27"><a aria-label="27"></a><span class="co">#&gt; ---</span></span>
 <span id="cb33-28"><a aria-label="28"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
 <span id="cb33-29"><a aria-label="29"></a><span class="co">#&gt; </span></span>
@@ -2513,7 +2513,7 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/classification.html#
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"5.00000","2":"1645.45","_rn_":"m_lin"},{"1":"6.02941","2":"1646.01","_rn_":"m_gam"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"5.00000","2":"1645.45","_rn_":"m_lin"},{"1":"6.02788","2":"1646.01","_rn_":"m_gam"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -2816,11 +2816,11 @@ Figure&nbsp;15: <a href="#/def-spline">Cubic B-spline</a> and <a href="#/def-nat
 </ul>
 <div class="tab-content">
 <div id="tabset-5-1">
-<p><code><a href="https://rdrr.io/r/stats/smooth.spline.html">smooth.spline()</a></code> doesn’t return <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard errors</a>, but we can compute them. If the penalty stays the same, each <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a> is a weighted <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the wages:</p>
+<p><code><a href="https://rdrr.io/r/stats/smooth.spline.html">smooth.spline()</a></code> doesn’t return <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>, but we can compute them. If the penalty stays the same, each <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a> is a weighted <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the wages:</p>
 <p><span id="eq-linear-smoother"><span class="math display">\[
 \hat{g}(x) = \sum_{i=1}^nw_i(x) \, y_i
 \tag{19}\]</span></span></p>
-<p>If the wages are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> with the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span>, then the standard error of the fitted value is:</p>
+<p>If the wages are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> with the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>, then the standard error of the fitted value is:</p>
 <p><span id="eq-linear-smoother-se"><span class="math display">\[
 {\operatorname{se}\mathopen{}\left(\hat{g}(x)\right)\mathclose{}} = \sigma\sqrt{\sum_{i=1}^nw_i(x)^2}
 \tag{20}\]</span></span></p>
@@ -2880,7 +2880,7 @@ Figure&nbsp;15: <a href="#/def-spline">Cubic B-spline</a> and <a href="#/def-nat
 <span id="cb50-9"><a aria-label="9"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Wage (thousands of dollars)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-lab-smoothers" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lab-smoothers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">Estimated</a> mean wage by age from three smoothers, with bands of two <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard errors</a> on each side. The bands treat the amount of smoothing as known in advance.
+Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> mean wage by age from three smoothers, with bands of two <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> on each side. The bands treat the amount of smoothing as known in advance.
 </figcaption><div aria-describedby="fig-lab-smoothers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3418,7 +3418,7 @@ slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
 <div id="exr-wage-polynomial-cv" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9</strong></span> Use the <code>Wage</code> dataset from the <code>ISLR2</code> package <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, with <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <code>wage</code> and <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <code>age</code>.</p>
-<p>Use <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold">10-fold cross-validation</a> to choose the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial">polynomial</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree">degree</a> <span class="math inline">\(d^*\)</span> for <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predicting</a> <code>wage</code> from <code>age</code>, and plot the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate">CV errors</a> for degrees 1 through 10.</p>
+<p>Use <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref">10-fold cross-validation</a> to choose the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial" class="cross-site-xref">polynomial</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree" class="cross-site-xref">degree</a> <span class="math inline">\(d^*\)</span> for <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicting</a> <code>wage</code> from <code>age</code>, and plot the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate" class="cross-site-xref">CV errors</a> for degrees 1 through 10.</p>
 </div>
 </section><section class="slide level2"><div id="sol-wage-polynomial-cv" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em>. </span></p>
@@ -3566,10 +3566,10 @@ Figure&nbsp;20: <a href="#/def-polynomial-regression">Polynomial regression</a> 
 </div>
 </section><section class="slide level2"><div id="exr-wage-step-cv" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 11</strong></span> Use the <code>Wage</code> data from <a href="#/exr-wage-polynomial-cv" class="quarto-xref">Exercise&nbsp;9</a>, with <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <code>wage</code> and <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <code>age</code>.</p>
-<p>Use <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold">cross-validation</a> to choose the number of cut-points <span class="math inline">\(K^*\)</span> for a step-function model of <code>wage</code> on <code>age</code>, and plot the chosen step-function fit.</p>
+<p>Use <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref">cross-validation</a> to choose the number of cut-points <span class="math inline">\(K^*\)</span> for a step-function model of <code>wage</code> on <code>age</code>, and plot the chosen step-function fit.</p>
 </div>
 </section><section class="slide level2"><div id="sol-wage-step-cv" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span>A step function with <span class="math inline">\(K\)</span> cut-points has <span class="math inline">\(K + 1\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">intervals</a>, so <code>cut(age, K + 1)</code> makes it.</p>
+<p><span class="proof-title"><em>Solution 11</em>. </span>A step function with <span class="math inline">\(K\)</span> cut-points has <span class="math inline">\(K + 1\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">intervals</a>, so <code>cut(age, K + 1)</code> makes it.</p>
 <div class="panel-tabset">
 <ul id="tabset-10" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-10-1">R</a></li>
@@ -3604,7 +3604,7 @@ Figure&nbsp;20: <a href="#/def-polynomial-regression">Polynomial regression</a> 
 <span id="cb67-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Wage (thousands of dollars)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-wage-step-cv" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wage-step-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;21: Step-function fit of wage on age, with the number of cut-points chosen by <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold">cross-validation</a> and a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence</a> band.
+Figure&nbsp;21: Step-function fit of wage on age, with the number of cut-points chosen by <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref">cross-validation</a> and a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence</a> band.
 </figcaption><div aria-describedby="fig-wage-step-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3619,7 +3619,7 @@ Figure&nbsp;21: Step-function fit of wage on age, with the number of cut-points 
 </div>
 </div>
 <div id="tabset-10-2">
-<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bins</a> are <span class="math inline">\(K + 1\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">intervals</a> of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality --> over the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-range">range of</a> <code>age</code>, which is what <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> makes in R and what <code>pd.cut()</code> makes in Python, so both tabs try the same cut-points. Equal-width bins follow the step-function lab in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.8.1]</a></span>. <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile">Quantile</a> bins (<code>pd.qcut()</code>) or cut-points chosen by hand are the alternatives; neither is needed here, because <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold">cross-validation</a> chooses only how many bins to use, from <span class="math inline">\(K = 1\)</span> to <span class="math inline">\(9\)</span> cut-points.</p>
+<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a> are <span class="math inline">\(K + 1\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">intervals</a> of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality --> over the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-range" class="cross-site-xref">range of</a> <code>age</code>, which is what <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> makes in R and what <code>pd.cut()</code> makes in Python, so both tabs try the same cut-points. Equal-width bins follow the step-function lab in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 7.8.1]</a></span>. <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile" class="cross-site-xref">Quantile</a> bins (<code>pd.qcut()</code>) or cut-points chosen by hand are the alternatives; neither is needed here, because <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref">cross-validation</a> chooses only how many bins to use, from <span class="math inline">\(K = 1\)</span> to <span class="math inline">\(9\)</span> cut-points.</p>
 <div class="cell" data-python.reticulate="false">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a aria-label="1"></a><span class="co"># Not run: the rme render has no Python environment.</span></span>
 <span id="cb68-2"><a aria-label="2"></a><span class="co"># Step function: K cut-points make K + 1 intervals</span></span>

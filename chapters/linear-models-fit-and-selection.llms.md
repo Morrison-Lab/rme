@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 20:28:48 (UTC)
+Last modified: 2026-12-27: 21:56:24 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -155,7 +155,7 @@ Each criterion has two components:
 
 - The fit term ($-2\ell(\hat{\theta})$): measures lack of fit — lower is better. A model with more parameters will always achieve a higher (or equal) log-likelihood on the observed data.
 
-- The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)): penalizes model complexity to guard against [overfitting](../chapters/predictor-selection.llms.md#def-overfitting).
+- The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)): penalizes model complexity to guard against [overfitting](#def-overfitting).
 
 Together, they balance **goodness of fit** against **parsimony**.
 
@@ -353,7 +353,7 @@ The term “full model” has a second use: in model selection, it often means t
 
 ------------------------------------------------------------------------
 
-[Figure 1](#fig-max-vs-intxn-fits) compares the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1 (a)](#fig-max-vs-intxn-fits-intxn)) with the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) ([Figure 1 (b)](#fig-max-vs-intxn-fits-max)) for the `birthweight` data.
+[Figure 1](#fig-max-vs-intxn-fits) compares the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1 (a)](#fig-max-vs-intxn-fits-intxn)) with the [saturated model](#def-saturated-model) ([Figure 1 (b)](#fig-max-vs-intxn-fits-max)) for the `birthweight` data.
 
 > **NOTE:**
 >
@@ -377,7 +377,7 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > \(b\) Saturated model
 >
-> Figure 1: [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) and [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with confidence and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval)
+> Figure 1: [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) and [saturated model](#def-saturated-model) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with confidence and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval)
 
 ------------------------------------------------------------------------
 
@@ -504,7 +504,7 @@ lm0 |>
 
 ------------------------------------------------------------------------
 
-[Figure 2](#fig-null-model) compares the [null model](../chapters/linear-models-fit-and-selection.llms.md#def-null-model) ([Figure 2 (a)](#fig-fit-null-only)) with the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 2 (b)](#fig-fit-intxn-null-compare)).
+[Figure 2](#fig-null-model) compares the [null model](#def-null-model) ([Figure 2 (a)](#fig-fit-null-only)) with the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 2 (b)](#fig-fit-intxn-null-compare)).
 
 > **NOTE:**
 >
@@ -528,7 +528,7 @@ lm0 |>
 >
 > \(b\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
-> Figure 2: [Null model](../chapters/linear-models-fit-and-selection.llms.md#def-null-model) and [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% confidence and prediction intervals.
+> Figure 2: [Null model](#def-null-model) and [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% confidence and prediction intervals.
 
 ------------------------------------------------------------------------
 
@@ -566,7 +566,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 
 ------------------------------------------------------------------------
 
-[Figure 3](#fig-four-panel-bw-fits) shows four models for the `birthweight` data: the [null model](../chapters/linear-models-fit-and-selection.llms.md#def-null-model) ([Figure 3 (a)](#fig-fit-null)), the no-[interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 3 (b)](#fig-fit-nointxn)), the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 3 (c)](#fig-fit-intxn)), and the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) ([Figure 3 (d)](#fig-fit-max)).
+[Figure 3](#fig-four-panel-bw-fits) shows four models for the `birthweight` data: the [null model](#def-null-model) ([Figure 3 (a)](#fig-fit-null)), the no-[interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 3 (b)](#fig-fit-nointxn)), the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 3 (c)](#fig-fit-intxn)), and the [saturated model](#def-saturated-model) ([Figure 3 (d)](#fig-fit-max)).
 
 > **NOTE:**
 >
@@ -610,7 +610,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 >
 > \(d\) Saturated model
 >
-> Figure 3: Four models for `birthweight` data, with 95% confidence and prediction intervals. The spectrum from null to saturated includes many other possible models, such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) models (with or without interactions) and generalized additive models (GAMs).
+> Figure 3: Four models for `birthweight` data, with 95% confidence and prediction intervals. The spectrum from null to saturated includes many other possible models, such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) models (with or without interactions) and generalized additive models (GAMs).
 
 ### 1.2.3 Gaussian Deviance vs. GLM Deviance
 
@@ -2732,7 +2732,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> **Lemma 3 (Setting one coefficient to a chosen value raises the residual sum of squares)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [least-squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) in the [full model](#def-nested-lm), and let $v_j$ be the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. If we set the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ to a value $c$ and [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again, the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by the squared change in $\beta_j$, divided by $v_j$:
+> **Lemma 3 (Setting one coefficient to a chosen value raises the residual sum of squares)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [least-squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) in the [full model](#def-nested-lm), and let $v_j$ be the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. If we set the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ to a value $c$ and [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again, the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by the squared change in $\beta_j$, divided by $v_j$:
 >
 > $$\min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}:\, \beta_j = c} \operatorname{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > = \operatorname{RSS}_1 + \frac{(\hat{\beta}_j - c)^2}{v_j}
@@ -2843,7 +2843,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> *Proof*. Here $q = 1$. Let $s^2 \stackrel{\text{def}}{=}\operatorname{RSS}_1 / (n- p_2)$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\hat{\beta}_j$ is $s \sqrt{v_j}$, where $v_j$ is the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. Then:
+> *Proof*. Here $q = 1$. Let $s^2 \stackrel{\text{def}}{=}\operatorname{RSS}_1 / (n- p_2)$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\hat{\beta}_j$ is $s \sqrt{v_j}$, where $v_j$ is the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. Then:
 >
 > $$\begin{aligned}
 > F
@@ -3046,7 +3046,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > *Solution*. No: a large $R^2$ is not sufficient to conclude the model is correct. A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained, but does not guarantee the model is correctly specified. For example:
 >
 > - The true relationship may be nonlinear, and a high $R^2$ can still be achieved with a linear model over a limited range.
-> - Important [confounders](../chapters/causal-inference.llms.md#def-confounder) or interaction terms may be omitted.
+> - Important [confounders](../chapters/causal-inference.llms.md#def-confounder) or [interaction terms](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) may be omitted.
 > - The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) may violate the model assumptions (non-normality, [heteroscedasticity](https://morrison-lab.github.io/pds/variance-covariance.html#def-heterosked), dependence), which would invalidate inference even with high $R^2$.
 
 # References

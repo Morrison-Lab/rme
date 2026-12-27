@@ -447,8 +447,8 @@ d \stackrel{\text{def}}{=}\frac{\sum_{t=2}^{n} {\mathopen{}\left(\hat{\varepsilo
 \tag{3}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-durbin-watson-autocorrelation" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Durbin-Watson statistic and residual autocorrelation)</strong></span> Let <span class="math inline">\(d\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denote</a> the <a href="#/def-durbin-watson-diagnostic">Durbin-Watson statistic</a>, and let <span class="math inline">\(r_1\)</span> denote the <a href="#/def-resid-autocorrelation">lag-1 residual autocorrelation</a>.</p>
-<p>Find an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression">expression</a> for <span class="math inline">\(d\)</span> in terms of <span class="math inline">\(r_1\)</span> and the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Durbin-Watson statistic and residual autocorrelation)</strong></span> Let <span class="math inline">\(d\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="#/def-durbin-watson-diagnostic">Durbin-Watson statistic</a>, and let <span class="math inline">\(r_1\)</span> denote the <a href="#/def-resid-autocorrelation">lag-1 residual autocorrelation</a>.</p>
+<p>Find an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> for <span class="math inline">\(d\)</span> in terms of <span class="math inline">\(r_1\)</span> and the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-durbin-watson-autocorrelation" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The Durbin-Watson statistic is about twice one minus the lag-1 autocorrelation)</strong></span> &nbsp;</p>
@@ -628,7 +628,7 @@ d
 </ol>
 </div>
 </section><section class="slide level2"><div id="exm-independence-diagnostics-simulated" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Simulated example for independence diagnostics)</strong></span> The following simulation generates ordered data with positively autocorrelated errors. This serial <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> creates a setting where <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independence</a> should fail. We generate <a href="#/def-autoregressive-errors">AR(1) errors</a> with <a href="#/def-autoregressive-errors">coefficient</a> 0.7.</p>
+<p><span class="theorem-title"><strong>Example 3 (Simulated example for independence diagnostics)</strong></span> The following simulation generates ordered data with positively autocorrelated errors. This serial <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> creates a setting where <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independence</a> should fail. We generate <a href="#/def-autoregressive-errors">AR(1) errors</a> with <a href="#/def-autoregressive-errors">coefficient</a> 0.7.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
 <span id="cb6-2"><a aria-label="2"></a></span>
@@ -665,7 +665,7 @@ d
 <span id="cb6-33"><a aria-label="33"></a><span class="co">#&gt; Multiple R-squared:  0.426,  Adjusted R-squared:  0.422 </span></span>
 <span id="cb6-34"><a aria-label="34"></a><span class="co">#&gt; F-statistic: 87.7 on 1 and 118 DF,  p-value: 6.36e-16</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><a href="#/fig-independence-resid-order" class="quarto-xref">Figure&nbsp;2</a> plots the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> in <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a> order. They tend to stay on one side of zero for several observations in succession instead of switching sides often:</p>
+<p><a href="#/fig-independence-resid-order" class="quarto-xref">Figure&nbsp;2</a> plots the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> in <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> order. They tend to stay on one side of zero for several observations in succession instead of switching sides often:</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>serial_dep_exm <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">resid =</span> <span class="fu">resid</span>(serial_dep_exm_lm)) <span class="sc">|&gt;</span></span>
 <span id="cb7-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 20:28:48 (UTC)
+Last modified: 2026-12-27: 21:56:24 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1571,7 +1571,7 @@ We can plot `survfit` objects with [`plot()`](https://rdrr.io/r/graphics/plot.de
 
 ### 2.3.1 quantiles of survival curve
 
-We can extract [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) with [`quantile()`](https://rdrr.io/r/stats/quantile.html):
+We can extract [quantiles](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) with [`quantile()`](https://rdrr.io/r/stats/quantile.html):
 
 Show R code
 

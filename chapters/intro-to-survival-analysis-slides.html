@@ -1369,7 +1369,7 @@ Figure&nbsp;10: <a href="#/def-hazard">Hazard functions</a> <span class="math in
 <p>The hazard ratio has no units, because the units of the two hazards cancel. It is a function of <span class="math inline">\(t\)</span>, so it can differ from one time to another.</p>
 </div>
 </section><section class="slide level2"><div id="exm-hazard-ratio-us-sex" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Hazard ratio of death for US males versus females)</strong></span> Let <span class="math inline">\(T\)</span> be age at death, and let the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> be sex. The <code>survexp.us</code> table in the <a href="https://cran.r-project.org/package=survival"><code>survival</code> package</a> gives US death <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rates</a> by age, sex, and calendar year. We use the 2004 rates as the <a href="#/def-hazard">hazards</a> of death for a hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a> that has the 2004 rates at every age. Death rates change from year to year, so people born in the same year do not have exactly these hazards over their lives.</p>
+<p><span class="theorem-title"><strong>Example 15 (Hazard ratio of death for US males versus females)</strong></span> Let <span class="math inline">\(T\)</span> be age at death, and let the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> be sex. The <code>survexp.us</code> table in the <a href="https://cran.r-project.org/package=survival"><code>survival</code> package</a> gives US death <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a> by age, sex, and calendar year. We use the 2004 rates as the <a href="#/def-hazard">hazards</a> of death for a hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> that has the 2004 rates at every age. Death rates change from year to year, so people born in the same year do not have exactly these hazards over their lives.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">load</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"survexp.rda"</span>))</span>
 <span id="cb13-2"><a aria-label="2"></a><span class="co"># the table holds deaths per person-day</span></span>
@@ -1381,7 +1381,7 @@ Figure&nbsp;10: <a href="#/def-hazard">Hazard functions</a> <span class="math in
 <span id="cb13-8"><a aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>At age 22, the hazard of death is 142.1 per 100,000 <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years">person-years</a> for males and 47.0 per 100,000 person-years for females. The <a href="#/def-hazard-ratio">hazard ratio</a> at age 22, comparing males to females, is:</p>
+<p>At age 22, the hazard of death is 142.1 per 100,000 <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-years</a> for males and 47.0 per 100,000 person-years for females. The <a href="#/def-hazard-ratio">hazard ratio</a> at age 22, comparing males to females, is:</p>
 <p><span id="eq-hazard-ratio-us-sex"><span class="math display">\[
 \begin{aligned}
 \text{ϙ}_{{\mathbb{h}}}(22|\text{male} : \text{female})
@@ -1408,7 +1408,7 @@ Figure&nbsp;10: <a href="#/def-hazard">Hazard functions</a> <span class="math in
 <span id="cb14-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-hazard-ratio-us-sex" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hazard-ratio-us-sex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11: <a href="#/def-hazard-ratio">Hazard ratio</a> of death by age, comparing males to females at 2004 US death <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rates</a>. The gray line marks a hazard ratio of 1, where the two <a href="#/def-hazard">hazards</a> are equal.
+Figure&nbsp;11: <a href="#/def-hazard-ratio">Hazard ratio</a> of death by age, comparing males to females at 2004 US death <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a>. The gray line marks a hazard ratio of 1, where the two <a href="#/def-hazard">hazards</a> are equal.
 </figcaption><div aria-describedby="fig-hazard-ratio-us-sex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
