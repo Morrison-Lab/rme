@@ -1,0 +1,15 @@
+::: {#def-breslow-ties}
+#### Breslow's partial likelihood for tied failures
+
+At each distinct failure time $t_i$,
+let $D_i$ be the set of the $d_i$ subjects who fail then,
+and let $S_i$ be the [risk-set score total](#def-ph-risk-set-score).
+**Breslow's partial likelihood** divides by $S_i$ once for every tied subject:
+
+$$
+\Lik^*_{\text{Breslow}}(\vb) \eqdef
+\prodto{i}{K}
+\frac{\prod_{j \in D_i} \red{\hazfactor(\vx_j)}}{\paren{\red{S_i}}^{d_i}}
+$$ {#eq-breslow-ties}
+
+:::

@@ -1,0 +1,13 @@
+::: {#fig-pearson-resid-wcgs-ungrouped}
+
+```{r}
+#| label: pearson-resid-wcgs-ungrouped-plot
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: "Pearson residuals against predicted values on the logit scale. The points form two smooth bands: one falls from about 5.5 to 1.9, and the other falls from about -0.2 to -0.5. No points lie between the bands."
+plot(chd_glm_strat, which = 1)
+```
+
+[Pearson residuals](#def-pearson-residual) against [fitted values](#def-fitted-value) on the [logit scale](#def-logit-fn), for the CHD model with one dot per person
+
+:::
