@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 11:01:12 (UTC)
+Last modified: 2026-12-27: 18:14:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1057,7 +1057,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > plot(
 > >   age1, s1,
 > >   type = "b", lwd = 2,
-> >   xlab = "Age", ylab = "Daily Hazard Rate",
+> >   xlab = "Age (years)", ylab = "Daily Hazard Rate",
 > >   col = cols
 > > )
 > >
@@ -1085,7 +1085,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > plot(
 > >   age1[yrs], s1[yrs],
 > >   type = "l", lwd = 2,
-> >   xlab = "Age", ylab = "Daily Hazard Rate"
+> >   xlab = "Age (years)", ylab = "Daily Hazard Rate"
 > > )
 > > lines(age1[yrs], s2[yrs], col = 2, lwd = 2)
 > > sexes <- c("Males", "Females")
@@ -1108,7 +1108,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > s2 <- c(s1[1], 6 * s1[2], 21 * s1[3], 337.25 * s1[4], s2)
 > > surv <- exp(-cumsum(s2))
 > > age2 <- c(1 / 365.25, 7 / 365.25, 28 / 365.25, 1:110)
-> > plot(age2, surv, type = "l", lwd = 2, xlab = "Age", ylab = "Survival")
+> > plot(age2, surv, type = "l", lwd = 2, xlab = "Age (years)", ylab = "Survival")
 > > ```
 > >
 > > [![A survival curve against age from birth to 110 years. It stays above 0.95 until age 50, is about 0.81 at age 70 and 0.61 at age 80, and nearly reaches 0 at age 105.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-11-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-11-1.png "Figure 13: Survival curve for US females, computed from the 2004 hazard rates at each age.")
