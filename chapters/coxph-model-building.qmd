@@ -474,33 +474,33 @@ print(hodg_zph)
 
 #### `gtype`
 
-```{r}
-ggcoxzph(hodg_zph, var = "gtype")
-```
+@fig-zph-gtype shows the [scaled Schoenfeld residuals](#def-scaled-schoenfeld) for graft type.
+
+{{< include _subfiles/cox-diagnostics/_fig-zph-gtype.qmd >}}
 
 #### `dtype`
 
-```{r}
-ggcoxzph(hodg_zph, var = "dtype")
-```
+@fig-zph-dtype shows the [residuals](#def-scaled-schoenfeld) for disease type.
+
+{{< include _subfiles/cox-diagnostics/_fig-zph-dtype.qmd >}}
 
 #### `score`
 
-```{r}
-ggcoxzph(hodg_zph, var = "score")
-```
+@fig-zph-score shows the residuals for the Karnofsky score.
+
+{{< include _subfiles/cox-diagnostics/_fig-zph-score.qmd >}}
 
 #### `wtime`
 
-```{r}
-ggcoxzph(hodg_zph, var = "wtime")
-```
+@fig-zph-wtime shows the residuals for waiting time.
+
+{{< include _subfiles/cox-diagnostics/_fig-zph-wtime.qmd >}}
 
 #### `gtype:dtype`
 
-```{r}
-ggcoxzph(hodg_zph, var = "gtype:dtype")
-```
+@fig-zph-gtype-dtype shows the residuals for the [interaction](#def-interaction) of graft type and disease type.
+
+{{< include _subfiles/cox-diagnostics/_fig-zph-gtype-dtype.qmd >}}
 
 #### Conclusions
 
@@ -569,25 +569,12 @@ should look like a censored sample from this exponential distribution.
 
 {{< slidebreak >}}
 
-```{r}
-#| fig-cap: "Cumulative Hazard of Cox-Snell Residuals"
-#| label: fig-cox-snell-cuhaz-hodg2
-hodg2 <- hodg2 |>
-  mutate(cs = predict(hodg_cox1, type = "expected"))
+@fig-cox-snell-cuhaz-hodg2 plots the [cumulative hazard](#def-cuhaz) of the [Cox-Snell residuals](#def-CS-resid) of `hodg_cox1`:
 
-surv_csr <- survfit(
-  data = hodg2,
-  formula = Surv(time = cs, event = delta == "dead") ~ 1,
-  type = "fleming-harrington"
-)
+{{< include _subfiles/cox-diagnostics/_fig-cox-snell-cuhaz-hodg2.qmd >}}
 
-autoplot(surv_csr, fun = "cumhaz") +
-  geom_abline(aes(intercept = 0, slope = 1), col = "red") +
-  theme_bw()
-```
-
-The line with slope 1 and intercept 0 fits the curve relatively well, so
-we don't see lack of fit using this procedure.
+In @fig-cox-snell-cuhaz-hodg2, the line with [slope](@mds:def-slope) 1 through the origin fits the curve relatively well,
+so we don't see lack of fit here.
 
 ## Martingale Residuals
 
@@ -678,54 +665,25 @@ Let's use this to examine the `score` and `wtime` variables in the
 
 #### Karnofsky score {.unnumbered}
 
-```{r}
-#| fig-cap: "Martingale Residuals vs. Karnofsky Score"
+@fig-martingale-score plots the [martingale residuals](#def-martingale-residual) of the model without the Karnofsky score
+against that score:
 
-hodg2 <- hodg2 |>
-  mutate(
-    mres = hodg_cox1 |>
-      update(. ~ . - score) |>
-      residuals(type = "martingale")
-  )
+{{< include _subfiles/cox-diagnostics/_fig-martingale-score.qmd >}}
 
-hodg2 |>
-  ggplot(aes(x = score, y = mres)) +
-  geom_point() +
-  geom_smooth(method = "loess", aes(col = "loess")) +
-  geom_smooth(method = "lm", aes(col = "lm")) +
-  theme_classic() +
-  xlab("Karnofsky Score") +
-  ylab("Martingale Residuals") +
-  guides(col = guide_legend(title = ""))
-```
-
-The line is almost straight. It could be some modest transformation of
-the Karnofsky score would help, but it might not make much difference.
+The loess curve in @fig-martingale-score is almost straight.
+Some modest transformation of the Karnofsky score could improve the fit,
+but perhaps not by much.
 
 #### Waiting time {.unnumbered}
 
-```{r}
-#| fig-cap: "Martingale Residuals vs. Waiting Time"
+@fig-martingale-wtime does the same for waiting time:
 
-hodg2$mres <-
-  hodg_cox1 |>
-  update(. ~ . - wtime) |>
-  residuals(type = "martingale")
+{{< include _subfiles/cox-diagnostics/_fig-martingale-wtime.qmd >}}
 
-hodg2 |>
-  ggplot(aes(x = wtime, y = mres)) +
-  geom_point() +
-  geom_smooth(method = "loess", aes(col = "loess")) +
-  geom_smooth(method = "lm", aes(col = "lm")) +
-  theme_classic() +
-  xlab("Waiting Time") +
-  ylab("Martingale Residuals") +
-  guides(col = guide_legend(title = ""))
-```
-
-The line could suggest a step function. To see where the drop is, we can
-look at the largest waiting times and the associated martingale
-residual.
+The loess curve in @fig-martingale-wtime could suggest a step function.
+To see where the drop is,
+we can look at the largest waiting times and the associated
+[martingale residuals](#def-martingale-residual).
 
 The martingale residuals are all negative for `wtime` \>83 and positive
 for the next smallest value.
@@ -837,36 +795,14 @@ hodg_dfb <- residuals(hodg_cox2, type = "dfbeta")
 hodg_preds <- predict(hodg_cox2) # linear predictor
 ```
 
-```{r}
-#| label: fig-martingale-lp
-#| fig-cap: "Martingale Residuals vs. Linear Predictor"
-#| code-fold: true
-data.frame(lp = hodg_preds, martingale = hodg_mart) |>
-  ggplot(aes(x = lp, y = martingale)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  theme_bw() +
-  xlab("Linear Predictor") +
-  ylab("Martingale Residual")
-```
+{{< include _subfiles/cox-diagnostics/_fig-martingale-lp.qmd >}}
 
-The largest three [martingale residuals](#def-martingale-residual) in order are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1, 29, and 18.
+In @fig-martingale-lp, the largest three [martingale residuals](#def-martingale-residual) in order are [observations](@sds:def-observation) 1, 29, and 18.
 
-```{r}
-#| label: fig-deviance-lp
-#| fig-cap: "Deviance Residuals vs. Linear Predictor"
-#| code-fold: true
-data.frame(lp = hodg_preds, deviance = hodg_dev) |>
-  ggplot(aes(x = lp, y = deviance)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  theme_bw() +
-  xlab("Linear Predictor") +
-  ylab("Deviance Residual")
-```
+{{< include _subfiles/cox-diagnostics/_fig-deviance-lp.qmd >}}
 
-The two largest deviance residuals are observations 1 and 29.
-Worth examining.
+The two largest [deviance residuals](#def-deviance-residual) in @fig-deviance-lp are observations 1 and 29.
+They are worth examining.
 
 ### dfbeta
 
@@ -911,74 +847,27 @@ linear regression.
 
 #### Graft type
 
-```{r}
-#| label: fig-dfbeta-gtype
-#| fig-cap: "dfbeta Values by Observation Order for Graft Type"
-#| code-fold: true
-data.frame(obs = seq_len(nrow(hodg_dfb)), dfbeta = hodg_dfb[, 1]) |>
-  ggplot(aes(x = obs, y = dfbeta)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  theme_bw() +
-  xlab("Observation Index") +
-  ylab("dfbeta for Graft Type")
-```
+{{< include _subfiles/cox-diagnostics/_fig-dfbeta-gtype.qmd >}}
 
-The smallest dfbeta for graft type is observation 1.
+The smallest [dfbeta](#def-dfbeta) in @fig-dfbeta-gtype is [observation](@sds:def-observation) 1.
 
 #### Disease type
 
-```{r}
-#| label: fig-dfbeta-dtype
-#| fig-cap: "dfbeta Values by Observation Order for Disease Type"
-#| code-fold: true
-data.frame(obs = seq_len(nrow(hodg_dfb)), dfbeta = hodg_dfb[, 2]) |>
-  ggplot(aes(x = obs, y = dfbeta)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  theme_bw() +
-  xlab("Observation Index") +
-  ylab("dfbeta for Disease Type")
-```
+{{< include _subfiles/cox-diagnostics/_fig-dfbeta-dtype.qmd >}}
 
-The smallest two dfbeta values for disease type are observations 1 and 16.
+The smallest two values in @fig-dfbeta-dtype are [observations](@sds:def-observation) 1 and 16.
 
 #### Karnofsky score
 
-```{r}
-#| label: fig-dfbeta-score
-#| fig-cap: "dfbeta Values by Observation Order for Karnofsky Score"
-#| code-fold: true
-data.frame(obs = seq_len(nrow(hodg_dfb)), dfbeta = hodg_dfb[, 3]) |>
-  ggplot(aes(x = obs, y = dfbeta)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  theme_bw() +
-  xlab("Observation Index") +
-  ylab("dfbeta for Karnofsky Score")
-```
+{{< include _subfiles/cox-diagnostics/_fig-dfbeta-score.qmd >}}
 
-The two highest dfbeta values for score are observations 1 and 18.
+The two highest values in @fig-dfbeta-score are [observations](@sds:def-observation) 1 and 18.
 The next three are observations 17, 29, and 19.
 The smallest value is observation 2.
 
 #### Waiting time (dichotomized)
 
-```{r}
-#| label: fig-dfbeta-wt2
-#| fig-cap: "dfbeta Values by Observation Order for Waiting Time (dichotomized)"
-#| fig-alt: >
-#|   Points of dfbeta against observation index. Observation 15 is near 0.48
-#|   and observation 16 is near 0.20. All others are between -0.21 and 0.09.
-#| code-fold: true
-data.frame(obs = seq_len(nrow(hodg_dfb)), dfbeta = hodg_dfb[, 4]) |>
-  ggplot(aes(x = obs, y = dfbeta)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  theme_bw() +
-  xlab("Observation Index") +
-  ylab("dfbeta for Waiting Time > 80 months")
-```
+{{< include _subfiles/cox-diagnostics/_fig-dfbeta-wt2.qmd >}}
 
 The two large values of dfbeta for dichotomized waiting time are observations 15 and 16.
 They stand out in @fig-dfbeta-wt2.
@@ -986,20 +875,9 @@ This behavior may have to do with the discretization of waiting time.
 
 #### Interaction: graft type and disease type
 
-```{r}
-#| label: fig-dfbeta-interaction
-#| fig-cap: "dfbeta Values by Observation Order for dtype:gtype"
-#| code-fold: true
-data.frame(obs = seq_len(nrow(hodg_dfb)), dfbeta = hodg_dfb[, 5]) |>
-  ggplot(aes(x = obs, y = dfbeta)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  theme_bw() +
-  xlab("Observation Index") +
-  ylab("dfbeta for dtype:gtype")
-```
+{{< include _subfiles/cox-diagnostics/_fig-dfbeta-interaction.qmd >}}
 
-The two largest values are observations 1 and 16.
+The two largest values in @fig-dfbeta-interaction are [observations](@sds:def-observation) 1 and 16.
 The smallest value is observation 35.
 
 
@@ -1116,12 +994,9 @@ hodg_cox2_zph <- cox.zph(hodg_cox2)
 print(hodg_cox2_zph)
 ```
 
-```{r}
-#| label: fig-zph-hodg-cox2
-#| fig-cap: "Scaled Schoenfeld residuals for hodg_cox2"
-#| code-fold: true
-ggcoxzph(hodg_cox2_zph)
-```
+@fig-zph-hodg-cox2 plots the [scaled Schoenfeld residuals](#def-scaled-schoenfeld) behind this table:
+
+{{< include _subfiles/cox-diagnostics/_fig-zph-hodg-cox2.qmd >}}
 
 ### Strategy: stratify by disease type
 
@@ -1151,12 +1026,9 @@ hodg_cox3_zph <- cox.zph(hodg_cox3)
 print(hodg_cox3_zph)
 ```
 
-```{r}
-#| label: fig-zph-hodg-cox3
-#| fig-cap: "Scaled Schoenfeld residuals for stratified model hodg_cox3"
-#| code-fold: true
-ggcoxzph(hodg_cox3_zph)
-```
+@fig-zph-hodg-cox3 plots the [scaled Schoenfeld residuals](#def-scaled-schoenfeld) behind this table:
+
+{{< include _subfiles/cox-diagnostics/_fig-zph-hodg-cox3.qmd >}}
 
 ::: notes
 Stratifying by disease type does not fix the problem.
@@ -1176,41 +1048,16 @@ hodg3_dfb <- residuals(hodg_cox3, type = "dfbeta")
 hodg3_lp  <- predict(hodg_cox3)
 ```
 
-```{r}
-#| label: fig-deviance-hodg3
-#| fig-cap: "Deviance residuals vs. linear predictor, `hodg_cox3`"
-#| code-fold: true
-data.frame(lp = hodg3_lp, deviance = hodg3_dev) |>
-  ggplot(aes(x = lp, y = deviance)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  theme_bw() +
-  xlab("Linear Predictor") +
-  ylab("Deviance Residual")
-```
+@fig-deviance-hodg3 shows the [deviance residuals](#def-deviance-residual), and @fig-dfbeta-hodg3 shows the [dfbeta](#def-dfbeta) values:
 
-```{r}
-#| label: fig-dfbeta-hodg3
-#| fig-cap: "dfbeta values for stratified model hodg_cox3"
-#| code-fold: true
-hodg3_dfb_mat <- as.matrix(hodg3_dfb)
-colnames(hodg3_dfb_mat) <- names(coef(hodg_cox3))
-data.frame(
-  obs = rep(seq_len(nrow(hodg3_dfb_mat)), times = ncol(hodg3_dfb_mat)),
-  coefficient = rep(colnames(hodg3_dfb_mat), each = nrow(hodg3_dfb_mat)),
-  dfbeta = as.vector(hodg3_dfb_mat)
-) |>
-  ggplot(aes(x = obs, y = dfbeta)) +
-  geom_point() +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  facet_wrap(~coefficient, scales = "free_y") +
-  theme_bw() +
-  xlab("Observation Index") +
-  ylab("dfbeta")
-```
+{{< include _subfiles/cox-diagnostics/_fig-deviance-hodg3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_fig-dfbeta-hodg3.qmd >}}
 
 ::: notes
-Comparing these panels with the subjects flagged earlier from the
+Comparing the panels of @fig-dfbeta-hodg3 with the subjects flagged earlier from the
 `hodg_cox2` diagnostics (1, 15, 16, 18, and 29):
 subjects 1 and 18 remain the most influential observations for the
 Karnofsky `score` coefficient, and subject 15 is still the most
@@ -1772,26 +1619,10 @@ summary(bmt_coxph_TF)
 drop1(bmt_coxph_TF, test = "Chisq")
 ```
 
-```{r}
-#| fig-cap: "Martingale residuals for `Donor age`"
-bmt1$mres <-
-  bmt_coxph_TF |>
-  update(. ~ . - `donor age`) |>
-  residuals(type = "martingale")
+{{< include _subfiles/cox-diagnostics/_fig-martingale-donor-age.qmd >}}
 
-bmt1 |>
-  ggplot(aes(x = `donor age`, y = mres)) +
-  geom_point() +
-  geom_smooth(method = "loess", aes(col = "loess")) +
-  geom_smooth(method = "lm", aes(col = "lm")) +
-  theme_classic() +
-  xlab("Donor age") +
-  ylab("Martingale Residuals") +
-  guides(col = guide_legend(title = ""))
-```
-
-A more complex functional form for `donor age` seems warranted; left as
-an exercise for the reader.
+Judging by @fig-martingale-donor-age, a more complex functional form for `donor age` seems warranted.
+Finding one is left as an exercise for the reader.
 
 Now we will add the time-varying covariates:
 
