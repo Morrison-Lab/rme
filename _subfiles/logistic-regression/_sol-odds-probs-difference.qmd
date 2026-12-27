@@ -1,6 +1,8 @@
 :::{#sol-odds-probs-difference}
 #### Gap between an odds of 1 and its probability
 
+@sol-odds-probs gives $\prob = 0.5$ for $\odds = 1$.
+
 $$
 \ba
 \odds - \prob
