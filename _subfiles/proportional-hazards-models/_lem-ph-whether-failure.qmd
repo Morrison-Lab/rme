@@ -27,7 +27,7 @@ $$
 $$
 
 By @lem-ph-single-subj-fail, $\Pr\sb{m \text{ fails} \mid R(t_i)} = q_m(t_i) = O(\Delta t)$,
-so each surviving product is $\prod_{m \in R(t_i),\, m \ne k}(1 - O(\Delta t)) = 1 - O(\Delta t)$,
+so each surviving product is $\prod_{m \ne k}(1 - O(\Delta t)) = 1 - O(\Delta t)$,
 and dropping the $O(\Delta t^2)$ cross-terms (each pair of co-failures has probability $O(\Delta t^2)$)
 leaves the sum of the single-subject pieces.
 Factoring out the shared baseline,

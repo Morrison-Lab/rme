@@ -1,7 +1,7 @@
 :::{#def-complete-pooling}
 #### Complete pooling
 
-Suppose that there are $J$ groups,
+Suppose that there are $\ngroups$ groups,
 that group $j$ has $\nobs_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) $\outvar_{1j}, \ldots, \outvar_{\nobs_j j}$,
 and that all the groups together have $\nobs$.
 **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group's mean
@@ -9,7 +9,7 @@ by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.
 [@wiktionary_complete; @wiktionary_pooling]:
 
 $$
-\emean_j^{\text{complete}} \eqdef \frac{1}{\nobs} \sumto{j}{J} \sumto{i}{\nobs_j} \outvar_{ij}
+\emean_j^{\text{complete}} \eqdef \frac{1}{\nobs} \sumto{j}{\ngroups} \sumto{i}{\nobs_j} \outvar_{ij}
 $$ {#eq-complete-pooling}
 
 :::

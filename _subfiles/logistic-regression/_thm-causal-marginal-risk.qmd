@@ -9,26 +9,26 @@ and [Positivity](causal-inference.qmd#def-positivity):
 $$\pi_a = \E{\teal{\pi(a, Z)}}$$
 
 where the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is over the **marginal** distribution of $Z$
-(not the conditional distribution $f_{Z \mid A}(z \mid a)$).
+(not the [conditional distribution](@pds:def-cond-distribution) $\condp{z}{a}$).
 
 ::: {.proof}
 
 $$
 \ba
 \pi_a
-&= \Pr(Y^a = 1)
+&= \Prf{\Outvar^a = 1}
 && \text{[definition of causal marginal risk]}
 \\
-&= \int_{z \in \rangef{Z}} \Pr(Y^a = 1 \mid Z=z)\, \red{f_Z(z)}\, dz
+&= \int_{z \in \rangef{Z}} \condPr{\Outvar^a = 1}{Z = z}\, \red{\pf{z}}\, dz
 && \text{[law of total probability]}
 \\
-&= \int_{z \in \rangef{Z}} \Pr(Y^a = 1 \mid A=a, Z=z)\, \red{f_Z(z)}\, dz
+&= \int_{z \in \rangef{Z}} \condPr{\Outvar^a = 1}{A = a, Z = z}\, \red{\pf{z}}\, dz
 && \text{[by conditional exchangeability]}
 \\
-&= \int_{z \in \rangef{Z}} \Pr(Y=1 \mid A=a, Z=z)\, \red{f_Z(z)}\, dz
+&= \int_{z \in \rangef{Z}} \condPr{\Outvar = 1}{A = a, Z = z}\, \red{\pf{z}}\, dz
 && \text{[by consistency]}
 \\
-&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{f_Z(z)}\, dz
+&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\pf{z}}\, dz
 && \text{[definition of conditional risk]}
 \\
 &= \E{\teal{\pi(a, Z)}}
@@ -36,10 +36,10 @@ $$
 \ea
 $$
 
-Conditional exchangeability licenses adding the conditioning on $A = a$;
-positivity ($\Pr(A = a \mid Z = z) > 0$ wherever $f_Z(z) > 0$)
-guarantees that conditional risk is defined in every stratum;
-and consistency replaces the [potential outcome](causal-inference.qmd#def-potential-outcomes) $Y^a$ with the observed $Y$.
+[Conditional exchangeability](#def-exchangeability) licenses adding the conditioning on $A = a$. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+[Positivity](#def-positivity) ($\condPr{A = a}{Z = z} > 0$ wherever $\pf{z} > 0$) <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+guarantees that [conditional risk](#def-cond-predicted-risk) is defined in every stratum.
+[Consistency](#def-consistency) replaces the [potential outcome](#def-potential-outcomes) $\Outvar^a$ with the observed $\Outvar$. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
 
 :::
 

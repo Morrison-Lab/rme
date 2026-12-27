@@ -247,6 +247,10 @@ the [maximizer of each point mass](#lem-ph-breslow-mle), and the [assembly that 
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-breslow-profile-lik.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-breslow-profile-lik.qmd >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-ph-breslow-mle.qmd >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-breslow-closes-loop.qmd >}}
