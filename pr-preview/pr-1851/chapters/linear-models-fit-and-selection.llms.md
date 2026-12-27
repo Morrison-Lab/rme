@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:09:18 (UTC)
+Last modified: 2026-12-27: 20:41:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1136,35 +1136,48 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > A plausible DAG ([Figure 7](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
-> Show R code
->
-> ``` downlit
-> dag_heat_deaths <- ggdag::dagify(
->   D ~ T + B + F + P,
->   B ~ T,
->   F ~ T,
->   P ~ F,
->   exposure = "T",
->   outcome = "D",
->   labels = c(
->     T = "High temperatures",
->     D = "Deaths",
->     B = "Blackouts",
->     F = "Forest fires",
->     P = "Air pollution"
->   )
-> )
->
-> dag_heat_deaths |>
->   ggdag::ggdag(use_labels = "label") +
->   ggdag::theme_dag()
-> ```
->
 > > **NOTE:**
 > >
-> > [![DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths.](linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png)](linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png "Figure 7: DAG for the high temperatures and mortality example.")
+> > Show R code
 > >
-> > Figure 7: DAG for the high temperatures and mortality example.
+> > ``` downlit
+> > node_x <- c(T = 1, D = 1, B = 0, F = 2, P = 2.4)
+> > node_y <- c(T = 3, D = 0, B = 1.5, F = 2, P = 1)
+> > node_positions <- list(x = node_x, y = node_y)
+> >
+> > dag_heat_deaths <- ggdag::dagify(
+> >   D ~ T + B + F + P,
+> >   B ~ T,
+> >   F ~ T,
+> >   P ~ F,
+> >   exposure = "T",
+> >   outcome = "D",
+> >   labels = c(
+> >     T = "High temperatures",
+> >     D = "Deaths",
+> >     B = "Blackouts",
+> >     F = "Forest fires",
+> >     P = "Air pollution"
+> >   ),
+> >   coords = node_positions
+> > )
+> >
+> > dag_heat_deaths |>
+> >   ggdag::tidy_dagitty() |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+> >   ggdag::geom_dag_edges() +
+> >   ggdag::geom_dag_label(
+> >     ggplot2::aes(label = label),
+> >     colour = "black", fill = "white", size = 4.5
+> >   ) +
+> >   ggplot2::xlim(-0.6, 3) +
+> >   ggdag::theme_dag()
+> > ```
+> >
+> > [![Causal diagram with five variables. High temperatures, at the top, has arrows to deaths, blackouts, and forest fires. Forest fires has arrows to air pollution and deaths. Blackouts and air pollution each have an arrow to deaths, at the bottom.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-30-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-30-1.png "Figure 7: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects.")
+> >
+> > Figure 7: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects.
 >
 > If our [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is the total effect of high temperatures on deaths, then blackouts, forest fires, and air pollution are mediators on downstream pathways. Adjusting for them would remove part of the effect we are trying to estimate.
 >
@@ -1174,34 +1187,47 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > **Example 11 (salmonellosis and weather)** For daily salmonellosis counts, a plausible DAG ([Figure 8](#fig-dag-salmonellosis-weather)) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
-> Show R code
->
-> ``` downlit
-> dag_salmonellosis_weather <- ggdag::dagify(
->   S ~ T + R + C,
->   H ~ T + R,
->   T ~ Se,
->   R ~ Se,
->   labels = c(
->     S = "Salmonellosis",
->     T = "Temperature",
->     R = "Rainfall",
->     H = "Humidity",
->     C = "Test change",
->     Se = "Season"
->   )
-> )
->
-> dag_salmonellosis_weather |>
->   ggdag::ggdag(use_labels = "label") +
->   ggdag::theme_dag()
-> ```
->
 > > **NOTE:**
 > >
-> > [![DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis.](linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png)](linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png "Figure 8: DAG for the salmonellosis and weather example.")
+> > Show R code
 > >
-> > Figure 8: DAG for the salmonellosis and weather example.
+> > ``` downlit
+> > node_x <- c(Se = 1.5, C = 0, T = 1, R = 2, S = 0.8, H = 2.2)
+> > node_y <- c(Se = 3, C = 1.5, T = 1.5, R = 1.5, S = 0, H = 0)
+> > node_positions <- list(x = node_x, y = node_y)
+> >
+> > dag_salmonellosis_weather <- ggdag::dagify(
+> >   S ~ T + R + C,
+> >   H ~ T + R,
+> >   T ~ Se,
+> >   R ~ Se,
+> >   labels = c(
+> >     S = "Salmonellosis",
+> >     T = "Temperature",
+> >     R = "Rainfall",
+> >     H = "Humidity",
+> >     C = "Test change",
+> >     Se = "Season"
+> >   ),
+> >   coords = node_positions
+> > )
+> >
+> > dag_salmonellosis_weather |>
+> >   ggdag::tidy_dagitty() |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+> >   ggdag::geom_dag_edges() +
+> >   ggdag::geom_dag_label(
+> >     ggplot2::aes(label = label),
+> >     colour = "black", fill = "white", size = 4.5
+> >   ) +
+> >   ggplot2::xlim(-0.6, 3) +
+> >   ggdag::theme_dag()
+> > ```
+> >
+> > [![Causal diagram with six variables. Season, at the top, has arrows to temperature and rainfall. Temperature and rainfall each have an arrow to salmonellosis and an arrow to humidity. Test change has one arrow, to salmonellosis. No arrow joins humidity and salmonellosis.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-31-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-31-1.png "Figure 8: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects.")
+> >
+> > Figure 8: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects.
 >
 > The same DAG can include a “change in test” indicator when surveillance switched to a more sensitive diagnostic test. That variable can improve predictive accuracy and face validity, but omitting it does not invalidate causal interpretation for temperature and rainfall effects if it is not on their causal paths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
@@ -1625,7 +1651,7 @@ cv_results |>
   geom_boxplot()
 ```
 
-[![](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-36-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-36-1.png)
+[![](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-38-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-38-1.png)
 
 ------------------------------------------------------------------------
 
@@ -1845,7 +1871,7 @@ cvfit <- cv.glmnet(x, y)
 plot(cvfit)
 ```
 
-[![](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-42-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-42-1.png)
+[![](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-44-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-44-1.png)
 
 ------------------------------------------------------------------------
 
