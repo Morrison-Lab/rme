@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 15:21:34 (UTC)
+Last modified: 2026-12-27: 21:22:00 (UTC)
 
 The syllabus is on the [Epi 204 course site](https://morrison-lab.github.io/epi204/chapters/syllabus.html).
 
