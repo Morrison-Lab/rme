@@ -189,7 +189,7 @@ $$
 -   $\hat y_i$ estimates the [conditional mean](@pds:def-cond-expectation) of $y_i$ given the
     covariate values $\vx_i$.
     This together with the [prediction
-    error](@pds:def-prediction-error) says that we are predicting the distribution of values of $y$.
+    error](@pds:def-prediction-error) says that we are predicting the distribution of values of $\outvar$.
 
 ### Review: Residuals in Linear Regression
 
