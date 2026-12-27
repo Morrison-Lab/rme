@@ -94,7 +94,7 @@ $$
 \\ &= \b_A
 \\ &\quad \text{(differentiate each term)}
 \ea
-$$
+$$ {#eq-lm-rescaled-age-slope-value}
 
 Since shifting $A$ by a constant does not change the slope,
 $\g_{A^*} = \b_A$:
