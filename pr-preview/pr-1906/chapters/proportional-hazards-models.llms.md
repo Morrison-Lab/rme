@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:19:05 (UTC)
+Last modified: 2026-12-27: 19:24:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -675,10 +675,11 @@ Alternatively, we could define $\beta_0(t) \stackrel{\text{def}}{=}{\operatornam
 $$\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0(t) + \beta_1x_1+\cdots+\beta_px_p
 \tag{26}$$
 
-For two different individuals with covariate patterns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2$, the ratio of the hazard functions (a.k.a. **hazard ratio**, a.k.a. **relative hazard**) is:
+For two different individuals with [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2$, the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is:
 
 $$\begin{aligned}
-\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}
+\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)
+&=\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} && \text{(definition of the hazard ratio)} \\
 &=\frac{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} && \text{(hazard decomposition)} \\
 &=\frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} && \text{(cancel } {\mathbb{h}}_0(t)\text{)}
 \end{aligned}

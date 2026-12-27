@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:19:05 (UTC)
+Last modified: 2026-12-27: 19:24:45 (UTC)
 
 # 1 Introduction
 
@@ -1486,7 +1486,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > >   theme_bw()
 > > ```
 > >
-> > [![](Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png "Figure 13: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
+> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png "Figure 13: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
 > >
 > > Figure 13: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
 

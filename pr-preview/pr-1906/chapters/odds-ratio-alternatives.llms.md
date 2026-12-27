@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:19:05 (UTC)
+Last modified: 2026-12-27: 19:24:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1375,7 +1375,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 >
 > ##### Visualize the bootstrap distribution
 >
-> We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) to assess the sampling distribution of our estimate:
+> We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) to assess the [sampling distribution](https://morrison-lab.github.io/sds/estimation.html#def-sampling-distribution) of our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ([Figure 1](#fig-bootstrap-dist)):
 >
 > > **NOTE:**
 > >
@@ -1417,7 +1417,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 > >   theme_minimal()
 > > ```
 > >
-> > [![](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png "Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.")
+> > [![Histogram of 300 bootstrap estimates of the marginal risk difference, from about 0.03 to 0.08, with most between 0.045 and 0.07. A dashed red line marks the point estimate, about 0.056. Dotted green lines mark the 95% confidence limits, about 0.037 and 0.073.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-5-1.png "Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.")
 > >
 > > Figure 1: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.
 >
