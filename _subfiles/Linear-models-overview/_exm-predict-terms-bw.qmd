@@ -4,7 +4,7 @@
 <!-- no-figure: this example checks that three numbers add up to a fourth, and the output shows all four -->
 
 In R, `predict()` with `type = "terms"` returns the [centered terms](#def-centered-term).
-It stores the mean [outcome](Intro-to-GLMs.qmd#def-outcome) in an attribute named `constant`:
+It stores the mean [outcome](#def-outcome) in an attribute named `constant`:
 
 ```{r}
 #| label: predict-terms-bw
@@ -16,7 +16,7 @@ boy_terms
 mean(bw$weight)
 ```
 
-Adding the terms to the constant gives the [predicted value](Linear-models-overview.qmd#def-predicted-value):
+Adding the terms to the constant gives the [predicted value](#def-predicted-value):
 
 ```{r}
 #| label: predict-terms-bw-sum
