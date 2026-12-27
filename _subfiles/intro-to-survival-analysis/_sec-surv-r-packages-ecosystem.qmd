@@ -15,7 +15,7 @@ allowing full customization using familiar ggplot2 syntax
   - Add [confidence intervals](@sds:def-confidence-interval) with `add_confidence_interval()`
   - Add risk tables with `add_risktable()`
   - Add quantile annotations with `add_quantile()`
-  - Support for [competing risks](#def-competing-risks) with `ggcuminc()`
+  - Support for [competing risks](#def-competing-risks) with `ggcuminc()` <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 - Produces publication-ready legends without showing raw variable names
 - All plot elements are native ggplot2 layers,
 making customization straightforward
@@ -26,8 +26,8 @@ making customization straightforward
 **[`survminer`](https://cran.r-project.org/web/packages/survminer/index.html)** is another popular visualization package for survival analysis.
 
 - Creates ggplot2-based survival plots using `ggsurvplot()`
-- Provides functions for visualizing [Cox model](#def-ph-model) results
-- Includes tools for testing [proportional hazards](#def-pha) assumptions
+- Provides functions for visualizing [Cox model](#def-ph-model) results <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+- Includes tools for testing [proportional hazards](#def-pha) assumptions <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 - Offers built-in themes and color palettes for publication-quality plots
 - Can display risk tables, cumulative events, and censoring counts
 
