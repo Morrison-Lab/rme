@@ -11,4 +11,4 @@
 The WCGS exposed-subgroup predictive margin from @exm-subgroup-pm
 is therefore consistent for the observed marginal risk $\pi(1)$
 by @thm-subgroup-pm.
-The agreement between the two in @exm-subgroup-pm is no coincidence.
+So the agreement in @exm-subgroup-pm between that margin and the observed marginal risk is no coincidence.

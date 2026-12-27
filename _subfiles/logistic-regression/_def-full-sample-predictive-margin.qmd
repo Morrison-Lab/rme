@@ -10,6 +10,5 @@ $$
 \Est{\text{PM}}(a) \eqdef \frac{1}{\nobs}\sumin \eprob_{a,i}
 $$ {#eq-full-sample-predictive-margin}
 
-It equals the [g-computation](#def-g-computation) [estimate](@sds:def-estimate) $\eprob_a$,
-which is the same average.
+This average is also the [g-computation](#def-g-computation) [estimate](@sds:def-estimate) $\eprob_a$.
 :::

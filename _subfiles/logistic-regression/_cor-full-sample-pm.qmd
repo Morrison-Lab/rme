@@ -2,15 +2,18 @@
 
 #### Full-sample predictive margin estimates the causal marginal risk
 
-The [full-sample predictive margin](#def-full-sample-predictive-margin) is consistent
-for the causal marginal risk $\pi_a$ (@def-causal-marginal-risk):
+The [full-sample predictive margin](#def-full-sample-predictive-margin) is [consistent](@sds:def-consistent)
+for the [causal marginal risk](#def-causal-marginal-risk) $\prob_a$,
+under the conditions of @thm-g-computation-consistency:
 
-$$\widehat{\text{PM}}(a) = \hat\pi_a \overset{p}{\to} \pi_a$$
+$$
+\Est{\text{PM}}(a) \inprob \prob_a
+$$ {#eq-full-sample-pm-consistent}
 
 ::: {.proof}
-The full-sample predictive margin $\frac{1}{n}\sumin \hat\pi_{a,i}$
-is, term for term, the g-computation [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat\pi_a$ of @def-g-computation,
-so its consistency for $\pi_a$ is exactly @thm-g-computation-consistency.
+The [full-sample predictive margin](#def-full-sample-predictive-margin) $\frac{1}{\nobs}\sumin \eprob_{a,i}$
+is, term for term, the [g-computation](#def-g-computation) [estimator](@sds:def-estimator) $\eprob_a$.
+So its [consistency](@sds:def-consistent) for $\prob_a$ is exactly @thm-g-computation-consistency.
 :::
 
 :::

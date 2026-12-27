@@ -2,55 +2,70 @@
 
 #### Exposed-subgroup predictive margin estimates the observed marginal risk
 
-With the data $(Y_i, A_i, Z_i)$, $i = 1, \dots, n$, drawn [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid) from the population,
-under correct model specification,
-and with the predictor vectors uniformly bounded
-($\|x_{a,i}\| \le B < \infty$, as in @thm-g-computation-consistency),
-the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) is consistent
-for the observed marginal risk $\pi(a)$ (@def-observed-marginal-risk):
+Suppose:
 
-$$\hat\pi_a(a) \overset{p}{\to} \pi(a)$$
+- the [data](@sds:def-data-set) $(\Outvar_i, \Trtvar_i, Z_i)$, $i = 1, \dots, \nobs$,
+  are drawn [i.i.d.](@pds:def-iid) from the [population](@sds:def-population),
+- the outcome regression is correctly specified,
+- and, as in @thm-g-computation-consistency,
+  the norm of every [predictor](#def-predictors) [vector](@lads:def-column-vector) is at most some constant $B$:
+  $\norm{\predvar_{a,i}} \le B$ for every $i$.
+
+Then the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) is [consistent](@sds:def-consistent)
+for the [observed marginal risk](#def-observed-marginal-risk) $\prob\paren{a}$:
+
+$$
+\eprob_a(a) \inprob \prob\paren{a}
+$$ {#eq-subgroup-pm-consistent}
 
 ::: {.proof}
 
-Split the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) into the average of the **true** conditional risks
+Split the [estimator](@sds:def-estimator) into the average of the **true** conditional risks
 over the exposed subgroup plus an estimation-error term:
 
 $$
 \ba
-\hat\pi_a(a)
-&= \frac{1}{n_a} \sum_{i : A_i = a} \hat\pi(a, z_i)
-&& \text{[definition of the estimator]}
+\eprob_a(a)
+&= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \eprobf{a, z_i}
+&& \text{[definition]}
 \\
-&= \frac{1}{n_a} \sum_{i : A_i = a} \teal{\pi(a, z_i)}
-+ \frac{1}{n_a} \sum_{i : A_i = a} \paren{\hat\pi(a, z_i) - \teal{\pi(a, z_i)}}
-&& \text{[add and subtract the true risks]}
+&= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\prob\paren{a, z_i}}
++ \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\prob\paren{a, z_i}}}
+&& \text{[split each fitted risk]}
 \ea
-$$
+$$ {#eq-subgroup-pm-split}
 
 The estimation-error term converges to zero in probability
 by the same bounded-predictor Lipschitz bound as in @thm-g-computation-consistency:
-$\frac{1}{n_a}\sum_{i : A_i = a}\abs{\hat\pi(a, z_i) - \teal{\pi(a, z_i)}}
-\le \tfrac{B}{4}\,\|\hat\beta - \beta^*\| \overset{p}{\to} 0$.
-The observations with $A_i = a$ are an i.i.d. sample
-from the conditional distribution $f_{Z \mid A}(z \mid a)$,
-so the weak law of large numbers gives
 
 $$
-\frac{1}{n_a} \sum_{i : A_i = a} \teal{\pi(a, z_i)}
-\overset{p}{\to} \E{\teal{\pi(a, Z)} \mid A = a}.
-\qquad \text{[weak law of large numbers]}
-$$
+\ba
+\frac{1}{\groupsize{a}}\sum_{i : \Trtvar_i = a}\abs{\eprobf{a, z_i} - \teal{\prob\paren{a, z_i}}}
+&\le \tfrac{B}{4}\,\norm{\eb - \b^*}
+&& \text{[Lipschitz bound]}
+\\
+&\inprob 0
+&& \text{[consistency of } \eb \text{]}
+\ea
+$$ {#eq-subgroup-pm-error}
 
-Finally, @thm-observed-marginal-risk identifies this [conditional expectation](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation)
-with the [observed marginal risk](#def-observed-marginal-risk):
+The [observations](@sds:def-observation) with $\Trtvar_i = a$ are a random [sample](@sds:def-sample)
+from the [conditional distribution](@pds:def-cond-distribution) of $Z$ in the exposed subgroup.
+So the weak law of large numbers gives:
 
 $$
-\E{\teal{\pi(a, Z)} \mid A = a} = \pi(a).
-\qquad \text{[observed marginal risk theorem]}
-$$
+\frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\prob\paren{a, z_i}}
+\inprob \condE{\teal{\prob\paren{a, Z}}}{\Trtvar = a}
+$$ {#eq-subgroup-pm-wlln}
 
-Combining the three steps, $\hat\pi_a(a) \overset{p}{\to} \pi(a)$.
+Finally, @thm-observed-marginal-risk identifies this [conditional expectation](@pds:def-cond-expectation)
+with the observed marginal risk:
+
+$$
+\condE{\teal{\prob\paren{a, Z}}}{\Trtvar = a} = \prob\paren{a}
+$$ {#eq-subgroup-pm-identify}
+
+Combining the three steps gives @eq-subgroup-pm-consistent.
 
 :::
 
