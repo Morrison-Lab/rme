@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 14:46:59 (UTC)
+Last modified: 2026-12-27: 21:00:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -155,7 +155,7 @@ Each criterion has two components:
 
 - The fit term ($-2\ell(\hat{\theta})$): measures lack of fit — lower is better. A model with more parameters will always achieve a higher (or equal) log-likelihood on the observed data.
 
-- The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)): penalizes model complexity to guard against [overfitting](../chapters/predictor-selection.llms.md#def-overfitting).
+- The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)): penalizes model complexity to guard against [overfitting](#def-overfitting).
 
 Together, they balance **goodness of fit** against **parsimony**.
 
@@ -353,7 +353,7 @@ The term “full model” has a second use: in model selection, it often means t
 
 ------------------------------------------------------------------------
 
-[Figure 1](#fig-max-vs-intxn-fits) compares the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1 (a)](#fig-max-vs-intxn-fits-intxn)) with the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) ([Figure 1 (b)](#fig-max-vs-intxn-fits-max)) for the `birthweight` data.
+[Figure 1](#fig-max-vs-intxn-fits) compares the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1 (a)](#fig-max-vs-intxn-fits-intxn)) with the [saturated model](#def-saturated-model) ([Figure 1 (b)](#fig-max-vs-intxn-fits-max)) for the `birthweight` data.
 
 > **NOTE:**
 >
@@ -377,7 +377,7 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > \(b\) Saturated model
 >
-> Figure 1: [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) and [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with confidence and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval)
+> Figure 1: [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) and [saturated model](#def-saturated-model) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with confidence and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval)
 
 ------------------------------------------------------------------------
 
@@ -504,7 +504,7 @@ lm0 |>
 
 ------------------------------------------------------------------------
 
-[Figure 2](#fig-null-model) compares the [null model](../chapters/linear-models-fit-and-selection.llms.md#def-null-model) ([Figure 2 (a)](#fig-fit-null-only)) with the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 2 (b)](#fig-fit-intxn-null-compare)).
+[Figure 2](#fig-null-model) compares the [null model](#def-null-model) ([Figure 2 (a)](#fig-fit-null-only)) with the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 2 (b)](#fig-fit-intxn-null-compare)).
 
 > **NOTE:**
 >
@@ -528,7 +528,7 @@ lm0 |>
 >
 > \(b\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
-> Figure 2: [Null model](../chapters/linear-models-fit-and-selection.llms.md#def-null-model) and [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% confidence and prediction intervals.
+> Figure 2: [Null model](#def-null-model) and [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% confidence and prediction intervals.
 
 ------------------------------------------------------------------------
 
@@ -566,7 +566,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 
 ------------------------------------------------------------------------
 
-[Figure 3](#fig-four-panel-bw-fits) shows four models for the `birthweight` data: the [null model](../chapters/linear-models-fit-and-selection.llms.md#def-null-model) ([Figure 3 (a)](#fig-fit-null)), the no-[interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 3 (b)](#fig-fit-nointxn)), the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 3 (c)](#fig-fit-intxn)), and the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) ([Figure 3 (d)](#fig-fit-max)).
+[Figure 3](#fig-four-panel-bw-fits) shows four models for the `birthweight` data: the [null model](#def-null-model) ([Figure 3 (a)](#fig-fit-null)), the no-[interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 3 (b)](#fig-fit-nointxn)), the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 3 (c)](#fig-fit-intxn)), and the [saturated model](#def-saturated-model) ([Figure 3 (d)](#fig-fit-max)).
 
 > **NOTE:**
 >
@@ -610,7 +610,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 >
 > \(d\) Saturated model
 >
-> Figure 3: Four models for `birthweight` data, with 95% confidence and prediction intervals. The spectrum from null to saturated includes many other possible models, such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) models (with or without interactions) and generalized additive models (GAMs).
+> Figure 3: Four models for `birthweight` data, with 95% confidence and prediction intervals. The spectrum from null to saturated includes many other possible models, such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) models (with or without interactions) and generalized additive models (GAMs).
 
 ### 1.2.3 Gaussian Deviance vs. GLM Deviance
 
@@ -1122,7 +1122,7 @@ If we have a lot of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictor
 
 There are a few possible metrics to consider for choosing a “best” model.
 
-### 2.0.1 DAGs for variable selection
+## 2.1 DAGs for variable selection
 
 For explanatory models, variable inclusion should not rely on automated algorithms alone. Directed acyclic graphs (DAGs) can help us encode substantive assumptions about which variables are [confounders](../chapters/causal-inference.llms.md#def-confounder), [mediators](../chapters/causal-inference.llms.md#def-mediator), or [colliders](../chapters/causal-inference.llms.md#def-collider).
 
@@ -1136,35 +1136,48 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > A plausible DAG ([Figure 7](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
-> Show R code
->
-> ``` downlit
-> dag_heat_deaths <- ggdag::dagify(
->   D ~ T + B + F + P,
->   B ~ T,
->   F ~ T,
->   P ~ F,
->   exposure = "T",
->   outcome = "D",
->   labels = c(
->     T = "High temperatures",
->     D = "Deaths",
->     B = "Blackouts",
->     F = "Forest fires",
->     P = "Air pollution"
->   )
-> )
->
-> dag_heat_deaths |>
->   ggdag::ggdag(use_labels = "label") +
->   ggdag::theme_dag()
-> ```
->
 > > **NOTE:**
 > >
-> > [![DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths.](linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png)](linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png "Figure 7: DAG for the high temperatures and mortality example.")
+> > Show R code
 > >
-> > Figure 7: DAG for the high temperatures and mortality example.
+> > ``` downlit
+> > node_x <- c(T = 1, D = 1, B = 0, F = 2, P = 2.4)
+> > node_y <- c(T = 3, D = 0, B = 1.5, F = 2, P = 1)
+> > node_positions <- list(x = node_x, y = node_y)
+> >
+> > dag_heat_deaths <- ggdag::dagify(
+> >   D ~ T + B + F + P,
+> >   B ~ T,
+> >   F ~ T,
+> >   P ~ F,
+> >   exposure = "T",
+> >   outcome = "D",
+> >   labels = c(
+> >     T = "High temperatures",
+> >     D = "Deaths",
+> >     B = "Blackouts",
+> >     F = "Forest fires",
+> >     P = "Air pollution"
+> >   ),
+> >   coords = node_positions
+> > )
+> >
+> > dag_heat_deaths |>
+> >   ggdag::tidy_dagitty() |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+> >   ggdag::geom_dag_edges() +
+> >   ggdag::geom_dag_label(
+> >     ggplot2::aes(label = label),
+> >     colour = "black", fill = "white", size = 4.5
+> >   ) +
+> >   ggplot2::xlim(-0.6, 3) +
+> >   ggdag::theme_dag()
+> > ```
+> >
+> > [![Causal diagram with five variables. High temperatures, at the top, has arrows to deaths, blackouts, and forest fires. Forest fires has arrows to air pollution and deaths. Blackouts and air pollution each have an arrow to deaths, at the bottom.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-30-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-30-1.png "Figure 7: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects.")
+> >
+> > Figure 7: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects.
 >
 > If our [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is the total effect of high temperatures on deaths, then blackouts, forest fires, and air pollution are mediators on downstream pathways. Adjusting for them would remove part of the effect we are trying to estimate.
 >
@@ -1174,34 +1187,47 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > **Example 11 (salmonellosis and weather)** For daily salmonellosis counts, a plausible DAG ([Figure 8](#fig-dag-salmonellosis-weather)) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
-> Show R code
->
-> ``` downlit
-> dag_salmonellosis_weather <- ggdag::dagify(
->   S ~ T + R + C,
->   H ~ T + R,
->   T ~ Se,
->   R ~ Se,
->   labels = c(
->     S = "Salmonellosis",
->     T = "Temperature",
->     R = "Rainfall",
->     H = "Humidity",
->     C = "Test change",
->     Se = "Season"
->   )
-> )
->
-> dag_salmonellosis_weather |>
->   ggdag::ggdag(use_labels = "label") +
->   ggdag::theme_dag()
-> ```
->
 > > **NOTE:**
 > >
-> > [![DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis.](linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png)](linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png "Figure 8: DAG for the salmonellosis and weather example.")
+> > Show R code
 > >
-> > Figure 8: DAG for the salmonellosis and weather example.
+> > ``` downlit
+> > node_x <- c(Se = 1.5, C = 0, T = 1, R = 2, S = 0.8, H = 2.2)
+> > node_y <- c(Se = 3, C = 1.5, T = 1.5, R = 1.5, S = 0, H = 0)
+> > node_positions <- list(x = node_x, y = node_y)
+> >
+> > dag_salmonellosis_weather <- ggdag::dagify(
+> >   S ~ T + R + C,
+> >   H ~ T + R,
+> >   T ~ Se,
+> >   R ~ Se,
+> >   labels = c(
+> >     S = "Salmonellosis",
+> >     T = "Temperature",
+> >     R = "Rainfall",
+> >     H = "Humidity",
+> >     C = "Test change",
+> >     Se = "Season"
+> >   ),
+> >   coords = node_positions
+> > )
+> >
+> > dag_salmonellosis_weather |>
+> >   ggdag::tidy_dagitty() |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+> >   ggdag::geom_dag_edges() +
+> >   ggdag::geom_dag_label(
+> >     ggplot2::aes(label = label),
+> >     colour = "black", fill = "white", size = 4.5
+> >   ) +
+> >   ggplot2::xlim(-0.6, 3) +
+> >   ggdag::theme_dag()
+> > ```
+> >
+> > [![Causal diagram with six variables. Season, at the top, has arrows to temperature and rainfall. Temperature and rainfall each have an arrow to salmonellosis and an arrow to humidity. Test change has one arrow, to salmonellosis. No arrow joins humidity and salmonellosis.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-31-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-31-1.png "Figure 8: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects.")
+> >
+> > Figure 8: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects.
 >
 > The same DAG can include a “change in test” indicator when surveillance switched to a more sensitive diagnostic test. That variable can improve predictive accuracy and face validity, but omitting it does not invalidate causal interpretation for temperature and rainfall effects if it is not on their causal paths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
@@ -1209,7 +1235,7 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 >
 > Finally, DAG-informed variable definitions matter. In one intensive-care example, a “nutrition score” looked highly predictive of mortality until investigators clarified that people near death were often coded as zero because no assessment was completed. So the recorded variable combined nutrition with prognosis, and naive selection would overstate its scientific meaning [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 
-### 2.0.2 Mean squared error
+## 2.2 Mean squared error
 
 We might want to minimize the **[population mean squared error (pMSE)](https://morrison-lab.github.io/sds/estimation.html#def-mse)**, ${\mathbb{E}\mathopen{}\left[(y-\hat y)^2\right]\mathclose{}}$, for new observations that weren’t in our data set when we fit the model.
 
@@ -1236,7 +1262,7 @@ $$\operatorname{sRMSE}= \sqrt{
 \sum_{i \in \text{test set}} (\hat e_{i,\text{test}})^2
 }$$
 
-## 2.1 Train/validation/test splits
+## 2.3 Train/validation/test splits
 
 In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[15, pp. 198–201\]](#ref-james2021islr2e).
 
@@ -1574,7 +1600,7 @@ Keeping the test set untouched during model building helps avoid optimistic bias
 
 ------------------------------------------------------------------------
 
-## 2.2 Cross-validation
+## 2.4 Cross-validation
 
 Rather than one arbitrary split, $k$-fold cross-validation repeatedly partitions the data into training and test folds. For each split we compute [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), then summarize errors across folds and replications. The preferred model has lower prediction error, with simpler models favored when errors are similar.
 
@@ -1625,11 +1651,11 @@ cv_results |>
   geom_boxplot()
 ```
 
-[![](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-36-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-36-1.png)
+[![](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-38-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-38-1.png)
 
 ------------------------------------------------------------------------
 
-### 2.2.1 comparing metrics
+### 2.4.1 comparing metrics
 
 Show R code
 
@@ -1663,7 +1689,9 @@ anova(full_model, reduced_model)
 
 ------------------------------------------------------------------------
 
-## 2.3 Best subset selection
+## 2.5 Automated selection
+
+### 2.5.1 Best subset selection
 
 When the number of candidate [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) is modest, we can use **best subset selection**. For each model size $k = 0, 1, \ldots, p$, we fit all $\binom{p}{k}$ models and keep the best model of size $k$ (e.g., by lowest RSS in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)).
 
@@ -1692,7 +1720,7 @@ hers_best_subset$metrics |>
 
 ------------------------------------------------------------------------
 
-## 2.4 Stepwise regression
+### 2.5.2 Stepwise regression
 
 [Stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) methods are another common approach. Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.
 
@@ -1761,7 +1789,7 @@ olsrr::ols_step_both_aic(full_model)
 
 ------------------------------------------------------------------------
 
-## 2.5 Lasso
+### 2.5.3 Lasso
 
 [Lasso](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) is a penalized regression method that shrinks coefficient estimates toward zero. It adds an $L_1$ penalty term to the objective function, creating a trade-off between model fit and parsimony. The intercept is not penalized.
 
@@ -1843,7 +1871,7 @@ cvfit <- cv.glmnet(x, y)
 plot(cvfit)
 ```
 
-[![](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-42-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-42-1.png)
+[![](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-44-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-44-1.png)
 
 ------------------------------------------------------------------------
 
@@ -1861,7 +1889,9 @@ coef(cvfit, s = "lambda.1se")
 
 ------------------------------------------------------------------------
 
-### 2.5.1 Likelihood ratio test for nested models
+## 2.6 Comparing nested models
+
+### 2.6.1 Likelihood ratio test for nested models
 
 For a general MLE-focused discussion of likelihood-ratio tests, see [Likelihood ratio tests for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
 
@@ -1958,7 +1988,7 @@ lmtest::lrtest(bw_lm2, bw_lm1)
 
 ------------------------------------------------------------------------
 
-### 2.5.2 Partial F-test for nested linear models
+### 2.6.2 Partial F-test for nested linear models
 
 See Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[7, Sec. 6.3\]](#ref-dobson4e) for further discussion.
 
@@ -2696,13 +2726,13 @@ The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot
 
 The LRT statistic $\lambda$ and $q \cdot F$ are close in value, illustrating the asymptotic equivalence [Equation 42](#eq-F-LRT-approx).
 
-### 2.5.3 F-tests and t-tests
+### 2.6.3 F-tests and t-tests
 
 A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) checks one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The [partial F-test](#sec-partial-F-test) checks $q$ coefficients at once. When $q = 1$, they agree.
 
 > **NOTE:**
 >
-> **Lemma 3 (Setting one coefficient to a chosen value raises the residual sum of squares)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [least-squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) in the [full model](#def-nested-lm), and let $v_j$ be the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. If we set the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ to a value $c$ and [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again, the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by the squared change in $\beta_j$, divided by $v_j$:
+> **Lemma 3 (Setting one coefficient to a chosen value raises the residual sum of squares)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [least-squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) in the [full model](#def-nested-lm), and let $v_j$ be the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. If we set the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ to a value $c$ and [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again, the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by the squared change in $\beta_j$, divided by $v_j$:
 >
 > $$\min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}:\, \beta_j = c} \operatorname{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > = \operatorname{RSS}_1 + \frac{(\hat{\beta}_j - c)^2}{v_j}
@@ -2813,7 +2843,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> *Proof*. Here $q = 1$. Let $s^2 \stackrel{\text{def}}{=}\operatorname{RSS}_1 / (n- p_2)$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\hat{\beta}_j$ is $s \sqrt{v_j}$, where $v_j$ is the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. Then:
+> *Proof*. Here $q = 1$. Let $s^2 \stackrel{\text{def}}{=}\operatorname{RSS}_1 / (n- p_2)$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\hat{\beta}_j$ is $s \sqrt{v_j}$, where $v_j$ is the $j$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$. Then:
 >
 > $$\begin{aligned}
 > F
@@ -3016,7 +3046,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > *Solution*. No: a large $R^2$ is not sufficient to conclude the model is correct. A high $R^2$ indicates good fit in terms of [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) explained, but does not guarantee the model is correctly specified. For example:
 >
 > - The true relationship may be nonlinear, and a high $R^2$ can still be achieved with a linear model over a limited range.
-> - Important [confounders](../chapters/causal-inference.llms.md#def-confounder) or interaction terms may be omitted.
+> - Important [confounders](../chapters/causal-inference.llms.md#def-confounder) or [interaction terms](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) may be omitted.
 > - The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) may violate the model assumptions (non-normality, [heteroscedasticity](https://morrison-lab.github.io/pds/variance-covariance.html#def-heterosked), dependence), which would invalidate inference even with high $R^2$.
 
 # References
