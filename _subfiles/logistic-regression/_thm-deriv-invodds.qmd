@@ -7,7 +7,13 @@ then the [derivative](@mds:def-derivative) $\dif{\prob}{\odds}$ of the probabili
 is the [square](@mds:def-square) $\sqf{1-\prob}$ of the probability $1-\prob$ of no event,
 which is also the [reciprocal](@mds:def-reciprocal) of the square of one plus the odds:
 
-$$\dinvoddsf{\odds} = \dif{\prob}{\odds} = \sqf{1-\prob} = \frac{1}{\sqf{1+\odds}}$$ {#eq-d_prob-d_odds}
+$$
+\ba
+\dinvoddsf{\odds} &= \dif{\prob}{\odds}
+\\ &= \sqf{1-\prob}
+\\ &= \frac{1}{\sqf{1+\odds}}
+\ea
+$$ {#eq-d_prob-d_odds}
 
 :::
 
