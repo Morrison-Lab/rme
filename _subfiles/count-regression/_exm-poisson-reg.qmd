@@ -59,7 +59,7 @@ $$
 $$ {#eq-poisson-reg-smoking-zero}
 
 For smokers,
-the same follow-up time gives 1.5 expected hospitalizations:
+the same [follow-up](@mds:def-follow-up) time gives 1.5 expected hospitalizations:
 
 $$
 \ba
