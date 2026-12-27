@@ -1,5 +1,5 @@
 ::::{#def-local-regression}
-#### Local regression at $x_0$
+#### Local regression estimate at $\predvar_0$
 <!-- local-definition-ok: covers local polynomials of any low degree, while the lds definition covers straight lines only -->
 
 <!-- check-literal-math-letters: allow -->
