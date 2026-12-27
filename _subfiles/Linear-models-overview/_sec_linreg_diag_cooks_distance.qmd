@@ -1,6 +1,6 @@
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_cooks_distance_callout-tip.qmd >}}
 
-[Residuals](#def-resid-fitted) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) each capture one aspect of an observation's influence on the model fit.
+[Residuals](#def-resid-fitted) and [leverage](@sds:def-leverage) each capture one aspect of an observation's influence on the model fit.
 [Cook's distance](#def-cooks-distance) [@cook1977detection] combines them into a single diagnostic.
 
 {{< slidebreak >}}
@@ -55,7 +55,7 @@ An observation must be both unusual in its predictor values *and* poorly fitted 
 
 {{< slidebreak >}}
 
-@fig-hers-cooks-distance shows [Cook's distances](#def-cooks-distance) for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept).
+@fig-hers-cooks-distance shows [Cook's distances](#def-cooks-distance) for the HERS [interaction](#def-interaction) model with an [intercept term](@mds:def-intercept).
 The largest is `r round(max(hers_cooks), 3)`, for observation `r hers_top`, <!-- check-term-links: allow: an observation number -->
 which is far below 1.
 The threshold $4/\nobs$ is only `r round(4 / n_hers_diag, 4)` in such a large [data set](@sds:def-data-set),

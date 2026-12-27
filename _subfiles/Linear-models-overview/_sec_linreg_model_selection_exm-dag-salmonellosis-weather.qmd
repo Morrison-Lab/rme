@@ -22,13 +22,21 @@ between temperature and rainfall
 that is not otherwise blocked
 [@dobson4e, §6.3.3].
 
+::: {#fig-dag-salmonellosis-weather}
+
 ```{r}
-#| label: fig-dag-salmonellosis-weather
-#| fig-cap: DAG for the salmonellosis and weather example.
-#| fig-alt: DAG with arrows from season to temperature and rainfall;
-#|   from temperature and rainfall to humidity;
-#|   and from temperature, rainfall, and test change to salmonellosis.
+#| fig-alt: >-
+#|   Causal diagram with six variables.
+#|   Season, at the top, has arrows to temperature and rainfall.
+#|   Temperature and rainfall each have an arrow to salmonellosis
+#|   and an arrow to humidity.
+#|   Test change has one arrow, to salmonellosis.
+#|   No arrow joins humidity and salmonellosis.
 #| code-fold: true
+node_x <- c(Se = 1.5, C = 0, T = 1, R = 2, S = 0.8, H = 2.2)
+node_y <- c(Se = 3, C = 1.5, T = 1.5, R = 1.5, S = 0, H = 0)
+node_positions <- list(x = node_x, y = node_y)
+
 dag_salmonellosis_weather <- ggdag::dagify(
   S ~ T + R + C,
   H ~ T + R,
@@ -41,13 +49,27 @@ dag_salmonellosis_weather <- ggdag::dagify(
     H = "Humidity",
     C = "Test change",
     Se = "Season"
-  )
+  ),
+  coords = node_positions
 )
 
 dag_salmonellosis_weather |>
-  ggdag::ggdag(use_labels = "label") +
+  ggdag::tidy_dagitty() |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y, xend = xend, yend = yend) +
+  ggdag::geom_dag_edges() +
+  ggdag::geom_dag_label(
+    ggplot2::aes(label = label),
+    colour = "black", fill = "white", size = 4.5
+  ) +
+  ggplot2::xlim(-0.6, 3) +
   ggdag::theme_dag()
 ```
+
+DAG for the salmonellosis and weather example.
+Each cause is drawn higher than its effects.
+
+:::
 
 The same DAG can include
 a "change in test" indicator

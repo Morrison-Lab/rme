@@ -27,6 +27,13 @@ is reduced by the fraction $$\frac{r_i-d_i}{r_i}=1-\frac{d_i}{r_i}$$
 
 ```{r}
 #| code-fold: true
+#| fig-alt: >
+#|   Eight horizontal lines, one per person, start at time 0
+#|   and end at times from 2 to 8.
+#|   Four end in a circle for an event, and four end in a square
+#|   for a censoring time.
+#|   Labels along the top give the number at risk:
+#|   8 at times 0 and 2, 6 at time 4, 4 at time 6, and 1 at time 8.
 
 risk_cartoon <- tibble::tibble(
   person = paste("Person", 1:8),
@@ -50,10 +57,14 @@ risk_counts <- tibble::tibble(time = c(0, 2, 4, 6, 8)) |>
       time,
       \(current_time) sum(risk_cartoon$exit_time >= current_time)
     ),
-    label = paste0("At risk at ", time, ": ", at_risk)
+    label = paste(at_risk, "at risk")
   )
 
+# leave room at both sides for the labels at times 0 and 8
+wide_margins <- ggplot2::expansion(mult = 0.08)
+
 ggplot2::ggplot(risk_cartoon) +
+  ggplot2::scale_x_continuous(expand = wide_margins) +
   ggplot2::aes(y = person_id) +
   ggplot2::geom_segment(
     ggplot2::aes(

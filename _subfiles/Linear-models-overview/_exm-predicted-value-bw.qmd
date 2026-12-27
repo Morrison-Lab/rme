@@ -21,7 +21,7 @@ terms_round <- b_round * x
 one_dp <- function(value) formatC(value, format = "f", digits = 1)
 ```
 
-With the [estimated](@sds:def-estimate) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) rounded to one decimal place,
+With the [estimated](@sds:def-estimate) [coefficients](#def-linear-predictor) rounded to one decimal place,
 the [predicted value](#def-predicted-value) is:
 
 $$

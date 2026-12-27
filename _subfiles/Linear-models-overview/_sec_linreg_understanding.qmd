@@ -66,26 +66,7 @@ bw
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-fig-plot-birthweight1.qmd >}}
 
-```{r}
-#| label: fig-plot-birthweight1
-#| fig-cap: "`birthweight` data (@dobson4e Example 2.2.2)"
-#| fig-height: 5
-#| fig-width: 7
-plot1 <- bw |>
-  ggplot(aes(
-    x = age,
-    y = weight,
-    shape = sex,
-    col = sex
-  )) +
-  theme_bw() +
-  xlab("Gestational age (weeks)") +
-  ylab("Birthweight (grams)") +
-  theme(legend.position = "bottom") +
-  # expand_limits(y = 0, x = 0) +
-  geom_point(alpha = .7)
-print(plot1 + facet_wrap(~sex))
-```
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_fig-plot-birthweight1.qmd >}}
 
 ---
 
@@ -441,30 +422,7 @@ Gestational age covers a narrow [range](https://morrison-lab.github.io/mds/algeb
 so the curve looks almost straight.
 :::
 
-```{r}
-#| label: fig-birthweight-log-x
-#| fig-cap: "`birthweight` model with `age` entering on log scale"
-ggbw <-
-  bw |>
-  ggplot(
-    aes(x = age, y = weight)
-  ) +
-  geom_point() +
-  xlab("Gestational Age (weeks)") +
-  ylab("Birth Weight (g)")
-
-ggbw2 <- ggbw +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ log(x),
-    geom = "smooth"
-  ) +
-  xlab("Gestational Age (weeks)") +
-  ylab("Birth Weight (g)")
-
-
-ggbw2 |> print()
-```
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_fig-birthweight-log-x.qmd >}}
 
 {{< slidebreak >}}
 

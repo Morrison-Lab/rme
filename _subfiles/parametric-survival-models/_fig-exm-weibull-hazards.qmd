@@ -1,0 +1,33 @@
+:::{#fig-exm-weibull-hazards}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Five curves of the hazard h(t) against time t from 0 to 2.5,
+#|   one for each shape p.
+#|   The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1,
+#|   and the curves for p = 1.5 and 2 rise from 0.
+library(ggplot2)
+shapes <- c(0.25, 0.5, 1, 1.5, 2)
+times <- seq(0.02, 2.5, by = 0.02)
+tidyr::expand_grid(shape = shapes, time = times) |>
+  dplyr::mutate(
+    hazard = eha::hweibull(time, shape = shape, scale = 1),
+    shape = factor(shape)
+  ) |>
+  ggplot() +
+  aes(x = time, y = hazard, color = shape) +
+  geom_line() +
+  labs(x = "Time (t)", y = "Hazard, h(t)", color = "p") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Hazard functions](#def-hazard)
+of five [Weibull distributions](@pds:def-weibull)
+with $\lambda = 1$.
+Their shapes $p$ are 0.25, 0.5, 1, 1.5, and 2.
+The [hazard](#def-hazard) falls over time when $p < 1$
+and rises when $p > 1$.
+
+:::
