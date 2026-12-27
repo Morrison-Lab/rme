@@ -78,7 +78,7 @@ $$
 \ea
 $$ {#eq-or-objections-identity-marginal-mean}
 
-If the two [covariates](@sds:def-covariate) are [independent](@pds:def-indpt),
+If the [covariates](@sds:def-covariate) $\Predvar$ and $C$ are [independent](@pds:def-indpt),
 the [conditional mean](@pds:def-cond-expectation) of $C$ no longer depends on $\predvar$,
 and we can simplify further:
 
@@ -90,7 +90,7 @@ $$
 &= \red{(\eta_0 + \b_C \E{C})} + \teal{\b_\Predvar\predvar}
 \\ &\quad \text{(} C \ind \Predvar \text{, so } \condE{C}{\Predvar=\predvar} = \E{C} \text{)}
 \\&= \red{\eta_0^*}  + \teal{\b_\Predvar\predvar}
-\\ &\quad \text{(name the new intercept: } \eta_0^* = \eta_0 + \b_C \E{C} \text{)}
+\\ &\quad \text{(definition: } \eta_0^* \eqdef \eta_0 + \b_C \E{C} \text{)}
 \ea
 $$ {#eq-or-objections-identity-independent-mean}
 

@@ -42,8 +42,12 @@ $$
 \\ &= \deriv{\predvar}(\eta_0 + \b_C\gamma_0) + \deriv{\predvar}\cb{(\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \predvar}
 \\ &\quad + \deriv{\predvar}\paren{\b_{\Predvar C}\gamma_\predvar \predvar^2}
 \\ &\quad \text{(linearity of differentiation)}
+\\ &= \deriv{\predvar}\cb{(\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \predvar} + \deriv{\predvar}\paren{\b_{\Predvar C}\gamma_\predvar \predvar^2}
+\\ &\quad \text{(derivative of a constant)}
+\\ &= (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) + \deriv{\predvar}\paren{\b_{\Predvar C}\gamma_\predvar \predvar^2}
+\\ &\quad \text{(derivative of a linear term)}
 \\ &= (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) + 2\b_{\Predvar C}\gamma_\predvar \predvar
-\\ &\quad \text{(differentiate each term)}
+\\ &\quad \text{(power rule)}
 \ea
 $$ {#eq-marginal-slope-nonindep-interaction-steps}
 
