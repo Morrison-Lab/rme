@@ -1,6 +1,6 @@
 #### Interpreting the layout of the covariance matrix
 
-The [covariance matrix](@pds:def-cov-vec-x) $\widehat{\Covt}(\evb)$ is a $p \times p$ [symmetric matrix](@mds:def-symmetric-matrix),
+The [covariance matrix](@pds:def-cov-vec-x) $\widehat{\Covt}(\evb)$ is a $p \times p$ [symmetric matrix](@lads:def-symmetric-matrix),
 where $p$ is the number of regression coefficients
 (including the intercept, if present).
 Its rows and columns correspond to those $p$ coefficient estimates.
