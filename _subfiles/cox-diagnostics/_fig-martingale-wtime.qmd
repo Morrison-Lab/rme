@@ -9,6 +9,7 @@ hodg2$mres <-
   update(. ~ . - wtime) |>
   residuals(type = "martingale")
 
+# `plot_martingale()` is defined in _fig-martingale-score.qmd
 plot_martingale(hodg2, wtime, "Waiting time (months)")
 ```
 

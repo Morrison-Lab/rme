@@ -9,6 +9,7 @@ bmt1$mres <-
   update(. ~ . - `donor age`) |>
   residuals(type = "martingale")
 
+# `plot_martingale()` is defined in _fig-martingale-score.qmd
 plot_martingale(bmt1, `donor age`, "Donor age (years)")
 ```
 

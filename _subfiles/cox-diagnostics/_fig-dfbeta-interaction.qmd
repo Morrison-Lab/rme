@@ -4,6 +4,7 @@
 #| label: dfbeta-interaction-plot
 #| code-fold: true
 #| fig-alt: "Points of dfbeta against observation index, with a dashed line at zero. Observation 16 is near 0.32, observation 1 is near 0.25, and observation 35 is near -0.28."
+# `plot_dfbeta()` is defined in _fig-dfbeta-gtype.qmd
 plot_dfbeta(hodg_dfb[, 5], "dtype:gtype")
 ```
 

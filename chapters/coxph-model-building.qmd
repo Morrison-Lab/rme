@@ -665,6 +665,9 @@ Let's use this to examine the `score` and `wtime` variables in the
 
 #### Karnofsky score {.unnumbered}
 
+@fig-martingale-score plots the [martingale residuals](#def-martingale-residual) of the model without the Karnofsky score
+against that score:
+
 {{< include _subfiles/cox-diagnostics/_fig-martingale-score.qmd >}}
 
 The loess curve in @fig-martingale-score is almost straight.
@@ -672,6 +675,8 @@ Some modest transformation of the Karnofsky score could improve the fit,
 but perhaps not by much.
 
 #### Waiting time {.unnumbered}
+
+@fig-martingale-wtime does the same for waiting time:
 
 {{< include _subfiles/cox-diagnostics/_fig-martingale-wtime.qmd >}}
 

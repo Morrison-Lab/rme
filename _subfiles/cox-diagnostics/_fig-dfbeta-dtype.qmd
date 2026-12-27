@@ -4,6 +4,7 @@
 #| label: dfbeta-dtype-plot
 #| code-fold: true
 #| fig-alt: "Points of dfbeta against observation index, with a dashed line at zero. Observations 1 and 16 lie near -0.3, and all others lie between about -0.13 and 0.17."
+# `plot_dfbeta()` is defined in _fig-dfbeta-gtype.qmd
 plot_dfbeta(hodg_dfb[, 2], "disease type")
 ```
 
