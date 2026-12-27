@@ -2,7 +2,7 @@
 
 #### Diagnostics for the WCGS CHD model
 
-@fig-chd-model-diagnostics shows all six `autoplot()` diagnostics for
+@fig-chd-model-diagnostics shows all six diagnostic plots that `plot()` draws for
 our `CHD` model:
 
 {{< include _subfiles/logistic-regression/_fig-chd-model-diagnostics.qmd >}}
@@ -13,6 +13,13 @@ Things look pretty good here.
 The QQ plot is still usable:
 when the number of observations at each covariate pattern is large,
 the grouped residuals should be approximately Gaussian.
+
+In that panel, `plot()` draws the [absolute values](@mds:def-absolute-value) of the standardized [deviance residuals](#def-deviance-residual-logistic),
+so the horizontal axis shows [quantiles](@pds:def-quantile-function) of the absolute value of a [standard Gaussian](@pds:def-std-normal) variable.
+
+We use `plot()` here instead of `ggfortify::autoplot()`,
+because `autoplot()` mis-scales two panels for grouped [data](@sds:def-data-set).
+In its QQ and scale-location panels, it multiplies each residual by the [square root](@mds:def-square-root) of the number of observations in that covariate pattern.
 
 :::
 

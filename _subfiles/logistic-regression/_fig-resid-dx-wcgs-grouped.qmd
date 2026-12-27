@@ -3,9 +3,12 @@
 ```{r}
 #| label: resid-dx-wcgs-grouped-plot
 #| code-fold: true
-#| fig-alt: "Four panels: residuals against predicted values, normal Q-Q, scale-location, and residuals against leverage. In the first panel the residuals scatter between about -2.2 and 2.6 around a nearly flat smooth curve. In the Q-Q panel the points lie close to the reference line."
-library(ggfortify)
-chd_glm_contrasts_grouped |> autoplot()
+#| fig-width: 8.5
+#| fig-height: 7
+#| fig-alt: "Four panels: Pearson residuals against predicted values, Q-Q plot, scale-location, and residuals against leverage. In the first panel the residuals scatter between about -1.7 and 2.9 around a nearly flat smooth curve. In the Q-Q panel the points lie close to the reference line."
+panels <- c(2, 2)
+par(mfrow = panels)
+plot(chd_glm_contrasts_grouped)
 ```
 
 Diagnostic plots for the CHD model, [fitted](@sds:def-fitted-model) to [data](@sds:def-data-set) grouped by [covariate pattern](@sds:def-covariate-pattern)

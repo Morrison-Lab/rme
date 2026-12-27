@@ -3,10 +3,12 @@
 ```{r}
 #| label: chd-model-diagnostics-plot
 #| code-fold: true
-#| fig-height: 6
-#| fig-alt: "Six panels: residuals against predicted values, normal Q-Q, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage. The residuals show no trend, the Q-Q points lie close to the line, and observation 25 has the largest Cook's distance, about 0.2."
-library(ggfortify)
-chd_glm_contrasts_grouped |> autoplot(which = 1:6)
+#| fig-width: 8.5
+#| fig-height: 10
+#| fig-alt: "Six panels: Pearson residuals against predicted values, Q-Q plot, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage. The residuals show no trend, the Q-Q points lie close to the line, and observation 25 has the largest Cook's distance, about 0.2."
+panels <- c(3, 2)
+par(mfrow = panels)
+plot(chd_glm_contrasts_grouped, which = 1:6)
 ```
 
 Diagnostic plots for the CHD model with grouped [data](@sds:def-data-set), including [Cook's distance](#def-cooks-distance-glm) and [leverage](#def-leverage-glm)

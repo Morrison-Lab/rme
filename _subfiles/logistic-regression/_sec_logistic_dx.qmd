@@ -26,7 +26,7 @@ chd_glm_contrasts <-
   )
 ```
 
-@fig-resid-dx-wcgs-ungrouped shows the `autoplot()` diagnostics of this model.
+@fig-resid-dx-wcgs-ungrouped shows the diagnostic plots that `plot()` draws for this model.
 The dots form two groups in each panel, one for each value of the [outcome](#def-outcome):
 
 {{< include _subfiles/logistic-regression/_fig-resid-dx-wcgs-ungrouped.qmd >}}
