@@ -312,16 +312,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank"
   },
   {
-   "id": "lads/linear-algebra-subspaces#def-linearly-independent",
-   "site": "lads",
-   "page": "linear-algebra-subspaces",
-   "div": "def-linearly-independent",
-   "kind": "def",
-   "title": "linearly independent",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent"
-  },
-  {
    "id": "lads/linear-algebra-vectors#def-column-vector",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -610,16 +600,6 @@
    "title": "linear combination",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination"
-  },
-  {
-   "id": "mds/vector-calculus#def-hessian",
-   "site": "mds",
-   "page": "vector-calculus",
-   "div": "def-hessian",
-   "kind": "def",
-   "title": "hessian",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian"
   },
   {
    "id": "mds/vector-calculus#def-partial-derivative",
@@ -3112,6 +3092,26 @@
    "position": 12
   },
   {
+   "id": "rme/fitting-proportional-hazards-models#def-breslow-ties",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "def-breslow-ties",
+   "kind": "def",
+   "title": "Breslow's partial likelihood for tied failures",
+   "external": false,
+   "position": 27
+  },
+  {
+   "id": "rme/fitting-proportional-hazards-models#def-efron-ties",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "def-efron-ties",
+   "kind": "def",
+   "title": "Efron's partial likelihood for tied failures",
+   "external": false,
+   "position": 28
+  },
+  {
    "id": "rme/fitting-proportional-hazards-models#def-first-order-interval-fail-prob",
    "site": "rme",
    "page": "fitting-proportional-hazards-models",
@@ -5502,6 +5502,16 @@
    "position": 4
   },
   {
+   "id": "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "cor-delayed-entry-hazard",
+   "kind": "cor",
+   "title": "With independent truncation, the people under observation have the population's hazard",
+   "external": false,
+   "position": 22
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#def-KM-estimator",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -5510,6 +5520,16 @@
    "title": "Kaplan-Meier Product-Limit Estimator of Survival Function",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-delayed-entry-risk-set",
+   "kind": "def",
+   "title": "Risk set with delayed entry",
+   "external": false,
+   "position": 19
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
@@ -5530,6 +5550,16 @@
    "title": "Empirical survival function without censoring",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#def-independent-truncation",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-independent-truncation",
+   "kind": "def",
+   "title": "Independent truncation",
+   "external": false,
+   "position": 20
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-censoring",
@@ -5557,7 +5587,7 @@
    "page": "nonparametric-survival-analysis",
    "div": "def-left-truncation",
    "kind": "def",
-   "title": "Left-Truncation",
+   "title": "Left truncation",
    "external": false,
    "position": 16
   },
@@ -5592,6 +5622,16 @@
    "position": 5
   },
   {
+   "id": "rme/nonparametric-survival-analysis#def-right-truncation",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-right-truncation",
+   "kind": "def",
+   "title": "Right truncation",
+   "external": false,
+   "position": 18
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#def-risk-set",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -5600,6 +5640,16 @@
    "title": "Risk Set",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#def-staggered-entry",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-staggered-entry",
+   "kind": "def",
+   "title": "Staggered entry",
+   "external": false,
+   "position": 17
   },
   {
    "id": "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
@@ -5622,6 +5672,16 @@
    "position": 8
   },
   {
+   "id": "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-delayed-entry-hazard",
+   "kind": "thm",
+   "title": "With independent truncation, the people under observation have the population's chance of an event",
+   "external": false,
+   "position": 21
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -5640,6 +5700,16 @@
    "title": "Greenwood's estimator for variance of Kaplan-Meier survival estimator",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-ignored-delayed-entry",
+   "kind": "thm",
+   "title": "Ignoring delayed entry never lowers the Kaplan-Meier estimate",
+   "external": false,
+   "position": 23
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-km-gaps",
@@ -8149,30 +8219,6 @@
   ],
   [
    "rme/automated-predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-subspaces#def-linearly-independent"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
    "rme/Linear-models-overview#def-fitted-value"
   ],
   [
@@ -8190,34 +8236,6 @@
   [
    "rme/automated-predictor-selection#thm-press-shortcut",
    "rme/linear-model-diagnostics#def-resid-fitted"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/correlation-regression#def-design-matrix"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/correlation-regression#def-ols"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-covariate"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-data-set"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-fitted-model"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-leverage"
   ],
   [
    "rme/binary-outcome-associations#cor-inverse-odds-nonevent",
@@ -9469,19 +9487,19 @@
   ],
   [
    "rme/count-regression#thm-pois-fitted-totals",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/count-regression#thm-pois-fitted-totals",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/count-regression#thm-pois-fitted-totals",
    "rme/count-regression#def-poisson-reg"
   ],
   [
    "rme/count-regression#thm-pois-fitted-totals",
-   "sds/data#def-indicator-variable"
-  ],
-  [
-   "rme/count-regression#thm-pois-fitted-totals",
    "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "rme/count-regression#thm-pois-fitted-totals",
-   "sds/intro-MLEs#def-mle"
   ],
   [
    "rme/count-regression#thm-pois-fitted-totals",
@@ -9489,19 +9507,15 @@
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
-   "mds/vector-calculus#def-hessian"
-  ],
-  [
-   "rme/count-regression#thm-pois-two-group-mle",
    "rme/count-regression#def-poisson-reg"
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
-   "sds/intro-MLEs#def-loglik"
+   "rme/count-regression#def-rate-ratio-patterns"
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
-   "sds/intro-MLEs#def-mle"
+   "sds/intro-MLEs#def-loglik"
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
@@ -9781,6 +9795,18 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
+   "rme/proportional-hazards-models#def-risk-score"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-breslow-ties",
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-efron-ties",
+   "rme/fitting-proportional-hazards-models#def-breslow-ties"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-efron-ties",
    "rme/proportional-hazards-models#def-risk-score"
   ],
   [
@@ -10122,6 +10148,10 @@
   [
    "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
    "rme/generalized-additive-models#def-natural-cubic-spline"
+  ],
+  [
+   "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
+   "rme/generalized-additive-models#def-smoothing-spline"
   ],
   [
    "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -11532,10 +11562,6 @@
    "rme/linear-models-fit-and-selection#def-saturated-model"
   ],
   [
-   "rme/multiple-logistic-regression#def-deviance-residual-logistic",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
    "rme/multiple-logistic-regression#def-deviance-test",
    "rme/linear-models-fit-and-selection#def-deviance"
   ],
@@ -11632,6 +11658,22 @@
    "rme/multiple-logistic-regression#def-binned-residual"
   ],
   [
+   "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#def-independent-truncation"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard"
+  ],
+  [
    "rme/nonparametric-survival-analysis#def-KM-estimator",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
@@ -11640,8 +11682,20 @@
    "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set",
+   "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
    "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
    "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-independent-truncation",
+   "rme/nonparametric-survival-analysis#def-left-truncation"
   ],
   [
    "rme/nonparametric-survival-analysis#def-interval-fail-prob",
@@ -11680,6 +11734,14 @@
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
+   "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#def-independent-truncation"
+  ],
+  [
    "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
    "sds/nonparametric-models#def-empirical-cdf"
   ],
@@ -11701,6 +11763,18 @@
   ],
   [
    "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
    "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
@@ -11934,6 +12008,10 @@
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
    "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk-equals-mean",
