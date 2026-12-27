@@ -3,7 +3,8 @@
 
 <!-- restated-ok: the second line of thm-zip-pmf, after the next exercise, states this result for every positive count -->
 
-When $Z=1$, the [count](@sds:def-count) is always zero,
+When $Z=1$,
+the [count](@sds:def-count) is always zero,
 so $\Outvar=1$ can come only from the $Z=0$ arm:
 
 $$
