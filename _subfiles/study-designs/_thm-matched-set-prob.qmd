@@ -14,7 +14,7 @@ $$ {#eq-matched-set-prob}
 :::
 
 ::: proof
-Let $\odds_j \eqdef \risk_{sj} / (1 - \risk_{sj})$ be the [odds](binary-outcome-associations.qmd#def-odds) that person $j$ is a case,
+Let $\odds_j \eqdef \risk_{sj} / (1 - \risk_{sj})$ be the [odds](#def-odds) that person $j$ is a case,
 so that $\risk_{sj} = \odds_j (1 - \risk_{sj})$.
 Let $C \eqdef \prodto{j}{m} (1 - \risk_{sj})$.
 The [probability](@pds:def-probability) that person $k$ is the only case is:

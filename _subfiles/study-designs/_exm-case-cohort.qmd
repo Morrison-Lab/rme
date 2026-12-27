@@ -20,7 +20,7 @@ $$
 \ea
 $$ {#eq-case-cohort-wcgs}
 
-The [risk ratio](binary-outcome-associations.qmd#def-RR) in the whole cohort has the same value,
+The [risk ratio](#def-RR) in the whole cohort has the same value,
 as @thm-case-cohort says:
 
 <!-- check-tautological-equations: allow -->
