@@ -801,65 +801,69 @@ Figure&nbsp;1: Empirical survival curve <span class="math inline">\(\mathop{\hat
 <span id="cb8-20"><a aria-label="20"></a>      time,</span>
 <span id="cb8-21"><a aria-label="21"></a>      \(current_time) <span class="fu">sum</span>(risk_cartoon<span class="sc">$</span>exit_time <span class="sc">&gt;=</span> current_time)</span>
 <span id="cb8-22"><a aria-label="22"></a>    ),</span>
-<span id="cb8-23"><a aria-label="23"></a>    <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"At risk at "</span>, time, <span class="st">": "</span>, at_risk)</span>
+<span id="cb8-23"><a aria-label="23"></a>    <span class="at">label =</span> <span class="fu">paste</span>(at_risk, <span class="st">"at risk"</span>)</span>
 <span id="cb8-24"><a aria-label="24"></a>  )</span>
 <span id="cb8-25"><a aria-label="25"></a></span>
-<span id="cb8-26"><a aria-label="26"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(risk_cartoon) <span class="sc">+</span></span>
-<span id="cb8-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> person_id) <span class="sc">+</span></span>
-<span id="cb8-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb8-29"><a aria-label="29"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb8-30"><a aria-label="30"></a>      <span class="at">x =</span> <span class="dv">0</span>,</span>
-<span id="cb8-31"><a aria-label="31"></a>      <span class="at">xend =</span> exit_time,</span>
-<span id="cb8-32"><a aria-label="32"></a>      <span class="at">yend =</span> person_id</span>
-<span id="cb8-33"><a aria-label="33"></a>    ),</span>
-<span id="cb8-34"><a aria-label="34"></a>    <span class="at">linewidth =</span> <span class="dv">1</span>,</span>
-<span id="cb8-35"><a aria-label="35"></a>    <span class="at">color =</span> <span class="st">"grey50"</span></span>
-<span id="cb8-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb8-38"><a aria-label="38"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb8-39"><a aria-label="39"></a>      <span class="at">x =</span> exit_time,</span>
-<span id="cb8-40"><a aria-label="40"></a>      <span class="at">shape =</span> status,</span>
-<span id="cb8-41"><a aria-label="41"></a>      <span class="at">fill =</span> status</span>
-<span id="cb8-42"><a aria-label="42"></a>    ),</span>
-<span id="cb8-43"><a aria-label="43"></a>    <span class="at">size =</span> <span class="dv">3</span>,</span>
-<span id="cb8-44"><a aria-label="44"></a>    <span class="at">color =</span> <span class="st">"black"</span></span>
-<span id="cb8-45"><a aria-label="45"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
-<span id="cb8-47"><a aria-label="47"></a>    <span class="at">data =</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(risk_counts, time <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb8-48"><a aria-label="48"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xintercept =</span> time),</span>
-<span id="cb8-49"><a aria-label="49"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>,</span>
-<span id="cb8-50"><a aria-label="50"></a>    <span class="at">color =</span> <span class="st">"grey85"</span></span>
-<span id="cb8-51"><a aria-label="51"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-52"><a aria-label="52"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb8-53"><a aria-label="53"></a>    <span class="at">data =</span> risk_counts,</span>
-<span id="cb8-54"><a aria-label="54"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb8-55"><a aria-label="55"></a>      <span class="at">x =</span> time,</span>
-<span id="cb8-56"><a aria-label="56"></a>      <span class="at">y =</span> <span class="fu">max</span>(risk_cartoon<span class="sc">$</span>person_id) <span class="sc">+</span> <span class="fl">0.8</span>,</span>
-<span id="cb8-57"><a aria-label="57"></a>      <span class="at">label =</span> label</span>
-<span id="cb8-58"><a aria-label="58"></a>    ),</span>
-<span id="cb8-59"><a aria-label="59"></a>    <span class="at">size =</span> <span class="fl">3.4</span>,</span>
-<span id="cb8-60"><a aria-label="60"></a>    <span class="at">vjust =</span> <span class="dv">0</span></span>
-<span id="cb8-61"><a aria-label="61"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-62"><a aria-label="62"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Event =</span> <span class="dv">21</span>, <span class="at">Censored =</span> <span class="dv">22</span>)) <span class="sc">+</span></span>
-<span id="cb8-63"><a aria-label="63"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
-<span id="cb8-64"><a aria-label="64"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">Event =</span> <span class="st">"#F8766D"</span>, <span class="at">Censored =</span> <span class="st">"#00BFC4"</span>)</span>
+<span id="cb8-26"><a aria-label="26"></a><span class="co"># leave room at both sides for the labels at times 0 and 8</span></span>
+<span id="cb8-27"><a aria-label="27"></a>wide_margins <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fl">0.08</span>)</span>
+<span id="cb8-28"><a aria-label="28"></a></span>
+<span id="cb8-29"><a aria-label="29"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(risk_cartoon) <span class="sc">+</span></span>
+<span id="cb8-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">expand =</span> wide_margins) <span class="sc">+</span></span>
+<span id="cb8-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> person_id) <span class="sc">+</span></span>
+<span id="cb8-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb8-33"><a aria-label="33"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-34"><a aria-label="34"></a>      <span class="at">x =</span> <span class="dv">0</span>,</span>
+<span id="cb8-35"><a aria-label="35"></a>      <span class="at">xend =</span> exit_time,</span>
+<span id="cb8-36"><a aria-label="36"></a>      <span class="at">yend =</span> person_id</span>
+<span id="cb8-37"><a aria-label="37"></a>    ),</span>
+<span id="cb8-38"><a aria-label="38"></a>    <span class="at">linewidth =</span> <span class="dv">1</span>,</span>
+<span id="cb8-39"><a aria-label="39"></a>    <span class="at">color =</span> <span class="st">"grey50"</span></span>
+<span id="cb8-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb8-42"><a aria-label="42"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-43"><a aria-label="43"></a>      <span class="at">x =</span> exit_time,</span>
+<span id="cb8-44"><a aria-label="44"></a>      <span class="at">shape =</span> status,</span>
+<span id="cb8-45"><a aria-label="45"></a>      <span class="at">fill =</span> status</span>
+<span id="cb8-46"><a aria-label="46"></a>    ),</span>
+<span id="cb8-47"><a aria-label="47"></a>    <span class="at">size =</span> <span class="dv">3</span>,</span>
+<span id="cb8-48"><a aria-label="48"></a>    <span class="at">color =</span> <span class="st">"black"</span></span>
+<span id="cb8-49"><a aria-label="49"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb8-51"><a aria-label="51"></a>    <span class="at">data =</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(risk_counts, time <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb8-52"><a aria-label="52"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xintercept =</span> time),</span>
+<span id="cb8-53"><a aria-label="53"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>,</span>
+<span id="cb8-54"><a aria-label="54"></a>    <span class="at">color =</span> <span class="st">"grey85"</span></span>
+<span id="cb8-55"><a aria-label="55"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-56"><a aria-label="56"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb8-57"><a aria-label="57"></a>    <span class="at">data =</span> risk_counts,</span>
+<span id="cb8-58"><a aria-label="58"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-59"><a aria-label="59"></a>      <span class="at">x =</span> time,</span>
+<span id="cb8-60"><a aria-label="60"></a>      <span class="at">y =</span> <span class="fu">max</span>(risk_cartoon<span class="sc">$</span>person_id) <span class="sc">+</span> <span class="fl">0.8</span>,</span>
+<span id="cb8-61"><a aria-label="61"></a>      <span class="at">label =</span> label</span>
+<span id="cb8-62"><a aria-label="62"></a>    ),</span>
+<span id="cb8-63"><a aria-label="63"></a>    <span class="at">size =</span> <span class="fl">3.4</span>,</span>
+<span id="cb8-64"><a aria-label="64"></a>    <span class="at">vjust =</span> <span class="dv">0</span></span>
 <span id="cb8-65"><a aria-label="65"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-66"><a aria-label="66"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(</span>
-<span id="cb8-67"><a aria-label="67"></a>    <span class="at">breaks =</span> risk_cartoon<span class="sc">$</span>person_id,</span>
-<span id="cb8-68"><a aria-label="68"></a>    <span class="at">labels =</span> risk_cartoon<span class="sc">$</span>person</span>
+<span id="cb8-66"><a aria-label="66"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Event =</span> <span class="dv">21</span>, <span class="at">Censored =</span> <span class="dv">22</span>)) <span class="sc">+</span></span>
+<span id="cb8-67"><a aria-label="67"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb8-68"><a aria-label="68"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">Event =</span> <span class="st">"#F8766D"</span>, <span class="at">Censored =</span> <span class="st">"#00BFC4"</span>)</span>
 <span id="cb8-69"><a aria-label="69"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-70"><a aria-label="70"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fu">max</span>(risk_cartoon<span class="sc">$</span>person_id) <span class="sc">+</span> <span class="fl">1.6</span>)) <span class="sc">+</span></span>
-<span id="cb8-71"><a aria-label="71"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb8-72"><a aria-label="72"></a>    <span class="at">x =</span> <span class="st">"Time"</span>,</span>
-<span id="cb8-73"><a aria-label="73"></a>    <span class="at">y =</span> <span class="cn">NULL</span>,</span>
-<span id="cb8-74"><a aria-label="74"></a>    <span class="at">shape =</span> <span class="cn">NULL</span>,</span>
-<span id="cb8-75"><a aria-label="75"></a>    <span class="at">fill =</span> <span class="cn">NULL</span></span>
-<span id="cb8-76"><a aria-label="76"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-77"><a aria-label="77"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb8-78"><a aria-label="78"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
-<span id="cb8-79"><a aria-label="79"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb8-80"><a aria-label="80"></a>    <span class="at">panel.grid.minor =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>()</span>
-<span id="cb8-81"><a aria-label="81"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-70"><a aria-label="70"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(</span>
+<span id="cb8-71"><a aria-label="71"></a>    <span class="at">breaks =</span> risk_cartoon<span class="sc">$</span>person_id,</span>
+<span id="cb8-72"><a aria-label="72"></a>    <span class="at">labels =</span> risk_cartoon<span class="sc">$</span>person</span>
+<span id="cb8-73"><a aria-label="73"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-74"><a aria-label="74"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fu">max</span>(risk_cartoon<span class="sc">$</span>person_id) <span class="sc">+</span> <span class="fl">1.6</span>)) <span class="sc">+</span></span>
+<span id="cb8-75"><a aria-label="75"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb8-76"><a aria-label="76"></a>    <span class="at">x =</span> <span class="st">"Time"</span>,</span>
+<span id="cb8-77"><a aria-label="77"></a>    <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb8-78"><a aria-label="78"></a>    <span class="at">shape =</span> <span class="cn">NULL</span>,</span>
+<span id="cb8-79"><a aria-label="79"></a>    <span class="at">fill =</span> <span class="cn">NULL</span></span>
+<span id="cb8-80"><a aria-label="80"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-81"><a aria-label="81"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb8-82"><a aria-label="82"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
+<span id="cb8-83"><a aria-label="83"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb8-84"><a aria-label="84"></a>    <span class="at">panel.grid.minor =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>()</span>
+<span id="cb8-85"><a aria-label="85"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-risk-set-dropout-cartoon" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-risk-set-dropout-cartoon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in <a href="#/fig-risk-set-dropout-cartoon" class="quarto-xref">Figure&nbsp;2</a> show the number at risk at each marked time.
@@ -867,7 +871,7 @@ Figure&nbsp;2: Cartoon risk-set view showing individual follow-up lines. Filled 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in Figure&nbsp;2 show the number at risk at each marked time."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-3-1.png" width="672"></a></p>
+<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in Figure&nbsp;2 show the number at risk at each marked time."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-3-1.png" alt="Eight horizontal lines, one per person, start at time 0 and end at times from 2 to 8. Four end in a circle for an event, and four end in a square for a censoring time. Labels along the top give the number at risk: 8 at times 0 and 2, 6 at time 4, 4 at time 6, and 1 at time 8." width="672"></a></p>
 </figure>
 </div>
 </div>

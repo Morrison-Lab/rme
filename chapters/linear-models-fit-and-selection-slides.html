@@ -1409,7 +1409,7 @@ D = 2\sum_{i=1}^n
 + (n_i - y_i){\operatorname{log}\mathopen{}\left\{\frac{n_i - y_i}{n_i - \hat{\mu}_i}\right\}\mathclose{}}\right]\mathclose{}
 \tag{15}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-binomial-deviance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Binomial deviance for the beetle mortality data)</strong></span> In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the <a href="../chapters/Intro-to-GLMs.html#fig-beetles-mortality">beetle mortality data</a>. <a href="#/fig-binomial-deviance" class="quarto-xref">Figure&nbsp;5</a> shows the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion">proportions</a> and a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> to them. <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve --> We compute the <a href="#/def-deviance">deviance</a> from <a href="#/eq-binomial-deviance" class="quarto-xref">Equation&nbsp;15</a>, and compare it with the deviance that R reports:</p>
+<p><span class="theorem-title"><strong>Example 8 (Binomial deviance for the beetle mortality data)</strong></span> In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the <a href="../chapters/Intro-to-GLMs.html#fig-beetles-mortality">beetle mortality data</a>. <a href="#/fig-binomial-deviance" class="quarto-xref">Figure&nbsp;5</a> shows the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportions</a> and a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to them. <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve --> We compute the <a href="#/def-deviance">deviance</a> from <a href="#/eq-binomial-deviance" class="quarto-xref">Equation&nbsp;15</a>, and compare it with the deviance that R reports:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">data</span>(BeetleMortality, <span class="at">package =</span> <span class="st">"glmx"</span>)</span>
 <span id="cb29-2"><a aria-label="2"></a>beetle_fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
@@ -1457,7 +1457,7 @@ D = 2\sum_{i=1}^n
 <span id="cb30-14"><a aria-label="14"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-binomial-deviance" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-binomial-deviance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> curve follows <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve --> the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion">proportions</a> of beetles that died.
+Figure&nbsp;5: The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> curve follows <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve --> the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportions</a> of beetles that died.
 </figcaption><div aria-describedby="fig-binomial-deviance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1482,7 +1482,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/sds/model-validation.
 </ul></section><section class="slide level2"><div id="def-subject-specific-saturated-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Subject-specific saturated model)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: subject-specific -->
-<p>Consider a dataset with <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> and an <a href="../chapters/Intro-to-GLMs.html#def-outcome-distribution">outcome distribution</a> family. The <strong>subject-specific saturated model</strong> for that dataset and family gives each observation its own free mean parameter <span class="citation" data-cites="kleinbaum2010logistic wikipedia_saturated_model"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 9]</a>, p.&nbsp;311, <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>:</p>
+<p>Consider a dataset with <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> and an <a href="../chapters/Intro-to-GLMs.html#def-outcome-distribution">outcome distribution</a> family. The <strong>subject-specific saturated model</strong> for that dataset and family gives each observation its own free mean parameter <span class="citation" data-cites="kleinbaum2010logistic wikipedia_saturated_model"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 9]</a>, p.&nbsp;311, <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>:</p>
 <p><span id="eq-subject-specific-saturated-model"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[Y_i\right]\mathclose{}} \stackrel{\text{def}}{=}\mu_i,
 \quad i = 1, \ldots, n
@@ -1730,71 +1730,103 @@ D = 2\sum_{k=1}^q
 <div id="exm-dag-heat-deaths" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (high temperatures and mortality)</strong></span> Suppose the research question is: “What is the effect of high temperatures on deaths?”</p>
 <p>A plausible DAG (<a href="#/fig-dag-heat-deaths" class="quarto-xref">Figure&nbsp;7</a>) includes: high temperatures <span class="math inline">\(\rightarrow\)</span> deaths, high temperatures <span class="math inline">\(\rightarrow\)</span> blackouts, high temperatures <span class="math inline">\(\rightarrow\)</span> forest fires, blackouts <span class="math inline">\(\rightarrow\)</span> deaths, forest fires <span class="math inline">\(\rightarrow\)</span> air pollution, and both forest fires and air pollution <span class="math inline">\(\rightarrow\)</span> deaths <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6.3.3]</a></span>.</p>
-<div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>dag_heat_deaths <span class="ot">&lt;-</span> ggdag<span class="sc">::</span><span class="fu">dagify</span>(</span>
-<span id="cb34-2"><a aria-label="2"></a>  D <span class="sc">~</span> T <span class="sc">+</span> B <span class="sc">+</span> F <span class="sc">+</span> P,</span>
-<span id="cb34-3"><a aria-label="3"></a>  B <span class="sc">~</span> T,</span>
-<span id="cb34-4"><a aria-label="4"></a>  F <span class="sc">~</span> T,</span>
-<span id="cb34-5"><a aria-label="5"></a>  P <span class="sc">~</span> F,</span>
-<span id="cb34-6"><a aria-label="6"></a>  <span class="at">exposure =</span> <span class="st">"T"</span>,</span>
-<span id="cb34-7"><a aria-label="7"></a>  <span class="at">outcome =</span> <span class="st">"D"</span>,</span>
-<span id="cb34-8"><a aria-label="8"></a>  <span class="at">labels =</span> <span class="fu">c</span>(</span>
-<span id="cb34-9"><a aria-label="9"></a>    <span class="at">T =</span> <span class="st">"High temperatures"</span>,</span>
-<span id="cb34-10"><a aria-label="10"></a>    <span class="at">D =</span> <span class="st">"Deaths"</span>,</span>
-<span id="cb34-11"><a aria-label="11"></a>    <span class="at">B =</span> <span class="st">"Blackouts"</span>,</span>
-<span id="cb34-12"><a aria-label="12"></a>    <span class="at">F =</span> <span class="st">"Forest fires"</span>,</span>
-<span id="cb34-13"><a aria-label="13"></a>    <span class="at">P =</span> <span class="st">"Air pollution"</span></span>
-<span id="cb34-14"><a aria-label="14"></a>  )</span>
-<span id="cb34-15"><a aria-label="15"></a>)</span>
-<span id="cb34-16"><a aria-label="16"></a></span>
-<span id="cb34-17"><a aria-label="17"></a>dag_heat_deaths <span class="sc">|&gt;</span></span>
-<span id="cb34-18"><a aria-label="18"></a>  ggdag<span class="sc">::</span><span class="fu">ggdag</span>(<span class="at">use_labels =</span> <span class="st">"label"</span>) <span class="sc">+</span></span>
-<span id="cb34-19"><a aria-label="19"></a>  ggdag<span class="sc">::</span><span class="fu">theme_dag</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-dag-heat-deaths" class="quarto-float quarto-figure quarto-figure-center" alt="DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths.">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>node_x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">T =</span> <span class="dv">1</span>, <span class="at">D =</span> <span class="dv">1</span>, <span class="at">B =</span> <span class="dv">0</span>, <span class="at">F =</span> <span class="dv">2</span>, <span class="at">P =</span> <span class="fl">2.4</span>)</span>
+<span id="cb34-2"><a aria-label="2"></a>node_y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">T =</span> <span class="dv">3</span>, <span class="at">D =</span> <span class="dv">0</span>, <span class="at">B =</span> <span class="fl">1.5</span>, <span class="at">F =</span> <span class="dv">2</span>, <span class="at">P =</span> <span class="dv">1</span>)</span>
+<span id="cb34-3"><a aria-label="3"></a>node_positions <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">x =</span> node_x, <span class="at">y =</span> node_y)</span>
+<span id="cb34-4"><a aria-label="4"></a></span>
+<span id="cb34-5"><a aria-label="5"></a>dag_heat_deaths <span class="ot">&lt;-</span> ggdag<span class="sc">::</span><span class="fu">dagify</span>(</span>
+<span id="cb34-6"><a aria-label="6"></a>  D <span class="sc">~</span> T <span class="sc">+</span> B <span class="sc">+</span> F <span class="sc">+</span> P,</span>
+<span id="cb34-7"><a aria-label="7"></a>  B <span class="sc">~</span> T,</span>
+<span id="cb34-8"><a aria-label="8"></a>  F <span class="sc">~</span> T,</span>
+<span id="cb34-9"><a aria-label="9"></a>  P <span class="sc">~</span> F,</span>
+<span id="cb34-10"><a aria-label="10"></a>  <span class="at">exposure =</span> <span class="st">"T"</span>,</span>
+<span id="cb34-11"><a aria-label="11"></a>  <span class="at">outcome =</span> <span class="st">"D"</span>,</span>
+<span id="cb34-12"><a aria-label="12"></a>  <span class="at">labels =</span> <span class="fu">c</span>(</span>
+<span id="cb34-13"><a aria-label="13"></a>    <span class="at">T =</span> <span class="st">"High temperatures"</span>,</span>
+<span id="cb34-14"><a aria-label="14"></a>    <span class="at">D =</span> <span class="st">"Deaths"</span>,</span>
+<span id="cb34-15"><a aria-label="15"></a>    <span class="at">B =</span> <span class="st">"Blackouts"</span>,</span>
+<span id="cb34-16"><a aria-label="16"></a>    <span class="at">F =</span> <span class="st">"Forest fires"</span>,</span>
+<span id="cb34-17"><a aria-label="17"></a>    <span class="at">P =</span> <span class="st">"Air pollution"</span></span>
+<span id="cb34-18"><a aria-label="18"></a>  ),</span>
+<span id="cb34-19"><a aria-label="19"></a>  <span class="at">coords =</span> node_positions</span>
+<span id="cb34-20"><a aria-label="20"></a>)</span>
+<span id="cb34-21"><a aria-label="21"></a></span>
+<span id="cb34-22"><a aria-label="22"></a>dag_heat_deaths <span class="sc">|&gt;</span></span>
+<span id="cb34-23"><a aria-label="23"></a>  ggdag<span class="sc">::</span><span class="fu">tidy_dagitty</span>() <span class="sc">|&gt;</span></span>
+<span id="cb34-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb34-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">xend =</span> xend, <span class="at">yend =</span> yend) <span class="sc">+</span></span>
+<span id="cb34-26"><a aria-label="26"></a>  ggdag<span class="sc">::</span><span class="fu">geom_dag_edges</span>() <span class="sc">+</span></span>
+<span id="cb34-27"><a aria-label="27"></a>  ggdag<span class="sc">::</span><span class="fu">geom_dag_label</span>(</span>
+<span id="cb34-28"><a aria-label="28"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> label),</span>
+<span id="cb34-29"><a aria-label="29"></a>    <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="fl">4.5</span></span>
+<span id="cb34-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb34-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">xlim</span>(<span class="sc">-</span><span class="fl">0.6</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb34-32"><a aria-label="32"></a>  ggdag<span class="sc">::</span><span class="fu">theme_dag</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-dag-heat-deaths" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dag-heat-deaths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: DAG for the high temperatures and mortality example.
+Figure&nbsp;7: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects.
 </figcaption><div aria-describedby="fig-dag-heat-deaths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-fit-and-selection_files/figure-revealjs/fig-dag-heat-deaths-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;7: DAG for the high temperatures and mortality example."><img data-src="linear-models-fit-and-selection_files/figure-revealjs/fig-dag-heat-deaths-1.png" alt="DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths." width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-30-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;7: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects."><img data-src="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-30-1.png" alt="Causal diagram with five variables. High temperatures, at the top, has arrows to deaths, blackouts, and forest fires. Forest fires has arrows to air pollution and deaths. Blackouts and air pollution each have an arrow to deaths, at the bottom." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 <p>If our <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand">estimand</a> is the total effect of high temperatures on deaths, then blackouts, forest fires, and air pollution are mediators on downstream pathways. Adjusting for them would remove part of the effect we are trying to estimate.</p>
 <p>But if the estimand changes to the effect of blackouts on deaths, then high temperatures become a confounder because they are a common cause of both blackouts and deaths. So the same variable can be “adjust for” or “do not adjust for” depending on the causal question.</p>
 </div>
 <div id="exm-dag-salmonellosis-weather" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (salmonellosis and weather)</strong></span> For daily salmonellosis counts, a plausible DAG (<a href="#/fig-dag-salmonellosis-weather" class="quarto-xref">Figure&nbsp;8</a>) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6.3.3]</a></span>.</p>
-<div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>dag_salmonellosis_weather <span class="ot">&lt;-</span> ggdag<span class="sc">::</span><span class="fu">dagify</span>(</span>
-<span id="cb35-2"><a aria-label="2"></a>  S <span class="sc">~</span> T <span class="sc">+</span> R <span class="sc">+</span> C,</span>
-<span id="cb35-3"><a aria-label="3"></a>  H <span class="sc">~</span> T <span class="sc">+</span> R,</span>
-<span id="cb35-4"><a aria-label="4"></a>  T <span class="sc">~</span> Se,</span>
-<span id="cb35-5"><a aria-label="5"></a>  R <span class="sc">~</span> Se,</span>
-<span id="cb35-6"><a aria-label="6"></a>  <span class="at">labels =</span> <span class="fu">c</span>(</span>
-<span id="cb35-7"><a aria-label="7"></a>    <span class="at">S =</span> <span class="st">"Salmonellosis"</span>,</span>
-<span id="cb35-8"><a aria-label="8"></a>    <span class="at">T =</span> <span class="st">"Temperature"</span>,</span>
-<span id="cb35-9"><a aria-label="9"></a>    <span class="at">R =</span> <span class="st">"Rainfall"</span>,</span>
-<span id="cb35-10"><a aria-label="10"></a>    <span class="at">H =</span> <span class="st">"Humidity"</span>,</span>
-<span id="cb35-11"><a aria-label="11"></a>    <span class="at">C =</span> <span class="st">"Test change"</span>,</span>
-<span id="cb35-12"><a aria-label="12"></a>    <span class="at">Se =</span> <span class="st">"Season"</span></span>
-<span id="cb35-13"><a aria-label="13"></a>  )</span>
-<span id="cb35-14"><a aria-label="14"></a>)</span>
-<span id="cb35-15"><a aria-label="15"></a></span>
-<span id="cb35-16"><a aria-label="16"></a>dag_salmonellosis_weather <span class="sc">|&gt;</span></span>
-<span id="cb35-17"><a aria-label="17"></a>  ggdag<span class="sc">::</span><span class="fu">ggdag</span>(<span class="at">use_labels =</span> <span class="st">"label"</span>) <span class="sc">+</span></span>
-<span id="cb35-18"><a aria-label="18"></a>  ggdag<span class="sc">::</span><span class="fu">theme_dag</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-dag-salmonellosis-weather" class="quarto-float quarto-figure quarto-figure-center" alt="DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis.">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>node_x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Se =</span> <span class="fl">1.5</span>, <span class="at">C =</span> <span class="dv">0</span>, <span class="at">T =</span> <span class="dv">1</span>, <span class="at">R =</span> <span class="dv">2</span>, <span class="at">S =</span> <span class="fl">0.8</span>, <span class="at">H =</span> <span class="fl">2.2</span>)</span>
+<span id="cb35-2"><a aria-label="2"></a>node_y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Se =</span> <span class="dv">3</span>, <span class="at">C =</span> <span class="fl">1.5</span>, <span class="at">T =</span> <span class="fl">1.5</span>, <span class="at">R =</span> <span class="fl">1.5</span>, <span class="at">S =</span> <span class="dv">0</span>, <span class="at">H =</span> <span class="dv">0</span>)</span>
+<span id="cb35-3"><a aria-label="3"></a>node_positions <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">x =</span> node_x, <span class="at">y =</span> node_y)</span>
+<span id="cb35-4"><a aria-label="4"></a></span>
+<span id="cb35-5"><a aria-label="5"></a>dag_salmonellosis_weather <span class="ot">&lt;-</span> ggdag<span class="sc">::</span><span class="fu">dagify</span>(</span>
+<span id="cb35-6"><a aria-label="6"></a>  S <span class="sc">~</span> T <span class="sc">+</span> R <span class="sc">+</span> C,</span>
+<span id="cb35-7"><a aria-label="7"></a>  H <span class="sc">~</span> T <span class="sc">+</span> R,</span>
+<span id="cb35-8"><a aria-label="8"></a>  T <span class="sc">~</span> Se,</span>
+<span id="cb35-9"><a aria-label="9"></a>  R <span class="sc">~</span> Se,</span>
+<span id="cb35-10"><a aria-label="10"></a>  <span class="at">labels =</span> <span class="fu">c</span>(</span>
+<span id="cb35-11"><a aria-label="11"></a>    <span class="at">S =</span> <span class="st">"Salmonellosis"</span>,</span>
+<span id="cb35-12"><a aria-label="12"></a>    <span class="at">T =</span> <span class="st">"Temperature"</span>,</span>
+<span id="cb35-13"><a aria-label="13"></a>    <span class="at">R =</span> <span class="st">"Rainfall"</span>,</span>
+<span id="cb35-14"><a aria-label="14"></a>    <span class="at">H =</span> <span class="st">"Humidity"</span>,</span>
+<span id="cb35-15"><a aria-label="15"></a>    <span class="at">C =</span> <span class="st">"Test change"</span>,</span>
+<span id="cb35-16"><a aria-label="16"></a>    <span class="at">Se =</span> <span class="st">"Season"</span></span>
+<span id="cb35-17"><a aria-label="17"></a>  ),</span>
+<span id="cb35-18"><a aria-label="18"></a>  <span class="at">coords =</span> node_positions</span>
+<span id="cb35-19"><a aria-label="19"></a>)</span>
+<span id="cb35-20"><a aria-label="20"></a></span>
+<span id="cb35-21"><a aria-label="21"></a>dag_salmonellosis_weather <span class="sc">|&gt;</span></span>
+<span id="cb35-22"><a aria-label="22"></a>  ggdag<span class="sc">::</span><span class="fu">tidy_dagitty</span>() <span class="sc">|&gt;</span></span>
+<span id="cb35-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb35-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">xend =</span> xend, <span class="at">yend =</span> yend) <span class="sc">+</span></span>
+<span id="cb35-25"><a aria-label="25"></a>  ggdag<span class="sc">::</span><span class="fu">geom_dag_edges</span>() <span class="sc">+</span></span>
+<span id="cb35-26"><a aria-label="26"></a>  ggdag<span class="sc">::</span><span class="fu">geom_dag_label</span>(</span>
+<span id="cb35-27"><a aria-label="27"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> label),</span>
+<span id="cb35-28"><a aria-label="28"></a>    <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="fl">4.5</span></span>
+<span id="cb35-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb35-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">xlim</span>(<span class="sc">-</span><span class="fl">0.6</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb35-31"><a aria-label="31"></a>  ggdag<span class="sc">::</span><span class="fu">theme_dag</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-dag-salmonellosis-weather" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dag-salmonellosis-weather-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: DAG for the salmonellosis and weather example.
+Figure&nbsp;8: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects.
 </figcaption><div aria-describedby="fig-dag-salmonellosis-weather-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-fit-and-selection_files/figure-revealjs/fig-dag-salmonellosis-weather-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;8: DAG for the salmonellosis and weather example."><img data-src="linear-models-fit-and-selection_files/figure-revealjs/fig-dag-salmonellosis-weather-1.png" alt="DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis." width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-31-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;8: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects."><img data-src="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-31-1.png" alt="Causal diagram with six variables. Season, at the top, has arrows to temperature and rainfall. Temperature and rainfall each have an arrow to salmonellosis and an arrow to humidity. Test change has one arrow, to salmonellosis. No arrow joins humidity and salmonellosis." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 <p>The same DAG can include a “change in test” indicator when surveillance switched to a more sensitive diagnostic test. That variable can improve predictive accuracy and face validity, but omitting it does not invalidate causal interpretation for temperature and rainfall effects if it is not on their causal paths <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6.3.3]</a></span>.</p>
 <p>Likewise, season may cause both temperature and rainfall, but if season has no direct path to salmonellosis beyond those weather variables, including season can obscure interpretation of the proximal weather effects <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6.3.3]</a></span>.</p>
@@ -2221,7 +2253,7 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 <span id="cb47-17"><a aria-label="17"></a>  <span class="fu">geom_boxplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-36-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-36-1.png" width="672"></a></p>
+<figure><p><a href="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-38-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-38-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2458,7 +2490,7 @@ Figure&nbsp;13: Lasso selection
 <span id="cb54-2"><a aria-label="2"></a><span class="fu">plot</span>(cvfit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-42-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-42-1.png" width="672"></a></p>
+<figure><p><a href="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-44-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-44-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3487,7 +3519,7 @@ F
 <span id="cb73-3"><a aria-label="3"></a>nu <span class="ot">&lt;-</span> <span class="fu">df.residual</span>(bw_lm2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>For the <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">interaction coefficient</a> in <a href="#/exm-rss-one-coef" class="quarto-xref">Example&nbsp;18</a>, the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test">t-statistic</a> is -0.441 with 20 df. Its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> is 0.195, and the <a href="#/def-partial-F-statistic">partial F-statistic</a> is 0.195. The <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-values</a> are 0.6639 from the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test">t-test</a> and 0.6639 from the F-test.</p>
+<p>For the <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">interaction coefficient</a> in <a href="#/exm-rss-one-coef" class="quarto-xref">Example&nbsp;18</a>, the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test" class="cross-site-xref">t-statistic</a> is -0.441 with 20 df. Its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> is 0.195, and the <a href="#/def-partial-F-statistic">partial F-statistic</a> is 0.195. The <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> are 0.6639 from the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test" class="cross-site-xref">t-test</a> and 0.6639 from the F-test.</p>
 <p><a href="#/fig-partial-f-t" class="quarto-xref">Figure&nbsp;20</a> shows the two p-values as areas.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a aria-label="1"></a>t_obs <span class="ot">&lt;-</span> <span class="fu">abs</span>(t_test[[<span class="st">"t value"</span>]])</span>
 <span id="cb74-2"><a aria-label="2"></a>panel_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"t-test: two tails"</span>, <span class="st">"F-test: one tail"</span>)</span>
@@ -3512,7 +3544,7 @@ F
 <span id="cb74-21"><a aria-label="21"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Value of the test statistic"</span>, <span class="at">y =</span> <span class="st">"Density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-partial-f-t" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-partial-f-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;20: Null <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> of the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test">t-statistic</a> and the F-statistic. In each panel, the shaded area is the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-value</a>.
+Figure&nbsp;20: Null <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> of the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test" class="cross-site-xref">t-statistic</a> and the F-statistic. In each panel, the shaded area is the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a>.
 </figcaption><div aria-describedby="fig-partial-f-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3527,15 +3559,15 @@ Figure&nbsp;20: Null <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-f-not-t" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (An F-test that no single t-test can replace)</strong></span> R includes a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data set</a> called <code>PlantGrowth</code>, which gives the dry mass of 30 plants (<a href="#/fig-f-not-t" class="quarto-xref">Figure&nbsp;21</a>). Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.</p>
+<p><span class="theorem-title"><strong>Example 20 (An F-test that no single t-test can replace)</strong></span> R includes a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> called <code>PlantGrowth</code>, which gives the dry mass of 30 plants (<a href="#/fig-f-not-t" class="quarto-xref">Figure&nbsp;21</a>). Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a aria-label="1"></a>plant_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> PlantGrowth)</span>
 <span id="cb75-2"><a aria-label="2"></a>plant_t <span class="ot">&lt;-</span> <span class="fu">summary</span>(plant_lm)<span class="sc">$</span>coefficients</span>
 <span id="cb75-3"><a aria-label="3"></a>plant_f <span class="ot">&lt;-</span> <span class="fu">anova</span>(plant_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The model has two <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> for the groups, and each one compares a treatment with no treatment. The <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test">t-tests</a> give <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-values</a> of 0.194 for treatment 1 and 0.088 for treatment 2. The F-test of both coefficients (<span class="math inline">\(q = 2\)</span>) gives a p-value of 0.016.</p>
-<p>The two treatments differ from each other the most, and neither t-test compares them. The F-test does, because it asks whether all three group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">means</a> are equal.</p>
+<p>The model has two <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> for the groups, and each one compares a treatment with no treatment. The <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test" class="cross-site-xref">t-tests</a> give <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> of 0.194 for treatment 1 and 0.088 for treatment 2. The F-test of both coefficients (<span class="math inline">\(q = 2\)</span>) gives a p-value of 0.016.</p>
+<p>The two treatments differ from each other the most, and neither t-test compares them. The F-test does, because it asks whether all three group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">means</a> are equal.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a aria-label="1"></a>plants <span class="ot">&lt;-</span> <span class="fu">transform</span>(</span>
 <span id="cb76-2"><a aria-label="2"></a>  PlantGrowth,</span>
 <span id="cb76-3"><a aria-label="3"></a>  <span class="at">group =</span> <span class="fu">factor</span>(</span>
@@ -3554,7 +3586,7 @@ Figure&nbsp;20: Null <a href="https://morrison-lab.github.io/pds/random-variable
 <span id="cb76-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> <span class="st">"Dry mass"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-f-not-t" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-f-not-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;21: Dry mass in the <code>PlantGrowth</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. Diamonds mark the group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">means</a>.
+Figure&nbsp;21: Dry mass in the <code>PlantGrowth</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. Diamonds mark the group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">means</a>.
 </figcaption><div aria-describedby="fig-f-not-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">

@@ -666,31 +666,35 @@ Table&nbsp;2: <code>birthweight</code> data reshaped
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>plot1 <span class="ot">&lt;-</span> bw <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
-<span id="cb8-3"><a aria-label="3"></a>    <span class="at">x =</span> age,</span>
-<span id="cb8-4"><a aria-label="4"></a>    <span class="at">y =</span> weight,</span>
-<span id="cb8-5"><a aria-label="5"></a>    <span class="at">shape =</span> sex,</span>
-<span id="cb8-6"><a aria-label="6"></a>    <span class="at">col =</span> sex</span>
-<span id="cb8-7"><a aria-label="7"></a>  )) <span class="sc">+</span></span>
-<span id="cb8-8"><a aria-label="8"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb8-9"><a aria-label="9"></a>  <span class="fu">xlab</span>(<span class="st">"Gestational age (weeks)"</span>) <span class="sc">+</span></span>
-<span id="cb8-10"><a aria-label="10"></a>  <span class="fu">ylab</span>(<span class="st">"Birthweight (grams)"</span>) <span class="sc">+</span></span>
-<span id="cb8-11"><a aria-label="11"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb8-12"><a aria-label="12"></a>  <span class="co"># expand_limits(y = 0, x = 0) +</span></span>
-<span id="cb8-13"><a aria-label="13"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">7</span>)</span>
-<span id="cb8-14"><a aria-label="14"></a><span class="fu">print</span>(plot1 <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>sex))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-plot-birthweight1" class="quarto-float quarto-figure quarto-figure-center">
+      }</style></aside><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>plot1 <span class="ot">&lt;-</span></span>
+<span id="cb8-2"><a aria-label="2"></a>  bw <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-4"><a aria-label="4"></a>  <span class="fu">aes</span>(</span>
+<span id="cb8-5"><a aria-label="5"></a>    <span class="at">x =</span> age,</span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="at">y =</span> weight,</span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="at">shape =</span> sex,</span>
+<span id="cb8-8"><a aria-label="8"></a>    <span class="at">col =</span> sex</span>
+<span id="cb8-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-10"><a aria-label="10"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb8-11"><a aria-label="11"></a>  <span class="fu">xlab</span>(<span class="st">"Gestational age (weeks)"</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a aria-label="12"></a>  <span class="fu">ylab</span>(<span class="st">"Birthweight (grams)"</span>) <span class="sc">+</span></span>
+<span id="cb8-13"><a aria-label="13"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb8-14"><a aria-label="14"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">7</span>)</span>
+<span id="cb8-15"><a aria-label="15"></a>plot1 <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-plot-birthweight1" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-plot-birthweight1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: <code>birthweight</code> data (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> Example 2.2.2)
+Figure&nbsp;2: Birthweight against gestational age, by sex, in the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> Example 2.2.2)
 </figcaption><div aria-describedby="fig-plot-birthweight1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Linear-models-overview_files/figure-revealjs/fig-plot-birthweight1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: birthweight data (@dobson4e Example 2.2.2)"><img data-src="Linear-models-overview_files/figure-revealjs/fig-plot-birthweight1-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Birthweight against gestational age, by sex, in the birthweight data (@dobson4e Example 2.2.2)"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-2-1.png" alt="Two scatter plots of birthweight against gestational age, for 12 females and 12 males. Birthweights increase from about 2400 to 3300 grams between 36 and 42 weeks for females, and from about 2600 to 3500 grams between 35 and 41 weeks for males." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 </section><section class="slide level2 scrollable"><h3 class="smaller" id="data-notation">Data notation</h3>
 <aside class="notes"><p>Let’s define some notation to represent this data:</p>
@@ -847,7 +851,7 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Graph of Model&nbsp;1 for birthweight data"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-3-1.png" width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Graph of Model&nbsp;1 for birthweight data"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1261,29 +1265,31 @@ Table&nbsp;4: Birthweight model with interaction term
 </div><div class="column" style="width:5%;">
 
 </div><div class="column" style="width:55%;">
-<div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>bw <span class="ot">&lt;-</span></span>
 <span id="cb15-2"><a aria-label="2"></a>  bw <span class="sc">|&gt;</span></span>
-<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb15-4"><a aria-label="4"></a>    <span class="at">predlm2 =</span> <span class="fu">predict</span>(bw_lm2)</span>
-<span id="cb15-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb15-6"><a aria-label="6"></a>  <span class="fu">arrange</span>(sex, age)</span>
-<span id="cb15-7"><a aria-label="7"></a></span>
-<span id="cb15-8"><a aria-label="8"></a>plot1_interact <span class="ot">&lt;-</span></span>
-<span id="cb15-9"><a aria-label="9"></a>  plot1 <span class="sc">%+%</span> bw <span class="sc">+</span></span>
-<span id="cb15-10"><a aria-label="10"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> predlm2))</span>
-<span id="cb15-11"><a aria-label="11"></a></span>
-<span id="cb15-12"><a aria-label="12"></a><span class="fu">print</span>(plot1_interact)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-bw-interaction" class="quarto-float quarto-figure quarto-figure-center">
+<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">predlm2 =</span> <span class="fu">predict</span>(bw_lm2)) <span class="sc">|&gt;</span></span>
+<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">arrange</span>(sex, age)</span>
+<span id="cb15-5"><a aria-label="5"></a></span>
+<span id="cb15-6"><a aria-label="6"></a>plot1_interact <span class="ot">&lt;-</span></span>
+<span id="cb15-7"><a aria-label="7"></a>  plot1 <span class="sc">%+%</span></span>
+<span id="cb15-8"><a aria-label="8"></a>  bw <span class="sc">+</span></span>
+<span id="cb15-9"><a aria-label="9"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> predlm2))</span>
+<span id="cb15-10"><a aria-label="10"></a></span>
+<span id="cb15-11"><a aria-label="11"></a>plot1_interact</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-bw-interaction" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bw-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Birthweight model with interaction term
+Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> between sex and gestational age
 </figcaption><div aria-describedby="fig-bw-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Linear-models-overview_files/figure-revealjs/fig-bw-interaction-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Birthweight model with interaction term"><img data-src="Linear-models-overview_files/figure-revealjs/fig-bw-interaction-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Birthweight model with an interaction between sex and gestational age"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Scatter plot of birthweight against gestational age with one fitted line for each sex. The line for males is higher at every age shown, by about 210 grams at 36 weeks and about 140 grams at 40 weeks, because the line for females is steeper." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 </div><aside class="notes"><p>Now we can see that the lines aren’t parallel.</p>
 <style type="text/css">
@@ -1828,37 +1834,27 @@ Table&nbsp;7: Birthweight model - stratified betas
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>ggbw <span class="ot">&lt;-</span></span>
-<span id="cb20-2"><a aria-label="2"></a>  bw <span class="sc">|&gt;</span></span>
-<span id="cb20-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(</span>
-<span id="cb20-4"><a aria-label="4"></a>    <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> weight)</span>
-<span id="cb20-5"><a aria-label="5"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-6"><a aria-label="6"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb20-7"><a aria-label="7"></a>  <span class="fu">xlab</span>(<span class="st">"Gestational Age (weeks)"</span>) <span class="sc">+</span></span>
-<span id="cb20-8"><a aria-label="8"></a>  <span class="fu">ylab</span>(<span class="st">"Birth Weight (g)"</span>)</span>
-<span id="cb20-9"><a aria-label="9"></a></span>
-<span id="cb20-10"><a aria-label="10"></a>ggbw2 <span class="ot">&lt;-</span> ggbw <span class="sc">+</span></span>
-<span id="cb20-11"><a aria-label="11"></a>  <span class="fu">stat_smooth</span>(</span>
-<span id="cb20-12"><a aria-label="12"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
-<span id="cb20-13"><a aria-label="13"></a>    <span class="at">formula =</span> y <span class="sc">~</span> <span class="fu">log</span>(x),</span>
-<span id="cb20-14"><a aria-label="14"></a>    <span class="at">geom =</span> <span class="st">"smooth"</span></span>
-<span id="cb20-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-16"><a aria-label="16"></a>  <span class="fu">xlab</span>(<span class="st">"Gestational Age (weeks)"</span>) <span class="sc">+</span></span>
-<span id="cb20-17"><a aria-label="17"></a>  <span class="fu">ylab</span>(<span class="st">"Birth Weight (g)"</span>)</span>
-<span id="cb20-18"><a aria-label="18"></a></span>
-<span id="cb20-19"><a aria-label="19"></a></span>
-<span id="cb20-20"><a aria-label="20"></a>ggbw2 <span class="sc">|&gt;</span> <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-birthweight-log-x" class="quarto-float quarto-figure quarto-figure-center">
+      }</style></aside><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>bw <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb20-3"><a aria-label="3"></a>  <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> weight) <span class="sc">+</span></span>
+<span id="cb20-4"><a aria-label="4"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb20-5"><a aria-label="5"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> <span class="fu">log</span>(x)) <span class="sc">+</span></span>
+<span id="cb20-6"><a aria-label="6"></a>  <span class="fu">xlab</span>(<span class="st">"Gestational age (weeks)"</span>) <span class="sc">+</span></span>
+<span id="cb20-7"><a aria-label="7"></a>  <span class="fu">ylab</span>(<span class="st">"Birthweight (grams)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-birthweight-log-x" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-birthweight-log-x-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: <code>birthweight</code> model with <code>age</code> entering on log scale
+Figure&nbsp;5: <code>birthweight</code> model with the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of <code>age</code> as the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>, with its 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>
 </figcaption><div aria-describedby="fig-birthweight-log-x-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Linear-models-overview_files/figure-revealjs/fig-birthweight-log-x-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: birthweight model with age entering on log scale"><img data-src="Linear-models-overview_files/figure-revealjs/fig-birthweight-log-x-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: birthweight model with the log of age as the covariate, with its 95% confidence band"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-19-1.png" alt="Scatter plot of birthweight against gestational age with one fitted curve and its confidence band. The curve is almost straight. It rises from about 2550 grams at 35 weeks to about 3350 grams at 42 weeks." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 </section><section class="slide level2"><aside class="notes"><p><a href="#/fig-hers-log-x" class="quarto-xref">Figure&nbsp;6</a> displays an example with a more obvious curve. Its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> come from a clinical trial.</p>
 <p>The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) <span class="citation" data-cites="HulleyStephen1998RToE"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
@@ -1894,7 +1890,7 @@ Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the <a href="
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-20-1.png" alt="Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2324,7 +2320,7 @@ Figure&nbsp;7: Two-panel comparison of the fitted <code>birthweight</code> model
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-21-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-21-1.png" width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png" alt="Two scatter plots of birthweight against gestational age, without and with centering age. Each has a fitted line for each sex, inside a narrow confidence band and a wide prediction band. The two panels look identical." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2592,7 +2588,7 @@ Figure&nbsp;8: Fasting glucose by numeric coding of diabetes treatment: women (g
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-28-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-28-1.png" alt="Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png" alt="Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2761,7 +2757,7 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png" alt="The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-34-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-34-1.png" alt="The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3047,18 +3043,18 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 <span id="cb43-7"><a aria-label="7"></a>ci <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">confint</span>(bw_lm2)[<span class="st">"sexmale:age"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#/fig-intxn-two-readings" class="quarto-xref">Figure&nbsp;10</a> shows both readings of <span class="math inline">\(\hat{\beta}_{AM}\)</span> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a> (<a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a>).</p>
-<p><em><a href="#/def-coef-interp-procedure">Difference of</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slopes</a></em> (left panel): mean birthweight rises by 112 grams per week among males and by 130.4 grams per week among females. The <a href="#/def-coef-interp-procedure">difference</a> is</p>
+<p><a href="#/fig-intxn-two-readings" class="quarto-xref">Figure&nbsp;10</a> shows both readings of <span class="math inline">\(\hat{\beta}_{AM}\)</span> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a> (<a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a>).</p>
+<p><em><a href="#/def-coef-interp-procedure">Difference of</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a></em> (left panel): mean birthweight rises by 112 grams per week among males and by 130.4 grams per week among females. The <a href="#/def-coef-interp-procedure">difference</a> is</p>
 <p><span id="eq-bw-diff-of-slopes"><span class="math display">\[
 \hat{\beta}_{AM} = 112 - 130.4 = -18.4
 \text{ grams per week.}
 \tag{37}\]</span></span></p>
-<p><em><a href="#/def-coef-interp-procedure">Slope of differences</a></em> (right panel): the gap between the lines is 210 grams at 36 weeks and 136.3 grams at 40 weeks. The gap changes at a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a> of</p>
+<p><em><a href="#/def-coef-interp-procedure">Slope of differences</a></em> (right panel): the gap between the lines is 210 grams at 36 weeks and 136.3 grams at 40 weeks. The gap changes at a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> of</p>
 <p><span id="eq-bw-slope-of-diffs"><span class="math display">\[
 \hat{\beta}_{AM} = \frac{136.3 - 210}{40 - 36} = -18.4
 \text{ grams per week.}
 \tag{38}\]</span></span></p>
-<p>In this model, males are heavier than females on average at both ages, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> gap narrows by about 18 grams with each extra week. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> don’t settle the direction of this change: the 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a> for <span class="math inline">\(\beta_{AM}\)</span> runs from -106 to 69 grams per week, which includes 0 (parallel lines).</p>
+<p>In this model, males are heavier than females on average at both ages, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> gap narrows by about 18 grams with each extra week. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> don’t settle the direction of this change: the 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for <span class="math inline">\(\beta_{AM}\)</span> runs from -106 to 69 grams per week, which includes 0 (parallel lines).</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mean birthweight"</span>, <span class="st">"Gap: male minus female"</span>)</span>
 <span id="cb44-2"><a aria-label="2"></a>ages <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(bw<span class="sc">$</span>age), <span class="fu">max</span>(bw<span class="sc">$</span>age), <span class="at">by =</span> <span class="fl">0.1</span>)</span>
 <span id="cb44-3"><a aria-label="3"></a>lines_df <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">age =</span> ages, <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>))</span>
@@ -3108,7 +3104,7 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 <span id="cb44-47"><a aria-label="47"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-intxn-two-readings" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-intxn-two-readings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: Mean birthweight by sex, and the gap between the sexes, in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model. Left: the two lines from <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence band</a>.
+Figure&nbsp;10: Mean birthweight by sex, and the gap between the sexes, in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model. Left: the two lines from <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;15</a>. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
 </figcaption><div aria-describedby="fig-intxn-two-readings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">

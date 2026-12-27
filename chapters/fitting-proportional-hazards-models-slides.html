@@ -1223,7 +1223,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {{\color{red}{\theta_{{\mathbb{h
       }</style></aside></section><section id="the-log-partial-likelihood" class="slide level2" data-number="2.1"><h2>
 <span class="header-section-number">2.1</span> The log partial likelihood</h2>
 <div id="thm-ph-partial-loglik" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (The log partial likelihood is a sum over the event times)</strong></span> Suppose there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">logarithm</a> of the <a href="#/def-ph-partial-lik">Cox partial likelihood</a> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> with one term per event time: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <!-- check-prose-symbols: allow: the display equation shows it --> the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> of the subject who fails, minus the logarithm of the <a href="#/def-ph-risk-set-score">risk-set score total</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (The log partial likelihood is a sum over the event times)</strong></span> Suppose there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="#/def-ph-partial-lik">Cox partial likelihood</a> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> with one term per event time: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <!-- check-prose-symbols: allow: the display equation shows it --> the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> of the subject who fails, minus the logarithm of the <a href="#/def-ph-risk-set-score">risk-set score total</a>:</p>
 <p><span id="eq-ph-partial-loglik"><span class="math display">\[
 \ell^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^{K} \mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - {\operatorname{log}\mathopen{}\left\{{{\color{red}{S_i}}}\right\}\mathclose{}}\right\}\mathclose{} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik --&gt;
 \tag{23}\]</span></span></p>
@@ -1630,7 +1630,7 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="thm-ph-full-loglik" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (The full log-likelihood is a sum over the subjects)</strong></span> Suppose censoring is <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">noninformative</a>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> of the <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> has one term per subject: the <a href="../chapters/proportional-hazards-models.html#def-loghaz">log hazard</a> at the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up">follow-up</a> time <span class="math inline">\(Y_j\)</span>, if the subject failed then (<span class="math inline">\(D_j = 1\)</span>), minus the subject’s <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at <span class="math inline">\(Y_j\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 4 (The full log-likelihood is a sum over the subjects)</strong></span> Suppose censoring is <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">noninformative</a>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of the <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> has one term per subject: the <a href="../chapters/proportional-hazards-models.html#def-loghaz">log hazard</a> at the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time <span class="math inline">\(Y_j\)</span>, if the subject failed then (<span class="math inline">\(D_j = 1\)</span>), minus the subject’s <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at <span class="math inline">\(Y_j\)</span>:</p>
 <p><span id="eq-ph-full-loglik"><span class="math display">\[
 {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{blue}{{\mathbb{h}}_0}}}\right)\mathclose{}} = \sum_{j=1}^n\mathopen{}\left\{
 D_j \mathopen{}\left({{\color{blue}{{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_0(Y_j)\right\}\mathclose{}}}}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
@@ -1676,7 +1676,7 @@ D_j \mathopen{}\left({{\color{blue}{{\operatorname{log}\mathopen{}\left\{{\mathb
 \tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-ph-full-score" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (The full score is a sum of covariate vectors times observed minus expected events)</strong></span> Take the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> as given. Then the gradient of the <a href="#/thm-ph-full-loglik">full log-likelihood</a> with respect to the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> <!-- check-prose-symbols: allow: the display equation shows it --> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> over the subjects of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector">covariate vector</a>, multiplied by the observed number of events, <span class="math inline">\(D_j\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> minus the subject’s <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up">follow-up</a> time:</p>
+<p><span class="theorem-title"><strong>Theorem 5 (The full score is a sum of covariate vectors times observed minus expected events)</strong></span> Take the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> as given. Then the gradient of the <a href="#/thm-ph-full-loglik">full log-likelihood</a> with respect to the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> <!-- check-prose-symbols: allow: the display equation shows it --> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> over the subjects of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, multiplied by the observed number of events, <span class="math inline">\(D_j\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> minus the subject’s <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time:</p>
 <p><span id="eq-ph-full-score"><span class="math display">\[
 \underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{blue}{{\mathbb{h}}_0}}}\right)\mathclose{}}}_{p \times 1}
 = \sum_{j=1}^n
@@ -1776,7 +1776,7 @@ Table&nbsp;2: Observed and expected events at the <a href="https://morrison-lab.
 <p>Only the exposed subjects, A and C, have a nonzero <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a>, so the <a href="#/thm-ph-full-score">full score</a> is <span class="math inline">\(0.64 + (-0.64) = 0\)</span>. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> numbers of events add up to 3, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> which is the observed number of events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 </div>
 </section><section class="slide level2"><div id="thm-ph-full-hessian" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (The full Hessian for the coefficients is minus a weighted sum of outer products)</strong></span> Take the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> as given. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian">Hessian</a> of the <a href="#/thm-ph-full-loglik">full log-likelihood</a> with respect to the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is minus the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> over the subjects of the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product">outer product</a> of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector">covariate vector</a> with itself, weighted by the subject’s <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up">follow-up</a> time:</p>
+<p><span class="theorem-title"><strong>Theorem 6 (The full Hessian for the coefficients is minus a weighted sum of outer products)</strong></span> Take the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> as given. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian" class="cross-site-xref">Hessian</a> of the <a href="#/thm-ph-full-loglik">full log-likelihood</a> with respect to the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is minus the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> over the subjects of the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product" class="cross-site-xref">outer product</a> of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> with itself, weighted by the subject’s <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time:</p>
 <p><span id="eq-ph-full-hessian"><span class="math display">\[
 \underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{blue}{{\mathbb{h}}_0}}}\right)\mathclose{}}}_{p \times p} % &lt;!-- check-macro-expansions: allow: a derivative operator, not a product --&gt;
 = -\sum_{j=1}^n
@@ -1825,8 +1825,8 @@ Table&nbsp;2: Observed and expected events at the <a href="https://morrison-lab.
 </details>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>bmt.cox <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group, <span class="at">data =</span> bmt)</span>
-<span id="cb11-2"><a aria-label="2"></a><span class="fu">summary</span>(bmt.cox)</span>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>bmt_cox <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group, <span class="at">data =</span> bmt)</span>
+<span id="cb11-2"><a aria-label="2"></a><span class="fu">summary</span>(bmt_cox)</span>
 <span id="cb11-3"><a aria-label="3"></a><span class="co">#&gt; Call:</span></span>
 <span id="cb11-4"><a aria-label="4"></a><span class="co">#&gt; coxph(formula = Surv(t2, d3) ~ group, data = bmt)</span></span>
 <span id="cb11-5"><a aria-label="5"></a><span class="co">#&gt; </span></span>
@@ -1848,10 +1848,10 @@ Table&nbsp;2: Observed and expected events at the <a href="https://morrison-lab.
 <span id="cb11-21"><a aria-label="21"></a><span class="co">#&gt; Score (logrank) test = 13.8  on 2 df,   p=0.001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The table provides <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests">hypothesis tests</a> comparing groups 2 and 3 to group 1. Group 3 has the highest <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>, so the most <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">significant</a> comparison is not directly shown.</p>
-<p>The coefficient 0.3834 is on the log-hazard-ratio scale. The next column gives the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> 1.4673, and a hypothesis (<a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald</a>) test.</p>
+<p>The table provides <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">hypothesis tests</a> comparing groups 2 and 3 to group 1. Group 3 has the highest <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>, so the most <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">significant</a> comparison is not directly shown.</p>
+<p>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> 0.3834 is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>. Next to it, the table gives the hazard ratio itself, 1.4673, and then a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald test</a>.</p>
 <p>The (not shown) group 3 vs.&nbsp;group 2 log hazard ratio is 0.3834 − (-0.5742) = 0.9576. The hazard ratio is 2.605.</p>
-<p>Inference on all coefficients and combinations can be constructed using <code>coef(bmt.cox)</code> and <code>vcov(bmt.cox)</code> as with <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic</a> and poisson regression.</p>
+<p>Inference on all coefficients and combinations can be constructed using <code>coef(bmt_cox)</code> and <code>vcov(bmt_cox)</code>, as with <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> and <a href="../chapters/count-regression.html#def-poisson-reg">Poisson regression</a>.</p>
 <p><strong>Concordance</strong> is agreement of first failure between pairs of subjects and higher predicted risk between those subjects, omitting non-informative pairs.</p>
 <p>The Rsquare value is Cox and Snell’s pseudo R-squared and is not very useful.</p>
 </section><section id="tests-for-nested-models" class="slide level2" data-number="3.2"><h2>
@@ -1859,47 +1859,45 @@ Table&nbsp;2: Observed and expected events at the <a href="https://morrison-lab.
 <p><code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> prints three tests for whether the model with the group covariate is better than the one without</p>
 <ul>
 <li>
-<code>Likelihood ratio test</code> (<a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist">chi-squared</a>)</li>
+<code>Likelihood ratio test</code> (<a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared</a>)</li>
 <li>
 <code>Wald test</code> (also chi-squared), obtained by adding the squares of the z-scores</li>
 <li>
 <code>Score</code> = <a href="../chapters/nonparametric-survival-analysis.html#thm-logrank-two-group">log-rank test</a>, as with comparison of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a>.</li>
 </ul>
-<p>The <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio test</a> is probably best in smaller samples, followed by the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald test</a>.</p>
+<p>The <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio test</a> is probably best in smaller samples, followed by the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald test</a>.</p>
 </section><section id="survival-curves-from-the-cox-model" class="slide level2" data-number="3.3"><h2>
 <span class="header-section-number">3.3</span> Survival Curves from the Cox Model</h2>
-<p>We can take a look at the resulting group-specific curves:</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>km_fit <span class="ot">=</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group, <span class="at">data =</span> <span class="fu">as.data.frame</span>(bmt))</span>
+<p>We can take a look at the resulting group-specific curves. In <a href="#/fig-surv-bmt-km-cph" class="quarto-xref">Figure&nbsp;3</a>, each group’s curve from the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> stays close to its <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curve</a>:</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>km_fit <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(t2, d3) <span class="sc">~</span> group, <span class="at">data =</span> bmt)</span>
 <span id="cb12-2"><a aria-label="2"></a></span>
-<span id="cb12-3"><a aria-label="3"></a>cox_fit <span class="ot">=</span> <span class="fu">survfit</span>(</span>
-<span id="cb12-4"><a aria-label="4"></a>  bmt.cox,</span>
-<span id="cb12-5"><a aria-label="5"></a>  <span class="at">newdata =</span></span>
-<span id="cb12-6"><a aria-label="6"></a>    <span class="fu">data.frame</span>(</span>
-<span id="cb12-7"><a aria-label="7"></a>      <span class="at">group =</span> <span class="fu">unique</span>(bmt<span class="sc">$</span>group),</span>
-<span id="cb12-8"><a aria-label="8"></a>      <span class="at">row.names =</span> <span class="fu">unique</span>(bmt<span class="sc">$</span>group)))</span>
-<span id="cb12-9"><a aria-label="9"></a></span>
-<span id="cb12-10"><a aria-label="10"></a><span class="fu">library</span>(survminer)</span>
-<span id="cb12-11"><a aria-label="11"></a></span>
-<span id="cb12-12"><a aria-label="12"></a><span class="fu">list</span>(<span class="at">KM =</span> km_fit, <span class="at">Cox =</span> cox_fit) <span class="sc">|&gt;</span></span>
-<span id="cb12-13"><a aria-label="13"></a>  survminer<span class="sc">::</span><span class="fu">ggsurvplot</span>(</span>
-<span id="cb12-14"><a aria-label="14"></a>    <span class="co"># facet.by = "group",</span></span>
-<span id="cb12-15"><a aria-label="15"></a>    <span class="at">legend =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb12-16"><a aria-label="16"></a>    <span class="at">legend.title =</span> <span class="st">""</span>,</span>
-<span id="cb12-17"><a aria-label="17"></a>    <span class="at">combine =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb12-18"><a aria-label="18"></a>    <span class="at">fun =</span> <span class="st">'pct'</span>,</span>
-<span id="cb12-19"><a aria-label="19"></a>    <span class="at">size =</span> .<span class="dv">5</span>,</span>
-<span id="cb12-20"><a aria-label="20"></a>    <span class="at">ggtheme =</span> <span class="fu">theme_bw</span>(),</span>
-<span id="cb12-21"><a aria-label="21"></a>    <span class="at">conf.int =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb12-22"><a aria-label="22"></a>    <span class="at">censor =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb12-23"><a aria-label="23"></a>  <span class="fu">suppressWarnings</span>() <span class="co"># ggsurvplot() throws some warnings that aren't too worrying</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-3"><a aria-label="3"></a>group_levels <span class="ot">&lt;-</span> <span class="fu">unique</span>(bmt<span class="sc">$</span>group)</span>
+<span id="cb12-4"><a aria-label="4"></a>group_rows <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">group =</span> group_levels, <span class="at">row.names =</span> group_levels)</span>
+<span id="cb12-5"><a aria-label="5"></a>cox_fit <span class="ot">&lt;-</span> <span class="fu">survfit</span>(bmt_cox, <span class="at">newdata =</span> group_rows)</span>
+<span id="cb12-6"><a aria-label="6"></a></span>
+<span id="cb12-7"><a aria-label="7"></a><span class="fu">library</span>(survminer)</span>
+<span id="cb12-8"><a aria-label="8"></a></span>
+<span id="cb12-9"><a aria-label="9"></a><span class="fu">list</span>(<span class="at">KM =</span> km_fit, <span class="at">Cox =</span> cox_fit) <span class="sc">|&gt;</span></span>
+<span id="cb12-10"><a aria-label="10"></a>  survminer<span class="sc">::</span><span class="fu">ggsurvplot</span>(</span>
+<span id="cb12-11"><a aria-label="11"></a>    <span class="at">legend =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb12-12"><a aria-label="12"></a>    <span class="at">legend.title =</span> <span class="st">""</span>,</span>
+<span id="cb12-13"><a aria-label="13"></a>    <span class="at">combine =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb12-14"><a aria-label="14"></a>    <span class="at">fun =</span> <span class="st">"pct"</span>,</span>
+<span id="cb12-15"><a aria-label="15"></a>    <span class="at">size =</span> .<span class="dv">5</span>,</span>
+<span id="cb12-16"><a aria-label="16"></a>    <span class="at">ggtheme =</span> <span class="fu">theme_bw</span>(),</span>
+<span id="cb12-17"><a aria-label="17"></a>    <span class="at">conf.int =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb12-18"><a aria-label="18"></a>    <span class="at">censor =</span> <span class="cn">FALSE</span></span>
+<span id="cb12-19"><a aria-label="19"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-20"><a aria-label="20"></a>  <span class="co"># ggsurvplot() throws some warnings that aren't too worrying</span></span>
+<span id="cb12-21"><a aria-label="21"></a>  <span class="fu">suppressWarnings</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-bmt-km-cph" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-bmt-km-cph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Survival Functions for Three Groups by KM and Cox Model
+Figure&nbsp;3: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival curves</a> for the three groups, from the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimates</a> (<code>KM</code>) and from the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> (<code>Cox</code>). Time is in days.
 </figcaption><div aria-describedby="fig-surv-bmt-km-cph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="fitting-proportional-hazards-models_files/figure-revealjs/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Survival Functions for Three Groups by KM and Cox Model"><img data-src="fitting-proportional-hazards-models_files/figure-revealjs/unnamed-chunk-1-1.png" width="672"></a></p>
+<figure><p><a href="fitting-proportional-hazards-models_files/figure-revealjs/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Survival curves for the three groups, from the Kaplan-Meier estimates (KM) and from the Cox model (Cox). Time is in days."><img data-src="fitting-proportional-hazards-models_files/figure-revealjs/unnamed-chunk-1-1.png" alt="Six falling step curves of survival probability against days, up to 2640: a Kaplan-Meier curve and a Cox model curve for each of three groups. In every group the two curves stay close together. The low-risk AML curves are highest, near 55% at 2000 days, the ALL curves are near 35%, and the high-risk AML curves are lowest, near 25%. The Kaplan-Meier curves for ALL and high-risk AML go flat before 700 days." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2021,25 +2019,25 @@ Figure&nbsp;3: Survival Functions for Three Groups by KM and Cox Model
 </details>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">survfit</span>(bmt.cox)</span>
-<span id="cb15-2"><a aria-label="2"></a><span class="co">#&gt; Call: survfit(formula = bmt.cox)</span></span>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">survfit</span>(bmt_cox)</span>
+<span id="cb15-2"><a aria-label="2"></a><span class="co">#&gt; Call: survfit(formula = bmt_cox)</span></span>
 <span id="cb15-3"><a aria-label="3"></a><span class="co">#&gt; </span></span>
 <span id="cb15-4"><a aria-label="4"></a><span class="co">#&gt;        n events median 0.95LCL 0.95UCL</span></span>
 <span id="cb15-5"><a aria-label="5"></a><span class="co">#&gt; [1,] 137     83    422     268      NA</span></span>
-<span id="cb15-6"><a aria-label="6"></a><span class="fu">survfit</span>(bmt.cox, <span class="at">newdata =</span> <span class="fu">tibble</span>(<span class="at">group =</span> <span class="fu">unique</span>(bmt<span class="sc">$</span>group)))</span>
-<span id="cb15-7"><a aria-label="7"></a><span class="co">#&gt; Call: survfit(formula = bmt.cox, newdata = tibble(group = unique(bmt$group)))</span></span>
+<span id="cb15-6"><a aria-label="6"></a><span class="fu">survfit</span>(bmt_cox, <span class="at">newdata =</span> group_rows)</span>
+<span id="cb15-7"><a aria-label="7"></a><span class="co">#&gt; Call: survfit(formula = bmt_cox, newdata = group_rows)</span></span>
 <span id="cb15-8"><a aria-label="8"></a><span class="co">#&gt; </span></span>
-<span id="cb15-9"><a aria-label="9"></a><span class="co">#&gt;     n events median 0.95LCL 0.95UCL</span></span>
-<span id="cb15-10"><a aria-label="10"></a><span class="co">#&gt; 1 137     83    422     268      NA</span></span>
-<span id="cb15-11"><a aria-label="11"></a><span class="co">#&gt; 2 137     83     NA     625      NA</span></span>
-<span id="cb15-12"><a aria-label="12"></a><span class="co">#&gt; 3 137     83    268     162     467</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-9"><a aria-label="9"></a><span class="co">#&gt;                 n events median 0.95LCL 0.95UCL</span></span>
+<span id="cb15-10"><a aria-label="10"></a><span class="co">#&gt; ALL           137     83    422     268      NA</span></span>
+<span id="cb15-11"><a aria-label="11"></a><span class="co">#&gt; Low Risk AML  137     83     NA     625      NA</span></span>
+<span id="cb15-12"><a aria-label="12"></a><span class="co">#&gt; High Risk AML 137     83    268     162     467</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>bmt.cox <span class="sc">|&gt;</span></span>
-<span id="cb16-2"><a aria-label="2"></a>  <span class="fu">survfit</span>(<span class="at">newdata =</span> <span class="fu">tibble</span>(<span class="at">group =</span> <span class="fu">unique</span>(bmt<span class="sc">$</span>group))) <span class="sc">|&gt;</span></span>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>bmt_cox <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a aria-label="2"></a>  <span class="fu">survfit</span>(<span class="at">newdata =</span> group_rows) <span class="sc">|&gt;</span></span>
 <span id="cb16-3"><a aria-label="3"></a>  <span class="fu">summary</span>()</span>
-<span id="cb16-4"><a aria-label="4"></a><span class="co">#&gt; Call: survfit(formula = bmt.cox, newdata = tibble(group = unique(bmt$group)))</span></span>
+<span id="cb16-4"><a aria-label="4"></a><span class="co">#&gt; Call: survfit(formula = bmt_cox, newdata = group_rows)</span></span>
 <span id="cb16-5"><a aria-label="5"></a><span class="co">#&gt; </span></span>
 <span id="cb16-6"><a aria-label="6"></a><span class="co">#&gt;  time n.risk n.event survival1 survival2 survival3</span></span>
 <span id="cb16-7"><a aria-label="7"></a><span class="co">#&gt;     1    137       1     0.993     0.996     0.989</span></span>

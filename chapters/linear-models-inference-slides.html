@@ -520,7 +520,7 @@ text-align: center;
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>bw_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
 <span id="cb4-2"><a aria-label="2"></a>bw_vcov_by_hand <span class="ot">&lt;-</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(bw_x))</span>
 <span id="cb4-3"><a aria-label="3"></a><span class="fu">max</span>(<span class="fu">abs</span>(bw_vcov_by_hand <span class="sc">-</span> <span class="fu">vcov</span>(bw_lm2)))</span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3.31085e-07</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] 2.65427e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The largest difference between the two matrices is zero, up to floating-point rounding error.</p>
@@ -2281,11 +2281,11 @@ Figure&nbsp;7: <a href="https://morrison-lab.github.io/sds/inference.html#def-co
 <span class="header-section-number">1.6</span> Contributions of covariates to a predicted value</h2>
 <p>A <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> is an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept">intercept term</a> plus one product for each <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a>. Each product depends on where that covariate has its zero, so it is hard to interpret when zero is far from the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. Measuring each covariate from its mean avoids this problem.</p>
 </section><section class="slide level2"><div id="def-centered-term" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Centered term)</strong></span> The <strong>centered term</strong> of <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> <span class="math inline">\(x_j\)</span> in a <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> <!-- check-prose-symbols: allow: the definition does not use the predicted value --> is the covariate minus its <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a>, multiplied by the covariate’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <!-- check-prose-symbols: allow: the display equation shows it --> <span class="citation" data-cites="wiktionary_centered wiktionary_term"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Centered term)</strong></span> The <strong>centered term</strong> of <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> <span class="math inline">\(x_j\)</span> in a <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> <!-- check-prose-symbols: allow: the definition does not use the predicted value --> is the covariate minus its <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a>, multiplied by the covariate’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <!-- check-prose-symbols: allow: the display equation shows it --> <span class="citation" data-cites="wiktionary_centered wiktionary_term"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <p><span id="eq-centered-term"><span class="math display">\[
 c_j(x_j) \stackrel{\text{def}}{=}\hat{\beta}_j {\mathopen{}\left(x_j - {{\bar{x}}_{j}}\right)\mathclose{}}
 \tag{37}\]</span></span></p>
-<p>Here <span class="math inline">\({{\bar{x}}_{j}}\)</span> is the sample mean of the covariate in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> used to fit the model.</p>
+<p>Here <span class="math inline">\({{\bar{x}}_{j}}\)</span> is the sample mean of the covariate in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> used to fit the model.</p>
 </div>
 </section><section class="slide level2"><div id="exm-centered-terms-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Centered terms for two babies)</strong></span> &nbsp;</p>
@@ -2302,7 +2302,7 @@ c_j(x_j) \stackrel{\text{def}}{=}\hat{\beta}_j {\mathopen{}\left(x_j - {{\bar{x}
 <span id="cb39-10"><a aria-label="10"></a>mean_age <span class="ot">&lt;-</span> <span class="fu">mean</span>(bw<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The parallel-lines model for the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> uses sex and gestational age as <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariates</a>. The mean age is 38.54 weeks, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> age <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is 120.9 grams per week. For a boy born at 40 weeks, the <a href="#/def-centered-term">centered term</a> for age is:</p>
+<p>The parallel-lines model for the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> uses sex and gestational age as <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>. The mean age is 38.54 weeks, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> age <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is 120.9 grams per week. For a boy born at 40 weeks, the <a href="#/def-centered-term">centered term</a> for age is:</p>
 <p><span id="eq-centered-term-age-bw"><span class="math display">\[
 c_A(40) = 120.9 \cdot {\mathopen{}\left(40 - 38.54\right)\mathclose{}} \approx 176 \text{ grams}
 \tag{38}\]</span></span></p>
@@ -2326,7 +2326,7 @@ c_A(40) = 120.9 \cdot {\mathopen{}\left(40 - 38.54\right)\mathclose{}} \approx 1
 <span id="cb40-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">panel.spacing =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="dv">2</span>, <span class="st">"lines"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-centered-terms-bw" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-centered-terms-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Each <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> moves a baby’s predicted birthweight up or down from the average. The bars are the <a href="#/def-centered-term">centered terms</a> from the parallel-lines model for the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>.
+Figure&nbsp;8: Each <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> moves a baby’s predicted birthweight up or down from the average. The bars are the <a href="#/def-centered-term">centered terms</a> from the parallel-lines model for the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
 </figcaption><div aria-describedby="fig-centered-terms-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2497,37 +2497,37 @@ Figure&nbsp;8: Each <a href="https://morrison-lab.github.io/sds/model-validation
 <span id="cb44-6"><a aria-label="6"></a><span class="co">#&gt; $ dose &lt;dbl&gt; 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.0, 1.0, 1.0, …</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>eoc_tg_add <span class="ot">&lt;-</span></span>
-<span id="cb45-2"><a aria-label="2"></a>  <span class="fu">lm</span>(len <span class="sc">~</span> dose <span class="sc">+</span> supp, <span class="at">data =</span> eoc_tg)</span>
-<span id="cb45-3"><a aria-label="3"></a></span>
-<span id="cb45-4"><a aria-label="4"></a>eoc_tg_grid <span class="ot">&lt;-</span></span>
-<span id="cb45-5"><a aria-label="5"></a>  <span class="fu">expand_grid</span>(</span>
-<span id="cb45-6"><a aria-label="6"></a>    <span class="at">dose =</span> <span class="fu">seq</span>(<span class="fu">min</span>(eoc_tg<span class="sc">$</span>dose), <span class="fu">max</span>(eoc_tg<span class="sc">$</span>dose), <span class="at">length.out =</span> <span class="dv">100</span>),</span>
-<span id="cb45-7"><a aria-label="7"></a>    <span class="at">supp =</span> <span class="fu">levels</span>(eoc_tg<span class="sc">$</span>supp)</span>
-<span id="cb45-8"><a aria-label="8"></a>  )</span>
-<span id="cb45-9"><a aria-label="9"></a></span>
-<span id="cb45-10"><a aria-label="10"></a>eoc_tg_grid <span class="ot">&lt;-</span></span>
-<span id="cb45-11"><a aria-label="11"></a>  eoc_tg_grid <span class="sc">|&gt;</span></span>
-<span id="cb45-12"><a aria-label="12"></a>  <span class="fu">mutate</span>(<span class="at">len_hat =</span> <span class="fu">predict</span>(eoc_tg_add, <span class="at">newdata =</span> eoc_tg_grid))</span>
-<span id="cb45-13"><a aria-label="13"></a></span>
-<span id="cb45-14"><a aria-label="14"></a><span class="fu">ggplot</span>(eoc_tg, <span class="fu">aes</span>(<span class="at">x =</span> dose, <span class="at">y =</span> len, <span class="at">color =</span> supp)) <span class="sc">+</span></span>
-<span id="cb45-15"><a aria-label="15"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb45-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>(</span>
-<span id="cb45-17"><a aria-label="17"></a>    <span class="at">data =</span> eoc_tg_grid,</span>
-<span id="cb45-18"><a aria-label="18"></a>    <span class="fu">aes</span>(<span class="at">y =</span> len_hat)</span>
-<span id="cb45-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb45-20"><a aria-label="20"></a>  <span class="fu">labs</span>(<span class="at">color =</span> <span class="st">"supplement"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-eoc-lm-main-effects" class="quarto-float quarto-figure quarto-figure-center">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>eoc_tg_add <span class="ot">&lt;-</span> <span class="fu">lm</span>(len <span class="sc">~</span> dose <span class="sc">+</span> supp, <span class="at">data =</span> eoc_tg)</span>
+<span id="cb45-2"><a aria-label="2"></a></span>
+<span id="cb45-3"><a aria-label="3"></a>dose_ends <span class="ot">&lt;-</span> <span class="fu">range</span>(eoc_tg<span class="sc">$</span>dose)</span>
+<span id="cb45-4"><a aria-label="4"></a>supp_levels <span class="ot">&lt;-</span> <span class="fu">levels</span>(eoc_tg<span class="sc">$</span>supp)</span>
+<span id="cb45-5"><a aria-label="5"></a>eoc_tg_grid <span class="ot">&lt;-</span></span>
+<span id="cb45-6"><a aria-label="6"></a>  <span class="fu">expand_grid</span>(<span class="at">dose =</span> dose_ends, <span class="at">supp =</span> supp_levels) <span class="sc">|&gt;</span></span>
+<span id="cb45-7"><a aria-label="7"></a>  <span class="fu">mutate</span>(<span class="at">len_hat =</span> <span class="fu">predict</span>(eoc_tg_add, <span class="at">newdata =</span> <span class="fu">pick</span>(dose, supp)))</span>
+<span id="cb45-8"><a aria-label="8"></a></span>
+<span id="cb45-9"><a aria-label="9"></a><span class="fu">ggplot</span>(eoc_tg) <span class="sc">+</span></span>
+<span id="cb45-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dose, <span class="at">y =</span> len, <span class="at">color =</span> supp) <span class="sc">+</span></span>
+<span id="cb45-11"><a aria-label="11"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb45-12"><a aria-label="12"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> eoc_tg_grid, <span class="fu">aes</span>(<span class="at">y =</span> len_hat)) <span class="sc">+</span></span>
+<span id="cb45-13"><a aria-label="13"></a>  <span class="fu">labs</span>(</span>
+<span id="cb45-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">"Dose (mg per day)"</span>,</span>
+<span id="cb45-15"><a aria-label="15"></a>    <span class="at">y =</span> <span class="st">"Tooth length"</span>,</span>
+<span id="cb45-16"><a aria-label="16"></a>    <span class="at">color =</span> <span class="st">"Supplement"</span></span>
+<span id="cb45-17"><a aria-label="17"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-eoc-lm-main-effects" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-eoc-lm-main-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: ToothGrowth data with additive (parallel-lines) fit
+Figure&nbsp;9: Tooth length against dose for each supplement in the <code>ToothGrowth</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, with the parallel <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> of the additive model
 </figcaption><div aria-describedby="fig-eoc-lm-main-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-inference_files/figure-revealjs/fig-eoc-lm-main-effects-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: ToothGrowth data with additive (parallel-lines) fit"><img data-src="linear-models-inference_files/figure-revealjs/fig-eoc-lm-main-effects-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Tooth length against dose for each supplement in the ToothGrowth data, with the parallel fitted lines of the additive model"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png" alt="Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two parallel fitted lines. The OJ line rises from about 14 to 29, and the VC line from about 10 to 25." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
@@ -2563,39 +2563,39 @@ Figure&nbsp;9: ToothGrowth data with additive (parallel-lines) fit
 = \beta_0 + \beta_X x + \beta_Z z + \beta_{XZ}(x\cdot z).
 \]</span></span></p>
 <p><a href="#/fig-eoc-lm-interaction" class="quarto-xref">Figure&nbsp;10</a> plots the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> lines from this model.</p>
-<p>Using the plot, write the slope with respect to <span class="math inline">\(X\)</span> for <code>OJ</code> and for <code>VC</code>.</p>
-</div>
-<div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>eoc_tg_int <span class="ot">&lt;-</span></span>
-<span id="cb46-2"><a aria-label="2"></a>  <span class="fu">lm</span>(len <span class="sc">~</span> dose <span class="sc">*</span> supp, <span class="at">data =</span> eoc_tg)</span>
-<span id="cb46-3"><a aria-label="3"></a></span>
-<span id="cb46-4"><a aria-label="4"></a>eoc_tg_grid2 <span class="ot">&lt;-</span></span>
-<span id="cb46-5"><a aria-label="5"></a>  <span class="fu">expand_grid</span>(</span>
-<span id="cb46-6"><a aria-label="6"></a>    <span class="at">dose =</span> <span class="fu">seq</span>(<span class="fu">min</span>(eoc_tg<span class="sc">$</span>dose), <span class="fu">max</span>(eoc_tg<span class="sc">$</span>dose), <span class="at">length.out =</span> <span class="dv">100</span>),</span>
-<span id="cb46-7"><a aria-label="7"></a>    <span class="at">supp =</span> <span class="fu">levels</span>(eoc_tg<span class="sc">$</span>supp)</span>
-<span id="cb46-8"><a aria-label="8"></a>  )</span>
-<span id="cb46-9"><a aria-label="9"></a></span>
-<span id="cb46-10"><a aria-label="10"></a>eoc_tg_grid2 <span class="ot">&lt;-</span></span>
-<span id="cb46-11"><a aria-label="11"></a>  eoc_tg_grid2 <span class="sc">|&gt;</span></span>
-<span id="cb46-12"><a aria-label="12"></a>  <span class="fu">mutate</span>(<span class="at">len_hat =</span> <span class="fu">predict</span>(eoc_tg_int, <span class="at">newdata =</span> eoc_tg_grid2))</span>
-<span id="cb46-13"><a aria-label="13"></a></span>
-<span id="cb46-14"><a aria-label="14"></a><span class="fu">ggplot</span>(eoc_tg, <span class="fu">aes</span>(<span class="at">x =</span> dose, <span class="at">y =</span> len, <span class="at">color =</span> supp)) <span class="sc">+</span></span>
-<span id="cb46-15"><a aria-label="15"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb46-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>(</span>
-<span id="cb46-17"><a aria-label="17"></a>    <span class="at">data =</span> eoc_tg_grid2,</span>
-<span id="cb46-18"><a aria-label="18"></a>    <span class="fu">aes</span>(<span class="at">y =</span> len_hat)</span>
-<span id="cb46-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb46-20"><a aria-label="20"></a>  <span class="fu">labs</span>(<span class="at">color =</span> <span class="st">"supplement"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-eoc-lm-interaction" class="quarto-float quarto-figure quarto-figure-center">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>eoc_tg_int <span class="ot">&lt;-</span> <span class="fu">lm</span>(len <span class="sc">~</span> dose <span class="sc">*</span> supp, <span class="at">data =</span> eoc_tg)</span>
+<span id="cb46-2"><a aria-label="2"></a></span>
+<span id="cb46-3"><a aria-label="3"></a>dose_ends <span class="ot">&lt;-</span> <span class="fu">range</span>(eoc_tg<span class="sc">$</span>dose)</span>
+<span id="cb46-4"><a aria-label="4"></a>supp_levels <span class="ot">&lt;-</span> <span class="fu">levels</span>(eoc_tg<span class="sc">$</span>supp)</span>
+<span id="cb46-5"><a aria-label="5"></a>eoc_tg_grid2 <span class="ot">&lt;-</span></span>
+<span id="cb46-6"><a aria-label="6"></a>  <span class="fu">expand_grid</span>(<span class="at">dose =</span> dose_ends, <span class="at">supp =</span> supp_levels) <span class="sc">|&gt;</span></span>
+<span id="cb46-7"><a aria-label="7"></a>  <span class="fu">mutate</span>(<span class="at">len_hat =</span> <span class="fu">predict</span>(eoc_tg_int, <span class="at">newdata =</span> <span class="fu">pick</span>(dose, supp)))</span>
+<span id="cb46-8"><a aria-label="8"></a></span>
+<span id="cb46-9"><a aria-label="9"></a><span class="fu">ggplot</span>(eoc_tg) <span class="sc">+</span></span>
+<span id="cb46-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dose, <span class="at">y =</span> len, <span class="at">color =</span> supp) <span class="sc">+</span></span>
+<span id="cb46-11"><a aria-label="11"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb46-12"><a aria-label="12"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> eoc_tg_grid2, <span class="fu">aes</span>(<span class="at">y =</span> len_hat)) <span class="sc">+</span></span>
+<span id="cb46-13"><a aria-label="13"></a>  <span class="fu">labs</span>(</span>
+<span id="cb46-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">"Dose (mg per day)"</span>,</span>
+<span id="cb46-15"><a aria-label="15"></a>    <span class="at">y =</span> <span class="st">"Tooth length"</span>,</span>
+<span id="cb46-16"><a aria-label="16"></a>    <span class="at">color =</span> <span class="st">"Supplement"</span></span>
+<span id="cb46-17"><a aria-label="17"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-eoc-lm-interaction" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-eoc-lm-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: ToothGrowth data with interaction (non-parallel-lines) fit
+Figure&nbsp;10: Tooth length against dose for each supplement in the <code>ToothGrowth</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> of the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model
 </figcaption><div aria-describedby="fig-eoc-lm-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-inference_files/figure-revealjs/fig-eoc-lm-interaction-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: ToothGrowth data with interaction (non-parallel-lines) fit"><img data-src="linear-models-inference_files/figure-revealjs/fig-eoc-lm-interaction-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Tooth length against dose for each supplement in the ToothGrowth data, with the fitted lines of the interaction model"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-15-1.png" alt="Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two fitted lines. The OJ line rises from about 15 to 27. The VC line is steeper, from about 9 to 27, so the lines almost meet at dose 2." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
+</div>
+<p>Find the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> with respect to <span class="math inline">\(X\)</span> for <code>OJ</code> and for <code>VC</code>, using the plot.</p>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
@@ -2655,52 +2655,43 @@ Figure&nbsp;10: ToothGrowth data with interaction (non-parallel-lines) fit
 <span id="cb48-6"><a aria-label="6"></a><span class="co">#&gt; $ authors_centered &lt;dbl&gt; -4, 7, -7, 20, -1, -7, 0, -9, -9, -7, -7, -7, -9, 20,…</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>eoc_plos_orig <span class="ot">&lt;-</span></span>
-<span id="cb49-2"><a aria-label="2"></a>  <span class="fu">lm</span>(nchar <span class="sc">~</span> authors, <span class="at">data =</span> eoc_plos)</span>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>eoc_plos_orig <span class="ot">&lt;-</span> <span class="fu">lm</span>(nchar <span class="sc">~</span> authors, <span class="at">data =</span> eoc_plos)</span>
+<span id="cb49-2"><a aria-label="2"></a>eoc_plos_cent <span class="ot">&lt;-</span> <span class="fu">lm</span>(nchar <span class="sc">~</span> authors_centered, <span class="at">data =</span> eoc_plos)</span>
 <span id="cb49-3"><a aria-label="3"></a></span>
-<span id="cb49-4"><a aria-label="4"></a>eoc_plos_cent <span class="ot">&lt;-</span></span>
-<span id="cb49-5"><a aria-label="5"></a>  <span class="fu">lm</span>(nchar <span class="sc">~</span> authors_centered, <span class="at">data =</span> eoc_plos)</span>
-<span id="cb49-6"><a aria-label="6"></a></span>
-<span id="cb49-7"><a aria-label="7"></a>eoc_plos_grid <span class="ot">&lt;-</span></span>
-<span id="cb49-8"><a aria-label="8"></a>  <span class="fu">tibble</span>(</span>
-<span id="cb49-9"><a aria-label="9"></a>    <span class="at">authors =</span> <span class="fu">seq</span>(</span>
-<span id="cb49-10"><a aria-label="10"></a>      <span class="fu">min</span>(eoc_plos<span class="sc">$</span>authors),</span>
-<span id="cb49-11"><a aria-label="11"></a>      <span class="fu">max</span>(eoc_plos<span class="sc">$</span>authors),</span>
-<span id="cb49-12"><a aria-label="12"></a>      <span class="at">length.out =</span> <span class="dv">100</span></span>
-<span id="cb49-13"><a aria-label="13"></a>    )</span>
-<span id="cb49-14"><a aria-label="14"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb49-15"><a aria-label="15"></a>  <span class="fu">mutate</span>(<span class="at">authors_centered =</span> authors <span class="sc">-</span> <span class="dv">10</span>)</span>
-<span id="cb49-16"><a aria-label="16"></a></span>
-<span id="cb49-17"><a aria-label="17"></a>eoc_plos_grid <span class="ot">&lt;-</span></span>
-<span id="cb49-18"><a aria-label="18"></a>  eoc_plos_grid <span class="sc">|&gt;</span></span>
-<span id="cb49-19"><a aria-label="19"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb49-20"><a aria-label="20"></a>    <span class="at">fit_original =</span> <span class="fu">predict</span>(eoc_plos_orig, <span class="at">newdata =</span> eoc_plos_grid),</span>
-<span id="cb49-21"><a aria-label="21"></a>    <span class="at">fit_centered =</span> <span class="fu">predict</span>(eoc_plos_cent, <span class="at">newdata =</span> eoc_plos_grid)</span>
-<span id="cb49-22"><a aria-label="22"></a>  )</span>
-<span id="cb49-23"><a aria-label="23"></a></span>
-<span id="cb49-24"><a aria-label="24"></a><span class="fu">ggplot</span>(eoc_plos, <span class="fu">aes</span>(<span class="at">x =</span> authors, <span class="at">y =</span> nchar)) <span class="sc">+</span></span>
-<span id="cb49-25"><a aria-label="25"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb49-26"><a aria-label="26"></a>  <span class="fu">geom_line</span>(</span>
-<span id="cb49-27"><a aria-label="27"></a>    <span class="at">data =</span> eoc_plos_grid,</span>
-<span id="cb49-28"><a aria-label="28"></a>    <span class="fu">aes</span>(<span class="at">y =</span> fit_original, <span class="at">color =</span> <span class="st">"original parameterization"</span>)</span>
-<span id="cb49-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
-<span id="cb49-30"><a aria-label="30"></a>  <span class="fu">geom_line</span>(</span>
-<span id="cb49-31"><a aria-label="31"></a>    <span class="at">data =</span> eoc_plos_grid,</span>
-<span id="cb49-32"><a aria-label="32"></a>    <span class="fu">aes</span>(<span class="at">y =</span> fit_centered, <span class="at">color =</span> <span class="st">"centered parameterization"</span>),</span>
-<span id="cb49-33"><a aria-label="33"></a>    <span class="at">linetype =</span> <span class="dv">2</span></span>
-<span id="cb49-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
-<span id="cb49-35"><a aria-label="35"></a>  <span class="fu">labs</span>(<span class="at">color =</span> <span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-eoc-lm-centering" class="quarto-float quarto-figure quarto-figure-center">
+<span id="cb49-4"><a aria-label="4"></a>eoc_plos_fits <span class="ot">&lt;-</span></span>
+<span id="cb49-5"><a aria-label="5"></a>  eoc_plos <span class="sc">|&gt;</span></span>
+<span id="cb49-6"><a aria-label="6"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb49-7"><a aria-label="7"></a>    <span class="at">fit_original =</span> <span class="fu">fitted</span>(eoc_plos_orig),</span>
+<span id="cb49-8"><a aria-label="8"></a>    <span class="at">fit_centered =</span> <span class="fu">fitted</span>(eoc_plos_cent)</span>
+<span id="cb49-9"><a aria-label="9"></a>  )</span>
+<span id="cb49-10"><a aria-label="10"></a></span>
+<span id="cb49-11"><a aria-label="11"></a>line_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">original =</span> <span class="st">"solid"</span>, <span class="at">centered =</span> <span class="st">"dashed"</span>)</span>
+<span id="cb49-12"><a aria-label="12"></a><span class="fu">ggplot</span>(eoc_plos_fits) <span class="sc">+</span></span>
+<span id="cb49-13"><a aria-label="13"></a>  <span class="fu">aes</span>(<span class="at">x =</span> authors) <span class="sc">+</span></span>
+<span id="cb49-14"><a aria-label="14"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> nchar), <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb49-15"><a aria-label="15"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> fit_original, <span class="at">color =</span> <span class="st">"original"</span>, <span class="at">linetype =</span> <span class="st">"original"</span>)) <span class="sc">+</span></span>
+<span id="cb49-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> fit_centered, <span class="at">color =</span> <span class="st">"centered"</span>, <span class="at">linetype =</span> <span class="st">"centered"</span>)) <span class="sc">+</span></span>
+<span id="cb49-17"><a aria-label="17"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> line_types) <span class="sc">+</span></span>
+<span id="cb49-18"><a aria-label="18"></a>  <span class="fu">labs</span>(</span>
+<span id="cb49-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">"Number of authors"</span>,</span>
+<span id="cb49-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="st">"Title length (characters)"</span>,</span>
+<span id="cb49-21"><a aria-label="21"></a>    <span class="at">color =</span> <span class="st">"Covariate"</span>,</span>
+<span id="cb49-22"><a aria-label="22"></a>    <span class="at">linetype =</span> <span class="st">"Covariate"</span></span>
+<span id="cb49-23"><a aria-label="23"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-eoc-lm-centering" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-eoc-lm-centering-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11: PLOS data with original and centered parameterizations
+Figure&nbsp;11: Title length against number of authors in the <code>PLOS</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> from the original <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> and the centered one
 </figcaption><div aria-describedby="fig-eoc-lm-centering-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-inference_files/figure-revealjs/fig-eoc-lm-centering-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: PLOS data with original and centered parameterizations"><img data-src="linear-models-inference_files/figure-revealjs/fig-eoc-lm-centering-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Title length against number of authors in the PLOS data, with the fitted lines from the original covariate and the centered one"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Scatter plot of title length against number of authors, from 1 to 30. The solid and dashed fitted lines lie on top of each other and rise from about 98 to about 162 characters." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
@@ -2737,8 +2728,6 @@ Figure&nbsp;11: PLOS data with original and centered parameterizations
 {\mathbb{E}\mathopen{}\left[Y|X=x,H=h\right]\mathclose{}}
 = \beta_0 + \beta_Xx + \beta_Hh.
 \]</span></span></p>
-<p>Based on the residual-vs-fitted and <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot">Q-Q plots</a> in <a href="#/fig-eoc-lm-diagnostics" class="quarto-xref">Figure&nbsp;12</a>, which assumptions look most questionable?</p>
-</div>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>eoc_mtcars <span class="ot">&lt;-</span></span>
 <span id="cb50-2"><a aria-label="2"></a>  mtcars <span class="sc">|&gt;</span></span>
@@ -2752,55 +2741,69 @@ Figure&nbsp;11: PLOS data with original and centered parameterizations
   </script>
 </div>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">glimpse</span>(eoc_mtcars)</span>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">glimpse</span>(eoc_mtcars, <span class="at">width =</span> <span class="dv">70</span>)</span>
 <span id="cb51-2"><a aria-label="2"></a><span class="co">#&gt; Rows: 32</span></span>
 <span id="cb51-3"><a aria-label="3"></a><span class="co">#&gt; Columns: 11</span></span>
-<span id="cb51-4"><a aria-label="4"></a><span class="co">#&gt; $ mpg  &lt;dbl&gt; 21.0, 21.0, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8,…</span></span>
-<span id="cb51-5"><a aria-label="5"></a><span class="co">#&gt; $ cyl  &lt;dbl&gt; 6, 6, 4, 6, 8, 6, 8, 4, 4, 6, 6, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 8,…</span></span>
-<span id="cb51-6"><a aria-label="6"></a><span class="co">#&gt; $ disp &lt;dbl&gt; 160.0, 160.0, 108.0, 258.0, 360.0, 225.0, 360.0, 146.7, 140.8, 16…</span></span>
-<span id="cb51-7"><a aria-label="7"></a><span class="co">#&gt; $ hp   &lt;dbl&gt; 110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180, 180, 180…</span></span>
-<span id="cb51-8"><a aria-label="8"></a><span class="co">#&gt; $ drat &lt;dbl&gt; 3.90, 3.90, 3.85, 3.08, 3.15, 2.76, 3.21, 3.69, 3.92, 3.92, 3.92,…</span></span>
-<span id="cb51-9"><a aria-label="9"></a><span class="co">#&gt; $ wt   &lt;dbl&gt; 2.620, 2.875, 2.320, 3.215, 3.440, 3.460, 3.570, 3.190, 3.150, 3.…</span></span>
-<span id="cb51-10"><a aria-label="10"></a><span class="co">#&gt; $ qsec &lt;dbl&gt; 16.46, 17.02, 18.61, 19.44, 17.02, 20.22, 15.84, 20.00, 22.90, 18…</span></span>
-<span id="cb51-11"><a aria-label="11"></a><span class="co">#&gt; $ vs   &lt;dbl&gt; 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0,…</span></span>
-<span id="cb51-12"><a aria-label="12"></a><span class="co">#&gt; $ am   &lt;dbl&gt; 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0,…</span></span>
-<span id="cb51-13"><a aria-label="13"></a><span class="co">#&gt; $ gear &lt;dbl&gt; 4, 4, 4, 3, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 4, 4, 4, 3, 3,…</span></span>
-<span id="cb51-14"><a aria-label="14"></a><span class="co">#&gt; $ carb &lt;dbl&gt; 4, 4, 1, 1, 2, 1, 4, 2, 2, 4, 4, 3, 3, 3, 4, 4, 4, 1, 2, 1, 1, 2,…</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb51-4"><a aria-label="4"></a><span class="co">#&gt; $ mpg  &lt;dbl&gt; 21.0, 21.0, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 1…</span></span>
+<span id="cb51-5"><a aria-label="5"></a><span class="co">#&gt; $ cyl  &lt;dbl&gt; 6, 6, 4, 6, 8, 6, 8, 4, 4, 6, 6, 8, 8, 8, 8, 8, 8, 4, 4…</span></span>
+<span id="cb51-6"><a aria-label="6"></a><span class="co">#&gt; $ disp &lt;dbl&gt; 160.0, 160.0, 108.0, 258.0, 360.0, 225.0, 360.0, 146.7,…</span></span>
+<span id="cb51-7"><a aria-label="7"></a><span class="co">#&gt; $ hp   &lt;dbl&gt; 110, 110, 93, 110, 175, 105, 245, 62, 95, 123, 123, 180…</span></span>
+<span id="cb51-8"><a aria-label="8"></a><span class="co">#&gt; $ drat &lt;dbl&gt; 3.90, 3.90, 3.85, 3.08, 3.15, 2.76, 3.21, 3.69, 3.92, 3…</span></span>
+<span id="cb51-9"><a aria-label="9"></a><span class="co">#&gt; $ wt   &lt;dbl&gt; 2.620, 2.875, 2.320, 3.215, 3.440, 3.460, 3.570, 3.190,…</span></span>
+<span id="cb51-10"><a aria-label="10"></a><span class="co">#&gt; $ qsec &lt;dbl&gt; 16.46, 17.02, 18.61, 19.44, 17.02, 20.22, 15.84, 20.00,…</span></span>
+<span id="cb51-11"><a aria-label="11"></a><span class="co">#&gt; $ vs   &lt;dbl&gt; 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1…</span></span>
+<span id="cb51-12"><a aria-label="12"></a><span class="co">#&gt; $ am   &lt;dbl&gt; 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1…</span></span>
+<span id="cb51-13"><a aria-label="13"></a><span class="co">#&gt; $ gear &lt;dbl&gt; 4, 4, 4, 3, 3, 3, 3, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 4, 4…</span></span>
+<span id="cb51-14"><a aria-label="14"></a><span class="co">#&gt; $ carb &lt;dbl&gt; 4, 4, 1, 1, 2, 1, 4, 2, 2, 4, 4, 3, 3, 3, 4, 4, 4, 1, 2…</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>eoc_mtcars_fit <span class="ot">&lt;-</span></span>
-<span id="cb52-2"><a aria-label="2"></a>  <span class="fu">lm</span>(mpg <span class="sc">~</span> wt <span class="sc">+</span> hp, <span class="at">data =</span> eoc_mtcars)</span>
-<span id="cb52-3"><a aria-label="3"></a></span>
-<span id="cb52-4"><a aria-label="4"></a><span class="fu">autoplot</span>(eoc_mtcars_fit, <span class="at">which =</span> <span class="dv">1</span>, <span class="at">ncol =</span> <span class="dv">1</span>)</span>
-<span id="cb52-5"><a aria-label="5"></a><span class="fu">autoplot</span>(eoc_mtcars_fit, <span class="at">which =</span> <span class="dv">2</span>, <span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-eoc-lm-diagnostics" class="quarto-layout-panel">
+<div id="fig-eoc-lm-diagnostics" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-eoc-lm-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12: Diagnostic plots for linear model fit to mtcars data
+Figure&nbsp;12: Diagnostic plots for the linear model of fuel economy in the <code>mtcars</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>
 </figcaption><div aria-describedby="fig-eoc-lm-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
-<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-eoc-lm-diagnostics" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-eoc-lm-diagnostics-1" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-eoc-lm-diagnostics-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Residuals versus fitted
-</figcaption><div aria-describedby="fig-eoc-lm-diagnostics-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-inference_files/figure-revealjs/fig-eoc-lm-diagnostics-1.png" class="lightbox" data-gallery="fig-eoc-lm-diagnostics" title="Figure&nbsp;12&nbsp;(a): Residuals versus fitted"><img data-src="linear-models-inference_files/figure-revealjs/fig-eoc-lm-diagnostics-1.png" data-ref-parent="fig-eoc-lm-diagnostics" width="672"></a>
-</div>
-</figure>
-</div>
-</div>
-<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-eoc-lm-diagnostics" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-eoc-lm-diagnostics-2" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-eoc-lm-diagnostics-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Normal Q-Q
-</figcaption><div aria-describedby="fig-eoc-lm-diagnostics-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-inference_files/figure-revealjs/fig-eoc-lm-diagnostics-2.png" class="lightbox" data-gallery="fig-eoc-lm-diagnostics" title="Figure&nbsp;12&nbsp;(b): Normal Q-Q"><img data-src="linear-models-inference_files/figure-revealjs/fig-eoc-lm-diagnostics-2.png" data-ref-parent="fig-eoc-lm-diagnostics" width="672"></a>
-</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-eoc-lm-diagnostics" style="flex-basis: 50.0%;justify-content: flex-start;">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>eoc_mtcars_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(mpg <span class="sc">~</span> wt <span class="sc">+</span> hp, <span class="at">data =</span> eoc_mtcars)</span>
+<span id="cb52-2"><a aria-label="2"></a><span class="fu">autoplot</span>(eoc_mtcars_fit, <span class="at">which =</span> <span class="dv">1</span>, <span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-eoc-lm-diagnostics-resid" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-eoc-lm-diagnostics-resid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residuals</a> versus <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a>
+</figcaption><div aria-describedby="fig-eoc-lm-diagnostics-resid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-19-1.png" class="lightbox" data-gallery="fig-eoc-lm-diagnostics" title="Figure&nbsp;12&nbsp;(a): Residuals versus fitted values"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-19-1.png" data-ref-parent="fig-eoc-lm-diagnostics" alt="Scatter plot of residuals against fitted values with a U-shaped smooth curve. The curve starts near 2, falls to about -1 at a fitted value of 22, and rises back to about 2. The three largest residuals, near 6, are at the two ends." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 </figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-eoc-lm-diagnostics" style="flex-basis: 50.0%;justify-content: flex-start;">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a><span class="fu">autoplot</span>(eoc_mtcars_fit, <span class="at">which =</span> <span class="dv">2</span>, <span class="at">ncol =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-eoc-lm-diagnostics-qq" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-eoc-lm-diagnostics-qq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot" class="cross-site-xref">QQ plot</a> of the <a href="../chapters/linear-model-diagnostics.html#def-stred">standardized residuals</a>
+</figcaption><div aria-describedby="fig-eoc-lm-diagnostics-qq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-20-1.png" class="lightbox" data-gallery="fig-eoc-lm-diagnostics" title="Figure&nbsp;12&nbsp;(b): QQ plot of the standardized residuals"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-20-1.png" data-ref-parent="fig-eoc-lm-diagnostics" alt="Quantile-quantile plot of the standardized residuals. Most are close to the reference line, but the three largest, near 2.3, are well over it." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>Based on the plot of <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> against <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> (<a href="#/fig-eoc-lm-diagnostics-resid" class="quarto-xref">Figure&nbsp;12 (a)</a>) and the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot" class="cross-site-xref">QQ plot</a> (<a href="#/fig-eoc-lm-diagnostics-qq" class="quarto-xref">Figure&nbsp;12 (b)</a>) in <a href="#/fig-eoc-lm-diagnostics" class="quarto-xref">Figure&nbsp;12</a>, which assumptions look most questionable?</p>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>

@@ -740,107 +740,67 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/random-variables.html
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb6-2"><a aria-label="2"></a><span class="fu">library</span>(eha)</span>
-<span id="cb6-3"><a aria-label="3"></a>lambda <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb6-4"><a aria-label="4"></a></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb6-6"><a aria-label="6"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb6-7"><a aria-label="7"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"0.25"</span>),</span>
-<span id="cb6-8"><a aria-label="8"></a>    <span class="at">fun =</span> \(x) <span class="fu">hweibull</span>(x, <span class="at">shape =</span> <span class="fl">0.25</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda)</span>
-<span id="cb6-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-10"><a aria-label="10"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb6-11"><a aria-label="11"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"0.5"</span>),</span>
-<span id="cb6-12"><a aria-label="12"></a>    <span class="at">fun =</span> \(x) <span class="fu">hweibull</span>(x, <span class="at">shape =</span> <span class="fl">0.5</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda)</span>
-<span id="cb6-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-14"><a aria-label="14"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb6-15"><a aria-label="15"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"1"</span>),</span>
-<span id="cb6-16"><a aria-label="16"></a>    <span class="at">fun =</span> \(x) <span class="fu">hweibull</span>(x, <span class="at">shape =</span> <span class="dv">1</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda)</span>
-<span id="cb6-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-18"><a aria-label="18"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb6-19"><a aria-label="19"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"1.5"</span>),</span>
-<span id="cb6-20"><a aria-label="20"></a>    <span class="at">fun =</span> \(x) <span class="fu">hweibull</span>(x, <span class="at">shape =</span> <span class="fl">1.5</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda)</span>
-<span id="cb6-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-22"><a aria-label="22"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb6-23"><a aria-label="23"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"2"</span>),</span>
-<span id="cb6-24"><a aria-label="24"></a>    <span class="at">fun =</span> \(x) <span class="fu">hweibull</span>(x, <span class="at">shape =</span> <span class="dv">2</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda)</span>
-<span id="cb6-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-26"><a aria-label="26"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb6-27"><a aria-label="27"></a>  <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb6-28"><a aria-label="28"></a>  <span class="fu">ylab</span>(<span class="fu">expr</span>(<span class="fu">h</span>(t))) <span class="sc">+</span></span>
-<span id="cb6-29"><a aria-label="29"></a>  <span class="fu">theme</span>(<span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb6-30"><a aria-label="30"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb6-31"><a aria-label="31"></a>  <span class="fu">guides</span>(</span>
-<span id="cb6-32"><a aria-label="32"></a>    <span class="at">col =</span></span>
-<span id="cb6-33"><a aria-label="33"></a>      <span class="fu">guide_legend</span>(</span>
-<span id="cb6-34"><a aria-label="34"></a>        <span class="at">title =</span> <span class="st">"p"</span>,</span>
-<span id="cb6-35"><a aria-label="35"></a>        <span class="at">label.theme =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)</span>
-<span id="cb6-36"><a aria-label="36"></a>      )</span>
-<span id="cb6-37"><a aria-label="37"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-exm-weibull-hazards" class="quarto-float quarto-figure quarto-figure-center" alt="Five curves of the hazard h(t) against time t from 0 to 2.5, one for each shape p. The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1, and the curves for p = 1.5 and 2 rise from 0.">
+      }</style></aside><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb6-2"><a aria-label="2"></a>shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">2</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.02</span>, <span class="fl">2.5</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">shape =</span> shapes, <span class="at">time =</span> times) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-6"><a aria-label="6"></a>    <span class="at">hazard =</span> eha<span class="sc">::</span><span class="fu">hweibull</span>(time, <span class="at">shape =</span> shape, <span class="at">scale =</span> <span class="dv">1</span>),</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="at">shape =</span> <span class="fu">factor</span>(shape)</span>
+<span id="cb6-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a aria-label="9"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard, <span class="at">color =</span> shape) <span class="sc">+</span></span>
+<span id="cb6-11"><a aria-label="11"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb6-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (t)"</span>, <span class="at">y =</span> <span class="st">"Hazard, h(t)"</span>, <span class="at">color =</span> <span class="st">"p"</span>) <span class="sc">+</span></span>
+<span id="cb6-13"><a aria-label="13"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-exm-weibull-hazards" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exm-weibull-hazards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Hazard functions for Weibull distribution
+Figure&nbsp;3: <a href="../chapters/intro-to-survival-analysis.html#def-hazard">Hazard functions</a> of five <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with <span class="math inline">\(\lambda = 1\)</span>. Their shapes <span class="math inline">\(p\)</span> are 0.25, 0.5, 1, 1.5, and 2. The <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> falls over time when <span class="math inline">\(p &lt; 1\)</span> and rises when <span class="math inline">\(p &gt; 1\)</span>.
 </figcaption><div aria-describedby="fig-exm-weibull-hazards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="parametric-survival-models_files/figure-revealjs/fig-exm-weibull-hazards-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Hazard functions for Weibull distribution"><img data-src="parametric-survival-models_files/figure-revealjs/fig-exm-weibull-hazards-1.png" alt="Five curves of the hazard h(t) against time t from 0 to 2.5, one for each shape p. The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1, and the curves for p = 1.5 and 2 rise from 0." width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Hazard functions of five Weibull distributions with \lambda = 1. Their shapes p are 0.25, 0.5, 1, 1.5, and 2. The hazard falls over time when p < 1 and rises when p > 1."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-3-1.png" alt="Five curves of the hazard h(t) against time t from 0 to 2.5, one for each shape p. The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1, and the curves for p = 1.5 and 2 rise from 0." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
-</section><section class="slide level2"><div class="cell">
+</div>
+</figure>
+</div>
+</section><section class="slide level2"><p><a href="#/fig-surv-weibull" class="quarto-xref">Figure&nbsp;4</a> shows the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a> of the same <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">distributions</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb7-2"><a aria-label="2"></a>lambda <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb7-3"><a aria-label="3"></a></span>
-<span id="cb7-4"><a aria-label="4"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-5"><a aria-label="5"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb7-6"><a aria-label="6"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"0.25"</span>),</span>
-<span id="cb7-7"><a aria-label="7"></a>    <span class="at">fun =</span> pweibull,</span>
-<span id="cb7-8"><a aria-label="8"></a>    <span class="at">args =</span> <span class="fu">list</span>(<span class="at">shape =</span> <span class="fl">0.25</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb7-11"><a aria-label="11"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"0.5"</span>),</span>
-<span id="cb7-12"><a aria-label="12"></a>    <span class="at">fun =</span> pweibull,</span>
-<span id="cb7-13"><a aria-label="13"></a>    <span class="at">args =</span> <span class="fu">list</span>(<span class="at">shape =</span> <span class="fl">0.5</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-15"><a aria-label="15"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb7-16"><a aria-label="16"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"1"</span>),</span>
-<span id="cb7-17"><a aria-label="17"></a>    <span class="at">fun =</span> pweibull,</span>
-<span id="cb7-18"><a aria-label="18"></a>    <span class="at">args =</span> <span class="fu">list</span>(<span class="at">shape =</span> <span class="dv">1</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-20"><a aria-label="20"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb7-21"><a aria-label="21"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"1.5"</span>),</span>
-<span id="cb7-22"><a aria-label="22"></a>    <span class="at">fun =</span> pweibull,</span>
-<span id="cb7-23"><a aria-label="23"></a>    <span class="at">args =</span> <span class="fu">list</span>(<span class="at">shape =</span> <span class="fl">1.5</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-25"><a aria-label="25"></a>  <span class="fu">geom_function</span>(</span>
-<span id="cb7-26"><a aria-label="26"></a>    <span class="fu">aes</span>(<span class="at">col =</span> <span class="st">"2"</span>),</span>
-<span id="cb7-27"><a aria-label="27"></a>    <span class="at">fun =</span> pweibull,</span>
-<span id="cb7-28"><a aria-label="28"></a>    <span class="at">args =</span> <span class="fu">list</span>(<span class="at">shape =</span> <span class="dv">2</span>, <span class="at">scale =</span> <span class="dv">1</span> <span class="sc">/</span> lambda, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-30"><a aria-label="30"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb7-31"><a aria-label="31"></a>  <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb7-32"><a aria-label="32"></a>  <span class="fu">ylab</span>(<span class="st">"Survival</span><span class="sc">\n</span><span class="st">probability,</span><span class="sc">\n</span><span class="st">S(t)"</span>) <span class="sc">+</span></span>
-<span id="cb7-33"><a aria-label="33"></a>  <span class="fu">theme</span>(<span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb7-34"><a aria-label="34"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb7-35"><a aria-label="35"></a>  <span class="fu">guides</span>(</span>
-<span id="cb7-36"><a aria-label="36"></a>    <span class="at">col =</span></span>
-<span id="cb7-37"><a aria-label="37"></a>      <span class="fu">guide_legend</span>(</span>
-<span id="cb7-38"><a aria-label="38"></a>        <span class="at">title =</span> <span class="st">"p"</span>,</span>
-<span id="cb7-39"><a aria-label="39"></a>        <span class="at">label.theme =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)</span>
-<span id="cb7-40"><a aria-label="40"></a>      )</span>
-<span id="cb7-41"><a aria-label="41"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-surv-weibull" class="quarto-float quarto-figure quarto-figure-center">
+<span id="cb7-2"><a aria-label="2"></a>shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">2</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">2.5</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb7-4"><a aria-label="4"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">shape =</span> shapes, <span class="at">time =</span> times) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-6"><a aria-label="6"></a>    <span class="at">survival =</span> <span class="fu">pweibull</span>(</span>
+<span id="cb7-7"><a aria-label="7"></a>      time,</span>
+<span id="cb7-8"><a aria-label="8"></a>      <span class="at">shape =</span> shape, <span class="at">scale =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span></span>
+<span id="cb7-9"><a aria-label="9"></a>    ),</span>
+<span id="cb7-10"><a aria-label="10"></a>    <span class="at">shape =</span> <span class="fu">factor</span>(shape)</span>
+<span id="cb7-11"><a aria-label="11"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-12"><a aria-label="12"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-13"><a aria-label="13"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> survival, <span class="at">color =</span> shape) <span class="sc">+</span></span>
+<span id="cb7-14"><a aria-label="14"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb7-15"><a aria-label="15"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (t)"</span>, <span class="at">y =</span> <span class="st">"Survival probability, S(t)"</span>, <span class="at">color =</span> <span class="st">"p"</span>) <span class="sc">+</span></span>
+<span id="cb7-16"><a aria-label="16"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb7-17"><a aria-label="17"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-surv-weibull" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-weibull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Survival functions for Weibull distribution
+Figure&nbsp;4: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival functions</a> of five <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with <span class="math inline">\(\lambda = 1\)</span>. Their shapes <span class="math inline">\(p\)</span> are 0.25, 0.5, 1, 1.5, and 2. All five curves cross at <span class="math inline">\(t = 1\)</span>.
 </figcaption><div aria-describedby="fig-surv-weibull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="parametric-survival-models_files/figure-revealjs/fig-surv-weibull-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Survival functions for Weibull distribution"><img data-src="parametric-survival-models_files/figure-revealjs/fig-surv-weibull-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Survival functions of five Weibull distributions with \lambda = 1. Their shapes p are 0.25, 0.5, 1, 1.5, and 2. All five curves cross at t = 1."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-4-1.png" alt="Five falling curves of survival probability against time t from 0 to 2.5, one for each shape p. All start at 1 and cross at time 1, where they are about 0.37. The curve for p = 0.25 drops fastest before time 1 and is highest after it. The curve for p = 2 does the opposite." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 </section><section id="exponential-regression" class="slide level2" data-number="1.3"><h2>
 <span class="header-section-number">1.3</span> Exponential Regression</h2>
@@ -1472,7 +1432,6 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/distributions.htm
 </div>
 <h3 id="diagnostic-complementary-log-log-survival-plot">Diagnostic: complementary log-log survival plot</h3>
 <p>To check whether a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull</a> <a href="../chapters/proportional-hazards-models.html#def-pha">proportional hazards assumption</a> is reasonable, we inspect the complementary log-log transformation of the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier survival curves</a>, <span class="math inline">\(\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t\)</span>, in <a href="#/fig-weibull-cloglog-check" class="quarto-xref">Figure&nbsp;6</a>:</p>
-<div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="co"># plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,</span></span>
 <span id="cb16-2"><a aria-label="2"></a><span class="co"># so that the ticks are in weeks and in units of cumulative hazard,</span></span>
 <span id="cb16-3"><a aria-label="3"></a><span class="co"># rather than in the logs of those quantities;</span></span>
@@ -1500,16 +1459,20 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/distributions.htm
 <span id="cb16-25"><a aria-label="25"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
 <span id="cb16-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
 <span id="cb16-27"><a aria-label="27"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-weibull-cloglog-check" class="quarto-float quarto-figure quarto-figure-center" alt="Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel. ">
+</details><div id="fig-weibull-cloglog-check" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weibull-cloglog-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Cumulative hazard curves by treatment group, on log-spaced axes (complementary log-log survival curves)
+Figure&nbsp;6: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curves</a>).
 </figcaption><div aria-describedby="fig-weibull-cloglog-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="parametric-survival-models_files/figure-revealjs/fig-weibull-cloglog-check-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Cumulative hazard curves by treatment group, on log-spaced axes (complementary log-log survival curves)"><img data-src="parametric-survival-models_files/figure-revealjs/fig-weibull-cloglog-check-1.png" alt="Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel. " width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Estimated cumulative hazard curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log survival curves)."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-8-1.png" alt="Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 <p>If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.</p>
 </section><section id="sec-time-unit" class="slide level2" data-number="1.6"><h2>
@@ -1763,7 +1726,7 @@ Figure&nbsp;8: Urinary copper is positive and skewed to the right in every disea
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-7-1.png" alt="Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-10-1.png" alt="Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1850,7 +1813,7 @@ Figure&nbsp;9: The <a href="https://morrison-lab.github.io/pds/variance-covarian
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-8-1.png" alt="Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-11-1.png" alt="Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1920,7 +1883,7 @@ Figure&nbsp;10: <a href="#/def-gamma-regression">Gamma regression</a> describes 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Gamma regression describes the mean of urinary copper, and the model for log copper does not."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-9-1.png" alt="Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Gamma regression describes the mean of urinary copper, and the model for log copper does not."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1." width="672"></a></p>
 </figure>
 </div>
 </div>

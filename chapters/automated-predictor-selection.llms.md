@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-27: 18:49:35 (UTC)
+Last modified: 2026-12-27: 20:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -839,7 +839,6 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > Show R code
 >
 > ``` downlit
->
 > library(glmnet)
 > library(ggfortify)
 >
@@ -865,21 +864,24 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 >   theme_bw()
 > ```
 >
-> [![](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png)](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as \lambda increases. Coefficients shrink toward zero as the penalty grows; some reach exactly zero (variables excluded from the model).")
+> [![Line plot of seven LASSO coefficients against the log of the penalty, from -4 to 2. At the smallest penalty, the statins coefficient is about -16.5, the diabetes coefficient about -5, and the smoking coefficient about 2. The BMI, SBP, age, and hormone therapy coefficients all lie between -0.5 and 0.5. Every line moves toward zero as the penalty grows. The hormone therapy line reaches zero first, near -3, then smoking near 0, and diabetes, age, SBP, and BMI between 0.3 and 0.8. The statins line is the last to reach zero, near 2.](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png)](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as \lambda increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.")
 >
-> Figure 3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as $\lambda$ increases. Coefficients shrink toward zero as the penalty grows; some reach exactly zero (variables excluded from the model).
+> Figure 3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as $\lambda$ increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.
+
+[Figure 4](#fig-lasso-cv) shows that the [cross-validation error](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) barely changes from the smallest penalty up to `lambda.min`, and rises at larger penalties.
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
+> # the folds are random, so fix them
+> set.seed(204)
 > cv_lasso <- cv.glmnet(x_ldl, y_ldl)
-> plot(cv_lasso)
+> plot(cv_lasso, sign.lambda = 1)
 > ```
 >
-> [![](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png)](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 4: Cross-validated LASSO for LDL: mean squared error vs. \log(\lambda). The left dashed line marks lambda.min (minimum CV error); the right dashed line marks lambda.1se (largest \lambda within 1 SE of the minimum).")
+> [![Plot of cross-validated mean squared error against the log of the penalty, from -4 to 2, with an error bar on each dot. The error stays level near 1355 for log penalties below 0, then climbs to about 1430 at the largest penalty. The error bars reach about 60 above and below each dot. One dashed line stands on the level stretch, below -1, and the other on the climb, a little below 2. Counts along the top fall from 7 predictors at the left to 1 near the right.](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png)](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 4: Cross-validated LASSO for LDL: mean squared error vs. \log(\lambda). The left dashed line marks lambda.min (minimum CV error); the right dashed line marks lambda.1se (largest \lambda within 1 SE of the minimum).")
 >
 > Figure 4: Cross-validated LASSO for LDL: mean squared error vs. $\log(\lambda)$. The left dashed line marks `lambda.min` (minimum CV error); the right dashed line marks `lambda.1se` (largest $\lambda$ within 1 SE of the minimum).
 
@@ -889,16 +891,20 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 >
 > ``` downlit
 >
-> data.frame(
->   lambda.min = as.vector(coef(cv_lasso, s = "lambda.min")),
->   lambda.1se = as.vector(coef(cv_lasso, s = "lambda.1se")),
->   row.names = rownames(coef(cv_lasso))
-> )
+> fit_min <- coef(cv_lasso, s = "lambda.min")
+> fit_sparse <- coef(cv_lasso, s = "lambda.1se")
+>
+> term <- rownames(fit_min)
+> coef_min <- as.vector(fit_min)
+> coef_sparse <- as.vector(fit_sparse)
+> tibble::tibble(term, lambda.min = coef_min, lambda.1se = coef_sparse)
 > ```
 >
 > Table 5: LASSO coefficients at two values of the regularization parameter. `lambda.min` minimizes cross-validation error; `lambda.1se` uses a more conservative (larger) $\lambda$, within one standard error of the minimum, producing a sparser model.
 
-The LASSO identifies `statins` and `HT` as the strongest predictors of LDL cholesterol in the HERS data, consistent with the biological knowledge encoded in the DAG in [the HERS DAG](../chapters/causal-inference.llms.md#fig-hers-dag).
+`statins` is the last [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) that the [LASSO](#def-lasso) drops as the penalty grows ([Figure 3](#fig-lasso-ldl)), and the only one it keeps at `lambda.1se` ([Table 5](#tbl-lasso-coefs)). This result agrees with the arrow from `statins` to `LDL` in [the HERS DAG](../chapters/causal-inference.llms.md#fig-hers-dag).
+
+`HT` is the first predictor that the LASSO drops. `LDL` was measured before treatment started, so hormone therapy cannot have changed it. The [hormone therapy and LDL example](../chapters/causal-inference.llms.md#sec-pred-sel-hers-ldl) uses the year 1 value instead.
 
 # Learning Objectives
 

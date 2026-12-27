@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:49:35 (UTC)
+Last modified: 2026-12-27: 20:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -312,30 +312,31 @@ bw
 
 In [Figure 2](#fig-plot-birthweight1), birthweight tends to increase with gestational age for both females and males.
 
-Show R code
-
-``` downlit
-plot1 <- bw |>
-  ggplot(aes(
-    x = age,
-    y = weight,
-    shape = sex,
-    col = sex
-  )) +
-  theme_bw() +
-  xlab("Gestational age (weeks)") +
-  ylab("Birthweight (grams)") +
-  theme(legend.position = "bottom") +
-  # expand_limits(y = 0, x = 0) +
-  geom_point(alpha = .7)
-print(plot1 + facet_wrap(~sex))
-```
-
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-revealjs/fig-plot-birthweight1-1.png)](Linear-models-overview_files/figure-revealjs/fig-plot-birthweight1-1.png "Figure 2: birthweight data (@dobson4e Example 2.2.2)")
+> Show R code
 >
-> Figure 2: `birthweight` data (Dobson and Barnett [\[1\]](#ref-dobson4e) Example 2.2.2)
+> ``` downlit
+> plot1 <-
+>   bw |>
+>   ggplot() +
+>   aes(
+>     x = age,
+>     y = weight,
+>     shape = sex,
+>     col = sex
+>   ) +
+>   theme_bw() +
+>   xlab("Gestational age (weeks)") +
+>   ylab("Birthweight (grams)") +
+>   theme(legend.position = "bottom") +
+>   geom_point(alpha = .7)
+> plot1 + facet_wrap(~sex)
+> ```
+>
+> [![Two scatter plots of birthweight against gestational age, for 12 females and 12 males. Birthweights increase from about 2400 to 3300 grams between 36 and 42 weeks for females, and from about 2600 to 3500 grams between 35 and 41 weeks for males.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-2-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 2: Birthweight against gestational age, by sex, in the birthweight data (@dobson4e Example 2.2.2)")
+>
+> Figure 2: Birthweight against gestational age, by sex, in the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) (Dobson and Barnett [\[1\]](#ref-dobson4e) Example 2.2.2)
 
 ------------------------------------------------------------------------
 
@@ -415,7 +416,7 @@ Y|M,A &\ \sim_{\operatorname{ciid}}\ N(\mu(M,A), \sigma^2)\\
 > print(plot2)
 > ```
 >
-> [![](Linear-models-overview_files/figure-revealjs/unnamed-chunk-3-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 3: Graph of Model 1 for birthweight data")
+> [![](Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 3: Graph of Model 1 for birthweight data")
 >
 > Figure 3: Graph of [Model 1](#eq-lm-parallel) for `birthweight` data
 
@@ -687,28 +688,27 @@ bw_lm2 |>
 >
 > Table 4: Birthweight model with interaction term
 
-Show R code
-
-``` downlit
-bw <-
-  bw |>
-  mutate(
-    predlm2 = predict(bw_lm2)
-  ) |>
-  arrange(sex, age)
-
-plot1_interact <-
-  plot1 %+% bw +
-  geom_line(aes(y = predlm2))
-
-print(plot1_interact)
-```
-
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-revealjs/fig-bw-interaction-1.png)](Linear-models-overview_files/figure-revealjs/fig-bw-interaction-1.png "Figure 4: Birthweight model with interaction term")
+> Show R code
 >
-> Figure 4: Birthweight model with interaction term
+> ``` downlit
+> bw <-
+>   bw |>
+>   mutate(predlm2 = predict(bw_lm2)) |>
+>   arrange(sex, age)
+>
+> plot1_interact <-
+>   plot1 %+%
+>   bw +
+>   geom_line(aes(y = predlm2))
+>
+> plot1_interact
+> ```
+>
+> [![Scatter plot of birthweight against gestational age with one fitted line for each sex. The line for males is higher at every age shown, by about 210 grams at 36 weeks and about 140 grams at 40 weeks, because the line for females is steeper.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 4: Birthweight model with an interaction between sex and gestational age")
+>
+> Figure 4: Birthweight model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between sex and gestational age
 
 Now we can see that the lines aren’t parallel.
 
@@ -1050,36 +1050,23 @@ If we transform some of our covariates ($X$s) and plot the resulting model on th
 
 [Figure 5](#fig-birthweight-log-x) fits one such curve to both sexes combined. Gestational age covers a narrow [range](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the curve looks almost straight.
 
-Show R code
-
-``` downlit
-ggbw <-
-  bw |>
-  ggplot(
-    aes(x = age, y = weight)
-  ) +
-  geom_point() +
-  xlab("Gestational Age (weeks)") +
-  ylab("Birth Weight (g)")
-
-ggbw2 <- ggbw +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ log(x),
-    geom = "smooth"
-  ) +
-  xlab("Gestational Age (weeks)") +
-  ylab("Birth Weight (g)")
-
-
-ggbw2 |> print()
-```
-
 > **NOTE:**
 >
-> [![](Linear-models-overview_files/figure-revealjs/fig-birthweight-log-x-1.png)](Linear-models-overview_files/figure-revealjs/fig-birthweight-log-x-1.png "Figure 5: birthweight model with age entering on log scale")
+> Show R code
 >
-> Figure 5: `birthweight` model with `age` entering on log scale
+> ``` downlit
+> bw |>
+>   ggplot() +
+>   aes(x = age, y = weight) +
+>   geom_point() +
+>   geom_smooth(method = "lm", formula = y ~ log(x)) +
+>   xlab("Gestational age (weeks)") +
+>   ylab("Birthweight (grams)")
+> ```
+>
+> [![Scatter plot of birthweight against gestational age with one fitted curve and its confidence band. The curve is almost straight. It rises from about 2550 grams at 35 weeks to about 3350 grams at 42 weeks.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-19-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 5: birthweight model with the log of age as the covariate, with its 95% confidence band")
+>
+> Figure 5: `birthweight` model with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of `age` as the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), with its 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 [Figure 6](#fig-hers-log-x) displays an example with a more obvious curve. Its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) come from a clinical trial.
 
@@ -1110,7 +1097,7 @@ The figure shows two blood measurements from the start of the study: HDL cholest
 >   ylab("HDL cholesterol (mg/dL)")
 > ```
 >
-> [![Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-17-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-17-1.png "Figure 6: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides")
+> [![Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-20-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 6: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides")
 >
 > Figure 6: HDL cholesterol against triglycerides in HERS, with the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) whose [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of triglycerides
 
@@ -1447,7 +1434,7 @@ tibble::tibble(
 >   )
 > ```
 >
-> [![](Linear-models-overview_files/figure-revealjs/unnamed-chunk-21-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-21-1.png "Figure 7: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.")
+> [![Two scatter plots of birthweight against gestational age, without and with centering age. Each has a fitted line for each sex, inside a narrow confidence band and a wide prediction band. The two panels look identical.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 7: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.")
 >
 > Figure 7: Two-panel comparison of the fitted `birthweight` model `bw_lm2` with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.
 
@@ -1594,7 +1581,7 @@ Let’s see how that model looks:
 > print(hers_dm_plot1)
 > ```
 >
-> [![Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-28-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-28-1.png "Figure 8: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
+> [![Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png "Figure 8: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
 >
 > Figure 8: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) (red triangles), and the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line (black). The horizontal axis marks only 1, 2, and 3, because $X$ takes no other values.
 
@@ -1676,7 +1663,7 @@ In [Figure 9](#fig-hers-dm-no-intcpt), the red line connects the three [estimat
 > print(hers_dm_plot2)
 > ```
 >
-> [![The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png "Figure 9: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
+> [![The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-34-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-34-1.png "Figure 9: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
 >
 > Figure 9: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean fasting glucose from the model with treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because $X$ takes no other values.
 
