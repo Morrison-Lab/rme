@@ -1,8 +1,8 @@
 :::{#thm-h-logS}
 
-#### Transform survival to hazard
+#### The hazard is minus the derivative of the log of survival
 
-Suppose that $T$ is a [continuous random variable](@pds:def-continuous-rv)
+Suppose that the [event](@pds:def-event) time $T$ is a [continuous random variable](@pds:def-continuous-rv)
 whose [density function](@pds:def-pdf) is [continuous at](@mds:def-continuous) time $t$.
 Suppose also that some people survive past time $t$.
 Then the [hazard](#def-hazard) at time $t$ is the [derivative](@mds:def-derivative)

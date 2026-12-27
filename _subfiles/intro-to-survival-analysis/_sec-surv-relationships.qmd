@@ -18,7 +18,7 @@ $$
 &= -\dif{}{t}\log{\surv(t)} \\
 f(t) &= \haz(t)\cdot \surv(t)\\
 \end{aligned}
-$$
+$$ {#eq-surv-identities}
 
 {{< slidebreak >}}
 
@@ -54,8 +54,8 @@ $$ {#eq-prf-logsurv-deriv}
 $$
 \ba
 \cuhaz(t)
-&= \int_{u=0}^t \haz(u) du
-\\ &\quad \text{(definition of the cumulative hazard)}
+&\eqdef \int_{u=0}^t \haz(u) du\\
+&\quad \text{(definition of the cumulative hazard)}
 \\ &= \int_{u=0}^t -\dif{}{u}\logf{\surv(u)} du
 \\ &\quad \text{(hazard from the survival function)}
 \\ &= \sb{-\logf{\surv(u)}}_{u=0}^{u=t}
