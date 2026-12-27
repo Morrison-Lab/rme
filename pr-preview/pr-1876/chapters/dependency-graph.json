@@ -432,16 +432,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator"
   },
   {
-   "id": "mds/algebra-sums#def-follow-up",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-follow-up",
-   "kind": "def",
-   "title": "follow up",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up"
-  },
-  {
    "id": "mds/algebra-sums#def-numerator",
    "site": "mds",
    "page": "algebra-sums",
@@ -450,16 +440,6 @@
    "title": "numerator",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator"
-  },
-  {
-   "id": "mds/algebra-sums#def-person-years",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-person-years",
-   "kind": "def",
-   "title": "person years",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years"
   },
   {
    "id": "mds/algebra-sums#def-proportional",
@@ -622,16 +602,6 @@
    "url": "https://morrison-lab.github.io/mds/vector-calculus.html#thm-chain-vec"
   },
   {
-   "id": "mds/vector-calculus#thm-deriv-lincom",
-   "site": "mds",
-   "page": "vector-calculus",
-   "div": "thm-deriv-lincom",
-   "kind": "thm",
-   "title": "deriv lincom",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom"
-  },
-  {
    "id": "pds/distributions#cor-gamma-variance",
    "site": "pds",
    "page": "distributions",
@@ -662,16 +632,6 @@
    "url": "https://morrison-lab.github.io/pds/distributions.html#def-event-rate"
   },
   {
-   "id": "pds/distributions#def-exposure",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-exposure",
-   "kind": "def",
-   "title": "exposure",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/distributions.html#def-exposure"
-  },
-  {
    "id": "pds/distributions#def-gamma",
    "site": "pds",
    "page": "distributions",
@@ -680,16 +640,6 @@
    "title": "gamma",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/distributions.html#def-gamma"
-  },
-  {
-   "id": "pds/distributions#def-poisson",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-poisson",
-   "kind": "def",
-   "title": "poisson",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/distributions.html#def-poisson"
   },
   {
    "id": "pds/expectation#def-cond-expectation",
@@ -822,16 +772,6 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
   },
   {
-   "id": "pds/probability-basics#thm-bayes",
-   "site": "pds",
-   "page": "probability-basics",
-   "div": "thm-bayes",
-   "kind": "thm",
-   "title": "bayes",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes"
-  },
-  {
    "id": "pds/probability-basics#thm-prob-subset",
    "site": "pds",
    "page": "probability-basics",
@@ -842,16 +782,6 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset"
   },
   {
-   "id": "pds/probability-basics#thm-total-prob",
-   "site": "pds",
-   "page": "probability-basics",
-   "div": "thm-total-prob",
-   "kind": "thm",
-   "title": "total prob",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob"
-  },
-  {
    "id": "pds/random-variables#def-bernoulli",
    "site": "pds",
    "page": "random-variables",
@@ -860,16 +790,6 @@
    "title": "bernoulli",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli"
-  },
-  {
-   "id": "pds/random-variables#def-cond-pdf",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-cond-pdf",
-   "kind": "def",
-   "title": "cond pdf",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cond-pdf"
   },
   {
    "id": "pds/random-variables#def-continuous-rv",
@@ -7822,16 +7742,6 @@
    "url": "https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable"
   },
   {
-   "id": "sds/poisson-regression#def-poisson-regression",
-   "site": "sds",
-   "page": "poisson-regression",
-   "div": "def-poisson-regression",
-   "kind": "def",
-   "title": "poisson regression",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression"
-  },
-  {
    "id": "sds/poisson-regression#def-rate-ratio",
    "site": "sds",
    "page": "poisson-regression",
@@ -8674,14 +8584,6 @@
    "rme/proportional-hazards-models#def-ph-model"
   ],
   [
-   "rme/building-cox-models#thm-ph-time-interaction-hr",
-   "sds/logistic-inference#def-covariate-pattern"
-  ],
-  [
-   "rme/building-cox-models#thm-ph-time-interaction-hr",
-   "sds/model-validation#def-covariate"
-  ],
-  [
    "rme/building-cox-models#thm-scaled-schoenfeld",
    "rme/building-cox-models#def-scaled-schoenfeld"
   ],
@@ -9479,31 +9381,7 @@
   ],
   [
    "rme/count-regression#def-poisson-reg",
-   "mds/algebra-exponentials#def-natural-log"
-  ],
-  [
-   "rme/count-regression#def-poisson-reg",
-   "mds/algebra-sums#def-person-years"
-  ],
-  [
-   "rme/count-regression#def-poisson-reg",
-   "pds/distributions#def-event-rate"
-  ],
-  [
-   "rme/count-regression#def-poisson-reg",
-   "pds/distributions#def-exposure"
-  ],
-  [
-   "rme/count-regression#def-poisson-reg",
-   "pds/distributions#def-poisson"
-  ],
-  [
-   "rme/count-regression#def-poisson-reg",
    "rme/Intro-to-GLMs#def-linear-predictor"
-  ],
-  [
-   "rme/count-regression#def-poisson-reg",
-   "sds/poisson-regression#def-poisson-regression"
   ],
   [
    "rme/count-regression#def-rate-ratio-patterns",
@@ -9684,10 +9562,6 @@
   [
    "rme/fitting-logistic-regression-models#thm-ci-OR",
    "rme/logistic-regression#def-logistic-regression"
-  ],
-  [
-   "rme/fitting-logistic-regression-models#thm-ci-OR",
-   "sds/inference#def-confidence-interval"
   ],
   [
    "rme/fitting-logistic-regression-models#thm-ci-log-OR",
@@ -9991,22 +9865,6 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
-   "lads/linear-algebra-orthonormal-bases#def-outer-product"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
-   "lads/linear-algebra-vectors#def-linear-combination"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
-   "mds/algebra-sums#def-follow-up"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
    "rme/fitting-proportional-hazards-models#thm-ph-full-loglik"
   ],
   [
@@ -10016,18 +9874,6 @@
   [
    "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
    "rme/proportional-hazards-models#def-base-hazard"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
-   "sds/correlation-regression#def-slr-covariate-vector"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
-   "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-loglik",
-   "mds/algebra-sums#def-follow-up"
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-full-loglik",
@@ -10046,22 +9892,6 @@
    "rme/proportional-hazards-models#def-ph-model"
   ],
   [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-loglik",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-score",
-   "lads/linear-algebra-vectors#def-linear-combination"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-score",
-   "mds/algebra-sums#def-follow-up"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-score",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
    "rme/fitting-proportional-hazards-models#thm-ph-full-score",
    "rme/fitting-proportional-hazards-models#thm-ph-full-loglik"
   ],
@@ -10072,10 +9902,6 @@
   [
    "rme/fitting-proportional-hazards-models#thm-ph-full-score",
    "rme/proportional-hazards-models#def-base-hazard"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-full-score",
-   "sds/correlation-regression#def-slr-covariate-vector"
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
@@ -10092,14 +9918,6 @@
   [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
    "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik",
-   "mds/algebra-exponentials#def-natural-log"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik",
-   "mds/algebra-sums#def-summation"
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik",
@@ -11623,10 +11441,6 @@
   ],
   [
    "rme/logistic-regression#lem-d_logodds-d_x",
-   "mds/vector-calculus#thm-deriv-lincom"
-  ],
-  [
-   "rme/logistic-regression#lem-d_logodds-d_x",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
@@ -12894,10 +12708,6 @@
    "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
-   "rme/proportional-hazards-models#def-base-hazard",
-   "sds/data#def-reference-level"
-  ],
-  [
    "rme/proportional-hazards-models#def-base-loghaz",
    "rme/proportional-hazards-models#def-loghaz"
   ],
@@ -12907,19 +12717,7 @@
   ],
   [
    "rme/proportional-hazards-models#def-cond-hazard",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "rme/proportional-hazards-models#def-cond-hazard",
-   "pds/random-variables#def-cond-pdf"
-  ],
-  [
-   "rme/proportional-hazards-models#def-cond-hazard",
    "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/proportional-hazards-models#def-cond-hazard",
-   "sds/correlation-regression#def-slr-covariate-vector"
   ],
   [
    "rme/proportional-hazards-models#def-cond-loghaz",
@@ -12992,18 +12790,6 @@
   [
    "rme/proportional-hazards-models#thm-ph-cuhaz",
    "rme/proportional-hazards-models#def-base-cuhaz"
-  ],
-  [
-   "rme/proportional-hazards-models#thm-population-hazard",
-   "pds/probability-basics#thm-bayes"
-  ],
-  [
-   "rme/proportional-hazards-models#thm-population-hazard",
-   "pds/probability-basics#thm-total-prob"
-  ],
-  [
-   "rme/proportional-hazards-models#thm-population-hazard",
-   "pds/random-variables#def-continuous-rv"
   ],
   [
    "rme/proportional-hazards-models#thm-population-hazard",

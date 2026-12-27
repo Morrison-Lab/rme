@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-27: 19:51:21 (UTC)
+Last modified: 2026-12-27: 20:46:17 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -739,7 +739,11 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 >
 > **Theorem 3 (Derivative of odds function)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, and [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \omega}{d \pi}$ of the odds with respect to the probability is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) ${\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}$ of the probability $1-\pi$ of no event:
 >
-> $${{\operatorname{odds}}'\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{d \omega}{d \pi} = \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}} \tag{3}$$
+> $$\begin{aligned}
+> {{\operatorname{odds}}'\mathopen{}\left\{\pi\right\}\mathclose{}} &= \frac{d \omega}{d \pi}
+> \\ &= \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
+> \end{aligned}
+> \tag{3}$$
 
 > **NOTE:**
 >
@@ -789,7 +793,12 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 >
 > **Theorem 4 (The derivative of probability by odds is the square of the probability of no event)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ and [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d \omega}$ of the probability $\pi$ with respect to the odds is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) ${\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}$ of the probability $1-\pi$ of no event, which is also the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the square of one plus the odds:
 >
-> $${{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{d \pi}{d \omega} = {\mathopen{}\left(1-\pi\right)\mathclose{}}^{2} = \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}} \tag{7}$$
+> $$\begin{aligned}
+> {{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} &= \frac{d \pi}{d \omega}
+> \\ &= {\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}
+> \\ &= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
+> \end{aligned}
+> \tag{7}$$
 
 > **NOTE:**
 >
@@ -1160,7 +1169,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> *Proof*. Differentiating the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to the covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using [the derivative of a linear combination](https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom):
+> *Proof*. Differentiating the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to the covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using [the derivative of a linear combination](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-deriv-lincom):
 >
 > $$\begin{aligned}
 > \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} &= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
