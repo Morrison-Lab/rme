@@ -1,0 +1,8 @@
+:::{#fig-beetles3}
+
+{{< include _subfiles/logistic-regression/_code-beetles-log-dose.qmd >}}
+
+Models of beetle mortality [@bliss1935beetles] that are linear in the dose variable and in its [logarithm](@mds:def-natural-log),
+with pointwise 95% [confidence bands](@sds:def-confidence-interval).
+
+:::

@@ -1,0 +1,13 @@
+::: {#fig-dfbeta-score}
+
+```{r}
+#| label: dfbeta-score-plot
+#| code-fold: true
+#| fig-alt: "Points of dfbeta against observation index, with a dashed line at zero. Observations 1 and 18 lie just above 0.005, three more lie near 0.004, and most others lie between -0.002 and 0."
+# `plot_dfbeta()` is defined in _fig-dfbeta-gtype.qmd
+plot_dfbeta(hodg_dfb[, 3], "Karnofsky score")
+```
+
+[dfbeta](#def-dfbeta) for the Karnofsky score in `hodg_cox2`, by [observation](@sds:def-observation)
+
+:::

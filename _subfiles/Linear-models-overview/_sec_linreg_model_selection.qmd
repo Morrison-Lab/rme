@@ -3,7 +3,7 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_notes-1.qmd >}}
 
-### DAGs for variable selection
+## DAGs for variable selection
 
 For explanatory models,
 variable inclusion should not rely on automated algorithms alone.
@@ -40,7 +40,7 @@ or induces collider bias
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_exm-dag-salmonellosis-weather.qmd >}}
 
-### Mean squared error
+## Mean squared error
 
 We might want to minimize the **[population mean squared error (pMSE)](https://morrison-lab.github.io/sds/estimation.html#def-mse)**,
 $\E{(y-\hat y)^2}$,
@@ -204,7 +204,9 @@ anova(full_model, reduced_model)
 
 ---
 
-## Best subset selection
+## Automated selection
+
+### Best subset selection
 
 When the number of candidate [predictors](Intro-to-GLMs.qmd#def-predictors) is modest,
 we can use **best subset selection**.
@@ -244,7 +246,7 @@ hers_best_subset$metrics |>
 
 ---
 
-## Stepwise regression
+### Stepwise regression
 
 [Stepwise](automated-predictor-selection.qmd#sec-pred-sel-stepwise) methods are another common approach. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 Forward selection adds variables one at a time.
@@ -260,7 +262,7 @@ olsrr::ols_step_both_aic(full_model)
 
 ---
 
-## Lasso
+### Lasso
 
 [Lasso](automated-predictor-selection.qmd#sec-pred-sel-lasso) is a penalized regression method <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 that shrinks coefficient estimates toward zero.
@@ -363,6 +365,8 @@ coef(cvfit, s = "lambda.1se")
 ```
 
 ---
+
+## Comparing nested models
 
 ### Likelihood ratio test for nested models {#sec-linreg-LRT}
 

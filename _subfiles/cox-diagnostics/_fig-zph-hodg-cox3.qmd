@@ -1,0 +1,13 @@
+::: {#fig-zph-hodg-cox3}
+
+```{r}
+#| label: zph-hodg-cox3-plot
+#| code-fold: true
+#| fig-height: 8
+#| fig-alt: "Three panels of scaled residuals against time, each with a smooth curve between two dashed curves. The graft type curve rises at late times, the score curve bends gently, and the waiting time curve is nearly flat, with one point far above the rest."
+ggcoxzph(hodg_cox3_zph)
+```
+
+[Scaled Schoenfeld residuals](#def-scaled-schoenfeld) of the stratified model `hodg_cox3` against time, one panel per [coefficient](#def-linear-predictor)
+
+:::
