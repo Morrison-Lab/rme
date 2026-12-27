@@ -20,27 +20,27 @@ evaluated at $\evb$:
 $$
 \underbrace{\oinff{\evb}}_{2 \times 2}
 = \underbrace{\begin{bmatrix}
-\emu_{\cdot 0} + \emu_{\cdot 1} & \emu_{\cdot 1} \\
-\emu_{\cdot 1} & \emu_{\cdot 1}
+\emean_{\cdot 0} + \emean_{\cdot 1} & \emean_{\cdot 1} \\
+\emean_{\cdot 1} & \emean_{\cdot 1}
 \end{bmatrix}}_{2 \times 2}
-$$
+$$ {#eq-prf-two-group-oinf}
 
-where $\emu_{\cdot k} \eqdef \sum_{i: x_i = k} t_i \el(k)$
+where $\emean_{\cdot k} \eqdef \sum_{\iobs: \predvar_\iobs = k} t_\iobs \erate(k)$
 is group $k$'s total fitted count.
 By @thm-pois-two-group-mle,
 each group's total fitted count equals its observed count:
 
 $$
 \ba
-\emu_{\cdot k}
-&= \el(k) \sum_{i: x_i = k} t_i
+\emean_{\cdot k}
+&= \erate(k) \sum_{\iobs: \predvar_\iobs = k} t_\iobs
 && \text{(factor out the common rate)} \\
 &= \frac{D_k}{T_k} \cdot T_k
 && \text{(fitted rate equals crude rate; definition of } T_k \text{)} \\
 &= D_k
 && \text{(cancel } T_k \text{)}
 \ea
-$$
+$$ {#eq-prf-two-group-fitted-count}
 
 so
 
@@ -50,7 +50,7 @@ $$
 D_0 + D_1 & D_1 \\
 D_1 & D_1
 \end{bmatrix}}_{2 \times 2}
-$$
+$$ {#eq-prf-two-group-oinf-counts}
 
 Its determinant is
 
@@ -64,7 +64,7 @@ $$
 &= D_0 D_1
 && \text{(cancel)}
 \ea
-$$
+$$ {#eq-prf-two-group-oinf-det}
 
 and the $2 \times 2$ inverse formula
 $\inv{\begin{bmatrix} a & b \\ c & d \end{bmatrix}}
@@ -78,7 +78,7 @@ $$
 D_1 & -D_1 \\
 -D_1 & D_0 + D_1
 \end{bmatrix}}_{2 \times 2}
-$$
+$$ {#eq-prf-two-group-oinf-inverse}
 
 The estimated variance of $\eb_1$ is the lower-right entry:
 
@@ -92,7 +92,7 @@ $$
 &= \frac{1}{D_1} + \frac{1}{D_0}
 && \text{(cancel)}
 \ea
-$$
+$$ {#eq-prf-two-group-var}
 
 Taking the square root gives @eq-pois-two-group-se.
 :::

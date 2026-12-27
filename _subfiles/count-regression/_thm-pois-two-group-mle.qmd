@@ -1,31 +1,24 @@
 :::{#thm-pois-two-group-mle}
 #### Poisson regression estimates for two groups
 
-Suppose we fit the Poisson regression model (@def-poisson-reg)
-$\eta(x) = \b_0 + \b_1 x$
-with a single binary covariate $x \in \cb{0, 1}$
-to independent observations $(y_i, x_i, t_i)$, $i = 1, \lds, n$.
+Suppose we [fit](@sds:def-fitted-model) the [Poisson regression model](#def-poisson-reg)
+$\logf{\rate(\predvar)} = \b_0 + \b_1 \predvar$
+with a single [binary covariate](@sds:def-binary-var) $\predvar \in \cb{0, 1}$
+to [independent](@pds:def-indpt) [observations](@sds:def-observation) $(\outvar_\iobs, \predvar_\iobs, t_\iobs)$, $\iobs = 1, \lds, \nobs$.
 For each group $k \in \cb{0, 1}$,
-let
+let $D_k \eqdef \sum_{\iobs: \predvar_\iobs = k} \outvar_\iobs$ be the group's total [event](@pds:def-event) [count](@sds:def-count),
+and let $T_k \eqdef \sum_{\iobs: \predvar_\iobs = k} t_\iobs$ be its total [exposure](@pds:def-exposure).
+Suppose $D_0 > 0$, $D_1 > 0$, $T_0 > 0$, and $T_1 > 0$.
+Then the [maximum likelihood estimates](@sds:def-mle)
+of the two [event rates](@pds:def-event-rate) are the groups' crude event rates:
 
 $$
-D_k \eqdef \sum_{i: x_i = k} y_i,
+\erate(0) = \expf{\eb_0} = \frac{D_0}{T_0},
 \qquad
-T_k \eqdef \sum_{i: x_i = k} t_i
-$$
+\erate(1) = \expf{\eb_0 + \eb_1} = \frac{D_1}{T_1}
+$$ {#eq-pois-two-group-rates}
 
-be the group's total event count and total exposure,
-and suppose $D_0 > 0$, $D_1 > 0$, $T_0 > 0$, and $T_1 > 0$.
-Then the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
-of the two event rates are the groups' crude event rates:
-
-$$
-\el(0) = \expf{\eb_0} = \frac{D_0}{T_0},
-\qquad
-\el(1) = \expf{\eb_0 + \eb_1} = \frac{D_1}{T_1}
-$$
-
-so the estimated rate ratio is the ratio of the crude rates:
+so the estimated [rate ratio](#def-rate-ratio-patterns) is the [ratio](@mds:def-ratio) of the crude rates:
 
 $$
 \erateratio(1 : 0) = \expf{\eb_1} = \frac{D_1 / T_1}{D_0 / T_0}

@@ -10,14 +10,14 @@ the Poisson regression estimates are:
 
 $$
 \ba
-\el(0)
+\erate(0)
 &= \frac{D_0}{T_0}
 && \text{(crude rate, unexposed)} \\
 &= \frac{12}{4000}
 && \text{(substitute)} \\
 &= 0.003
 && \text{(divide)} \\
-\el(1)
+\erate(1)
 &= \frac{D_1}{T_1}
 && \text{(crude rate, exposed)} \\
 &= \frac{15}{2500}
@@ -30,12 +30,12 @@ $$
 &= 2
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-exm-pois-two-group-mle}
 
 so $\eb_0 = \logf{0.003} \approx -5.809$
 and $\eb_1 = \logf{2} \approx 0.693$.
 Fitting the same model in R
-(with $\logf{t_i}$ as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset))
+(with $\logf{t_\iobs}$ as an [offset](@pds:def-offset))
 gives the same estimates:
 
 ```{r}
