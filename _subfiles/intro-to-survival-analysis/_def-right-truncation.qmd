@@ -1,0 +1,15 @@
+:::{#def-right-truncation}
+#### Right truncation
+
+<!-- wiktionary-link: allow: the cited textbook defines the phrase as survival studies use it -->
+
+Let $T$ be the time of a person's [event](@pds:def-event),
+and let $W$ be the time at which the study looks for people to include,
+both measured from the same time origin.
+The event times are **right-truncated** by the times $W$
+if the study only includes people whose event has already happened by then [@klein2003survival]:
+
+$$
+T \le W
+$$ {#eq-right-truncation}
+:::
