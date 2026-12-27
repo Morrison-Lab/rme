@@ -1,0 +1,28 @@
+::: {#fig-plot-birthweight1}
+
+```{r}
+#| code-fold: true
+#| fig-height: 5
+#| fig-width: 7
+#| fig-alt: "Two scatter plots of birthweight against gestational age, for 12 females and 12 males. Birthweights increase from about 2400 to 3300 grams between 36 and 42 weeks for females, and from about 2600 to 3500 grams between 35 and 41 weeks for males."
+plot1 <-
+  bw |>
+  ggplot() +
+  aes(
+    x = age,
+    y = weight,
+    shape = sex,
+    col = sex
+  ) +
+  theme_bw() +
+  xlab("Gestational age (weeks)") +
+  ylab("Birthweight (grams)") +
+  theme(legend.position = "bottom") +
+  geom_point(alpha = .7)
+plot1 + facet_wrap(~sex)
+```
+
+Birthweight against gestational age, by sex, in the `birthweight` [data](@sds:def-data-set)
+(@dobson4e Example 2.2.2)
+
+:::
