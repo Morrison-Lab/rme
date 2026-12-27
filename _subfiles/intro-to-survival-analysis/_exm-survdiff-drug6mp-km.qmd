@@ -12,6 +12,6 @@ km_model2 <-
 
 {{< slidebreak >}}
 
-@fig-km-6mp-placebo plots both curves in the same graph:
+@fig-km-6mp-placebo plots both curves together:
 
 {{< include _subfiles/intro-to-survival-analysis/_fig-km-6mp-placebo.qmd >}}

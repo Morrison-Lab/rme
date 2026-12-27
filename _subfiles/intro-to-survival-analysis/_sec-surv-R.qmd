@@ -10,36 +10,9 @@ To use the `survival` package, the first step is telling R how to
 combine the exit time and exit reason (censoring versus event) columns.
 The `Surv()` function accomplishes this task.
 
-:::{#exm-surv-drug6mp}
-#### `Surv()` with `drug6mp` data
+{{< slidebreak >}}
 
-```{r}
-#| code-fold: show
-#| code-line-numbers: "5-7"
-library(survival)
-data_v3 <-
-  data_v2 |>
-  mutate(
-    surv2 = Surv(
-      time = t2,
-      event = (outcome == "relapsed")
-    )
-  )
-
-print(data_v3)
-```
-
-The output of `Surv()` is a vector of objects with class `Surv`. When we
-print this vector:
-
--   observations where the event was observed are printed as the event
-time (for example, `surv2 = 10` on line 1)
-
--   observations where the event was [right-censored](intro-to-survival-analysis.qmd#def-right-censor) are printed as the
-censoring time with a plus sign (`+`; for example, `surv2 = 32+` on
-line 3).
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exm-surv-drug6mp.qmd >}}
 
 ## The `survfit` function
 
@@ -59,54 +32,7 @@ The documentation for `?survfit` isn't too helpful; the
 
 {{< slidebreak >}}
 
-:::{#exm-survfit-drug6mp}
-#### `survfit()` with `drug6mp` data
-
-Here we use `survfit()` to create a `survfit` object, which contains the
-Kaplan-Meier estimate:
-
-```{r}
-#| code-fold: show
-km_model <- survfit(
-  formula = surv2 ~ 1,
-  data = data_v3
-)
-```
-
-`print.survfit()` just gives some summary statistics:
-
-```{r}
-#| code-fold: show
-print(km_model)
-```
-
-`summary.survfit()` shows us the underlying Kaplan-Meier table:
-
-```{r}
-#| code-fold: show
-summary(km_model)
-```
-
-{{< slidebreak >}}
-
-We can specify which time points we want using the `times` argument:
-
-```{r}
-#| code-fold: show
-summary(
-  km_model,
-  times = c(0, data_v3$t2)
-)
-```
-
-{{< slidebreak >}}
-
-```{r, printr.help.sections = c("description", "usage", "arguments")}
-#| code-fold: show
-?summary.survfit
-```
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exm-survfit-drug6mp.qmd >}}
 
 ## Plotting estimated survival functions
 

@@ -70,7 +70,7 @@ km_model1 <- survfit(
 )
 ```
 
-@fig-km-bmt shows the estimated curves.
+@fig-km-bmt shows one curve for each group.
 
 {{< include _subfiles/intro-to-survival-analysis/_fig-km-bmt.qmd >}}
 
@@ -93,6 +93,6 @@ is discussed in @sec-nelson-aalen alongside the [Nelson-Aalen estimator](#def-na
 {{< slidebreak >}}
 
 
-@fig-cuhaz-bmt-km draws the estimated curves for the three groups.
+@fig-cuhaz-bmt-km draws one curve for each group.
 
 {{< include _subfiles/intro-to-survival-analysis/_fig-cuhaz-bmt-km.qmd >}}

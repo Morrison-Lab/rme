@@ -18,6 +18,6 @@ km_and_na |>
   theme(legend.position = "bottom")
 ```
 
-[Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen](#def-na-cuhaz-est) estimates of the [survival function](#def-surv-fn) for each disease group
+[Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](#def-surv-fn) for each disease group
 
 :::

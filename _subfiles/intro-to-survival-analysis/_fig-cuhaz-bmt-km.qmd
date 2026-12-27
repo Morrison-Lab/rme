@@ -15,7 +15,7 @@ autoplot(
   theme(legend.position = "bottom")
 ```
 
-Estimated [cumulative hazard](#def-cuhaz) of relapse or death by disease group: minus the log of each [Kaplan-Meier curve](#def-KM-estimator).
+[Estimated](@sds:def-estimate) [cumulative hazard](#def-cuhaz) of relapse or death by disease group: minus the [log](@mds:def-natural-log) of each [Kaplan-Meier curve](#def-KM-estimator).
 Plus signs mark [censored](#def-right-censor) patients.
 
 :::

@@ -15,7 +15,7 @@ autoplot(
   theme(legend.position = "bottom")
 ```
 
-[Kaplan-Meier curves](#def-KM-estimator) of disease-free survival by disease group, with 95% [confidence bands](@sds:def-confidence-interval).
+[Kaplan-Meier curves](#def-KM-estimator) of disease-free [survival](#def-surv-fn) by disease group, with 95% [confidence bands](@sds:def-confidence-interval).
 Plus signs mark [censored](#def-right-censor) patients.
 
 :::
