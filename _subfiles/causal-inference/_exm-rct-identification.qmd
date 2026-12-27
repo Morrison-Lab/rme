@@ -24,7 +24,55 @@ $$
 \ea
 $$
 
-and @eq-rct-ate gives $\text{ATE} = 14 - 12 = 2$,
+and @eq-rct-ate gives $\ATE = 14 - 12 = 2$,
 the treatment's effect in every stratum.
+@fig-rct-severity-mix compares the two populations.
+
+:::{#fig-rct-severity-mix}
+
+```{r}
+#| label: rct-severity-mix-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Two panels of stacked bars that show the severity mix of the untreated
+#|   and the treated patients. In the panel without randomization, 20% of the
+#|   untreated and 70% of the treated patients are severe. In the panel with
+#|   randomization, 40% of both groups are severe.
+severity_mix <- tibble::tribble(
+  ~assignment, ~treatment, ~severity, ~percent,
+  "Not randomized", "Untreated", "Mild", 80,
+  "Not randomized", "Untreated", "Severe", 20,
+  "Not randomized", "Treated", "Mild", 30,
+  "Not randomized", "Treated", "Severe", 70,
+  "Randomized", "Untreated", "Mild", 60,
+  "Randomized", "Untreated", "Severe", 40,
+  "Randomized", "Treated", "Mild", 60,
+  "Randomized", "Treated", "Severe", 40
+) |>
+  labelled::set_variable_labels(
+    treatment = "Treatment group",
+    severity = "Severity",
+    percent = "Percent of the group"
+  )
+
+severity_mix |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = .data$treatment,
+    y = .data$percent,
+    fill = .data$severity
+  ) +
+  ggplot2::geom_col(width = 0.6, color = "black") +
+  ggplot2::facet_wrap("assignment") +
+  ggplot2::scale_fill_grey(start = 1, end = 0.5) +
+  ggplot2::theme_bw()
+```
+
+Severity mix of the [treatment group](#def-cases-prospective) and the [control group](#def-cases-prospective),
+in the [population](@sds:def-population) of @exm-exchangeability-strata and after randomization.
+Randomization gives both groups the same mix.
+
+:::
 
 :::

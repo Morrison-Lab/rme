@@ -24,7 +24,7 @@ In a randomized trial, therefore,
 the observed mean difference between treatment groups
 is an [unbiased](@sds:def-unbiased) estimate of the [ATE](#def-ate):
 
-$$\widehat{\text{ATE}} = \bar{Y}_{A=1} - \bar{Y}_{A=0}$$
+$$\eATE = \samplemean{\Outvar}{\Trtvar = 1} - \samplemean{\Outvar}{\Trtvar = 0}$$
 
 ::: notes
 

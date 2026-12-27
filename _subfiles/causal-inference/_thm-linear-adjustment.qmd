@@ -19,6 +19,6 @@ $$ {#eq-linear-adjustment}
 
 Then the [ATE](#def-ate) is the [coefficient](#def-linear-predictor) $\regcoef_A$ of the treatment:
 
-$$\text{ATE} = \regcoef_A$$ {#eq-linear-adjustment-ate}
+$$\ATE = \regcoef_A$$ {#eq-linear-adjustment-ate}
 
 :::
