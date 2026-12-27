@@ -1,8 +1,8 @@
 The [Cox partial likelihood](#def-ph-partial-lik) assumes that no two subjects fail at the same time.
 Recorded times are rounded to a day, a week, or a month,
 so tied failure times are common.
-With ties, we do not know which of the tied subjects failed first,
-so we do not know which subjects were still [at risk](#def-number-at-risk) at each failure.
+With ties, we do not know the order of the tied failures,
+so we do not know the set of subjects still [at risk](#def-number-at-risk) at each one.
 [Breslow's method](#def-breslow-ties) and [Efron's method](#def-efron-ties) are approximations,
 and two [exact methods](#sec-exact-ties) use no approximation.
 
@@ -41,7 +41,8 @@ The two methods without an approximation answer two different questions [@therne
   This method adds up the [partial likelihood](#def-ph-partial-lik) over all possible orders,
   which is the average in @exm-breslow-ties times a constant.
   R's `coxph()` does not offer it.
-- **`exact` in R and `discrete` in SAS:** time moves in whole steps, so the failures did happen together.
+- **`exact` in R and `discrete` in SAS:** time moves in whole steps,
+  so the failures did happen together.
   This method conditions on how many subjects failed at each time,
   so it has the same form as [conditional logistic regression](#def-conditional-logistic)
   with one [matched set](#def-matched-set) for each failure time.

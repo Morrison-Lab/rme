@@ -1,7 +1,7 @@
 ::: {#rem-breslow-ties}
 #### Breslow's partial likelihood gives each tied subject its own factor
 
-@eq-breslow-ties can also be written as one factor for each tied subject,
+@eq-breslow-ties can be rewritten as one factor for each tied subject,
 as if the failures were distinct
 and nobody left the [risk set](#def-risk-set) between them:
 
