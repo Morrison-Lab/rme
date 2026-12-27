@@ -20,9 +20,9 @@ sim_times$cuhaz <- ifelse(
 )
 ```
 
-Suppose that one group has the constant [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz(t) = 0.2$ deaths per [person-year](@mds:def-person-years),
+Suppose that one group has the constant [hazard](#def-hazard) $\haz(t) = 0.2$ deaths per [person-year](@mds:def-person-years),
 and that another has the rising hazard $\haz(t) = 0.02 \, t$.
-Their [cumulative hazards](intro-to-survival-analysis.qmd#def-cuhaz) are $0.2 \, t$ and $0.01 \, t^2$.
+Their [cumulative hazards](#def-cuhaz) are $0.2 \, t$ and $0.01 \, t^2$.
 We simulated `r format(n_sim, big.mark = ",")` lifetimes from each group.
 The [histograms](@sds:def-histogram) use 40 [bins](@sds:def-bin),
 because fewer bins would hide the shape and more bins would hold too few lifetimes each.
@@ -73,7 +73,7 @@ ggplot2::ggplot(sim_long) +
   ggplot2::theme_bw()
 ```
 
-Simulated lifetimes from two [hazards](intro-to-survival-analysis.qmd#def-hazard), and the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) at each lifetime.
+Simulated lifetimes from two [hazards](#def-hazard), and the [cumulative hazard](#def-cuhaz) at each lifetime.
 The red curve is the [density](@pds:def-pdf) of the [exponential distribution](@pds:def-exponential) with rate 1. <!-- check-term-links: allow: the rate is this distribution's parameter -->
 
 ::::

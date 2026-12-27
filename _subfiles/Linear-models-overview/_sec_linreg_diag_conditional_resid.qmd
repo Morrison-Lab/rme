@@ -1,13 +1,13 @@
-If our [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\resid_i$ and [standardized residuals](#def-stred) $\stdresid_i$ should have:
+If our [Gaussian linear regression model](#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\resid_i$ and [standardized residuals](#def-stred) $\stdresid_i$ should have:
 
--   an approximately [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with:
+-   an approximately [Gaussian distribution](@pds:def-normal), with:
 -   a mean of 0
 -   a nearly [constant variance](@pds:def-homosked):
     exactly $\ss(1-\leverage{ii})$ for $\resid_i$ (@eq-var-resid-leverage),
     which is close to $\ss$ when the [leverage](@sds:def-leverage) is small,
     and approximately 1 for $\stdresid_i$
 
-This mean and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) structure should be true **for every** value of $x$.
+This mean and [variance](@pds:def-variance) structure should be true **for every** value of $x$.
 
 ---
 
@@ -17,7 +17,7 @@ $$\E{Y \mid X=x} = \b_0 + \b_1 x_1 + \cdots + \b_p x_p$$
 
 Then the residuals might have nonzero mean.
 
-Regardless of whether we guessed the [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) correctly, the variance of the residuals might differ between values of $x$.
+Regardless of whether we guessed the [mean function](@sds:def-mean-function) correctly, the variance of the residuals might differ between values of $x$.
 
 ---
 
@@ -68,7 +68,7 @@ hers_top <- which.max(hers_cooks) |> names()
 hers_cooks[hers_top]
 ```
 
-@fig-hers-resid-vs-leverage shows the same plot for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model with an [intercept term](@mds:def-intercept).
+@fig-hers-resid-vs-leverage shows the same plot for the HERS [interaction](#def-interaction) model with an [intercept term](@mds:def-intercept).
 Every [leverage](@sds:def-leverage) is small:
 the largest is `r max(hers_leverage) |> round(3)`,
 compared with `r hatvalues(bw_lm2) |> max() |> round(2)` in the birthweight model,

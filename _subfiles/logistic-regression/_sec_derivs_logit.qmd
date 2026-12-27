@@ -10,7 +10,7 @@ $$\derivf{\logodds}{\odds} = \odds^{-1}$$
 
 ::: proof
 
-Using [the definition of log-odds](binary-outcome-associations.qmd#def-logodds):
+Using [the definition of log-odds](#def-logodds):
 
 $$
 \ba
@@ -35,7 +35,7 @@ $$\derivf{\logodds}{\odds} = \frac{1-\pi}{\pi}$$
 
 ::: proof
 
-Using [odds as a function of probability](binary-outcome-associations.qmd#thm-prob-to-odds) and @lem-d_logodds-d_odds:
+Using [odds as a function of probability](#thm-prob-to-odds) and @lem-d_logodds-d_odds:
 
 $$
 \ba
@@ -60,7 +60,7 @@ $$\derivf{\logodds}{\prob} = \frac{1}{(\prob)(1-\prob)}$$
 
 ::: proof
 
-Using @thm-d_logodds-d_odds, @thm-deriv-odds, and the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule):
+Using @thm-d_logodds-d_odds, @thm-deriv-odds, and the [chain rule](@mds:thm-chain-rule):
 
 $$
 \ba
@@ -88,7 +88,7 @@ $$\logit'(\prob) = \frac{1}{(\prob)(1-\prob)}$$
 
 ::: proof
 
-Using [log-odds via the logit function](binary-outcome-associations.qmd#cor-logodds-logit) and @thm-d_logodds-d_prob:
+Using [log-odds via the logit function](#cor-logodds-logit) and @thm-d_logodds-d_prob:
 
 $$
 \ba

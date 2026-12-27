@@ -1,0 +1,8 @@
+::: callout-caution
+The deviance statistic needs to have a large amount of data **for each
+covariate pattern** for the $\chi^2$ approximation to hold. A guideline
+from @dobson4e [Chapter 5] is that if there are $q$ distinct covariate patterns
+$x_1...,x_q$, with $n_1,...,n_q$ observations per pattern, then the
+expected frequencies $n_k \cdot \pi(x_k)$ should be at least 1 for every
+pattern $k\in 1:q$.
+:::

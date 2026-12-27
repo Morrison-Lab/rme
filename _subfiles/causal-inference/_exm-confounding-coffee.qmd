@@ -91,7 +91,7 @@ ggplot2::ggplot(coffee_risks) +
   ggplot2::theme_bw()
 ```
 
-[Risk](binary-outcome-associations.qmd#def-risk-epi) of lung cancer by coffee drinking in the cohort of @exm-confounding-coffee.
+[Risk](#def-risk-epi) of lung cancer by coffee drinking in the cohort of @exm-confounding-coffee.
 Coffee drinkers and non-drinkers have the same risk within each smoking group,
 but not when the two groups are combined.
 

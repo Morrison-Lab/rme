@@ -13,8 +13,8 @@ stopifnot(all.equal(score_a[1] - score_a[2] * score_a[1], cox_four_score[1]))
 
 In @exm-schoenfeld-four, subject A is exposed and is the first to fail.
 The [Schoenfeld residual](#def-schoenfeld-residual) of A is `r sprintf("%.3f", score_a[1])`,
-and A was [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) for one failure, A's own.
-A's share of the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score), $\ehazfactorf{\vx_A} / \est{S}_1$, is `r sprintf("%.2f", cox_four_ratio)` / `r sprintf("%.2f", cox_four_totals[1])` = `r sprintf("%.3f", score_a[2])`,
+and A was [at risk](#def-number-at-risk) for one failure, A's own.
+A's share of the [risk-set score total](#def-ph-risk-set-score), $\ehazfactorf{\vx_A} / \est{S}_1$, is `r sprintf("%.2f", cox_four_ratio)` / `r sprintf("%.2f", cox_four_totals[1])` = `r sprintf("%.3f", score_a[2])`,
 so the [score residual](#def-score-residual) of A is
 
 <!-- check-tautological-equations: allow: the numbers come from inline R -->

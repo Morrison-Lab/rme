@@ -9,11 +9,11 @@ f_test <- anova(bw_lm1, bw_lm2)[2, ]
 nu <- df.residual(bw_lm2)
 ```
 
-For the [interaction coefficient](Intro-to-GLMs.qmd#def-interaction-coefficient) in @exm-rss-one-coef,
-the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is `r round(t_test[["t value"]], 3)` with `r nu` df.
-Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is `r round(t_test[["t value"]]^2, 3)`,
+For the [interaction coefficient](#def-interaction-coefficient) in @exm-rss-one-coef,
+the [t-statistic](@sds:def-coef-t-test) is `r round(t_test[["t value"]], 3)` with `r nu` df.
+Its [square](@mds:def-square) is `r round(t_test[["t value"]]^2, 3)`,
 and the [partial F-statistic](#def-partial-F-statistic) is `r round(f_test[["F"]], 3)`.
-The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are `r round(t_test[["Pr(>|t|)"]], 4)` from the [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test)
+The [p-values](@sds:def-p-value) are `r round(t_test[["Pr(>|t|)"]], 4)` from the [t-test](@sds:def-coef-t-test)
 and `r round(f_test[["Pr(>F)"]], 4)` from the F-test.
 
 @fig-partial-f-t shows the two p-values as areas.
@@ -48,8 +48,8 @@ ggplot(densities) +
   labs(x = "Value of the test statistic", y = "Density")
 ```
 
-Null [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and the F-statistic.
-In each panel, the shaded area is the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
+Null [distributions](@pds:def-distribution) of the [t-statistic](@sds:def-coef-t-test) and the F-statistic.
+In each panel, the shaded area is the [p-value](@sds:def-p-value).
 
 ::::
 :::

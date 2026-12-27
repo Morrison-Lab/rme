@@ -65,7 +65,7 @@ ggplot2::ggplot(wtime_resid) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Martingale residuals](#def-martingale-residual) of the lymphoma patients from three [Cox models](proportional-hazards-models.qmd#def-ph-model),
+[Martingale residuals](#def-martingale-residual) of the lymphoma patients from three [Cox models](#def-ph-model),
 which differ only in how they use waiting time.
 
 ::::
@@ -74,7 +74,7 @@ Two cautions apply:
 
 - The mean of 0 in the third panel doesn't show that 80 is the right cut.
   By @thm-martingale-sum, the martingale residuals of all patients add up to 0.
-  The [estimates](@sds:def-estimate) also make the [full score](fitting-proportional-hazards-models.qmd#thm-ph-full-score) 0.
+  The [estimates](@sds:def-estimate) also make the [full score](#thm-ph-full-score) 0.
   So the [martingale residuals](#def-martingale-residual) of each group add up to 0 for any two-group [covariate](@sds:def-covariate) that is in the model.
 - We chose the cut after looking at the same [data](@sds:def-data-set),
   so the drop in [AIC](@sds:def-aic), from `r sprintf("%.1f", wtime_aic[[2]])` to `r sprintf("%.1f", wtime_aic[[3]])`, overstates the improvement.

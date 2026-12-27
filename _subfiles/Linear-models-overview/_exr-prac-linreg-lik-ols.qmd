@@ -4,7 +4,7 @@
 Consider the [log-likelihood](@sds:def-loglik) $\llik$ of [Exercise @exr-prac-linreg-lik-log],
 with [residual sum of squares](@sds:def-rss) $\RSS$.
 
-Explain why maximizing $\llik$ over the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) $(\regcoef_0, \regcoef_1)$
+Explain why maximizing $\llik$ over the [coefficients](#def-linear-predictor) $(\regcoef_0, \regcoef_1)$
 is equivalent to minimizing $\RSS$.
 :::
 

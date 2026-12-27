@@ -1,5 +1,5 @@
-If [overdispersion](#def-overdispersion) is detected via [residual](linear-model-diagnostics.qmd#def-resid-fitted) diagnostics
-(such as the deviance or [Pearson $\chi^2$ statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm),
+If [overdispersion](#def-overdispersion) is detected via [residual](#def-resid-fitted) diagnostics
+(such as the deviance or [Pearson $\chi^2$ statistic](#def-pearson-chisq-glm),
 divided by its residual degrees of freedom,
 substantially exceeding 1),
 practitioners can address it by incorporating missing predictors,

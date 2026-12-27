@@ -1,0 +1,22 @@
+::: {#fig-bw-hand-stred-age}
+
+```{r}
+#| label: bw-hand-stred-age-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of standardized residuals against gestational age from 35 to 42 weeks, with a line at 0. The points lie between -1.5 and 1.9. The largest residual, 1.9, belongs to the only baby born at 35 weeks."
+bw |>
+  ggplot(
+    aes(x = age, y = std_resid, col = sex, shape = sex)
+  ) +
+  geom_point() +
+  theme_classic() +
+  geom_hline(yintercept = 0) +
+  labs(
+    x = "Gestational age (weeks)",
+    y = "Standardized residual"
+  )
+```
+
+[Standardized residuals](#def-stred) versus gestational age for the [interaction](#def-interaction) model of the `birthweight` [data](@sds:def-data-set)
+
+:::
