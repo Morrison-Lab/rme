@@ -2,7 +2,7 @@
 #### A linear predictor with transformed covariates
 <!-- no-figure: the example only names the two covariates; it has no numbers to draw -->
 
-The model $\lincomp(\vx) = \b_0 + \b_1 \logf{\predvar} + \b_2 \predvar^2$
+The [regression model](#def-regression-model) $\lincomp(\vx) = \b_0 + \b_1 \logf{\predvar} + \b_2 \predvar^2$
 has a [linear predictor](#def-linear-predictor)
 with [covariates](#def-predictors) $\predvar_1 \eqdef \logf{\predvar}$ and $\predvar_2 \eqdef \predvar^2$:
 it is a weighted sum of covariates with weights $\b_0, \b_1, \b_2$.

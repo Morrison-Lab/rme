@@ -29,7 +29,8 @@ $$ {#eq-exm-linear-predictor}
 #|   A straight line rising from about -2.5 at dose 1.69
 #|   to about 4 at dose 1.88,
 #|   with a point at dose 1.8 and height 1.2.
-doses <- tibble::tibble(dose = c(1.69, 1.8, 1.88)) |>
+dose_values <- c(1.69, 1.8, 1.88)
+doses <- tibble::tibble(dose = dose_values) |>
   dplyr::mutate(eta = -60 + 34 * dose)
 
 dose_of_interest <- doses |>
