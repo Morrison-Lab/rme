@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 1:27:22 (UTC)
+Last modified: 2026-12-27: 19:03:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -299,58 +299,29 @@ For survival data, a more important quantity is the **survival function**:
 
 ------------------------------------------------------------------------
 
-Show R code
-
-``` downlit
-library(ggplot2)
-ggplot() +
-  geom_function(
-    aes(col = "0.5"),
-    fun = pexp,
-    args = list(lower.tail = FALSE, rate = 0.5)
-  ) +
-  geom_function(
-    aes(col = "1"),
-    fun = pexp,
-    args = list(lower.tail = FALSE, rate = 1)
-  ) +
-  geom_function(
-    aes(col = "1.5"),
-    fun = pexp,
-    args = list(lower.tail = FALSE, rate = 1.5)
-  ) +
-  geom_function(
-    aes(col = "5"),
-    fun = pexp,
-    args = list(lower.tail = FALSE, rate = 5)
-  ) +
-  theme_bw() +
-  ylab("Survival\nprobability,\nS(t)") +
-  guides(col = guide_legend(title = expr(lambda))) +
-  xlab("Time (t)") +
-  xlim(0, 2.5) +
-  theme(
-    legend.position = "bottom",
-    axis.title.x =
-      element_text(
-        angle = 0,
-        vjust = 1,
-        hjust = 1
-      ),
-    axis.title.y =
-      element_text(
-        angle = 0,
-        vjust = 1,
-        hjust = 1
-      )
-  )
-```
+In [Figure 3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) makes the curve fall faster.
 
 > **NOTE:**
 >
-> [![](intro-to-survival-analysis_files/figure-html/fig-exp-survfuns-1.png)](intro-to-survival-analysis_files/figure-html/fig-exp-survfuns-1.png "Figure 3: Exponential Survival Functions")
+> Show R code
 >
-> Figure 3: Exponential Survival Functions
+> ``` downlit
+> library(ggplot2)
+> rates <- c(0.5, 1, 1.5, 5)
+> times <- seq(0, 2.5, by = 0.01)
+> rate_symbol <- expression(lambda)
+> tidyr::expand_grid(rate = rates, time = times) |>
+>   dplyr::mutate(survival = exp(-rate * time), rate = factor(rate)) |>
+>   ggplot() +
+>   aes(x = time, y = survival, color = rate) +
+>   geom_line() +
+>   labs(x = "Time (t)", y = "Survival probability, S(t)", color = rate_symbol) +
+>   theme_bw()
+> ```
+>
+> [![Four falling curves of survival probability against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. All start at 1. At time 1, they are at about 0.61, 0.37, 0.22, and 0.01.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-3-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-3-1.png "Figure 3: Survival functions \mathbb{S}(t) = \text{e}^{-{\lambda}t} of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5. The larger the rate, the faster the curve falls.")
+>
+> Figure 3: [Survival functions](#def-surv-fn) $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ of four [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ of 0.5, 1, 1.5, and 5. The larger the rate, the faster the curve falls.
 
 > **NOTE:**
 >
@@ -409,7 +380,9 @@ ggplot() +
 > > ``` downlit
 > > library(ggplot2)
 > > u_max <- 6
-> > tri_df <- data.frame(t = c(0, u_max, 0), u = c(0, u_max, u_max))
+> > t_corners <- c(0, u_max, 0)
+> > u_corners <- c(0, u_max, u_max)
+> > tri_df <- data.frame(t = t_corners, u = u_corners)
 > > ggplot(tri_df, aes(x = t, y = u)) +
 > >   geom_polygon(fill = "steelblue", alpha = 0.3) +
 > >   geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
@@ -430,7 +403,9 @@ ggplot() +
 > >   labs(x = "Time, t", y = "Integration variable, u")
 > > library(ggplot2)
 > > u_max <- 6
-> > tri_df <- data.frame(t = c(0, u_max, 0), u = c(0, u_max, u_max))
+> > t_corners <- c(0, u_max, 0)
+> > u_corners <- c(0, u_max, u_max)
+> > tri_df <- data.frame(t = t_corners, u = u_corners)
 > > ggplot(tri_df, aes(x = t, y = u)) +
 > >   geom_polygon(fill = "tomato", alpha = 0.3) +
 > >   geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
@@ -451,17 +426,17 @@ ggplot() +
 > >   labs(x = "Time, t", y = "Integration variable, u")
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-html/fig-integration-before-1.png)](intro-to-survival-analysis_files/figure-html/fig-integration-before-1.png "Figure 4 (a): Original order: for each u, t ranges over [0, u].")
+> > [![The region above the diagonal line u = t, with t on the horizontal axis and u on the vertical axis. Labels say that u runs from 0 to infinity and t runs from 0 to u. ](intro-to-survival-analysis_files/figure-html/fig-integration-before-1.png)](intro-to-survival-analysis_files/figure-html/fig-integration-before-1.png "Figure 4 (a): Original order: for each u, t ranges over [0, u].")
 > >
 > > \(a\) Original order: for each $u$, $t$ ranges over $[0, u]$.
 > >
-> > [![](intro-to-survival-analysis_files/figure-html/fig-integration-after-1.png)](intro-to-survival-analysis_files/figure-html/fig-integration-after-1.png "Figure 4 (b): Reversed order: for each t, u ranges over [t, \infty).")
+> > [![The same region above the diagonal line u = t, in another color. Labels say that t runs from 0 to infinity and u runs from t to infinity. ](intro-to-survival-analysis_files/figure-html/fig-integration-after-1.png)](intro-to-survival-analysis_files/figure-html/fig-integration-after-1.png "Figure 4 (b): Reversed order: for each t, u ranges over [t, \infty).")
 > >
 > > \(b\) Reversed order: for each $t$, $u$ ranges over $[t, \infty)$.
 > >
-> > Figure 4: The same triangular region in the $(t, u)$-plane, described in two equivalent ways: $0 \le t \le u < \infty$ (left, original order) and $0 \le t < \infty,\ t \le u < \infty$ (right, reversed order).
+> > Figure 4: The same triangular region in the $(t, u)$-plane, described in two orders: $t$ inside $u$ ([Figure 4 (a)](#fig-integration-before)) and $u$ inside $t$ ([Figure 4 (b)](#fig-integration-after)).
 >
-> [Figure 4](#fig-surv-and-mean-integration-bounds) shows the same integration region under the two equivalent orderings. Since $\mathbb{f}(u) \ge 0$, the third equality step swaps the order of integration by [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) (see the Fubini–Tonelli proof of the [survival-function mean theorem](https://morrison-lab.github.io/pds/expectation.html#thm-surv-mean) in the probability chapter for the formal argument):
+> [Figure 4](#fig-surv-and-mean-integration-bounds) shows the same integration region under the two equivalent orderings. [Figure 4 (a)](#fig-integration-before) fixes $u$ first, and [Figure 4 (b)](#fig-integration-after) fixes $t$ first. Since $\mathbb{f}(u) \ge 0$, the third equality step swaps the order of integration by [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-fubini-tonelli) (see the Fubini–Tonelli proof of the [survival-function mean theorem](https://morrison-lab.github.io/pds/expectation.html#thm-surv-mean) in the probability chapter for the formal argument):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
@@ -531,7 +506,7 @@ ggplot() +
 > >   theme_bw()
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-3-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-3-1.png "Figure 5: Exponential inverse survival function \mathbb{S}^{-1}(p) = -\log(p)/{\lambda} for various rate parameters {\lambda}.")
+> > [![Four falling curves of survival time against the probability p, one for each rate 0.5, 1, 2, and 4. All reach 0 at p = 1 and climb steeply as p nears 0. At every p, the curve for rate 0.5 is highest and the curve for rate 4 is lowest.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-4-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-4-1.png "Figure 5: Exponential inverse survival function \mathbb{S}^{-1}(p) = -\log(p)/{\lambda} for various rate parameters {\lambda}.")
 > >
 > > Figure 5: [Exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [inverse survival function](#def-inv-surv-fn) $\mathbb{S}^{-1}(p) = -\log(p)/{\lambda}$ for various [rate parameters](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$.
 
@@ -605,7 +580,7 @@ When $\mathbb{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}}$ is 
 > >   theme_bw()
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-4-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-4-1.png "Figure 6 (a): Survival function \mathbb{S}(t).")
+> > [![A curve of survival probability against time from 0 to 2 years, falling from 1 toward 0. Dashed red lines run from 0.5 on the vertical axis to the curve and down to about 0.35 years, with a red point where they meet.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-5-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-5-1.png "Figure 6 (a): Survival function \mathbb{S}(t).")
 > >
 > > \(a\) Survival function $\mathbb{S}(t)$.
 > >
@@ -633,7 +608,7 @@ When $\mathbb{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}}$ is 
 > >   theme_bw()
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-5-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-5-1.png "Figure 6 (b): Inverse survival function \mathbb{S}^{-1}(p).")
+> > [![A curve of survival time against the probability p, falling from about 3.5 years near p = 0 to 0 at p = 1. Dashed red lines run from p = 0.5 up to the curve and across to about 0.35 years, with a red point where they meet.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-6-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-6-1.png "Figure 6 (b): Inverse survival function \mathbb{S}^{-1}(p).")
 > >
 > > \(b\) Inverse survival function $\mathbb{S}^{-1}(p)$.
 > >
@@ -938,9 +913,25 @@ In [Figure 9](#fig-exp-hazard), each line is horizontal, because the [hazard](#
 
 > **NOTE:**
 >
-> [![Four horizontal lines of the hazard h(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. The height of each line equals its rate.](intro-to-survival-analysis_files/figure-html/fig-exp-hazard-1.png)](intro-to-survival-analysis_files/figure-html/fig-exp-hazard-1.png "Figure 9: Examples of hazard functions for exponential distributions")
+> Show R code
 >
-> Figure 9: Examples of hazard functions for exponential distributions
+> ``` downlit
+> library(ggplot2)
+> rates <- c(0.5, 1, 1.5, 5)
+> times <- seq(0, 2.5, by = 0.01)
+> rate_symbol <- expression(lambda)
+> tidyr::expand_grid(rate = rates, time = times) |>
+>   dplyr::mutate(hazard = rate, rate = factor(rate)) |>
+>   ggplot() +
+>   aes(x = time, y = hazard, color = rate) +
+>   geom_line() +
+>   labs(x = "Time (t)", y = "Hazard, h(t)", color = rate_symbol) +
+>   theme_bw()
+> ```
+>
+> [![Four horizontal lines of the hazard h(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. The height of each line equals its rate.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-8-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-8-1.png "Figure 9: Hazard functions {\mathbb{h}}(t) = {\lambda} of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5.")
+>
+> Figure 9: [Hazard functions](#def-hazard) ${\mathbb{h}}(t) = {\lambda}$ of four [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ of 0.5, 1, 1.5, and 5.
 
 ------------------------------------------------------------------------
 
@@ -1047,11 +1038,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > # survexp.rda is stored locally in Data/survexp.rda
 > > # newer versions of survival dropped the first-year age breakdown
 > >
-> > fs::path(
-> >   here::here(),
-> >   "Data",
-> >   "survexp.rda"
-> > ) |>
+> > here::here("Data", "survexp.rda") |>
 > >   load() |>
 > >   invisible()
 > > s1 <- survexp.us[, "female", "2004"]
@@ -1070,24 +1057,25 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > plot(
 > >   age1, s1,
 > >   type = "b", lwd = 2,
-> >   xlab = "Age", ylab = "Daily Hazard Rate",
+> >   xlab = "Age (years)", ylab = "Daily Hazard Rate",
 > >   col = cols
 > > )
 > >
-> > text(10, .003, "First Day", col = 2)
-> > text(18, .00030, "Rest of First Week", col = 3)
-> > text(18, .00015, "Rest of First month", col = 4)
+> > text(3, .003, "First Day", col = 2, adj = 0)
+> > text(3, .00030, "Rest of First Week", col = 3, adj = 0)
+> > text(3, .00015, "Rest of First Month", col = 4, adj = 0)
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-7-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-7-1.png "Figure 11: Daily Hazard Rates in 2004 for US Females")
+> > [![Points joined by lines show the daily hazard rate against age, from birth to 109 years. The first day has the highest rate, about 0.003. The rate then drops close to 0, stays there until about age 60, and climbs to about 0.002 at age 109. Colored labels name the points for the first day, the rest of the first week, and the rest of the first month.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-9-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-9-1.png "Figure 11: Daily hazard rates by age for US females in 2004. The colored marks are the first day, the rest of the first week, and the rest of the first month of life.")
 > >
-> > Figure 11: Daily Hazard Rates in 2004 for US Females
+> > Figure 11: Daily [hazard rates](#def-hazard) by age for US females in 2004. The colored marks are the first day, the rest of the first week, and the rest of the first month of life.
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
+> > # `_fig-haz-female-US.qmd` loads `survexp.us`
 > > yrs <- 1:40
 > > s1 <- survexp.us[5:113, "male", "2004"]
 > > s2 <- survexp.us[5:113, "female", "2004"]
@@ -1097,33 +1085,35 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > plot(
 > >   age1[yrs], s1[yrs],
 > >   type = "l", lwd = 2,
-> >   xlab = "Age", ylab = "Daily Hazard Rate"
+> >   xlab = "Age (years)", ylab = "Daily Hazard Rate"
 > > )
 > > lines(age1[yrs], s2[yrs], col = 2, lwd = 2)
-> > legend(5, 5e-6, c("Males", "Females"), col = 1:2, lwd = 2)
+> > sexes <- c("Males", "Females")
+> > legend("topleft", sexes, col = 1:2, lwd = 2, bty = "n")
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-8-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-8-1.png "Figure 12: Daily Hazard Rates in 2004 for US Males and Females 1-40")
+> > [![Two lines of the daily hazard rate against age from 1 to 40 years. Both fall from about 0.0000013 at age 1 to 0.0000003 at age 10. The line for males then climbs to about 0.0000039 at age 22, levels off until about age 30, and climbs again. The line for females climbs slowly and is about one third as high as the line for males at age 22.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-10-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-10-1.png "Figure 12: Daily hazard rates by age for US males and females aged 1 to 40 in 2004.")
 > >
-> > Figure 12: Daily Hazard Rates in 2004 for US Males and Females 1-40
+> > Figure 12: Daily [hazard rates](#def-hazard) by age for US males and females aged 1 to 40 in 2004.
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
+> > # `_fig-haz-female-US.qmd` loads `survexp.us`
 > > s1 <- survexp.us[, "female", "2004"]
 > >
 > > s2 <- 365.25 * s1[5:113]
 > > s2 <- c(s1[1], 6 * s1[2], 21 * s1[3], 337.25 * s1[4], s2)
-> > cs2 <- cumsum(s2)
+> > surv <- exp(-cumsum(s2))
 > > age2 <- c(1 / 365.25, 7 / 365.25, 28 / 365.25, 1:110)
-> > plot(age2, exp(-cs2), type = "l", lwd = 2, xlab = "Age", ylab = "Survival")
+> > plot(age2, surv, type = "l", lwd = 2, xlab = "Age (years)", ylab = "Survival")
 > > ```
 > >
-> > [![](intro-to-survival-analysis_files/figure-html/unnamed-chunk-9-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-9-1.png "Figure 13: Survival Curve in 2004 for US Females")
+> > [![A survival curve against age from birth to 110 years. It stays above 0.95 until age 50, is about 0.81 at age 70 and 0.61 at age 80, and nearly reaches 0 at age 105.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-11-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-11-1.png "Figure 13: Survival curve for US females, computed from the 2004 hazard rates at each age.")
 > >
-> > Figure 13: Survival Curve in 2004 for US Females
+> > Figure 13: [Survival curve](#def-surv-fn) for US females, computed from the 2004 [hazard rates](#def-hazard) at each age.
 
 > **NOTE:**
 >
@@ -1217,9 +1207,27 @@ In [Figure 14](#fig-cuhaz-exp), each line has a [slope](https://morrison-lab.gi
 
 > **NOTE:**
 >
-> [![Four straight lines of the cumulative hazard H(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. All start at 0, and the slope of each line equals its rate.](intro-to-survival-analysis_files/figure-html/fig-cuhaz-exp-1.png)](intro-to-survival-analysis_files/figure-html/fig-cuhaz-exp-1.png "Figure 14: Examples of exponential cumulative hazard functions")
+> Show R code
 >
-> Figure 14: Examples of exponential cumulative hazard functions
+> ``` downlit
+> library(ggplot2)
+> rates <- c(0.5, 1, 1.5, 5)
+> times <- seq(0, 2.5, by = 0.01)
+> y_range <- c(0, 5)
+> rate_symbol <- expression(lambda)
+> tidyr::expand_grid(rate = rates, time = times) |>
+>   dplyr::mutate(cuhaz = rate * time, rate = factor(rate)) |>
+>   ggplot() +
+>   aes(x = time, y = cuhaz, color = rate) +
+>   geom_line() +
+>   labs(x = "Time (t)", y = "Cumulative hazard, H(t)", color = rate_symbol) +
+>   theme_bw() +
+>   coord_cartesian(ylim = y_range)
+> ```
+>
+> [![Four straight lines of the cumulative hazard H(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. All start at 0, and the slope of each line equals its rate.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-12-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-12-1.png "Figure 14: Cumulative hazard functions {\mathbb{H}}(t) = {\lambda}t of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5.")
+>
+> Figure 14: [Cumulative hazard functions](#def-cuhaz) ${\mathbb{H}}(t) = {\lambda}t$ of four [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ of 0.5, 1, 1.5, and 5.
 
 ## 4.7 Some Key Mathematical Relationships among Survival Concepts
 
@@ -1766,7 +1774,7 @@ F(t) &= 1-\text{e}^{-{\lambda}t}\\
 > >   ggplot2::labs(x = "Mean", y = "Outcome value")
 > > ```
 > >
-> > [![Four panels with the same axes. The shaded interval around the line for the mean is narrow and even for the Gaussian, widest in the middle for the binomial, slowly widening for the Poisson, and a wide wedge for the exponential that passes 70 when the mean is 20.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-11-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-11-1.png "Figure 15: The exponential distribution has the widest 95% prediction intervals once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 quantile. ")
+> > [![Four panels with the same axes. The shaded interval around the line for the mean is narrow and even for the Gaussian, widest in the middle for the binomial, slowly widening for the Poisson, and a wide wedge for the exponential that passes 70 when the mean is 20.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-14-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-14-1.png "Figure 15: The exponential distribution has the widest 95% prediction intervals once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 quantile. ")
 > >
 > > Figure 15: The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) has the widest 95% [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 [quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function).
 >
