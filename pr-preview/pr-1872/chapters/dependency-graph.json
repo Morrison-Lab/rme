@@ -312,16 +312,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank"
   },
   {
-   "id": "lads/linear-algebra-subspaces#def-linearly-independent",
-   "site": "lads",
-   "page": "linear-algebra-subspaces",
-   "div": "def-linearly-independent",
-   "kind": "def",
-   "title": "linearly independent",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent"
-  },
-  {
    "id": "lads/linear-algebra-vectors#def-column-vector",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -620,16 +610,6 @@
    "title": "linear combination",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination"
-  },
-  {
-   "id": "mds/vector-calculus#def-hessian",
-   "site": "mds",
-   "page": "vector-calculus",
-   "div": "def-hessian",
-   "kind": "def",
-   "title": "hessian",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian"
   },
   {
    "id": "mds/vector-calculus#def-partial-derivative",
@@ -2369,7 +2349,7 @@
    "kind": "def",
    "title": "Backdoor criterion",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/causal-inference#def-balancing-score",
@@ -2379,7 +2359,7 @@
    "kind": "def",
    "title": "Balancing score",
    "external": false,
-   "position": 36
+   "position": 37
   },
   {
    "id": "rme/causal-inference#def-classical-error",
@@ -2389,7 +2369,7 @@
    "kind": "def",
    "title": "Classical measurement error",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/causal-inference#def-collider",
@@ -2399,7 +2379,7 @@
    "kind": "def",
    "title": "Collider",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/causal-inference#def-collider-bias",
@@ -2409,7 +2389,7 @@
    "kind": "def",
    "title": "Collider bias",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/causal-inference#def-confounder",
@@ -2419,7 +2399,7 @@
    "kind": "def",
    "title": "Confounder",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/causal-inference#def-confounding-obs",
@@ -2429,7 +2409,7 @@
    "kind": "def",
    "title": "Confounding",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/causal-inference#def-consistency",
@@ -2439,7 +2419,7 @@
    "kind": "def",
    "title": "Consistency",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/causal-inference#def-effect-measure-modification",
@@ -2449,7 +2429,7 @@
    "kind": "def",
    "title": "Effect measure modification, effect modification",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/causal-inference#def-exchangeability",
@@ -2459,7 +2439,7 @@
    "kind": "def",
    "title": "Exchangeability (no unmeasured confounding, ignorability)",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/causal-inference#def-individual-causal-effect",
@@ -2479,7 +2459,7 @@
    "kind": "def",
    "title": "Interference",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/causal-inference#def-ipw",
@@ -2489,7 +2469,7 @@
    "kind": "def",
    "title": "Inverse probability weighting (IPW)",
    "external": false,
-   "position": 39
+   "position": 40
   },
   {
    "id": "rme/causal-inference#def-mediator",
@@ -2499,7 +2479,7 @@
    "kind": "def",
    "title": "Mediator",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/causal-inference#def-observed-outcome",
@@ -2519,7 +2499,7 @@
    "kind": "def",
    "title": "Population least squares slope",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/causal-inference#def-positivity",
@@ -2529,7 +2509,7 @@
    "kind": "def",
    "title": "Positivity",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/causal-inference#def-positivity-violation",
@@ -2539,7 +2519,7 @@
    "kind": "def",
    "title": "Positivity violation",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/causal-inference#def-potential-outcomes",
@@ -2559,7 +2539,7 @@
    "kind": "def",
    "title": "Propensity score",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "rme/causal-inference#def-pseudo-population",
@@ -2569,7 +2549,7 @@
    "kind": "def",
    "title": "Pseudo-population",
    "external": false,
-   "position": 40
+   "position": 41
   },
   {
    "id": "rme/causal-inference#def-regression-dilution",
@@ -2579,7 +2559,7 @@
    "kind": "def",
    "title": "Regression dilution bias",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/causal-inference#def-reliability-ratio",
@@ -2589,7 +2569,7 @@
    "kind": "def",
    "title": "Reliability ratio",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/causal-inference#def-unconditional-exchangeability",
@@ -2599,7 +2579,7 @@
    "kind": "def",
    "title": "Unconditional exchangeability",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/causal-inference#lem-reliability-ratio",
@@ -2609,7 +2589,7 @@
    "kind": "lem",
    "title": "The reliability ratio is at most 1",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/causal-inference#thm-ate-weighted",
@@ -2618,6 +2598,16 @@
    "div": "thm-ate-weighted",
    "kind": "thm",
    "title": "The ATE is a weighted average of the ATT and the ATU",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "rme/causal-inference#thm-average-effect-difference",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "thm-average-effect-difference",
+   "kind": "thm",
+   "title": "An average effect is a difference of two mean potential outcomes",
    "external": false,
    "position": 6
   },
@@ -2629,7 +2619,7 @@
    "kind": "thm",
    "title": "The observed outcome is the potential outcome that the treatment selects",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/causal-inference#thm-emm-scale",
@@ -2639,7 +2629,7 @@
    "kind": "thm",
    "title": "A constant nonzero risk difference implies that the risk ratio varies with the baseline risk",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/causal-inference#thm-estimands-equal",
@@ -2649,7 +2639,7 @@
    "kind": "thm",
    "title": "The ATE, ATT, and ATU are equal when treatment is independent of the potential outcomes",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/causal-inference#thm-ipw-identification",
@@ -2659,7 +2649,7 @@
    "kind": "thm",
    "title": "Identification by inverse probability weighting",
    "external": false,
-   "position": 41
+   "position": 42
   },
   {
    "id": "rme/causal-inference#thm-linear-adjustment",
@@ -2669,7 +2659,7 @@
    "kind": "thm",
    "title": "Without interactions, the treatment coefficient is the average treatment effect",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/causal-inference#thm-linear-adjustment-interaction",
@@ -2679,7 +2669,7 @@
    "kind": "thm",
    "title": "With interactions, the average treatment effect also depends on the covariate means",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/causal-inference#thm-outcome-error",
@@ -2689,7 +2679,7 @@
    "kind": "thm",
    "title": "The slope does not change when the outcome has classical error",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/causal-inference#thm-ps-balances",
@@ -2699,7 +2689,7 @@
    "kind": "thm",
    "title": "The propensity score is a balancing score",
    "external": false,
-   "position": 37
+   "position": 38
   },
   {
    "id": "rme/causal-inference#thm-ps-exchangeability",
@@ -2709,7 +2699,7 @@
    "kind": "thm",
    "title": "Exchangeability holds given the propensity score",
    "external": false,
-   "position": 38
+   "position": 39
   },
   {
    "id": "rme/causal-inference#thm-rct-identification",
@@ -2719,7 +2709,7 @@
    "kind": "thm",
    "title": "Identification of the ATE under randomization",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/causal-inference#thm-regression-dilution",
@@ -2729,7 +2719,7 @@
    "kind": "thm",
    "title": "Classical error multiplies the slope by the reliability ratio",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/causal-inference#thm-reliability-correlation",
@@ -2739,7 +2729,7 @@
    "kind": "thm",
    "title": "The correlation between repeated measurements equals the reliability ratio",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/causal-inference#thm-standardization",
@@ -2749,7 +2739,7 @@
    "kind": "thm",
    "title": "Identification by standardization",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/common-mistakes#def-equation-cascade",
@@ -3122,6 +3112,26 @@
    "position": 12
   },
   {
+   "id": "rme/fitting-proportional-hazards-models#def-breslow-ties",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "def-breslow-ties",
+   "kind": "def",
+   "title": "Breslow's partial likelihood for tied failures",
+   "external": false,
+   "position": 27
+  },
+  {
+   "id": "rme/fitting-proportional-hazards-models#def-efron-ties",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "def-efron-ties",
+   "kind": "def",
+   "title": "Efron's partial likelihood for tied failures",
+   "external": false,
+   "position": 28
+  },
+  {
    "id": "rme/fitting-proportional-hazards-models#def-first-order-interval-fail-prob",
    "site": "rme",
    "page": "fitting-proportional-hazards-models",
@@ -3362,6 +3372,16 @@
    "position": 19
   },
   {
+   "id": "rme/generalized-additive-models#def-b-spline-basis",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-b-spline-basis",
+   "kind": "def",
+   "title": "B-spline basis",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "rme/generalized-additive-models#def-basis-expansion",
    "site": "rme",
    "page": "generalized-additive-models",
@@ -3389,7 +3409,7 @@
    "kind": "def",
    "title": "Deviance explained",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/generalized-additive-models#def-distributional-regression",
@@ -3399,7 +3419,7 @@
    "kind": "def",
    "title": "Distributional regression model, GAMLSS",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/generalized-additive-models#def-effective-degrees-of-freedom",
@@ -3409,7 +3429,7 @@
    "kind": "def",
    "title": "Effective degrees of freedom",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/generalized-additive-models#def-gam",
@@ -3419,7 +3439,7 @@
    "kind": "def",
    "title": "Generalized additive model",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/generalized-additive-models#def-knot",
@@ -3437,9 +3457,9 @@
    "page": "generalized-additive-models",
    "div": "def-local-regression",
    "kind": "def",
-   "title": "Local regression at $x_0$",
+   "title": "Local regression estimate at $\\predvar_0$",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/generalized-additive-models#def-natural-cubic-spline",
@@ -3449,7 +3469,7 @@
    "kind": "def",
    "title": "Natural cubic spline",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/generalized-additive-models#def-piecewise-polynomial",
@@ -3479,7 +3499,7 @@
    "kind": "def",
    "title": "Smoothing spline (penalized least squares)",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/generalized-additive-models#def-spline",
@@ -3502,6 +3522,16 @@
    "position": 2
   },
   {
+   "id": "rme/generalized-additive-models#def-tricube-kernel",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-tricube-kernel",
+   "kind": "def",
+   "title": "Tricube kernel",
+   "external": false,
+   "position": 13
+  },
+  {
    "id": "rme/generalized-additive-models#thm-local-constant",
    "site": "rme",
    "page": "generalized-additive-models",
@@ -3509,7 +3539,7 @@
    "kind": "thm",
    "title": "A local constant fit is a kernel-weighted average",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/generalized-additive-models#thm-penalized-least-squares",
@@ -3519,7 +3549,7 @@
    "kind": "thm",
    "title": "Penalized least squares has a closed-form solution",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
@@ -3529,7 +3559,7 @@
    "kind": "thm",
    "title": "Smoothing spline with an infinite penalty is the least-squares line",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -3539,7 +3569,7 @@
    "kind": "thm",
    "title": "Smoothing spline with no penalty interpolates the training data",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -4179,7 +4209,7 @@
    "kind": "cor",
    "title": "The estimated mean survival time is follow-up time divided by events",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-surv-int-haz",
@@ -4189,7 +4219,7 @@
    "kind": "cor",
    "title": "Survival function from the cumulative hazard",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/intro-to-survival-analysis#def-cuhaz",
@@ -4199,7 +4229,7 @@
    "kind": "def",
    "title": "cumulative hazard",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/intro-to-survival-analysis#def-discrete-haz-risk",
@@ -4209,7 +4239,7 @@
    "kind": "def",
    "title": "Discrete-time hazard",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/intro-to-survival-analysis#def-discrete-risk",
@@ -4219,7 +4249,7 @@
    "kind": "def",
    "title": "Discrete-time risk",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/intro-to-survival-analysis#def-hazard",
@@ -4229,7 +4259,7 @@
    "kind": "def",
    "title": "Hazard function, hazard rate, hazard rate function",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/intro-to-survival-analysis#def-hazard-ratio",
@@ -4239,7 +4269,7 @@
    "kind": "def",
    "title": "Hazard ratio",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/intro-to-survival-analysis#def-incidence-rate",
@@ -4249,7 +4279,7 @@
    "kind": "def",
    "title": "Incidence rate",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/intro-to-survival-analysis#def-inv-surv-fn",
@@ -4259,7 +4289,7 @@
    "kind": "def",
    "title": "Inverse survival function (survival quantile function)",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/intro-to-survival-analysis#def-kappa",
@@ -4269,7 +4299,7 @@
    "kind": "def",
    "title": "Conditional survival probability at an event time",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/intro-to-survival-analysis#def-left-censor",
@@ -4279,7 +4309,7 @@
    "kind": "def",
    "title": "Left Censoring",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/intro-to-survival-analysis#def-loglogistic",
@@ -4289,7 +4319,7 @@
    "kind": "def",
    "title": "Log-logistic distribution",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/intro-to-survival-analysis#def-lognormal",
@@ -4299,7 +4329,7 @@
    "kind": "def",
    "title": "Log-normal distribution",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/intro-to-survival-analysis#def-median-survival",
@@ -4309,7 +4339,7 @@
    "kind": "def",
    "title": "Median survival time",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/intro-to-survival-analysis#def-noninformative-censoring",
@@ -4319,7 +4349,7 @@
    "kind": "def",
    "title": "Non-informative censoring",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/intro-to-survival-analysis#def-right-censor",
@@ -4329,7 +4359,7 @@
    "kind": "def",
    "title": "Right Censoring",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "rme/intro-to-survival-analysis#def-surv-fn",
@@ -4339,7 +4369,17 @@
    "kind": "def",
    "title": "Survival function, survivor function",
    "external": false,
-   "position": 2
+   "position": 3
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#def-time-to-event",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "def-time-to-event",
+   "kind": "def",
+   "title": "Time-to-event variable",
+   "external": false,
+   "position": 0
   },
   {
    "id": "rme/intro-to-survival-analysis#lem-joint-prob-same-var",
@@ -4349,7 +4389,7 @@
    "kind": "lem",
    "title": "Joint probability of a variable with itself",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-h-logS",
@@ -4359,7 +4399,7 @@
    "kind": "thm",
    "title": "transform survival to hazard",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-hazard-dens-surv",
@@ -4369,7 +4409,7 @@
    "kind": "thm",
    "title": "Hazard equals density over survival",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-homogenous-incidence",
@@ -4379,7 +4419,7 @@
    "kind": "thm",
    "title": "Incidence rate in a homogenous population",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-inv-surv-is-quantile",
@@ -4389,7 +4429,7 @@
    "kind": "thm",
    "title": "Inverse survival function is the quantile function",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-kappa-complement",
@@ -4399,7 +4439,7 @@
    "kind": "thm",
    "title": "Conditional survival is the complement of the discrete hazard increment",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-mle-exp",
@@ -4409,7 +4449,7 @@
    "kind": "thm",
    "title": "The estimated hazard of an exponential distribution is events divided by follow-up time",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-risk-from-haz",
@@ -4419,7 +4459,7 @@
    "kind": "thm",
    "title": "Risk in terms of discrete-time hazards",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-surv-and-mean",
@@ -4429,7 +4469,7 @@
    "kind": "thm",
    "title": "Mean as the integral of the survival function",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-surv-fn-as-mean-status",
@@ -4439,7 +4479,7 @@
    "kind": "thm",
    "title": "Survival function as expected survival status",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-survival-expressions-1",
@@ -4449,7 +4489,7 @@
    "kind": "thm",
    "title": "Equivalent expressions for the survival function",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/linear-model-diagnostics#def-auxiliary-regression",
@@ -5299,7 +5339,7 @@
    "kind": "def",
    "title": "Binned residual",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/multiple-logistic-regression#def-cooks-distance-glm",
@@ -5309,7 +5349,7 @@
    "kind": "def",
    "title": "Cook's distance for a GLM",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-residual-logistic",
@@ -5319,7 +5359,7 @@
    "kind": "def",
    "title": "Deviance residual",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-test",
@@ -5339,7 +5379,7 @@
    "kind": "def",
    "title": "dfbeta",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/multiple-logistic-regression#def-dfbetas",
@@ -5349,7 +5389,7 @@
    "kind": "def",
    "title": "Standardized dfbeta, dfbetas",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow",
@@ -5379,7 +5419,7 @@
    "kind": "def",
    "title": "Leverage for a GLM",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt",
@@ -5389,7 +5429,7 @@
    "kind": "def",
    "title": "Likelihood ratio test (LRT)",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt-statistic",
@@ -5398,6 +5438,16 @@
    "div": "def-lrt-statistic",
    "kind": "def",
    "title": "Likelihood ratio test statistic",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "rme/multiple-logistic-regression#def-nested-regression",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "def-nested-regression",
+   "kind": "def",
+   "title": "Nested regression models",
    "external": false,
    "position": 8
   },
@@ -5409,7 +5459,7 @@
    "kind": "def",
    "title": "Partial residual",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/multiple-logistic-regression#def-pearson-residual",
@@ -5419,7 +5469,7 @@
    "kind": "def",
    "title": "Pearson residual",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/multiple-logistic-regression#def-response-residual-logistic",
@@ -5429,7 +5479,7 @@
    "kind": "def",
    "title": "Response residual",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/multiple-logistic-regression#def-standardized-pearson-residual",
@@ -5439,7 +5489,7 @@
    "kind": "def",
    "title": "Standardized Pearson residual",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/multiple-logistic-regression#def-weighted-hat-matrix-glm",
@@ -5449,7 +5499,7 @@
    "kind": "def",
    "title": "Weighted hat matrix for a GLM",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/multiple-logistic-regression#thm-binned-residual-variance",
@@ -5459,7 +5509,7 @@
    "kind": "thm",
    "title": "The variance of a binned residual is the sum of the outcomes' variances over the squared bin size",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/multiple-logistic-regression#thm-wcgs-age-slope",
@@ -5512,6 +5562,16 @@
    "position": 4
   },
   {
+   "id": "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "cor-delayed-entry-hazard",
+   "kind": "cor",
+   "title": "With independent truncation, the people under observation have the population's hazard",
+   "external": false,
+   "position": 22
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#def-KM-estimator",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -5520,6 +5580,16 @@
    "title": "Kaplan-Meier Product-Limit Estimator of Survival Function",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-delayed-entry-risk-set",
+   "kind": "def",
+   "title": "Risk set with delayed entry",
+   "external": false,
+   "position": 19
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
@@ -5540,6 +5610,16 @@
    "title": "Empirical survival function without censoring",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#def-independent-truncation",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-independent-truncation",
+   "kind": "def",
+   "title": "Independent truncation",
+   "external": false,
+   "position": 20
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-censoring",
@@ -5567,7 +5647,7 @@
    "page": "nonparametric-survival-analysis",
    "div": "def-left-truncation",
    "kind": "def",
-   "title": "Left-Truncation",
+   "title": "Left truncation",
    "external": false,
    "position": 16
   },
@@ -5602,6 +5682,16 @@
    "position": 5
   },
   {
+   "id": "rme/nonparametric-survival-analysis#def-right-truncation",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-right-truncation",
+   "kind": "def",
+   "title": "Right truncation",
+   "external": false,
+   "position": 18
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#def-risk-set",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -5610,6 +5700,16 @@
    "title": "Risk Set",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#def-staggered-entry",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-staggered-entry",
+   "kind": "def",
+   "title": "Staggered entry",
+   "external": false,
+   "position": 17
   },
   {
    "id": "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
@@ -5632,6 +5732,16 @@
    "position": 8
   },
   {
+   "id": "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-delayed-entry-hazard",
+   "kind": "thm",
+   "title": "With independent truncation, the people under observation have the population's chance of an event",
+   "external": false,
+   "position": 21
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -5650,6 +5760,16 @@
    "title": "Greenwood's estimator for variance of Kaplan-Meier survival estimator",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-ignored-delayed-entry",
+   "kind": "thm",
+   "title": "Ignoring delayed entry never lowers the Kaplan-Meier estimate",
+   "external": false,
+   "position": 23
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-km-gaps",
@@ -7602,16 +7722,6 @@
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation"
   },
   {
-   "id": "sds/intro-MLEs#thm-wilks",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-wilks",
-   "kind": "thm",
-   "title": "wilks",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks"
-  },
-  {
    "id": "sds/linear-regression-inference#def-coef-t-test",
    "site": "sds",
    "page": "linear-regression-inference",
@@ -8189,30 +8299,6 @@
   ],
   [
    "rme/automated-predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "lads/linear-algebra-subspaces#def-linearly-independent"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
    "rme/Linear-models-overview#def-fitted-value"
   ],
   [
@@ -8230,34 +8316,6 @@
   [
    "rme/automated-predictor-selection#thm-press-shortcut",
    "rme/linear-model-diagnostics#def-resid-fitted"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/correlation-regression#def-design-matrix"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/correlation-regression#def-ols"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-covariate"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-data-set"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-fitted-model"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "sds/model-validation#def-leverage"
   ],
   [
    "rme/binary-outcome-associations#cor-inverse-odds-nonevent",
@@ -9061,7 +9119,15 @@
   ],
   [
    "rme/causal-inference#def-ate",
-   "pds/expectation#def-expectation"
+   "rme/causal-inference#def-individual-causal-effect"
+  ],
+  [
+   "rme/causal-inference#def-att",
+   "rme/causal-inference#def-individual-causal-effect"
+  ],
+  [
+   "rme/causal-inference#def-atu",
+   "rme/causal-inference#def-individual-causal-effect"
   ],
   [
    "rme/causal-inference#def-balancing-score",
@@ -9121,6 +9187,10 @@
   ],
   [
    "rme/causal-inference#def-exchangeability",
+   "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
+   "rme/causal-inference#def-individual-causal-effect",
    "rme/causal-inference#def-potential-outcomes"
   ],
   [
@@ -9238,6 +9308,26 @@
   [
    "rme/causal-inference#thm-ate-weighted",
    "rme/causal-inference#def-atu"
+  ],
+  [
+   "rme/causal-inference#thm-average-effect-difference",
+   "rme/causal-inference#def-ate"
+  ],
+  [
+   "rme/causal-inference#thm-average-effect-difference",
+   "rme/causal-inference#def-att"
+  ],
+  [
+   "rme/causal-inference#thm-average-effect-difference",
+   "rme/causal-inference#def-atu"
+  ],
+  [
+   "rme/causal-inference#thm-average-effect-difference",
+   "rme/causal-inference#def-individual-causal-effect"
+  ],
+  [
+   "rme/causal-inference#thm-average-effect-difference",
+   "rme/causal-inference#def-potential-outcomes"
   ],
   [
    "rme/causal-inference#thm-consistency-binary",
@@ -9541,19 +9631,19 @@
   ],
   [
    "rme/count-regression#thm-pois-fitted-totals",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/count-regression#thm-pois-fitted-totals",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/count-regression#thm-pois-fitted-totals",
    "rme/count-regression#def-poisson-reg"
   ],
   [
    "rme/count-regression#thm-pois-fitted-totals",
-   "sds/data#def-indicator-variable"
-  ],
-  [
-   "rme/count-regression#thm-pois-fitted-totals",
    "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "rme/count-regression#thm-pois-fitted-totals",
-   "sds/intro-MLEs#def-mle"
   ],
   [
    "rme/count-regression#thm-pois-fitted-totals",
@@ -9561,19 +9651,15 @@
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
-   "mds/vector-calculus#def-hessian"
-  ],
-  [
-   "rme/count-regression#thm-pois-two-group-mle",
    "rme/count-regression#def-poisson-reg"
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
-   "sds/intro-MLEs#def-loglik"
+   "rme/count-regression#def-rate-ratio-patterns"
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
-   "sds/intro-MLEs#def-mle"
+   "sds/intro-MLEs#def-loglik"
   ],
   [
    "rme/count-regression#thm-pois-two-group-mle",
@@ -9856,6 +9942,18 @@
    "rme/proportional-hazards-models#def-risk-score"
   ],
   [
+   "rme/fitting-proportional-hazards-models#def-breslow-ties",
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-efron-ties",
+   "rme/fitting-proportional-hazards-models#def-breslow-ties"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-efron-ties",
+   "rme/proportional-hazards-models#def-risk-score"
+  ],
+  [
    "rme/fitting-proportional-hazards-models#def-first-order-interval-fail-prob",
    "rme/intro-to-survival-analysis#def-hazard"
   ],
@@ -10124,6 +10222,14 @@
    "sds/correlation-regression#def-slr-covariate-vector"
   ],
   [
+   "rme/generalized-additive-models#def-b-spline-basis",
+   "rme/generalized-additive-models#def-knot"
+  ],
+  [
+   "rme/generalized-additive-models#def-b-spline-basis",
+   "rme/generalized-additive-models#def-spline"
+  ],
+  [
    "rme/generalized-additive-models#def-cutpoint",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -10161,7 +10267,23 @@
   ],
   [
    "rme/generalized-additive-models#def-gam",
-   "pds/distributions#def-binomial"
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/generalized-additive-models#def-gam",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/generalized-additive-models#def-gam",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/generalized-additive-models#def-gam",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/generalized-additive-models#def-gam",
+   "rme/binary-outcome-associations#def-logit-fn"
   ],
   [
    "rme/generalized-additive-models#def-knot",
@@ -10172,12 +10294,32 @@
    "rme/Linear-models-overview#def-fitted-value"
   ],
   [
+   "rme/generalized-additive-models#def-local-regression",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/generalized-additive-models#def-local-regression",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/generalized-additive-models#def-local-regression",
+   "rme/generalized-additive-models#def-tricube-kernel"
+  ],
+  [
    "rme/generalized-additive-models#def-natural-cubic-spline",
    "rme/generalized-additive-models#def-spline"
   ],
   [
    "rme/generalized-additive-models#def-piecewise-polynomial",
    "rme/generalized-additive-models#def-knot"
+  ],
+  [
+   "rme/generalized-additive-models#def-spline",
+   "rme/generalized-additive-models#def-knot"
+  ],
+  [
+   "rme/generalized-additive-models#def-spline",
+   "rme/generalized-additive-models#def-piecewise-polynomial"
   ],
   [
    "rme/generalized-additive-models#def-step-function-regression",
@@ -10194,6 +10336,10 @@
   [
    "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
    "rme/generalized-additive-models#def-natural-cubic-spline"
+  ],
+  [
+   "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
+   "rme/generalized-additive-models#def-smoothing-spline"
   ],
   [
    "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -11033,15 +11179,11 @@
   ],
   [
    "rme/linear-model-diagnostics#def-resid-fitted",
-   "pds/expectation#def-cond-expectation"
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/linear-model-diagnostics#def-resid-fitted",
    "rme/Linear-models-overview#def-fitted-value"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-resid-fitted",
-   "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
    "rme/linear-model-diagnostics#def-resid-vs-fitted-plot",
@@ -11672,8 +11814,8 @@
    "rme/linear-models-fit-and-selection#def-saturated-model"
   ],
   [
-   "rme/multiple-logistic-regression#def-deviance-residual-logistic",
-   "sds/intro-MLEs#def-loglik"
+   "rme/multiple-logistic-regression#def-deviance-test",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/multiple-logistic-regression#def-deviance-test",
@@ -11682,10 +11824,6 @@
   [
    "rme/multiple-logistic-regression#def-deviance-test",
    "rme/linear-models-fit-and-selection#def-saturated-model"
-  ],
-  [
-   "rme/multiple-logistic-regression#def-deviance-test",
-   "sds/intro-MLEs#def-loglik"
   ],
   [
    "rme/multiple-logistic-regression#def-dfbeta",
@@ -11717,19 +11855,51 @@
   ],
   [
    "rme/multiple-logistic-regression#def-lrt",
+   "rme/linear-models-fit-and-selection#def-reduced-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-lrt",
    "rme/multiple-logistic-regression#def-lrt-statistic"
   ],
   [
-   "rme/multiple-logistic-regression#def-lrt",
-   "sds/inference#def-null-hypothesis"
-  ],
-  [
-   "rme/multiple-logistic-regression#def-lrt",
-   "sds/intro-MLEs#thm-wilks"
+   "rme/multiple-logistic-regression#def-lrt-statistic",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/multiple-logistic-regression#def-lrt-statistic",
-   "sds/intro-MLEs#def-mle"
+   "rme/linear-models-fit-and-selection#def-full-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-lrt-statistic",
+   "rme/linear-models-fit-and-selection#def-reduced-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-lrt-statistic",
+   "rme/multiple-logistic-regression#def-nested-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-nested-regression",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-nested-regression",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-nested-regression",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-nested-regression",
+   "rme/linear-models-fit-and-selection#def-full-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-nested-regression",
+   "rme/linear-models-fit-and-selection#def-nested-lm"
+  ],
+  [
+   "rme/multiple-logistic-regression#def-nested-regression",
+   "rme/linear-models-fit-and-selection#def-reduced-model"
   ],
   [
    "rme/multiple-logistic-regression#def-partial-residual",
@@ -11772,6 +11942,22 @@
    "rme/multiple-logistic-regression#def-binned-residual"
   ],
   [
+   "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#def-independent-truncation"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard"
+  ],
+  [
    "rme/nonparametric-survival-analysis#def-KM-estimator",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
@@ -11780,8 +11966,20 @@
    "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set",
+   "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
    "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
    "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-independent-truncation",
+   "rme/nonparametric-survival-analysis#def-left-truncation"
   ],
   [
    "rme/nonparametric-survival-analysis#def-interval-fail-prob",
@@ -11820,6 +12018,14 @@
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
+   "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
+   "rme/nonparametric-survival-analysis#def-independent-truncation"
+  ],
+  [
    "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
    "sds/nonparametric-models#def-empirical-cdf"
   ],
@@ -11841,6 +12047,18 @@
   ],
   [
    "rme/nonparametric-survival-analysis#thm-greenwood",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
    "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
@@ -12074,6 +12292,10 @@
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
    "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk-equals-mean",
