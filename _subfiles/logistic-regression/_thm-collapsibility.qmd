@@ -12,7 +12,7 @@ For **observational** estimands (@def-observed-marginal-risk),
 the marginal measure uses the conditional distribution
 $f_{Z \mid A}(z \mid a)$ as weights rather than the marginal $f_Z(z)$.
 Collapsibility with respect to $f_Z$ therefore holds
-in particular when $Z \ind A$ (no [confounding](#def-confounding-obs)).
+in particular when $Z \ind A$ (no [confounding](#def-confounding-obs)). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 ::: {.proof}
 
