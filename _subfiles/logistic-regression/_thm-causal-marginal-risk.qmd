@@ -34,11 +34,11 @@ $$
 &= \E{\teal{\pi(a, Z)}}
 && \text{[definition of expectation]}
 \ea
-$$
+$$ {#eq-causal-marginal-risk-proof}
 
 [Conditional exchangeability](#def-exchangeability) licenses adding the conditioning on $A = a$. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
 [Positivity](#def-positivity) ($\condPr{A = a}{Z = z} > 0$ wherever $\pf{z} > 0$) <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
-guarantees that [conditional risk](#def-cond-predicted-risk) is defined in every stratum.
+guarantees that [conditional risk](#def-cond-predicted-risk) is defined in every [stratum](@sds:def-stratum).
 [Consistency](#def-consistency) replaces the [potential outcome](#def-potential-outcomes) $\Outvar^a$ with the observed $\Outvar$. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
 
 :::

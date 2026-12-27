@@ -36,7 +36,7 @@ $$
 &= \sumto{i}{K} \blue{h_{0i}}\,\red{S_i} .
 && \text{(definition of } S_i \text{)}
 \ea
-$$
+$$ {#eq-ph-breslow-survival-exponent}
 
 Here $R(t_i)$ uses the "at risk *at* $t_i$" convention
 (the [risk set definition](nonparametric-survival-analysis.qmd#def-risk-set))
@@ -56,7 +56,7 @@ $$
 &= \prod_{i=1}^K \blue{h_{0i}}\,\red{\hazfactor(\vx_{(i)})} .
    && \text{(}\blue{\haz_0(\tilde{T}_j)} = \blue{h_{0i}} \text{ for event } j \text{ at event time } t_i\text{)}
 \ea
-$$
+$$ {#eq-ph-breslow-hazard-product}
 
 The survival factor splits into one factor for each event time:
 
@@ -65,5 +65,5 @@ $$
 = \prodto{i}{K} \expf{-\blue{h_{0i}}\,\red{S_i}}
 $$ {#eq-ph-breslow-exp-sum}
 
-Combining @eq-ph-breslow-exp-sum factor by factor with the hazard-density product gives @eq-ph-breslow-profile-lik.
+Combining @eq-ph-breslow-exp-sum factor by factor with @eq-ph-breslow-hazard-product gives @eq-ph-breslow-profile-lik.
 :::
