@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-27: 1:02:31 (UTC)
+Last modified: 2026-12-27: 18:54:22 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -405,7 +405,7 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\Delta_i \Delta_j\right]\mathclose{}}
-> &= \frac{1}{n(n-1)} \sum_{k=1}^{n} \sum_{l \ne k} \mathbb{d}_k \mathbb{d}_l
+> &= \frac{1}{n(n-1)} \sum_{k=1}^{n} \sum_{l=1,\, l \ne k}^{n} \mathbb{d}_k \mathbb{d}_l
 > \\ &\quad \text{(definition of expectation)}
 > \\ &= \frac{1}{n(n-1)} \mathopen{}\left(\sum_{k=1}^{n} \sum_{l=1}^{n} \mathbb{d}_k \mathbb{d}_l - \sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}\right)\mathclose{}
 > \\ &\quad \text{(all pairs, minus the pairs with } l = k \text{)}
@@ -426,13 +426,13 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > \\ &\quad \text{(definition of Moran's I)}
 > \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{\sum_{i=1}^n\sum_{j=1}^nw_{ij} {\mathbb{E}\mathopen{}\left[\Delta_i \Delta_j\right]\mathclose{}}}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}
 > \\ &\quad \text{(linearity: shuffling changes only } \Delta_i \Delta_j \text{)}
-> \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{\sum_{i=1}^n\sum_{j \ne i} w_{ij} {\mathbb{E}\mathopen{}\left[\Delta_i \Delta_j\right]\mathclose{}}}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}
+> \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{\sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} w_{ij} {\mathbb{E}\mathopen{}\left[\Delta_i \Delta_j\right]\mathclose{}}}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}
 > \\ &\quad \text{(} w_{ii} = 0 \text{)}
-> \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{1}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}} \sum_{i=1}^n\sum_{j \ne i} w_{ij} \mathopen{}\left(-\frac{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}{n(n-1)}\right)\mathclose{}
+> \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{1}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}} \sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} w_{ij} \mathopen{}\left(-\frac{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}{n(n-1)}\right)\mathclose{}
 > \\ &\quad \text{(substitute the expected product)}
-> \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{\sum_{i=1}^n\sum_{j \ne i} w_{ij}}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}} \cdot \mathopen{}\left(-\frac{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}{n(n-1)}\right)\mathclose{}
+> \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{\sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} w_{ij}}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}} \cdot \mathopen{}\left(-\frac{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}{n(n-1)}\right)\mathclose{}
 > \\ &\quad \text{(factor out the constant)}
-> \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \mathopen{}\left(-\frac{\sum_{i=1}^n\sum_{j \ne i} w_{ij}}{n(n-1)}\right)\mathclose{}
+> \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \mathopen{}\left(-\frac{\sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} w_{ij}}{n(n-1)}\right)\mathclose{}
 > \\ &\quad \text{(cancel the sum of squares)}
 > \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \mathopen{}\left(-\frac{\sum_{i=1}^n\sum_{j=1}^nw_{ij}}{n(n-1)}\right)\mathclose{}
 > \\ &\quad \text{(} w_{ii} = 0 \text{)}
@@ -567,13 +567,13 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > \\ &\quad \text{(factor out the constant)}
 > \\ &= \frac{1}{n^2} \sum_{i=1}^n\sum_{j=1}^n{\operatorname{Cov}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}
 > \\ &\quad \text{(variance of a sum)}
-> \\ &= \frac{1}{n^2} \mathopen{}\left(\sum_{i=1}^n{\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}} + \sum_{i=1}^n\sum_{j \ne i} {\operatorname{Cov}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}\right)\mathclose{}
+> \\ &= \frac{1}{n^2} \mathopen{}\left(\sum_{i=1}^n{\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}} + \sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} {\operatorname{Cov}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(separate the terms with } j = i \text{)}
-> \\ &= \frac{1}{n^2} \mathopen{}\left(n\sigma^2+ \sum_{i=1}^n\sum_{j \ne i} {\operatorname{Cov}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}\right)\mathclose{}
+> \\ &= \frac{1}{n^2} \mathopen{}\left(n\sigma^2+ \sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} {\operatorname{Cov}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(equal variances)}
-> \\ &= \frac{1}{n^2} \mathopen{}\left(n\sigma^2+ \sum_{i=1}^n\sum_{j \ne i} \sigma^2{\operatorname{Cor}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}\right)\mathclose{}
+> \\ &= \frac{1}{n^2} \mathopen{}\left(n\sigma^2+ \sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} \sigma^2{\operatorname{Cor}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(definition of correlation, equal variances)}
-> \\ &= \frac{1}{n^2} \mathopen{}\left(n\sigma^2+ \sigma^2\sum_{i=1}^n\sum_{j \ne i} {\operatorname{Cor}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}\right)\mathclose{}
+> \\ &= \frac{1}{n^2} \mathopen{}\left(n\sigma^2+ \sigma^2\sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} {\operatorname{Cor}\mathopen{}\left(Y_i, Y_j\right)\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(factor out the constant)}
 > \\ &= \frac{1}{n^2} \mathopen{}\left(n\sigma^2+ \sigma^2\, n(n- 1) {\bar{r}}\right)\mathclose{}
 > \\ &\quad \text{(definition of the average correlation)}
