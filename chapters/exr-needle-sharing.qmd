@@ -306,8 +306,12 @@ needles |>
 ```
 
 Shared syringes by age, split by housing status (down) and multiple drug use (across).
-Color shows HIV status, symbols show sex, and size shows the number of injections.
-Equal steps up the vertical axis cover more syringes at higher [counts](@sds:def-count).
+Color shows HIV status,
+symbols show sex,
+and size shows the number of injections.
+The vertical axis uses the `pseudo_log` transform,
+which places large [counts](@sds:def-count) by their [logs](@mds:def-natural-log)
+and can still show 0.
 `NA` marks a missing value.
 
 :::
@@ -371,8 +375,10 @@ needles |>
 Number of shared syringes versus number of injections
 (raw counts, 30-day window).
 The dashed line marks $y = x$ (every injection involves a shared syringe).
-Color shows HIV status, and symbols show sex.
-Equal steps along each axis cover more at higher counts.
+Color shows HIV status,
+and symbols show sex.
+Both axes use the `pseudo_log` transform,
+as in @fig-needles.
 
 :::
 
