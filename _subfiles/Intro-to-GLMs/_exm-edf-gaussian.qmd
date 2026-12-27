@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example rewrites one formula and checks it at one point -->
 
-For a [Gaussian](@pds:def-normal) [outcome](Intro-to-GLMs.qmd#def-outcome) $\Outvar \sim \ndist{\mean, \ss}$:
+For a [Gaussian](@pds:def-normal) [outcome](#def-outcome) $\Outvar \sim \ndist{\mean, \ss}$:
 
 $$
 \ba

@@ -4,11 +4,11 @@
 <!-- check-example-placement: allow: @exm-depletion-susceptibles, after the definition and the theorem, uses both -->
 
 Let $A$ be the treatment,
-and let $G$ be a [risk](binary-outcome-associations.qmd#def-risk-epi) group with values $g = 1, \ldots, K$.
-Let $\haz(t \given g, a)$ be the [hazard](intro-to-survival-analysis.qmd#def-hazard) in risk group $g$ under treatment $a$,
-for a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) time-to-event variable $T$.
+and let $G$ be a [risk](#def-risk-epi) group with values $g = 1, \ldots, K$.
+Let $\haz(t \given g, a)$ be the [hazard](#def-hazard) in risk group $g$ under treatment $a$,
+for a [continuous](@pds:def-continuous-rv) time-to-event variable $T$.
 Then the hazard among everyone with treatment $a$ is the mean of the group hazards,
-weighted by the share of each group among the people still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk):
+weighted by the share of each group among the people still [at risk](#def-number-at-risk):
 
 $$
 \haz(t \given a)
@@ -42,7 +42,7 @@ $$
 $$ {#eq-population-hazard-proof}
 
 The first and third lines use the relation between
-[the hazard, the density, and the survival function](intro-to-survival-analysis.qmd#thm-hazard-dens-surv).
-The second line uses the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob),
-and the last line uses [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes).
+[the hazard, the density, and the survival function](#thm-hazard-dens-surv).
+The second line uses the [law of total probability](@pds:thm-total-prob),
+and the last line uses [Bayes' theorem](@pds:thm-bayes).
 :::

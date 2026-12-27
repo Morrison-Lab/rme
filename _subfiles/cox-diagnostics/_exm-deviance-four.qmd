@@ -32,7 +32,7 @@ r^D_A
 \approx `r sprintf("%.2f", cox_four$deviance[1])`
 $$ {#eq-cox-four-deviance-a}
 
-Subject D was [censored](intro-to-survival-analysis.qmd#def-right-censor),
+Subject D was [censored](#def-right-censor),
 so $\delta_D = 0$ removes the [log](@mds:def-natural-log) term:
 
 <!-- check-tautological-equations: allow: the numbers come from inline R -->

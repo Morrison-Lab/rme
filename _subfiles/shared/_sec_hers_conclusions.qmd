@@ -1,10 +1,10 @@
 Despite [observational studies](#sec-causal-observational) suggesting up to 35--80% fewer recurrent
 CHD events among hormone users than non-users,
 [@HulleyStephen1998RToE],
-HERS found **no [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) difference** in CHD event rates between
+HERS found **no [significant](@sds:def-statistically-significant) difference** in CHD event rates between
 the hormone therapy (HT) and placebo groups
-([relative hazard](intro-to-survival-analysis.qmd#def-hazard-ratio) 0.99;
-95% [CI](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval): 0.80--1.22)
+([relative hazard](#def-hazard-ratio) 0.99; <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+95% [CI](@sds:def-confidence-interval): 0.80--1.22)
 [@HulleyStephen1998RToE].
 
 The HERS investigators noted a statistically significant time trend:

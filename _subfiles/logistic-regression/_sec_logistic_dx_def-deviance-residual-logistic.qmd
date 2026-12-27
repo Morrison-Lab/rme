@@ -4,7 +4,7 @@
 
 <!-- local-definition-ok: this one is built from the binomial likelihood, and the Cox regression one from martingale residuals -->
 
-Here $\llik_{\text{full}}(\vx_k)$ is the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model)'s [log-likelihood](@sds:def-loglik) contribution
+Here $\llik_{\text{full}}(\vx_k)$ is the [saturated model](#def-saturated-model)'s [log-likelihood](@sds:def-loglik) contribution
 from [covariate pattern](@sds:def-covariate-pattern) $k$.
 Summing over the $q$ covariate patterns gives that model's log-likelihood:
 

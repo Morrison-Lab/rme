@@ -18,6 +18,6 @@ ggplot(hers_diag2, aes(x = .fitted, y = .resid)) +
   theme_bw()
 ```
 
-[Residuals](linear-model-diagnostics.qmd#def-resid-fitted) vs [fitted values](Linear-models-overview.qmd#def-fitted-value) for `hers_lm2` (interaction model)
+[Residuals](#def-resid-fitted) vs [fitted values](#def-fitted-value) for `hers_lm2` (interaction model)
 
 :::
