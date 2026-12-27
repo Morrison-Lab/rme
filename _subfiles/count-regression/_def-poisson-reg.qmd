@@ -5,14 +5,14 @@
 
 Let $Y$ be a count outcome,
 $\vX$ a covariate vector,
-and $T$ the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure)
-(such as [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) or observation time)
+and $T$ the [exposure magnitude](@pds:def-exposure)
+(such as [person-years](@mds:def-person-years) or observation time)
 over which the events in $Y$ are counted.
-A **[Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression)** assumes that,
+A **[Poisson regression model](@sds:def-poisson-regression)** assumes that,
 given $\vX = \vx$ and $T = t$,
-$Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
-whose mean is the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda(\vx)$ multiplied by the exposure $t$,
-where the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event rate is a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+$Y$ has a [Poisson distribution](@pds:def-poisson)
+whose mean is the [event rate](@pds:def-event-rate) $\lambda(\vx)$ multiplied by the exposure $t$,
+where the [log](@mds:def-natural-log) of the event rate is a [linear predictor](#def-linear-predictor)
 [@wikipedia_poisson_regression;
 @wiktionary_model]:
 

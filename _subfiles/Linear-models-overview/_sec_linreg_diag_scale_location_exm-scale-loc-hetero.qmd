@@ -10,6 +10,7 @@ which is the pattern that signals non-constant variance.
 :::{#fig-scale-loc-hetero}
 
 ```{r}
+#| fig-alt: "Scatter plot of the square root of the absolute standardized residuals against fitted values, with a blue smooth curve. The curve rises steadily from about 0.4 to 1.05."
 #| code-fold: true
 set.seed(1)
 sim_hetero <- tibble::tibble(

@@ -10,8 +10,8 @@ $$ {#eq-d-logodds-d-x}
 :::
 
 ::: proof
-Differentiating the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor) $\logodds(\vx) = \vx \cdot \vb$ with respect to the covariate vector $\vx$,
-using [the derivative of a linear combination](https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom):
+Differentiating the [linear predictor](#def-linear-predictor) $\logodds(\vx) = \vx \cdot \vb$ with respect to the covariate vector $\vx$,
+using [the derivative of a linear combination](@vcods:thm-deriv-lincom):
 
 $$
 \ba
@@ -47,7 +47,7 @@ $$
 $$ {#eq-d-logodds-d-x-example}
 
 The second entry says that increasing the predictor $x$ by one unit
-changes the [log-odds](binary-outcome-associations.qmd#def-logodds) by $0.5$,
+changes the [log-odds](#def-logodds) by $0.5$,
 whatever the values of $x$ and the intercept term.
 :::
 
@@ -67,7 +67,7 @@ Y_i|X_i &\simind \Ber(\pi(X_i))
 \ea
 $${#eq-unipredictor-logreg}
 
-Find the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\pi(x) = \Expf{Y|X=x}$ with respect to $x$:
+Find the [derivative](@mds:def-derivative) of $\pi(x) = \Expf{Y|X=x}$ with respect to $x$:
 
 $$\derivf{\pi}{x} = ?$$
 
@@ -77,7 +77,7 @@ $$\derivf{\pi}{x} = ?$$
 
 :::{#sol-logistic-slope}
 
-By @thm-d_prob-d_logodds, @lem-d_logodds-d_x, and the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule):
+By @thm-d_prob-d_logodds, @lem-d_logodds-d_x, and the [chain rule](@mds:thm-chain-rule):
 
 $$
 \ba
