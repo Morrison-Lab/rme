@@ -862,16 +862,6 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean"
   },
   {
-   "id": "pds/variance-covariance#def-precision",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-precision",
-   "kind": "def",
-   "title": "precision",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-precision"
-  },
-  {
    "id": "pds/variance-covariance#def-sd",
    "site": "pds",
    "page": "variance-covariance",
@@ -7630,10 +7620,6 @@
    "rme/canonical-links#def-variance-function"
   ],
   [
-   "rme/Intro-to-GLMs#def-pearson-residual-glm",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
    "rme/Intro-to-GLMs#thm-linear-predictor-product",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -10026,14 +10012,6 @@
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
-   "rme/intro-multilevel-models#def-complete-pooling",
-   "sds/estimation#def-estimate"
-  ],
-  [
-   "rme/intro-multilevel-models#def-complete-pooling",
-   "sds/exploratory-descriptive#def-sample-mean"
-  ],
-  [
    "rme/intro-multilevel-models#def-crossed-effects",
    "rme/intro-multilevel-models#def-random-effect"
   ],
@@ -10134,14 +10112,6 @@
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
-   "rme/intro-multilevel-models#def-no-pooling",
-   "sds/estimation#def-estimate"
-  ],
-  [
-   "rme/intro-multilevel-models#def-no-pooling",
-   "sds/exploratory-descriptive#def-sample-mean"
-  ],
-  [
    "rme/intro-multilevel-models#def-one-way-re",
    "pds/independence#def-indpt"
   ],
@@ -10151,27 +10121,11 @@
   ],
   [
    "rme/intro-multilevel-models#def-partial-pooling",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "rme/intro-multilevel-models#def-partial-pooling",
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/intro-multilevel-models#def-partial-pooling",
    "rme/intro-multilevel-models#def-one-way-re"
-  ],
-  [
-   "rme/intro-multilevel-models#def-partial-pooling",
-   "sds/estimation#def-estimate"
-  ],
-  [
-   "rme/intro-multilevel-models#def-partial-pooling",
-   "sds/model-validation#def-data-set"
-  ],
-  [
-   "rme/intro-multilevel-models#def-partial-pooling",
-   "sds/model-validation#def-fitted-model"
   ],
   [
    "rme/intro-multilevel-models#def-random-effect",
@@ -10211,15 +10165,7 @@
   ],
   [
    "rme/intro-multilevel-models#thm-partial-pooling",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
-   "rme/intro-multilevel-models#thm-partial-pooling",
    "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/intro-multilevel-models#thm-partial-pooling",
-   "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
    "rme/intro-multilevel-models#thm-re-cov",
@@ -11107,10 +11053,6 @@
   ],
   [
    "rme/nonparametric-survival-analysis#def-na-cuhaz-est",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "rme/nonparametric-survival-analysis#def-na-cuhaz-est",
    "rme/intro-to-survival-analysis#def-cuhaz"
   ],
   [
@@ -11120,10 +11062,6 @@
   [
    "rme/nonparametric-survival-analysis#def-na-cuhaz-est",
    "rme/nonparametric-survival-analysis#def-number-at-risk"
-  ],
-  [
-   "rme/nonparametric-survival-analysis#def-na-cuhaz-est",
-   "sds/estimation#def-estimate"
   ],
   [
    "rme/nonparametric-survival-analysis#def-number-at-risk",

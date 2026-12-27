@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 21:26:57 (UTC)
+Last modified: 2026-12-27: 22:07:42 (UTC)
 
 # 1 Introduction
 
@@ -764,12 +764,10 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 
 > **NOTE:**
 >
-> **Definition 5 (Linear predictor (linear component))** Consider a [regression model](#def-regression-model) with [covariates](#def-predictors) $x_1, \ldots, x_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), with a leading 1 for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **linear predictor** (also called the **linear component**) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the numbers in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[14, Ch. 5\]](#ref-dunn2018generalized), [\[15\]](#ref-wikipedia_linear_predictor_function), [\[16, p. 36\]](#ref-dobson4e):
+> **Definition 5 (Linear predictor (linear component))** Consider a [regression model](#def-regression-model) with [covariates](#def-predictors) $x_1, \ldots, x_p$ and coefficients $\beta_0, \beta_1, \ldots, \beta_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), with a leading 1 for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **linear predictor** (also called the **linear component**) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the numbers in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[14, Ch. 5\]](#ref-dunn2018generalized), [\[15\]](#ref-wikipedia_linear_predictor_function), [\[16, p. 36\]](#ref-dobson4e):
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
 > \tag{2}$$
->
-> The numbers $\beta_0, \beta_1, \ldots, \beta_p$ are the coefficients of the regression model.
 
 > **NOTE:**
 >
@@ -795,7 +793,8 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > > Show R code
 > >
 > > ``` downlit
-> > doses <- tibble::tibble(dose = c(1.69, 1.8, 1.88)) |>
+> > dose_values <- c(1.69, 1.8, 1.88)
+> > doses <- tibble::tibble(dose = dose_values) |>
 > >   dplyr::mutate(eta = -60 + 34 * dose)
 > >
 > > dose_of_interest <- doses |>
@@ -861,7 +860,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > **Example 9 (A linear predictor with transformed covariates)**
 >
-> The model $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + \beta_2 x^2$ has a [linear predictor](#def-linear-predictor) with [covariates](#def-predictors) $x_1 \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}$ and $x_2 \stackrel{\text{def}}{=}x^2$: it is a weighted sum of covariates with weights $\beta_0, \beta_1, \beta_2$.
+> The [regression model](#def-regression-model) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + \beta_2 x^2$ has a [linear predictor](#def-linear-predictor) with [covariates](#def-predictors) $x_1 \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}$ and $x_2 \stackrel{\text{def}}{=}x^2$: it is a weighted sum of covariates with weights $\beta_0, \beta_1, \beta_2$.
 
 > **NOTE:**
 >
