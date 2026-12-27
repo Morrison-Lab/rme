@@ -7,6 +7,7 @@ for the `birthweight` [model with interactions](Linear-models-overview.qmd#eq-BW
 :::{#fig-bw-scale-loc}
 
 ```{r}
+#| fig-alt: "Scatter plot of the square root of the absolute standardized residuals against fitted values, with a blue smooth curve. The curve stays between about 0.8 and 1.1."
 #| code-fold: true
 autoplot(bw_lm2, which = 3, ncol = 1) |> print()
 ```
