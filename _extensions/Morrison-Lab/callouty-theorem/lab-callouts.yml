@@ -1,0 +1,45 @@
+# The Morrison Lab's theorem-type and exercise callouts: which callout each
+# div type becomes, and its color. One copy for every lab site, so a palette
+# change is made here and reaches each site with `quarto add`.
+# A project loads it with
+#   metadata-files:
+#     - _extensions/Morrison-Lab/callouty-theorem/lab-callouts.yml
+# and lists the filter under `format: html: filters:`.
+# Quarto lets a file in `metadata-files` override `_quarto.yml` itself, so a
+# site that needs a different value sets it in a directory `_metadata.yml` or
+# in a document's front matter, both of which override this file.
+# Colors as in Morrison-Lab/lds's _quarto-website.yml, which mlg, grt and the
+# notes sites copied with coatless-quarto/custom-callout.
+callouty-theorem:
+  thm:
+    callout:
+      type: lem  # theorems share the lemma color
+  lem:
+    callout:
+      type: lem
+      color: "#1565C0"  # royal blue
+  cor:
+    callout:
+      type: cor
+      color: "#00838F"  # dark cyan
+  prp:
+    callout:
+      type: prp
+      color: "#827717"  # dark olive
+  cnj:
+    callout:
+      type: cnj
+      color: "#558B2F"  # grass green
+  def:
+    callout:
+      type: def
+      color: "#1B5E20"  # forest green
+  exm:
+    callout:
+      type: exm
+      icon: false
+      color: "#6A1B9A"  # deep purple
+  exr:
+    callout:
+      type: exr
+      color: "#FFA500"  # orange
