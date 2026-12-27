@@ -17,19 +17,32 @@ and plot it with a 95% confidence band.
 
 #### R
 
+@fig-wage-poly-band shows the fit.
+
+::::: {#fig-wage-poly-band}
+
 ```{r}
 #| code-fold: true
-age_grid <- data.frame(age = seq(min(Wage$age), max(Wage$age)))
+#| fig-alt: "Scatter plot of wage against age, from 18 to 80 years, with the fitted polynomial curve and its band. The curve rises from about 63 thousand dollars at age 18 to about 120 thousand near age 40, stays near that level until about age 62, and then falls, with a bump near age 78. The band is narrow up to age 60 and much wider after age 70."
+age_ends <- range(Wage$age)
+age_grid <- data.frame(age = age_ends[1]:age_ends[2])
 fit_best <- lm(wage ~ poly(age, best_d), data = Wage)
-band <- cbind(age_grid,
-              predict(fit_best, age_grid, interval = "confidence"))
-ggplot(Wage, aes(age, wage)) +
+best_pred <- predict(fit_best, age_grid, interval = "confidence")
+band <- cbind(age_grid, best_pred)
+ggplot(Wage) +
+  aes(x = age, y = wage) +
   geom_point(alpha = 0.15) +
   geom_ribbon(data = band, aes(y = fit, ymin = lwr, ymax = upr),
               alpha = 0.3) +
   geom_line(data = band, aes(y = fit), colour = "steelblue", linewidth = 1) +
-  labs(x = "Age", y = "Wage")
+  labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 ```
+
+[Polynomial regression](#def-polynomial-regression) of wage on age,
+with the [degree](@mds:def-polynomial-degree) chosen by [cross-validation](@sds:def-kfold)
+and a 95% [confidence band](@sds:def-confidence-interval).
+
+:::::
 
 #### Python
 
