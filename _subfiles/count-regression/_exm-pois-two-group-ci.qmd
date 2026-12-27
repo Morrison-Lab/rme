@@ -1,6 +1,8 @@
 :::{#exm-pois-two-group-ci}
 #### Confidence interval for a two-cohort rate ratio
 
+<!-- no-figure: the example is a hand calculation of one interval, which R then repeats -->
+
 In @exm-pois-two-group-mle,
 $D_0 = 12$, $D_1 = 15$, and $\eb_1 = \logf{2} \approx 0.693$.
 By @thm-pois-two-group-se:
@@ -17,7 +19,7 @@ $$
 &\approx 0.387
 && \text{(square root)}
 \ea
-$$
+$$ {#eq-exm-pois-two-group-se}
 
 The Wald 95% confidence interval for $\b_1$ is then
 
@@ -31,7 +33,7 @@ $$
 &= \sb{-0.066, 1.452}
 && \text{(add and subtract)}
 \ea
-$$
+$$ {#eq-exm-pois-two-group-ci}
 
 and exponentiating both endpoints gives a 95% confidence interval
 for the rate ratio of

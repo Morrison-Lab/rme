@@ -3,6 +3,7 @@
 :::{#fig-qqplot-manual}
 
 ```{r}
+#| fig-alt: "Normal QQ plot with points colored by sex and a solid reference line. The leftmost points lie above the line, and the rightmost points lie below it."
 print(qqplot_lm2)
 ```
 
@@ -13,6 +14,7 @@ print(qqplot_lm2)
 :::{#fig-qqplot-baser}
 
 ```{r}
+#| fig-alt: "Normal QQ plot with open circles and a solid reference line. The points and the line have the same pattern as in the ggplot2 version."
 std_resid_lm2 <- rstandard(bw_lm2)
 
 qqnorm(
@@ -31,6 +33,7 @@ base R (`qqnorm` + `qqline`)
 :::{#fig-qqplot-autoplot}
 
 ```{r}
+#| fig-alt: "Normal QQ plot with solid points and a dashed reference line. The points and the line have the same pattern as in the ggplot2 version."
 library(ggfortify)
 autoplot(
   bw_lm2,
