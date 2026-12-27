@@ -7,7 +7,7 @@
 when a person's [follow-up](@mds:def-follow-up) ends before their event. <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 We then know only that their event time $T$ is later than <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 the time $\outvar$ of their last contact
-[@wikipedia_censoring_statistics]:
+[@klein2003survival, p. 65; @wikipedia_censoring_statistics]:
 
 <!-- def-lhs-ok: what right censoring tells us about the event time -->
 $$T > \outvar$$ {#eq-right-censoring}

@@ -8,7 +8,7 @@ when a person's event has already happened <!-- check-term-links: allow: a happe
 before the start of their [follow-up](@mds:def-follow-up).
 We then know only that their event time $T$ is earlier than <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 the first time $t$ that we saw them
-[@wikipedia_censoring_statistics]:
+[@klein2003survival, p. 70; @wikipedia_censoring_statistics]:
 
 <!-- def-lhs-ok: what left censoring tells us about the event time -->
 $$T < t$$ {#eq-left-censoring}
