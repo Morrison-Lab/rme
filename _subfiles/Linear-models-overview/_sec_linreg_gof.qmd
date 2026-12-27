@@ -46,7 +46,7 @@ Each criterion has two components:
     log-likelihood on the observed data.
 
 -   The penalty term ($2 p$ for [AIC](@sds:def-aic); $p \log(n)$ for [BIC](@sds:def-bic)):
-    penalizes model complexity to guard against [overfitting](#def-overfitting).
+    penalizes model complexity to guard against [overfitting](#def-overfitting). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 Together, they balance **goodness of fit** against **parsimony**.
 

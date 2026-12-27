@@ -3,7 +3,7 @@
 
 [Stepwise regression](automated-predictor-selection.qmd#sec-pred-sel-stepwise) has several known problems: <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
-- It tends to select too many variables ([overfitting](#def-overfitting))
+- It tends to select too many variables ([overfitting](#def-overfitting)) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 - [P-values](@sds:def-p-value) and [confidence intervals](@sds:def-confidence-interval) are biased after selection
 - It ignores model uncertainty
 - Results can be unstable across different samples

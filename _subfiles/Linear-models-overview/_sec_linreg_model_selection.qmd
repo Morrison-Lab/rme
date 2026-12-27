@@ -9,9 +9,9 @@ For explanatory models,
 variable inclusion should not rely on automated algorithms alone.
 Directed acyclic graphs (DAGs)
 can help us encode substantive assumptions
-about which variables are [confounders](#def-confounder),
-[mediators](#def-mediator),
-or [colliders](#def-collider).
+about which variables are [confounders](#def-confounder), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[mediators](#def-mediator), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+or [colliders](#def-collider). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 In a Dobson-style workflow,
 we use the DAG first
@@ -56,7 +56,7 @@ we will have to be clever.
 This optimism in sample fit is one reason that $R^2$ is not enough for model selection.
 $R^2$ does not decrease as we add explanatory variables,
 even when those variables do not improve out-of-sample prediction.
-Selecting a model by maximizing $R^2$ alone can lead to [overfitting](#def-overfitting), since $R^2$ does not penalize this non-decreasing property.
+Selecting a model by maximizing $R^2$ alone can lead to [overfitting](#def-overfitting), since $R^2$ does not penalize this non-decreasing property. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 With a training/test split,
 we estimate coefficients in the [training data](@sds:def-training-set)
@@ -110,7 +110,7 @@ Keeping the test set untouched during model building
 helps avoid optimistic bias
 from repeatedly trying many models.
 If data are limited,
-[$k$-fold cross-validation](#def-kfold)
+[$k$-fold cross-validation](#def-kfold) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 can replace a single validation split
 for more stable tuning.
 
@@ -121,7 +121,7 @@ for more stable tuning.
 ## Cross-validation
 
 Rather than one arbitrary split,
-[$k$-fold cross-validation](#def-kfold) repeatedly partitions the data into training and test folds.
+[$k$-fold cross-validation](#def-kfold) repeatedly partitions the data into training and test folds. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 For each split we compute [prediction error](@sds:def-prediction-error),
 then summarize errors across folds and replications.
 The preferred model has lower prediction error,

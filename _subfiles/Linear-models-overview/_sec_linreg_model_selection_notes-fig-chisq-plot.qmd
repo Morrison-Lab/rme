@@ -1,5 +1,5 @@
 ::: notes
-@fig-chisq-plot shows the [chi-square](@sds:def-chi-square-dist) [density](@pds:def-pdf) for this [likelihood ratio test](#def-lrt).
+@fig-chisq-plot shows the [chi-square](@sds:def-chi-square-dist) [density](@pds:def-pdf) for this [likelihood ratio test](#def-lrt). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 The red line marks the observed [likelihood ratio statistic](@sds:def-lrt-stat).
 The [p-value](@sds:def-p-value) is the area under the curve to the right of that line.
 The gray region shows the part of that area that fits in the plot.
