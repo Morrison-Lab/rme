@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-27: 13:18:55 (UTC)
+Last modified: 2026-12-27: 20:30:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -540,41 +540,46 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 >
 > *Proof*. Choose an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, and let $u \stackrel{\text{def}}{=}{\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}$ be its [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) from the fit without it.
 >
-> First, replace $y_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are. The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$: that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $n - 1$ observations, and it makes the added term for observation $i$, ${\mathopen{}\left(u - u\right)\mathclose{}}^{2}$, equal to zero. So the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) for observation $i$ in the modified data is $u$.
+> First, replace $y_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are. The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$: that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $n- 1$ observations, and it makes the added term for observation $i$, ${\mathopen{}\left(u - u\right)\mathclose{}}^{2}$, equal to zero. So the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) for observation $i$ in the modified data is $u$.
 >
-> Next, a least squares fitted value is a sum of the outcomes, each multiplied by $h_{ij}$ from [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of the [hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix). These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+> Next, a least squares fitted value is a sum of the outcomes, each multiplied by $h_{ij}$ from [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of the [hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix). These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In the modified data, outcome $i$ is $u$ and so is its fitted value:
 >
-> $$\begin{aligned}
-> u
-> &= \sum_{j \neq i} h_{ij} y_j + h_{ii} u
-> \\ &\quad \text{(fitted value in the modified data)}
-> \\ &= \sum_{j=1}^n h_{ij} y_j - h_{ii} y_i + h_{ii} u
-> \\ &\quad \text{(add and subtract } h_{ii} y_i \text{)}
-> \\ &= \hat{y}_i - h_{ii} y_i + h_{ii} u
-> \\ &\quad \text{(fitted value in the original data)}
-> \\ &= \hat{y}_i - h_{ii} \mathopen{}\left(y_i - u\right)\mathclose{}
-> \\ &\quad \text{(factor out } -h_{ii} \text{)}
-> \end{aligned}
+> $$u = \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} u
 > \tag{5}$$
 >
-> Subtract both sides of [Equation 5](#eq-press-shortcut-fitted) from $y_i$:
+> In the original data, the fitted value is:
 >
 > $$\begin{aligned}
-> y_i - u
-> &= y_i - \hat{y}_i + h_{ii} \mathopen{}\left(y_i - u\right)\mathclose{}
-> \\ &\quad \text{(subtract from } y_i \text{)}
-> \\ &= \hat{\varepsilon}_i + h_{ii} \mathopen{}\left(y_i - u\right)\mathclose{}
-> \\ &\quad \text{(definition of the residual)}
-> \\ \mathopen{}\left(1 - h_{ii}\right)\mathclose{} \mathopen{}\left(y_i - u\right)\mathclose{}
-> &= \hat{\varepsilon}_i
-> \\ &\quad \text{(subtract } h_{ii} \mathopen{}\left(y_i - u\right)\mathclose{} \text{ from both sides)}
-> \\ y_i - u
-> &= \frac{\hat{\varepsilon}_i}{1 - h_{ii}}
-> \\ &\quad \text{(divide by } 1 - h_{ii} > 0 \text{)}
+> \hat{y}_i
+> &= \sum_{j=1}^{n} h_{ij} y_j
+> \\ &\quad \text{(row } i \text{ of the hat matrix)}
+> \\ &= \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} y_i
+> \\ &\quad \text{(separate the term with } j = i \text{)}
+> \\ &= u - h_{ii} u + h_{ii} y_i
+> \\ &\quad \text{(solve the modified-data equation for the sum)}
+> \\ &= u + h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
+> \\ &\quad \text{(factor out } h_{ii} \text{)}
 > \end{aligned}
 > \tag{6}$$
 >
-> Squaring both sides of [Equation 6](#eq-press-shortcut-deleted) and summing over $i$ gives [Equation 4](#eq-press-shortcut).
+> Subtract both sides of [Equation 6](#eq-press-shortcut-fitted) from $y_i$:
+>
+> $$\begin{aligned}
+> y_i - \hat{y}_i
+> &= y_i - u - h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
+> \\ &\quad \text{(subtract from } y_i \text{)}
+> \\ \hat{\varepsilon}_i
+> &= y_i - u - h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
+> \\ &\quad \text{(definition of the residual)}
+> \\ &= {\mathopen{}\left(1 - h_{ii}\right)\mathclose{}} {\mathopen{}\left(y_i - u\right)\mathclose{}}
+> \\ &\quad \text{(factor out } y_i - u \text{)}
+> \\ \frac{\hat{\varepsilon}_i}{1 - h_{ii}}
+> &= y_i - u
+> \\ &\quad \text{(divide by } 1 - h_{ii} > 0 \text{)}
+> \end{aligned}
+> \tag{7}$$
+>
+> Squaring both sides of [Equation 7](#eq-press-shortcut-deleted) and summing over $i$ gives [Equation 4](#eq-press-shortcut).
 
 > **NOTE:**
 >
@@ -663,7 +668,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 >
 > *Remark 2* (Two scales for Mallows’s $C_p$). Many books and programs report
 >
-> $$C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{7}$$
+> $$C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{8}$$
 >
 > for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where RSS is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [\[6\]](#ref-mallows1973some). The two versions are related by $C_p^* = n C_p / \hat{\sigma}^2 - n + 2$. Since $n$ and $\hat{\sigma}^2$ are the same for every candidate model, both versions put the models in the same order.
 >
@@ -757,7 +762,7 @@ When there are many candidate predictors, penalized regression methods simultane
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda \stackrel{\text{def}}{=}\arg\max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left\{
 > \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - \lambda \sum_{j=1}^p \mathopen{}\left|\beta_j\right|\mathclose{}
 > \right\}\mathclose{}}
-> \tag{8}$$
+> \tag{9}$$
 >
 > where $\lambda \ge 0$ is a [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter). The intercept, if any, is not penalized.
 
@@ -780,7 +785,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > 0 & \text{if } \mathopen{}\left|z\right|\mathclose{} \le \lambda \\
 > z + \lambda & \text{if } z < -\lambda
 > \end{cases}
-> \tag{9}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -815,7 +820,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > - If $z < -\lambda$, then $z + \lambda < 0$ lies in the region $\beta < 0$, and $f'(z + \lambda) = 0$ there, so the unique minimizer is $\hat{\beta}_\lambda = z + \lambda$.
 > - If $\mathopen{}\left|z\right|\mathclose{} \le \lambda$, then $z - \lambda \le 0$ and $z + \lambda \ge 0$. So $f'(\beta) = \beta - (z - \lambda) > 0$ for every $\beta > 0$, and $f'(\beta) = \beta - (z + \lambda) < 0$ for every $\beta < 0$: $f$ decreases up to $0$ and increases after it, so the unique minimizer is $\hat{\beta}_\lambda = 0$.
 >
-> Together, these three cases give [Equation 9](#eq-lasso-soft-threshold).
+> Together, these three cases give [Equation 10](#eq-lasso-soft-threshold).
 
 > **NOTE:**
 >
@@ -834,7 +839,6 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > Show R code
 >
 > ``` downlit
->
 > library(glmnet)
 > library(ggfortify)
 >
@@ -860,21 +864,24 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 >   theme_bw()
 > ```
 >
-> [![](automated-predictor-selection_files/figure-html/unnamed-chunk-1-1.png)](automated-predictor-selection_files/figure-html/unnamed-chunk-1-1.png "Figure 3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as \lambda increases. Coefficients shrink toward zero as the penalty grows; some reach exactly zero (variables excluded from the model).")
+> [![Line plot of seven LASSO coefficients against the log of the penalty, from -4 to 2. At the smallest penalty, the statins coefficient is about -16.5, the diabetes coefficient about -5, and the smoking coefficient about 2. The BMI, SBP, age, and hormone therapy coefficients all lie between -0.5 and 0.5. Every line moves toward zero as the penalty grows. The hormone therapy line reaches zero first, near -3, then smoking near 0, and diabetes, age, SBP, and BMI between 0.3 and 0.8. The statins line is the last to reach zero, near 2.](automated-predictor-selection_files/figure-html/unnamed-chunk-1-1.png)](automated-predictor-selection_files/figure-html/unnamed-chunk-1-1.png "Figure 3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as \lambda increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.")
 >
-> Figure 3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as $\lambda$ increases. Coefficients shrink toward zero as the penalty grows; some reach exactly zero (variables excluded from the model).
+> Figure 3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as $\lambda$ increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.
+
+[Figure 4](#fig-lasso-cv) shows that the [cross-validation error](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) barely changes from the smallest penalty up to `lambda.min`, and rises at larger penalties.
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
->
+> # the folds are random, so fix them
+> set.seed(204)
 > cv_lasso <- cv.glmnet(x_ldl, y_ldl)
-> plot(cv_lasso)
+> plot(cv_lasso, sign.lambda = 1)
 > ```
 >
-> [![](automated-predictor-selection_files/figure-html/unnamed-chunk-2-1.png)](automated-predictor-selection_files/figure-html/unnamed-chunk-2-1.png "Figure 4: Cross-validated LASSO for LDL: mean squared error vs. \log(\lambda). The left dashed line marks lambda.min (minimum CV error); the right dashed line marks lambda.1se (largest \lambda within 1 SE of the minimum).")
+> [![Plot of cross-validated mean squared error against the log of the penalty, from -4 to 2, with an error bar on each dot. The error stays level near 1355 for log penalties below 0, then climbs to about 1430 at the largest penalty. The error bars reach about 60 above and below each dot. One dashed line stands on the level stretch, below -1, and the other on the climb, a little below 2. Counts along the top fall from 7 predictors at the left to 1 near the right.](automated-predictor-selection_files/figure-html/unnamed-chunk-2-1.png)](automated-predictor-selection_files/figure-html/unnamed-chunk-2-1.png "Figure 4: Cross-validated LASSO for LDL: mean squared error vs. \log(\lambda). The left dashed line marks lambda.min (minimum CV error); the right dashed line marks lambda.1se (largest \lambda within 1 SE of the minimum).")
 >
 > Figure 4: Cross-validated LASSO for LDL: mean squared error vs. $\log(\lambda)$. The left dashed line marks `lambda.min` (minimum CV error); the right dashed line marks `lambda.1se` (largest $\lambda$ within 1 SE of the minimum).
 
@@ -884,16 +891,20 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 >
 > ``` downlit
 >
-> data.frame(
->   lambda.min = as.vector(coef(cv_lasso, s = "lambda.min")),
->   lambda.1se = as.vector(coef(cv_lasso, s = "lambda.1se")),
->   row.names = rownames(coef(cv_lasso))
-> )
+> fit_min <- coef(cv_lasso, s = "lambda.min")
+> fit_sparse <- coef(cv_lasso, s = "lambda.1se")
+>
+> term <- rownames(fit_min)
+> coef_min <- as.vector(fit_min)
+> coef_sparse <- as.vector(fit_sparse)
+> tibble::tibble(term, lambda.min = coef_min, lambda.1se = coef_sparse)
 > ```
 >
 > Table 5: LASSO coefficients at two values of the regularization parameter. `lambda.min` minimizes cross-validation error; `lambda.1se` uses a more conservative (larger) $\lambda$, within one standard error of the minimum, producing a sparser model.
 
-The LASSO identifies `statins` and `HT` as the strongest predictors of LDL cholesterol in the HERS data, consistent with the biological knowledge encoded in the DAG in [the HERS DAG](../chapters/causal-inference.llms.md#fig-hers-dag).
+`statins` is the last [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) that the [LASSO](#def-lasso) drops as the penalty grows ([Figure 3](#fig-lasso-ldl)), and the only one it keeps at `lambda.1se` ([Table 5](#tbl-lasso-coefs)). This result agrees with the arrow from `statins` to `LDL` in [the HERS DAG](../chapters/causal-inference.llms.md#fig-hers-dag).
+
+`HT` is the first predictor that the LASSO drops. `LDL` was measured before treatment started, so hormone therapy cannot have changed it. The [hormone therapy and LDL example](../chapters/causal-inference.llms.md#sec-pred-sel-hers-ldl) uses the year 1 value instead.
 
 # Learning Objectives
 

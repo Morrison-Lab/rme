@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-27: 13:18:55 (UTC)
+Last modified: 2026-12-27: 20:30:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -390,56 +390,84 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 
 #### Why don’t we use linear regression?
 
+[Figure 2](#fig-beetles_2) fits a straight line to the mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). Its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is narrow, but the observed rates follow an S shape around the line. The band shows how precisely the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) place the line, if a line is the right shape. It does not show whether a line is the right shape.
+
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> beetles_long <- beetles |>
->   reframe(
->     .by = everything(),
->     outcome = c(
->       rep(1, times = died),
->       rep(0, times = survived)
->     )
->   ) |>
+> # one row for each beetle: outcome 1 for a death, 0 for a survival
+> deaths <- beetles |>
+>   tidyr::uncount(died, .remove = FALSE) |>
+>   mutate(outcome = 1)
+> survivals <- beetles |>
+>   tidyr::uncount(survived, .remove = FALSE) |>
+>   mutate(outcome = 0)
+> beetles_long <- bind_rows(deaths, survivals) |>
+>   arrange(dose, desc(outcome)) |>
 >   as_tibble()
 >
 > # `dose` is log10 of the dose in mg/L, and the models use it as is;
-> # the plot functions take mg/L and convert:
+> # the figures show the dose itself, in mg/L
+> mg_per_l_grid <- seq(40, 100, by = 0.5)
+> dose_grid <- tibble::tibble(mg_per_l = mg_per_l_grid) |>
+>   mutate(dose = log10(mg_per_l))
+>
 > lm1 <- beetles_long |> lm(formula = outcome ~ dose)
-> f_linear <- function(x) predict(lm1, newdata = data.frame(dose = log10(x)))
+> line_band <- lm1 |>
+>   predict(newdata = dose_grid, interval = "confidence") |>
+>   as_tibble() |>
+>   bind_cols(dose_grid, model = "Straight line")
 >
-> plot2 <-
->   plot1 +
->   geom_function(
->     fun = f_linear,
->     aes(col = "Straight line")
->   ) +
->   labs(colour = "Model", size = "")
+> # the "smooth" geom draws a fitted curve and its band from these columns
+> band_aes <- aes(
+>   x = mg_per_l, y = fit, ymin = lwr, ymax = upr,
+>   colour = model, fill = model
+> )
 >
-> plot2 |> print()
+> # one color per model, the same in every figure
+> model_colours <- c(
+>   "Straight line" = "#D55E00",
+>   "Log-transform dose" = "#0072B2",
+>   "Logistic regression" = "#009E73"
+> )
+> colour_scales <- c("colour", "fill")
+>
+> plot2 <- plot1 +
+>   stat_identity(band_aes, line_band, geom = "smooth", inherit.aes = FALSE) +
+>   scale_colour_manual(values = model_colours, aesthetics = colour_scales) +
+>   labs(colour = "Model", fill = "Model", size = "") +
+>   theme(legend.box = "vertical")
+>
+> study_doses <- c(49, 77)
+> shown_risks <- c(0, 1.1)
+> plot2 + coord_cartesian(xlim = study_doses, ylim = shown_risks)
 > ```
 >
-> [![](logistic-regression_files/figure-html/unnamed-chunk-4-1.png)](logistic-regression_files/figure-html/unnamed-chunk-4-1.png "Figure 2: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
+> [![Percent of beetles that died against dose, for doses of 49 to 77 mg/L, with a rising straight line and a narrow shaded band around it. The eight points follow an S shape around the line: above it at the lowest dose, below it at the third and fourth doses, above it at the fifth to seventh doses, and below it at the highest dose, where the line is above 100%.](logistic-regression_files/figure-html/beetles-straight-line-1.png)](logistic-regression_files/figure-html/beetles-straight-line-1.png "Figure 2: Straight-line model for the mortality of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles], with a pointwise 95% confidence band.")
 >
-> Figure 2: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
+> Figure 2: Straight-line model for the mortality of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles), with a pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 #### Zoom out
+
+In [Figure 3](#fig-beetles_3), the line is below 0% at low doses and above 100% at high doses. At both ends, every value in the [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is impossible for a percentage of beetles.
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> (plot2 + expand_limits(x = c(40, 100))) |> print()
+> plot2
 > ```
 >
-> [![](logistic-regression_files/figure-html/unnamed-chunk-5-1.png)](logistic-regression_files/figure-html/unnamed-chunk-5-1.png "Figure 3: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
+> [![The same straight line and band, drawn for doses of 40 to 100 mg/L. At 40 mg/L the whole band is below 0%, near minus 40%. At 100 mg/L the whole band is above 100%, near 170%.](logistic-regression_files/figure-html/beetles-zoom-out-1.png)](logistic-regression_files/figure-html/beetles-zoom-out-1.png "Figure 3: The straight-line model of beetle mortality in Figure 2, drawn for doses from 40 to 100 mg/L, with its pointwise 95% confidence band.")
 >
-> Figure 3: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
+> Figure 3: The straight-line model of beetle mortality in [Figure 2](#fig-beetles_2), drawn for doses from 40 to 100 mg/L, with its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 #### log transformation of dose?
+
+Taking the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the dose variable hardly changes the fit in [Figure 4](#fig-beetles_4).
 
 > **NOTE:**
 >
@@ -447,19 +475,23 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 >
 > ``` downlit
 > lm2 <- beetles_long |> lm(formula = outcome ~ log(dose))
-> f_linearlog <- function(x) predict(lm2, newdata = data.frame(dose = log10(x)))
+> log_dose_band <- lm2 |>
+>   predict(newdata = dose_grid, interval = "confidence") |>
+>   as_tibble() |>
+>   bind_cols(dose_grid, model = "Log-transform dose")
 >
 > plot3 <- plot2 +
->   expand_limits(x = c(40, 100)) +
->   geom_function(fun = f_linearlog, aes(col = "Log-transform dose"))
-> (plot3 + expand_limits(x = c(40, 100))) |> print()
+>   stat_identity(band_aes, log_dose_band, geom = "smooth", inherit.aes = FALSE)
+> plot3
 > ```
 >
-> [![](logistic-regression_files/figure-html/unnamed-chunk-6-1.png)](logistic-regression_files/figure-html/unnamed-chunk-6-1.png "Figure 4: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
+> [![Two fitted curves with shaded bands for doses of 40 to 100 mg/L. The curve for the log-transformed dose lies almost on top of the straight line, and both bands leave the range from 0% to 100% at both ends.](logistic-regression_files/figure-html/beetles-log-dose-1.png)](logistic-regression_files/figure-html/beetles-log-dose-1.png "Figure 4: Models of beetle mortality [@bliss1935beetles] that are linear in the dose variable and in its logarithm, with pointwise 95% confidence bands.")
 >
-> Figure 4: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
+> Figure 4: Models of beetle mortality [\[9\]](#ref-bliss1935beetles) that are linear in the dose variable and in its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 #### Logistic regression
+
+The [logistic regression](#def-logistic-regression) curve in [Figure 5](#fig-beetles_5) follows the S shape of the observed [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). We compute its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds) and convert its two ends to [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), so the band stays between 0% and 100%.
 
 > **NOTE:**
 >
@@ -468,18 +500,28 @@ $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 > ``` downlit
 > beetles_glm_grouped <- beetles |>
 >   glm(formula = cbind(died, survived) ~ dose, family = "binomial")
-> f <- function(x) {
->   beetles_glm_grouped |>
->     predict(newdata = data.frame(dose = log10(x)), type = "response")
-> }
+> stopifnot(beetles_glm_grouped$converged)
 >
-> plot4 <- plot3 + geom_function(fun = f, aes(col = "Logistic regression"))
-> plot4 |> print()
+> # the interval is computed on the log-odds scale,
+> # and plogis() converts its limits to probabilities
+> logistic_link <- beetles_glm_grouped |>
+>   predict(newdata = dose_grid, type = "link", se.fit = TRUE)
+> logistic_band <- dose_grid |>
+>   mutate(
+>     model = "Logistic regression",
+>     fit = plogis(logistic_link$fit),
+>     lwr = plogis(logistic_link$fit - qnorm(0.975) * logistic_link$se.fit),
+>     upr = plogis(logistic_link$fit + qnorm(0.975) * logistic_link$se.fit)
+>   )
+>
+> plot4 <- plot3 +
+>   stat_identity(band_aes, logistic_band, geom = "smooth", inherit.aes = FALSE)
+> plot4
 > ```
 >
-> [![](logistic-regression_files/figure-html/unnamed-chunk-7-1.png)](logistic-regression_files/figure-html/unnamed-chunk-7-1.png "Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles].")
+> [![The two nearly straight curves of the linear models, and an S-shaped logistic regression curve, each with a shaded band. The logistic curve starts near 0% at 40 mg/L, rises steeply between 50 and 70 mg/L, and levels off near 100%. Its band stays between 0% and 100%, and narrows to almost nothing at both ends.](logistic-regression_files/figure-html/beetles-logistic-1.png)](logistic-regression_files/figure-html/beetles-logistic-1.png "Figure 5: Logistic regression model of beetle mortality [@bliss1935beetles] beside the two linear models from Figure 4, with pointwise 95% confidence bands.")
 >
-> Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles).
+> Figure 5: [Logistic regression model](#def-logistic-regression) of beetle mortality [\[9\]](#ref-bliss1935beetles) beside the two linear models from [Figure 4](#fig-beetles_4), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ### 2.2.4 Three parts to regression models
 
@@ -1043,7 +1085,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> *Proof*. Differentiating the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to the covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using [the derivative of a linear combination](https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom):
+> *Proof*. Differentiating the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to the covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using [the derivative of a linear combination](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-deriv-lincom):
 >
 > $$\begin{aligned}
 > \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} &= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -1520,7 +1562,7 @@ These association-measure results are covered in [Measures of Association for Bi
 > }^{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}}
 > \underbrace{\eta}_{{\eta\mathopen{}\left(Y=1\right)\mathclose{}}}$$
 >
-> Figure 6: Diagram of [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) link and inverse [link functions](../chapters/Intro-to-GLMs.llms.md#sec-why-link)
+> Figure 6: Diagram of [logistic regression](#def-logistic-regression) link and inverse [link functions](../chapters/Intro-to-GLMs.llms.md#sec-why-link)
 
 ## Rare events
 
@@ -1568,27 +1610,27 @@ $$\begin{array}{r|ccccc}
 
 Column labels indicate the numerators of the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative); row labels indicate the denominators (dimensions and details in [tbl](../chapters/logistic-regression.llms.md#tbl-logistic-deriv-matrix)).
 
-**Derivative of expit** ([cor](../chapters/logistic-regression.llms.md#cor-deriv-expit)) $${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}})$$
+**Derivative of expit** ([cor](#cor-deriv-expit)) $${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}})$$
 
 ## Logistic regression model
 
-**Logistic regression** ([def](../chapters/logistic-regression.llms.md#def-logistic-regression)) $$Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i)), \qquad {\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+**Logistic regression** ([def](#def-logistic-regression)) $$Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i)), \qquad {\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
 
 ## Odds ratios in logistic regression
 
-**General OR formula** ([lem](../chapters/logistic-regression.llms.md#lem-logistic-OR)) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$$
+**General OR formula** ([lem](#lem-logistic-OR)) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$$
 
-**Difference in log-odds; OR in terms of** $\Delta\eta$ ([def](../chapters/logistic-regression.llms.md#def-difflogodds), [cor](../chapters/logistic-regression.llms.md#cor-logistic-OR)) $$\Delta\eta\stackrel{\text{def}}{=}\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}),
+**Difference in log-odds; OR in terms of** $\Delta\eta$ ([def](#def-difflogodds), [cor](#cor-logistic-OR)) $$\Delta\eta\stackrel{\text{def}}{=}\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}),
 \qquad \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}$$
 
-$\Delta\eta$ from covariates ([lem](../chapters/logistic-regression.llms.md#lem-diff-logodds)) $$\Delta\eta= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+$\Delta\eta$ from covariates ([lem](#lem-diff-logodds)) $$\Delta\eta= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
 
-**Difference in covariate patterns;** $\Delta\eta$ from $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([def](../chapters/logistic-regression.llms.md#def-diff-covs), [cor](../chapters/logistic-regression.llms.md#cor-diff-logodds)) $$\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}},
+**Difference in covariate patterns;** $\Delta\eta$ from $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([def](#def-diff-covs), [cor](#cor-diff-logodds)) $$\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}},
 \qquad \Delta\eta= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
 
-**OR in terms of** $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([thm](../chapters/logistic-regression.llms.md#thm-logistic-OR)) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$$
+**OR in terms of** $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([thm](#thm-logistic-OR)) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$$
 
-**Log OR equals** $\Delta\eta$ ([cor](../chapters/logistic-regression.llms.md#cor-log-or)) $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta$$
+**Log OR equals** $\Delta\eta$ ([cor](#cor-log-or)) $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta$$
 
 ## Odds ratios in study designs
 
