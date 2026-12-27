@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-27: 15:36:52 (UTC)
+Last modified: 2026-12-27: 17:58:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -540,41 +540,46 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 >
 > *Proof*. Choose an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, and let $u \stackrel{\text{def}}{=}{\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}$ be its [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) from the fit without it.
 >
-> First, replace $y_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are. The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$: that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $n - 1$ observations, and it makes the added term for observation $i$, ${\mathopen{}\left(u - u\right)\mathclose{}}^{2}$, equal to zero. So the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) for observation $i$ in the modified data is $u$.
+> First, replace $y_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are. The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$: that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $n- 1$ observations, and it makes the added term for observation $i$, ${\mathopen{}\left(u - u\right)\mathclose{}}^{2}$, equal to zero. So the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) for observation $i$ in the modified data is $u$.
 >
-> Next, a least squares fitted value is a sum of the outcomes, each multiplied by $h_{ij}$ from [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of the [hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix). These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+> Next, a least squares fitted value is a sum of the outcomes, each multiplied by $h_{ij}$ from [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of the [hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix). These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In the modified data, outcome $i$ is $u$ and so is its fitted value:
 >
-> $$\begin{aligned}
-> u
-> &= \sum_{j \neq i} h_{ij} y_j + h_{ii} u
-> \\ &\quad \text{(fitted value in the modified data)}
-> \\ &= \sum_{j=1}^n h_{ij} y_j - h_{ii} y_i + h_{ii} u
-> \\ &\quad \text{(add and subtract } h_{ii} y_i \text{)}
-> \\ &= \hat{y}_i - h_{ii} y_i + h_{ii} u
-> \\ &\quad \text{(fitted value in the original data)}
-> \\ &= \hat{y}_i - h_{ii} \mathopen{}\left(y_i - u\right)\mathclose{}
-> \\ &\quad \text{(factor out } -h_{ii} \text{)}
-> \end{aligned}
+> $$u = \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} u
 > \tag{5}$$
 >
-> Subtract both sides of [Equation 5](#eq-press-shortcut-fitted) from $y_i$:
+> In the original data, the fitted value is:
 >
 > $$\begin{aligned}
-> y_i - u
-> &= y_i - \hat{y}_i + h_{ii} \mathopen{}\left(y_i - u\right)\mathclose{}
-> \\ &\quad \text{(subtract from } y_i \text{)}
-> \\ &= \hat{\varepsilon}_i + h_{ii} \mathopen{}\left(y_i - u\right)\mathclose{}
-> \\ &\quad \text{(definition of the residual)}
-> \\ \mathopen{}\left(1 - h_{ii}\right)\mathclose{} \mathopen{}\left(y_i - u\right)\mathclose{}
-> &= \hat{\varepsilon}_i
-> \\ &\quad \text{(subtract } h_{ii} \mathopen{}\left(y_i - u\right)\mathclose{} \text{ from both sides)}
-> \\ y_i - u
-> &= \frac{\hat{\varepsilon}_i}{1 - h_{ii}}
-> \\ &\quad \text{(divide by } 1 - h_{ii} > 0 \text{)}
+> \hat{y}_i
+> &= \sum_{j=1}^{n} h_{ij} y_j
+> \\ &\quad \text{(row } i \text{ of the hat matrix)}
+> \\ &= \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} y_i
+> \\ &\quad \text{(separate the term with } j = i \text{)}
+> \\ &= u - h_{ii} u + h_{ii} y_i
+> \\ &\quad \text{(solve the modified-data equation for the sum)}
+> \\ &= u + h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
+> \\ &\quad \text{(factor out } h_{ii} \text{)}
 > \end{aligned}
 > \tag{6}$$
 >
-> Squaring both sides of [Equation 6](#eq-press-shortcut-deleted) and summing over $i$ gives [Equation 4](#eq-press-shortcut).
+> Subtract both sides of [Equation 6](#eq-press-shortcut-fitted) from $y_i$:
+>
+> $$\begin{aligned}
+> y_i - \hat{y}_i
+> &= y_i - u - h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
+> \\ &\quad \text{(subtract from } y_i \text{)}
+> \\ \hat{\varepsilon}_i
+> &= y_i - u - h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
+> \\ &\quad \text{(definition of the residual)}
+> \\ &= {\mathopen{}\left(1 - h_{ii}\right)\mathclose{}} {\mathopen{}\left(y_i - u\right)\mathclose{}}
+> \\ &\quad \text{(factor out } y_i - u \text{)}
+> \\ \frac{\hat{\varepsilon}_i}{1 - h_{ii}}
+> &= y_i - u
+> \\ &\quad \text{(divide by } 1 - h_{ii} > 0 \text{)}
+> \end{aligned}
+> \tag{7}$$
+>
+> Squaring both sides of [Equation 7](#eq-press-shortcut-deleted) and summing over $i$ gives [Equation 4](#eq-press-shortcut).
 
 > **NOTE:**
 >
@@ -663,7 +668,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 >
 > *Remark 2* (Two scales for Mallows’s $C_p$). Many books and programs report
 >
-> $$C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{7}$$
+> $$C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{8}$$
 >
 > for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where RSS is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [\[6\]](#ref-mallows1973some). The two versions are related by $C_p^* = n C_p / \hat{\sigma}^2 - n + 2$. Since $n$ and $\hat{\sigma}^2$ are the same for every candidate model, both versions put the models in the same order.
 >
@@ -757,7 +762,7 @@ When there are many candidate predictors, penalized regression methods simultane
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda \stackrel{\text{def}}{=}\arg\max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left\{
 > \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - \lambda \sum_{j=1}^p \mathopen{}\left|\beta_j\right|\mathclose{}
 > \right\}\mathclose{}}
-> \tag{8}$$
+> \tag{9}$$
 >
 > where $\lambda \ge 0$ is a [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter). The intercept, if any, is not penalized.
 
@@ -780,7 +785,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > 0 & \text{if } \mathopen{}\left|z\right|\mathclose{} \le \lambda \\
 > z + \lambda & \text{if } z < -\lambda
 > \end{cases}
-> \tag{9}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -815,7 +820,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > - If $z < -\lambda$, then $z + \lambda < 0$ lies in the region $\beta < 0$, and $f'(z + \lambda) = 0$ there, so the unique minimizer is $\hat{\beta}_\lambda = z + \lambda$.
 > - If $\mathopen{}\left|z\right|\mathclose{} \le \lambda$, then $z - \lambda \le 0$ and $z + \lambda \ge 0$. So $f'(\beta) = \beta - (z - \lambda) > 0$ for every $\beta > 0$, and $f'(\beta) = \beta - (z + \lambda) < 0$ for every $\beta < 0$: $f$ decreases up to $0$ and increases after it, so the unique minimizer is $\hat{\beta}_\lambda = 0$.
 >
-> Together, these three cases give [Equation 9](#eq-lasso-soft-threshold).
+> Together, these three cases give [Equation 10](#eq-lasso-soft-threshold).
 
 > **NOTE:**
 >

@@ -16,7 +16,7 @@ When a hazard ratio describes what a treatment does
 
 Published
 
-Last modified: 2026-12-27: 15:36:52 (UTC)
+Last modified: 2026-12-27: 17:58:11 (UTC)
 
 ------------------------------------------------------------------------
 
