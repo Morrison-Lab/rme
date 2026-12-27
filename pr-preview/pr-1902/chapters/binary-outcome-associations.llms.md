@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-27: 18:17:46 (UTC)
+Last modified: 2026-12-27: 21:48:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -711,39 +711,32 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 
 > **NOTE:**
 >
-> *Solution 11*.
->
-> [Figure 1](#fig-odds-probs) graphs the odds function.
->
-> Show R code
->
-> ``` downlit
-> odds <- function(pi) pi / (1 - pi)
-> library(ggplot2)
-> ggplot() +
->   geom_function(
->     fun = odds,
->     arrow = arrow(ends = "last"),
->     mapping = aes(col = "odds function")
->   ) +
->   xlim(0, .99) +
->   xlab("Probability") +
->   ylab("Odds") +
->   geom_abline(aes(
->     intercept = 0,
->     slope = 1,
->     col = "y=x"
->   )) +
->   theme_bw() +
->   labs(colour = "") +
->   theme(legend.position = "bottom")
-> ```
+> *Solution 11*. [Figure 1](#fig-odds-probs) graphs the [odds function](#def-odds-fn).
 >
 > > **NOTE:**
 > >
-> > [![](binary-outcome-associations_files/figure-html/fig-odds-probs-1.png)](binary-outcome-associations_files/figure-html/fig-odds-probs-1.png "Figure 1: Odds versus probability")
+> > Show R code
 > >
-> > Figure 1: Odds versus probability
+> > ``` downlit
+> > library(ggplot2)
+> > odds <- function(pi) pi / (1 - pi)
+> > last_end <- arrow(ends = "last")
+> > ggplot() +
+> >   geom_function(
+> >     fun = odds,
+> >     arrow = last_end,
+> >     mapping = aes(col = "odds function")
+> >   ) +
+> >   xlim(0, .99) +
+> >   geom_abline(aes(intercept = 0, slope = 1, col = "y=x")) +
+> >   labs(x = "Probability", y = "Odds", colour = "") +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![The odds function stays close to the line y = x for small probabilities and then curves away from it. It is 1 at probability 0.5, 3 at 0.75, and 99 at 0.99, where an arrow shows that it keeps rising.](binary-outcome-associations_files/figure-html/unnamed-chunk-4-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-4-1.png "Figure 1: The odds function {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}, with the line where the odds would equal the probability. The two are close when \pi is small.")
+> >
+> > Figure 1: The [odds function](#def-odds-fn) ${\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}$, with the line where the [odds](#def-odds) would equal the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). The two are close when $\pi$ is small.
 
 > **NOTE:**
 >
@@ -1111,7 +1104,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 >   geom_abline(aes(intercept = 0, slope = 1, col = "x=y"))
 > ```
 >
-> [![The inverse-odds function for odds from 0 to 5, with the line y = x for comparison. The curve starts at 0, passes through 0.5 at odds of 1, and flattens out below 1. It lies under the line y = x everywhere after 0.](binary-outcome-associations_files/figure-html/unnamed-chunk-4-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-4-1.png "Figure 2: The inverse odds function, {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}")
+> [![The inverse-odds function for odds from 0 to 5, with the line y = x for comparison. The curve starts at 0, passes through 0.5 at odds of 1, and flattens out below 1. It lies under the line y = x everywhere after 0.](binary-outcome-associations_files/figure-html/unnamed-chunk-5-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-5-1.png "Figure 2: The inverse odds function, {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}")
 >
 > Figure 2: The inverse odds function, ${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}$
 
@@ -1922,9 +1915,9 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > print(logit_plot)
 > ```
 >
-> [![](binary-outcome-associations_files/figure-html/unnamed-chunk-8-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-8-1.png "Figure 4: The logit function")
+> [![The logit function rises from left to right as p goes from 0 to 1. It crosses 0 at p = 0.5. It is steep near both ends, where arrows show that it goes to minus infinity at 0 and to infinity at 1.](binary-outcome-associations_files/figure-html/unnamed-chunk-9-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-9-1.png "Figure 4: The logit function {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}. It is 0 at \pi= 0.5. It takes every value from -\infty to \infty.")
 >
-> Figure 4: The [logit function](#def-logit-fn)
+> Figure 4: The [logit function](#def-logit-fn) ${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}$. It is 0 at $\pi= 0.5$. It takes every value from $-\infty$ to $\infty$.
 
 ### 1.4.2 The expit function
 
@@ -2046,34 +2039,33 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > && \text{(divide: } 3/4 = 0.75\text{)}
 > \end{aligned}$$
 
-[Figure 5](#fig-expit-plot) graphs the expit function.
+[Figure 5](#fig-expit-plot) graphs the [expit function](#def-expit).
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
+> library(ggplot2)
 > expit <- function(eta) {
 >   exp(eta) / (1 + exp(eta))
 > }
-> library(ggplot2)
+> both_ends <- arrow(ends = "both")
+> y_title <- expression("Probability, " * expit(eta))
+> x_title <- expression("Log-odds, " * eta)
 > expit_plot <-
 >   ggplot() +
->   geom_function(
->     fun = expit,
->     arrow = arrow(ends = "both")
->   ) +
+>   geom_function(fun = expit, arrow = both_ends) +
 >   xlim(-8, 8) +
 >   ylim(0, 1) +
->   ylab(expression("Probability, " * expit(eta))) +
->   xlab(expression("Log-odds, " * eta)) +
+>   labs(x = x_title, y = y_title) +
 >   theme_bw()
 > print(expit_plot)
 > ```
 >
-> [![](binary-outcome-associations_files/figure-html/unnamed-chunk-9-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-9-1.png "Figure 5: The expit function")
+> [![The expit function rises in an S shape from near 0 at log-odds -8 to near 1 at log-odds 8. It crosses probability 0.5 at log-odds 0, where it is steepest. Arrows at both ends show that the curve continues.](binary-outcome-associations_files/figure-html/unnamed-chunk-10-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-10-1.png "Figure 5: The expit function {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}. It is 0.5 at \eta= 0 and stays between 0 and 1.")
 >
-> Figure 5: The expit function
+> Figure 5: The [expit function](#def-expit) ${\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}$. It is 0.5 at $\eta= 0$ and stays between 0 and 1.
 
 > **NOTE:**
 >
