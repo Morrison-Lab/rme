@@ -1,45 +1,52 @@
 :::{#thm-press-shortcut}
 #### PRESS shortcut: each left-out error is the residual divided by one minus the leverage
 
-For a linear model whose [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) has [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
-[fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols),
+For a linear model whose [design matrix](@sds:def-design-matrix) has [linearly independent](@lads:def-linearly-independent) [columns](@lads:def-matrix-column),
+[fitted](@sds:def-fitted-model) by [ordinary least squares](@sds:def-ols),
 with [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\resid_i$
-and [leverages](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $\leverage{ii} < 1$,
+and [leverages](@sds:def-leverage) $\leverage{ii} < 1$,
 each left-out error is the residual divided by one minus the leverage,
-and [PRESS](#def-press) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
+and [PRESS](#def-press) is the [sum](@mds:def-summation) of their [squares](@mds:def-square):
 
 $$\text{PRESS} = \sumin \sqf{\frac{\resid_i}{1 - \leverage{ii}}}.$$ {#eq-press-shortcut}
 
-The right side of @eq-press-shortcut needs only the fit to all $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+The right side of @eq-press-shortcut needs only the fit to all $\nobs$ [observations](@sds:def-observation)
 [@james2021islr2e, section 5.1.2].
 
 :::
 
 ::: proof
-Choose an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$,
+Choose an [observation](@sds:def-observation) $i$,
 and let $u \eqdef \fittedwo{i}{\vx_i}$ be its [prediction](Linear-models-overview.qmd#def-predicted-value) from the fit without it.
 
-First, replace $\outvar_i$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are.
-The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$:
-that fit minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) over the other $\nobs - 1$ observations,
+First, replace $\outvar_i$ by $u$ and leave the other [outcomes](@pds:def-outcome) as they are.
+The [least squares](@sds:def-ols) fit to these modified [data](@sds:def-data-set) is the fit without observation $i$:
+that fit minimizes the [sum](@mds:def-summation) of [squares](@mds:def-square) over the other $\nobs - 1$ observations,
 and it makes the added term for observation $i$, $\sqf{u - u}$, equal to zero.
 So the [fitted value](Linear-models-overview.qmd#def-fitted-value) for observation $i$ in the modified data is $u$.
 
 Next, a least squares fitted value is a sum of the outcomes,
-each multiplied by $\leverage{ij}$ from [row $i$ of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the [hat matrix](linear-model-diagnostics.qmd#def-hat-matrix).
-These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+each multiplied by $\leverage{ij}$ from [row $i$ of](@lads:def-matrix-row) the [hat matrix](linear-model-diagnostics.qmd#def-hat-matrix).
+These multipliers depend only on the [covariates](@sds:def-covariate), so they are the same for both [data sets](@sds:def-data-set).
+In the modified data, outcome $i$ is $u$ and so is its fitted value:
+
+$$
+u = \sum_{j=1,\, j \ne i}^{\nobs} \leverage{ij} \outvar_j + \leverage{ii} u
+$$ {#eq-press-shortcut-modified}
+
+In the original data, the fitted value is:
 
 $$
 \ba
-u
-&= \sum_{j=1,\, j \ne i}^{\nobs} \leverage{ij} \outvar_j + \leverage{ii} u
-\\ &\quad \text{(fitted value in the modified data)}
-\\ &= \sumto{j}{\nobs} \leverage{ij} \outvar_j - \leverage{ii} \outvar_i + \leverage{ii} u
-\\ &\quad \text{(add and subtract } \leverage{ii} \outvar_i \text{)}
-\\ &= \ey_i - \leverage{ii} \outvar_i + \leverage{ii} u
-\\ &\quad \text{(fitted value in the original data)}
-\\ &= \ey_i - \leverage{ii} \paren{\outvar_i - u}
-\\ &\quad \text{(factor out } -\leverage{ii} \text{)}
+\ey_i
+&= \sumto{j}{\nobs} \leverage{ij} \outvar_j
+\\ &\quad \text{(row } i \text{ of the hat matrix)}
+\\ &= \sum_{j=1,\, j \ne i}^{\nobs} \leverage{ij} \outvar_j + \leverage{ii} \outvar_i
+\\ &\quad \text{(separate the term with } j = i \text{)}
+\\ &= u - \leverage{ii} u + \leverage{ii} \outvar_i
+\\ &\quad \text{(solve the modified-data equation for the sum)}
+\\ &= u + \leverage{ii} \devof{\outvar_i}{u}
+\\ &\quad \text{(factor out } \leverage{ii} \text{)}
 \ea
 $$ {#eq-press-shortcut-fitted}
 
@@ -47,16 +54,16 @@ Subtract both sides of @eq-press-shortcut-fitted from $\outvar_i$:
 
 $$
 \ba
-\outvar_i - u
-&= \outvar_i - \ey_i + \leverage{ii} \paren{\outvar_i - u}
+\outvar_i - \ey_i
+&= \outvar_i - u - \leverage{ii} \devof{\outvar_i}{u}
 \\ &\quad \text{(subtract from } \outvar_i \text{)}
-\\ &= \resid_i + \leverage{ii} \paren{\outvar_i - u}
+\\ \resid_i
+&= \outvar_i - u - \leverage{ii} \devof{\outvar_i}{u}
 \\ &\quad \text{(definition of the residual)}
-\\ \paren{1 - \leverage{ii}} \paren{\outvar_i - u}
-&= \resid_i
-\\ &\quad \text{(subtract } \leverage{ii} \paren{\outvar_i - u} \text{ from both sides)}
-\\ \outvar_i - u
-&= \frac{\resid_i}{1 - \leverage{ii}}
+\\ &= \devof{1}{\leverage{ii}} \devof{\outvar_i}{u}
+\\ &\quad \text{(factor out } \outvar_i - u \text{)}
+\\ \frac{\resid_i}{1 - \leverage{ii}}
+&= \outvar_i - u
 \\ &\quad \text{(divide by } 1 - \leverage{ii} > 0 \text{)}
 \ea
 $$ {#eq-press-shortcut-deleted}
