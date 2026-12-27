@@ -48,7 +48,17 @@ The [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapt
 
 # Time-to-event outcomes {.smaller}
 
-**Survival analysis** is a framework for modeling *time-to-event* outcomes. It is used in:
+<!-- No slidebreak here: the heading shares its slide with the def-time-to-event div. -->
+{{< include _subfiles/intro-to-survival-analysis/_def-time-to-event.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-time-to-event.qmd >}}
+
+{{< slidebreak >}}
+
+Survival analysis is a framework for modeling [time-to-event variables](#def-time-to-event). <!-- check-term-links: allow: names the field, not the survival function -->
+It is used in:
 
 -   clinical trials, where the event is often death or
 recurrence of disease.
