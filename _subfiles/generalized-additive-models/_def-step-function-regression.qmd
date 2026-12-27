@@ -5,7 +5,7 @@
 A **step-function regression** model
 is a [linear regression model](@sds:def-linear-regression)
 whose [covariates](#def-predictors) are the [bin indicators](#def-bin-indicator) of one [predictor](#def-predictors),
-except the indicator of one bin,
+except the [indicator](@sds:def-indicator-variable) of one [bin](@sds:def-bin),
 which is the [reference category](@sds:def-reference-level)
 [@james2021islr2e, p. 293].
 With bin 1 as the reference category, the model is:

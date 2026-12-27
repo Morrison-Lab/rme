@@ -3,11 +3,11 @@
 
 The [cutpoints](#def-cutpoint) 25 and 30 of @exm-cutpoint produce three [bins](@sds:def-bin) of BMI,
 so there are three [bin indicators](#def-bin-indicator).
-@fig-bin-indicator graphs each one as a [function](@mcs:def-function) of BMI.
+@fig-bin-indicator [graphs](@mcs:def-graph) each one as a [function](@mcs:def-function) of BMI.
 At a BMI of 27,
 the second indicator is 1 and the other two are 0.
 The vertical axis has breaks only at 0 and 1,
-because an indicator takes no other value.
+because an [indicator](@sds:def-indicator-variable) takes no other value.
 
 :::{#fig-bin-indicator}
 
@@ -36,6 +36,6 @@ ggplot(bmi_segments) +
   labs(x = "BMI (kg/m²)", y = "Bin indicator")
 ```
 
-The three bin indicators for the BMI cutpoints 25 and 30
+The three [bin indicators](#def-bin-indicator) for the BMI [cutpoints](#def-cutpoint) 25 and 30
 :::
 ::::
