@@ -1,0 +1,9 @@
+:::{#fig-beetles2}
+
+{{< include _subfiles/logistic-regression/_code-beetles-zoom-out.qmd >}}
+
+The straight-line model of beetle mortality [@bliss1935beetles] in @fig-beetles-plot1,
+drawn for doses from 40 to 100 mg/L,
+with its pointwise 95% [confidence band](@sds:def-confidence-interval).
+
+:::

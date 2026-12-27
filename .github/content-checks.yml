@@ -9,6 +9,10 @@ defaults:
   paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**'
 checks:
   check-citation-authors: false
+  # Citations here print as numbers, so locator text that is not in braces can
+  # land after the closing bracket (gha#2686).
+  check-citation-locators:
+    whole-locator: true
   check-definite-antecedents: false
   check-div-ids: false
   check-double-transposes: false

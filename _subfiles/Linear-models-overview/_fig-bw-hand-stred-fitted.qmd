@@ -1,0 +1,22 @@
+::: {#fig-bw-hand-stred-fitted}
+
+```{r}
+#| label: bw-hand-stred-fitted-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of standardized residuals against fitted values, with a line at 0. The points for girls and boys lie between -1.5 and 1.9 on both sides of the line, with no clear trend."
+bw |>
+  ggplot(
+    aes(x = predlm2, y = std_resid, col = sex, shape = sex)
+  ) +
+  geom_point() +
+  theme_classic() +
+  geom_hline(yintercept = 0) +
+  labs(
+    x = "Fitted value (grams)",
+    y = "Standardized residual"
+  )
+```
+
+[Standardized residuals](#def-stred) versus [fitted values](#def-fitted-value) for the [interaction](#def-interaction) model of the `birthweight` [data](@sds:def-data-set)
+
+:::

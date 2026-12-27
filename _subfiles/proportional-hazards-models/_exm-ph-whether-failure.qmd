@@ -1,0 +1,13 @@
+:::{#exm-ph-whether-failure}
+#### One-failure probability in the three-subject risk set
+
+Continue the running scenario of @exm-ph-single-subj-fail,
+with $\blue{\haz_0(4)\,\Delta t} = 0.05$ and risk-set score total
+$\red{S_i} = 6$ (@exm-ph-risk-set-score).
+By @eq-ph-one-failure, the probability that *some* one subject fails at $t_i = 4$ is
+
+$$
+\Pr\sb{1 \text{ failure at } 4 \mid R(4)}
+\approx \blue{0.05} \times \red{6} = 0.30 .
+$$
+:::

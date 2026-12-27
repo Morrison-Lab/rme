@@ -1,0 +1,14 @@
+::: {#fig-plos-multifit}
+
+```{r}
+#| label: plos-multifit-plot
+#| code-fold: true
+#| fig-alt: "Title lengths and four fits extended from 30 to 60 authors. At 60 authors, the cubic curve is above 700 characters, the quadratic curve is below 0, and the linear and logarithmic fits are near 230 and 160."
+fig_all <- fig5 +
+  xlim(1, 60)
+fig_all
+```
+
+Linear, [quadratic](@mds:def-quadratic-polynomial), [cubic](@mds:def-cubic-polynomial), and [logarithmic](@mds:def-natural-log) models for title length in the *PLOS Medicine* [data](@sds:def-data-set), extended to 60 authors
+
+:::

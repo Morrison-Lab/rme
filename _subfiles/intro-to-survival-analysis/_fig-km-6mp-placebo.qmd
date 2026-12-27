@@ -1,0 +1,13 @@
+::: {#fig-km-6mp-placebo}
+
+```{r}
+#| label: km-6mp-placebo-autoplot
+#| code-fold: true
+#| fig-alt: "Two decreasing step curves with shaded bands, for survival against time from 1 to 35. The placebo curve falls from 90% at time 1 to 0% at time 23. The 6-MP curve is higher at every time, falls from 86% at time 6 to 45% at time 23, and stays there. The two bands overlap in part until about time 11 and are apart after that."
+km_model2 |> autoplot()
+```
+
+[Kaplan-Meier curves](#def-KM-estimator) for the 6-MP and placebo patients, with 95% [confidence bands](@sds:def-confidence-interval).
+Plus signs mark [censored](#def-right-censor) patients.
+
+:::

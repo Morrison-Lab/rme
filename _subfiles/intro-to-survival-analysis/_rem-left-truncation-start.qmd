@@ -1,0 +1,12 @@
+:::{#rem-left-truncation-start}
+#### The estimate starts at the first entry time
+
+Let $v_0$ be the first entry time.
+Nobody is [under observation](#def-delayed-entry-risk-set) before $v_0$,
+so the [data set](@sds:def-data-set) says nothing about [survival](#def-surv-fn) up to $v_0$.
+If the truncation is [independent](#def-independent-truncation),
+the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry is an [estimate](@sds:def-estimate) of $\condPr{T > t}{T > v_0}$,
+the chance of surviving past $t$ among people who survive past $v_0$.
+The first [risk sets](#def-risk-set) can also be small,
+so that one early [event](@pds:def-event) changes the whole curve by a large amount.
+:::
