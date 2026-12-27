@@ -1,0 +1,15 @@
+::: {#fig-gam-check}
+
+```{r}
+#| code-fold: true
+#| results: hide
+#| fig-height: 6
+#| fig-alt: "Four diagnostic plots. In the QQ plot of the deviance residuals, the points are close to the reference line except near its middle. The residuals against the linear predictor form two separate curves, one for each value of the outcome. The histogram of the residuals has a tall group of bars below 0 and a short group near 2. The plot of the outcome against the fitted values has two rows, at 0 and 1."
+gam.check(m)
+```
+
+Diagnostic plots from `gam.check()` for the [logistic](#def-logistic-regression) GAM `m`.
+The [outcome](#def-outcome) is binary,
+so its [residuals](#def-resid-fitted) form two groups.
+
+:::

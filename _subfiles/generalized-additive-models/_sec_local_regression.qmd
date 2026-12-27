@@ -62,17 +62,9 @@ title-only slide. -->
 
 ## Local regression in R
 
-```{r}
-m_loess <- loess(chol ~ age, data = wcgs, span = 0.5)
-grid <- data.frame(age = seq(min(wcgs$age), max(wcgs$age), length.out = 200))
-grid$fit <- predict(m_loess, newdata = grid)
+@fig-loess-cholesterol-age adds a LOESS curve to a [scatter plot](@sds:def-scatterplot) of the WCGS [data](@sds:def-data-set).
 
-# Inside ggplot2, geom_smooth() with method = "loess"
-# is the standard scatterplot smoother:
-ggplot(wcgs, aes(x = age, y = chol)) +
-  geom_point(alpha = 0.2) +
-  geom_smooth(method = "loess", span = 0.5)
-```
+{{< include _subfiles/generalized-additive-models/_fig-loess-cholesterol-age.qmd >}}
 
 For most modeling work in this chapter we'll prefer the smoothing-spline approach via `mgcv::s()`, which produces a global fit with full inferential machinery.
 LOESS is best thought of as a **diagnostic smoother** --- an unobtrusive way to overlay the local mean of a scatterplot to check whether a parametric fit is missing nonlinearity.
