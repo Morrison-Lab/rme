@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 9:02:41 (UTC)
+Last modified: 2026-12-27: 9:48:57 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1303,6 +1303,8 @@ Let’s use this to examine the `score` and `wtime` variables in the `hodg2` [da
 
 #### Karnofsky score
 
+[Figure 14](#fig-martingale-score) plots the [martingale residuals](#def-martingale-residual) of the model without the Karnofsky score against that score:
+
 > **NOTE:**
 >
 > Show R code
@@ -1334,6 +1336,8 @@ The loess curve in [Figure 14](#fig-martingale-score) is almost straight. Some 
 
 #### Waiting time
 
+[Figure 15](#fig-martingale-wtime) does the same for waiting time:
+
 > **NOTE:**
 >
 > Show R code
@@ -1344,6 +1348,7 @@ The loess curve in [Figure 14](#fig-martingale-score) is almost straight. Some 
 >   update(. ~ . - wtime) |>
 >   residuals(type = "martingale")
 >
+> # `plot_martingale()` is defined in _fig-martingale-score.qmd
 > plot_martingale(hodg2, wtime, "Waiting time (months)")
 > ```
 >
@@ -1573,6 +1578,7 @@ In [Figure 17](#fig-martingale-lp), the largest three [martingale residuals](#d
 > Show R code
 >
 > ``` downlit
+> # `plot_resid_lp()` is defined in _fig-martingale-lp.qmd
 > plot_resid_lp(hodg_preds, hodg_dev, "Deviance residual")
 > ```
 >
@@ -1872,6 +1878,7 @@ The smallest [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbet
 > Show R code
 >
 > ``` downlit
+> # `plot_dfbeta()` is defined in _fig-dfbeta-gtype.qmd
 > plot_dfbeta(hodg_dfb[, 2], "disease type")
 > ```
 >
@@ -1888,6 +1895,7 @@ The smallest two values in [Figure 21](#fig-dfbeta-dtype) are [observations](ht
 > Show R code
 >
 > ``` downlit
+> # `plot_dfbeta()` is defined in _fig-dfbeta-gtype.qmd
 > plot_dfbeta(hodg_dfb[, 3], "Karnofsky score")
 > ```
 >
@@ -1904,6 +1912,7 @@ The two highest values in [Figure 22](#fig-dfbeta-score) are [observations](htt
 > Show R code
 >
 > ``` downlit
+> # `plot_dfbeta()` is defined in _fig-dfbeta-gtype.qmd
 > plot_dfbeta(hodg_dfb[, 4], "waiting time > 80 months")
 > ```
 >
@@ -1920,6 +1929,7 @@ The two large values of dfbeta for dichotomized waiting time are observations 15
 > Show R code
 >
 > ``` downlit
+> # `plot_dfbeta()` is defined in _fig-dfbeta-gtype.qmd
 > plot_dfbeta(hodg_dfb[, 5], "dtype:gtype")
 > ```
 >
@@ -2166,6 +2176,7 @@ hodg3_lp  <- predict(hodg_cox3)
 > Show R code
 >
 > ``` downlit
+> # `plot_resid_lp()` is defined in _fig-martingale-lp.qmd
 > plot_resid_lp(hodg3_lp, hodg3_dev, "Deviance residual")
 > ```
 >
@@ -3085,6 +3096,7 @@ drop1(bmt_coxph_TF, test = "Chisq")
 >   update(. ~ . - `donor age`) |>
 >   residuals(type = "martingale")
 >
+> # `plot_martingale()` is defined in _fig-martingale-score.qmd
 > plot_martingale(bmt1, `donor age`, "Donor age (years)")
 > ```
 >
