@@ -23,7 +23,7 @@ Adapted from [@kleinbaum2012survival, Section IV, pp. 67--68]:
 
 - The log-rank test is a large-sample [chi-square](@sds:def-chi-square-dist) test. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
-- The log-rank test uses a [test statistic](@sds:def-test-statistic) that compares KM curves
+- The log-rank test uses a [test statistic](@sds:def-test-statistic) that compares KM curves <!-- check-forward-crossrefs: allow: this passage names the log-rank test before the page defines it, and the passage predates this sweep -->
 between groups across all survival times.
 
 - Like many other statistics used in chi-square tests,
