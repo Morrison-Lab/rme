@@ -1,32 +1,9 @@
 :::{#fig-beetles_2}
 
-```{r}
-beetles_long <- beetles |>
-  reframe(
-    .by = everything(),
-    outcome = c(
-      rep(1, times = died),
-      rep(0, times = survived)
-    )
-  ) |>
-  as_tibble()
+{{< include _subfiles/logistic-regression/_code-beetles-straight-line.qmd >}}
 
-# `dose` is log10 of the dose in mg/L, and the models use it as is;
-# the plot functions take mg/L and convert:
-lm1 <- beetles_long |> lm(formula = outcome ~ dose)
-f_linear <- function(x) predict(lm1, newdata = data.frame(dose = log10(x)))
-
-plot2 <-
-  plot1 +
-  geom_function(
-    fun = f_linear,
-    aes(col = "Straight line")
-  ) +
-  labs(colour = "Model", size = "")
-
-plot2 |> print()
-```
-
-Mortality rates of adult flour beetles after five hours' exposure to gaseous carbon disulphide [@bliss1935beetles]
+Straight-line model for the mortality of adult flour beetles
+after five hours' [exposure](@pds:def-exposure) to gaseous carbon disulphide [@bliss1935beetles],
+with a pointwise 95% [confidence band](@sds:def-confidence-interval).
 
 :::

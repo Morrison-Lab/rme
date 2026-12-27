@@ -1,27 +1,36 @@
 ::::{#exm-penalized-least-squares}
 #### Penalizing the slope of a three-point fit
 
-Take $n = 3$ observations with $x = (-1, 0, 1)$ and $y = (1, 0, 2)$,
-the basis $b_0(x) = 1$, $b_1(x) = x$,
-and a penalty on the slope only, $\mat{P} = \sbmat{0 & 0 \\ 0 & 1}$.
-The pieces of @thm-penalized-least-squares are
+<!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
+
+Suppose that a [data set](@sds:def-data-set) has three [observations](@sds:def-observation):
+
+- $\predvar_1 = -1$ and $\outvar_1 = 1$
+- $\predvar_2 = 0$ and $\outvar_2 = 0$
+- $\predvar_3 = 1$ and $\outvar_3 = 2$
+
+Use the [basis expansion](#def-basis-expansion) with $b_0(\predvar) = 1$ and $b_1(\predvar) = \predvar$.
+The penalty [matrix](@lads:def-matrix) $\mat{P} = \sbmat{0 & 0 \\ 0 & 1}$ penalizes only the [slope](@mds:def-slope).
+
+The solution in @thm-penalized-least-squares uses two products:
 
 $$
 \ba
 \tp{\mat{B}}\mat{B}
-&= \sbmat{n & \sum x_i \\ \sum x_i & \sum x_i^2}
-&& \text{(columns } 1 \text{ and } x\text{)}
+&= \sbmat{\nobs & \sumin \predvari \\ \sumin \predvari & \sumin \predvari^2}
+&& \text{(multiply rows by columns)}
 \\ &= \sbmat{3 & 0 \\ 0 & 2}
-&& \text{(} \textstyle\sum x_i = 0,\ \sum x_i^2 = 2\text{)}
+&& \text{(} -1 + 0 + 1 = 0,\ 1 + 0 + 1 = 2\text{)}
 \\ \tp{\mat{B}}\vy
-&= \sbmat{\sum y_i \\ \sum x_i y_i}
-&& \text{(columns } 1 \text{ and } x\text{)}
+&= \sbmat{\sumin \outvari \\ \sumin \predvari \outvari}
+&& \text{(multiply rows by columns)}
 \\ &= \sbmat{3 \\ 1}
 && \text{(} 1 + 0 + 2 = 3,\ -1 + 0 + 2 = 1\text{)}
 \ea
-$$
+$$ {#eq-three-point-fit-pieces}
 
-so $\tp{\mat{B}}\mat{B} + \l\mat{P} = \sbmat{3 & 0 \\ 0 & 2 + \l}$, which is diagonal, and
+Then $\gram{\mat{B}} + \l\mat{P} = \sbmat{3 & 0 \\ 0 & 2 + \l}$.
+This matrix is diagonal, so its [inverse](@lads:def-matrix-inverse) is diagonal too:
 
 $$
 \ba
@@ -31,7 +40,7 @@ $$
 \\ &= \sbmat{1 \\ 1/(2 + \l)}
 && \text{(multiply)}
 \ea
-$$
+$$ {#eq-three-point-fit-coefficients}
 
 - With $\l = 0$, the slope is $1/2 = 0.5$: the ordinary least-squares slope.
 - With $\l = 2$, the slope shrinks to $1/4 = 0.25$.
