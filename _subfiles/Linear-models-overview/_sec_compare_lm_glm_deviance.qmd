@@ -1,6 +1,6 @@
 ### Gaussian Deviance vs. GLM Deviance {#sec-compare-lm-glm-deviance}
 
-The residual deviance is a general concept that applies to all [GLMs](Intro-to-GLMs.qmd#def-glm),
+The residual deviance is a general concept that applies to all [GLMs](#def-glm),
 including Gaussian linear regression.
 For any GLM, the residual deviance (@def-deviance) is:
 
@@ -126,12 +126,12 @@ $$
 
 **Binomial:**
 Let $\outvar_i$ be the number of successes among the $\nobs_i$ trials in group $i$,
-and let $\est{\pi}_i$ be the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
-The fitted mean is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of successes:
+and let $\est{\pi}_i$ be the [fitted](@sds:def-fitted-model) success [probability](@pds:def-probability).
+The fitted mean is the [expected](@pds:def-expectation) number of successes:
 
 $$\emean_i \eqdef \nobs_i \est{\pi}_i$$ {#eq-binomial-fitted-mean} <!-- check-informal-definitions: allow: local notation for this section -->
 
-The deviance compares the observed and [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) of successes,
+The deviance compares the observed and [expected counts](@sds:def-expected-count) of successes,
 and the observed and expected counts of failures:
 
 $$
@@ -164,7 +164,7 @@ it is important to distinguish between two special models:
   per distinct covariate pattern
   ($q$ parameters, where $q \leq n$ is the number of unique patterns).
 - The [subject-specific saturated model](#def-subject-specific-saturated-model)
-  has one free mean parameter per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+  has one free mean parameter per [observation](@sds:def-observation)
   ($n$ parameters).
 
 {{< slidebreak >}}

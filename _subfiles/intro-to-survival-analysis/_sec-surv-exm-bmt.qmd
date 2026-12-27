@@ -70,20 +70,9 @@ km_model1 <- survfit(
 )
 ```
 
-```{r}
-#| label: fig-km-bmt
-#| fig-cap: "Disease-Free Survival by Disease Group"
+@fig-km-bmt shows one curve for each group.
 
-library(ggfortify)
-autoplot(
-  km_model1,
-  conf.int = TRUE,
-  ylab = "Pr(disease-free survival)",
-  xlab = "Time since transplant (days)"
-) +
-  theme_bw() +
-  theme(legend.position = "bottom")
-```
+{{< include _subfiles/intro-to-survival-analysis/_fig-km-bmt.qmd >}}
 
 ##### Test for differences among the disease groups
 
@@ -104,17 +93,6 @@ is discussed in @sec-nelson-aalen alongside the [Nelson-Aalen estimator](#def-na
 {{< slidebreak >}}
 
 
-```{r}
-#| fig-cap: "Disease-Free Cumulative Hazard by Disease Group"
-#| label: fig-cuhaz-bmt
+@fig-cuhaz-bmt-km draws one curve for each group.
 
-autoplot(
-  fun = "cumhaz",
-  km_model1,
-  conf.int = FALSE,
-  ylab = "Cumulative hazard (disease-free survival)",
-  xlab = "Time since transplant (days)"
-) +
-  theme_bw() +
-  theme(legend.position = "bottom")
-```
+{{< include _subfiles/intro-to-survival-analysis/_fig-cuhaz-bmt-km.qmd >}}

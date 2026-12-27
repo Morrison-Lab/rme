@@ -7,7 +7,7 @@ five common tests are:
 
 - [Levene's test](#def-levene-test) and the [Brown--Forsythe test](#def-brown-forsythe-test) for equal [variances](@pds:def-variance) across groups
 - the [Fligner--Killeen test](#def-fligner-killeen-test), `fligner.test()`, also for equal variances across groups
-- `lmtest::bptest()` for error variance that changes with the [covariates](Intro-to-GLMs.qmd#def-predictors)
+- `lmtest::bptest()` for error variance that changes with the [covariates](#def-predictors)
   (the [Breusch--Pagan test](#def-breusch-pagan)).
 - the [Shapiro--Wilk test](#def-shapiro-wilk-test), `shapiro.test()`, for normality
 

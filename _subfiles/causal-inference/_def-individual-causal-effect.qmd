@@ -1,7 +1,10 @@
 :::{#def-individual-causal-effect}
 #### Individual causal effect
 
-The **individual causal effect** for unit $i$ is the difference
-between that unit's two potential outcomes:
-$$\tau_i \eqdef Y_i(1) - Y_i(0)$$
+<!-- wiktionary-link: allow: no entry defines this name; the average treatment effect article calls it the treatment effect of one unit -->
+The **individual causal effect** $\tau_i$ for unit $i$
+is that unit's [potential outcome](#def-potential-outcomes) with the treatment
+minus its potential outcome without the treatment:
+
+$$\tau_i \eqdef \Outvar_i(1) - \Outvar_i(0)$$ {#eq-individual-causal-effect}
 :::

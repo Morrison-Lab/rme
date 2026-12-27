@@ -29,7 +29,7 @@ The study's [data set](@sds:def-data-set) records this one [event](#def-outcome-
 The method that we need depends on which outcome variable we choose.
 For instance, we could use:
 
-- [logistic regression](logistic-regression.qmd#def-logistic-regression) for `chd69` <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+- [logistic regression](#def-logistic-regression) for `chd69` <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 - [survival analysis](intro-to-survival-analysis.qmd) for `time169`, <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
   with `chd69` to say whether each time ends in an event
 

@@ -73,22 +73,10 @@ km_and_na <-
   as_tibble()
 ```
 
-```{r}
-#| fig-cap: >-
-#|   Kaplan-Meier and Nelson-Aalen Survival Function Estimates,
-#|   stratified by disease group
+{{< include _subfiles/intro-to-survival-analysis/_fig-km-na-bmt.qmd >}}
 
-km_and_na |>
-  ggplot(aes(x = time, y = surv, col = model)) +
-  geom_step() +
-  facet_grid(. ~ strata) +
-  theme_bw() +
-  ylab("Survival probability, S(t) = P(T>t)") +
-  xlab("Survival time (t, days)") +
-  theme(legend.position = "bottom")
-```
-
-The Kaplan-Meier and Nelson-Aalen survival estimates are very similar
+In @fig-km-na-bmt,
+the [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of [survival](#def-surv-fn) are very similar
 for this dataset.
 
 {{< slidebreak >}}

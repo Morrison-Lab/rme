@@ -2,6 +2,6 @@
 #### Confounder
 
 A **confounder** of the relationship between an exposure $X$ and
-[outcome](Intro-to-GLMs.qmd#def-outcome) $Y$ is a variable $C$
+[outcome](#def-outcome) $Y$ is a variable $C$
 that is a common cause of both $X$ and $Y$.
 :::

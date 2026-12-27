@@ -1,0 +1,13 @@
+The HERS study is a randomized trial,
+so [confounding](#def-confounding-obs) of the treatment-outcome relationship is not a concern.
+To illustrate DAG-guided [confounder](#def-confounder) selection in an **observational study**,
+we use the Western Collaborative Group Study (WCGS).
+
+The WCGS was a prospective cohort study of 3,154 men
+employed by California companies,
+followed from 1960 to 1969 [@rosenman1975coronary].
+The exposure of primary interest is **Type A behavior pattern**
+(a personality trait characterized by competitive drive,
+time urgency, and hostility),
+hypothesized to increase CHD [risk](binary-outcome-associations.qmd#def-risk-epi)
+independently of classic cardiovascular [risk factors](Intro-to-GLMs.qmd#def-predictors).

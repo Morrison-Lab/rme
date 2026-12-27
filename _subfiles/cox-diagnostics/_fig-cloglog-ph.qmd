@@ -1,0 +1,16 @@
+::: {#fig-cloglog-ph}
+
+```{r}
+#| label: cloglog-ph-plot
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: "Four parallel step curves of cumulative hazard against days since transplant, both on log scales. From highest to lowest they are Hodgkins allogenic, non-Hodgkins autologous, non-Hodgkins allogenic, and Hodgkins autologous. The highest curve is far above the other three."
+# `plot_cloglog()` is defined in _fig-cloglog-na.qmd
+cox_model |>
+  stack_surv_ph() |>
+  plot_cloglog()
+```
+
+[Cox model](#def-ph-model) [estimates](@sds:def-estimate) of the [cumulative hazard](#def-cuhaz), on [log](@mds:def-natural-log)-spaced axes (complementary log-log [survival curves](#def-surv-fn))
+
+:::

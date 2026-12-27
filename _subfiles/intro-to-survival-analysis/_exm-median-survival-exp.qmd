@@ -38,6 +38,11 @@ highlighted.
 :::{#fig-isf-surv-exp-median}
 ```{r}
 #| code-fold: true
+#| fig-alt: >
+#|   A curve of survival probability against time from 0 to 2 years,
+#|   falling from 1 toward 0.
+#|   Dashed red lines run from 0.5 on the vertical axis to the curve
+#|   and down to about 0.35 years, with a red point where they meet.
 library(ggplot2)
 
 lam <- 2
@@ -72,6 +77,11 @@ Survival function $\surv(t)$.
 :::{#fig-isf-isf-exp-median}
 ```{r}
 #| code-fold: true
+#| fig-alt: >
+#|   A curve of survival time against the probability p,
+#|   falling from about 3.5 years near p = 0 to 0 at p = 1.
+#|   Dashed red lines run from p = 0.5 up to the curve
+#|   and across to about 0.35 years, with a red point where they meet.
 ggplot(
   data.frame(p = p_seq, isf = -log(p_seq) / lam),
   aes(x = p, y = isf)

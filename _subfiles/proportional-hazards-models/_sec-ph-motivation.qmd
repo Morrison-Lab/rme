@@ -2,9 +2,9 @@ How long do people with leukemia stay disease-free after a bone marrow transplan
 and how does that time depend on their type of leukemia, their age, and their treatment?
 Two kinds of tools could answer such questions, and each has a gap:
 
-- [Kaplan-Meier curves](nonparametric-survival-analysis.qmd#def-KM-estimator) make no assumption about the shape of the [hazard](intro-to-survival-analysis.qmd#def-hazard),
+- [Kaplan-Meier curves](#def-KM-estimator) make no assumption about the shape of the [hazard](#def-hazard),
   but they compare a few groups at a time.
-  With several [covariates](Intro-to-GLMs.qmd#def-predictors), the groups soon become too small.
+  With several [covariates](#def-predictors), the groups soon become too small.
 - A parametric model can include many covariates,
   but it assumes a shape for the hazard.
   For example, the hazard of the [exponential distribution](@pds:def-exponential) never changes over time.
@@ -16,6 +16,6 @@ and it assumes that each covariate multiplies the hazard by a factor that stays 
 This chapter defines the model,
 derives its properties,
 and checks its main assumption with [graphs](@mcs:def-graph).
-It then shows what can go wrong when we read a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio),
+It then shows what can go wrong when we read a [hazard ratio](#def-hazard-ratio),
 and how to compare groups by their mean time without the event instead. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 We begin with a review of the exponential distribution.
