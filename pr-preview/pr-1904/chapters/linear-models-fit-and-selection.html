@@ -234,6 +234,26 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-prp.callout {
   border-left-color: #827717;
 }
@@ -244,45 +264,15 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -304,15 +294,25 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -324,35 +324,35 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1144,23 +1144,29 @@ window.Quarto = {
   <li>
 <a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection"><span class="header-section-number">2</span> Model selection</a>
   <ul class="collapse">
-<li><a href="#dags-for-variable-selection" id="toc-dags-for-variable-selection" class="nav-link" data-scroll-target="#dags-for-variable-selection"><span class="header-section-number">2.0.1</span> DAGs for variable selection</a></li>
-  <li><a href="#mean-squared-error" id="toc-mean-squared-error" class="nav-link" data-scroll-target="#mean-squared-error"><span class="header-section-number">2.0.2</span> Mean squared error</a></li>
-  <li><a href="#trainvalidationtest-splits" id="toc-trainvalidationtest-splits" class="nav-link" data-scroll-target="#trainvalidationtest-splits"><span class="header-section-number">2.1</span> Train/validation/test splits</a></li>
+<li><a href="#dags-for-variable-selection" id="toc-dags-for-variable-selection" class="nav-link" data-scroll-target="#dags-for-variable-selection"><span class="header-section-number">2.1</span> DAGs for variable selection</a></li>
+  <li><a href="#mean-squared-error" id="toc-mean-squared-error" class="nav-link" data-scroll-target="#mean-squared-error"><span class="header-section-number">2.2</span> Mean squared error</a></li>
+  <li><a href="#trainvalidationtest-splits" id="toc-trainvalidationtest-splits" class="nav-link" data-scroll-target="#trainvalidationtest-splits"><span class="header-section-number">2.3</span> Train/validation/test splits</a></li>
   <li>
-<a href="#cross-validation" id="toc-cross-validation" class="nav-link" data-scroll-target="#cross-validation"><span class="header-section-number">2.2</span> Cross-validation</a>
+<a href="#cross-validation" id="toc-cross-validation" class="nav-link" data-scroll-target="#cross-validation"><span class="header-section-number">2.4</span> Cross-validation</a>
   <ul class="collapse">
-<li><a href="#comparing-metrics" id="toc-comparing-metrics" class="nav-link" data-scroll-target="#comparing-metrics"><span class="header-section-number">2.2.1</span> comparing metrics</a></li>
+<li><a href="#comparing-metrics" id="toc-comparing-metrics" class="nav-link" data-scroll-target="#comparing-metrics"><span class="header-section-number">2.4.1</span> comparing metrics</a></li>
   </ul>
 </li>
-  <li><a href="#best-subset-selection" id="toc-best-subset-selection" class="nav-link" data-scroll-target="#best-subset-selection"><span class="header-section-number">2.3</span> Best subset selection</a></li>
-  <li><a href="#stepwise-regression" id="toc-stepwise-regression" class="nav-link" data-scroll-target="#stepwise-regression"><span class="header-section-number">2.4</span> Stepwise regression</a></li>
   <li>
-<a href="#lasso" id="toc-lasso" class="nav-link" data-scroll-target="#lasso"><span class="header-section-number">2.5</span> Lasso</a>
+<a href="#automated-selection" id="toc-automated-selection" class="nav-link" data-scroll-target="#automated-selection"><span class="header-section-number">2.5</span> Automated selection</a>
   <ul class="collapse">
-<li><a href="#sec-linreg-LRT" id="toc-sec-linreg-LRT" class="nav-link" data-scroll-target="#sec-linreg-LRT"><span class="header-section-number">2.5.1</span> Likelihood ratio test for nested models</a></li>
-  <li><a href="#sec-partial-F-test" id="toc-sec-partial-F-test" class="nav-link" data-scroll-target="#sec-partial-F-test"><span class="header-section-number">2.5.2</span> Partial F-test for nested linear models</a></li>
-  <li><a href="#sec-f-and-t" id="toc-sec-f-and-t" class="nav-link" data-scroll-target="#sec-f-and-t"><span class="header-section-number">2.5.3</span> F-tests and t-tests</a></li>
+<li><a href="#best-subset-selection" id="toc-best-subset-selection" class="nav-link" data-scroll-target="#best-subset-selection"><span class="header-section-number">2.5.1</span> Best subset selection</a></li>
+  <li><a href="#stepwise-regression" id="toc-stepwise-regression" class="nav-link" data-scroll-target="#stepwise-regression"><span class="header-section-number">2.5.2</span> Stepwise regression</a></li>
+  <li><a href="#lasso" id="toc-lasso" class="nav-link" data-scroll-target="#lasso"><span class="header-section-number">2.5.3</span> Lasso</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#comparing-nested-models" id="toc-comparing-nested-models" class="nav-link" data-scroll-target="#comparing-nested-models"><span class="header-section-number">2.6</span> Comparing nested models</a>
+  <ul class="collapse">
+<li><a href="#sec-linreg-LRT" id="toc-sec-linreg-LRT" class="nav-link" data-scroll-target="#sec-linreg-LRT"><span class="header-section-number">2.6.1</span> Likelihood ratio test for nested models</a></li>
+  <li><a href="#sec-partial-F-test" id="toc-sec-partial-F-test" class="nav-link" data-scroll-target="#sec-partial-F-test"><span class="header-section-number">2.6.2</span> Partial F-test for nested linear models</a></li>
+  <li><a href="#sec-f-and-t" id="toc-sec-f-and-t" class="nav-link" data-scroll-target="#sec-f-and-t"><span class="header-section-number">2.6.3</span> F-tests and t-tests</a></li>
   </ul>
 </li>
   </ul>
@@ -1182,7 +1188,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-27: 17:05:31 (UTC)</p>
+      <p class="date">Last modified: 2026-12-27: 19:37:17 (UTC)</p>
     </div>
   </div>
   
@@ -2978,8 +2984,8 @@ Note
 <p>If we have a lot of <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> in our dataset, we might want to choose a small subset to use in our model.</p>
 <p>There are a few possible metrics to consider for choosing a “best” model.</p>
 </div>
-<section id="dags-for-variable-selection" class="level3" data-number="2.0.1"><h3 data-number="2.0.1" class="anchored" data-anchor-id="dags-for-variable-selection">
-<span class="header-section-number">2.0.1</span> DAGs for variable selection</h3>
+<section id="dags-for-variable-selection" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="dags-for-variable-selection">
+<span class="header-section-number">2.1</span> DAGs for variable selection</h2>
 <p>For explanatory models, variable inclusion should not rely on automated algorithms alone. Directed acyclic graphs (DAGs) can help us encode substantive assumptions about which variables are <a href="../chapters/causal-inference.html#def-confounder">confounders</a>, <a href="../chapters/causal-inference.html#def-mediator">mediators</a>, or <a href="../chapters/causal-inference.html#def-collider">colliders</a>.</p>
 <p>In a Dobson-style workflow, we use the DAG first to decide a defensible adjustment set, then compare candidate <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression models</a> within that set using predictive or likelihood-based criteria. This approach keeps model selection aligned with study design, rather than only with numerical fit.</p>
 <p>In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">stepwise</a>, <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[7, Sec. 6.3.3]</a></span>.</p>
@@ -2998,8 +3004,17 @@ Note
 <div id="exm-dag-heat-deaths" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (high temperatures and mortality)</strong></span> Suppose the research question is: “What is the effect of high temperatures on deaths?”</p>
 <p>A plausible DAG (<a href="#fig-dag-heat-deaths" class="quarto-xref">Figure&nbsp;7</a>) includes: high temperatures <span class="math inline">\(\rightarrow\)</span> deaths, high temperatures <span class="math inline">\(\rightarrow\)</span> blackouts, high temperatures <span class="math inline">\(\rightarrow\)</span> forest fires, blackouts <span class="math inline">\(\rightarrow\)</span> deaths, forest fires <span class="math inline">\(\rightarrow\)</span> air pollution, and both forest fires and air pollution <span class="math inline">\(\rightarrow\)</span> deaths <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[7, Sec. 6.3.3]</a></span>.</p>
-<div class="cell">
-<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dag_heat_deaths</span> <span class="op">&lt;-</span> <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">node_x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>T <span class="op">=</span> <span class="fl">1</span>, D <span class="op">=</span> <span class="fl">1</span>, B <span class="op">=</span> <span class="fl">0</span>, F <span class="op">=</span> <span class="fl">2</span>, P <span class="op">=</span> <span class="fl">2.4</span><span class="op">)</span></span>
+<span><span class="va">node_y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>T <span class="op">=</span> <span class="fl">3</span>, D <span class="op">=</span> <span class="fl">0</span>, B <span class="op">=</span> <span class="fl">1.5</span>, F <span class="op">=</span> <span class="fl">2</span>, P <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">node_positions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">node_x</span>, y <span class="op">=</span> <span class="va">node_y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dag_heat_deaths</span> <span class="op">&lt;-</span> <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
 <span>  <span class="va">D</span> <span class="op">~</span> <span class="cn">T</span> <span class="op">+</span> <span class="va">B</span> <span class="op">+</span> <span class="cn">F</span> <span class="op">+</span> <span class="va">P</span>,</span>
 <span>  <span class="va">B</span> <span class="op">~</span> <span class="cn">T</span>,</span>
 <span>  <span class="cn">F</span> <span class="op">~</span> <span class="cn">T</span>,</span>
@@ -3012,28 +3027,35 @@ Note
 <span>    B <span class="op">=</span> <span class="st">"Blackouts"</span>,</span>
 <span>    F <span class="op">=</span> <span class="st">"Forest fires"</span>,</span>
 <span>    P <span class="op">=</span> <span class="st">"Air pollution"</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  coords <span class="op">=</span> <span class="va">node_positions</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">dag_heat_deaths</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/ggdag.html">ggdag</a></span><span class="op">(</span>use_labels <span class="op">=</span> <span class="st">"label"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/tidy_dagitty.html">tidy_dagitty</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, xend <span class="op">=</span> <span class="va">xend</span>, yend <span class="op">=</span> <span class="va">yend</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/geom_dag_edges.html">geom_dag_edges</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/geom_dag_label.html">geom_dag_label</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">label</span><span class="op">)</span>,</span>
+<span>    colour <span class="op">=</span> <span class="st">"black"</span>, fill <span class="op">=</span> <span class="st">"white"</span>, size <span class="op">=</span> <span class="fl">4.5</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/lims.html">xlim</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.6</span>, <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/theme_dag_blank.html">theme_dag</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths.">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="fig-dag-heat-deaths" class="quarto-float quarto-figure quarto-figure-center anchored" alt="DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths.">
+</details><div id="fig-dag-heat-deaths" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dag-heat-deaths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: DAG for the high temperatures and mortality example.
+Figure&nbsp;7: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects.
 </figcaption><div aria-describedby="fig-dag-heat-deaths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;7: DAG for the high temperatures and mortality example."><img src="linear-models-fit-and-selection_files/figure-html/fig-dag-heat-deaths-1.png" class="img-fluid figure-img" alt="DAG showing high temperatures pointing to deaths, blackouts, and forest fires; blackouts pointing to deaths; forest fires pointing to air pollution and deaths; and air pollution pointing to deaths." width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-30-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;7: DAG for the high temperatures and mortality example. Each cause is drawn higher than its effects."><img src="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" alt="Causal diagram with five variables. High temperatures, at the top, has arrows to deaths, blackouts, and forest fires. Forest fires has arrows to air pollution and deaths. Blackouts and air pollution each have an arrow to deaths, at the bottom." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </div>
@@ -3058,8 +3080,17 @@ Figure&nbsp;7: DAG for the high temperatures and mortality example.
 <div class="callout-body-container callout-body">
 <div id="exm-dag-salmonellosis-weather" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (salmonellosis and weather)</strong></span> For daily salmonellosis counts, a plausible DAG (<a href="#fig-dag-salmonellosis-weather" class="quarto-xref">Figure&nbsp;8</a>) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[7, Sec. 6.3.3]</a></span>.</p>
-<div class="cell">
-<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dag_salmonellosis_weather</span> <span class="op">&lt;-</span> <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
+<div class="callout callout-style-simple callout-fig no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">node_x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Se <span class="op">=</span> <span class="fl">1.5</span>, C <span class="op">=</span> <span class="fl">0</span>, T <span class="op">=</span> <span class="fl">1</span>, R <span class="op">=</span> <span class="fl">2</span>, S <span class="op">=</span> <span class="fl">0.8</span>, H <span class="op">=</span> <span class="fl">2.2</span><span class="op">)</span></span>
+<span><span class="va">node_y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Se <span class="op">=</span> <span class="fl">3</span>, C <span class="op">=</span> <span class="fl">1.5</span>, T <span class="op">=</span> <span class="fl">1.5</span>, R <span class="op">=</span> <span class="fl">1.5</span>, S <span class="op">=</span> <span class="fl">0</span>, H <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">node_positions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">node_x</span>, y <span class="op">=</span> <span class="va">node_y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dag_salmonellosis_weather</span> <span class="op">&lt;-</span> <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/dagify.html">dagify</a></span><span class="op">(</span></span>
 <span>  <span class="va">S</span> <span class="op">~</span> <span class="cn">T</span> <span class="op">+</span> <span class="va">R</span> <span class="op">+</span> <span class="va">C</span>,</span>
 <span>  <span class="va">H</span> <span class="op">~</span> <span class="cn">T</span> <span class="op">+</span> <span class="va">R</span>,</span>
 <span>  <span class="cn">T</span> <span class="op">~</span> <span class="va">Se</span>,</span>
@@ -3071,28 +3102,35 @@ Figure&nbsp;7: DAG for the high temperatures and mortality example.
 <span>    H <span class="op">=</span> <span class="st">"Humidity"</span>,</span>
 <span>    C <span class="op">=</span> <span class="st">"Test change"</span>,</span>
 <span>    Se <span class="op">=</span> <span class="st">"Season"</span></span>
-<span>  <span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  coords <span class="op">=</span> <span class="va">node_positions</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">dag_salmonellosis_weather</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/ggdag.html">ggdag</a></span><span class="op">(</span>use_labels <span class="op">=</span> <span class="st">"label"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/tidy_dagitty.html">tidy_dagitty</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, y <span class="op">=</span> <span class="va">y</span>, xend <span class="op">=</span> <span class="va">xend</span>, yend <span class="op">=</span> <span class="va">yend</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/geom_dag_edges.html">geom_dag_edges</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/geom_dag_label.html">geom_dag_label</a></span><span class="op">(</span></span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">label</span><span class="op">)</span>,</span>
+<span>    colour <span class="op">=</span> <span class="st">"black"</span>, fill <span class="op">=</span> <span class="st">"white"</span>, size <span class="op">=</span> <span class="fl">4.5</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/lims.html">xlim</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.6</span>, <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggdag</span><span class="fu">::</span><span class="fu"><a href="https://r-causal.github.io/ggdag/reference/theme_dag_blank.html">theme_dag</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis.">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-body-container">
-<div id="fig-dag-salmonellosis-weather" class="quarto-float quarto-figure quarto-figure-center anchored" alt="DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis.">
+</details><div id="fig-dag-salmonellosis-weather" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dag-salmonellosis-weather-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: DAG for the salmonellosis and weather example.
+Figure&nbsp;8: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects.
 </figcaption><div aria-describedby="fig-dag-salmonellosis-weather-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;8: DAG for the salmonellosis and weather example."><img src="linear-models-fit-and-selection_files/figure-html/fig-dag-salmonellosis-weather-1.png" class="img-fluid figure-img" alt="DAG with arrows from season to temperature and rainfall; from temperature and rainfall to humidity; and from temperature, rainfall, and test change to salmonellosis." width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-31-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;8: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects."><img src="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" alt="Causal diagram with six variables. Season, at the top, has arrows to temperature and rainfall. Temperature and rainfall each have an arrow to salmonellosis and an arrow to humidity. Test change has one arrow, to salmonellosis. No arrow joins humidity and salmonellosis." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </div>
@@ -3104,8 +3142,8 @@ Figure&nbsp;8: DAG for the salmonellosis and weather example.
 </div>
 </div>
 </div>
-</section><section id="mean-squared-error" class="level3" data-number="2.0.2"><h3 data-number="2.0.2" class="anchored" data-anchor-id="mean-squared-error">
-<span class="header-section-number">2.0.2</span> Mean squared error</h3>
+</section><section id="mean-squared-error" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="mean-squared-error">
+<span class="header-section-number">2.2</span> Mean squared error</h2>
 <p>We might want to minimize the <strong><a href="https://morrison-lab.github.io/sds/estimation.html#def-mse">population mean squared error (pMSE)</a></strong>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[(y-\hat y)^2\right]\mathclose{}}\)</span>, for new observations that weren’t in our data set when we fit the model.</p>
 <p>Unfortunately, <span id="eqn-06d3ef91" class="equation-anchor-auto"><span class="math display">\[\frac{1}{n}\sum_{i=1}^n (y_i-\hat y_i)^2\]</span></span> gives a biased estimate of <span class="math inline">\({\mathbb{E}\mathopen{}\left[(y-\hat y)^2\right]\mathclose{}}\)</span> for new data. If we want an <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased">unbiased</a> estimate, we will have to be clever.</p>
 <p>This optimism in sample fit is one reason that <span class="math inline">\(R^2\)</span> is not enough for model selection. <span class="math inline">\(R^2\)</span> does not decrease as we add explanatory variables, even when those variables do not improve out-of-sample prediction. Selecting a model by maximizing <span class="math inline">\(R^2\)</span> alone can lead to <a href="../chapters/predictor-selection.html#def-overfitting">overfitting</a>, since <span class="math inline">\(R^2\)</span> does not penalize this non-decreasing property.</p>
@@ -3130,8 +3168,8 @@ y_{\text{test},i} -
 \sum_{i \in \text{test set}} (\hat e_{i,\text{test}})^2
 }
 \]</span></span></p>
-</section><section id="trainvalidationtest-splits" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="trainvalidationtest-splits">
-<span class="header-section-number">2.1</span> Train/validation/test splits</h2>
+</section><section id="trainvalidationtest-splits" class="level2" data-number="2.3"><h2 data-number="2.3" class="anchored" data-anchor-id="trainvalidationtest-splits">
+<span class="header-section-number">2.3</span> Train/validation/test splits</h2>
 <p>In many applications, we split the data into training, validation, and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-test-set">test sets</a>. This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[15, pp. 198–201]</a></span>.</p>
 <ul>
 <li>Use the <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set">training set</a></strong> to estimate model parameters.</li>
@@ -3560,8 +3598,8 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 </div>
 </div>
 </div>
-<hr></section><section id="cross-validation" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="cross-validation">
-<span class="header-section-number">2.2</span> Cross-validation</h2>
+<hr></section><section id="cross-validation" class="level2" data-number="2.4"><h2 data-number="2.4" class="anchored" data-anchor-id="cross-validation">
+<span class="header-section-number">2.4</span> Cross-validation</h2>
 <p>Rather than one arbitrary split, <a href="../chapters/predictor-selection.html#def-kfold"><span class="math inline">\(k\)</span>-fold cross-validation</a> repeatedly partitions the data into training and test folds. For each split we compute <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a>, then summarize errors across folds and replications. The preferred model has lower prediction error, with simpler models favored when errors are similar.</p>
 <p>When the number of candidate explanatory variables is small, we can compare all possible subsets (<span class="math inline">\(2^p\)</span> models) using the same cross-validation metric.</p>
 <div class="cell">
@@ -3604,14 +3642,14 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">geom_boxplot</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-36-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-36-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-38-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-38-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <hr>
-<section id="comparing-metrics" class="level3" data-number="2.2.1"><h3 data-number="2.2.1" class="anchored" data-anchor-id="comparing-metrics">
-<span class="header-section-number">2.2.1</span> comparing metrics</h3>
+<section id="comparing-metrics" class="level3" data-number="2.4.1"><h3 data-number="2.4.1" class="anchored" data-anchor-id="comparing-metrics">
+<span class="header-section-number">2.4.1</span> comparing metrics</h3>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">compare_results</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">model</span>, <span class="op">~</span><span class="va">cv_sRMSE</span>, <span class="op">~</span><span class="va">r.squared</span>, <span class="op">~</span><span class="va">adj.r.squared</span>, <span class="op">~</span><span class="va">train_sRMSE</span>, <span class="op">~</span><span class="va">loglik</span>,</span>
@@ -3649,8 +3687,10 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 </div>
 </div>
 </div>
-<hr></section></section><section id="best-subset-selection" class="level2" data-number="2.3"><h2 data-number="2.3" class="anchored" data-anchor-id="best-subset-selection">
-<span class="header-section-number">2.3</span> Best subset selection</h2>
+<hr></section></section><section id="automated-selection" class="level2" data-number="2.5"><h2 data-number="2.5" class="anchored" data-anchor-id="automated-selection">
+<span class="header-section-number">2.5</span> Automated selection</h2>
+<section id="best-subset-selection" class="level3" data-number="2.5.1"><h3 data-number="2.5.1" class="anchored" data-anchor-id="best-subset-selection">
+<span class="header-section-number">2.5.1</span> Best subset selection</h3>
 <p>When the number of candidate <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> is modest, we can use <strong>best subset selection</strong>. For each model size <span class="math inline">\(k = 0, 1, \ldots, p\)</span>, we fit all <span class="math inline">\(\binom{p}{k}\)</span> models and keep the best model of size <span class="math inline">\(k\)</span> (e.g., by lowest RSS in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set">training data</a>).</p>
 <p>Best subset selection yields at most <span class="math inline">\(p+1\)</span> candidate models to compare across model sizes, using criteria such as cross-validated <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a>, <span class="math inline">\(C_p\)</span>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a>/BIC, or adjusted <span class="math inline">\(R^2\)</span>. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">stepwise selection</a>. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p>
 <div class="notes">
@@ -3679,8 +3719,8 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 </div>
 </div>
 </div>
-<hr></section><section id="stepwise-regression" class="level2" data-number="2.4"><h2 data-number="2.4" class="anchored" data-anchor-id="stepwise-regression">
-<span class="header-section-number">2.4</span> Stepwise regression</h2>
+<hr></section><section id="stepwise-regression" class="level3" data-number="2.5.2"><h3 data-number="2.5.2" class="anchored" data-anchor-id="stepwise-regression">
+<span class="header-section-number">2.5.2</span> Stepwise regression</h3>
 <p><a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">Stepwise</a> methods are another common approach. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> Forward selection adds variables one at a time. Backward selection starts with the full model and removes variables sequentially. Both approaches can select different models from the same data.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -3753,8 +3793,8 @@ Table&nbsp;6: Validation and test sRMSE for the chosen model
 <span><span class="co">#&gt; ----------------------------------------------------------------------------------------</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<hr></section><section id="lasso" class="level2" data-number="2.5"><h2 data-number="2.5" class="anchored" data-anchor-id="lasso">
-<span class="header-section-number">2.5</span> Lasso</h2>
+<hr></section><section id="lasso" class="level3" data-number="2.5.3"><h3 data-number="2.5.3" class="anchored" data-anchor-id="lasso">
+<span class="header-section-number">2.5.3</span> Lasso</h3>
 <p><a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">Lasso</a> is a penalized regression method <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> that shrinks coefficient estimates toward zero. It adds an <span class="math inline">\(L_1\)</span> penalty term to the objective function, creating a trade-off between model fit and parsimony. The intercept is not penalized.</p>
 <p>As the tuning parameter <span class="math inline">\(\lambda\)</span> increases, more coefficients are shrunken strongly, and some become exactly zero. So lasso both regularizes the model and performs variable selection. In practice, <span class="math inline">\(\lambda\)</span> is usually chosen by <a href="../chapters/predictor-selection.html#sec-pred-sel-cv">cross-validation</a> to minimize <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a>.</p>
 <p>For <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Gaussian linear models</a>, the penalized least-squares forms are:</p>
@@ -3840,7 +3880,7 @@ Figure&nbsp;13: Lasso selection
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">cvfit</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-42-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-42-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-44-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="linear-models-fit-and-selection_files/figure-html/unnamed-chunk-44-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3856,9 +3896,10 @@ Figure&nbsp;13: Lasso selection
 <span><span class="co">#&gt; protein      0.5472281</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<hr>
-<section id="sec-linreg-LRT" class="level3" data-number="2.5.1"><h3 data-number="2.5.1" class="anchored" data-anchor-id="sec-linreg-LRT">
-<span class="header-section-number">2.5.1</span> Likelihood ratio test for nested models</h3>
+<hr></section></section><section id="comparing-nested-models" class="level2" data-number="2.6"><h2 data-number="2.6" class="anchored" data-anchor-id="comparing-nested-models">
+<span class="header-section-number">2.6</span> Comparing nested models</h2>
+<section id="sec-linreg-LRT" class="level3" data-number="2.6.1"><h3 data-number="2.6.1" class="anchored" data-anchor-id="sec-linreg-LRT">
+<span class="header-section-number">2.6.1</span> Likelihood ratio test for nested models</h3>
 <p>For a general MLE-focused discussion of likelihood-ratio tests, see <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles">Likelihood ratio tests for MLEs</a>.</p>
 <p>A <strong><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles">likelihood ratio test</a> (LRT)</strong> compares two <a href="#def-nested-lm">nested models</a> by computing twice the difference in their <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihoods</a>:</p>
 <p><span id="eqn-fcadf8da" class="equation-anchor-auto"><span class="math display">\[2(\ell_1 - \ell_0) \dot \sim \chi^2_q \quad \text{(asymptotically under } H_0 \text{)}\]</span></span></p>
@@ -3953,8 +3994,8 @@ Figure&nbsp;14: Chi-square distribution
 </div>
 </div>
 </div>
-<hr></section><section id="sec-partial-F-test" class="level3" data-number="2.5.2"><h3 data-number="2.5.2" class="anchored" data-anchor-id="sec-partial-F-test">
-<span class="header-section-number">2.5.2</span> Partial F-test for nested linear models</h3>
+<hr></section><section id="sec-partial-F-test" class="level3" data-number="2.6.2"><h3 data-number="2.6.2" class="anchored" data-anchor-id="sec-partial-F-test">
+<span class="header-section-number">2.6.2</span> Partial F-test for nested linear models</h3>
 <div class="notes">
 <p>See <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[1, Sec. 4.3]</a></span> and <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[7, Sec. 6.3]</a></span> for further discussion.</p>
 </div>
@@ -4974,8 +5015,8 @@ Table&nbsp;10
 <div class="notes">
 <p>The LRT statistic <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(q \cdot F\)</span> are close in value, illustrating the asymptotic equivalence <a href="#eq-F-LRT-approx" class="quarto-xref">Equation&nbsp;42</a>.</p>
 </div>
-</section></section></section><section id="sec-f-and-t" class="level3" data-number="2.5.3"><h3 data-number="2.5.3" class="anchored" data-anchor-id="sec-f-and-t">
-<span class="header-section-number">2.5.3</span> F-tests and t-tests</h3>
+</section></section></section><section id="sec-f-and-t" class="level3" data-number="2.6.3"><h3 data-number="2.6.3" class="anchored" data-anchor-id="sec-f-and-t">
+<span class="header-section-number">2.6.3</span> F-tests and t-tests</h3>
 <p>A <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test">t-test</a> checks one <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>. The <a href="#sec-partial-F-test">partial F-test</a> checks <span class="math inline">\(q\)</span> coefficients at once. When <span class="math inline">\(q = 1\)</span>, they agree.</p>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="true" aria-label="Toggle callout">
