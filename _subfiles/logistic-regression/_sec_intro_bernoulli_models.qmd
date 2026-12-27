@@ -3,12 +3,12 @@
 ::: notes
 In Epi 203,
 you have already seen
-methods for modeling [binary outcomes](@sds:def-binary-var)
+methods for modeling [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var)
 using one covariate that is also binary
 (such as exposure/non-exposure).
 In this section, we review one-covariate analyses,
 with a special focus on [risk ratios](#def-RR) and [odds ratios](#def-OR),
-which are important concepts for interpreting [logistic regression](#def-logistic-regression). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+which are important concepts for interpreting [logistic regression](logistic-regression.qmd#def-logistic-regression).
 :::
 
 {{< slidebreak >}}
