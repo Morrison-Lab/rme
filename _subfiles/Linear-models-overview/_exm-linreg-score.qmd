@@ -5,7 +5,7 @@
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
 with the same $\ss = `r format(round(mean(resid(bw_lm2)^2)), scientific = FALSE)`$ g$^2$ as in @exm-linreg-loglik,
-we evaluate the [score](@sds:def-score) at the [fitted](@sds:def-fitted-model) [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+we evaluate the [score](@sds:def-score) at the [fitted](@sds:def-fitted-model) [coefficients](#def-linear-predictor),
 and again after adding 100 g to the [intercept term](@mds:def-intercept):
 
 ```{r}

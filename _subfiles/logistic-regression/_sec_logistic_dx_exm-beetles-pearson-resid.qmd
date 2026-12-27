@@ -26,7 +26,7 @@ beetles_glm_grouped <- beetles |>
 {{< include _subfiles/logistic-regression/_fig-pearson-resid-beetles.qmd >}}
 
 The clear pattern in @fig-pearson-resid-beetles
-signals that the straight-line [logit](binary-outcome-associations.qmd#def-logit-fn) model
+signals that the straight-line [logit](#def-logit-fn) model
 does not fit the beetle-mortality data well.
 
 :::

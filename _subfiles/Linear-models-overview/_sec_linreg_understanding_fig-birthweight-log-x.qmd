@@ -1,0 +1,18 @@
+::: {#fig-birthweight-log-x}
+
+```{r}
+#| code-fold: true
+#| fig-alt: "Scatter plot of birthweight against gestational age with one fitted curve and its confidence band. The curve is almost straight. It rises from about 2550 grams at 35 weeks to about 3350 grams at 42 weeks."
+bw |>
+  ggplot() +
+  aes(x = age, y = weight) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ log(x)) +
+  xlab("Gestational age (weeks)") +
+  ylab("Birthweight (grams)")
+```
+
+`birthweight` model with the [log](@mds:def-natural-log) of `age` as the [covariate](@sds:def-covariate),
+with its 95% [confidence band](@sds:def-confidence-interval)
+
+:::

@@ -1,0 +1,19 @@
+:::{#thm-average-effect-difference}
+#### An average effect is a difference of two mean potential outcomes
+
+Let $B$ be a group of units with [probability](@pds:def-probability) $\Prf{B} > 0$ in the [population](@sds:def-population).
+If the [potential outcomes](#def-potential-outcomes) have [means](@pds:def-expectation)
+$\condE{\Outvar(1)}{B}$ and $\condE{\Outvar(0)}{B}$ in that group,
+then the [individual causal effects](#def-individual-causal-effect) in the group have the mean
+$\condE{\Outvar(1) - \Outvar(0)}{B}$,
+which is the first of those two means minus the second:
+
+$$
+\condE{\Outvar(1) - \Outvar(0)}{B}
+= \condE{\Outvar(1)}{B} - \condE{\Outvar(0)}{B}
+$$ {#eq-average-effect-difference}
+
+The group $B$ is everyone for the [ATE](#def-ate),
+the treated units for the [ATT](#def-att),
+and the untreated units for the [ATU](#def-atu).
+:::

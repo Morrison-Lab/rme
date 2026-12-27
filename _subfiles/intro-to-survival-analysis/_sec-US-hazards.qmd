@@ -1,95 +1,11 @@
 The first day is the most dangerous:
 
-::: {#fig-haz-female-US}
-
-```{r}
-#| fig-pos: "H"
-#| fig-height: 6
-#| code-fold: true
-
-# survexp.rda is stored locally in Data/survexp.rda
-# newer versions of survival dropped the first-year age breakdown
-
-fs::path(
-  here::here(),
-  "Data",
-  "survexp.rda"
-) |>
-  load() |>
-  invisible()
-s1 <- survexp.us[, "female", "2004"]
-age1 <- c(
-  0.5 / 365.25,
-  4 / 365.25,
-  17.5 / 365.25,
-  196.6 / 365.25,
-  1:109 + 0.5
-)
-cols <- rep(1, 113)
-cols[1] <- 2
-cols[2] <- 3
-cols[3] <- 4
-
-plot(
-  age1, s1,
-  type = "b", lwd = 2,
-  xlab = "Age", ylab = "Daily Hazard Rate",
-  col = cols
-)
-
-text(10, .003, "First Day", col = 2)
-text(18, .00030, "Rest of First Week", col = 3)
-text(18, .00015, "Rest of First month", col = 4)
-```
-
-Daily Hazard Rates in 2004 for US Females
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_fig-haz-female-US.qmd >}}
 
 {{< slidebreak >}}
 
-::: {#fig-haz-mf}
-
-```{r}
-#| fig-pos: "H"
-#| code-fold: true
-yrs <- 1:40
-s1 <- survexp.us[5:113, "male", "2004"]
-s2 <- survexp.us[5:113, "female", "2004"]
-
-age1 <- 1:109
-
-plot(
-  age1[yrs], s1[yrs],
-  type = "l", lwd = 2,
-  xlab = "Age", ylab = "Daily Hazard Rate"
-)
-lines(age1[yrs], s2[yrs], col = 2, lwd = 2)
-legend(5, 5e-6, c("Males", "Females"), col = 1:2, lwd = 2)
-```
-
-Daily Hazard Rates in 2004 for US Males and Females 1-40
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_fig-haz-mf.qmd >}}
 
 {{< slidebreak >}}
 
-::: {#fig-surv-US-females}
-
-```{r}
-#| fig-pos: "H"
-#| code-fold: true
-
-s1 <- survexp.us[, "female", "2004"]
-
-s2 <- 365.25 * s1[5:113]
-s2 <- c(s1[1], 6 * s1[2], 21 * s1[3], 337.25 * s1[4], s2)
-cs2 <- cumsum(s2)
-age2 <- c(1 / 365.25, 7 / 365.25, 28 / 365.25, 1:110)
-plot(age2, exp(-cs2), type = "l", lwd = 2, xlab = "Age", ylab = "Survival")
-```
-
-Survival Curve in 2004 for US Females
-
-:::
-
+{{< include _subfiles/intro-to-survival-analysis/_fig-surv-US-females.qmd >}}

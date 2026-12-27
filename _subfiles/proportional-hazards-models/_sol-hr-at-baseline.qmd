@@ -3,7 +3,7 @@
 
 <!-- restated-ok: an answer for the setting of this exercise only -->
 
-Everyone is still [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk) at time 0,
+Everyone is still [at risk](#def-number-at-risk) at time 0,
 so conditioning on $T \ge 0$ changes nothing.
 Randomization gives both arms the same mix of the $K$ [risk](#def-risk-epi) groups,
 so $\P(G = g \given T \ge 0, A = a) = \P(G = g)$.
@@ -32,6 +32,6 @@ $$
 \ea
 $$ {#eq-hr-at-baseline}
 
-Dividing both sides by $\haz(0 \given 0)$ gives a [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) of $\param$.
+Dividing both sides by $\haz(0 \given 0)$ gives a [hazard ratio](#def-hazard-ratio) of $\param$.
 The first and last lines use @thm-population-hazard.
 :::

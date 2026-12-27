@@ -1,0 +1,15 @@
+::: proof
+$$
+\ba
+\condE{\Outvar(1) - \Outvar(0)}{B}
+&= \condE{\Outvar(1) + (-1) \cdot \Outvar(0)}{B}
+&& \text{(rewriting the subtraction)}
+\\ &= \condE{\Outvar(1)}{B} + (-1) \cdot \condE{\Outvar(0)}{B}
+&& \text{(linearity of conditional expectation)}
+\\ &= \condE{\Outvar(1)}{B} - \condE{\Outvar(0)}{B}
+&& \text{(multiplication by } -1 \text{)}
+\ea
+$$ {#eq-average-effect-difference-proof}
+
+The second step is the [linearity of conditional expectation](@pds:thm-cond-linearity).
+:::

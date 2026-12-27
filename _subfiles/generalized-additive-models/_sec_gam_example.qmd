@@ -99,53 +99,30 @@ m_gam2 <- gam(
 
 ## Plotting partial-effect curves {.unnumbered}
 
-```{r}
-#| code-fold: true
-plot(m_gam, pages = 1, shade = TRUE, seWithMean = TRUE)
-```
+{{< include _subfiles/generalized-additive-models/_fig-gam-partial-effects.qmd >}}
 
-produces one panel per smooth, each showing the partial effect on the log-odds scale with a 2-SE band.
+@fig-gam-partial-effects has one panel per smooth.
+Each panel shows the partial effect on the [log-odds scale](#def-logodds) with a 2-SE band.
 Each smooth is centered to have mean zero.
 By default, the band shows only the uncertainty about the centered smooth.
 `seWithMean = TRUE` adds the uncertainty about the overall mean,
 which brings the coverage of the band closer to 95%
 ([`mgcv` manual, `plot.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
-For a cleaner ggplot rendering, `gratia::draw()` is a one-line
-alternative:
+For a cleaner ggplot rendering,
+use `gratia::draw()`,
+as in @fig-gam-partial-effects-gratia:
 
-```{r}
-#| code-fold: true
-gratia::draw(m_gam)
-```
+{{< include _subfiles/generalized-additive-models/_fig-gam-partial-effects-gratia.qmd >}}
 
 ## Translating to the response scale {.unnumbered}
 
 Partial-effect plots are on the **link scale** (log-odds for binary).
 To plot predicted probability against a single predictor --- here cholesterol, the predictor with the clearest curvature --- hold the others at typical values, build the Wald CI on the **link** scale, then back-transform with `plogis()`:
 
-```{r}
-#| code-fold: true
-grid <- data.frame(
-  chol = seq(min(wcgs$chol), max(wcgs$chol), length.out = 200),
-  age  = median(wcgs$age),
-  bmi  = median(wcgs$bmi),
-  sbp  = median(wcgs$sbp)
-)
-pred <- predict(m_gam, newdata = grid,
-                type = "link", se.fit = TRUE)
-grid$prob  <- plogis(pred$fit)
-grid$lower <- plogis(pred$fit - 1.96 * pred$se.fit)
-grid$upper <- plogis(pred$fit + 1.96 * pred$se.fit)
+@fig-gam-chol-probability shows the result.
 
-ggplot(grid, aes(x = chol, y = prob)) +
-  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
-  geom_line() +
-  labs(x = "Serum cholesterol (mg/dL)",
-       y = "Predicted probability of CHD",
-       caption = "Other predictors held at sample medians") +
-  theme_minimal()
-```
+{{< include _subfiles/generalized-additive-models/_fig-gam-chol-probability.qmd >}}
 
 We compute the CI on the link scale and back-transform because the delta-method SE on `type = "response"` doesn't respect the [0, 1] boundary --- Wald intervals built from it can extend outside (0, 1) near the tails of the curve and have non-symmetric coverage.
 Working on the link scale and applying the monotone `plogis()` transformation keeps the interval inside (0, 1) by construction.

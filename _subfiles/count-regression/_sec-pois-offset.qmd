@@ -1,4 +1,4 @@
-We can also express the [exposure magnitude](@pds:def-exposure) $t$ directly as a component of the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor):
+We can also express the [exposure magnitude](@pds:def-exposure) $t$ directly as a component of the [linear predictor](#def-linear-predictor):
 
 $$
 \ba

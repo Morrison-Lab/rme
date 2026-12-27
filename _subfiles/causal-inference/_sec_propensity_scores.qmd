@@ -43,8 +43,8 @@ the propensity score.
 ## Propensity score estimation {#sec-ps-estimation}
 
 The propensity score is estimated by fitting a model
-for the probability of treatment given [covariates](Intro-to-GLMs.qmd#def-predictors),
-typically using [logistic regression](logistic-regression.qmd#def-logistic-regression):
+for the probability of treatment given [covariates](#def-predictors),
+typically using [logistic regression](#def-logistic-regression):
 
 $$\text{logit}(\hat{e}(\vec{L}_i)) =
 \hat{\beta}_0 + \hat{\beta}_1 L_{i1} + \cdots + \hat{\beta}_p L_{ip}$$
@@ -60,7 +60,7 @@ There are four main ways to use the propensity score:
    untreated individuals with similar propensity scores.
    The matched dataset is then analyzed as a simple comparison.
 2. **Stratification (subclassification)**: Divide individuals
-   into strata based on propensity score [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile).
+   into strata based on propensity score [quantiles](@sds:def-sample-quantile).
    Estimate the causal effect within each stratum,
    then combine across strata.
 3. **Inverse probability weighting (IPW)**:
@@ -68,8 +68,8 @@ There are four main ways to use the propensity score:
    of receiving the treatment they actually received.
    See @def-ipw.
 4. **Covariate adjustment using the propensity score**:
-   Include the estimated propensity score as a [covariate](Intro-to-GLMs.qmd#def-predictors)
-   in a [regression model](Intro-to-GLMs.qmd#def-regression-model) for the [outcome](Intro-to-GLMs.qmd#def-outcome).
+   Include the estimated propensity score as a [covariate](#def-predictors)
+   in a [regression model](#def-regression-model) for the [outcome](#def-outcome).
 
 {{< slidebreak >}}
 
