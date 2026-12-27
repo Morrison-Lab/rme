@@ -1,0 +1,14 @@
+:::{#def-independent-truncation}
+#### Independent truncation
+
+<!-- wiktionary-link: allow: the sentence defines the phrase as survival studies use it -->
+
+<!-- def-lhs-ok: independence is a relation between two variables, with no symbol on the left -->
+
+[Left truncation](#def-left-truncation) is **independent**
+if the [event](@pds:def-event) time $T$ and the entry time $V$ are [independent](@pds:def-indpt) in the [population](@sds:def-population):
+
+$$
+T \ind V
+$$ {#eq-independent-truncation}
+:::

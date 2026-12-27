@@ -1,0 +1,27 @@
+::: {#fig-martingale-score}
+
+```{r}
+#| label: martingale-score-plot
+#| code-fold: true
+#| fig-alt: "Points of martingale residuals against Karnofsky score, with a straight line and a loess curve. Both fall from about 1 at a score of 20 to about -0.5 at a score of 100, and they stay close together."
+plot_martingale <- function(data, covariate, x_label) {
+  data |>
+    ggplot(aes(x = {{ covariate }}, y = mres)) +
+    geom_point() +
+    geom_smooth(method = "loess", formula = y ~ x, aes(col = "loess")) +
+    geom_smooth(method = "lm", formula = y ~ x, aes(col = "lm")) +
+    theme_classic() +
+    labs(x = x_label, y = "Martingale residual", col = NULL)
+}
+
+hodg2$mres <-
+  hodg_cox1 |>
+  update(. ~ . - score) |>
+  residuals(type = "martingale")
+
+plot_martingale(hodg2, score, "Karnofsky score")
+```
+
+[Martingale residuals](#def-martingale-residual) of the model without the Karnofsky score, against the score
+
+:::

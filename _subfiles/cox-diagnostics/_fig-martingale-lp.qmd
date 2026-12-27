@@ -1,0 +1,21 @@
+::: {#fig-martingale-lp}
+
+```{r}
+#| label: martingale-lp-plot
+#| code-fold: true
+#| fig-alt: "Points of martingale residuals against the linear predictor, with a dashed line at zero. The residuals run from about -1.5 to 1.0. The points with the lowest linear predictors all lie just below zero."
+plot_resid_lp <- function(lp, resid, y_label) {
+  tibble(lp, resid) |>
+    ggplot(aes(x = lp, y = resid)) +
+    geom_point() +
+    geom_hline(yintercept = 0, linetype = "dashed") +
+    theme_bw() +
+    labs(x = "Linear predictor", y = y_label)
+}
+
+plot_resid_lp(hodg_preds, hodg_mart, "Martingale residual")
+```
+
+[Martingale residuals](#def-martingale-residual) of `hodg_cox2` against its [linear predictor](#def-linear-predictor)
+
+:::

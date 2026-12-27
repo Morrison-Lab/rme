@@ -5,107 +5,91 @@ This section is adapted from [@vittinghoff2e, Chapter 6].
 Survival times are measured from some initial time,
 with more than one possible choice of origin.
 
-::: {#exm-pbc-time-origin}
+{{< slidebreak >}}
 
-#### Time origin choice in the PBC study
-
-In the @dickson1989prognosis Primary Biliary Cholangitis (PBC) study,
-survival time could be measured from:
-
-- **Cohort enrollment**:
-  time from when the patient entered the study
-- **Diagnosis**:
-  time from PBC diagnosis (more biologically meaningful)
-
-When using time-since-diagnosis as the timescale,
-patients who had already survived some time since diagnosis
-before enrolling introduce **[left-truncation](#def-left-truncation)**.
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exm-pbc-time-origin.qmd >}}
 
 ## What is Left-Truncation?
 
-**Left-truncation** occurs when some survival times are not observed
-because the sampling scheme tends to miss short survival times.
+<!-- No slidebreak here: the heading shares its slide with the def-left-truncation div. -->
 
-::: {#def-left-truncation}
+{{< include _subfiles/intro-to-survival-analysis/_def-left-truncation.qmd >}}
 
-#### Left-Truncation
+{{< slidebreak >}}
 
-**Left-truncated** data arise when
-individuals can only enter the study
-if they survive beyond a certain time point.
-Those who experience the event
-before that time point are never observed.
+{{< include _subfiles/intro-to-survival-analysis/_def-staggered-entry.qmd >}}
 
-:::
+{{< slidebreak >}}
 
-**Key feature:**
-There must be a time delay between:
+{{< include _subfiles/intro-to-survival-analysis/_exm-left-truncation.qmd >}}
 
-1. The event that defines the time origin (e.g., diagnosis)
-2. Entry into the study cohort (e.g., enrollment)
+{{< slidebreak >}}
 
-## Left-Truncation vs. Staggered Entry
+{{< include _subfiles/intro-to-survival-analysis/_def-right-truncation.qmd >}}
 
-**Important distinction:**
+{{< slidebreak >}}
 
-- **Staggered entry**: Participants enroll at different calendar times
-  - Does NOT necessarily imply [left-truncation](#def-left-truncation)
-  - Example: enrolling patients at the time of diagnosis
-    (truncation times = 0)
+{{< include _subfiles/intro-to-survival-analysis/_exm-right-truncation.qmd >}}
 
-- **Left-truncation**: Participants must survive some period
-  before they can be enrolled
-  - Example: recruiting from a referral center
-    where months/years elapse between diagnosis and enrollment
+{{< slidebreak >}}
 
-## Why Left-Truncation Matters
+{{< include _subfiles/intro-to-survival-analysis/_rem-truncation-censoring.qmd >}}
 
-Patients with rapid disease progression
-are less likely to be enrolled because they may:
+## Risk Sets with Delayed Entry
 
-- Die before referral to the study center
-- Die before recruitment into the study
+<!-- No slidebreak here: the heading shares its slide with the def-delayed-entry-risk-set div. -->
 
-This recruitment mechanism leads to:
+{{< include _subfiles/intro-to-survival-analysis/_def-delayed-entry-risk-set.qmd >}}
 
-- **Undercounting** of short survival times
-- **Selection bias** toward longer survivors
-- **Overestimation** of survival probabilities if ignored
+{{< slidebreak >}}
 
-## Truncated vs. Censored Data
-
-**Censored data:**
-
-- Event time falls outside the follow-up period
-- Data are **incomplete** but the individual is observed
-
-**Truncated data:**
-
-- Individual is not observed at all
-  if they would have had an event outside the observation window
-- Truncated individuals leave no trace
-  - Called "ghosts" in the survival analysis literature
+{{< include _subfiles/intro-to-survival-analysis/_exm-delayed-entry-risk-set.qmd >}}
 
 ## Independent Truncation Assumption
 
-Analysis under left-truncation
-requires the **independent truncation assumption**:
+<!-- No slidebreak here: the heading shares its slide with the def-independent-truncation div. -->
 
-The time of delayed entry and subsequent survival are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+{{< include _subfiles/intro-to-survival-analysis/_def-independent-truncation.qmd >}}
 
-This independence condition is satisfied when:
+{{< slidebreak >}}
 
-- Disease incidence and post-diagnosis survival are independent
+{{< include _subfiles/intro-to-survival-analysis/_exm-independent-truncation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-delayed-entry-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-delayed-entry-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_cor-delayed-entry-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-dependent-truncation.qmd >}}
+
+## Effect of Ignoring Left-Truncation
+
+<!-- No slidebreak here: the heading shares its slide with the thm-ignored-delayed-entry div. -->
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-ignored-delayed-entry.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-ignored-delayed-entry.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_rem-left-truncation-start.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-pbc-left-truncation.qmd >}}
 
 ## Implementation
-
-Denote:
-
-- $V$: truncation time (delay between origin and study entry)
-- $X$: follow-up time relative to the time origin
-- $\delta$: censoring [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable)
 
 **In R:**
 
@@ -122,20 +106,3 @@ Surv(time  = entry_time,
 ```stata
 stset years_since_diag, failure(status) entry(disease_dur)
 ```
-
-## Numerical Example: PBC Study
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-left-truncation-pbc-example.qmd >}}
-
-## Right-Truncation
-
-**Right-truncation** can also occur if:
-
-- Study recruits based on an endpoint
-- People with large event times (or who never had the event)
-  are not recruited
-
-**Example:**
-A fecundability study that excludes couples
-who never conceive
-exhibits right-truncation.

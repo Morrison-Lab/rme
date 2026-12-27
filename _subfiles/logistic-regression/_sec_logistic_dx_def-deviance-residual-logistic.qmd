@@ -2,14 +2,17 @@
 
 #### Deviance residual
 
-Here $\llik_{\text{full}}(x_k)$ is the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model)'s log-likelihood contribution
-from covariate pattern $k$,
-so that summing over the covariate patterns gives the full [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
+<!-- local-definition-ok: this one is built from the binomial likelihood, and the Cox regression one from martingale residuals -->
 
-$$\llik_{\text{full}} \eqdef \sum_{k} \llik_{\text{full}}(x_k)$$
+Here $\llik_{\text{full}}(\vx_k)$ is the [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model)'s [log-likelihood](@sds:def-loglik) contribution
+from [covariate pattern](@sds:def-covariate-pattern) $k$.
+Summing over the $q$ covariate patterns gives that model's log-likelihood:
+
+$$\llik_{\text{full}} \eqdef \sumto{k}{q} \llik_{\text{full}}(\vx_k)$$ {#eq-loglik-full-by-pattern}
 
 The **deviance residual** for covariate pattern $k$ is
+[@wiktionary_deviance; @wiktionary_residual]
 
-$$d_k \eqdef \signt(y_k - n_k \hat \pi_k)
-\set{\sqrt{2[\llik_{\text{full}}(x_k) - \llik(\hat\beta; x_k)]}}$$
+$$d_k \eqdef \signt(\outvar_k - \nobs_k \est{\pi}_k)
+\set{\sqrt{2[\llik_{\text{full}}(\vx_k) - \llik(\evb; \vx_k)]}}$$ {#eq-deviance-residual-logistic}
 :::
