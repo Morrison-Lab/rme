@@ -9,18 +9,18 @@ which requires computing a **marginal** risk difference or risk ratio.
 
 ::: {.callout-note}
 The rest of this section previews causal-inference concepts ---
-[potential outcomes](#def-potential-outcomes),
-[consistency](#def-consistency),
-[exchangeability](#def-exchangeability),
-and [positivity](#def-positivity) ---
+[potential outcomes](#def-potential-outcomes), <!-- check-forward-crossrefs: allow: this callout previews concepts that the causal inference chapter defines -->
+[consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this callout previews concepts that the causal inference chapter defines -->
+[exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this callout previews concepts that the causal inference chapter defines -->
+and [positivity](#def-positivity) --- <!-- check-forward-crossrefs: allow: this callout previews concepts that the causal inference chapter defines -->
 that are formally defined and developed fully in
 [the causal inference chapter](causal-inference.qmd).
 :::
 
 In causal inference,
-[potential outcomes](#def-potential-outcomes) $Y^a$
+[potential outcomes](#def-potential-outcomes) $\Outvar^a$ <!-- check-forward-crossrefs: allow: this section previews a concept that the causal inference chapter defines -->
 represent the outcome each unit would have under exposure level $a$.
-Population-level causal [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) summarize these potential outcomes:
+Population-level causal [estimands](@sds:def-estimand) summarize these potential outcomes:
 
 {{< slidebreak >}}
 

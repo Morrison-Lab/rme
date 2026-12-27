@@ -16,7 +16,7 @@ $h_k$ denotes the leverage of pattern $k$ ([def](#def-leverage-glm)).
 
 **Leverage** ([def](#def-leverage-glm)):
 $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](#def-hat-matrix)
-(with $\mX$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of covariate patterns):
+(with $\mX$ here the $q \times p$ [design matrix](@sds:def-design-matrix) of covariate patterns):
 $$\underbrace{\matr{H}}_{q \times q}
 \eqdef
 \underbrace{\matr{W}^{1/2}}_{q \times q}

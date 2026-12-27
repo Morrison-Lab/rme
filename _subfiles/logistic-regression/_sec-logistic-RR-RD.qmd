@@ -157,7 +157,7 @@ and compare only the two exposure levels at that one age.
 
 To quantify uncertainty for [risk difference](#def-RD) or [risk ratio](#def-RR) estimates
 derived from [logistic regression models](#def-logistic-regression)
-(e.g., to calculate SEs, CIs, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)),
+(e.g., to calculate SEs, CIs, and [p-values](@sds:def-p-value)),
 you will need to use the
 bootstrap,
 the multivariate delta method,

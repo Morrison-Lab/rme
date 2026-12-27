@@ -16,7 +16,7 @@ $$\mu_a \eqdef \E{Y^a},
 \qquad \pi_a \eqdef \Pr(Y^a = 1) = \E{\pi(a, Z)}$$
 
 **No confounding: observed = causal** ([cor](#cor-observed-equals-causal);
-the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk))
+the two [estimands](@sds:def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk))
 $$Z \ind A \implies \pi(a) = \pi_a$$
 
 **G-computation estimator** ([def](#def-g-computation); consistent for $\pi_a$ by [thm](#thm-g-computation-consistency))

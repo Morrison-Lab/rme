@@ -28,7 +28,7 @@ Diagram of [logistic regression](#def-logistic-regression) link and inverse [lin
 
 {{< include _subfiles/logistic-regression/_eq-logistic-deriv-matrix.qmd >}}
 
-Column labels indicate the numerators of the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative);
+Column labels indicate the numerators of the [derivatives](@mds:def-derivative);
 row labels indicate the denominators
 (dimensions and details in [tbl](logistic-regression.qmd#tbl-logistic-deriv-matrix)).
 
