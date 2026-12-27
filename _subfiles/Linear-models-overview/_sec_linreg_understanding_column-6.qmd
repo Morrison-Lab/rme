@@ -1,20 +1,25 @@
 :::{.column width=55%}
 
+::: {#fig-bw-interaction}
+
 ```{r}
-#| label: fig-bw-interaction
-#| fig-cap: "Birthweight model with interaction term"
+#| code-fold: true
+#| fig-alt: "Scatter plot of birthweight against gestational age with one fitted line for each sex. The line for males is higher at every age shown, by about 210 grams at 36 weeks and about 140 grams at 40 weeks, because the line for females is steeper."
 bw <-
   bw |>
-  mutate(
-    predlm2 = predict(bw_lm2)
-  ) |>
+  mutate(predlm2 = predict(bw_lm2)) |>
   arrange(sex, age)
 
 plot1_interact <-
-  plot1 %+% bw +
+  plot1 %+%
+  bw +
   geom_line(aes(y = predlm2))
 
-print(plot1_interact)
+plot1_interact
 ```
+
+Birthweight model with an [interaction](#def-interaction) between sex and gestational age
+
+:::
 
 :::

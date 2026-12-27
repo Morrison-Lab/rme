@@ -1,0 +1,3 @@
+::: notes
+See also [the likelihood ratio test for linear models](linear-models-fit-and-selection.qmd#sec-linreg-LRT).
+:::

@@ -1,0 +1,17 @@
+:::{#def-time-to-event}
+
+#### Time-to-event variable
+
+<!-- wiktionary-link: allow: the cited article describes the time to an event as the outcome that survival analysis studies -->
+Let $C_0$ be the calendar time
+when a person's [follow-up](@mds:def-follow-up) starts,
+such as the date of a diagnosis.
+Let $C_1 \ge C_0$ be the calendar time of the event that the study is about, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+such as a relapse or a death.
+The **time-to-event variable** $T$ is the [random variable](@pds:def-random-variable)
+that gives the time between the two [@wikipedia_survival_analysis]:
+
+$$T \eqdef C_1 - C_0$$ {#eq-time-to-event}
+
+So $T$ takes values in $[0, \infty)$.
+:::

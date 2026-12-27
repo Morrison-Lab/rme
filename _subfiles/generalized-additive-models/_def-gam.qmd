@@ -1,17 +1,20 @@
 ::::{#def-gam}
 #### Generalized additive model
+<!-- local-definition-ok: restates the lds model in this chapter's notation, with the exponential family and the smooth terms stated -->
 
-Let $Y$ be a response variable with conditional distribution from an exponential family (Gaussian, [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), Poisson, etc.), and let $X = (X_1, \ldots, X_p)$ be predictors.
-A **generalized additive model** (GAM) specifies
+Let $\Outvar$ be an [outcome](#def-outcome) whose [conditional distribution](@pds:def-cond-distribution) comes from an [exponential family](@sds:def-exponential-family)
+([Gaussian](@pds:def-normal), [binomial](@pds:def-binomial), [Poisson](@pds:def-poisson), etc.),
+and let $\vPredvar = (\Predvar_1, \ldots, \Predvar_p)$ be [predictors](#def-predictors).
+A **generalized additive model** (GAM) specifies [@wikipedia_generalized_additive_model]:
 
-$$g(\E{Y \mid X = x}) = \b_0 + f_1(x_1) + f_2(x_2) + \cdots + f_p(x_p),$$
+<!-- check-literal-math-letters: allow -->
+$$\linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = \b_0 + f_1(\predvar_1) + f_2(\predvar_2) + \cdots + f_p(\predvar_p)$$ {#eq-gam}
 
-where:
-
-- $g$ is a link function (identity for Gaussian, logit for binary,
-  log for Poisson --- same as in a GLM).
-- Each $f_j$ is a **smooth function** of the $j$-th predictor,
-  estimated from the data.
-- $\b_0$ is an intercept (sometimes absorbed into one of the $f_j$'s
-  via a centering constraint).
+- $\link$ is a [link function](#def-link-function)
+  as in a [GLM](#def-glm):
+  the identity for Gaussian, the [logit function](#def-logit-fn) for binary, and the [log](@mds:def-natural-log) for Poisson. <!-- check-term-links: allow: the identity link leaves the mean as it is, and is not an identity between expressions -->
+- Each $f_j$ is a smooth function of predictor $j$, <!-- check-term-links: allow: smooth in a GAM means a curve with few wiggles, not an infinitely differentiable function; the remark after the example explains it -->
+  [estimated](@sds:def-estimate) from the [data](@sds:def-data-set).
+- $\b_0$ is an [intercept term](@sds:def-slr-intercept),
+  sometimes absorbed into one of the $f_j$ by a centering constraint.
 ::::

@@ -28,6 +28,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - check-render-headers
       - Check for secrets
       - Spellcheck
+      - Sync site scaffolding
       - Clean up PR Previews
       - Copilot Setup Steps
       - Lint Workflows
