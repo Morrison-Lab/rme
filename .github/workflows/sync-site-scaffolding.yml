@@ -1,0 +1,34 @@
+# Keep the files this site shares with the lab's other sites the same as their
+# originals in Morrison-Lab/gha.
+# The weekly run (or a manual dispatch) copies each file at its upstream commit,
+# records the commits and sha256 hashes in the manifest,
+# and opens a pull request only when something changed.
+# Do not edit these files here; edit them in the repository that owns them.
+#
+# `bundles` names a list kept in gha (vendor-shared-files/bundles/), so a file
+# added to the list arrives here with no edit to this workflow (gha#3009).
+# `dest-files` only moves the script into chapters/, where _quarto-website.yml
+# loads it.
+# decompose: allow GitHub runs a workflow only from the repository that holds it, and the steps are gha's
+name: Sync site scaffolding
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'  # Weekly on Monday at 07:00 UTC
+
+jobs:
+  sync:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
+    with:
+      bundles: |
+        dependency-graph
+      dest-files: |
+        Morrison-Lab/gha:build-dependency-graph/dependency-graph.js=chapters/dependency-graph.js
+      manifest-path: .github/site-scaffolding.json
+      pr-branch: automated/sync-site-scaffolding
+    secrets:
+      WORKFLOW_TOKEN: ${{ secrets.WORKFLOW_TOKEN }}
