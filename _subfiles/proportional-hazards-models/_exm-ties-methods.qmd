@@ -1,0 +1,119 @@
+::: {#exm-ties-methods}
+#### The choice of method matters when many failures are tied
+
+```{r}
+#| label: ties-methods
+#| code-fold: true
+library(survival)
+data(drug6mp, package = "KMsurv")
+ties_data <- tibble::tibble(
+  weeks = c(drug6mp$t1, drug6mp$t2),
+  relapse = c(rep(1, times = nrow(drug6mp)), drug6mp$relapse),
+  on_6mp = rep(c(0, 1), each = nrow(drug6mp))
+)
+
+ties_formula <- Surv(weeks, relapse) ~ on_6mp
+ties_options <- c(
+  "Breslow" = "breslow",
+  "Efron" = "efron",
+  "Exact partial" = "exact"
+)
+ties_fits <- purrr::map(
+  ties_options,
+  \(option) coxph(ties_formula, ties_data, ties = option)
+)
+ties_iterations <- purrr::map_dbl(ties_fits, "iter")
+stopifnot(ties_iterations < coxph.control()$iter.max)
+
+ties_estimates <- purrr::map_dbl(ties_fits, coef)
+relapse_weeks <- ties_data$weeks[ties_data$relapse == 1]
+```
+
+In the leukemia trial [@freireich1963effect],
+`r length(relapse_weeks)` children relapsed,
+at only `r dplyr::n_distinct(relapse_weeks)` distinct weeks.
+The [estimated](@sds:def-estimate) [log hazard ratio](#def-loghaz) for 6-MP against placebo is:
+
+- **[Breslow's method](#def-breslow-ties):** `r sprintf("%.2f", ties_estimates[["Breslow"]])`
+- **[Efron's method](#def-efron-ties):** `r sprintf("%.2f", ties_estimates[["Efron"]])`
+- **Exact partial likelihood:** `r sprintf("%.2f", ties_estimates[["Exact partial"]])`
+
+@fig-ties-methods shows the function that each method maximizes.
+R's `coxph()` uses Efron's method unless told otherwise,
+because it is more accurate than Breslow's method and takes no longer to compute
+[@therneau2026survival, `coxph` help page].
+With few ties, the methods give nearly the same answer.
+
+:::: {#fig-ties-methods}
+
+```{r}
+#| label: ties-methods-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Three concave curves of log partial likelihood,
+#|   each measured from its own maximum,
+#|   against the log hazard ratio from minus 3 to 0.
+#|   Dotted lines mark the maxima:
+#|   Breslow's is closest to 0, then Efron's, then the exact partial likelihood's.
+ties_curves <- tidyr::expand_grid(
+  method = names(ties_options),
+  log_hr = seq(-3, 0, by = 0.05)
+) |>
+  dplyr::mutate(
+    loglik = purrr::map2_dbl(
+      method,
+      log_hr,
+      \(method, log_hr) {
+        # no iterations: evaluate the function at `init`
+        no_steps <- coxph.control(iter.max = 0)
+        fit <- coxph(
+          ties_formula,
+          ties_data,
+          ties = ties_options[[method]],
+          init = log_hr,
+          control = no_steps
+        )
+        fit$loglik[[1]]
+      }
+    )
+  ) |>
+  dplyr::mutate(
+    from_max = loglik - max(loglik),
+    .by = method
+  )
+ties_maxima <- tibble::enframe(
+  ties_estimates,
+  name = "method",
+  value = "log_hr"
+)
+
+ggplot2::ggplot(ties_curves) +
+  ggplot2::aes(x = log_hr, colour = method) +
+  ggplot2::geom_line(ggplot2::aes(y = from_max)) +
+  ggplot2::geom_vline(
+    ggplot2::aes(xintercept = log_hr, colour = method),
+    data = ties_maxima,
+    linetype = "dotted"
+  ) +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "Breslow" = "#D55E00",
+      "Efron" = "#0072B2",
+      "Exact partial" = "#009E73"
+    )
+  ) +
+  ggplot2::labs(
+    x = "Log hazard ratio (6-MP vs. placebo)",
+    y = "Log partial likelihood\n(difference from its maximum)",
+    colour = "Method"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Log partial likelihood](#thm-ph-partial-loglik) for the leukemia trial under three methods for tied failures.
+Dotted lines mark the [estimates](@sds:def-estimate).
+
+::::
+
+:::

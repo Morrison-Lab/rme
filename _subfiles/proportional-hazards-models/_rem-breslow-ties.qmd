@@ -1,0 +1,26 @@
+::: {#rem-breslow-ties}
+#### Two other ways to write Breslow's partial likelihood
+
+[Breslow's partial likelihood](#def-breslow-ties) gives each tied subject a factor of its own,
+as if the failures were distinct
+and nobody left the [risk set](#def-risk-set) between them:
+
+$$
+\Lik^*_{\text{Breslow}}(\vb) =
+\prodto{i}{K} \prod_{j \in D_i}
+\frac{\red{\hazfactor(\vx_j)}}{\red{S_i}}
+$$ {#eq-breslow-ties-factors}
+
+Its numerator is also the [risk score](#def-risk-score) of one artificial subject,
+whose [covariates](@sds:def-covariate) are the sums $\vec{s}_i = \sum_{j \in D_i} \vx_j$ over the tied subjects:
+
+$$
+\prod_{j \in D_i} \expf{\tp{\vx_j}\vb}
+= \expf{\sum_{j \in D_i} \tp{\vx_j}\vb}
+= \expf{\tp{\vec{s}_i}\vb}
+$$ {#eq-breslow-ties-sum}
+
+Breslow's method works best when few failures are tied.
+It is the default in some software, including PROC PHREG in SAS.
+
+:::
