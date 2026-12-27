@@ -1,0 +1,15 @@
+:::{#def-left-truncation}
+#### Left truncation
+
+<!-- wiktionary-link: allow: the cited textbook defines the phrase as survival studies use it -->
+
+Let $T$ be the time of a person's [event](@pds:def-event),
+and let $V$ be the time at which the person can enter the study,
+both measured from the same time origin.
+The event times are **left-truncated** by the entry times
+if the study only includes people whose event has not happened before they enter [@klein2003survival]:
+
+$$
+T > V
+$$ {#eq-left-truncation}
+:::
