@@ -3,7 +3,7 @@
 #### Potential mean (mean potential outcome)
 
 The **potential mean** (or **mean potential outcome**) under treatment $A = a$ is
-the [expected value](@pds:def-expectation) of the [potential outcome](#def-potential-outcomes) $Y^a$: <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+the [expected value](@pds:def-expectation) of the [potential outcome](#def-potential-outcomes) $\Outvar^a$: <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 $$\mu_a \eqdef \E{Y^a}$$
 :::
