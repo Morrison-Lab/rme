@@ -2,7 +2,7 @@
 #### Durbin-Watson statistic
 
 The **Durbin-Watson statistic** is
-the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of squared changes between successive [residuals](linear-model-diagnostics.qmd#def-resid-fitted),
+the [sum](@mds:def-summation) of squared changes between successive [residuals](#def-resid-fitted),
 divided by the sum of squared residuals
 [@kutner2005applied, Chapter 12;
 @chatterjee2015regression, Chapter 8;
