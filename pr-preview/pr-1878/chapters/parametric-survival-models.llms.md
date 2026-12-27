@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 14:06:56 (UTC)
+Last modified: 2026-12-27: 20:07:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -422,107 +422,62 @@ $$\begin{aligned}
 
 The Weibull distribution provides more flexibility than the exponential. [Figure 3](#fig-exm-weibull-hazards) shows some Weibull hazard functions, with $\lambda = 1$ and $p$ varying:
 
-Show R code
-
-``` downlit
-library(ggplot2)
-library(eha)
-lambda <- 1
-
-ggplot() +
-  geom_function(
-    aes(col = "0.25"),
-    fun = \(x) hweibull(x, shape = 0.25, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "0.5"),
-    fun = \(x) hweibull(x, shape = 0.5, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "1"),
-    fun = \(x) hweibull(x, shape = 1, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "1.5"),
-    fun = \(x) hweibull(x, shape = 1.5, scale = 1 / lambda)
-  ) +
-  geom_function(
-    aes(col = "2"),
-    fun = \(x) hweibull(x, shape = 2, scale = 1 / lambda)
-  ) +
-  theme_bw() +
-  xlim(0, 2.5) +
-  ylab(expr(h(t))) +
-  theme(axis.title.y = element_text(angle = 0)) +
-  theme(legend.position = "bottom") +
-  guides(
-    col =
-      guide_legend(
-        title = "p",
-        label.theme = element_text(size = 12)
-      )
-  )
-```
-
 > **NOTE:**
 >
-> [![Five curves of the hazard h(t) against time t from 0 to 2.5, one for each shape p. The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1, and the curves for p = 1.5 and 2 rise from 0.](parametric-survival-models_files/figure-html/fig-exm-weibull-hazards-1.png)](parametric-survival-models_files/figure-html/fig-exm-weibull-hazards-1.png "Figure 3: Hazard functions for Weibull distribution")
+> Show R code
 >
-> Figure 3: Hazard functions for Weibull distribution
+> ``` downlit
+> library(ggplot2)
+> shapes <- c(0.25, 0.5, 1, 1.5, 2)
+> times <- seq(0.02, 2.5, by = 0.02)
+> tidyr::expand_grid(shape = shapes, time = times) |>
+>   dplyr::mutate(
+>     hazard = eha::hweibull(time, shape = shape, scale = 1),
+>     shape = factor(shape)
+>   ) |>
+>   ggplot() +
+>   aes(x = time, y = hazard, color = shape) +
+>   geom_line() +
+>   labs(x = "Time (t)", y = "Hazard, h(t)", color = "p") +
+>   theme_bw() +
+>   theme(legend.position = "bottom")
+> ```
+>
+> [![Five curves of the hazard h(t) against time t from 0 to 2.5, one for each shape p. The curves for p = 0.25 and 0.5 fall, the curve for p = 1 is flat at 1, and the curves for p = 1.5 and 2 rise from 0.](parametric-survival-models_files/figure-html/unnamed-chunk-3-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-3-1.png "Figure 3: Hazard functions of five Weibull distributions with \lambda = 1. Their shapes p are 0.25, 0.5, 1, 1.5, and 2. The hazard falls over time when p < 1 and rises when p > 1.")
+>
+> Figure 3: [Hazard functions](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of five [Weibull distributions](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with $\lambda = 1$. Their shapes $p$ are 0.25, 0.5, 1, 1.5, and 2. The [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) falls over time when $p < 1$ and rises when $p > 1$.
 
 ------------------------------------------------------------------------
 
-Show R code
-
-``` downlit
-library(ggplot2)
-lambda <- 1
-
-ggplot() +
-  geom_function(
-    aes(col = "0.25"),
-    fun = pweibull,
-    args = list(shape = 0.25, scale = 1 / lambda, lower.tail = FALSE)
-  ) +
-  geom_function(
-    aes(col = "0.5"),
-    fun = pweibull,
-    args = list(shape = 0.5, scale = 1 / lambda, lower.tail = FALSE)
-  ) +
-  geom_function(
-    aes(col = "1"),
-    fun = pweibull,
-    args = list(shape = 1, scale = 1 / lambda, lower.tail = FALSE)
-  ) +
-  geom_function(
-    aes(col = "1.5"),
-    fun = pweibull,
-    args = list(shape = 1.5, scale = 1 / lambda, lower.tail = FALSE)
-  ) +
-  geom_function(
-    aes(col = "2"),
-    fun = pweibull,
-    args = list(shape = 2, scale = 1 / lambda, lower.tail = FALSE)
-  ) +
-  theme_bw() +
-  xlim(0, 2.5) +
-  ylab("Survival\nprobability,\nS(t)") +
-  theme(axis.title.y = element_text(angle = 0)) +
-  theme(legend.position = "bottom") +
-  guides(
-    col =
-      guide_legend(
-        title = "p",
-        label.theme = element_text(size = 12)
-      )
-  )
-```
+[Figure 4](#fig-surv-weibull) shows the [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of the same [distributions](https://morrison-lab.github.io/pds/distributions.html#def-weibull).
 
 > **NOTE:**
 >
-> [![](parametric-survival-models_files/figure-html/fig-surv-weibull-1.png)](parametric-survival-models_files/figure-html/fig-surv-weibull-1.png "Figure 4: Survival functions for Weibull distribution")
+> Show R code
 >
-> Figure 4: Survival functions for Weibull distribution
+> ``` downlit
+> library(ggplot2)
+> shapes <- c(0.25, 0.5, 1, 1.5, 2)
+> times <- seq(0, 2.5, by = 0.01)
+> tidyr::expand_grid(shape = shapes, time = times) |>
+>   dplyr::mutate(
+>     survival = pweibull(
+>       time,
+>       shape = shape, scale = 1, lower.tail = FALSE
+>     ),
+>     shape = factor(shape)
+>   ) |>
+>   ggplot() +
+>   aes(x = time, y = survival, color = shape) +
+>   geom_line() +
+>   labs(x = "Time (t)", y = "Survival probability, S(t)", color = "p") +
+>   theme_bw() +
+>   theme(legend.position = "bottom")
+> ```
+>
+> [![Five falling curves of survival probability against time t from 0 to 2.5, one for each shape p. All start at 1 and cross at time 1, where they are about 0.37. The curve for p = 0.25 drops fastest before time 1 and is highest after it. The curve for p = 2 does the opposite.](parametric-survival-models_files/figure-html/unnamed-chunk-4-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-4-1.png "Figure 4: Survival functions of five Weibull distributions with \lambda = 1. Their shapes p are 0.25, 0.5, 1, 1.5, and 2. All five curves cross at t = 1.")
+>
+> Figure 4: [Survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of five [Weibull distributions](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with $\lambda = 1$. Their shapes $p$ are 0.25, 0.5, 1, 1.5, and 2. All five curves cross at $t = 1$.
 
 ## 1.3 Exponential Regression
 
@@ -1158,43 +1113,43 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 
 To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](../chapters/proportional-hazards-models.llms.md#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), $\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t$, in [Figure 6](#fig-weibull-cloglog-check):
 
-Show R code
-
-``` downlit
-# plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,
-# so that the ticks are in weeks and in units of cumulative hazard,
-# rather than in the logs of those quantities;
-# log10 is not finite at 0, so leave out the points where H(t) = 0
-# (before the first event) and where S(t) = 0 (so that H(t) is infinite):
-survfit(
-  formula = surv ~ rx,
-  data = anderson
-) |>
-  broom::tidy() |>
-  dplyr::mutate(cumhaz = -log(estimate)) |>
-  dplyr::filter(time > 0, cumhaz > 0, is.finite(cumhaz)) |>
-  ggplot() +
-  aes(x = time, y = cumhaz, col = strata) +
-  geom_step() +
-  theme_bw() +
-  scale_x_continuous(
-    trans = "log10",
-    labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-    name = "Time (weeks, log scale)"
-  ) +
-  scale_y_continuous(
-    trans = "log10",
-    labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-    name = "Cumulative hazard H(t) (log scale)"
-  ) +
-  theme(legend.position = "bottom", legend.title = element_blank())
-```
-
 > **NOTE:**
 >
-> [![Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel. ](parametric-survival-models_files/figure-html/fig-weibull-cloglog-check-1.png)](parametric-survival-models_files/figure-html/fig-weibull-cloglog-check-1.png "Figure 6: Cumulative hazard curves by treatment group, on log-spaced axes (complementary log-log survival curves)")
+> Show R code
 >
-> Figure 6: Cumulative hazard curves by treatment group, on log-spaced axes (complementary log-log survival curves)
+> ``` downlit
+> # plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,
+> # so that the ticks are in weeks and in units of cumulative hazard,
+> # rather than in the logs of those quantities;
+> # log10 is not finite at 0, so leave out the points where H(t) = 0
+> # (before the first event) and where S(t) = 0 (so that H(t) is infinite):
+> survfit(
+>   formula = surv ~ rx,
+>   data = anderson
+> ) |>
+>   broom::tidy() |>
+>   dplyr::mutate(cumhaz = -log(estimate)) |>
+>   dplyr::filter(time > 0, cumhaz > 0, is.finite(cumhaz)) |>
+>   ggplot() +
+>   aes(x = time, y = cumhaz, col = strata) +
+>   geom_step() +
+>   theme_bw() +
+>   scale_x_continuous(
+>     trans = "log10",
+>     labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
+>     name = "Time (weeks, log scale)"
+>   ) +
+>   scale_y_continuous(
+>     trans = "log10",
+>     labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
+>     name = "Cumulative hazard H(t) (log scale)"
+>   ) +
+>   theme(legend.position = "bottom", legend.title = element_blank())
+> ```
+>
+> [![Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel.](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png "Figure 6: Estimated cumulative hazard curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log survival curves).")
+>
+> Figure 6: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn)).
 
 If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.
 
@@ -1481,7 +1436,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-7-1.png "Figure 8: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
+> > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-html/unnamed-chunk-10-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-10-1.png "Figure 8: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
 > >
 > > Figure 8: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the [gamma regression model](#def-gamma-regression).
 
@@ -1576,7 +1531,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-8-1.png "Figure 9: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")
+> > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-html/unnamed-chunk-11-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-11-1.png "Figure 9: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")
 > >
 > > Figure 9: The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean. The line shows the standard deviation that the [gamma regression model](#def-gamma-regression) implies.
 
@@ -1646,7 +1601,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   )
 > > ```
 > >
-> > [![Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1.](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-9-1.png "Figure 10: Gamma regression describes the mean of urinary copper, and the model for log copper does not.")
+> > [![Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1.](parametric-survival-models_files/figure-html/unnamed-chunk-12-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-12-1.png "Figure 10: Gamma regression describes the mean of urinary copper, and the model for log copper does not.")
 > >
 > > Figure 10: [Gamma regression](#def-gamma-regression) describes the mean of urinary copper, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper does not.
 
