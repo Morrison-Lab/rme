@@ -1,6 +1,6 @@
 :::{.proof}
 
-Without [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), every subject has [risk score](proportional-hazards-models.qmd#def-risk-score) 1:
+Without [covariates](@sds:def-covariate), every subject has [risk score](#def-risk-score) 1:
 
 $$
 \ba

@@ -49,14 +49,14 @@ rbind(
   )
 ```
 
-[Estimated](@sds:def-estimate) uranium [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) over the counties of Minnesota,
+[Estimated](@sds:def-estimate) uranium [coefficient](#def-linear-predictor) over the counties of Minnesota,
 with its [standard error](@sds:def-standard-error) (SE)
 and the model's [AIC](@sds:def-aic).
 
 :::
 
 In @tbl-uranium-gls,
-the three fits agree on the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) and its [standard error](@sds:def-standard-error).
+the three fits agree on the [coefficient](#def-linear-predictor) and its [standard error](@sds:def-standard-error).
 The models with [correlated](@pds:def-correlation) [errors](@pds:def-deviation-pop-mean) have the higher [AIC](@sds:def-aic),
 because they fit no better
 and have more parameters.

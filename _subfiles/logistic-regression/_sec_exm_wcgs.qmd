@@ -93,7 +93,7 @@ wcgs <- wcgs |>
 
 ### Data by age and personality type
 
-For now, we will look at the [interaction](Intro-to-GLMs.qmd#def-interaction) between age and personality
+For now, we will look at the [interaction](#def-interaction) between age and personality
 type (`dibpat`). 
 To make it easier to visualize the data, 
 we summarize the event rates for each combination of age:
@@ -188,7 +188,7 @@ chd_glm_contrasts |>
 
 {{< slidebreak >}}
 
-We can get the corresponding [odds ratio](binary-outcome-associations.qmd#def-OR) estimates ($e^{\hat{\beta}}$s) 
+We can get the corresponding [odds ratio](#def-OR) estimates ($e^{\hat{\beta}}$s) 
 by passing `exponentiate = TRUE` to `parameters()`:
 
 ```{r}
@@ -234,7 +234,7 @@ chd_glm_strat |>
 
 {{< slidebreak >}}
 
-Again, we can get the corresponding [odds ratios](binary-outcome-associations.qmd#def-OR) ($e^{\beta}$s) by passing
+Again, we can get the corresponding [odds ratios](#def-OR) ($e^{\beta}$s) by passing
 `exponentiate = TRUE` to `parameters()`:
 
 ```{r}

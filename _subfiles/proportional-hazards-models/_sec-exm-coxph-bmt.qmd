@@ -10,8 +10,8 @@ bmt_cox <- coxph(Surv(t2, d3) ~ group, data = bmt)
 summary(bmt_cox)
 ```
 
-The table provides [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) comparing groups 2 and 3 to group 1.
-Group 3 has the highest [hazard](intro-to-survival-analysis.qmd#def-hazard), so the most [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) comparison is
+The table provides [hypothesis tests](@sds:sec-hypothesis-tests) comparing groups 2 and 3 to group 1.
+Group 3 has the highest [hazard](#def-hazard), so the most [significant](@sds:def-statistically-significant) comparison is
 not directly shown.
 
 The [coefficient](#def-linear-predictor) `r round(coef(bmt_cox)["groupHigh Risk AML"], 4)`
@@ -42,12 +42,12 @@ useful.
 `summary()` prints three tests for whether the model with the group
 covariate is better than the one without
 
--   `Likelihood ratio test` ([chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist))
+-   `Likelihood ratio test` ([chi-squared](@sds:def-chi-square-dist))
 -   `Wald test` (also chi-squared), obtained by adding the squares of the z-scores
--   `Score` = [log-rank test](nonparametric-survival-analysis.qmd#thm-logrank-two-group), as with comparison of [survival functions](intro-to-survival-analysis.qmd#def-surv-fn).
+-   `Score` = [log-rank test](#thm-logrank-two-group), as with comparison of [survival functions](#def-surv-fn).
 
-The [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt) is probably best in smaller samples, followed
-by the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test).
+The [likelihood ratio test](#def-lrt) is probably best in smaller samples, followed
+by the [Wald test](@sds:def-wald-test).
 
 ## Survival Curves from the Cox Model
 
@@ -96,9 +96,9 @@ and from the [Cox model](#def-ph-model) (`Cox`).
 Time is in days.
 :::
 
-When we use `survfit()` with a [Cox model](proportional-hazards-models.qmd#def-ph-model),
+When we use `survfit()` with a [Cox model](#def-ph-model),
 we have to specify the covariate levels we are interested in;
-the argument `newdata` should include a `data.frame` with the same named columns as the [predictors](Intro-to-GLMs.qmd#def-predictors) in the Cox model and one or more levels of each.
+the argument `newdata` should include a `data.frame` with the same named columns as the [predictors](#def-predictors) in the Cox model and one or more levels of each.
 
 {{< slidebreak >}}
 

@@ -1,8 +1,11 @@
 :::{#exm-quasipoisson}
 #### Quasipoisson standard errors
 
+<!-- no-figure: the example is a short calculation from three given numbers -->
+
+<!-- hybrid-ok: the sentence lists the given numbers beside their symbols -->
 Suppose a Poisson regression model with an intercept and $p = 2$ covariates
-is fit to $n = 50$ observations,
+is fit to $\nobs = 50$ [observations](@sds:def-observation),
 the Pearson $\chi^2$ statistic is $94$,
 and the Poisson regression standard error of $\eb_1$ is $0.10$.
 By @eq-quasipoisson-theta:
@@ -17,7 +20,7 @@ $$
 &= 2
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-exm-quasipoisson-theta}
 
 so the quasipoisson standard error of $\eb_1$ is
 
@@ -29,7 +32,7 @@ $$
 &\approx 0.141
 && \text{(evaluate)}
 \ea
-$$
+$$ {#eq-exm-quasipoisson-se}
 
 The point estimate $\eb_1$ does not change,
 but its 95% confidence interval becomes $\sqrt{2} \approx 1.41$ times as wide.

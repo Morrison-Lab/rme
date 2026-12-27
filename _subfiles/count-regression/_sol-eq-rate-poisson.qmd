@@ -1,6 +1,6 @@
 :::{#sol-eq-rate-poisson}
-$\lambda = \mu/t$,
-so $\lambda$ is an event rate per unit of exposure $t$.
+$\rate = \mean/t$,
+so $\rate$ is an [event rate](@pds:def-event-rate) per unit of [exposure](@pds:def-exposure) $t$.
 For example:
 
 - 3.1 cyclones *per year*,

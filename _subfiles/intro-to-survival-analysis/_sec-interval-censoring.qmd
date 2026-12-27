@@ -45,7 +45,7 @@ but we know it occurred within a specific time interval.
 
 **When intervals are regularly spaced:**
 
-- Pooled [logistic regression](logistic-regression.qmd#def-logistic-regression) [@vittinghoff2e, Section 5.5.2]
+- Pooled [logistic regression](#def-logistic-regression) [@vittinghoff2e, Section 5.5.2]
   can handle [interval censoring](#def-interval-censoring)
   when intervals arise from
   a regular study follow-up schedule
@@ -109,6 +109,6 @@ The interval-censored structure for these three participants is:
 
 Since visits occur every 3 months,
 the infection time is known to within a 3-month window.
-This regular spacing allows pooled [logistic regression](logistic-regression.qmd#def-logistic-regression)
+This regular spacing allows pooled [logistic regression](#def-logistic-regression)
 to handle the interval censoring,
 as described in [@vittinghoff2e, Section 5.5.2].

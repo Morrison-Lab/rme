@@ -13,10 +13,10 @@ bmi_var <- var(hers_me$BMI)
 bmi_slope <- bmi_cov / bmi_var
 ```
 
-We treat the `r format(nrow(hers_me), big.mark = ",")` women in HERS who did not have diabetes as a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population),
-with fasting glucose (mg/dL) as the [outcome](Intro-to-GLMs.qmd#def-outcome) and body mass index (BMI, kg/m²) as the [predictor](Intro-to-GLMs.qmd#def-predictors).
+We treat the `r format(nrow(hers_me), big.mark = ",")` women in HERS who did not have diabetes as a [population](@sds:def-population),
+with fasting glucose (mg/dL) as the [outcome](#def-outcome) and body mass index (BMI, kg/m²) as the [predictor](#def-predictors).
 
-The [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is `r sprintf("%.2f", bmi_cov)` and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of BMI is `r sprintf("%.2f", bmi_var)`,
+The [covariance](@pds:def-cov) is `r sprintf("%.2f", bmi_cov)` and the [variance](@pds:def-variance) of BMI is `r sprintf("%.2f", bmi_var)`,
 so the [slope](#def-population-slope) is $`r sprintf("%.2f", bmi_cov)` / `r sprintf("%.2f", bmi_var)` = `r sprintf("%.3f", bmi_slope)`$ mg/dL per kg/m².
 @fig-population-slope shows the line with that slope.
 
@@ -37,7 +37,7 @@ hers_me |>
 ```
 
 Fasting glucose and BMI for the HERS women without diabetes,
-with the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+with the [least squares](@sds:def-ols) line.
 
 :::
 

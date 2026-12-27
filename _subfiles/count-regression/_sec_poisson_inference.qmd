@@ -29,7 +29,7 @@ $$ {#eq-pois-rate-ratio-ci}
 ### Hypothesis tests for regression coefficients
 
 To [test](@sds:sec-hypothesis-tests) $H_0: \b_j = \b_{j,0}$ against a one- or [two-sided alternative](@sds:def-two-sided-alternative),
-compute the [Wald $z$-statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test):
+compute the [Wald $z$-statistic](@sds:def-wald-test):
 
 $$
 z = \frac{\eb_j - \b_{j,0}}{\ese{\eb_j}}
@@ -47,13 +47,13 @@ i.e., that covariate $j$ has no association with the outcome rate.
 ### Comparing nested models
 
 To compare a smaller model $M_0$ (with $p_0$ parameters) to a larger model
-$M_1$ (with $p_1 > p_0$ parameters), use the [likelihood ratio test statistic](multiple-logistic-regression.qmd#def-lrt-statistic):
+$M_1$ (with $p_1 > p_0$ parameters), use the [likelihood ratio test statistic](#def-lrt-statistic):
 
 $$
 G^2 = 2\sb{\est{\llik}_1 - \est{\llik}_0}
 $$ {#eq-pois-lrt}
 
-where $\est{\llik}_1$ and $\est{\llik}_0$ are the maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
+where $\est{\llik}_1$ and $\est{\llik}_0$ are the maximized [log-likelihoods](@sds:def-loglik)
 of $M_1$ and $M_0$ respectively.
 
 Under $H_0$ that the additional $p_1 - p_0$ parameters are all zero,

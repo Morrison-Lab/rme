@@ -19,7 +19,7 @@ plot1_interact +
   )
 ```
 
-[fitted values](Linear-models-overview.qmd#def-fitted-value)
+[fitted values](#def-fitted-value)
 
 :::
 
@@ -63,6 +63,6 @@ print(plot_bw_resid + facet_wrap(~sex))
 
 :::
 
-Fitted values and residuals for [interaction](Intro-to-GLMs.qmd#def-interaction) model for `birthweight` data
+Fitted values and residuals for [interaction](#def-interaction) model for `birthweight` data
 
 :::

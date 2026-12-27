@@ -1,6 +1,6 @@
 #### Interpreting the layout of the covariance matrix
 
-The [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $\widehat{\Covt}(\evb)$ is a $p \times p$ [symmetric matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-symmetric-matrix),
+The [covariance matrix](@pds:def-cov-vec-x) $\widehat{\Covt}(\evb)$ is a $p \times p$ [symmetric matrix](@lads:def-symmetric-matrix),
 where $p$ is the number of regression coefficients
 (including the intercept, if present).
 Its rows and columns correspond to those $p$ coefficient estimates.
@@ -27,10 +27,10 @@ $$
 
 Specifically, the matrix entries represent:
 
-- The **diagonal** entries are the **[variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)** of the individual coefficient estimates:
+- The **diagonal** entries are the **[variances](@pds:def-variance)** of the individual coefficient estimates:
   the entry in matrix position $(j+1, j+1)$ is $\Var{\hat\b_j}$,
   for $j = 0, 1, \ldots, p - 1$.
-- The **off-diagonal** entries are the **[covariances](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov)** between pairs of coefficient estimates:
+- The **off-diagonal** entries are the **[covariances](@pds:def-cov)** between pairs of coefficient estimates:
   the entry in matrix position $(i+1, j+1)$ is $\Covs{\hat\b_i}{\hat\b_j}$,
   for $i \neq j$.
 - The matrix is **symmetric**: $\Covs{\hat\b_i}{\hat\b_j} = \Covs{\hat\b_j}{\hat\b_i}$.
@@ -66,12 +66,12 @@ The estimate of that matrix, $\hat{\Covt}\paren{\eb}$ is in @tbl-vcov.
 bw_lm2 |> vcov()
 ```
 
-Covariance matrix of $\evb$ for `birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact) (with [interaction term](Intro-to-GLMs.qmd#def-interaction-term))
+Covariance matrix of $\evb$ for `birthweight` [model](Linear-models-overview.qmd#eq-BW-lm-interact) (with [interaction term](#def-interaction-term))
 
 :::
 
 ::: notes
-The square roots of the diagonal entries give the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the coefficient estimates:
+The square roots of the diagonal entries give the [standard errors](@sds:def-SE) of the coefficient estimates:
 :::
 
 ```{r}
@@ -91,7 +91,7 @@ bw_lm2 |>
 ```
 
 ::: notes
-So we can do [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) exactly as in the one-variable case we looked at previously.
+So we can do [confidence intervals](@sds:def-confidence-interval), [hypothesis tests](@sds:sec-hypothesis-tests), and [p-values](@sds:def-p-value) exactly as in the one-variable case we looked at previously.
 :::
 
 :::

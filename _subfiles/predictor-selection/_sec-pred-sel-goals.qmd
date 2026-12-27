@@ -6,7 +6,7 @@ the inferential goal of the analysis.
 
 ### Goal 1: Prediction {#sec-pred-sel-goal-pred}
 
-The primary aim is to minimize [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error) for new observations.
+The primary aim is to minimize [prediction error](@pds:def-prediction-error) for new observations.
 The predictors' individual causal interpretations are secondary.
 
 {{< slidebreak >}}
@@ -30,7 +30,7 @@ the association between a specific exposure and the outcome.
 
 {{< include _subfiles/predictor-selection/_exm-pred-sel-goal-eval.qmd >}}
 
-In observational studies, [confounding](causal-inference.qmd#def-confounding-obs) is the primary concern.
+In observational studies, [confounding](#def-confounding-obs) is the primary concern.
 In randomized trials (like HERS), treatment is already unconfounded
 by design, but adjusting for strong prognostic covariates can
 improve precision.

@@ -3,7 +3,7 @@
 
 We continue @exm-vif-hers.
 We fit the model for LDL cholesterol again, without waist circumference.
-Then we compute the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the BMI [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) in each model
+Then we compute the [standard error](@sds:def-SE) of the BMI [coefficient](#def-linear-predictor) in each model
 from @thm-vif-variance.
 
 ```{r}
@@ -27,7 +27,7 @@ Both standard errors match those from `lm()`.
 Without waist circumference, the standard error is `r round(se_no_waist, 3)`.
 With it, the standard error is `r round(se_waist, 3)`,
 which is `r round(se_waist / se_no_waist, 2)` times as large.
-@fig-vif-se-hers shows the wider [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+@fig-vif-se-hers shows the wider [confidence interval](@sds:def-confidence-interval).
 
 :::{#fig-vif-se-hers}
 
@@ -60,6 +60,6 @@ ggplot2::ggplot(bmi_intervals) +
   ggplot2::theme_bw()
 ```
 
-The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the BMI [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is wider when waist circumference is in the model.
+The [confidence interval](@sds:def-confidence-interval) for the BMI [coefficient](#def-linear-predictor) is wider when waist circumference is in the model.
 :::
 :::

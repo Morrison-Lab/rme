@@ -1,7 +1,7 @@
 :::{#exm-vif-hers}
 #### Body mass index and waist circumference
 
-Suppose we model LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+Suppose we model LDL cholesterol in the HERS [data](@sds:def-data-set)
 using body mass index (BMI), waist circumference, and age.
 In @fig-vif-hers, women with a larger waist circumference tend to have a higher BMI.
 
@@ -19,7 +19,7 @@ ldl_waist <- lm(LDL ~ BMI + waist + age, data = hers_waist)
 stopifnot(all.equal(car::vif(ldl_waist)[["BMI"]], bmi_vif))
 ```
 
-The regression of BMI on the other two [predictors](Intro-to-GLMs.qmd#def-predictors) has $R^2 = `r round(bmi_r2, 4)`$.
+The regression of BMI on the other two [predictors](#def-predictors) has $R^2 = `r round(bmi_r2, 4)`$.
 By @eq-vif, the [variance inflation factor](#def-vif) of BMI is
 $1 / (1 - `r round(bmi_r2, 4)`) = `r round(bmi_vif, 2)`$.
 The `car::vif()` function computes the same number.
@@ -44,6 +44,6 @@ ggplot2::ggplot(hers_waist) +
   ggplot2::theme_bw()
 ```
 
-Body mass index increases with waist circumference in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Body mass index increases with waist circumference in the HERS [data](@sds:def-data-set).
 :::
 :::

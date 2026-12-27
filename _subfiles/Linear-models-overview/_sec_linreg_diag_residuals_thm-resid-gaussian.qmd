@@ -1,7 +1,7 @@
 :::{#thm-resid-gaussian}
 #### Conditional distribution of residuals in Gaussian models
 
-In a [Gaussian linear regression model](Linear-models-overview.qmd#def-lm-general-form),
+In a [Gaussian linear regression model](#def-lm-general-form),
 the [residuals](#def-resid-fitted) $\resid_i$,
 conditional on the design matrix $\mX$,
 are normally distributed:

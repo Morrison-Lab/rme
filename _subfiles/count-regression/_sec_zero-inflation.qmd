@@ -2,7 +2,7 @@
 
 @def-zip-reg assumes a latent (unobserved) [binary variable](@sds:def-binary-var), $Z$.
 Let $\probs(\vx) \eqdef \condPr{Z=1}{\vX=\vx}$ be its success [probability](@pds:def-probability),
-which we model using [logistic regression](logistic-regression.qmd#def-logistic-regression):
+which we model using [logistic regression](#def-logistic-regression):
 
 $$
 \probs(\vx) = \expit(\gamma_0 + \gamma_1 \predvar_1 + \dots + \gamma_p \predvar_p)
@@ -58,6 +58,22 @@ $$ {#eq-zinf-joint}
 {{< slidebreak >}}
 
 {{< include _subfiles/count-regression/_sol-zinf-pmf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-zinf-pmf-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-zinf-pmf-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-zinf-pmf-positive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-zinf-pmf-positive.qmd >}}
 
 {{< slidebreak >}}
 

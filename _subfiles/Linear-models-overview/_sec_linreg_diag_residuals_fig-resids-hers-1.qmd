@@ -47,6 +47,6 @@ hers |>
 with intercept
 :::
 
-[Residuals](#def-resid-fitted) of `hers` data vs [predictors](Intro-to-GLMs.qmd#def-predictors)
+[Residuals](#def-resid-fitted) of `hers` data vs [predictors](#def-predictors)
 
 :::

@@ -35,6 +35,6 @@ with intercept term
 
 :::
 
-[Residuals](#def-resid-fitted) of [interaction](Intro-to-GLMs.qmd#def-interaction) model for `hers` data, with and without intercept term
+[Residuals](#def-resid-fitted) of [interaction](#def-interaction) model for `hers` data, with and without intercept term
 
 :::

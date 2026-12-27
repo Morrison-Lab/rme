@@ -1,7 +1,7 @@
 :::{#exm-anderson-exp-mle}
 #### Exponential rate estimates for the leukemia trial
 
-By the [MLE of the exponential rate parameter](intro-to-survival-analysis.qmd#thm-mle-exp),
+By the [MLE of the exponential rate parameter](#thm-mle-exp),
 each group's estimated hazard rate is its number of relapses
 divided by its total follow-up time:
 
