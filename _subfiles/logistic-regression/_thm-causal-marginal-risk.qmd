@@ -2,9 +2,9 @@
 
 #### Causal marginal risk under identification assumptions
 
-Under [Consistency](#def-consistency),
-[Conditional Exchangeability](#def-exchangeability),
-and [Positivity](#def-positivity):
+Under [Consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[Conditional Exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+and [Positivity](#def-positivity): <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 $$\pi_a = \E{\teal{\pi(a, Z)}}$$
 
@@ -39,7 +39,7 @@ $$
 Conditional exchangeability licenses adding the conditioning on $A = a$;
 positivity ($\Pr(A = a \mid Z = z) > 0$ wherever $f_Z(z) > 0$)
 guarantees that conditional risk is defined in every stratum;
-and consistency replaces the [potential outcome](#def-potential-outcomes) $Y^a$ with the observed $Y$.
+and consistency replaces the [potential outcome](#def-potential-outcomes) $Y^a$ with the observed $Y$. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 :::
 

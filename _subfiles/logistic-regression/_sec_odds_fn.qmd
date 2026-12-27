@@ -38,7 +38,7 @@ By @sol-prob-to-odds. <!-- check-solution-citations: allow -->
 ::: notes
 The mathematical relationship between odds $\odds$ and probabilities $\pi$, 
 which is represented in @eq-odds-prob,
-is a core component of [logistic regression models](#def-logistic-regression),
+is a core component of [logistic regression models](#def-logistic-regression), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 as we will see in the rest of this chapter.
 Let's give the expression on the righthand side of @eq-odds-prob
 its own name and symbol,

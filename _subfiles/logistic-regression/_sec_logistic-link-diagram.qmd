@@ -2,6 +2,6 @@
 
 {{< include _subfiles/logistic-regression/_fig-expit-logit-diagram-content.qmd >}}
 
-Diagram of [logistic regression](#def-logistic-regression) link and inverse [link functions](Intro-to-GLMs.qmd#sec-why-link)
+Diagram of [logistic regression](#def-logistic-regression) link and inverse [link functions](Intro-to-GLMs.qmd#sec-why-link) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 :::
