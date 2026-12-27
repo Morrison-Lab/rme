@@ -1,0 +1,23 @@
+::: {#fig-km-by-hand}
+
+```{r}
+#| label: km-by-hand-plot
+#| fig-alt: "A decreasing step function of time in remission in weeks, from 0 to 35. It starts at 100%, first drops at week 6, and ends near 45% after week 23. Plus signs mark the censoring times."
+library(ggplot2)
+conflicts_prefer(dplyr::filter)
+km_table_censored <- km_table |> filter(Censored > 0)
+km_table |>
+  ggplot() +
+  aes(x = t2, y = `KM Survival Curve`) +
+  geom_step() +
+  geom_point(data = km_table_censored, shape = 3) +
+  expand_limits(x = 0, y = 0) +
+  xlab("Time in remission (weeks)") +
+  ylab("KM Survival Curve") +
+  scale_y_continuous(labels = scales::percent)
+```
+
+[Kaplan-Meier curve](#def-KM-estimator) for the 6-MP patients, calculated by hand.
+Plus signs mark the times at which patients were [censored](#def-right-censor).
+
+:::
