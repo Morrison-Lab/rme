@@ -1,0 +1,13 @@
+::: {#fig-pearson-resid-beetles}
+
+```{r}
+#| label: pearson-resid-beetles-plot
+#| code-fold: true
+#| fig-alt: "Residuals against predicted values for eight dose groups. The smooth curve is U-shaped: the residuals are above 1 at both ends and fall to about -1.6 in the middle."
+library(ggfortify)
+autoplot(beetles_glm_grouped, which = 1, ncol = 1)
+```
+
+[Residuals](#def-resid-fitted) of the `beetles` model against its [fitted values](#def-fitted-value) on the [logit scale](#def-logit-fn)
+
+:::

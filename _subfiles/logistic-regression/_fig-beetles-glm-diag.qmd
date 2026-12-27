@@ -1,0 +1,14 @@
+::: {#fig-beetles-glm-diag}
+
+```{r}
+#| label: beetles-glm-diag-plot
+#| code-fold: true
+#| fig-height: 6
+#| fig-alt: "Six panels: residuals against predicted values, normal Q-Q, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage. The smooth curve in the first panel is U-shaped, the Q-Q points bend away from the line, and four of the eight observations have Cook's distances between about 0.4 and 0.5."
+library(ggfortify)
+beetles_glm_grouped |> autoplot(which = 1:6)
+```
+
+Diagnostic plots for the [logistic model](#def-logistic-regression) of the `BeetleMortality` [data](@sds:def-data-set), including [Cook's distance](#def-cooks-distance-glm) and [leverage](#def-leverage-glm)
+
+:::

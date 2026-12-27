@@ -1,0 +1,13 @@
+::: {#fig-pearson-resid-wcgs-ungrouped}
+
+```{r}
+#| label: pearson-resid-wcgs-ungrouped-plot
+#| code-fold: true
+#| fig-alt: "Residuals against predicted values on the logit scale. The points form two smooth bands: one falls from about 2.6 to 1.7, and the other falls from about -0.3 to -0.7. No points lie between the bands."
+library(ggfortify)
+autoplot(chd_glm_strat, which = 1, ncol = 1)
+```
+
+[Residuals](#def-resid-fitted) against [fitted values](#def-fitted-value) on the [logit scale](#def-logit-fn), for the CHD model with one dot per person
+
+:::

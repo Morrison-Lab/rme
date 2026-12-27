@@ -6,8 +6,6 @@ see also @dobson4e [Chapter 7] and @vittinghoff2e [Chapter 5]
 for textbook treatments.
 
 ```{r}
-#| fig-cap: "Residual diagnostics for WCGS model with individual-level observations"
-#| label: fig-resid-dx-wcgs-ungrouped
 library(haven)
 url <- paste0(
   # I'm breaking up the url into two chunks for readability
@@ -26,9 +24,12 @@ chd_glm_contrasts <-
     "formula" = chd69 == "Yes" ~ dibpat * age,
     "family" = binomial(link = "logit")
   )
-library(ggfortify)
-chd_glm_contrasts |> autoplot()
 ```
+
+@fig-resid-dx-wcgs-ungrouped shows the `autoplot()` diagnostics of this model.
+The dots form two groups in each panel, one for each value of the [outcome](#def-outcome):
+
+{{< include _subfiles/logistic-regression/_fig-resid-dx-wcgs-ungrouped.qmd >}}
 
 {{< slidebreak >}}
 
@@ -65,19 +66,13 @@ chd_glm_contrasts_grouped |>
   print_md()
 ```
 
-```{r}
-#| fig-cap: "CHD model with grouped `wcgs` data"
-#| label: fig-wcgs-model-grouped-data
-chd_glm_contrasts_grouped |> 
-  sjPlot::plot_model(type = "pred", terms = c("age", "dibpat")) + 
-  geom_point(data = wcgs_grouped |> mutate(group_col = dibpat), 
-             aes(x = age, y = p_chd))
-```
+@fig-wcgs-model-grouped-data draws the [fitted model](@sds:def-fitted-model) with the observed [proportions](@mds:def-proportion):
 
-```{r}
-library(ggfortify)
-chd_glm_contrasts_grouped |> autoplot()
-```
+{{< include _subfiles/logistic-regression/_fig-wcgs-model-grouped-data.qmd >}}
+
+@fig-resid-dx-wcgs-grouped shows the same diagnostics as @fig-resid-dx-wcgs-ungrouped, for the grouped [data](@sds:def-data-set):
+
+{{< include _subfiles/logistic-regression/_fig-resid-dx-wcgs-grouped.qmd >}}
 
 ## (Response) residuals
 
@@ -114,20 +109,16 @@ What happens if we try to compute residuals without grouping the data by
 covariate pattern?
 
 ```{r}
-library(ggfortify)
-```
-
-```{r}
 chd_glm_strat <- glm(
   "formula" = chd69 == "Yes" ~ dibpat + dibpat:age - 1,
   "data" = wcgs,
   "family" = binomial(link = "logit")
 )
-
-autoplot(chd_glm_strat, which = 1, ncol = 1) |> print()
 ```
 
-This residuals-vs-fitted plot is meaningless:
+{{< include _subfiles/logistic-regression/_fig-pearson-resid-wcgs-ungrouped.qmd >}}
+
+The plot in @fig-pearson-resid-wcgs-ungrouped is meaningless:
 with ungrouped (individual-level) data,
 each covariate pattern contains only one observation ($n_k = 1$),
 so each residual can take only one of two possible values,
@@ -135,8 +126,8 @@ both determined by the fitted probability $\hat\pi(x_k)$
 (one value when $y_k = 1$ and another when $y_k = 0$).
 With a single binary observation per covariate pattern,
 the residuals have no meaningful reference distribution
-to assess the model fit against;
-this lack of a reference distribution is why
+to assess the model fit against.
+This lack of a reference distribution is why
 [logistic regression](logistic-regression.qmd#def-logistic-regression) residuals only work for grouped data,
 with multiple observations per covariate pattern.
 
@@ -182,10 +173,9 @@ wcgs_resid_plot1 <-
 # see https://support.bioconductor.org/p/2323/
 ```
 
-```{r}
-#| fig-height: 6
-wcgs_resid_plot1 |> print()
-```
+@fig-pearson-resid-by-hand shows the result:
+
+{{< include _subfiles/logistic-regression/_fig-pearson-resid-by-hand.qmd >}}
 
 ### Pearson chi-squared goodness of fit test
 
