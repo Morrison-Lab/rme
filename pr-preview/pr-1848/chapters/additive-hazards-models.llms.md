@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-27: 18:07:50 (UTC)
+Last modified: 2026-12-27: 20:59:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -260,7 +260,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> **Example 3 (Reading a cumulative coefficient from its slope)** At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_j(t)$. In [Example 1](#exm-additive-haz), the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of exposure is constant, and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
+> **Example 3 (Reading a cumulative coefficient from its slope)** At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_j(t)$. In [Example 1](#exm-additive-haz), the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of exposure is constant, and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
 >
 > $$B_1(t) = \int_0^t 0.05 \, du = 0.05 \cdot t
 > \tag{6}$$
@@ -418,7 +418,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > n_relapse <- sum(anderson_week1$relapse_now)
 > ```
 >
-> The [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for men is $2 / 20 = 0.1$, because 2 of the 20 men and none of the 22 women relapse in week 1. [Figure 5](#fig-aalen-est-first-step) shows the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+> The [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) for men is $2 / 20 = 0.1$, because 2 of the 20 men and none of the 22 women relapse in week 1. [Figure 5](#fig-aalen-est-first-step) shows the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
 >
 > > **NOTE:**
 > >
@@ -444,7 +444,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> *Remark 1* (Omitting a regression that has no unique solution). The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) in [Equation 10](#eq-aalen-est) is defined only if the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{X}_i$ are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent). When it is not defined, that term of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is set to 0 [\[4, Sec. 3\]](#ref-lu2022additive). For example, only men are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) in week 23 of the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) for that week cannot separate the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for sex from the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept).
+> *Remark 1* (Omitting a regression that has no unique solution). The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) in [Equation 10](#eq-aalen-est) is defined only if the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{X}_i$ are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent). When it is not defined, that term of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is set to 0 [\[4, Sec. 3\]](#ref-lu2022additive). For example, only men are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) in week 23 of the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) for that week cannot separate the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) for sex from the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept).
 
 > **NOTE:**
 >
@@ -619,7 +619,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >
 > > Figure 7: [Aalen estimates](#def-aalen-est) of the [cumulative coefficients](#def-cumulative-coef) for treatment, sex, and `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement. The dashed curves are pointwise 95% [confidence limits](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
-> [Table 1](#tbl-aalen-est-leukemia) gives the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html). The signs of the [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) agree with the signs of the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) in `anderson_cox1`: the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
+> [Table 1](#tbl-aalen-est-leukemia) gives the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html). The signs of the [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) agree with the signs of the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) in `anderson_cox1`: the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
 >
 > > **NOTE:**
 > >
