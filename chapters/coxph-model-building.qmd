@@ -1211,7 +1211,7 @@ The curves for the two sexes cross in @fig-cuhaz-anderson:
 
 {{< include _subfiles/cox-diagnostics/_fig-cuhaz-anderson.qmd >}}
 
-This violation can be handled by using strata
+This violation can be handled by using [strata](@sds:def-stratum)
 or possibly by other model alterations.
 
 ### The Stratified Cox Model
