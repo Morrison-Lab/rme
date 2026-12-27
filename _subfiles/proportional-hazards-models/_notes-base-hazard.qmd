@@ -1,0 +1,5 @@
+::: notes
+The baseline hazard is *somewhat* analogous to
+the intercept term in [linear regression](Linear-models-overview.qmd#def-lm-general-form),
+but it is **not** a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+:::

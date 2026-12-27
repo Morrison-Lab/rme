@@ -1,0 +1,12 @@
+::: proof
+
+$$
+\ba
+\diffloghaz(t|\vx)
+&= \diffloghaz(t|\vx : \vzero) && \text{(definition of log-hazard difference from baseline)} \\
+&= \logf{\hr(t|\vx : \vzero)} && \text{(applying the log-hazard-difference theorem with } \vxs = \vzero\text{)} \\
+&= \logf{\hazfactor(t|\vx)} && \text{(definition of hazard factor } \hazfactor(t|\vx) = \hr(t|\vx : \vzero)\text{)}
+\ea
+$$ {#eq-difference-of-log-hazard-from-1}
+
+:::

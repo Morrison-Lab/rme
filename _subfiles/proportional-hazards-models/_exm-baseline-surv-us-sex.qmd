@@ -1,0 +1,47 @@
+:::{#exm-baseline-surv-us-sex}
+
+#### Baseline survival for US females
+
+@exm-cond-hazard-us-sex uses females as the [reference level](@sds:def-reference-level).
+@fig-baseline-surv-us-sex plots their [survival function](#def-surv-fn),
+which is the [baseline survival function](#def-baseline-surv),
+if the 2004 [rates](@mds:def-rate) applied at every age.
+
+:::: {#fig-baseline-surv-us-sex}
+
+```{r}
+#| label: baseline-surv-us-sex
+#| code-fold: true
+#| fig-alt: >
+#|   A decreasing curve of the probability of survival against age.
+#|   It stays above 0.9 until about age 60,
+#|   drops steeply between ages 75 and 95,
+#|   and is close to 0 by age 105.
+baseline_rates <- rate_table[, "female", "2004"]
+baseline_surv <-
+  tibble(yearly = baseline_rates * 365.25) |>
+  mutate(
+    age = row_number(),
+    cumulative = cumsum(yearly),
+    survival = exp(-cumulative)
+  )
+surv_at_80 <- baseline_surv |>
+  filter(age == 80) |>
+  pull(survival)
+
+baseline_surv |>
+  ggplot() +
+  aes(x = age, y = survival) +
+  geom_line() +
+  ylim(0, 1) +
+  labs(x = "Age (years)", y = "Probability of survival")
+```
+
+[Baseline survival function](#def-baseline-surv) for US females,
+at 2004 [rates](@mds:def-rate).
+
+::::
+
+The [probability](@pds:def-probability) that a woman survives to age 80 is $\surv_0(80) = `r round(surv_at_80, 2)`$.
+
+:::

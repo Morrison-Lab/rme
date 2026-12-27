@@ -1,10 +1,14 @@
 :::{#def-baseline-surv}
 #### Baseline survival function
 
-The **baseline survival function**
-is the [survival function](intro-to-survival-analysis.qmd#def-surv-fn)
-for an individual whose covariates
-are all equal to their default values.
+<!-- wiktionary-link: no-entry: Baseline survival function -->
 
-$$\surv_0(t) \eqdef \surv(t | \vX = \vzero)$$
+The **baseline survival function**
+is the [survival function](#def-surv-fn)
+for the subpopulation of individuals
+whose [covariates](#def-predictors) are all equal to their [reference levels](@sds:def-reference-level)
+[@klein2003survival, p. 283]:
+
+$$\surv_0(t) \eqdef \surv(t | \vX = \vzero)$$ {#eq-def-baseline-surv}
+
 :::

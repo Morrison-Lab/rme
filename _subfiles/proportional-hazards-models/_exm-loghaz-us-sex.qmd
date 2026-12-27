@@ -1,0 +1,45 @@
+:::{#exm-loghaz-us-sex}
+
+#### Log-hazards of death for US males and females
+
+@fig-loghaz-us-sex plots the [natural logarithms](@mds:def-natural-log) of the two [hazards](#def-cond-hazard) in @fig-cond-hazard-us-sex.
+
+:::: {#fig-loghaz-us-sex}
+
+```{r}
+#| label: loghaz-us-sex
+#| code-fold: true
+#| fig-alt: >
+#|   Two lines of the log-hazard of death against age,
+#|   from 1 to 40 years.
+#|   Both lines fall to about -9 at age 10, where they meet.
+#|   After age 12 the line for males is above the line for females,
+#|   and the gap between them is widest in the early twenties.
+us_rates |>
+  mutate(log_hazard = log(hazard)) |>
+  ggplot() +
+  aes(x = age, y = log_hazard, col = sex, linetype = sex) +
+  geom_line() +
+  labs(
+    x = "Age (years)",
+    y = "Log-hazard of death",
+    col = "Sex",
+    linetype = "Sex"
+  )
+```
+
+[Conditional log-hazard functions](#def-cond-loghaz) of death
+for US males and females aged 1 to 40 years,
+at 2004 [rates](@mds:def-rate).
+Each [hazard](#def-cond-hazard) is in deaths per [person-year](@mds:def-person-years).
+
+::::
+
+The curve for females is the [baseline log-hazard](#def-base-loghaz).
+At age 22,
+the hazard for females is `r signif(haz_female_22 / 1000, 3)` deaths per [person-year](@mds:def-person-years),
+so $\loghaz_0(22) = \logf{`r signif(haz_female_22 / 1000, 3)`} = `r round(log(haz_female_22 / 1000), 2)`$.
+For males,
+$\loghaz(22 | \predvar = 1) = \logf{`r signif(haz_male_22 / 1000, 3)`} = `r round(log(haz_male_22 / 1000), 2)`$.
+
+:::
