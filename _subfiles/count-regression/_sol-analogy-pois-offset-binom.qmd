@@ -21,7 +21,7 @@ and the [Poisson](@pds:def-poisson) probability with the same mean is 0.0498.
 |:---------|:-------:|:--------:|
 | [Exposure magnitude](@pds:def-exposure) | time, $t$ | trials, $\nobs$ |
 | Mean for one unit of [exposure](@pds:def-exposure) | [rate](@pds:def-event-rate), $\rate$ | [probability](@pds:def-probability), $\probs$ |
-| [Offset](@pds:def-offset) with a [log](@mds:def-natural-log) link | $\logf{t}$ | $\logf{\nobs}$ |
+| [Offset](@pds:def-offset) with a [log link](#def-link-function) | $\logf{t}$ | $\logf{\nobs}$ |
 | Largest possible value | none | $\nobs$ |
 | [Variance](@pds:def-variance) | $\rate \cdot t$ | $\nobs \cdot \probs \cdot (1 - \probs)$ |
 
