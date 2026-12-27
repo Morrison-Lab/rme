@@ -13,4 +13,7 @@ between the two maximized [log-likelihoods](@sds:def-loglik)
 [@wikipedia_likelihood_ratio_test]:
 
 $$\lrstat \eqdef 2\devof{\llik_{\text{full}}(\eth_1)}{\llik_{\text{red}}(\eth_0)}$$ {#eq-lrt-statistic}
+
+The subscript 0 marks the reduced model here,
+while the definitions of those two models use $p_1$ and $p_2$.
 :::

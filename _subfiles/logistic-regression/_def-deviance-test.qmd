@@ -16,7 +16,8 @@ uses the [deviance](#def-deviance) of our model as its [test statistic](@sds:def
 
 $$D \eqdef 2\devof{\llik_{\text{full}}}{\llik(\evb; \vx)}$$ {#eq-deviance-test-stat}
 
-If our model is correct and there are enough data,
+If our model is correct
+and there are enough data,
 then $D \dsim \chi^2(q - p)$.
 We compare $D$ to that [$\chi^2$ distribution](@sds:def-chi-square-dist),
 and a large $D$ suggests that our model is wrong.

@@ -81,7 +81,7 @@ The [deviance](#def-deviance) $D$ is large when the dots are far from the curves
 and the larger dots matter more.
 
 The smallest expected event frequency across the covariate patterns is
-$\min_k \set{ n_k \cdot \hat\pi(x_k) } = `r round(min_exp_freq, 2)`$,
+$\min_k \set{ n_k \cdot \eprob(\vx_k) } = `r round(min_exp_freq, 2)`$,
 which is at least 1,
 so these grouped data meet
 the minimum-expected-frequency guideline from @dobson4e [Chapter 5]

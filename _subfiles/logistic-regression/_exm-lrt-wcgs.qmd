@@ -86,8 +86,8 @@ Here the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-
 
 $$
 \ba
-\Lambda
-&\eqdef 2(\llik_{\text{full}}(\hat\theta_1) - \llik_{\text{red}}(\hat\theta_0))
+\lrstat
+&\eqdef 2\devof{\llik_{\text{full}}(\eth_1)}{\llik_{\text{red}}(\eth_0)}
 && \text{(definition of the LRT statistic)}
 \\ &= 2 \times (`r round(llik_full_chd, 2)` - (`r round(llik_red_chd, 2)`))
 && \text{(substituting the two maximized log-likelihoods)}
@@ -96,7 +96,7 @@ $$
 \\ &= `r round(lambda_chd, 2)`
 && \text{(multiplication)}
 \ea
-$$
+$$ {#eq-lrt-wcgs}
 
 The full model has $p_1 = `r length(coef(chd_glm_contrasts))`$ parameters
 and the reduced model has $p_0 = `r length(coef(chd_glm_additive))`$,
