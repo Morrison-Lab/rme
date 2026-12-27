@@ -1,0 +1,14 @@
+:::{#def-nested-regression}
+
+#### Nested regression models
+
+<!-- local-definition-ok: covers any pair of models fit by maximum likelihood, while def-nested-lm covers linear models only -->
+<!-- def-prose-ok: nested names a relation between two models, which the sentence states with the constraint on the parameters -->
+<!-- wiktionary-link: allow: the cited article defines nested for any pair of statistical models -->
+Two [regression models](#def-regression-model) for the same [outcome](#def-predictors) are **nested**
+if constraining the [coefficients](#def-linear-predictor) $\vb$ of one of them turns it into the other
+[@wikipedia_statistical_model].
+The constrained one is the [reduced model](#def-reduced-model),
+and it is nested in the other one, the [full model](#def-full-model),
+as for [nested linear models](#def-nested-lm).
+:::

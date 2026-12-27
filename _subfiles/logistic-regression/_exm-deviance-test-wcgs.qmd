@@ -1,0 +1,100 @@
+:::{#exm-deviance-test-wcgs}
+
+#### Deviance test for the WCGS CHD model
+
+Our CHD model `chd_glm_contrasts` was fit to individual-level observations,
+but its covariate patterns are just the combinations of
+personality type (`dibpat`) and whole-year `age`,
+so we can refit the same model to the grouped data
+and perform the [deviance test](#def-deviance-test):
+
+```{r}
+#| label: deviance-test-wcgs
+
+wcgs_gof_grouped <-
+  wcgs |>
+  summarize(
+    .by = c(dibpat, age),
+    n = n(),
+    chd = sum(chd69 == "Yes"),
+    no_chd = sum(chd69 == "No")
+  )
+
+logit_family <- binomial(link = "logit")
+chd_glm_gof_grouped <- glm(
+  "formula" = cbind(chd, no_chd) ~ dibpat * age,
+  "data" = wcgs_gof_grouped,
+  "family" = logit_family
+)
+
+deviance_gof <- deviance(chd_glm_gof_grouped)
+q_gof <- nrow(wcgs_gof_grouped)
+coef_gof <- coef(chd_glm_gof_grouped)
+p_gof <- length(coef_gof)
+pval_deviance_gof <- pchisq(
+  deviance_gof,
+  df = q_gof - p_gof,
+  lower.tail = FALSE
+)
+min_exp_freq <- min(wcgs_gof_grouped$n * fitted(chd_glm_gof_grouped))
+c(deviance = deviance_gof, df = q_gof - p_gof, p_value = pval_deviance_gof)
+```
+
+:::{#fig-deviance-test-wcgs}
+
+```{r}
+#| label: deviance-test-wcgs-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two panels, one for each personality type,
+#|   showing the risk of coronary heart disease against age from 39 to 59.
+#|   Dots of different sizes scatter around a rising curve in each panel.
+#|   The Type A curve is higher than the Type B curve at every age.
+wcgs_gof_plot <- wcgs_gof_grouped
+wcgs_gof_plot$observed <- wcgs_gof_plot$chd / wcgs_gof_plot$n
+wcgs_gof_plot$fitted <- fitted(chd_glm_gof_grouped)
+
+ggplot(wcgs_gof_plot) +
+  aes(x = age) +
+  geom_point(aes(y = observed, size = n), alpha = 0.5) +
+  geom_line(aes(y = fitted), color = "#0072B2", linewidth = 0.8) +
+  facet_wrap(~dibpat) +
+  labs(
+    x = "Age (years)",
+    y = "Risk of coronary heart disease",
+    size = "Men"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Risk](@pds:def-risk) of coronary heart disease in the WCGS [data](@sds:def-data-set),
+by age and personality type.
+Each dot is the observed [proportion](@mds:def-proportion) for one [covariate pattern](@sds:def-covariate-pattern),
+and the curves are the [fitted values](#def-fitted-value) of the model.
+
+:::
+
+@fig-deviance-test-wcgs compares the grouped data with the [fitted model](@sds:def-fitted-model).
+The [deviance](#def-deviance) $D$ is large when the dots are far from the curves,
+and the larger dots matter more.
+
+The smallest expected event frequency across the covariate patterns is
+$\min_k \set{ n_k \cdot \hat\pi(x_k) } = `r round(min_exp_freq, 2)`$,
+which is at least 1,
+so these grouped data meet
+the minimum-expected-frequency guideline from @dobson4e [Chapter 5]
+for using the $\chi^2$ approximation.
+
+The grouped data have $q = `r q_gof`$ distinct covariate patterns,
+and the model has $p = `r p_gof`$ parameters,
+so the deviance statistic
+$D = `r round(deviance_gof, 2)`$
+has $q - p = `r q_gof - p_gof`$ degrees of freedom.
+The corresponding [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is
+$p(\chi^2(`r q_gof - p_gof`) > `r round(deviance_gof, 2)`) = `r round(pval_deviance_gof, 3)`$,
+so the deviance test finds no significant evidence of lack of fit
+for this model.
+
+:::
