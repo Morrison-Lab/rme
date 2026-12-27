@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-27: 20:06:34 (UTC)
+Last modified: 2026-12-27: 20:47:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1122,7 +1122,9 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > $$\begin{aligned}
 > Y_i\mid X_i&\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
 > \\
-> \pi(x) &= {\operatorname{expit}\mathopen{}\left\{\eta(x)\right\}\mathclose{}} = \pi(\omega(\eta(x)))
+> \pi(x) &= {\operatorname{expit}\mathopen{}\left\{\eta(x)\right\}\mathclose{}}
+> \\
+> &= \pi(\omega(\eta(x)))
 > \\
 > \eta(x) &= \alpha + \beta x
 > \end{aligned}
@@ -1153,9 +1155,12 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > **Corollary 5 (Derivative of the probability with respect to the predictor)** By [Theorem 8](#thm-d_prob-d_logodds), in the [logistic regression model](#def-logistic-regression) of [Equation 9](#eq-unipredictor-logreg), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d x}$ of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ with respect to the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x$ is the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}$ of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) times the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta$ of the predictor:
 >
-> $$\frac{d \pi}{d x}
-> = \pi(1-\pi) \beta
-> = {{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}} \cdot\beta
+> $$\begin{aligned}
+> \frac{d \pi}{d x}
+> &= \pi(1-\pi) \beta
+> \\
+> &= {{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}} \cdot\beta
+> \end{aligned}
 > \tag{11}$$
 
 > **NOTE:**
