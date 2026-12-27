@@ -1,8 +1,6 @@
 :::{#exm-survfit-drug6mp}
 #### `survfit()` with `drug6mp` data
 
-<!-- no-figure: @fig-km-6mp draws this model right after the example -->
-
 Here we use `survfit()` to create a `survfit` object, which contains the
 Kaplan-Meier estimate:
 
@@ -37,6 +35,8 @@ We can specify which time points we want using the `times` argument:
 exit_times <- c(0, data_v3$t2)
 summary(km_model, times = exit_times)
 ```
+
+@fig-km-6mp draws this curve.
 
 {{< slidebreak >}}
 
