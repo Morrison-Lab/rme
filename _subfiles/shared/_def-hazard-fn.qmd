@@ -4,30 +4,18 @@
 
 <!-- local-definition-ok: rme's survival chapters state the hazard as the conditional density their sources write; pds's definition is the general limit form -->
 
-::: notes
-The **[hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-hazard)**, **hazard rate**,  **hazard rate function**, 
-for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ at value $t$,
-typically denoted as 
-$\haz(t)$
-^[for example in 
-@dobson4e, 
-@vittinghoff2e, 
-@klein2003survival, 
-@kleinbaum2012survival, and
-@wikipedia_survival_analysis]
-or $\lambda(t)$,
-^[for example, in @me4; <!-- check-inline-examples: allow: a list of sources, not an example -->
-@kalbfleisch2011statistical;
-@wikipedia_proportional_hazards]
-is the conditional [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$, 
-<!-- check-literal-math-letters: allow -->
+The **hazard function**
+(also called the **hazard rate** or **hazard rate function**)
+of a [random variable](@pds:def-random-variable) $T$
+is the [function](@mcs:def-function) whose value at $t$
+is the [conditional density](@pds:def-cond-pdf) of $T$ at $t$,
 given $T \ge t$
 [@wikipedia_hazard_function;
 @wikipedia_hazard_rate;
-@wiktionary_function].
-Specifically, the hazard function is defined as:
-:::
+@wiktionary_function]:
 
-{{< include _subfiles/shared/_eq-def-hazard.qmd >}}
+$$
+\haz(t) \eqdef \condp{T = t}{T \ge t}
+$$ {#eq-def-hazard}
 
 :::

@@ -1,0 +1,17 @@
+::: notes
+Some sources denote the hazard function $\haz(t)$.
+^[for example in
+@dobson4e;
+@vittinghoff2e;
+@klein2003survival;
+@kleinbaum2012survival;
+@wikipedia_survival_analysis]
+Others denote it $\lambda(t)$.
+^[for example, in @me4; <!-- check-inline-examples: allow: a list of sources, not an example -->
+@kalbfleisch2011statistical;
+@wikipedia_proportional_hazards]
+
+The hazard function also has a [more general form](@pds:def-hazard): <!-- check-forward-crossrefs: allow: this link is to the general form, not to the definition on this page -->
+the [limit](@mds:def-limit) of a [conditional probability](@pds:def-conditional-prob),
+divided by the width of the time interval.
+:::
