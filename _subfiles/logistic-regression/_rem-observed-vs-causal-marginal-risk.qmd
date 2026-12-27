@@ -15,17 +15,23 @@ $$
 \ba
 \text{observed: } \quad \pi(a)
 &= \condPr{\Outvar = 1}{\red{A = a}}
+&& \text{(definition)}
 \\
 &= \condE{\teal{\pi(a, Z)}}{\red{A = a}}
+&& \text{(observed marginal risk theorem)}
 \\
 &= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\condp{z}{a}}\, dz
+&& \text{(definition of expectation)}
 \\
 \text{causal: } \quad \pi_a
 &= \Prf{\red{\Outvar^a} = 1}
+&& \text{(definition)}
 \\
 &= \E{\teal{\pi(a, Z)}}
+&& \text{(causal marginal risk theorem)}
 \\
 &= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\pf{z}}\, dz
+&& \text{(definition of expectation)}
 \ea
 $$ {#eq-observed-vs-causal-marginal-risk}
 
