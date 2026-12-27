@@ -1,0 +1,27 @@
+::: {#fig-plos}
+
+```{r}
+#| label: plos-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of title length against number of authors, from 1 to 30. Titles run from about 25 to 230 characters. Titles tend to be longer for articles with more authors, with wide scatter at every number of authors."
+data(PLOS, package = "dobson")
+library(ggplot2)
+legend_guide <- guide_legend(ncol = 2)
+fig1 <-
+  PLOS |>
+  ggplot() +
+  aes(x = authors, y = nchar) +
+  geom_point() +
+  theme(legend.position = "bottom") +
+  labs(
+    x = "Number of authors",
+    y = "Title length (characters)",
+    col = ""
+  ) +
+  guides(col = legend_guide)
+fig1
+```
+
+Title length versus number of authors for articles in *PLOS Medicine*
+
+:::
