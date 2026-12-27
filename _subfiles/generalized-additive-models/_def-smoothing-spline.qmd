@@ -10,10 +10,10 @@ that minimizes a penalized [residual sum of squares](@sds:def-rss)
 
 <!-- check-literal-math-letters: allow: g is this chapter's letter for a candidate curve -->
 $$\est{g}_\l \eqdef \argmin_g \cb{
-\ub{\sumin \sqf{\outvari - g(\predvari)}}_{\text{fit to data}}
-{} + \l \, \ub{\int \sqf{g''(t)} \, dt}_{\text{penalty on wiggliness}}
+\ub{\sumin \devof{\outvari}{g(\predvari)}^2}_{\text{fit to data}}
+{} + \l \, \ub{\int_{t=-\infty}^{\infty} \sqf{g''(t)} \, dt}_{\text{penalty on wiggliness}}
 }$$ {#eq-smoothing-spline}
 
 - The first term rewards close fit to the [data](@sds:def-data-set).
-- The second term penalizes large second derivatives $g''$, which are fast changes in [slope](@mds:def-slope).
+- The second term penalizes a large second derivative $g''(t)$, that is, a fast change in [slope](@mds:def-slope).
 ::::
