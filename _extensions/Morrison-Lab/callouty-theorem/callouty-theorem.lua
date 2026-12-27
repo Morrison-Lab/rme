@@ -1,4 +1,4 @@
----- some internal ultilities of Quarto's Lua filter
+---- some internal utilities of Quarto's Lua filter
 ---- can't be directly called, thus copied here
 
 -- copied from quarto-cli/src/resources/filters/common/refs.lua
@@ -105,15 +105,125 @@ end
 
 local callouty_meta = nil
 
+-- "#1B5E20" -> "27, 94, 32"; nil for anything but a six-digit hex color.
+local function hex_to_rgb(color)
+  local r, g, b = color:match('^#(%x%x)(%x%x)(%x%x)$')
+  if not r then return nil end
+  return string.format('%d, %d, %d', tonumber(r, 16), tonumber(g, 16), tonumber(b, 16))
+end
+
+-- Quarto draws the icon and the fold arrow of its own five callout types only.
+local BUILTIN_TYPES = { note = true, tip = true, warning = true, caution = true, important = true }
+
+-- From Bootstrap Icons (MIT): chevron-down, and the outline of
+-- exclamation-triangle without its "!", as coatless-quarto/custom-callout drew it.
+local CHEVRON_PATH = 'M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6'
+  .. 'a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'
+local TRIANGLE_PATH = 'M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057'
+  .. 'l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146'
+  .. 'a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073'
+  .. 'a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233'
+  .. 'c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z'
+
+local function svg_url(path, fill)
+  return string.format(
+    "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\""
+      .. " fill=\"%s\" viewBox=\"0 0 16 16\"><path fill-rule=\"evenodd\" d=\"%s\"/></svg>')",
+    (fill:gsub('#', '%%23')), path)
+end
+
+-- The icon, in the type's color, and the fold arrow of a type Quarto does not
+-- know. The arrow is a mask over the text color, so it shows in light and dark
+-- themes alike.
+local function glyph_css(ctype, color)
+  local chevron = svg_url(CHEVRON_PATH, 'black')
+  return string.format(
+    'div.callout-%s.callout .callout-icon::before { background-image: %s; }\n',
+    ctype, svg_url(TRIANGLE_PATH, color))
+    .. string.format(
+      'div.callout-%s.callout > .callout-header .callout-toggle::before'
+        .. ' { background-image: none; background-color: currentColor;'
+        .. ' -webkit-mask: %s center / contain no-repeat; mask: %s center / contain no-repeat; }\n',
+      ctype, chevron, chevron)
+end
+
+-- A `color` under a type's `callout:` colors that callout type: its left border,
+-- and a tint of it behind the title bar. It is taken out of the callout table,
+-- since quarto.Callout has no such field. HTML and RevealJS only.
+local function take_callout_colors(cfg)
+  local css = {}
+  local seen = {}
+  for _, typ_cfg in pairs(cfg) do
+    local callout = type(typ_cfg) == 'table' and typ_cfg['callout'] or nil
+    if type(callout) == 'table' and callout.color ~= nil then
+      -- Lower-cased, so "#1565C0" and "#1565c0" count as one color below.
+      local color = pandoc.utils.stringify(callout.color):lower()
+      callout.color = nil
+      -- A type's `callout:` table replaces the filter's {type = "note"} default
+      -- wholesale. Quarto 1.11 still renders a typeless callout as a note, but
+      -- naming the type here keeps the color rule below and the callout in
+      -- step without relying on that.
+      if callout.type == nil then callout.type = 'note' end
+      local ctype = pandoc.utils.stringify(callout.type)
+      local rgb = hex_to_rgb(color)
+      if not rgb then
+        error('callouty-theorem: color "' .. color .. '" for callout type "' .. ctype
+          .. '" is not a six-digit hex color such as "#1B5E20"')
+      end
+      if seen[ctype] and seen[ctype] ~= color then
+        error('callouty-theorem: callout type "' .. ctype .. '" is given two colors, '
+          .. seen[ctype] .. ' and ' .. color)
+      end
+      if not seen[ctype] then
+        seen[ctype] = color
+        table.insert(css, string.format(
+          'div.callout-%s.callout { border-left-color: %s; }\n'
+          .. 'div.callout-%s.callout-style-default > .callout-header'
+          .. ' { background-color: rgba(%s, 0.13); }\n',
+          ctype, color, ctype, rgb))
+        if not BUILTIN_TYPES[ctype] then table.insert(css, glyph_css(ctype, color)) end
+        -- RevealJS puts the title in a .callout-title, and its own rules
+        -- (.reveal div.callout.callout-<type> ...) are more specific than the
+        -- two above, so slides get rules of their own. The doubled .callout
+        -- outranks Quarto's selectors wherever the stylesheets fall in <head>.
+        -- Quarto 1.6 marks its own types' slide border !important, so ours is too.
+        table.insert(css, string.format(
+          '.reveal div.callout.callout.callout-%s { border-left-color: %s !important; }\n'
+          .. '.reveal div.callout.callout.callout-%s.callout-style-default > .callout-body > .callout-title'
+          .. ' { background-color: rgba(%s, 0.13); }\n',
+          ctype, color, ctype, rgb))
+      end
+    end
+  end
+  table.sort(css)
+  return table.concat(css)
+end
+
+-- The version in _extension.yml, so that a release changes it in one place.
+local function extension_version()
+  local path = quarto.utils.resolve_path('_extension.yml')
+  local file = assert(io.open(path, 'r'))
+  local text = file:read('a')
+  file:close()
+  local version = ('\n' .. text):match('\nversion:%s*["\']?([%d%.]+)')
+  return assert(version, 'callouty-theorem: no version in ' .. path)
+end
+
 -- reads the metadata
 local function read_meta(meta)
   callouty_meta = stringify_meta(meta['callouty-theorem'])
   quarto.doc.add_html_dependency({
     name = 'callouty-theorem',
-    version = '1.4.2',
+    version = extension_version(),
     stylesheets = {'callouty-theorem.css'},
     scripts = {'callouty-theorem.js'}
   })
+  if type(callouty_meta) == 'table' then
+    local css = take_callout_colors(callouty_meta)
+    if css ~= '' and quarto.doc.is_format('html') then
+      quarto.doc.include_text('in-header', '<style>\n' .. css .. '</style>')
+    end
+  end
 end
 
 ---- main logic
@@ -179,19 +289,25 @@ local function apply_div_callout_overrides(callout_tbl, source_attr)
     return
   end
 
-  local attrs = source_attr.attributes
-  for _, key in ipairs({"type", "appearance"}) do
-    if attrs[key] ~= nil then
-      callout_tbl[key] = attrs[key]
+  local attr = pandoc.Attr("", source_attr.classes)
+  for key, value in pairs(source_attr.attributes) do
+    if key == "type" or key == "appearance" then
+      callout_tbl[key] = value
+    elseif key == "collapse" or key == "icon" then
+      local parsed = parse_boolean_attr(value, key)
+      if parsed ~= nil then
+        callout_tbl[key] = parsed
+      end
+    else
+      attr.attributes[key] = value
     end
   end
+  callout_tbl.attr = attr
 
-  for _, key in ipairs({"collapse", "icon"}) do
-    local parsed = parse_boolean_attr(attrs[key], key)
-    if parsed ~= nil then
-      callout_tbl[key] = parsed
-    end
-  end
+  -- Remove the classes and attributes now transferred to the callout.
+  -- Leave the theorem's identifier and name unchanged.
+  source_attr.classes = pandoc.List()
+  source_attr.attributes = {}
 end
 
 -- LaTeX cannot nest tcolorbox callouts: Quarto prints an inner one as a block quote
@@ -300,7 +416,19 @@ local function calloutify(el, is_proof)
   -- The header now names the element, so mark the callout for the stylesheet
   -- to drop the body's repeat of it.
   if callout_tbl.title then
-    callout_tbl.attr = pandoc.Attr('', {'callouty-titled'})
+    -- Add to the attributes the div's own were transferred into, not replace them.
+    local attr = callout_tbl.attr or pandoc.Attr()
+    attr.classes:insert('callouty-titled')
+    callout_tbl.attr = attr
+    -- Quarto puts the body's title at the start of its first block when that block
+    -- is a paragraph. Otherwise (an HTML comment, a list, a code chunk) it adds a
+    -- paragraph holding only the title (and, for a theorem type, a no-break space),
+    -- and once the stylesheet hides the title, that paragraph shows as a blank first line. Give Quarto a
+    -- paragraph of our own to put the title in, which the stylesheet hides whole.
+    local blocks = (el.div and el.div.content) or el.content
+    if quarto.doc.is_format('html') and blocks and (#blocks == 0 or blocks[1].t ~= 'Para') then
+      blocks:insert(1, pandoc.Para({pandoc.Span({}, pandoc.Attr('', {'callouty-title-only'}))}))
+    end
   end
 
   mark_nested_floats((el.div and el.div.content) or el.content)
@@ -312,7 +440,8 @@ end
 -- table into a FloatRefTarget node, which is neither a theorem nor a proof.
 -- The callout only wraps it, so Quarto still numbers it and resolves `@fig-x`.
 -- The caption already carries "Figure 1", so there is no title override or `title-ref`.
-local float_types = { fig = true, tbl = true }
+-- Any float type configured under `callouty-theorem:` is wrapped, so a custom type
+-- declared with `crossref: custom:` (`kind: float`) gets a callout like `fig` and `tbl`.
 
 local function calloutify_float(el)
   -- In LaTeX the callout is a tcolorbox, and footnotes inside one (a table of links
@@ -322,7 +451,7 @@ local function calloutify_float(el)
     return el
   end
   local typ = refType(el.identifier)
-  if not typ or not float_types[typ] then
+  if not typ then
     return el
   end
   if not callouty_meta or not callouty_meta[typ] then
@@ -342,6 +471,42 @@ local function calloutify_float(el)
     callout_tbl = shallow_copy(callouty_meta[typ]["callout"])
   end
   apply_div_callout_overrides(callout_tbl, {attributes = el.attributes})
+
+  -- `title-from-caption: true` puts the float's numbered label and caption on a title
+  -- bar ("Dataset 1: The WCGS data"), which folds like a theorem's, and the stylesheet
+  -- drops the float's own copy of the caption. HTML only: the PDF keeps the plain float.
+  local meta_typ = type(callouty_meta[typ]) == "table" and callouty_meta[typ] or {}
+  -- The caption is one Plain block, or a list of blocks.
+  local caption = el.caption_long
+  if caption and caption.t then
+    caption = pandoc.Blocks({caption})
+  end
+  local title_from_caption = meta_typ["title-from-caption"] == true
+    or meta_typ["title-from-caption"] == "true"
+  -- A heading that opens the float is its caption, as a heading is a theorem's title.
+  -- Quarto took the div's last paragraph as the caption, so that paragraph goes back to
+  -- the end of the body.
+  local body = el.content
+  if title_from_caption and body and body.t then
+    body = pandoc.Blocks({body})
+  end
+  if title_from_caption and body and #body > 0 and body[1].t == "Header" then
+    local header = body:remove(1)
+    if caption and #caption > 0 then
+      body:extend(caption)
+    end
+    caption = pandoc.Blocks({pandoc.Plain(header.content)})
+    el.content = body
+    el.caption_long = caption
+  end
+  if quarto.doc.is_format("html") and title_from_caption and caption and #caption > 0 then
+    local title = pandoc.List({label_cite(el.identifier), pandoc.Str(":"), pandoc.Space()})
+    title:extend(pandoc.utils.blocks_to_inlines(caption))
+    callout_tbl.title = title
+    local attr = callout_tbl.attr or pandoc.Attr()
+    attr.classes:insert("callouty-float-titled")
+    callout_tbl.attr = attr
+  end
 
   -- The filter receives the node's data table; the node itself, which carries every
   -- field (caption, subfigures, layout), is its `__quarto_custom_node`.

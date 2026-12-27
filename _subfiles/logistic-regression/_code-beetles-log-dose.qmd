@@ -1,0 +1,17 @@
+```{r}
+#| label: beetles-log-dose
+#| fig-alt: >-
+#|   Two fitted curves with shaded bands for doses of 40 to 100 mg/L.
+#|   The curve for the log-transformed dose lies almost on top of
+#|   the straight line,
+#|   and both bands leave the range from 0% to 100% at both ends.
+lm2 <- beetles_long |> lm(formula = outcome ~ log(dose))
+log_dose_band <- lm2 |>
+  predict(newdata = dose_grid, interval = "confidence") |>
+  as_tibble() |>
+  bind_cols(dose_grid, model = "Log-transform dose")
+
+plot3 <- plot2 +
+  stat_identity(band_aes, log_dose_band, geom = "smooth", inherit.aes = FALSE)
+plot3
+```

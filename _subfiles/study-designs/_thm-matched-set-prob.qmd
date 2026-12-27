@@ -21,8 +21,8 @@ The [probability](@pds:def-probability) that person $k$ is the only case is:
 
 $$
 \ba
-\risk_{sk} \prod_{j \ne k} (1 - \risk_{sj})
-&= \odds_k (1 - \risk_{sk}) \prod_{j \ne k} (1 - \risk_{sj}) && \text{(use the odds)}
+\risk_{sk} \prod_{j=1,\, j \ne k}^{m} (1 - \risk_{sj})
+&= \odds_k (1 - \risk_{sk}) \prod_{j=1,\, j \ne k}^{m} (1 - \risk_{sj}) && \text{(use the odds)}
 \\
 &= \odds_k \prodto{j}{m} (1 - \risk_{sj}) && \text{(combine)}
 \\

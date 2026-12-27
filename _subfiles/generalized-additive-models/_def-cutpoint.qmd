@@ -1,0 +1,7 @@
+::::{#def-cutpoint}
+#### Cutpoint
+<!-- def-prose-ok: a cutpoint is a point on the predictor's axis, so its definition has no display equation -->
+
+A **cutpoint** is a value $c$ in the [support](@mds:def-support) of a [predictor](#def-predictors) $\Predvar$
+at which the [range of](@pds:def-range) $\Predvar$ is cut into separate [bins](@sds:def-bin) [@wiktionary_cutpoint].
+::::

@@ -1,6 +1,20 @@
 /* A callout whose header already carries the theorem or proof title ("Proof of
-   ...", "Example 1 (name)") does not repeat it in the body. */
-.callout.callouty-titled .callout-body :is(.theorem-title, .proof-title, .div-anchor) {
+   ...", "Example 1 (name)") does not repeat it in the body.
+   In HTML the filter's class lands on the callout itself; in RevealJS Quarto
+   puts it on a wrapper div around the callout, so match both shapes. */
+:is(.callout.callouty-titled, .callouty-titled > .callout) .callout-body :is(.theorem-title, .proof-title, .div-anchor) {
+  display: none;
+}
+
+/* A float whose header carries its label and caption ("Dataset 1: ...")
+   (`title-from-caption`) does not repeat the caption below. */
+:is(.callout.callouty-float-titled, .callouty-float-titled > .callout) .callout-body figcaption {
+  display: none;
+}
+
+/* The paragraph the filter adds to hold that title when the body opens with
+   something else (an HTML comment, a list), so it leaves no blank first line. */
+:is(.callout.callouty-titled, .callouty-titled > .callout) .callout-body p:has(> .callouty-title-only) {
   display: none;
 }
 

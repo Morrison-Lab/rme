@@ -1,0 +1,25 @@
+::: {#fig-cox-snell-cuhaz-hodg2}
+
+```{r}
+#| label: cox-snell-cuhaz-hodg2-plot
+#| code-fold: true
+#| fig-alt: "Step curve of cumulative hazard against Cox-Snell residual, with a gray band. The curve stays close to the red line until the last step, where it jumps above the line."
+hodg2 <- hodg2 |>
+  mutate(cs = predict(hodg_cox1, type = "expected"))
+
+surv_csr <- survfit(
+  data = hodg2,
+  formula = Surv(time = cs, event = delta == "dead") ~ 1,
+  type = "fleming-harrington"
+)
+
+autoplot(surv_csr, fun = "cumhaz") +
+  geom_abline(intercept = 0, slope = 1, col = "red") +
+  theme_bw() +
+  labs(x = "Cox-Snell residual", y = "Cumulative hazard")
+```
+
+[Estimated](@sds:def-estimate) [cumulative hazard](#def-cuhaz) of the [Cox-Snell residuals](#def-CS-resid) of `hodg_cox1`.
+The red line is the cumulative hazard of the [exponential distribution](@pds:def-exponential) with [hazard](#def-hazard) 1.
+
+:::
