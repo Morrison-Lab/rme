@@ -26,8 +26,9 @@ $$ {#eq-surv-dist-weibull-rate}
 
 $$
 \ba
-\haz(t) &= \deriv{t} \cb{-\logf{\surv(t)}}
-\\ &= \deriv{t} \cb{c t^2}
+\haz(t) &= \dif{}{t} \cb{-\logf{\surv(t)}}
+\\ &\quad \text{(hazard from the survival function)}
+\\ &= \dif{}{t} \cb{c t^2}
 \\ &\quad \text{(the logarithm undoes the exponential)}
 \\ &= 2 c t
 \\ &\quad \text{(power rule)}

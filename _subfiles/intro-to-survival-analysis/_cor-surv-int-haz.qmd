@@ -46,7 +46,7 @@ Adding the stretches cancels the values where they meet:
 $$
 \ba
 \int_{u=0}^t \haz(u) du
-&= \int_{u=0}^t \deriv{u}\cb{-\log{\survf{u}}} du
+&= \int_{u=0}^t \dif{}{u}\cb{-\log{\survf{u}}} du
 \\ &\quad \text{(hazard from the survival function)}
 \\ &= \cb{-\log{\survf{t}}} - \cb{-\log{\survf{0}}}
 \\ &\quad \text{(fundamental theorem of calculus)}
