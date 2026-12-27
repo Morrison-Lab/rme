@@ -2,7 +2,7 @@
 
 #### Marginal risk as a conditional expectation
 
-$$\pi(a) = \E{\teal{\pi(a, Z)} \mid \red{A = a}}$$
+$$\pi(a) = \condE{\teal{\pi(a, Z)}}{\red{A = a}}$$ {#eq-observed-marginal-risk-expectation}
 
 where $\teal{\pi(a, z)}$ is the conditional predicted risk (@def-cond-predicted-risk).
 
@@ -11,19 +11,19 @@ where $\teal{\pi(a, z)}$ is the conditional predicted risk (@def-cond-predicted-
 $$
 \ba
 \pi(a)
-&= \Pr(Y = 1 \mid A = a)
+&= \condPr{\Outvar = 1}{A = a}
 && \text{[definition of observed marginal risk]}
 \\
-&= \int \Pr(Y = 1 \mid Z=z, A = a)\, \red{f_{Z \mid A}(z \mid a)}\, dz
+&= \int_{z \in \rangef{Z}} \condPr{\Outvar = 1}{Z = z, A = a}\, \red{\condp{z}{a}}\, dz
 && \text{[law of total probability]}
 \\
-&= \int \teal{\pi(a, z)}\, \red{f_{Z \mid A}(z \mid a)}\, dz
+&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\condp{z}{a}}\, dz
 && \text{[definition of conditional risk]}
 \\
-&= \E{\teal{\pi(a, Z)} \mid \red{A = a}}
+&= \condE{\teal{\pi(a, Z)}}{\red{A = a}}
 && \text{[definition of conditional expectation]}
 \ea
-$$
+$$ {#eq-observed-marginal-risk-proof}
 
 :::
 

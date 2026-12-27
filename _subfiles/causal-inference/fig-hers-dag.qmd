@@ -4,6 +4,15 @@
 ```{r}
 #| fig-width: 7
 #| fig-height: 5
+#| fig-alt: >-
+#|   Causal diagram with ten variables.
+#|   Hormone therapy is at the left and CHD at the right.
+#|   Arrows into CHD come from hormone therapy, age, smoking, BMI, diabetes,
+#|   LDL, HDL, and systolic blood pressure.
+#|   Statins has one arrow, to LDL.
+#|   Hormone therapy also has arrows to HDL and LDL.
+#|   BMI also has arrows to diabetes, systolic blood pressure, and LDL.
+#|   Diabetes also has an arrow to LDL, and smoking has one to HDL.
 
 library(dagitty)
 

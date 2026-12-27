@@ -4,7 +4,7 @@
 <!-- wiktionary-link: no-entry: residuals-versus-fitted -->
 
 A **residuals-versus-fitted plot** is a [scatterplot](@sds:def-scatterplot) with one [point](@lads:def-real-coordinate-space) for each [observation](@sds:def-observation):
-the [fitted value](Linear-models-overview.qmd#def-fitted-value) $\fitted_i$ on the horizontal axis
+the [fitted value](#def-fitted-value) $\fitted_i$ on the horizontal axis
 and the [residual](#def-resid-fitted) $\resid_i$ on the vertical axis
 [@wiktionary_plot]:
 

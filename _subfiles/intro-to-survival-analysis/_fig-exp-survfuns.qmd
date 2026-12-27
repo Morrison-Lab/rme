@@ -1,0 +1,29 @@
+:::{#fig-exp-survfuns}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Four falling curves of survival probability
+#|   against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5.
+#|   All start at 1.
+#|   At time 1, they are at about 0.61, 0.37, 0.22, and 0.01.
+library(ggplot2)
+rates <- c(0.5, 1, 1.5, 5)
+times <- seq(0, 2.5, by = 0.01)
+rate_symbol <- expression(lambda)
+tidyr::expand_grid(rate = rates, time = times) |>
+  dplyr::mutate(survival = exp(-rate * time), rate = factor(rate)) |>
+  ggplot() +
+  aes(x = time, y = survival, color = rate) +
+  geom_line() +
+  labs(x = "Time (t)", y = "Survival probability, S(t)", color = rate_symbol) +
+  theme_bw()
+```
+
+[Survival functions](#def-surv-fn) $\surv(t) = \ef{-\rate t}$
+of four [exponential distributions](@pds:def-exponential),
+with [rates](@mds:def-rate) $\rate$ of 0.5, 1, 1.5, and 5.
+The larger the rate,
+the faster the curve falls.
+
+:::

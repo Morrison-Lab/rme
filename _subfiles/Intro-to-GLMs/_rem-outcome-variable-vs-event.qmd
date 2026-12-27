@@ -8,7 +8,7 @@ An [outcome variable](#def-outcome) takes a value for each [observation](@sds:de
 and the [data set](@sds:def-data-set) records those values.
 People use "outcome" alone for both: <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
 
-- "The [risk](binary-outcome-associations.qmd#def-risk-epi) of the outcome" refers to the [event](#def-outcome-event), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
+- "The [risk](#def-risk-epi) of the outcome" refers to the [event](#def-outcome-event), <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
   because a risk is the [probability](@pds:def-probability) that something happens.
 - "The [mean](@pds:def-expectation) of the outcome" refers to the variable, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
   because only a numeric variable has a mean.
