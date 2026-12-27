@@ -1,6 +1,8 @@
 :::{#exm-pois-two-group-mle}
 #### Estimating a rate ratio from two cohorts
 
+<!-- no-figure: the example is a hand calculation from four numbers, which R then repeats -->
+
 An unexposed cohort contributes $D_0 = 12$ events
 over $T_0 = 4000$ person-years,
 and an exposed cohort contributes $D_1 = 15$ events

@@ -1,6 +1,8 @@
 :::{#exm-pois-two-group-ci}
 #### Confidence interval for a two-cohort rate ratio
 
+<!-- no-figure: the example is a hand calculation of one interval, which R then repeats -->
+
 In @exm-pois-two-group-mle,
 $D_0 = 12$, $D_1 = 15$, and $\eb_1 = \logf{2} \approx 0.693$.
 By @thm-pois-two-group-se:

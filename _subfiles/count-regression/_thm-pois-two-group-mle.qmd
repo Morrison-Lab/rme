@@ -6,9 +6,9 @@ $\logf{\rate(\predvar)} = \b_0 + \b_1 \predvar$
 with a single [binary covariate](@sds:def-binary-var) $\predvar \in \cb{0, 1}$
 to [independent](@pds:def-indpt) [observations](@sds:def-observation) $(\outvar_\iobs, \predvar_\iobs, t_\iobs)$, $\iobs = 1, \lds, \nobs$.
 For each group $k \in \cb{0, 1}$,
-let $D_k \eqdef \sum_{\iobs: \predvar_\iobs = k} \outvar_\iobs$ be the group's total [event](@pds:def-event) [count](@sds:def-count),
+let $D_k \eqdef \sum_{\iobs: \predvar_\iobs = k} \outvar_\iobs$ be the group's [total](@mds:def-summation) [event](@pds:def-event) [count](@sds:def-count),
 and let $T_k \eqdef \sum_{\iobs: \predvar_\iobs = k} t_\iobs$ be its total [exposure](@pds:def-exposure).
-Suppose $D_0 > 0$, $D_1 > 0$, $T_0 > 0$, and $T_1 > 0$.
+Suppose the event counts $D_0$ and $D_1$ and the exposures $T_0$ and $T_1$ are all positive.
 Then the [maximum likelihood estimates](@sds:def-mle)
 of the two [event rates](@pds:def-event-rate) are the groups' crude event rates:
 

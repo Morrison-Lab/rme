@@ -1,6 +1,6 @@
 ::: proof
 Let $\mean_\iobs \eqdef t_\iobs \expf{\b_0 + \b_1 \predvar_\iobs}$ be the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$.
-Each $\outvar_\iobs$ has a Poisson distribution with mean $\mean_\iobs$,
+Each $\outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
 so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
 
 $$
@@ -51,7 +51,7 @@ $$ {#eq-prf-two-group-exposed}
 
 Subtracting the second score equation from the first
 leaves the terms with $\predvar_\iobs = 0$,
-whose means are $\mean_\iobs = t_\iobs \expf{\b_0}$:
+whose [means](@pds:def-expectation) are $\mean_\iobs = t_\iobs \expf{\b_0}$:
 
 $$
 \ba
@@ -88,7 +88,7 @@ $$
 \ea
 $$ {#eq-prf-two-group-second-derivative}
 
-Let $\mean_{\cdot k} \eqdef \sum_{\iobs: \predvar_\iobs = k} \mean_\iobs > 0$ be group $k$'s total mean.
+Let $\mean_{\cdot k} \eqdef \sum_{\iobs: \predvar_\iobs = k} \mean_\iobs > 0$ be group $k$'s [total](@mds:def-summation) mean.
 Because $\predvar_\iobs^2 = \predvar_\iobs$ for $\predvar_\iobs \in \cb{0, 1}$,
 $\sumin \predvar_\iobs^2 \mean_\iobs = \sumin \predvar_\iobs \mean_\iobs = \mean_{\cdot 1}$
 and $\sumin \mean_\iobs = \mean_{\cdot 0} + \mean_{\cdot 1}$,
