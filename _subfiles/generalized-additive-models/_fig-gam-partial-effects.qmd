@@ -1,0 +1,13 @@
+::: {#fig-gam-partial-effects}
+
+```{r}
+#| code-fold: true
+#| fig-height: 6
+#| fig-alt: "Four plots of partial effects with shaded bands. The smooths of age, BMI, and systolic blood pressure are straight, rising lines, and the band for BMI includes zero throughout. The smooth of cholesterol rises from about -1.6 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values."
+plot(m_gam, pages = 1, scheme = 1, seWithMean = TRUE)
+```
+
+[Estimated](@sds:def-estimate) smooths in the GAM for heart disease,
+drawn with `plot()`
+
+:::

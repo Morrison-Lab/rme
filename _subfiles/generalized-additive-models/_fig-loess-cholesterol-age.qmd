@@ -1,0 +1,22 @@
+::: {#fig-loess-cholesterol-age}
+
+```{r}
+#| fig-alt: "Scatter plot of cholesterol against age, from 39 to 59 years, with a LOESS curve. Most cholesterol values are between 120 and 350 mg/dL at every age. The curve is nearly level: it rises from about 221 at age 39 to about 233 near age 52."
+# loess() and predict() give the numbers;
+# in a plot, ggplot2 can fit the same curve.
+m_loess <- loess(chol ~ age, data = wcgs, span = 0.5)
+ages <- data.frame(age = 39:59)
+ages$fit <- predict(m_loess, newdata = ages)
+
+ggplot(wcgs) +
+  aes(x = age, y = chol) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(method = "loess", formula = y ~ x, span = 0.5) +
+  labs(x = "Age (years)", y = "Cholesterol (mg/dL)")
+```
+
+Cholesterol against age in the WCGS [data](@sds:def-data-set),
+with a LOESS curve that uses the nearest half of the data at each age,
+and its 95% [confidence band](@sds:def-confidence-interval)
+
+:::
