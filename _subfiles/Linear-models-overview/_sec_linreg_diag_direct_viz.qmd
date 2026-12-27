@@ -7,22 +7,7 @@ over the observed birthweights.
 For each sex, the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) scatter on both sides of the line.
 :::
 
-```{r}
-#| label: fig-bw-interaction2
-#| fig-cap: "Birthweight model with interaction term"
-bw <-
-  bw |>
-  mutate(
-    predlm2 = predict(bw_lm2)
-  ) |>
-  arrange(sex, age)
-
-plot1_interact <-
-  plot1 %+% bw +
-  geom_line(aes(y = predlm2))
-
-print(plot1_interact)
-```
+{{< include _subfiles/Linear-models-overview/_fig-bw-interaction2.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz_notes-2.qmd >}}
 

@@ -4,23 +4,7 @@
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos.qmd >}}
 
-```{r}
-#| fig-cap: "Number of authors versus title length in *PLOS Medicine* articles"
-#| label: fig-plos
-data(PLOS, package = "dobson")
-library(ggplot2)
-fig1 = 
-  PLOS |> 
-  ggplot(
-    aes(x = authors,
-        y = nchar)
-  ) +
-  geom_point() +
-  theme(legend.position = "bottom") +
-  labs(col = "") +
-  guides(col=guide_legend(ncol=3))
-fig1
-```
+{{< include _subfiles/Linear-models-overview/_fig-plos.qmd >}}
 
 ---
 
@@ -34,24 +18,7 @@ lm_PLOS_linear = lm(
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm.qmd >}}
 
-```{r}
-#| fig-cap: "Number of authors versus title length in *PLOS Medicine*, with linear model fit"
-#| label: fig-plos-lm
-#| layout-ncol: 2
-#| fig-subcap: 
-#| - "Data and fit"
-#| - "Residuals vs fitted"
-
-fig2 = fig1 +
-  geom_smooth(
-    method = "lm", 
-              fullrange = TRUE,
-              aes(col = "lm(y ~ x)"))
-fig2
-
-library(ggfortify)
-autoplot(lm_PLOS_linear, which = 1, ncol = 1)
-```
+{{< include _subfiles/Linear-models-overview/_fig-plos-lm.qmd >}}
 
 ---
 
@@ -65,25 +32,7 @@ lm_PLOS_quad = lm(
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm-quad.qmd >}}
 
-```{r}
-#| fig-cap: "Number of authors versus title length in *PLOS Medicine*, with quadratic model fit"
-#| label: fig-plos-lm-quad
-#| layout-ncol: 2
-#| fig-subcap: 
-#| - "Data and fit"
-#| - "Residuals vs fitted"
-fig3 = 
-  fig2 + 
-geom_smooth(
-    method = "lm",
-    fullrange = TRUE,
-    formula = y ~ x + I(x ^ 2),
-    aes(col = "lm(y ~ x + I(x^2))")
-  )
-fig3
-
-autoplot(lm_PLOS_quad, which = 1, ncol = 1)
-```
+{{< include _subfiles/Linear-models-overview/_fig-plos-lm-quad.qmd >}}
 
 ---
 
@@ -91,18 +40,7 @@ autoplot(lm_PLOS_quad, which = 1, ncol = 1)
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-lm-resid2.qmd >}}
 
-```{r}
-#| fig-cap: "Residuals versus fitted plot for linear and quadratic fits to `PLOS` data"
-#| label: fig-plos-lm-resid2
-#| layout-ncol: 2
-#| fig-subcap: 
-#| - "Linear"
-#| - "Quadratic"
-library(ggfortify)
-autoplot(lm_PLOS_linear, which = 1, ncol = 1)
-
-autoplot(lm_PLOS_quad, which = 1, ncol = 1)
-```
+{{< include _subfiles/Linear-models-overview/_fig-plos-lm-resid2.qmd >}}
 
 ---
 
@@ -116,32 +54,13 @@ lm_PLOS_cub = lm(
 
 ::: notes
 In @fig-plos-lm-cubic,
-the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) curve rises,
+the [cubic](@mds:def-cubic-polynomial) curve (@fig-plos-lm-cubic-fit) rises,
 stays nearly flat, <!-- check-term-links: allow: "flat" here describes the shape of a line or surface, not a flat prior -->
 and then turns upward at the largest numbers of authors.
-The smooth curve through its [residuals](#def-resid-fitted) stays close to zero.
+The smooth curve through its [residuals](#def-resid-fitted) (@fig-plos-lm-cubic-resid) stays close to zero.
 :::
 
-```{r}
-#| fig-cap: "Number of authors versus title length in *PLOS Medicine*, with cubic model fit"
-#| label: fig-plos-lm-cubic
-#| layout-ncol: 2
-#| fig-subcap: 
-#| - "Data and fit"
-#| - "Residuals vs fitted"
-fig4 = 
-  fig3 + 
-geom_smooth(
-    method = "lm",
-    fullrange = TRUE,
-    formula = y ~ x + I(x ^ 2) + I(x ^ 3),
-    aes(col = "lm(y ~ x + I(x^2) + I(x ^ 3))")
-  )
-fig4
-
-autoplot(lm_PLOS_cub, which = 1, ncol = 1)
-
-```
+{{< include _subfiles/Linear-models-overview/_fig-plos-lm-cubic.qmd >}}
 
 ---
 
@@ -153,24 +72,7 @@ lm_PLOS_log = lm(nchar ~ log(authors), data = PLOS)
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-log.qmd >}}
 
-```{r}
-#| layout-ncol: 2
-#| fig-cap: "logarithmic fit"
-#| label: fig-plos-log
-#| fig-subcap: 
-#| - "Data and fit"
-#| - "Residuals vs fitted"
-fig5 = fig4 + 
-  geom_smooth(
-    method = "lm",
-    fullrange = TRUE,
-    formula = y ~ log(x),
-    aes(col = "lm(y ~ log(x))")
-  )
-fig5
-
-autoplot(lm_PLOS_log, which = 1, ncol = 1)
-```
+{{< include _subfiles/Linear-models-overview/_fig-plos-log.qmd >}}
 
 ---
 
@@ -220,12 +122,5 @@ BIC(lm_PLOS_log)
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits_notes-fig-plos-multifit.qmd >}}
 
-```{r}
-#| fig-cap: "Number of authors versus title length in *PLOS Medicine*"
-#| label: fig-plos-multifit
-
-fig_all = fig5 +
-  xlim(0, 60)
-fig_all
-```
+{{< include _subfiles/Linear-models-overview/_fig-plos-multifit.qmd >}}
 
