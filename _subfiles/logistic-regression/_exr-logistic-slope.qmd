@@ -8,7 +8,9 @@ $$
 \ba
 \Outvar_\iobs \given \Predvar_\iobs &\simind \Ber(\prob(\Predvar_\iobs))
 \\
-\prob(\predvar) &= \expitf{\logodds(\predvar)} = \prob(\odds(\logodds(\predvar)))
+\prob(\predvar) &= \expitf{\logodds(\predvar)}
+\\
+&= \prob(\odds(\logodds(\predvar)))
 \\
 \logodds(\predvar) &= \alpha + \regcoef \predvar
 \ea

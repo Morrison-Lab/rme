@@ -9,9 +9,12 @@ is the [conditional variance](@pds:def-cond-variance) $\condVar{\Outvar}{\Predva
 times the [coefficient](#def-linear-predictor) $\regcoef$ of the predictor:
 
 $$
+\ba
 \dif{\prob}{\predvar}
-= \prob (1-\prob) \regcoef
-= \condVar{\Outvar}{\Predvar=\predvar} \cd \regcoef
+&= \prob (1-\prob) \regcoef
+\\
+&= \condVar{\Outvar}{\Predvar=\predvar} \cd \regcoef
+\ea
 $$ {#eq-logistic-slope}
 
 :::
