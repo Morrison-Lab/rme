@@ -4,7 +4,7 @@
 
 When the goal is to identify *all* important predictors of an outcome
 (Goal 3, @sec-pred-sel-goals),
-[confounding](#def-confounding-obs) remains a primary concern for each predictor in turn,
+[confounding](causal-inference.qmd#def-confounding-obs) remains a primary concern for each predictor in turn,
 not just a single primary predictor of interest.
 
 :::
@@ -59,7 +59,7 @@ producing many more potential opportunities for false findings.
 For Goal 3 analyses,
 we do **not** recommend using only predictors significant at $p < 0.05$:
 in small samples, even important predictors may fail to meet this threshold,
-and a parsimonious model may have substantial residual [confounding](#def-confounding-obs).
+and a parsimonious model may have substantial residual [confounding](causal-inference.qmd#def-confounding-obs).
 
 Instead, the recommended approach is:
 
@@ -74,7 +74,7 @@ Instead, the recommended approach is:
 ## Example: risk factors for CHD in HERS {#sec-pred-sel-chd-risk-factors}
 
 @Vittinghoff2003 identified independent CHD risk factors
-in the HERS cohort using a multipredictor [Cox model](#def-ph-model). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+in the HERS cohort using a multipredictor [Cox model](proportional-hazards-models.qmd#def-ph-model).
 The large number of outcome events ($n = 361$) allowed
 all previously identified risk factors with $p < 0.2$
 in unadjusted models to be included.
