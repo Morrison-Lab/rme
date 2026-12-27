@@ -68,7 +68,7 @@ wcgs$chd <- as.integer(wcgs$chd69 == "Yes")
 
 ## Modeling more than the mean {#sec-gam-distributional}
 
-A GAM describes how the mean of the [outcome](Intro-to-GLMs.qmd#def-outcome) depends on the [predictors](Intro-to-GLMs.qmd#def-predictors).
+A GAM describes how the mean of the [outcome](#def-outcome) depends on the [predictors](#def-predictors).
 The spread of the outcome can depend on them too.
 
 {{< slidebreak >}}

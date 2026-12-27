@@ -16,17 +16,17 @@ format:
 
 <!-- check-sources-record: allow: this page holds the HERS example of the linear models chapter and adds no topic -->
 
-The `birthweight` example in the [previous chapters](Linear-models-overview.qmd) carried a single [continuous predictor](https://morrison-lab.github.io/sds/data.html#def-continuous-var) (gestational age)
+The `birthweight` example in the [previous chapters](Linear-models-overview.qmd) carried a single [continuous predictor](@sds:def-continuous-var) (gestational age)
 alongside a binary group (sex),
 so every fitted model was a line --- or a pair of lines --- in a plane.
 
-To see how the same ideas extend to **several continuous [predictors](Intro-to-GLMs.qmd#def-predictors) at once**,
+To see how the same ideas extend to **several continuous [predictors](#def-predictors) at once**,
 we now work through a larger example:
 data from the Heart and Estrogen/Progestin Replacement Study (HERS).
 
 ::: notes
 We reuse the sequence of ideas developed on `birthweight` ---
-parallel slopes, [interactions](Intro-to-GLMs.qmd#def-interaction), and stratification ---
+parallel slopes, [interactions](#def-interaction), and stratification ---
 but now with two continuous predictors (age and BMI),
 so the fitted models are surfaces in three dimensions rather than lines in a plane;
 the figures in the following subsections are interactive plots you can rotate.

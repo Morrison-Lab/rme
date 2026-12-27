@@ -22,17 +22,17 @@ options(digits = 6)
 
 {{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}
 
-[Maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) gives [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
-of the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) of a [logistic regression model](logistic-regression.qmd#def-logistic-regression).
-Those estimates lead to [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
-for the coefficients, the [risks](binary-outcome-associations.qmd#def-risk-epi), and the [odds ratios](binary-outcome-associations.qmd#def-OR).
+[Maximum likelihood](@sds:def-mle) gives [estimates](@sds:def-estimate)
+of the [coefficients](#def-linear-predictor) of a [logistic regression model](#def-logistic-regression).
+Those estimates lead to [confidence intervals](@sds:def-confidence-interval)
+for the coefficients, the [risks](#def-risk-epi), and the [odds ratios](#def-OR).
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
-- the [logistic regression model](logistic-regression.qmd#def-logistic-regression)
-  and how to interpret its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor)
-- [odds ratios in logistic regression models](logistic-regression.qmd#thm-logistic-OR)
+- the [logistic regression model](#def-logistic-regression)
+  and how to interpret its [coefficients](#def-linear-predictor)
+- [odds ratios in logistic regression models](#thm-logistic-OR)
 - [derivatives of logistic regression functions](logistic-regression.qmd#derivatives-of-logistic-regression-functions)
 :::
 
@@ -42,9 +42,9 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 David Rocke's Epi 204 lecture
 [*Logistic Regression and Likelihood*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-01.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf))
-covers [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for [logistic regression](logistic-regression.qmd#def-logistic-regression),
-[deviance](linear-models-fit-and-selection.qmd#def-deviance),
-and comparing models with [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [deviance tests](multiple-logistic-regression.qmd#def-deviance-test) <!-- check-forward-crossrefs: allow: lists what an outside lecture covers -->
+covers [maximum likelihood estimation](@sds:def-mle) for [logistic regression](#def-logistic-regression),
+[deviance](#def-deviance),
+and comparing models with [AIC](@sds:def-aic) and [deviance tests](#def-deviance-test) <!-- check-forward-crossrefs: allow: lists what an outside lecture covers -->
 [@rocke2021epi204].
 :::
 
@@ -70,9 +70,9 @@ shows how maximum likelihood estimation fits a logistic regression curve
 David Rocke's Epi 204 lecture
 [*Inference for Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-06.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-3%20Inference%20for%20Logistic%20Regression.pdf))
-covers [likelihood ratio tests](multiple-logistic-regression.qmd#def-lrt) for [nested models](linear-models-fit-and-selection.qmd#def-nested-lm), <!-- check-forward-crossrefs: allow: lists what an outside lecture covers -->
-[Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval),
-and [interaction terms](Intro-to-GLMs.qmd#def-interaction),
+covers [likelihood ratio tests](#def-lrt) for [nested models](#def-nested-lm), <!-- check-forward-crossrefs: allow: lists what an outside lecture covers -->
+[Wald tests](@sds:def-wald-test) and [confidence intervals](@sds:def-confidence-interval),
+and [interaction terms](#def-interaction),
 using the Evans County heart disease data
 [@rocke2021epi204].
 :::
