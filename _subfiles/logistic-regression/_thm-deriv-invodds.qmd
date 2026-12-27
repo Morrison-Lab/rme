@@ -10,8 +10,11 @@ which is also the [reciprocal](@mds:def-reciprocal) of the square of one plus th
 $$
 \ba
 \dinvoddsf{\odds} &= \dif{\prob}{\odds}
+&& \text{(two notations for the derivative)}
 \\ &= \sqf{1-\prob}
+&& \text{(in terms of the probability)}
 \\ &= \frac{1}{\sqf{1+\odds}}
+&& \text{(in terms of the odds)}
 \ea
 $$ {#eq-d_prob-d_odds}
 
