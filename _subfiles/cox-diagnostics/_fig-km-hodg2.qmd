@@ -1,0 +1,32 @@
+::: {#fig-km-hodg2}
+
+```{r}
+#| label: km-hodg2-plot
+#| code-fold: true
+#| fig-alt: "Four step curves of survival probability against days since transplant. The Hodgkins allogenic curve drops to 0 by day 79. The non-Hodgkins autologous curve levels off at 0.16, and the Hodgkins autologous and non-Hodgkins allogenic curves level off near 0.54."
+km_model <- survfit(
+  formula = surv ~ dtype + gtype,
+  data = hodg2
+)
+
+library(ggplot2)
+library(ggfortify) # registers autoplot.survfit
+legend_text <- element_text(size = legend_text_size)
+legend_guide <- guide_legend(ncol = 2)
+km_model |>
+  autoplot(conf.int = FALSE) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    legend.text = legend_text
+  ) +
+  guides(col = legend_guide) +
+  labs(col = NULL) +
+  ylab("Survival probability, S(t)") +
+  xlab("Time since transplant (days)")
+```
+
+[Kaplan-Meier estimates](#def-KM-estimator) of the [survival function](#def-surv-fn) in the `hodg2` [data](@sds:def-data-set), by disease type and graft type.
+Plus signs mark [censored](#def-right-censor) patients.
+
+:::

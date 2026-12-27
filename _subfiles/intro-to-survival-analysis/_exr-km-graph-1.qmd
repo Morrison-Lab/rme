@@ -4,30 +4,50 @@ Graph the KM estimated survival curve for the data in @tbl-surv1.
 
 :::{#sol-km-graph-1 .solution}
 
+@fig-sol-km-ggplot draws the curve from the table of [Kaplan-Meier estimates](#def-KM-estimator):
+
+::: {#fig-sol-km-ggplot}
+
 ```{r}
 #| label: km-fig
+#| fig-alt: "A decreasing step curve of survival against time from 1 to 16. It starts at 89% at time 1, drops at times 3, 7, 10, and 15, and ends at 42%. Plus signs mark the censoring times 13 and 16."
 library(ggplot2)
+km_curve_censored <- km_curve |> filter(censored > 0)
 km_curve |>
-  ggplot(aes(x = Y, y = km_surv_curve)) +
+  ggplot() +
+  aes(x = Y, y = km_surv_curve) +
   geom_step() +
-  geom_point(data = km_curve |> filter(censored > 0), shape = 3) +
-  ylab("KM Survival Curve") +
-  expand_limits(y = c(0, 1), x = 0) +
+  geom_point(data = km_curve_censored, shape = 3) +
+  labs(x = "Survival time (t)", y = "KM Survival Curve") +
+  expand_limits(x = 0, y = 0) +
+  expand_limits(y = 1) +
   scale_y_continuous(labels = scales::percent)
 ```
 
-or
+[Kaplan-Meier curve](#def-KM-estimator) for the nine subjects of @tbl-surv1, by `ggplot()`.
+Plus signs mark [censoring](#def-right-censor) times.
+
+:::
+
+`autoplot()` draws the curve directly from a `survfit()` model, and adds a [confidence band](@sds:def-confidence-interval) (@fig-sol-km-autoplot):
+
+::: {#fig-sol-km-autoplot}
 
 ```{r}
 #| label: autoplot-fig
+#| fig-alt: "The same decreasing step curve, from 89% at time 1 to 42% at time 16, with a wide gray band around it. The band at the end runs from about 18% to 94%."
 library(ggfortify)
 data1 <- data1 |>
   mutate(
     surv = Surv(time = Y, event = D)
   )
-KM_model <- data1 |> survfit(formula = surv ~ 1)
+KM_model <- survfit(surv ~ 1, data = data1)
 KM_model |> autoplot()
-
 ```
+
+[Kaplan-Meier curve](#def-KM-estimator) for the nine subjects of @tbl-surv1, by `autoplot()`, with a 95% [confidence band](@sds:def-confidence-interval).
+Plus signs mark [censoring](#def-right-censor) times.
+
+:::
 
 :::
