@@ -5,9 +5,9 @@ The [cutpoints](#def-cutpoint) 25 and 30 of @exm-cutpoint produce three [bins](@
 so there are three [bin indicators](#def-bin-indicator).
 @fig-bin-indicator [graphs](@mcs:def-graph) each one as a [function](@mcs:def-function) of BMI.
 At a BMI of 27,
-the second indicator is 1 and the other two are 0.
+the second [indicator](@sds:def-indicator-variable) is 1 and the other two are 0.
 The vertical axis has breaks only at 0 and 1,
-because an [indicator](@sds:def-indicator-variable) takes no other value.
+because an indicator takes no other value.
 
 :::{#fig-bin-indicator}
 
