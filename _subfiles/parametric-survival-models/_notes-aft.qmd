@@ -1,5 +1,5 @@
 ::: notes
-The baseline survival function is $\surv_0(t) = \condPr{T > t}{\vX = \vzero}$.
+The [baseline survival function](#def-baseline-surv) is $\surv_0(t) = \condPr{T > t}{\vX = \vzero}$.
 
 An acceleration factor $\hazfactor(\vx) > 1$ makes time pass faster
 for a subject with covariates $\vx$ than at baseline,
