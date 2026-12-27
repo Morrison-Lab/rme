@@ -9,7 +9,7 @@
 
 The **Fine-Gray model**,
 also called the **proportional subdistribution hazards model**,
-for event type $k$ is a [Cox model](proportional-hazards-models.qmd#def-ph-model) for the [subdistribution hazard](#def-subdist-hazard) <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+for event type $k$ is a [Cox model](#def-ph-model) for the [subdistribution hazard](#def-subdist-hazard) <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 [@fine1999proportional;
 @wiktionary_model; @wiktionary_proportional;
 @wiktionary_subdistribution; @wiktionary_hazards]:
@@ -18,6 +18,6 @@ $$
 \haz_k^*(t \given \vx) \eqdef \haz_{k,0}^*(t) \cdot \expf{\reglincomb}
 $$ {#eq-fine-gray}
 
-Here $\haz_{k,0}^*(t)$ is the [baseline](proportional-hazards-models.qmd#def-base-hazard) subdistribution hazard.
+Here $\haz_{k,0}^*(t)$ is the [baseline](#def-base-hazard) subdistribution hazard.
 As in a Cox model, the [ratio](@mds:def-ratio) of two people's subdistribution hazards doesn't change over time.
 :::
