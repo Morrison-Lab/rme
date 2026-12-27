@@ -4,8 +4,7 @@
 
 Suppose that 1000 [observations](@sds:def-observation) share a [covariate pattern](@sds:def-covariate-pattern) and exposure
 at which a [zero-inflated Poisson regression model](#def-zip-reg)
-<!-- check-literal-math-letters: allow: pi and mu_0 are the notation of def-zip-reg -->
-has $\pi = 0.3$ and $\mu_0 = 2$.
+has $\probs = 0.3$ and $\mean_0 = 2$.
 <!-- check-literal-math-letters: allow: Z is the latent variable of def-zip-reg -->
 About $0.3 \cdot 1000 = 300$ of the observations have $Z = 1$,
 so they are [structural zeros](#def-structural-zero).
