@@ -4,6 +4,7 @@
 <!-- def-prose-ok: a judgment about fit, quoted from the source -->
 <!-- check-example-placement: allow: @exm-wcgs-outlier, after both definitions, uses them together -->
 
-An **outlier** in a regression model is "a point that does not fit the current model" <!-- check-term-links: allow: quoted; an observation, not a point of a coordinate space -->
+An **outlier** in a [regression model](#def-regression-model)
+is an [observation](@sds:def-observation) "that does not fit the current model"
 [@faraway2002practical, section 7.3].
 :::

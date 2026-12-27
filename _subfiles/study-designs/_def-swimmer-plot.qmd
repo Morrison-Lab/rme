@@ -4,8 +4,9 @@
 <!-- def-prose-ok: a kind of graph; the examples that follow show it -->
 <!-- wiktionary-link: allow: the phrases have no entry of their own, and the everyday words do not explain the graph -->
 
-A **swimmer plot**, also called a **swimmer chart**, has one horizontal bar for each person.
-The bar's length is the time that the person was followed.
+A **swimmer plot** (also called a **swimmer chart**)
+is a graph with one horizontal bar for each person in a [sample](@sds:def-sample).
+The length of the bar is the person's [follow-up](@mds:def-follow-up) time.
 Colors and symbols on the bar show what happened to the person, and when
 [@swimplot].
 :::
