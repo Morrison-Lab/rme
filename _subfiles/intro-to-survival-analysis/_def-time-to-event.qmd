@@ -3,7 +3,8 @@
 #### Time-to-event variable
 
 <!-- wiktionary-link: allow: the cited article describes the time to an event as the outcome that survival analysis studies -->
-Let $C_0$ be the calendar time when a person's [follow-up](@mds:def-follow-up) starts,
+Let $C_0$ be the calendar time
+when a person's [follow-up](@mds:def-follow-up) starts,
 such as the date of a diagnosis.
 Let $C_1 \ge C_0$ be the calendar time of the event that the study is about, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 such as a relapse or a death.
