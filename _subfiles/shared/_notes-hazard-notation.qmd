@@ -1,5 +1,5 @@
 ::: notes
-Some sources [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [hazard function](#def-hazard) $\haz(t)$.
+Some sources [denote](@mcs:def-denotes) the [hazard function](#def-hazard) $\haz(t)$.
 ^[for example in
 @dobson4e;
 @vittinghoff2e;
