@@ -2,9 +2,9 @@
 
 #### Observed and causal marginal risks coincide without confounding
 
-Assume [Consistency](#def-consistency),
-[Conditional Exchangeability](#def-exchangeability),
-[Positivity](#def-positivity),
+Assume [Consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[Conditional Exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[Positivity](#def-positivity), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 and $Z \ind A$.
 Then the observed and [causal marginal risks](#def-causal-marginal-risk) are equal:
 
