@@ -1,9 +1,9 @@
 :::{#exm-grouped-binomial-loglik}
 #### Two beetle models in two formats
 
-We fit two [logistic models](logistic-regression.qmd#def-logistic-regression) for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death,
-one linear in the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) dose and one that adds its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square),
-to the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and to the ungrouped data (@tbl-grouped-binomial-criteria).
+We fit two [logistic models](#def-logistic-regression) for the [probability](@pds:def-probability) of death,
+one linear in the [log](@mds:def-logarithm) dose and one that adds its [square](@mds:def-square),
+to the grouped [data](@sds:def-data-set) and to the ungrouped data (@tbl-grouped-binomial-criteria).
 
 :::{#tbl-grouped-binomial-criteria}
 
@@ -35,7 +35,7 @@ tibble::tibble(
   knitr::kable(digits = 1)
 ```
 
-Criteria for two [logistic models](logistic-regression.qmd#def-logistic-regression) of the beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), in each format.
+Criteria for two [logistic models](#def-logistic-regression) of the beetle [data](@sds:def-data-set), in each format.
 
 :::
 
@@ -48,18 +48,18 @@ beetle_bic <- sapply(beetle_fits, BIC)
 log_choose_total <- sum(lchoose(beetles_grouped$n, beetles_grouped$died))
 ```
 
-- The [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of each model differ by $\sumto{i}{8} \logf{\binomial{n_i}{y_i}} = `r sprintf("%.1f", log_choose_total)`$ between formats.
+- The [log-likelihoods](@sds:def-loglik) of each model differ by $\sumto{i}{8} \logf{\binomial{n_i}{y_i}} = `r sprintf("%.1f", log_choose_total)`$ between formats.
   @fig-grouped-binomial-loglik shows
   that the whole curve shifts by this constant,
-  so the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are the same.
+  so the [estimates](@sds:def-estimate) are the same.
 - Within either format,
-  the [likelihood ratio statistic](multiple-logistic-regression.qmd#def-lrt-statistic) is `r sprintf("%.1f", 2 * (beetle_loglik[2] - beetle_loglik[1]))`,
-  and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic) model's [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) is smaller by `r sprintf("%.1f", beetle_aic[1] - beetle_aic[2])`.
+  the [likelihood ratio statistic](#def-lrt-statistic) is `r sprintf("%.1f", 2 * (beetle_loglik[2] - beetle_loglik[1]))`,
+  and the [quadratic](@mds:def-quadratic-cubic) model's [AIC](@sds:def-aic) is smaller by `r sprintf("%.1f", beetle_aic[1] - beetle_aic[2])`.
   The constant cancels.
-- The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) gap depends on the format.
-  It is `r sprintf("%.1f", beetle_bic[1] - beetle_bic[2])` for the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+- The [BIC](@sds:def-bic) gap depends on the format.
+  It is `r sprintf("%.1f", beetle_bic[1] - beetle_bic[2])` for the grouped [data](@sds:def-data-set)
   and `r sprintf("%.1f", beetle_bic[3] - beetle_bic[4])` for the ungrouped data.
-  R uses the number of [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) as the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size in the BIC penalty,
+  R uses the number of [rows](@lads:def-matrix-row) as the [sample](@sds:def-sample) size in the BIC penalty,
   which is `r nrow(beetles_grouped)` in one format and `r nrow(beetles_ungrouped)` in the other.
 - Comparing across formats is not valid.
   The linear model on the grouped data has an AIC of `r sprintf("%.1f", beetle_aic[1])`,
@@ -108,7 +108,7 @@ tibble::tibble(
   ggplot2::theme_bw()
 ```
 
-[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the linear beetle model by [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), with the best [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) for each slope.
+[Log-likelihood](@sds:def-loglik) of the linear beetle model by [slope](@mds:def-slope), with the best [intercept term](@sds:def-slr-intercept) for each slope.
 The panels have different vertical axes.
 
 :::
