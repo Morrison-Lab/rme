@@ -15,15 +15,7 @@ the timing of many events is not observed with this level of precision.
 
 ## What is Interval Censoring?
 
-::: {#def-interval-censoring}
-
-#### Interval Censoring
-
-**Interval censoring** occurs when
-the exact time of an event is not known,
-but we know it occurred within a specific time interval.
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_def-interval-censoring.qmd >}}
 
 ## Common Examples
 

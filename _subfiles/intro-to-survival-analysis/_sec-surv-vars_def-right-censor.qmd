@@ -1,6 +1,14 @@
 :::{#def-right-censor}
 
-#### Right Censoring
+#### Right censoring
 
-**Right censoring** occurs when the observed follow-up time is less than the true event time --- we know only that the event has not yet occurred by the time of last contact.
+<!-- wiktionary-link: no-entry: right censoring -->
+**Right censoring** happens
+when a person's [follow-up](@mds:def-follow-up) ends before their event. <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+We then know only that their event time $T$ is later than <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+the time $\outvar$ of their last contact
+[@wikipedia_censoring_statistics]:
+
+<!-- def-lhs-ok: what right censoring tells us about the event time -->
+$$T > \outvar$$ {#eq-right-censoring}
 :::
