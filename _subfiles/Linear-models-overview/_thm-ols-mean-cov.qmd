@@ -3,7 +3,7 @@
 
 Under the [Gaussian linear regression model](#def-lm-general-form),
 let $\mX$ be the $n \times (p+1)$ design matrix whose rows are $\tp{\vx_i}$,
-and suppose $\mX$ has [full column rank](@mds:def-full-column-rank).
+and suppose $\mX$ has [full column rank](@lads:def-full-column-rank).
 Then, conditional on $\mX$,
 the maximum likelihood estimator
 $\evb = \inv{\tp{\mX}\mX}\tp{\mX}\vY$

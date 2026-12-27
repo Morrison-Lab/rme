@@ -60,7 +60,7 @@ Selecting a model by maximizing $R^2$ alone can lead to [overfitting](#def-overf
 
 With a training/test split,
 we estimate coefficients in the [training data](@sds:def-training-set)
-and compute [prediction error](@sds:def-prediction-error) in held-out data.
+and compute [prediction error](@pds:def-prediction-error) in held-out data.
 The root mean squared error in the held-out data is the **[sample root mean squared error (sRMSE)](@sds:def-prediction-rmse)**:
 
 $$
@@ -122,7 +122,7 @@ for more stable tuning.
 
 Rather than one arbitrary split,
 [$k$-fold cross-validation](#def-kfold) repeatedly partitions the data into training and test folds. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-For each split we compute [prediction error](@sds:def-prediction-error),
+For each split we compute [prediction error](@pds:def-prediction-error),
 then summarize errors across folds and replications.
 The preferred model has lower prediction error,
 with simpler models favored when errors are similar.
@@ -215,7 +215,7 @@ and keep the best model of size $k$
 
 Best subset selection yields at most $p+1$ candidate models to compare across model sizes,
 using criteria such as
-cross-validated [prediction error](@sds:def-prediction-error),
+cross-validated [prediction error](@pds:def-prediction-error),
 $C_p$,
 [AIC](@sds:def-aic)/BIC,
 or adjusted $R^2$.
@@ -276,7 +276,7 @@ So lasso both regularizes the model
 and performs variable selection.
 In practice,
 $\lambda$ is usually chosen by [cross-validation](predictor-selection.qmd#sec-pred-sel-cv)
-to minimize [prediction error](@sds:def-prediction-error).
+to minimize [prediction error](@pds:def-prediction-error).
 
 For [Gaussian linear models](#def-lm-general-form),
 the penalized least-squares forms are:

@@ -7,7 +7,7 @@
 The **Aalen estimator** [estimates](@sds:def-estimate) the [cumulative coefficients](#def-cumulative-coef) $B_0(t), B_1(t), \ldots, B_p(t)$ together [@wiktionary_estimator].
 At each event time, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 it regresses event [indicators](@sds:def-indicator-variable) on the [covariates](@sds:def-covariate) by [ordinary least squares](@sds:def-ols), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-and it adds up the [coefficients](@mds:def-linear-combination) from those regressions
+and it adds up the [coefficients](@lads:def-linear-combination) from those regressions
 [@lu2022additive, Section 3]:
 
 $$

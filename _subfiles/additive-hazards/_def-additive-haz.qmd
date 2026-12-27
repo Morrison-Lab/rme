@@ -9,7 +9,7 @@ also called **Aalen's additive model**,
 is a model for the [hazard](#def-hazard) given a [vector](@lads:def-column-vector) of $p$ [covariates](@sds:def-covariate), $\vx$
 [@wiktionary_additive; @wiktionary_hazards; @wiktionary_model].
 It adds the covariates' contributions together,
-and each [coefficient](@mds:def-linear-combination) is a function of time
+and each [coefficient](@lads:def-linear-combination) is a function of time
 [@lu2022additive, Section 2; @aalen1989linear]:
 
 $$
@@ -17,5 +17,5 @@ $$
 $$ {#eq-additive-haz}
 
 Here $\regcoef_0(t)$ is the hazard at time $t$ when every covariate is 0,
-and $\vb(t)$ is the vector of the [coefficients](@mds:def-linear-combination) $\regcoef_1(t), \ldots, \regcoef_p(t)$.
+and $\vb(t)$ is the vector of the [coefficients](@lads:def-linear-combination) $\regcoef_1(t), \ldots, \regcoef_p(t)$.
 :::
