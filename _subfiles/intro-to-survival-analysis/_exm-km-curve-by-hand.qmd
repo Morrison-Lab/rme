@@ -1,12 +1,12 @@
 :::{#exm-km-curve-by-hand}
 #### Computing a Kaplan-Meier curve by hand
 
-This example builds the [Kaplan-Meier estimate](#def-KM-estimator) for a small simulated [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+This example builds the [Kaplan-Meier estimate](#def-KM-estimator) for a small simulated [data set](@sds:def-data-set),
 one quantity at a time.
 @tbl-surv1 lists the nine subjects and @fig-km-data draws them, where:
 
 - $Y$ is study exit time;
-- $D$ is the reason for study exit: $D = 1$ if the event was seen, and $D = 0$ if the subject was [censored](intro-to-survival-analysis.qmd#def-right-censor); <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+- $D$ is the reason for study exit: $D = 1$ if the event was seen, and $D = 0$ if the subject was [censored](#def-right-censor); <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 - `S` combines $Y$ and $D$ into a single `Surv()` variable.
 
 ::::{#tbl-surv1}
@@ -60,7 +60,7 @@ Time to study exit for each subject in @tbl-surv1.
 For each exit time $y$, let:
 
 - $\red{d(y)}$ be the number who have the event at $y$; <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-- $\orange{c(y)}$ be the number whose exit at $y$ is [censored](intro-to-survival-analysis.qmd#def-right-censor);
+- $\orange{c(y)}$ be the number whose exit at $y$ is [censored](#def-right-censor);
 - $e(y) \eqdef \red{d(y)} + \orange{c(y)}$ be the number who exit at $y$ for either reason.
 
 @tbl-km-exits lists these numbers.
@@ -127,7 +127,7 @@ Step 3: [estimated hazard](#def-KM-estimator) at each exit time.
 **Step 4: divide $\magenta{d^*(y)}$ by $\teal{r(y)}$.**
 Let $\magenta{d^*(y)} \eqdef \teal{r(y)} - \red{d(y)}$
 be the number who are counted in $\teal{r(y)}$ but not in $\red{d(y)}$.
-The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [conditional survival probability](intro-to-survival-analysis.qmd#def-kappa) at $y$
+The [estimate](@sds:def-estimate) of the [conditional survival probability](#def-kappa) at $y$
 is the share of the $\teal{r(y)}$ subjects who are counted in $\magenta{d^*(y)}$:
 
 $$\est{\cs}(y) \eqdef \frac{\magenta{d^*(y)}}{\teal{r(y)}} = 1 - \ehaz(y)$$ {#eq-km-steps-factor}
@@ -142,7 +142,7 @@ $$\est{\cs}(y) \eqdef \frac{\magenta{d^*(y)}}{\teal{r(y)}} = 1 - \ehaz(y)$$ {#eq
 knitr::kable(km_columns[, c(1, 2, 6, 8, 7, 9)], align = "c")
 ```
 
-Step 4: the value of $\est{\cs}(y)$, for the [conditional survival probability](intro-to-survival-analysis.qmd#def-kappa) at each exit time.
+Step 4: the value of $\est{\cs}(y)$, for the [conditional survival probability](#def-kappa) at each exit time.
 
 ::::
 
@@ -155,7 +155,7 @@ At each exit time $y_k$, multiply the previous value by the new factor:
 
 $$\eskmf{y_k} = \eskmf{y_{k-1}} \cdot \est{\cs}(y_k)$$ {#eq-km-steps-survival}
 
-Repeating that step from $\outvar_0$ gives the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) as one product,
+Repeating that step from $\outvar_0$ gives the [estimate](@sds:def-estimate) as one product,
 over all the exit times up to $\outvar$:
 
 $$\eskmf{\outvar} = \prod_{\set{k:\ \outvar_k \le \outvar}} \est{\cs}(\outvar_k)$$ {#eq-km-steps-product}
@@ -174,7 +174,7 @@ Step 5: [Kaplan-Meier estimate](#def-KM-estimator) at each exit time.
 
 ::::
 
-At $y = 13$ and $y = 16$ every exit is [censored](intro-to-survival-analysis.qmd#def-right-censor).
+At $y = 13$ and $y = 16$ every exit is [censored](#def-right-censor).
 So $\red{d(y)} = \red{0}$, the factor is 1, and $\eskmf{y}$ does not change.
 
 :::

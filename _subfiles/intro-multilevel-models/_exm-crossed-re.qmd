@@ -2,7 +2,7 @@
 #### Variance components of the penicillin assay
 
 We fit the [crossed model](#def-crossed-re) to the [data](@sds:def-data-set) of @exm-crossed-effects.
-The [outcome](Intro-to-GLMs.qmd#def-outcome) is the diameter, in millimeters,
+The [outcome](#def-outcome) is the diameter, in millimeters,
 of the zone around the penicillin
 where the bacteria did not grow:
 

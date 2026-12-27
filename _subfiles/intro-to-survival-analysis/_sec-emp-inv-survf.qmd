@@ -6,7 +6,7 @@ Given a time-to-event dataset,
 the **empirical inverse survival function** (empirical ISF),
 also called the **empirical survival quantile function** (empirical SQF),
 $\esurv^{-1}(p)$
-replaces the population [survival function](intro-to-survival-analysis.qmd#def-surv-fn) $\surv(t)$
+replaces the population [survival function](#def-surv-fn) $\surv(t)$
 with an estimated survival function $\esurv(t)$:
 
 $$\esurv^{-1}(p) \eqdef \inf\cb{t \ge 0 : \esurv(t) \le p}, \quad 0 < p < 1.$$
