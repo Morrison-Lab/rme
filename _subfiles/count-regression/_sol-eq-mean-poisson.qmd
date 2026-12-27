@@ -1,7 +1,7 @@
 :::{#sol-eq-mean-poisson}
-$\mu$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$.
-Because $Y$ represents a count of events,
-$\mu$ is expressed in units of event counts;
+$\mean$ is the [expected value](@pds:def-expectation) of $\Outvar$.
+Because $\Outvar$ represents a count of events,
+$\mean$ is expressed in units of event counts;
 for example:
 
 - 3.1 cyclones,

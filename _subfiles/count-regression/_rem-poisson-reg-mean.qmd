@@ -2,15 +2,15 @@
 #### The mean of a Poisson regression model
 
 The [Poisson regression model](#def-poisson-reg) says that
-$Y \given \vX = \vx, T = t \sim \Pois(\mu(\vx, t))$.
+$\Outvar \given \vX = \vx, T = t \sim \Pois(\mean(\vx, t))$.
 Written out one piece at a time, its mean is:
 
 $$
 \ba
-\condE{Y}{\vX = \vx, T = t} &= \mu(\vx,t) \\
-\mu(\vx,t) &\eqdef \lambda(\vx)\cdot t \\
-\lambda(\vx) &\eqdef \expf{\eta(\vx)} \\
-\eta(\vx) &\eqdef \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
+\condE{\Outvar}{\vX = \vx, T = t} &= \mean(\vx,t) \\
+\mean(\vx,t) &\eqdef \rate(\vx)\cdot t \\
+\rate(\vx) &\eqdef \expf{\eta(\vx)} \\
+\eta(\vx) &\eqdef \b_0 + \b_1 \predvar_1 + \dots + \b_p \predvar_p
 \ea
 $$ {#eq-mean-poisson}
 
