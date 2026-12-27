@@ -1,8 +1,11 @@
 ::::{#def-spline}
 #### Spline
+<!-- local-definition-ok: restates the lds spline in this chapter's notation for knots -->
+<!-- def-prose-ok: the definition lists smoothness conditions in words with inline math -->
 
-A **spline of degree $d$** with knots $\xi_1, \ldots, \xi_K$ is a
-piecewise polynomial of degree $d$ that is continuous, has
-continuous first derivative, ..., has continuous $(d-1)$-th
-derivative at every knot.
+A **spline of degree $d$** with [knots](#def-knot) $\xi_1, \ldots, \xi_K$
+is a [piecewise polynomial of degree $d$](#def-piecewise-polynomial)
+that is [continuous](@mds:def-continuous)
+and whose first $d - 1$ [derivatives](@mds:def-derivative) are also continuous
+[@wikipedia_spline_mathematics].
 ::::

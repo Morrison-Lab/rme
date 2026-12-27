@@ -1,0 +1,23 @@
+::: {#fig-bw-interaction2}
+
+```{r}
+#| label: bw-interaction2-plot
+#| code-fold: true
+#| fig-alt: "Scatter plot of birthweight against gestational age, with one rising line for each sex. The line for boys lies above the line for girls, and the gap between them narrows as age increases."
+bw <-
+  bw |>
+  mutate(
+    predlm2 = predict(bw_lm2)
+  ) |>
+  arrange(sex, age)
+
+plot1_interact <-
+  plot1 %+% bw +
+  geom_line(aes(y = predlm2))
+
+print(plot1_interact)
+```
+
+Birthweights and [fitted lines](@sds:def-fitted-model) by sex, from the [interaction](#def-interaction) model
+
+:::

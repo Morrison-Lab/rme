@@ -1,4 +1,4 @@
-Note that these [risk differences](binary-outcome-associations.qmd#def-RD) and [risk ratios](binary-outcome-associations.qmd#def-RR) are **conditional** on the covariate value $z$.
+Note that these [risk differences](#def-RD) and [risk ratios](#def-RR) are **conditional** on the covariate value $z$.
 In many applications,
 we want to summarize the effect across the population,
 which requires computing a **marginal** risk difference or risk ratio.
@@ -9,24 +9,24 @@ which requires computing a **marginal** risk difference or risk ratio.
 
 ::: {.callout-note}
 The rest of this section previews causal-inference concepts ---
-[potential outcomes](causal-inference.qmd#def-potential-outcomes),
-[consistency](causal-inference.qmd#def-consistency),
-[exchangeability](causal-inference.qmd#def-exchangeability),
-and [positivity](causal-inference.qmd#def-positivity) ---
+[potential outcomes](#def-potential-outcomes), <!-- check-forward-crossrefs: allow: this callout previews concepts that the causal inference chapter defines -->
+[consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this callout previews concepts that the causal inference chapter defines -->
+[exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this callout previews concepts that the causal inference chapter defines -->
+and [positivity](#def-positivity) --- <!-- check-forward-crossrefs: allow: this callout previews concepts that the causal inference chapter defines -->
 that are formally defined and developed fully in
 [the causal inference chapter](causal-inference.qmd).
 :::
 
 In causal inference,
-[potential outcomes](causal-inference.qmd#def-potential-outcomes) $Y^a$
+[potential outcomes](#def-potential-outcomes) $\Outvar^a$ <!-- check-forward-crossrefs: allow: this section previews a concept that the causal inference chapter defines -->
 represent the outcome each unit would have under exposure level $a$.
-Population-level causal [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) summarize these potential outcomes:
+Population-level causal [estimands](@sds:def-estimand) summarize these potential outcomes: <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_sec-causal-marginal-risk.qmd >}}
 
-Two related procedures estimate these marginal risks from a fitted [regression model](Intro-to-GLMs.qmd#def-regression-model):
+Two related procedures estimate these marginal risks from a fitted [regression model](#def-regression-model):
 
 {{< slidebreak >}}
 
