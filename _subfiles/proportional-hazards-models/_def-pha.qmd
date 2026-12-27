@@ -6,7 +6,7 @@ has **proportional hazards**
 if the [hazard ratio](#def-hazard-ratio) $\hr(t|\vx_1 : \vx_2)$
 between any two [covariate patterns](@sds:def-covariate-pattern) $\vx_1$ and $\vx_2$
 has the same value at every time $t$ [@wikipedia_proportional_hazards].
-We then write that value without $t$:
+That shared value is denoted $\hr(\vx_1,\vx_2)$:
 
 $$\hr(\vx_1,\vx_2) \eqdef \hr(t|\vx_1 : \vx_2)$$ {#eq-proportional-hazards-1}
 
