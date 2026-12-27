@@ -9,12 +9,12 @@ The pieces of @thm-penalized-least-squares are
 $$
 \ba
 \tp{\mat{B}}\mat{B}
-&= \sbmat{n & \sum x_i \\ \sum x_i & \sum x_i^2}
+&= \sbmat{\nobs & \sumin \predvari \\ \sumin \predvari & \sumin \predvari^2}
 && \text{(columns } 1 \text{ and } x\text{)}
 \\ &= \sbmat{3 & 0 \\ 0 & 2}
-&& \text{(} \textstyle\sum x_i = 0,\ \sum x_i^2 = 2\text{)}
+&& \text{(} -1 + 0 + 1 = 0,\ 1 + 0 + 1 = 2\text{)}
 \\ \tp{\mat{B}}\vy
-&= \sbmat{\sum y_i \\ \sum x_i y_i}
+&= \sbmat{\sumin \outvari \\ \sumin \predvari \outvari}
 && \text{(columns } 1 \text{ and } x\text{)}
 \\ &= \sbmat{3 \\ 1}
 && \text{(} 1 + 0 + 2 = 3,\ -1 + 0 + 2 = 1\text{)}

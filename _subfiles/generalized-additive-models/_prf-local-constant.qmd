@@ -20,9 +20,9 @@ Setting $Q'(a) = 0$:
 $$
 \ba
 2 a \sum_{i=1}^n w_i &= 2 \sum_{i=1}^n w_i y_i
-&& \text{(add } 2 \textstyle\sum w_i y_i \text{ to both sides)}
+&& \text{(add } 2 \textstyle\sumin w_i \outvari \text{ to both sides)}
 \\ a &= \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}
-&& \text{(divide by } 2 \textstyle\sum w_i > 0\text{)}
+&& \text{(divide by } 2 \textstyle\sumin w_i > 0\text{)}
 \ea
 $$
 

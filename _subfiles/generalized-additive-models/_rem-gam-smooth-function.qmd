@@ -3,6 +3,6 @@
 
 A "smooth function" in practice means a regression spline,
 smoothing spline, or other smoother --- anything that can be written
-as a basis expansion $f_j(x_j) = \sum_k \b_{jk} b_{jk}(x_j)$ with
+as a basis expansion $f_j(\predvar_j) = \sumto{k}{K_j} \b_{jk} b_{jk}(\predvar_j)$ with
 the coefficients $\b_{jk}$ estimated jointly across all predictors.
 ::::
