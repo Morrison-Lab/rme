@@ -18,7 +18,7 @@ plot3 <- plot2 +
 plot3
 ```
 
-Models of beetle mortality that are linear in the dose variable and in its [logarithm](@mds:def-natural-log),
+Models of beetle mortality [@bliss1935beetles] that are linear in the dose variable and in its [logarithm](@mds:def-natural-log),
 with pointwise 95% [confidence bands](@sds:def-confidence-interval).
 
 :::

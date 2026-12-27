@@ -7,7 +7,8 @@
 @fig-beetles_2 fits a straight line to the mortality [rates](@mds:def-rate).
 Its [confidence band](@sds:def-confidence-interval) is narrow,
 but the observed rates follow an S shape around the line.
-The band shows how precisely the [data](@sds:def-data-set) place the line, if a line is the right shape.
+The band shows how precisely the [data](@sds:def-data-set) place the line,
+if a line is the right shape.
 It does not show whether a line is the right shape.
 
 {{< include _subfiles/logistic-regression/_fig-beetles-straight-line.qmd >}}
