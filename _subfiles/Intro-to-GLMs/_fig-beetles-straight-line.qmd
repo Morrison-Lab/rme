@@ -1,0 +1,9 @@
+:::{#fig-beetles-plot1}
+
+{{< include _subfiles/logistic-regression/_code-beetles-straight-line.qmd >}}
+
+Straight-line model for the mortality of adult flour beetles
+after five hours' [exposure](@pds:def-exposure) to gaseous carbon disulphide [@bliss1935beetles],
+with a pointwise 95% [confidence band](@sds:def-confidence-interval).
+
+:::
