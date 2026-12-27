@@ -282,6 +282,16 @@ window.movedAnchors = {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -292,35 +302,25 @@ div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -332,15 +332,25 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exr.callout {
-  border-left-color: #FFA500;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -351,16 +361,6 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
@@ -382,6 +382,16 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -391,16 +401,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1231,7 +1231,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-27: 18:18:28 (UTC)</p>
+      <p class="date">Last modified: 2026-12-27: 22:02:54 (UTC)</p>
     </div>
   </div>
   
@@ -1491,12 +1491,14 @@ Table&nbsp;1: Outcome types, examples, and the regression analyses that match th
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><a href="https://morrison-lab.github.io/sds/data.html#def-binary-var">binary</a></td>
+<td><a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary</a></td>
 <td>diseased/not; died/survived</td>
-<td><a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a></td>
+<td>
+<a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+</td>
 </tr>
 <tr class="even">
-<td><a href="https://morrison-lab.github.io/sds/data.html#def-count">count</a></td>
+<td><a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a></td>
 <td>number of infections per month; number of follow-up visits per patient</td>
 <td>Poisson regression</td>
 </tr>
@@ -1507,7 +1509,7 @@ Table&nbsp;1: Outcome types, examples, and the regression analyses that match th
 </tr>
 <tr class="even">
 <td>
-<a href="https://morrison-lab.github.io/sds/data.html#def-ordinal-var">ordered levels</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+<a href="https://morrison-lab.github.io/sds/data.html#def-ordinal-var" class="cross-site-xref">ordered levels</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
 </td>
 <td>pain level (0 to 10 scale); approval rating (0 to 5 stars)</td>
 <td>ordinal regression</td>
@@ -1651,7 +1653,7 @@ Table&nbsp;2: Comparing the categorizations of regression model uses in <span cl
 </div>
 </div>
 <p>Applications 6 and 7 are related but distinct: Application 6 asks whether a derived regression relationship (e.g., a coefficient or the overall model) differs across pre-defined groups, typically by comparing models fit separately for each group. Application 7 asks whether two predictors interact within a single model — that is, whether the effect of one predictor on the outcome depends on the value of another predictor. In that sense, Application 6 can be viewed as a special case of Application 7 where the grouping variable is the effect modifier.</p>
-<p>The key conceptual distinction made by <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[3]</a></span> — but not explicitly highlighted by <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#ref-kleinbaum2014applied" role="doc-biblioref">[4]</a></span> — is between <strong>prediction</strong> (forecasting future outcomes) and <strong><a href="../chapters/causal-inference.html">causal inference</a></strong> (estimating the effect of a specific predictor). This distinction has important implications for model building strategy: prediction models can include any variables that improve predictive accuracy, while causal inference requires careful consideration of <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>, <a href="../chapters/causal-inference.html#def-mediator">mediation</a>, and the causal structure of the data.</p>
+<p>The key conceptual distinction made by <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[3]</a></span> — but not explicitly highlighted by <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#ref-kleinbaum2014applied" role="doc-biblioref">[4]</a></span> — is between <strong>prediction</strong> (forecasting future outcomes) and <strong><a href="../chapters/causal-inference.html">causal inference</a></strong> (estimating the effect of a specific predictor). This distinction has important implications for model building strategy: prediction models can include any variables that improve predictive accuracy, while causal inference requires careful consideration of <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>, <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --> <a href="../chapters/causal-inference.html#def-mediator">mediation</a>, and the causal structure of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --></p>
 </section><section id="sec-pred-inf-causal" class="level3" data-number="6.1.2"><h3 data-number="6.1.2" class="anchored" data-anchor-id="sec-pred-inf-causal">
 <span class="header-section-number">6.1.2</span> Prediction, Inference, and Causal Inference</h3>
 <p>The goal of <strong><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a></strong> is to forecast an outcome <span class="math inline">\(Y\)</span> for new observations, given observed predictor variables <span class="math inline">\(X_1, \ldots, X_p\)</span>. In a prediction problem, the model is often treated as a “black box”: we care about predictive accuracy, not about the exact form or interpretation of the relationship between predictors and outcome <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[5, Ch. 2]</a></span>.</p>
@@ -2444,17 +2446,17 @@ Table&nbsp;4: Common pairings of terms for variables <span class="math inline">\
 <div id="sol-glm-structure" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>Generalized linear models have three components:</p>
 <ol type="1">
-<li><p>The <strong><a href="../chapters/Intro-to-GLMs.html#def-outcome-distribution">outcome distribution</a></strong> family, <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cond-distribution">conditional on</a> the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --> <span class="math inline">\(\mathbb{p}(y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, with mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> <!-- check-informal-definitions: allow: local notation for the list --></p></li>
+<li><p>The <strong><a href="#def-outcome-distribution">outcome distribution</a></strong> family, <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional on</a> the <a href="#def-predictors">covariates</a>: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --> <span class="math inline">\(\mathbb{p}(y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, with mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> <!-- check-informal-definitions: allow: local notation for the list --></p></li>
 <li><p>The <strong>link function</strong>: <span class="math inline">\(g(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></p></li>
 <li><p>The <strong>linear component</strong>: <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \beta\)</span></p></li>
 </ol>
 <hr>
 <ol type="1">
-<li>The <strong>outcome distribution</strong> family (a.k.a. the <strong><a href="../chapters/Intro-to-GLMs.html#def-outcome-distribution">random component</a></strong> of the model), <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cond-distribution">conditional on</a> the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</li>
+<li>The <strong>outcome distribution</strong> family (a.k.a. the <strong><a href="#def-outcome-distribution">random component</a></strong> of the model), <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --> <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional on</a> the <a href="#def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</li>
 </ol>
 <ul>
 <li>Gaussian (normal)</li>
-<li><a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial">Binomial</a></li>
+<li><a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">Binomial</a></li>
 <li>Poisson</li>
 <li>Exponential</li>
 <li>Gamma</li>
@@ -2467,7 +2469,7 @@ Table&nbsp;4: Common pairings of terms for variables <span class="math inline">\
 <p><span id="eqn-fadde55d" class="equation-anchor-auto"><span class="math display">\[\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \beta_0 + \beta_1 x_1 + \beta_2 x_2 + ...\]</span></span></p>
 <hr>
 <ol start="3" type="1">
-<li>The <strong>link function</strong> relating the outcome distribution to the linear component, typically through the <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation-function">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
+<li>The <strong>link function</strong> relating the outcome distribution to the linear component, typically through the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation-function" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
 </li>
 </ol>
 <ul>
@@ -2477,7 +2479,7 @@ Table&nbsp;4: Common pairings of terms for variables <span class="math inline">\
 <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit function</a>: <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> <!-- check-forward-crossrefs: allow: the formula beside the link is all that this list needs -->
 </li>
 <li>
-<a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">log</a>: <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>
+<a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a>: <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>
 </li>
 <li>inverse: <span class="math inline">\({\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{-1} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> <!-- check-term-links: allow: the reciprocal, not an inverse function -->
 </li>
@@ -3405,7 +3407,7 @@ Table&nbsp;5: Frequency distribution of the number of chronic medical conditions
 <div id="callout-43" class="callout-43-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-chronic-spec" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Specifying a model for the chronic medical conditions data)</strong></span> The outcome in <a href="#exm-chronic-eda" class="quarto-xref">Example&nbsp;17</a> is a count with no fixed upper limit, so a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson distribution</a> is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log <a href="#def-link-function">link</a> (which is also its <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a>): <!-- check-forward-crossrefs: allow: an aside that names the topic of the canonical links page --></p>
+<p><span class="theorem-title"><strong>Example 18 (Specifying a model for the chronic medical conditions data)</strong></span> The outcome in <a href="#exm-chronic-eda" class="quarto-xref">Example&nbsp;17</a> is a count with no fixed upper limit, so a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log <a href="#def-link-function">link</a> (which is also its <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a>): <!-- check-forward-crossrefs: allow: an aside that names the topic of the canonical links page --></p>
 <!-- no-figure: this example only writes down the model, before anything is estimated -->
 <p><span id="eqn-a2f58ced" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -3616,7 +3618,7 @@ e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 <p><span class="theorem-title"><strong>Definition 13 (Pearson residual)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
 <!-- local-definition-ok: this one covers one observation in any generalized linear model; the logistic regression chapter's covers a covariate pattern -->
-<p>For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span> in a <a href="#def-glm">generalized linear model</a> with <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> <span class="math inline">\(V(\mu)\)</span> <!-- check-forward-crossrefs: allow: the text before this definition gives the two variance functions that this page uses --> and <a href="../chapters/canonical-links.html#def-dispersion-parameter">dispersion parameter</a> <span class="math inline">\(\phi = 1\)</span>, <!-- check-forward-crossrefs: allow: the condition holds for the Poisson and Bernoulli models on this page --> the <strong>Pearson residual</strong> is</p>
+<p>For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in a <a href="#def-glm">generalized linear model</a> with <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> <span class="math inline">\(V(\mu)\)</span> <!-- check-forward-crossrefs: allow: the text before this definition gives the two variance functions that this page uses --> and <a href="../chapters/canonical-links.html#def-dispersion-parameter">dispersion parameter</a> <span class="math inline">\(\phi = 1\)</span>, <!-- check-forward-crossrefs: allow: the condition holds for the Poisson and Bernoulli models on this page --> the <strong>Pearson residual</strong> is</p>
 <p><span id="eq-pearson-residual-glm"><span class="math display">\[
 r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
 \tag{4}\]</span></span></p>
@@ -3644,7 +3646,7 @@ r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
 </div>
 </div>
 <div class="notes">
-<p>If the model is adequate and the fitted means are not too small, <span class="math inline">\(X^2\)</span> is approximately <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist">chi-squared distributed</a> with <span class="math inline">\(n - p\)</span> degrees of freedom, where <span class="math inline">\(p\)</span> is the number of regression coefficients, <!-- check-literal-math-letters: allow: the notation of the linked definition --> so <span class="math inline">\(X^2 / (n - p)\)</span> should be close to 1. A <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> well above 1 suggests <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersion</a> <!-- check-forward-crossrefs: allow: the next sentence says that a later page covers it --> <span class="citation" data-cites="dunn2018generalized"><a href="#ref-dunn2018generalized" role="doc-biblioref">[13, Ch. 7]</a></span>. The <a href="../chapters/overdispersion-excess-zeros.html">Overdispersion and Excess Zeros</a> page returns to overdispersion.</p>
+<p>If the model is adequate and the fitted means are not too small, <span class="math inline">\(X^2\)</span> is approximately <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared distributed</a> with <span class="math inline">\(n - p\)</span> degrees of freedom, where <span class="math inline">\(p\)</span> is the number of regression coefficients, <!-- check-literal-math-letters: allow: the notation of the linked definition --> so <span class="math inline">\(X^2 / (n - p)\)</span> should be close to 1. A <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> well above 1 suggests <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersion</a> <!-- check-forward-crossrefs: allow: the next sentence says that a later page covers it --> <span class="citation" data-cites="dunn2018generalized"><a href="#ref-dunn2018generalized" role="doc-biblioref">[13, Ch. 7]</a></span>. The <a href="../chapters/overdispersion-excess-zeros.html">Overdispersion and Excess Zeros</a> page returns to overdispersion.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="true" aria-label="Toggle callout">
@@ -3703,7 +3705,7 @@ Figure&nbsp;13: Pearson residuals from the Poisson model for the chronic medical
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;13: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence"><img src="Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;13: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence"><img src="Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3828,7 +3830,7 @@ Table&nbsp;6: The parts of a statistical analysis
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand">estimand</a></td>
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimand</a></td>
 <td style="text-align: left;">What do we want to know?</td>
 <td style="text-align: left;">
 <a href="../chapters/causal-inference.html#def-ate">average treatment effect</a> <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
@@ -3836,9 +3838,9 @@ Table&nbsp;6: The parts of a statistical analysis
 </tr>
 <tr class="even">
 <td style="text-align: left;">study design</td>
-<td style="text-align: left;">How do we get the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>?</td>
+<td style="text-align: left;">How do we get the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>?</td>
 <td style="text-align: left;">
-<a href="../chapters/causal-inference.html#sec-causal-rct">randomized trial</a>, <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study">case-control study</a> <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+<a href="../chapters/causal-inference.html#sec-causal-rct">randomized trial</a>, <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study" class="cross-site-xref">case-control study</a> <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 </td>
 </tr>
 <tr class="odd">
@@ -3854,30 +3856,30 @@ Table&nbsp;6: The parts of a statistical analysis
 </td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model">probability model</a></td>
-<td style="text-align: left;">How does the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> of the <a href="#def-outcome">outcome</a> depend on the <a href="#def-predictors">covariates</a>?</td>
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model" class="cross-site-xref">probability model</a></td>
+<td style="text-align: left;">How does the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of the <a href="#def-outcome">outcome</a> depend on the <a href="#def-predictors">covariates</a>?</td>
 <td style="text-align: left;"><a href="#def-glm">generalized linear model</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">
-<a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimation</a> framework</td>
-<td style="text-align: left;">How do we turn the data into an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a>?</td>
+<a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimation</a> framework</td>
+<td style="text-align: left;">How do we turn the data into an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a>?</td>
 <td style="text-align: left;">
-<a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs">maximum likelihood</a>, <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a>, <a href="../chapters/intro-multilevel-models.html#def-gee">GEE</a>, <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm">Bayesian</a> <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
+<a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs" class="cross-site-xref">maximum likelihood</a>, <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least squares</a>, <a href="../chapters/intro-multilevel-models.html#def-gee">GEE</a>, <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm" class="cross-site-xref">Bayesian</a> <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 </td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">computation</td>
 <td style="text-align: left;">Which steps produce the estimate?</td>
 <td style="text-align: left;">
-<a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson">Newton-Raphson</a>, <a href="https://morrison-lab.github.io/sds/mcmc.html#def-gibbs-sampler">Gibbs sampler</a>
+<a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson" class="cross-site-xref">Newton-Raphson</a>, <a href="https://morrison-lab.github.io/sds/mcmc.html#def-gibbs-sampler" class="cross-site-xref">Gibbs sampler</a>
 </td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">numerical implementation</td>
 <td style="text-align: left;">How does the computer do each step?</td>
 <td style="text-align: left;">
-<a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr">QR</a> or <a href="https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky">Cholesky</a> factorization</td>
+<a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr" class="cross-site-xref">QR</a> or <a href="https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky" class="cross-site-xref">Cholesky</a> factorization</td>
 </tr>
 </tbody>
 </table>
@@ -3904,10 +3906,10 @@ Table&nbsp;6: The parts of a statistical analysis
 <div id="exm-analysis-parts" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (The parts of the beetle analysis)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example is a list of choices, not a result to plot. -->
-<p>Here are the parts of the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> analysis <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> in <a href="#fig-beetles4b" class="quarto-xref">Figure&nbsp;9</a>, which uses <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> from <span class="citation" data-cites="bliss1935beetles">Bliss <a href="#ref-bliss1935beetles" role="doc-biblioref">[9]</a></span>:</p>
+<p>Here are the parts of the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> analysis <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> in <a href="#fig-beetles4b" class="quarto-xref">Figure&nbsp;9</a>, which uses <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> from <span class="citation" data-cites="bliss1935beetles">Bliss <a href="#ref-bliss1935beetles" role="doc-biblioref">[9]</a></span>:</p>
 <ul>
 <li>
-<strong><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand">Estimand</a></strong>: the dose that kills half of the beetles.</li>
+<strong><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">Estimand</a></strong>: the dose that kills half of the beetles.</li>
 <li>
 <strong>Study design</strong>: an experiment in which each of 8 groups of beetles got one dose of carbon disulphide for five hours.</li>
 <li>
@@ -3915,13 +3917,13 @@ Table&nbsp;6: The parts of a statistical analysis
 <li>
 <strong>Causal model</strong>: the dose affects whether a beetle dies. Nothing about the beetles affects their dose, because the experimenter set it.</li>
 <li>
-<strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model">Probability model</a></strong>: <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> <a href="#def-outcome">outcomes</a>, with a <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit</a> <a href="#def-link-function">link</a> <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> and a <a href="#def-linear-predictor">linear predictor</a> in <code>dose</code>, the base-10 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the dose.</li>
+<strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model" class="cross-site-xref">Probability model</a></strong>: <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="#def-outcome">outcomes</a>, with a <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit</a> <a href="#def-link-function">link</a> <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> and a <a href="#def-linear-predictor">linear predictor</a> in <code>dose</code>, the base-10 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> of the dose.</li>
 <li>
-<strong><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">Estimation</a> framework</strong>: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs">maximum likelihood</a>.</li>
+<strong><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">Estimation</a> framework</strong>: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs" class="cross-site-xref">maximum likelihood</a>.</li>
 <li>
-<strong>Computation</strong>: <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-irls">iteratively reweighted least squares</a>, which <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> uses.</li>
+<strong>Computation</strong>: <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-irls" class="cross-site-xref">iteratively reweighted least squares</a>, which <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> uses.</li>
 <li>
-<strong>Numerical implementation</strong>: a <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr">QR factorization</a> at each step, which <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> stores in its result as <code>qr</code>.</li>
+<strong>Numerical implementation</strong>: a <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr" class="cross-site-xref">QR factorization</a> at each step, which <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> stores in its result as <code>qr</code>.</li>
 </ul>
 </div>
 </div>
@@ -4403,7 +4405,7 @@ Figure&nbsp;14: The <a href="#def-inverse-link">inverse links</a> available in R
 <div class="callout-body-container callout-body">
 <div id="exr-prac-glm-components" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Identifying GLM components)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[14]</a></span>, Chapter 4, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#ref-dunn2018generalized" role="doc-biblioref">[13]</a></span>, Chapter 5)</p>
-<p>A <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> has three components: <!-- check-term-links: allow: "components" is ordinary English here --> the <a href="../chapters/Intro-to-GLMs.html#def-outcome-distribution">outcome distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> <span class="math inline">\(g\)</span>, and the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
+<p>A <a href="#def-glm">GLM</a> has three components: <!-- check-term-links: allow: "components" is ordinary English here --> the <a href="#def-outcome-distribution">outcome distribution</a>, the <a href="#def-link-function">link function</a> <span class="math inline">\(g\)</span>, and the <a href="#def-linear-predictor">linear predictor</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
 <p>Consider modeling the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> (disease/no disease) as a function of continuous predictors, using the logit link.</p>
 <p>Identify the three components of the GLM. <!-- check-term-links: allow: "Identify" is an instruction here --></p>
 </div>
@@ -4426,13 +4428,13 @@ Figure&nbsp;14: The <a href="#def-inverse-link">inverse links</a> available in R
 <p><span class="proof-title"><em>Solution</em>. </span>Logistic regression: <!-- check-term-links: allow: logistic regression is defined in a later chapter, which this exercise anticipates --></p>
 <ol type="1">
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-outcome-distribution">Outcome distribution</a></strong>: <span class="math inline">\(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}(\pi_i)\)</span>
+<strong><a href="#def-outcome-distribution">Outcome distribution</a></strong>: <span class="math inline">\(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}(\pi_i)\)</span>
 </li>
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-link-function">Link function</a></strong>: logit link, <span class="math inline">\({g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\pi/(1-\pi)\right\}\mathclose{}}\)</span> <!-- check-term-links: allow: the logit link is defined in a later chapter, which this exercise anticipates -->
+<strong><a href="#def-link-function">Link function</a></strong>: logit link, <span class="math inline">\({g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\pi/(1-\pi)\right\}\mathclose{}}\)</span> <!-- check-term-links: allow: the logit link is defined in a later chapter, which this exercise anticipates -->
 </li>
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Linear predictor</a></strong>: <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}\)</span>
+<strong><a href="#def-linear-predictor">Linear predictor</a></strong>: <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}\)</span>
 </li>
 </ol>
 <p>The mean function (inverse link) is: <span class="math inline">\(\pi_i = \operatorname{expit}(\eta_i) = \frac{\text{e}^{\eta_i}}{1 + \text{e}^{\eta_i}}\)</span>.</p>
@@ -4454,7 +4456,7 @@ Figure&nbsp;14: The <a href="#def-inverse-link">inverse links</a> available in R
 <div class="callout-body-container callout-body">
 <div id="exr-prac-glm-components-count" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Identifying GLM components for count data)</strong></span> Consider modeling <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count data</a> (<a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a> per <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-year</a>) as a function of continuous predictors, using the log link.</p>
-<p>Identify the three components of the <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a>, <!-- check-term-links: allow: "Identify" is an instruction here --> as in <a href="#exr-prac-glm-components" class="quarto-xref">Exercise&nbsp;6</a>.</p>
+<p>Identify the three components of the <a href="#def-glm">GLM</a>, <!-- check-term-links: allow: "Identify" is an instruction here --> as in <a href="#exr-prac-glm-components" class="quarto-xref">Exercise&nbsp;6</a>.</p>
 </div>
 </div>
 </div>
@@ -4475,16 +4477,16 @@ Figure&nbsp;14: The <a href="#def-inverse-link">inverse links</a> available in R
 <p><span class="proof-title"><em>Solution</em>. </span><a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> (log-linear) regression:</p>
 <ol type="1">
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-outcome-distribution">Outcome distribution</a></strong>: <span class="math inline">\(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)\)</span>
+<strong><a href="#def-outcome-distribution">Outcome distribution</a></strong>: <span class="math inline">\(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)\)</span>
 </li>
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-link-function">Link function</a></strong>: <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>, <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>
+<strong><a href="#def-link-function">Link function</a></strong>: <a href="#def-link-function">log link</a>, <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>
 </li>
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Linear predictor</a></strong>: <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}\)</span>
+<strong><a href="#def-linear-predictor">Linear predictor</a></strong>: <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}\)</span>
 </li>
 </ol>
-<p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function" class="cross-site-xref">mean function</a> is the <a href="../chapters/Intro-to-GLMs.html#def-inverse-link">inverse link</a> applied to the linear predictor: <span class="math inline">\(\mu_i = \text{e}^{\eta_i}\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function" class="cross-site-xref">mean function</a> is the <a href="#def-inverse-link">inverse link</a> applied to the linear predictor: <span class="math inline">\(\mu_i = \text{e}^{\eta_i}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -4502,8 +4504,8 @@ Figure&nbsp;14: The <a href="#def-inverse-link">inverse links</a> available in R
 <div id="callout-57" class="callout-57-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-glm-components-gamma" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Identifying GLM components for a positive outcome)</strong></span> Consider modeling a <a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var" class="cross-site-xref">continuous</a>, strictly positive <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> using a gamma distribution and <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>.</p>
-<p>Identify the three components of the <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a>, <!-- check-term-links: allow: "Identify" is an instruction here --> as in <a href="#exr-prac-glm-components" class="quarto-xref">Exercise&nbsp;6</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Identifying GLM components for a positive outcome)</strong></span> Consider modeling a <a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var" class="cross-site-xref">continuous</a>, strictly positive <a href="#def-outcome">outcome</a> using a gamma distribution and <a href="#def-link-function">log link</a>.</p>
+<p>Identify the three components of the <a href="#def-glm">GLM</a>, <!-- check-term-links: allow: "Identify" is an instruction here --> as in <a href="#exr-prac-glm-components" class="quarto-xref">Exercise&nbsp;6</a>.</p>
 </div>
 </div>
 </div>
@@ -4524,13 +4526,13 @@ Figure&nbsp;14: The <a href="#def-inverse-link">inverse links</a> available in R
 <p><span class="proof-title"><em>Solution</em>. </span>Gamma regression with log link: <!-- check-term-links: allow: this is the gamma GLM, not the gamma AFT model of the survival chapters --></p>
 <ol type="1">
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-outcome-distribution">Outcome distribution</a></strong>: <span class="math inline">\(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Gamma}(\text{mean} = \mu_i)\)</span>
+<strong><a href="#def-outcome-distribution">Outcome distribution</a></strong>: <span class="math inline">\(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Gamma}(\text{mean} = \mu_i)\)</span>
 </li>
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-link-function">Link function</a></strong>: <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>, <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>
+<strong><a href="#def-link-function">Link function</a></strong>: <a href="#def-link-function">log link</a>, <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>
 </li>
 <li>
-<strong><a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Linear predictor</a></strong>: <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}\)</span>
+<strong><a href="#def-linear-predictor">Linear predictor</a></strong>: <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}\)</span>
 </li>
 </ol>
 <p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function" class="cross-site-xref">mean function</a> is: <span class="math inline">\(\mu_i = \text{e}^{\eta_i}\)</span>.</p>

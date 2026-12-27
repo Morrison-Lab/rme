@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:18:28 (UTC)
+Last modified: 2026-12-27: 22:02:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1073,7 +1073,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 >
 > *Proof*. In the [random-intercept model](#def-one-way-re), different groups are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and the parameters are known. Only the $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of group $j$, $y_{1j}, \ldots, y_{n_j j}$, depend on its mean $\mu_j$. Given $\mu_j$, those outcomes are independent with [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) ${\operatorname{N}\mathopen{}\left(\mu_j, \sigma^2\right)\mathclose{}}$, and $\mu_j$ itself has distribution ${\operatorname{N}\mathopen{}\left(\mu, \sigma_\alpha^2\right)\mathclose{}}$.
 >
-> Let $a \stackrel{\text{def}}{=}n_j / \sigma^2$ and $b \stackrel{\text{def}}{=}1 / \sigma_\alpha^2$ be the two [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision), and let $k_1, k_2, k_3$ be terms that do not depend on $\mu_j$. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $\mu_j$ is:
+> Let $a \stackrel{\text{def}}{=}n_j / \sigma^2$ and $b \stackrel{\text{def}}{=}1 / \sigma_\alpha^2$ be the two [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision), and let $k_1, k_2, k_3$ be terms that do not depend on $\mu_j$. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of $\mu_j$ is:
 >
 > $$\begin{aligned}
 > &\log\mathbb{p}(\mu_j \mid\text{data})
@@ -1118,7 +1118,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > \end{aligned}
 > \tag{30}$$
 >
-> This function of $\mu_j$ is the logarithm of a [normal density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density) with mean $m$, so $m$ is the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of $\mu_j$:
+> This function of $\mu_j$ is the logarithm of a [normal density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density) with mean $m$, so $m$ is the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $\mu_j$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\mu_j \mid\text{data}\right]\mathclose{}}
