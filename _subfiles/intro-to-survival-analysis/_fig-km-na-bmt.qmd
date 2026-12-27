@@ -1,0 +1,23 @@
+::: {#fig-km-na-bmt}
+
+```{r}
+#| label: km-na-bmt-plot
+#| code-fold: true
+#| fig-alt: "Three panels, one for each disease group, with two decreasing step curves in each. The Nelson-Aalen curve lies just above the Kaplan-Meier curve, and the two are never more than about 0.01 apart."
+km_and_na |>
+  ggplot() +
+  aes(x = time, y = surv, col = model) +
+  geom_step() +
+  facet_grid(. ~ strata) +
+  theme_bw() +
+  labs(
+    x = "Survival time (t, days)",
+    y = "Survival probability, S(t) = P(T>t)",
+    col = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+[Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](#def-surv-fn) for each disease group.
+
+:::

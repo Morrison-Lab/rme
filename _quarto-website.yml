@@ -220,6 +220,8 @@ website:
   sidebar:
     style: docked
     search: false # the navbar already has search
+    # Sections load folded; Quarto still opens the one holding the current page.
+    collapse-level: 1
     contents:
       - section: "Generalized Linear Models"
         contents:
