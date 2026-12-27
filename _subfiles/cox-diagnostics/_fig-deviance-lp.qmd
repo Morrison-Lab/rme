@@ -1,0 +1,13 @@
+::: {#fig-deviance-lp}
+
+```{r}
+#| label: deviance-lp-plot
+#| code-fold: true
+#| fig-alt: "Points of deviance residuals against the linear predictor, with a dashed line at zero. Most residuals lie between -1.4 and 1.8. Two points stand out, near 2.8 and 2.3."
+# `plot_resid_lp()` is defined in _fig-martingale-lp.qmd
+plot_resid_lp(hodg_preds, hodg_dev, "Deviance residual")
+```
+
+[Deviance residuals](#def-deviance-residual) of `hodg_cox2` against its [linear predictor](#def-linear-predictor)
+
+:::
