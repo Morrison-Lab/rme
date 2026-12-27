@@ -23,7 +23,7 @@ weighted by $\predvar_i$.
 
 More generally,
 these [score equations](@sds:def-score-equation) say that the **[residuals](#def-resid-fitted) $(\outvar_i - \emean_i)$
-are [orthogonal](@mds:def-orthogonal-vectors)
+are [orthogonal](@lads:def-orthogonal-vectors)
 to each predictor column**:
 for each predictor $j$, the residual vector $(\vy - \est{\vec{\mean}})$ satisfies <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
