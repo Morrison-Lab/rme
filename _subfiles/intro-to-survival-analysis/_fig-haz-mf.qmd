@@ -10,6 +10,7 @@
 #|   levels off until about age 30, and climbs again.
 #|   The line for females climbs slowly
 #|   and is about one third as high as the line for males at age 22.
+# `_fig-haz-female-US.qmd` loads `survexp.us`
 yrs <- 1:40
 s1 <- survexp.us[5:113, "male", "2004"]
 s2 <- survexp.us[5:113, "female", "2004"]

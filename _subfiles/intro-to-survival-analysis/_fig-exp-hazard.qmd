@@ -1,7 +1,7 @@
 :::{#fig-exp-hazard}
 
 ```{r}
-#| echo: false
+#| code-fold: true
 #| fig-alt: >
 #|   Four horizontal lines of the hazard h(t) against time t from 0 to 2.5,
 #|   one for each rate 0.5, 1, 1.5, and 5.

@@ -1,7 +1,7 @@
 :::{#fig-cuhaz-exp}
 
 ```{r}
-#| echo: false
+#| code-fold: true
 #| fig-alt: >
 #|   Four straight lines of the cumulative hazard H(t)
 #|   against time t from 0 to 2.5,
