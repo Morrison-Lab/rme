@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-27: 14:24:14 (UTC)
+Last modified: 2026-12-27: 20:13:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -274,7 +274,7 @@ The [Durbin-Watson test](#def-durbin-watson-diagnostic) assumes [AR(1) errors](#
 > $$\hat{\varepsilon}_t = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_t \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} + \sum_{j=1}^{p} \rho_j \hat{\varepsilon}_{t-j} + v_t
 > \tag{7}$$
 >
-> Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ and $\rho_1, \ldots, \rho_p$ are the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of this regression, and $v_t$ is its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean).
+> Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ and $\rho_1, \ldots, \rho_p$ are the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of this regression, and $v_t$ is its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean).
 
 > **NOTE:**
 >
@@ -395,52 +395,51 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 >
 > [Figure 2](#fig-independence-resid-order) plots the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order. They tend to stay on one side of zero for several observations in succession instead of switching sides often:
 >
-> Show R code
->
-> ``` downlit
-> serial_dep_exm |>
->   dplyr::mutate(resid = resid(serial_dep_exm_lm)) |>
->   ggplot(aes(x = time_index, y = resid)) +
->   geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
->   geom_line(color = "steelblue") +
->   theme_classic() +
->   labs(
->     x = "Observation order",
->     y = "Residual"
->   )
-> ```
->
 > > **NOTE:**
 > >
-> > [![](independence-diagnostics_files/figure-html/fig-independence-resid-order-1.png)](independence-diagnostics_files/figure-html/fig-independence-resid-order-1.png "Figure 2: Residuals versus observation order for simulated data")
+> > Show R code
 > >
-> > Figure 2: Residuals versus observation order for simulated data
+> > ``` downlit
+> > serial_dep_exm |>
+> >   dplyr::mutate(resid = resid(serial_dep_exm_lm)) |>
+> >   ggplot() +
+> >   aes(x = time_index, y = resid) +
+> >   geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+> >   geom_line(color = "steelblue") +
+> >   theme_classic() +
+> >   labs(
+> >     x = "Observation order",
+> >     y = "Residual"
+> >   )
+> > ```
+> >
+> > [![Line plot of 120 residuals in observation order, with a dashed line at 0. The line stays on one side of 0 for long runs, such as mostly above 0 from about observation 7 to 34 and mostly below 0 from about 36 to 68.](independence-diagnostics_files/figure-html/independence-resid-order-plot-1.png)](independence-diagnostics_files/figure-html/independence-resid-order-plot-1.png "Figure 2: Residuals versus observation order for simulated data with AR(1) errors")
+> >
+> > Figure 2: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order for simulated [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with [AR(1) errors](#def-autoregressive-errors)
 >
 > [Figure 3](#fig-independence-correlogram) shows the correlogram diagnostics. The autocorrelations are positive at short lags and shrink gradually, while the partial autocorrelation is large at lag 1 and small at later lags, the pattern of an AR(1) process:
 >
-> Show R code
->
-> ``` downlit
-> local({
->   op <- par(no.readonly = TRUE)
->   on.exit(par(op), add = TRUE)
->   par(mfrow = c(1, 2))
->   acf(
->     resid(serial_dep_exm_lm),
->     main = "Residual ACF"
->   )
->   pacf(
->     resid(serial_dep_exm_lm),
->     main = "Residual PACF"
->   )
-> })
-> ```
->
 > > **NOTE:**
 > >
-> > [![](independence-diagnostics_files/figure-html/fig-independence-correlogram-1.png)](independence-diagnostics_files/figure-html/fig-independence-correlogram-1.png "Figure 3: Residual ACF and PACF for simulated data")
+> > Show R code
 > >
-> > Figure 3: Residual ACF and PACF for simulated data
+> > ``` downlit
+> > sim_resid <- resid(serial_dep_exm_lm)
+> > two_panels <- c(1, 2)
+> > old_par <- par(mfrow = two_panels)
+> > acf(sim_resid, main = "Residual ACF")
+> > pacf(sim_resid, main = "Residual PACF")
+> > ```
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > par(old_par)
+> > ```
+> >
+> > [![Two bar plots by lag. The autocorrelations fall gradually from about 0.6 at lag 1 and are inside the dashed limits from lag 5 on. The partial autocorrelation is about 0.6 at lag 1, and at later lags the values stay near or inside the limits.](independence-diagnostics_files/figure-html/independence-correlogram-plot-1.png)](independence-diagnostics_files/figure-html/independence-correlogram-plot-1.png "Figure 3: Autocorrelation function (left) and partial autocorrelation function (right) of the residuals for the simulated data")
+> >
+> > Figure 3: Autocorrelation function (left) and partial autocorrelation function (right) of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for the simulated [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 >
 > [Durbin-Watson](#def-durbin-watson-diagnostic) and [Breusch-Godfrey](#def-breusch-godfrey-diagnostic) tests:
 >
@@ -512,26 +511,27 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 >
 > In [Figure 4](#fig-independence-real-nile-resid-order), the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) are mostly positive in the late 1800s, mostly negative in the early 1900s, and mostly positive again in the most recent years:
 >
-> Show R code
->
-> ``` downlit
-> nile_df |>
->   dplyr::mutate(resid = resid(nile_lm)) |>
->   ggplot(aes(x = year, y = resid)) +
->   geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
->   geom_line(color = "steelblue") +
->   theme_classic() +
->   labs(
->     x = "Year",
->     y = "Residual"
->   )
-> ```
->
 > > **NOTE:**
 > >
-> > [![](independence-diagnostics_files/figure-html/fig-independence-real-nile-resid-order-1.png)](independence-diagnostics_files/figure-html/fig-independence-real-nile-resid-order-1.png "Figure 4: Residuals versus year for Nile flow model")
+> > Show R code
 > >
-> > Figure 4: Residuals versus year for Nile flow model
+> > ``` downlit
+> > nile_df |>
+> >   dplyr::mutate(resid = resid(nile_lm)) |>
+> >   ggplot() +
+> >   aes(x = year, y = resid) +
+> >   geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+> >   geom_line(color = "steelblue") +
+> >   theme_classic() +
+> >   labs(
+> >     x = "Year",
+> >     y = "Residual (100 million cubic meters)"
+> >   )
+> > ```
+> >
+> > [![Line plot of residuals against year from 1871 to 1970, with a dashed line at 0. The residuals are mostly positive before 1899, mostly negative until about 1945, and mostly positive until the mid-1960s. The lowest residual, near -480, is in 1913.](independence-diagnostics_files/figure-html/independence-real-nile-resid-order-plot-1.png)](independence-diagnostics_files/figure-html/independence-real-nile-resid-order-plot-1.png "Figure 4: Residuals versus year for the linear model of annual Nile flow")
+> >
+> > Figure 4: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus year for the linear model of annual Nile flow
 >
 > ##### Mauna Loa atmospheric carbon dioxide (`co2`)
 >
