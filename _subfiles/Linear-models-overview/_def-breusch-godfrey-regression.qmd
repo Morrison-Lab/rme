@@ -14,6 +14,6 @@ $$
 \resid_t = \vx_t \cdot \vec{\gamma} + \sumto{j}{p} \rho_j \resid_{t-j} + v_t
 $$ {#eq-breusch-godfrey-regression}
 
-Here $\vec{\gamma}$ and $\rho_1, \ldots, \rho_p$ are the [coefficients](@mds:def-linear-combination) of this regression,
+Here $\vec{\gamma}$ and $\rho_1, \ldots, \rho_p$ are the [coefficients](@lads:def-linear-combination) of this regression,
 and $v_t$ is its [error](@pds:def-deviation-pop-mean).
 :::
