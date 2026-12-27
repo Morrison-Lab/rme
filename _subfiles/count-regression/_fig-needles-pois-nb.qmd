@@ -1,7 +1,7 @@
-@fig-needles-pois-nb shows what the larger [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) mean for the [fitted](Linear-models-overview.qmd#def-fitted-value) curves.
-Both models use the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
-but the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) bands are much wider,
-because that model allows for the extra variation in the [counts](https://morrison-lab.github.io/sds/data.html#def-count).
+@fig-needles-pois-nb shows what the larger [standard errors](@sds:def-SE) mean for the [fitted](#def-fitted-value) curves.
+Both models use the same [covariates](@sds:def-covariate),
+but the [negative binomial](@pds:def-nb) bands are much wider,
+because that model allows for the extra variation in the [counts](@sds:def-count).
 
 ```{r}
 #| label: needles-pois-nb-predictions
@@ -51,12 +51,12 @@ ggplot(bands_pois_nb) +
   theme(legend.position = "bottom")
 ```
 
-[Expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) needle sharing by age and housing status
-in the [Poisson](count-regression.qmd#def-poisson-reg) and [negative binomial models](#def-nb-reg),
-with pointwise 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) bands.
-The other [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) are at their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level),
-and the hopelessness score is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median).
-The vertical axis is close to a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale,
+[Expected](@pds:def-expectation) needle sharing by age and housing status
+in the [Poisson](#def-poisson-reg) and [negative binomial models](#def-nb-reg),
+with pointwise 95% [confidence](@sds:def-confidence-interval) bands.
+The other [categorical covariates](@sds:def-categorical-var) are at their [reference levels](@sds:def-reference-level),
+and the hopelessness score is at its [median](@sds:def-sample-median).
+The vertical axis is close to a [log](@mds:def-natural-log) scale,
 because the tops of the bands go from under 1 to over 1,000.
 
 :::
