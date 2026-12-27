@@ -1,0 +1,16 @@
+By default, `survdiff()` ignores any pairing,
+but we can use `strata()` to perform something similar to a [paired t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-paired-t-test):
+
+```{r}
+#| code-fold: show
+lrank_test <- survdiff(
+  formula = surv ~ treatment + strata(pair),
+  data = data_v4
+)
+lrank_test
+```
+
+::: notes
+Accounting for pairing reduces the significance of the
+difference.
+:::

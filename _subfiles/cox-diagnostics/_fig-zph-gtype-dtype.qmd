@@ -1,0 +1,14 @@
+::: {#fig-zph-gtype-dtype}
+
+```{r}
+#| label: zph-gtype-dtype-plot
+#| code-fold: true
+#| fig-alt: "Points of scaled residuals against time, with a smooth curve between two dashed curves. The curve rises to about 2 near day 45, falls to about -7 after day 82, and rises again."
+ggcoxzph(hodg_zph, var = "gtype:dtype")
+```
+
+[Scaled Schoenfeld residuals](#def-scaled-schoenfeld) for the [interaction](#def-interaction) of graft type and disease type in `hodg_cox1`, against time.
+The curve is a smooth [estimate](@sds:def-estimate) of the [coefficient](#def-linear-predictor) over time.
+The dashed curves are two [standard errors](@sds:def-SE) above and below it.
+
+:::
