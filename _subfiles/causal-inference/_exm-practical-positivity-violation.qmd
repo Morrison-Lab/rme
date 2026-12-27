@@ -3,15 +3,21 @@
 <!-- no-figure: one probability, which the equation computes -->
 
 Suppose a [stratum](@sds:def-stratum) of a [sample](@sds:def-sample) holds 20 people,
-and each of them [independently](@pds:def-indpt) receives the treatment
+and each of them [independent](@pds:def-indpt)ly receives the treatment
 with [probability](@pds:def-probability) 0.02.
-Then [positivity](#def-positivity) holds in this stratum, because 0.02 is above 0 and below 1.
-The probability that none of the 20 people receives the treatment is
+Then [positivity](#def-positivity) holds in this stratum,
+because 0.02 is above 0 and below 1.
+Each person goes untreated with probability $1 - 0.02$,
+and the people are independent,
+so the probability that none of them receives the treatment
+is 20 of these probabilities multiplied together:
 
 $$
 \ba
-(1 - 0.02)^{20}
-&= 0.98^{20}
+\prodto{i}{20} (1 - 0.02)
+&= (1 - 0.02)^{20}
+&& \text{(20 equal factors)}
+\\ &= 0.98^{20}
 && \text{(subtraction)}
 \\ &\approx 0.668
 && \text{(power)}
