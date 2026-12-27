@@ -2,6 +2,7 @@
 
 ```{r}
 #| code-fold: true
+#| fig-height: 5.5
 #| fig-alt: >
 #|   Two falling step curves of estimated survival probability
 #|   against time in years.
@@ -67,7 +68,7 @@ ggplot(km_combined) +
   ) +
   ylim(0, 1) +
   theme_bw() +
-  theme(legend.position = "bottom")
+  theme(legend.position = "bottom", legend.direction = "vertical")
 ```
 
 [Kaplan-Meier](#def-KM-estimator) survival curves for the PBC study
