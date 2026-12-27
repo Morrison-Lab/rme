@@ -1,0 +1,10 @@
+::::{#exm-bin-indicator-sum}
+#### Adding the BMI indicators
+
+<!-- no-figure: the example only adds three numbers -->
+
+At a BMI of 27,
+the three [bin indicators](#def-bin-indicator) in @exm-bin-indicator are 0, 1, and 0.
+They sum to 1,
+as @thm-bin-indicator-sum says.
+::::

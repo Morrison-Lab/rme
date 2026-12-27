@@ -1,0 +1,10 @@
+::: notes
+One bin is left out because of @thm-bin-indicator-sum.
+All $K+1$ [bin indicators](#def-bin-indicator) together with an [intercept term](@sds:def-slr-intercept) would be [linearly dependent](@lads:def-linear-dependence).
+
+The model has $K$ [coefficients](#def-linear-predictor) for the bins, one for each bin except the reference bin,
+plus the intercept term.
+
+- **Intercept term:** $\b_0$ is the [expected](@pds:def-expectation) response in the reference bin.
+- **Bin coefficients:** for $k \ge 2$, $\b_k$ is the expected response in bin $k$ minus the expected response in the reference bin.
+:::

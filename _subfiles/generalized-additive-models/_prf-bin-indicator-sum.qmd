@@ -1,0 +1,22 @@
+:::{.proof}
+The [bins](@sds:def-bin) of @def-bin-indicator do not overlap,
+and together they hold every number.
+So $\Predvar$ is in exactly one bin.
+Call it bin $j$.
+By @def-bin-indicator,
+the bin indicator of bin $j$ is 1
+and every other bin indicator is 0.
+Then:
+
+$$
+\ba
+\sumto{k}{K+1} C_k(\Predvar)
+&= C_j(\Predvar) + \sum_{k \ne j} C_k(\Predvar)
+&& \text{(separate the term for bin } j \text{)}
+\\ &= 1 + \sum_{k \ne j} 0
+&& \text{(substitute the value of each indicator)}
+\\ &= 1
+&& \text{(add)}
+\ea
+$$ {#eq-prf-bin-indicator-sum}
+:::
