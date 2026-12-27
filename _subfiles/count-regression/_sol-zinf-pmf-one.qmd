@@ -1,0 +1,21 @@
+::: {#sol-zinf-pmf-one .solution}
+#### Probability of a count of one in a zero-inflated Poisson model
+
+<!-- restated-ok: the second line of thm-zip-pmf, after the next exercise, states this result for every positive count -->
+
+When $Z=1$, the [count](@sds:def-count) is always zero,
+so $\Outvar=1$ can come only from the $Z=0$ arm:
+
+$$
+\ba
+\condPr{\Outvar=1}{\vX=\vx, T=t}
+&= \probs \, \condPr{\Outvar=1}{Z=1, \vX=\vx, T=t} \\
+&\phantom{={}} + (1-\probs) \, \condPr{\Outvar=1}{Z=0, \vX=\vx, T=t} \\
+&\quad \text{(by Law of Total Probability; } Z \ind T \given \vX\text{)} \\
+&= \probs \cdot 0 + (1-\probs) \mean_0 \expf{-\mean_0} \\
+&\quad \text{(since } \condPr{\Outvar=1}{Z=1, \vX=\vx, T=t}=0\text{)} \\
+&= (1-\probs) \mean_0 \expf{-\mean_0} \\
+&\quad \text{(simplifying arithmetic)}
+\ea
+$$ {#eq-zinf-pmf-one}
+:::
