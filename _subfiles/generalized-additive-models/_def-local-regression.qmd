@@ -1,13 +1,32 @@
 ::::{#def-local-regression}
 #### Local regression at $x_0$
+<!-- local-definition-ok: covers local polynomials of any low degree, while the lds definition covers straight lines only -->
 
-To estimate the regression function $f(x_0)$ at a target point $x_0$:
+<!-- check-literal-math-letters: allow -->
+To [estimate](@sds:def-estimate) the regression function $f(\predvar_0)$ at a value $\predvar_0$ of the [predictor](#def-predictors) $\Predvar$:
 
-1. Choose a **bandwidth** $s \in (0, 1]$, also called the **span**.
-   Take the fraction $s$ of training observations with $x_i$ closest
-   to $x_0$ --- this is the **local neighborhood**.
-2. **Weight** the neighborhood observations using a kernel that gives higher weight to points closer to $x_0$ and zero weight to points outside the neighborhood.
-   The tricube kernel $K(u) = (1 - |u|^3)^3 \indicp{|u| \le 1}$ is the standard choice.
-3. **Fit a low-degree polynomial** (constant, linear, or quadratic) by weighted least squares to the neighborhood, using the kernel weights.
-   The fitted value at $x_0$ is the prediction $\est{f}(x_0)$.
+1. Choose a bandwidth $s \in (0, 1]$, also called the [span](@lds:def-span).
+   Take the [fraction](@mds:def-fraction) $s$ of the [observations](@sds:def-observation) in the [training set](@sds:def-training-set)
+   with $\predvari$ closest to $\predvar_0$.
+   These observations are the local neighborhood.
+   Let $h$ be the largest $\abs{\predvari - \predvar_0}$ among them.
+2. Weight each observation,
+   with higher weight for values closer to $\predvar_0$
+   and zero weight for values outside the neighborhood.
+   The standard choice is the [tricube kernel](#def-tricube-kernel) $K$,
+   which gives the weight $w_i = K\paren{(\predvari - \predvar_0)/h}$.
+3. Fit a [polynomial](@mds:def-polynomial) of low [degree](@mds:def-polynomial-degree) $d$
+   (constant, linear, or [quadratic](@mds:def-quadratic-polynomial))
+   by weighted [least squares](@sds:def-ols),
+   using those weights.
+
+The **local regression estimate** at $\predvar_0$ is the [fitted value](#def-fitted-value) there,
+which is the constant term $\est{a}_0$ of that polynomial [@wikipedia_local_regression]:
+
+$$
+\est{f}(\predvar_0) \eqdef \est{a}_0,
+\qquad
+(\est{a}_0, \ldots, \est{a}_d) = \argmin_{a_0, \ldots, a_d}
+\sumin w_i \devof{\outvari}{\sum_{j=0}^{d} a_j (\predvari - \predvar_0)^j}^2
+$$ {#eq-local-regression}
 ::::

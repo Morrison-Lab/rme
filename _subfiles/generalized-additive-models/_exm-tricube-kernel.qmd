@@ -1,0 +1,53 @@
+::::{#exm-tricube-kernel}
+#### Weights from the tricube kernel
+
+Here are three weights from the [tricube kernel](#def-tricube-kernel):
+
+$$
+\ba
+K(0) &= (1 - 0)^3 = 1
+\\
+K(0.5) &= (1 - 0.125)^3 \approx 0.67
+\\
+K(2) &= 0
+&& \text{(because } \abs{2} > 1 \text{)}
+\ea
+$$ {#eq-tricube-values}
+
+@fig-tricube-kernel shows the weight for every $u$ from $-2$ to 2.
+
+:::{#fig-tricube-kernel}
+
+```{r}
+#| label: tricube-kernel
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >-
+#|   The tricube kernel weight against u, for u from -2 to 2.
+#|   The curve is 0 up to -1, rises to a flat top of 1 at 0,
+#|   and falls back to 0 at 1, where it stays.
+#|   Dots mark a weight of 1 at 0, about 0.67 at 0.5, and 0 at 2.
+tricube <- function(u) {
+  inside <- abs(u) <= 1
+  inside * (1 - abs(u)^3)^3
+}
+u_grid <- seq(-2, 2, by = 0.01)
+tricube_curve <- data.frame(u = u_grid)
+tricube_curve$weight <- tricube(tricube_curve$u)
+u_dots <- c(0, 0.5, 2)
+tricube_dots <- data.frame(u = u_dots)
+tricube_dots$weight <- tricube(tricube_dots$u)
+
+ggplot(tricube_curve) +
+  aes(x = u, y = weight) +
+  geom_line(color = "#0072B2", linewidth = 0.8) +
+  geom_point(data = tricube_dots, size = 3) +
+  labs(x = "Kernel input, u", y = "Weight K(u)") +
+  theme_bw()
+```
+
+The [tricube kernel](#def-tricube-kernel) $K(u)$.
+The dots are the three values in @eq-tricube-values.
+
+:::
+::::
