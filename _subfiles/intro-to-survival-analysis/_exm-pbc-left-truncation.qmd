@@ -34,7 +34,7 @@ tribble(
 
 ```{r}
 #| code-fold: true
-#| fig-alt: "Two Kaplan-Meier curves by age, from about 26 to 80 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death."
+#| fig-alt: "Two Kaplan-Meier curves by age, from about 30 to 83 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death."
 curve_with <- tibble(
   age = km_age$time, estimate = km_age$surv,
   method = "With delayed entry"

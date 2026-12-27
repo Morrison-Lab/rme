@@ -9,9 +9,9 @@ and patient C has entered by time 4 either way.
 
 | Death time $t_i$ | $r_i$ with delayed entry | $\eskmf{t_i}$ | $r^*_i$ without entry times | $\eskm^*(t_i)$ |
 |:-:|:-:|:-:|:-:|:-:|
-| 4 | 3 (A, B, C) | 2/3 ≈ 0.67 | 4 (A, B, C, D) | 3/4 = 0.75 |
-| 6 | 2 (B, C) | 2/3 · 1/2 ≈ 0.33 | 3 (B, C, D) | 3/4 · 2/3 = 0.50 |
-| 8 | 2 (B, D) | 1/3 · 1/2 ≈ 0.17 | 2 (B, D) | 1/2 · 1/2 = 0.25 |
+| 4 | 3 (A, B, C) | $2/3 \approx 0.67$ | 4 (A, B, C, D) | $3/4 = 0.75$ |
+| 6 | 2 (B, C) | $2/3 \cdot 1/2 \approx 0.33$ | 3 (B, C, D) | $3/4 \cdot 2/3 = 0.50$ |
+| 8 | 2 (B, D) | $1/3 \cdot 1/2 \approx 0.17$ | 2 (B, D) | $1/2 \cdot 1/2 = 0.25$ |
 
 [Kaplan-Meier estimates](#def-KM-estimator) for four patients, with and without their entry times
 
