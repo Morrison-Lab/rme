@@ -1,0 +1,16 @@
+::: {#fig-wcgs-model-grouped-data}
+
+```{r}
+#| label: wcgs-model-grouped-data-plot
+#| code-fold: true
+#| fig-alt: "Fitted probability of CHD against age, from 38 to 60 years, for two behavioral patterns. The Type A curve rises from about 6% to 23%, and the Type B curve rises from about 3% to 11%. Shaded confidence bands widen at older ages, and the observed proportions scatter around the curves."
+wcgs_grouped_points <- wcgs_grouped |> mutate(group_col = dibpat)
+plot_terms <- c("age", "dibpat")
+chd_glm_contrasts_grouped |>
+  sjPlot::plot_model(type = "pred", terms = plot_terms) +
+  geom_point(data = wcgs_grouped_points, aes(x = age, y = p_chd))
+```
+
+[Predicted probabilities](@sds:def-predicted-probability) of CHD from the grouped `wcgs` [data](@sds:def-data-set), with 95% [confidence bands](@sds:def-confidence-interval), and the observed [proportions](@mds:def-proportion) as dots
+
+:::
