@@ -1,4 +1,4 @@
-A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) checks one [coefficient](Intro-to-GLMs.qmd#def-linear-predictor).
+A [t-test](@sds:def-coef-t-test) checks one [coefficient](#def-linear-predictor).
 The [partial F-test](#sec-partial-F-test) checks $q$ coefficients at once.
 When $q = 1$,
 they agree.

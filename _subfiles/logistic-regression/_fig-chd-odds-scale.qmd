@@ -1,0 +1,32 @@
+:::{#fig-chd-odds-scale}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   The same two lines of the rate of heart disease against age.
+#|   The ticks for the odds on the right axis are evenly spaced,
+#|   and the ticks for the rate on the left axis
+#|   get slightly farther apart toward the top.
+#|   The shape of the lines hardly changes.
+# `_fig-chd-graph-prob-scale.qmd` makes `chd_plot_probs` and `odds_axis`
+odds_inv <- function(omega) omega / (1 + omega)
+trans_odds <- trans_new(
+  name = "odds",
+  transform = odds,
+  inverse = odds_inv
+)
+
+chd_plot_odds <- chd_plot_probs +
+  scale_y_continuous(
+    trans = trans_odds, # this line changes the vertical spacing
+    name = chd_plot_probs$labels$y,
+    sec.axis = odds_axis
+  )
+
+print(chd_plot_odds)
+```
+
+The [proportions](@mds:def-proportion) from @fig-chd-graph-prob-scale,
+with the vertical axis spaced evenly in the [odds](#def-odds).
+
+:::

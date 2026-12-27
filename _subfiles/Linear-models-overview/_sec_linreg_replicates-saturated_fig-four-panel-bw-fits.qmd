@@ -21,7 +21,7 @@ No-interactions model (parallel slopes)
 ```{r}
 plot_PIs_and_CIs(bw, bw_lm2)
 ```
-[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](Intro-to-GLMs.qmd#def-interaction))
+[Model](Linear-models-overview.qmd#eq-BW-lm-interact) (linear with age:sex [interaction](#def-interaction))
 :::
 
 :::{#fig-fit-max}
@@ -35,7 +35,7 @@ Saturated model
 Four models for `birthweight` data,
 with 95% confidence and prediction intervals.
 The spectrum from null to saturated includes many other possible models,
-such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) models (with or without interactions)
+such as quadratic [polynomial](@mds:def-polynomial) models (with or without interactions)
 and generalized additive models (GAMs).
 
 :::

@@ -1,12 +1,12 @@
 
 * If a cross-sectional study is a uniform probability sample of a population
 (which it rarely is),
-then we can estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence) 
+then we can estimate [prevalence](@sds:def-prevalence) 
 (sometimes called "prevalence risk" or just "risk")
 using standard methods [@LEEJAMES1994ORoR],
 and we can thus also estimate 
 prevalence differences, 
-[prevalence ratios](study-designs.qmd#def-prevalence-ratio), <!-- check-forward-crossrefs: allow: this list only names them -->
+[prevalence ratios](#def-prevalence-ratio), <!-- check-forward-crossrefs: allow: this list only names them -->
 and prevalence [odds ratios](#def-OR) comparing sub-populations.
 
 * If the cross-sectional study is a stratified probability sample, 

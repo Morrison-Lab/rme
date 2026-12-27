@@ -1,11 +1,11 @@
 :::{#exm-gee}
 #### Period effects averaged over herds
 
-We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](@sds:def-data-set)
 with `geeglm()` from the `geepack` package [@halekoh2006geepack].
-The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is between animals,
-so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal.
-We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into `r sum(cbpp$size)` rows.
+The [correlation](@pds:def-correlation) is between animals,
+so the data need one [row](@lads:def-matrix-row) per animal.
+We therefore first expand the herd [counts](@sds:def-count) into `r sum(cbpp$size)` rows.
 Each row is one animal in one period.
 
 ```{r}
@@ -34,15 +34,15 @@ summary(cbpp_gee)$coefficients
 cbpp_gee$geese$alpha
 ```
 
-The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two animals in the same herd is `r sprintf("%.3f", cbpp_gee$geese$alpha)`,
+The [estimated](@sds:def-estimate) [correlation](@pds:def-correlation) between two animals in the same herd is `r sprintf("%.3f", cbpp_gee$geese$alpha)`,
 the value that we used in @fig-exchangeable-correlation.
 Averaged over herds,
-the [odds](binary-outcome-associations.qmd#def-odds) of a new case in period 4
+the [odds](#def-odds) of a new case in period 4
 are $\expf{`r sprintf("%.3f", coef(cbpp_gee)[["period4"]])`} = `r sprintf("%.2f", exp(coef(cbpp_gee)[["period4"]]))`$ times the odds in period 1.
-Averaging the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from the [mixed model](#def-mixed-model) in @exm-marginal-model
-gave nearly the same [odds ratio](binary-outcome-associations.qmd#def-OR), `r sprintf("%.2f", cbpp_average_or)`.
+Averaging the [probabilities](@pds:def-probability) from the [mixed model](#def-mixed-model) in @exm-marginal-model
+gave nearly the same [odds ratio](#def-OR), `r sprintf("%.2f", cbpp_average_or)`.
 For a given herd,
-the mixed model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) an odds ratio of `r sprintf("%.2f", exp(fixef(cbpp_glmer)[["period4"]]))`.
+the mixed model [estimates](@sds:def-estimate) an odds ratio of `r sprintf("%.2f", exp(fixef(cbpp_glmer)[["period4"]]))`.
 @fig-gee compares the two models for every period.
 
 :::{#fig-gee}
@@ -84,9 +84,9 @@ dplyr::bind_rows(
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Odds ratios](binary-outcome-associations.qmd#def-OR) for a new case versus period 1,
+[Odds ratios](#def-OR) for a new case versus period 1,
 from the [mixed model](#def-mixed-model) and the [marginal model](#def-marginal-model),
-with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+with 95% [confidence intervals](@sds:def-confidence-interval).
 
 :::
 

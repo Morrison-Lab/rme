@@ -1,0 +1,25 @@
+:::{#exm-nested-logistic}
+
+#### Nested and non-nested models of coronary heart disease
+
+<!-- no-figure: this example only compares model formulas, with no data or results to plot -->
+The model in @eq-wcgs-model-1 has this [linear predictor](#def-linear-predictor)
+for personality type $p$ and age $a$:
+
+$$\lincomp(p, a) = \b_0 + \b_P p + \b_A a + \b_{PA} pa$$ {#eq-nested-wcgs-full}
+
+Setting $\b_{PA} = 0$ removes the [interaction](#def-interaction):
+
+$$\lincomp(p, a) = \b_0 + \b_P p + \b_A a$$ {#eq-nested-wcgs-reduced}
+
+So the model in @eq-nested-wcgs-reduced is [nested](#def-nested-regression) in the model in @eq-nested-wcgs-full.
+
+Now replace age with height $h$:
+
+$$\lincomp(p, h) = \b_0 + \b_P p + \b_H h$$ {#eq-nested-wcgs-height}
+
+The models in @eq-nested-wcgs-reduced and @eq-nested-wcgs-height are not nested.
+A constraint on the [coefficients](#def-linear-predictor) of a model never adds a [predictor](#def-predictors) to it.
+Each of these models has a predictor that the other one lacks,
+so no constraint on either model gives the other.
+:::

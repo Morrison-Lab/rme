@@ -1,8 +1,8 @@
 :::{#exm-doctors-gof}
 #### Testing the fit of the British doctors models
 
-We compute the [deviance](linear-models-fit-and-selection.qmd#def-deviance) $D$ with @thm-pois-deviance,
-and the [Pearson chi-squared statistic](Intro-to-GLMs.qmd#def-pearson-chisq-glm),
+We compute the [deviance](#def-deviance) $D$ with @thm-pois-deviance,
+and the [Pearson chi-squared statistic](#def-pearson-chisq-glm),
 for the model in @exm-doctors-offset and for the one in @exm-doctors-rr-by-age:
 
 ```{r}
@@ -36,9 +36,9 @@ gof_one <- doctors_gof[doctors_gof$Model == "One rate ratio", ]
 gof_age <- doctors_gof[doctors_gof$Model != "One rate ratio", ]
 ```
 
-The [saturated model](linear-models-fit-and-selection.qmd#def-saturated-model) has one parameter for each of the `r nrow(doctors)` groups,
+The [saturated model](#def-saturated-model) has one parameter for each of the `r nrow(doctors)` groups,
 so the number of degrees of freedom of the <!-- check-term-links: allow: degrees of freedom, not the degrees of an angle -->
-[deviance test](multiple-logistic-regression.qmd#def-deviance-test) is `r nrow(doctors)` minus the number of [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+[deviance test](#def-deviance-test) is `r nrow(doctors)` minus the number of [coefficients](#def-linear-predictor).
 If a model is right,
 both [statistics](@sds:def-test-statistic) have approximately a [chi-squared distribution](@sds:def-chi-square-dist) with that number of degrees of freedom, <!-- check-term-links: allow: degrees of freedom, not the degrees of an angle -->
 and a large value suggests that the model is wrong.
@@ -92,7 +92,7 @@ ggplot(doctors_residuals) +
   theme(legend.position = "bottom")
 ```
 
-[Pearson residuals](Intro-to-GLMs.qmd#def-pearson-residual-glm) of two models of the British doctors [data](@sds:def-data-set)
+[Pearson residuals](#def-pearson-residual-glm) of two models of the British doctors [data](@sds:def-data-set)
 
 :::
 

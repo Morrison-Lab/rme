@@ -3,7 +3,7 @@
 
 <!-- check-example-placement: allow: @exm-cuhaz-exponential, after the theorem that uses both lemmas, simulates this result -->
 
-Let $T_i$ be an event time <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> whose [survival function](intro-to-survival-analysis.qmd#def-surv-fn) $\surv_i(t)$ is [continuous](@mds:def-continuous) and is strictly decreasing from 1 to 0.
+Let $T_i$ be an event time <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> whose [survival function](#def-surv-fn) $\surv_i(t)$ is [continuous](@mds:def-continuous) and is strictly decreasing from 1 to 0.
 Then $\surv_i(T_i)$ has a [uniform distribution](@pds:def-uniform) on $(0, 1)$.
 For every number $u$ between 0 and 1:
 

@@ -1,0 +1,13 @@
+::: {#fig-gam-partial-effects-gratia}
+
+```{r}
+#| code-fold: true
+#| fig-height: 6
+#| fig-alt: "Four plots of partial effects with shaded bands, each on its own vertical scale. The smooths of age, BMI, and systolic blood pressure are straight, rising lines. The smooth of cholesterol also rises, and is slightly less steep at high values."
+gratia::draw(m_gam)
+```
+
+[Estimated](@sds:def-estimate) smooths in the GAM for heart disease,
+drawn with `gratia::draw()`.
+
+:::
