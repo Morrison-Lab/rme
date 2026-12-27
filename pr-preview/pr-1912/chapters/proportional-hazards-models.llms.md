@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 19:45:08 (UTC)
+Last modified: 2026-12-27: 21:49:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -198,7 +198,7 @@ Let’s make two generalizations. First, we let the [hazard](../chapters/intro-t
 
 > **NOTE:**
 >
-> **Definition 1 (conditional hazard)** The **conditional hazard** of [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $T$ at value $t$, given [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$, given $T \ge t$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Definition 1 (conditional hazard)** The **conditional hazard** of [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $T$ at value $t$, given [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$, given $T \ge t$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{1}$$
 
