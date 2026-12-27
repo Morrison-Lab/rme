@@ -42,7 +42,7 @@ even if [confounders](#def-confounder) are included.
 G-computation is easily generalized to:
 
 - Binary outcomes (using [logistic regression](#def-logistic-regression))
-- Survival outcomes (using [Cox](#def-ph-model) or [Weibull](@pds:def-weibull) models)
+- Survival outcomes (using [Cox](#def-ph-model) or [Weibull](@pds:def-weibull) models) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 - Multiple treatments or treatment levels
 
 :::
