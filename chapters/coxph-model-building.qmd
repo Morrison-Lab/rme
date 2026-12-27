@@ -89,34 +89,13 @@ summary(hodg_cox1)
 
 ### Kaplan-Meier survival functions
 
-```{r}
-#| fig-cap: "Kaplan-Meier Survival Curves for HOD/NHL and Allo/Auto Grafts"
-#| label: fig-km-hodg2
-km_model <- survfit(
-  formula = surv ~ dtype + gtype,
-  data = hodg2
-)
+@fig-km-hodg2 shows the [estimated](@sds:def-estimate) curves for the four groups:
 
-library(ggplot2)
-library(ggfortify) # registers autoplot.survfit
-km_model |>
-  autoplot(conf.int = FALSE) +
-  theme_bw() +
-  theme(
-    legend.position = "bottom",
-    legend.title = element_blank(),
-    legend.text = element_text(size = legend_text_size)
-  ) +
-  guides(col = guide_legend(ncol = 2)) +
-  ylab("Survival probability, S(t)") +
-  xlab("Time since transplant (days)")
-```
+{{< include _subfiles/cox-diagnostics/_fig-km-hodg2.qmd >}}
 
 ### Observed and expected survival curves
 
 ```{r}
-#| fig-cap: "Observed and Expected Survival Curves"
-#| label: fig-obs-exp-hodg
 # we need to create a tibble of covariate patterns;
 # we will set score and wtime to mean values for disease and graft types:
 means <- hodg2 |>
@@ -170,24 +149,9 @@ km_and_cph <-
   bind_rows(stack_surv_ph(cox_model))
 ```
 
-```{r}
-#| label: fig-km-cph-hodg
-#| fig-cap: >
-#|   The Cox model curves follow the Kaplan-Meier curves
-#|   in some `hodg2` groups better than in others.
-#| fig-alt: >
-#|   Four panels of survival probability against days, each with a Cox model
-#|   and a Kaplan-Meier step curve. In the Hodgkins allogenic panel both
-#|   drop to 0 within 100 days. In the others they level off 0.06 to 0.13 apart.
-km_and_cph |>
-  ggplot(aes(x = time, y = surv, col = model)) +
-  geom_step() +
-  facet_wrap(~strata) +
-  theme_bw() +
-  ylab("Survival probability, S(t) = P(T > t)") +
-  xlab("Survival time (t, days)") +
-  theme(legend.position = "bottom")
-```
+@fig-km-cph-hodg compares the two kinds of curves in each group:
+
+{{< include _subfiles/cox-diagnostics/_fig-km-cph-hodg.qmd >}}
 
 ### Cumulative hazard (log-scale) curves
 
@@ -195,125 +159,17 @@ Also known as "complementary log-log (clog-log) survival curves".
 In @fig-cloglog-na, the Hodgkins allogenic curve stays higher than the others,
 and the other three curves cross.
 
-```{r}
-#| label: fig-cloglog-na
-#| fig-cap: >
-#|   Cumulative hazard curves, on log-spaced axes
-#|   (complementary log-log survival curves) - Nelson-Aalen estimates
-#| fig-alt: >
-#|   Four step curves of cumulative hazard against days since transplant,
-#|   both on log scales. The Hodgkins allogenic curve starts on day 2
-#|   and stays the highest until it ends on day 79.
-#|   The other three start between days 28 and 42 and cross one another.
-
-# draw cumulative hazard against time, both on log-spaced axes,
-# so that the ticks are in days and in units of cumulative hazard
-# rather than in the logs of those quantities:
-# (`text_size` is the legend text size;
-# 9 matches `legend_text_size` in r-config)
-plot_cloglog <- function(curves, text_size = 9) {
-  curves |>
-    # log10(0) is not finite, so leave out the time-zero points
-    filter(.data$time > 0, .data$cumhaz > 0) |>
-    ggplot() +
-    aes(x = .data$time, y = .data$cumhaz, col = .data$strata) +
-    geom_step(linewidth = .5) +
-    theme_bw() +
-    scale_x_continuous(
-      trans = "log10",
-      labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-      name = "Time since transplant (days, log scale)"
-    ) +
-    scale_y_continuous(
-      trans = "log10",
-      labels = scales::label_number(drop0trailing = TRUE, big.mark = ","),
-      name = "Cumulative hazard H(t) (log scale)"
-    ) +
-    theme(legend.position = "bottom", legend.title = element_blank()) +
-    guides(
-      col =
-        guide_legend(
-          ncol = 2,
-          label.theme = element_text(size = text_size)
-        )
-    )
-}
-
-na_model <- survfit(
-  formula = surv ~ dtype + gtype,
-  data = hodg2,
-  type = "fleming"
-)
-
-na_model |>
-  fortify(fun = "cumhaz") |>
-  # `fortify.survfit()` doesn't name cumhaz correctly:
-  rename(cumhaz = surv) |>
-  mutate(strata = trimws(strata)) |>
-  plot_cloglog()
-```
+{{< include _subfiles/cox-diagnostics/_fig-cloglog-na.qmd >}}
 
 Let's compare these empirical (i.e., non-parametric) curves with the
-fitted curves from our `coxph()` model:
+[fitted curves](#def-fitted-value) from our `coxph()` model in @fig-cloglog-ph:
 
-```{r}
-#| label: fig-cloglog-ph
-#| fig-cap: >
-#|   Cumulative hazard curves, on log-spaced axes
-#|   (complementary log-log survival curves) - PH estimates
-
-cox_model |>
-  stack_surv_ph() |>
-  plot_cloglog()
-```
+{{< include _subfiles/cox-diagnostics/_fig-cloglog-ph.qmd >}}
 
 Now let's overlay these [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) curves.
 In @fig-bmt-cumhaz, the two curves are closest in the non-Hodgkins autologous group:
 
-```{r}
-#| label: fig-bmt-cumhaz
-#| fig-cap: >
-#|   Observed and expected cumulative hazard curves for `hodg2` data
-#|   (cloglog format)
-#| fig-alt: >
-#|   Four panels, one for each disease and graft group, of cumulative hazard
-#|   against days, both on log scales. Each panel has a Cox model curve
-#|   and a Nelson-Aalen curve. They are farthest apart for Hodgkins allogenic
-#|   and nearly coincide for non-Hodgkins autologous.
-
-na_and_cph <-
-  na_model |>
-  fortify(fun = "cumhaz") |>
-  # `fortify.survfit()` doesn't name cumhaz correctly:
-  rename(cumhaz = surv) |>
-  mutate(
-    surv = exp(-cumhaz),
-    strata = trimws(strata)
-  ) |>
-  mutate(model = "Nelson-Aalen") |>
-  bind_rows(stack_surv_ph(cox_model))
-
-na_and_cph |>
-  ggplot(
-    aes(
-      x = time,
-      y = cumhaz,
-      col = model
-    )
-  ) +
-  geom_step() +
-  facet_wrap(~strata) +
-  theme_bw() +
-  scale_y_continuous(
-    trans = "log10",
-    name = "Cumulative hazard H(t) (log scale)"
-  ) +
-  scale_x_continuous(
-    trans = "log10",
-    name = "Survival time (t, days, log-scale)"
-  ) +
-  theme(legend.position = "bottom")
-```
+{{< include _subfiles/cox-diagnostics/_fig-bmt-cumhaz.qmd >}}
 
 ## Predictions and Residuals
 
@@ -1190,58 +1046,20 @@ cox.zph(anderson_cox1)
 
 #### Graph the K-M survival curves
 
-```{r}
-anderson_km_model <- survfit(
-  formula = surv ~ sex,
-  data = anderson
-)
+{{< include _subfiles/cox-diagnostics/_fig-km-anderson.qmd >}}
 
-anderson_km_model |>
-  autoplot(conf.int = FALSE) +
-  theme_bw() +
-  theme(legend.position = "bottom")
-```
-
-The survival curves cross, which indicates a problem in the
-proportionality assumption by sex.
+The [survival curves](#def-surv-fn) in @fig-km-anderson cross,
+which indicates a problem in the proportionality assumption by sex.
 
 ### Graph the Nelson-Aalen cumulative hazard
 
 We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the "cloglog" scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" -->
 The curves for the two sexes cross in @fig-cuhaz-anderson:
 
-```{r}
-#| fig-cap: "Cumulative hazard (cloglog scale) for `anderson` data"
-#| label: fig-cuhaz-anderson
-#| fig-alt: >
-#|   Step curves of cumulative hazard against weeks, both on log scales.
-#|   The male curve is higher until week 12,
-#|   and the female curve is higher after that.
-anderson_na_model <- survfit(
-  formula = surv ~ sex,
-  data = anderson,
-  type = "fleming"
-)
+{{< include _subfiles/cox-diagnostics/_fig-cuhaz-anderson.qmd >}}
 
-anderson_na_model |>
-  autoplot(
-    fun = "cumhaz",
-    conf.int = FALSE
-  ) +
-  theme_classic() +
-  theme(legend.position = "bottom") +
-  scale_y_continuous(
-    trans = "log10",
-    name = "Cumulative hazard H(t) (log scale)"
-  ) +
-  scale_x_continuous(
-    breaks = c(1, 2, 5, 10, 20, 50),
-    trans = "log"
-  )
-```
-
-This issue can be fixed by using strata or possibly by other model
-alterations.
+This violation can be handled by using [strata](@sds:def-stratum)
+or possibly by other model alterations.
 
 ### The Stratified Cox Model
 
