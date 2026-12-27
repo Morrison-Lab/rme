@@ -34,7 +34,7 @@ km_and_na |>
   theme(legend.position = "bottom")
 ```
 
-[Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](#def-surv-fn) for the nine subjects of @tbl-surv1
+[Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](#def-surv-fn) for the nine subjects of @tbl-surv1.
 
 :::
 
