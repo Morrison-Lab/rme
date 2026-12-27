@@ -38,8 +38,8 @@ Each [hazard](#def-cond-hazard) is in deaths per [person-year](@mds:def-person-y
 
 The curve for females is the [baseline log-hazard](#def-base-loghaz).
 At age 22,
-the hazard for females is `r signif(haz_female_22 / 1000, 3)` deaths per [person-year](@mds:def-person-years),
-so the log-hazard is:
+the hazard for females is $`r signif(haz_female_22 / 1000, 3)`$ deaths per [person-year](@mds:def-person-years),
+so the [log-hazard](#def-loghaz) is:
 
 $$
 \ba
