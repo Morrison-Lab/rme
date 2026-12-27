@@ -58,7 +58,7 @@ a question that requires additional assumptions about the data-generating proces
 One useful framing of causal inference is as a prediction problem in **counterfactual** worlds:
 predicting what outcomes would have occurred
 under treatment conditions that were not actually administered.
-Under the **[potential outcomes](#def-potential-outcomes) framework** <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+Under the **[potential outcomes](#def-potential-outcomes) framework** <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --> <!-- check-term-links: allow: the framework is named by a later chapter, which defines the term potential outcomes -->
 [@neyman1923application; @rubin1974estimating, pp. 688--701; @vittinghoff2e, Chapter 12],
 [individual causal effects](#def-individual-causal-effect) are treated as deterministic in principle --- <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 each person has a fixed potential outcome under each treatment condition ---
