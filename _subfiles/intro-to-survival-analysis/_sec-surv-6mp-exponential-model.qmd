@@ -1,9 +1,9 @@
 ##### Exponential model
 
 ::: notes
--   We *can* compute the [hazard rate](intro-to-survival-analysis.qmd#def-hazard), assuming an [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential):
+-   We *can* compute the [hazard rate](#def-hazard), assuming an [exponential model](@pds:def-exponential):
 its [maximum likelihood estimate](intro-to-survival-analysis.qmd#eq-mle-exp) is the number of relapses
-divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the exit times.
+divided by the [sum](@mds:def-summation) of the exit times.
 :::
 
 $$\erate = \frac{\sumin D_i}{\sumin \Outvar_i}$$ {#eq-erate-6mp}
@@ -22,7 +22,7 @@ $$
 \ea
 $$ {#eq-erate-placebo}
 
-The unit of this [hazard rate](intro-to-survival-analysis.qmd#def-hazard) is relapses per child-week of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
+The unit of this [hazard rate](#def-hazard) is relapses per child-week of [follow-up](@mds:def-follow-up).
 
 {{< slidebreak >}}
 

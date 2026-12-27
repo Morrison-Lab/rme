@@ -2,27 +2,27 @@
 #### Choosing covariates for Type A behavior in WCGS
 
 We apply @def-modified-disjunctive-cause to the [causal diagram for WCGS](causal-inference.qmd#fig-wcgs-dag),
-where the exposure is Type A behavior and the [outcome](Intro-to-GLMs.qmd#def-outcome) is CHD.
+where the exposure is Type A behavior and the [outcome](#def-outcome) is CHD.
 
 ::: {#tbl-wcgs-disjunctive tbl-colwidths="[25,45,30]"}
 
-| [Covariate](Intro-to-GLMs.qmd#def-predictors) | Role in the diagram | Include? |
+| [Covariate](#def-predictors) | Role in the diagram | Include? |
 |:----------|:--------------------|:---------|
-| age | causes the exposure and the [outcome](Intro-to-GLMs.qmd#def-outcome) | yes |
+| age | causes the exposure and the [outcome](#def-outcome) | yes |
 | BMI | causes the outcome | yes |
 | cholesterol | causes the outcome | yes |
 | systolic blood pressure | causes the outcome | yes |
 | smoking | the exposure causes it | no: it comes after the exposure |
 
-Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-cause) to the WCGS [covariates](Intro-to-GLMs.qmd#def-predictors)
+Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-cause) to the WCGS [covariates](#def-predictors)
 
 :::
 
-In the diagram, smoking is a [mediator](causal-inference.qmd#def-mediator).
+In the diagram, smoking is a [mediator](#def-mediator).
 Adjusting for it would remove part of the effect
 that we want to [estimate](@sds:def-estimate).
 
-@fig-wcgs-disjunctive compares three [logistic regression models](logistic-regression.qmd#def-logistic-regression)
+@fig-wcgs-disjunctive compares three [logistic regression models](#def-logistic-regression)
 for the men with a cholesterol measurement.
 
 ::: {#fig-wcgs-disjunctive}
@@ -68,13 +68,13 @@ type_a_or |>
   )
 ```
 
-[Odds ratios](binary-outcome-associations.qmd#def-OR) for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets
+[Odds ratios](#def-OR) for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets
 
 :::
 
-Adjusting for the four [covariates](Intro-to-GLMs.qmd#def-predictors)
+Adjusting for the four [covariates](#def-predictors)
 that the criterion includes
-moves the [estimated](@sds:def-estimate) [odds ratio](binary-outcome-associations.qmd#def-OR)
+moves the [estimated](@sds:def-estimate) [odds ratio](#def-OR)
 from `r sprintf("%.2f", type_a_or$or[1])` to `r sprintf("%.2f", type_a_or$or[2])`.
 Also adjusting for smoking moves it to `r sprintf("%.2f", type_a_or$or[3])`.
 :::

@@ -7,6 +7,6 @@
 [@shmueli2010explain, section 1.1;
 @wiktionary_explanatory;
 @wiktionary_modeling].
-A [regression model](Intro-to-GLMs.qmd#def-regression-model) is explanatory
+A [regression model](#def-regression-model) is explanatory
 when it addresses a causal question.
 :::

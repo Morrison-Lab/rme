@@ -31,7 +31,18 @@ Before committing any `.qmd`, `.R`, or config file change:
      After committing, run the same check with `LINT_BASE=origin/main Rscript .github/scripts/lint_nested_calls.R`
      (needs `lms`: `remotes::install_github("Morrison-Lab/psc/lms")`)
 3. Run `spelling::spell_check_package()` --- fix errors you introduced; add technical terms to `inst/WORDLIST`
-4. Only commit after all three pass
+4. Run every `Morrison-Lab/gha` check this repository's workflows call, with their own settings, in one command (about 10 seconds):
+
+   ```bash
+   python3 ../gha/content-checks/run-caller-checks.py --input "terms-dirs=../mds ../pds ../sds"
+   ```
+
+   It needs clones of `Morrison-Lab/gha` (pull it first), and of `mds`, `pds`, and `sds` for `check-term-links`, beside this one,
+   and the submodule checked out (`git submodule update --init latex-macros`).
+   It checks the merge of `origin/main` and your branch, uncommitted changes included.
+   Stage new files first, because it skips untracked files.
+   At the end it lists the checks that run only in CI, such as `check-links`.
+5. Only commit after all four pass
 
 **CI is not the test. Never rely on CI to catch rendering, lint, or spelling errors.**
 

@@ -2,12 +2,12 @@
 #### Exponential regression model
 
 An **exponential regression model** for an event time $T$
-with [predictor](Intro-to-GLMs.qmd#def-predictors) vector $\vx$
+with [predictor](#def-predictors) vector $\vx$
 assumes that,
 given $\vx$,
-$T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
-whose [hazard rate](intro-to-survival-analysis.qmd#def-hazard) is
-the exponentiated [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor):
+$T$ has an [exponential distribution](@pds:def-exponential)
+whose [hazard rate](#def-hazard) is
+the exponentiated [linear predictor](#def-linear-predictor):
 
 $$
 \haz(t \mid \vx) \eqdef \expf{\eta(\vx)},

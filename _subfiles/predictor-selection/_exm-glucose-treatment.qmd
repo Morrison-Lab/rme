@@ -40,12 +40,12 @@ The treated women had the higher mean fasting glucose:
 `r round(glucose_means[[2]])` mg/dL,
 compared with `r round(glucose_means[[1]])` mg/dL.
 In a linear model that also includes age and body mass index,
-the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of treatment is `r round(treatment_row[["Estimate"]], 1)` mg/dL
-([standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) `r round(treatment_row[["Std. Error"]], 1)`).
+the [coefficient](#def-linear-predictor) of treatment is `r round(treatment_row[["Estimate"]], 1)` mg/dL
+([standard error](@sds:def-SE) `r round(treatment_row[["Std. Error"]], 1)`).
 
-For [predictive modeling](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model),
-treatment is a useful [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
-Adding it to age and body mass index reduces the [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) of leave-one-out [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction)
+For [predictive modeling](@sds:def-predictive-model),
+treatment is a useful [covariate](@sds:def-covariate).
+Adding it to age and body mass index reduces the [root mean squared error](@sds:def-prediction-rmse) of leave-one-out [predictions](@pds:def-prediction)
 from `r round(loo_rmse(glucose_without), 1)` to `r round(loo_rmse(glucose_with), 1)` mg/dL.
 
 For [explanatory modeling](#def-explanatory-modeling),
@@ -58,7 +58,7 @@ which reflects average blood glucose,
 to 7.0%, compared with 7.9% under conventional treatment [@ukpds1998intensive].
 A likely reason for the pattern in HERS is
 that women with more severe diabetes were more likely to be treated.
-The severity of their diabetes is then a [confounder](causal-inference.qmd#def-confounder).
+The severity of their diabetes is then a [confounder](#def-confounder).
 
 :::{#fig-glucose-treatment}
 

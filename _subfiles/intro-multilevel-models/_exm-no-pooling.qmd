@@ -1,8 +1,8 @@
 :::{#exm-no-pooling}
 #### No pooling of the county radon levels
 
-[No pooling](#def-no-pooling) [averages](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) the houses of each county in @exm-radon-data separately.
-The three counties with the largest [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are:
+[No pooling](#def-no-pooling) [averages](@sds:def-sample-mean) the houses of each county in @exm-radon-data separately.
+The three counties with the largest [estimates](@sds:def-estimate) are:
 
 ```{r}
 #| label: radon-no-pooling
@@ -17,7 +17,7 @@ data.frame(
 ```
 
 All three have very few houses.
-An average of so few [outcomes](Intro-to-GLMs.qmd#def-outcome) varies a lot from [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) to sample,
+An average of so few [outcomes](#def-outcome) varies a lot from [sample](@sds:def-sample) to sample,
 so these large estimates may be due to chance.
 @fig-no-pooling shows the estimates of all the counties.
 
@@ -46,7 +46,7 @@ ggplot2::ggplot(radon_counties) +
   ggplot2::theme_bw()
 ```
 
-[No-pooling](#def-no-pooling) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) vary the most among counties with few houses.
+[No-pooling](#def-no-pooling) [estimates](@sds:def-estimate) vary the most among counties with few houses.
 Each dot is one county.
 
 ::::

@@ -56,7 +56,7 @@ data.frame(
   ggplot2::theme_bw()
 ```
 
-Missing values in the variables of a [regression model](Intro-to-GLMs.qmd#def-regression-model) for year 1 LDL in HERS.
+Missing values in the variables of a [regression model](#def-regression-model) for year 1 LDL in HERS.
 
 :::
 :::

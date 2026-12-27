@@ -33,16 +33,16 @@
 
 {{< include _subfiles/intro-to-survival-analysis/_exm-mle-exp-mean.qmd >}}
 
-Later, the [Parametric Survival Models](parametric-survival-models.qmd#thm-se-mle-exp) chapter <!-- check-forward-crossrefs: allow: tells the reader where to find the standard error, which this section does not use -->
+Later, the [Parametric Survival Models](#thm-se-mle-exp) chapter <!-- check-forward-crossrefs: allow: tells the reader where to find the standard error, which this section does not use -->
 gives the [standard error](@sds:def-SE) of $\erate$.
 
 ---
 
 ## Other Parametric Survival Distributions
 
--   Any [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) on $[0,\infty)$ can be a survival distribution, but the
+-   Any [density](@pds:def-pdf) on $[0,\infty)$ can be a survival distribution, but the
 most useful ones are all skew right.
--   The most frequently used generalization of the exponential is the [Weibull](https://morrison-lab.github.io/pds/distributions.html#sec-weibull).
+-   The most frequently used generalization of the exponential is the [Weibull](@pds:sec-weibull).
 -   Other common choices are the gamma, log-normal, log-logistic,
 Gompertz, inverse Gaussian, and Pareto.
 -   Most of what we do going forward is non-parametric or
@@ -52,7 +52,7 @@ provide a useful approach.
 @exm-surv-dist-weibull, @exm-surv-dist-lognormal, @exm-surv-dist-loglogistic, and @exm-surv-dist-gamma
 work out the survival and [hazard functions](#def-hazard) of four of these distributions.
 They all have a [median](#def-median-survival) of 5 years,
-so the figures can compare each one with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+so the figures can compare each one with the same [exponential distribution](@pds:def-exponential).
 
 {{< include _subfiles/intro-to-survival-analysis/_code-surv-dist-plot.qmd >}}
 

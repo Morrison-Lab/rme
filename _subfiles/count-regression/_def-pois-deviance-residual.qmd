@@ -1,0 +1,19 @@
+:::{#def-pois-deviance-residual}
+#### Deviance residual in Poisson regression
+
+<!-- wiktionary-link: no-entry: deviance residual -->
+<!-- local-definition-ok: the Poisson regression version; the logistic and Cox pages define their own -->
+<!-- check-example-placement: allow: exm-pois-deviance-residual computes this residual after the theorem that gives its formula -->
+
+The **deviance residual** $d_\iobs$ of [observation](@sds:def-observation) $\iobs$ in a [Poisson regression model](#def-poisson-reg)
+compares the observation's [log-likelihood](@sds:def-loglik) in the [saturated model](#def-saturated-model), $\llik_{\text{full}}(\outvar_\iobs)$,
+with its log-likelihood in the [fitted model](@sds:def-fitted-model), $\llik(\evb; \outvar_\iobs)$:
+
+$$
+d_\iobs \eqdef \signt(\outvar_\iobs - \emean_\iobs)
+\sqrt{2\sb{\llik_{\text{full}}(\outvar_\iobs) - \llik(\evb; \outvar_\iobs)}}
+$$ {#eq-pois-deviance-residual-def}
+
+where $\emean_\iobs$ is the [fitted value](#def-fitted-value) of observation $\iobs$.
+
+:::

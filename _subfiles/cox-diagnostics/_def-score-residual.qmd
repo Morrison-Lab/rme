@@ -5,10 +5,10 @@
 <!-- wiktionary-link: no-entry: score -->
 
 Suppose that there are no tied event times. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-The **score residual** of subject $j$ is the [vector](@lads:def-column-vector) of that subject's contributions to the [partial score](fitting-proportional-hazards-models.qmd#thm-ph-partial-score).
+The **score residual** of subject $j$ is the [vector](@lads:def-column-vector) of that subject's contributions to the [partial score](#thm-ph-partial-score).
 If the subject fails, it starts with the subject's own [Schoenfeld residual](#def-schoenfeld-residual).
 Then it subtracts a term for each failure
-while the subject is [at risk](nonparametric-survival-analysis.qmd#def-number-at-risk)
+while the subject is [at risk](#def-number-at-risk)
 [@therneau2026survival; @wiktionary_residual]:
 
 $$
@@ -24,7 +24,7 @@ Here
   and $\delta_j$ is 1 if the subject fails and 0 if not;
 - $\ehazfactorf{\vx_j}$ is the subject's [estimated risk score](#def-estimated-risk-score);
 - $t_i$ is the $i$th failure time;
-- $\est{S}_i$ and $\samplemean{\vx}{i}$ are the [risk-set score total](fitting-proportional-hazards-models.qmd#def-ph-risk-set-score) and the [risk-set covariate mean](fitting-proportional-hazards-models.qmd#def-ph-risk-set-mean) at $t_i$,
+- $\est{S}_i$ and $\samplemean{\vx}{i}$ are the [risk-set score total](#def-ph-risk-set-score) and the [risk-set covariate mean](#def-ph-risk-set-mean) at $t_i$,
   computed with the [estimated](@sds:def-estimate) [coefficients](@lads:def-linear-combination), $\evb$;
 - $\samplemean{\vx}{i(j)}$ is the risk-set covariate mean at subject $j$'s own failure time, $t_{i(j)}$.
 

@@ -3,7 +3,7 @@
 
 Researchers in the UK Prospective Diabetes Study randomized 3,867 patients with newly diagnosed type 2 diabetes
 to intensive or conventional treatment of their blood glucose,
-and compared the [risk](binary-outcome-associations.qmd#def-risk-epi) of complications in the two groups [@ukpds1998intensive].
+and compared the [risk](#def-risk-epi) of complications in the two groups [@ukpds1998intensive].
 Its analysis is [explanatory modeling](#def-explanatory-modeling),
 because it asks about a cause:
 does lowering blood glucose prevent complications?

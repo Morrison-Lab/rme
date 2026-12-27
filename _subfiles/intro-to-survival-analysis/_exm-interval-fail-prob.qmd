@@ -3,9 +3,9 @@
 
 <!-- no-figure: the example computes one probability, so there is no curve or data to plot -->
 
-Suppose subject $j$ has constant [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz(t) = 0.1$ per year,
+Suppose subject $j$ has constant [hazard](#def-hazard) $\haz(t) = 0.1$ per year,
 and consider the half-year interval $[4.0,\, 4.5)$, so $\Delta t = 0.5$ years.
-By @lem-cond-surv-ratio and the [survival/cumulative-hazard relationship](intro-to-survival-analysis.qmd#cor-surv-int-haz),
+By @lem-cond-surv-ratio and the [survival/cumulative-hazard relationship](#cor-surv-int-haz),
 the exact probability that $j$ fails in this interval, given survival to year $4$, is
 
 $$

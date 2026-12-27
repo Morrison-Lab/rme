@@ -8,10 +8,10 @@ as well as statistics. <!-- check-term-links: allow: the academic field, not a f
 
 Many questions in this course have the same answer: "it depends".
 
-* The interpretation of a [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) depends on the structure of the model.
+* The interpretation of a [coefficient](#def-linear-predictor) depends on the structure of the model.
 * The reliability of a result depends on
   how close the model's assumptions are to correct.
 * A comparison between two groups depends on the values of any [covariates](@sds:def-covariate)
-  that [interact](Intro-to-GLMs.qmd#def-interaction) with the grouping variable.
+  that [interact](#def-interaction) with the grouping variable.
 * The choice of analysis depends on the research question,
   and on whether the goal is [prediction](@pds:def-prediction) or [causal inference](causal-inference.qmd).

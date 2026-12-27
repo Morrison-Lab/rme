@@ -15,7 +15,7 @@ For each group $c$, let:
 - $\nevents_c$ be the observed [number of events](@sds:def-count),
   so that $\nobs_c - \nevents_c$ is the observed number of non-events
 - $\est{\nevents}_c$ be the [expected](@pds:def-expectation) number of events,
-  which is the [sum](@mds:def-summation) of the [fitted values](Linear-models-overview.qmd#def-fitted-value) $\est{\pi}_i$
+  which is the [sum](@mds:def-summation) of the [fitted values](#def-fitted-value) $\est{\pi}_i$
   for the observations in the group,
   so that $\nobs_c - \est{\nevents}_c$ is the expected number of non-events
 

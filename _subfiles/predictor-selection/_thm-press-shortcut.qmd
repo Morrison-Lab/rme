@@ -3,7 +3,7 @@
 
 For a linear model whose [design matrix](@sds:def-design-matrix) has [linearly independent](@lads:def-linearly-independent) [columns](@lads:def-matrix-column),
 [fitted](@sds:def-fitted-model) by [ordinary least squares](@sds:def-ols),
-with [residuals](linear-model-diagnostics.qmd#def-resid-fitted) $\resid_i$
+with [residuals](#def-resid-fitted) $\resid_i$
 and [leverages](@sds:def-leverage) $\leverage{ii} < 1$,
 each left-out error is the residual divided by one minus the leverage,
 and [PRESS](#def-press) is the [sum](@mds:def-summation) of their [squares](@mds:def-square):
@@ -17,16 +17,16 @@ The right side of @eq-press-shortcut needs only the fit to all $\nobs$ [observat
 
 ::: proof
 Choose an [observation](@sds:def-observation) $i$,
-and let $u \eqdef \fittedwo{i}{\vx_i}$ be its [prediction](Linear-models-overview.qmd#def-predicted-value) from the fit without it.
+and let $u \eqdef \fittedwo{i}{\vx_i}$ be its [prediction](#def-predicted-value) from the fit without it.
 
 First, replace $\outvar_i$ by $u$ and leave the other [outcomes](@pds:def-outcome) as they are.
 The [least squares](@sds:def-ols) fit to these modified [data](@sds:def-data-set) is the fit without observation $i$:
 that fit minimizes the [sum](@mds:def-summation) of [squares](@mds:def-square) over the other $\nobs - 1$ observations,
 and it makes the added term for observation $i$, $\sqf{u - u}$, equal to zero.
-So the [fitted value](Linear-models-overview.qmd#def-fitted-value) for observation $i$ in the modified data is $u$.
+So the [fitted value](#def-fitted-value) for observation $i$ in the modified data is $u$.
 
 Next, a least squares fitted value is a sum of the outcomes,
-each multiplied by $\leverage{ij}$ from [row $i$ of](@lads:def-matrix-row) the [hat matrix](linear-model-diagnostics.qmd#def-hat-matrix).
+each multiplied by $\leverage{ij}$ from [row $i$ of](@lads:def-matrix-row) the [hat matrix](#def-hat-matrix).
 These multipliers depend only on the [covariates](@sds:def-covariate), so they are the same for both [data sets](@sds:def-data-set).
 In the modified data, outcome $i$ is $u$ and so is its fitted value:
 

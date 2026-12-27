@@ -76,6 +76,6 @@ is $17-1=16$.
 
 {{< slidebreak >}}
 
-Now, let's [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) this [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival curve](intro-to-survival-analysis.qmd#def-surv-fn) using `ggplot()` (@fig-km-by-hand):
+Now, let's [graph](@mcs:def-graph) this [estimated](@sds:def-estimate) [survival curve](#def-surv-fn) using `ggplot()` (@fig-km-by-hand):
 
 {{< include _subfiles/intro-to-survival-analysis/_fig-km-by-hand.qmd >}}

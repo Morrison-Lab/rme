@@ -1,0 +1,8 @@
+::: {#exr-zinf-pmf-one}
+#### Probability of a count of one in a zero-inflated Poisson model
+
+Consider the model of @exr-zinf-pmf.
+
+Derive the [probability](@pds:def-probability) $\condPr{\Outvar=1}{\vX=\vx, T=t}$
+in terms of $\probs$ and $\mean_0$.
+:::

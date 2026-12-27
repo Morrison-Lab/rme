@@ -5,7 +5,7 @@
 
 ::: notes
 We instantiate @thm-est-se-diff-logodds
-for the `beetles` [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+for the `beetles` [logistic regression model](#def-logistic-regression)
 ([fitted here](logistic-regression.qmd#tbl-beetles-model-ungrouped)).
 :::
 
@@ -27,15 +27,15 @@ ci_diff <- diff_logodds_hat + c(-1, 1) * 1.96 * se_diff
 ```
 
 By @eq-est-se-diff-logodds,
-the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [difference in log-odds](logistic-regression.qmd#def-difflogodds) is
+the estimated [standard error](@sds:def-SE) of the [difference in log-odds](#def-difflogodds) is
 $\HSE{\Delta\hat\logodds} = \sqrt{\tp{\diffvx}\eS(\diffvx)} = `r se_diff`$,
 and the estimated difference in log-odds is
 $\Delta\hat\logodds = (\diffvx)\cdot\eb = `r diff_logodds_hat`$.
 
-The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\difflogodds$ is
+The resulting 95% [confidence interval](@sds:def-confidence-interval) for $\difflogodds$ is
 $(`r ci_diff[1]`, `r ci_diff[2]`)$,
 so by @eq-ci-OR-exp
-the estimated [odds ratio](binary-outcome-associations.qmd#def-OR) and its 95% confidence interval are
+the estimated [odds ratio](#def-OR) and its 95% confidence interval are
 $\eror(\vx,\vxs) = e^{`r diff_logodds_hat`} = `r exp(diff_logodds_hat)`$,
 with CI $(`r exp(ci_diff[1])`, `r exp(ci_diff[2])`)$.
 
