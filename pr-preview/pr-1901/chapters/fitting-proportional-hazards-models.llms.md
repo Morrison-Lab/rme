@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:16:47 (UTC)
+Last modified: 2026-12-27: 21:45:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1397,8 +1397,8 @@ bmt =
 Show R code
 
 ``` downlit
-bmt.cox <- coxph(Surv(t2, d3) ~ group, data = bmt)
-summary(bmt.cox)
+bmt_cox <- coxph(Surv(t2, d3) ~ group, data = bmt)
+summary(bmt_cox)
 #> Call:
 #> coxph(formula = Surv(t2, d3) ~ group, data = bmt)
 #> 
@@ -1422,11 +1422,11 @@ summary(bmt.cox)
 
 The table provides [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) comparing groups 2 and 3 to group 1. Group 3 has the highest [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), so the most [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) comparison is not directly shown.
 
-The coefficient 0.3834 is on the log-hazard-ratio scale. The next column gives the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) 1.4673, and a hypothesis ([Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test)) test.
+The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) 0.3834 is the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio). Next to it, the table gives the hazard ratio itself, 1.4673, and then a [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test).
 
 The (not shown) group 3 vs. group 2 log hazard ratio is 0.3834 − (-0.5742) = 0.9576. The hazard ratio is 2.605.
 
-Inference on all coefficients and combinations can be constructed using `coef(bmt.cox)` and `vcov(bmt.cox)` as with [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) and poisson regression.
+Inference on all coefficients and combinations can be constructed using `coef(bmt_cox)` and `vcov(bmt_cox)`, as with [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) and [Poisson regression](../chapters/count-regression.llms.md#def-poisson-reg).
 
 **Concordance** is agreement of first failure between pairs of subjects and higher predicted risk between those subjects, omitting non-informative pairs.
 
@@ -1444,41 +1444,39 @@ The [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def
 
 ## 3.3 Survival Curves from the Cox Model
 
-We can take a look at the resulting group-specific curves:
+We can take a look at the resulting group-specific curves. In [Figure 3](#fig-surv-bmt-km-cph), each group’s curve from the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) stays close to its [Kaplan-Meier curve](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator):
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> km_fit = survfit(Surv(t2, d3) ~ group, data = as.data.frame(bmt))
+> km_fit <- survfit(Surv(t2, d3) ~ group, data = bmt)
 >
-> cox_fit = survfit(
->   bmt.cox,
->   newdata =
->     data.frame(
->       group = unique(bmt$group),
->       row.names = unique(bmt$group)))
+> group_levels <- unique(bmt$group)
+> group_rows <- data.frame(group = group_levels, row.names = group_levels)
+> cox_fit <- survfit(bmt_cox, newdata = group_rows)
 >
 > library(survminer)
 >
 > list(KM = km_fit, Cox = cox_fit) |>
 >   survminer::ggsurvplot(
->     # facet.by = "group",
 >     legend = "bottom",
 >     legend.title = "",
 >     combine = TRUE,
->     fun = 'pct',
+>     fun = "pct",
 >     size = .5,
 >     ggtheme = theme_bw(),
 >     conf.int = FALSE,
->     censor = FALSE) |>
->   suppressWarnings() # ggsurvplot() throws some warnings that aren't too worrying
+>     censor = FALSE
+>   ) |>
+>   # ggsurvplot() throws some warnings that aren't too worrying
+>   suppressWarnings()
 > ```
 >
-> [![](fitting-proportional-hazards-models_files/figure-html/unnamed-chunk-1-1.png)](fitting-proportional-hazards-models_files/figure-html/unnamed-chunk-1-1.png "Figure 3: Survival Functions for Three Groups by KM and Cox Model")
+> [![Six falling step curves of survival probability against days, up to 2640: a Kaplan-Meier curve and a Cox model curve for each of three groups. In every group the two curves stay close together. The low-risk AML curves are highest, near 55% at 2000 days, the ALL curves are near 35%, and the high-risk AML curves are lowest, near 25%. The Kaplan-Meier curves for ALL and high-risk AML go flat before 700 days.](fitting-proportional-hazards-models_files/figure-html/unnamed-chunk-1-1.png)](fitting-proportional-hazards-models_files/figure-html/unnamed-chunk-1-1.png "Figure 3: Survival curves for the three groups, from the Kaplan-Meier estimates (KM) and from the Cox model (Cox). Time is in days.")
 >
-> Figure 3: Survival Functions for Three Groups by KM and Cox Model
+> Figure 3: [Survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the three groups, from the [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) (`KM`) and from the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) (`Cox`). Time is in days.
 
 When we use [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) with a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model), we have to specify the covariate levels we are interested in; the argument `newdata` should include a `data.frame` with the same named columns as the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the Cox model and one or more levels of each.
 
@@ -1600,27 +1598,27 @@ survfit(Surv(t2, d3) ~ group, data = bmt) |> summary()
 Show R code
 
 ``` downlit
-survfit(bmt.cox)
-#> Call: survfit(formula = bmt.cox)
+survfit(bmt_cox)
+#> Call: survfit(formula = bmt_cox)
 #> 
 #>        n events median 0.95LCL 0.95UCL
 #> [1,] 137     83    422     268      NA
-survfit(bmt.cox, newdata = tibble(group = unique(bmt$group)))
-#> Call: survfit(formula = bmt.cox, newdata = tibble(group = unique(bmt$group)))
+survfit(bmt_cox, newdata = group_rows)
+#> Call: survfit(formula = bmt_cox, newdata = group_rows)
 #> 
-#>     n events median 0.95LCL 0.95UCL
-#> 1 137     83    422     268      NA
-#> 2 137     83     NA     625      NA
-#> 3 137     83    268     162     467
+#>                 n events median 0.95LCL 0.95UCL
+#> ALL           137     83    422     268      NA
+#> Low Risk AML  137     83     NA     625      NA
+#> High Risk AML 137     83    268     162     467
 ```
 
 Show R code
 
 ``` downlit
-bmt.cox |>
-  survfit(newdata = tibble(group = unique(bmt$group))) |>
+bmt_cox |>
+  survfit(newdata = group_rows) |>
   summary()
-#> Call: survfit(formula = bmt.cox, newdata = tibble(group = unique(bmt$group)))
+#> Call: survfit(formula = bmt_cox, newdata = group_rows)
 #> 
 #>  time n.risk n.event survival1 survival2 survival3
 #>     1    137       1     0.993     0.996     0.989
