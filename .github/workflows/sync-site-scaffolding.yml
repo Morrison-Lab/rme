@@ -7,8 +7,8 @@
 #
 # `bundles` names a list kept in gha (vendor-shared-files/bundles/), so a file
 # added to the list arrives here with no edit to this workflow (gha#3009).
-# `dest-files` only moves the script into chapters/, where _quarto-website.yml
-# loads it.
+# The `dest-files` pair replaces the script's destination in the list, so it lands
+# in chapters/, where _quarto-website.yml loads it, and not at the root.
 # decompose: allow GitHub runs a workflow only from the repository that holds it, and the steps are gha's
 name: Sync site scaffolding
 
