@@ -16,9 +16,8 @@ as in [g-computation](#def-g-computation),
 and $\abs{S}$ is the number of observations in $S$.
 The choice of the set $S$ determines the [estimand](@sds:def-estimand) of the margin.
 Two standard choices of $S$ have their own names:
-the [full-sample predictive margin](#def-full-sample-predictive-margin) <!-- check-forward-crossrefs: allow: the definition names its two special cases, which come right after it -->
-and the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin). <!-- check-forward-crossrefs: allow: the definition names its two special cases, which come right after it -->
-The example after each of those definitions computes one.
+the whole [sample](@sds:def-sample),
+and only the observations with exposure level $a$.
 
 The term "predictive margin" is due to @graubard1999predictive.
 The underlying framework, which treats [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) as [prediction](@pds:def-prediction),
