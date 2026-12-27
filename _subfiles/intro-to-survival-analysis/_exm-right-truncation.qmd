@@ -1,0 +1,10 @@
+:::{#exm-right-truncation}
+#### Couples who conceived
+
+<!-- no-figure: the example describes who enters a study, with no data -->
+
+A study of the time that couples need to conceive recruits pregnant women.
+Couples who have not conceived yet, and couples who never will, are not in the study.
+The times to conception are [right-truncated](#def-right-truncation),
+and long times are missing from the [data set](@sds:def-data-set).
+:::

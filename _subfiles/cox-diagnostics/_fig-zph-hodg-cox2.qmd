@@ -1,0 +1,14 @@
+::: {#fig-zph-hodg-cox2}
+
+```{r}
+#| label: zph-hodg-cox2-plot
+#| code-fold: true
+#| fig-width: 9
+#| fig-height: 9
+#| fig-alt: "Five panels of scaled residuals against time, each with a smooth curve between two dashed curves. The graft type curve rises, the interaction curve falls overall, and the disease type and score curves bend. The waiting time curve is nearly flat, and one of its points lies far above the rest."
+ggcoxzph(hodg_cox2_zph)
+```
+
+[Scaled Schoenfeld residuals](#def-scaled-schoenfeld) of `hodg_cox2` against time, one panel per [coefficient](#def-linear-predictor)
+
+:::

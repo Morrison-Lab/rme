@@ -1,0 +1,14 @@
+::: {#fig-km-6mp}
+
+```{r}
+#| label: km-6mp-autoplot
+#| code-fold: show
+#| fig-alt: "A decreasing step curve with a wide gray band, for survival against time from 6 to 35. The curve starts at 86% at time 6 and ends at 45% after time 23. The band at the end runs from 25% to 81%. Plus signs lie on the curve at the censoring times."
+library(ggfortify)
+autoplot(km_model)
+```
+
+[Kaplan-Meier curve](#def-KM-estimator) for the 6-MP patients, by `autoplot()`, with a 95% [confidence band](@sds:def-confidence-interval).
+Plus signs mark [censored](#def-right-censor) patients.
+
+:::

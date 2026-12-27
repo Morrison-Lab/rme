@@ -32,6 +32,16 @@ averages of [potential outcomes](#def-potential-outcomes) over a [population](ht
 
 {{< slidebreak >}}
 
+{{< include _subfiles/causal-inference/_thm-average-effect-difference.qmd >}}
+
+{{< include _subfiles/causal-inference/_prf-average-effect-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-average-effect-difference.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/causal-inference/_thm-ate-weighted.qmd >}}
 
 {{< include _subfiles/causal-inference/_prf-ate-weighted.qmd >}}
