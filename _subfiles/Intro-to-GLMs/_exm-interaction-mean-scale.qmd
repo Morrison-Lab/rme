@@ -1,15 +1,14 @@
 :::{#exm-interaction-mean-scale}
 #### Differences in the mean without an interaction term
 
-Let $x$ be a numeric [covariate](@sds:def-covariate) and $z \in \{0, 1\}$ a binary covariate.
-Suppose a [logistic regression](#def-logistic-regression) has [linear predictor](#def-linear-predictor) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate.
+Suppose a [logistic regression](logistic-regression.qmd#def-logistic-regression) has [linear predictor](#def-linear-predictor)
 
 $$\eta(x, z) = -2 + x + z,$$ {#eq-interaction-mean-scale-eta}
 
 with no [interaction term](#def-interaction-term),
 so that the [outcome](#def-outcome) mean is $\mu(x, z) = \expitf{\eta(x, z)}$,
-<!-- check-literal-math-letters: allow -->
-the [inverse](#def-inverse-link) of the [logit](#def-logodds) link applied to $\eta(x, z)$. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --> <!-- check-term-links: allow: link is part of the phrase logit link, which the logit definition covers -->
+the [inverse](#def-inverse-link) of the [logit](logistic-regression.qmd#def-logodds) link applied to $\eta(x, z)$.
 
 The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
 so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
