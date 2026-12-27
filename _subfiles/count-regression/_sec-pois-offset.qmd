@@ -14,7 +14,7 @@ $$ {#eq-pois-offset}
 
 ::: notes
 In contrast with the other covariates (represented by $\vX$),
-$t$ enters @eq-pois-offset through its logarithm
+$t$ enters @eq-pois-offset through its [logarithm](@mds:def-natural-log)
 and has no [coefficient](#def-linear-predictor) $\b$ of its own.
 In other words, $\logf{t}$ is an [offset term](@pds:def-offset).
 :::
