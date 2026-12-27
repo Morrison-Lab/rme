@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-27: 12:46:13 (UTC)
+Last modified: 2026-12-27: 17:57:34 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -601,8 +601,8 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 > *Proof*. Let $\omega_j \stackrel{\text{def}}{=}\pi_{sj} / (1 - \pi_{sj})$ be the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) that person $j$ is a case, so that $\pi_{sj} = \omega_j (1 - \pi_{sj})$. Let $C \stackrel{\text{def}}{=}\prod_{j=1}^{m} (1 - \pi_{sj})$. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that person $k$ is the only case is:
 >
 > $$\begin{aligned}
-> \pi_{sk} \prod_{j \ne k} (1 - \pi_{sj})
-> &= \omega_k (1 - \pi_{sk}) \prod_{j \ne k} (1 - \pi_{sj}) && \text{(use the odds)}
+> \pi_{sk} \prod_{j=1,\, j \ne k}^{m} (1 - \pi_{sj})
+> &= \omega_k (1 - \pi_{sk}) \prod_{j=1,\, j \ne k}^{m} (1 - \pi_{sj}) && \text{(use the odds)}
 > \\
 > &= \omega_k \prod_{j=1}^{m} (1 - \pi_{sj}) && \text{(combine)}
 > \\
