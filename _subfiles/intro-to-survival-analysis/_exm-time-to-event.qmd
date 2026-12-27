@@ -43,7 +43,7 @@ Time in remission for the `r nrow(drug6mp)` children who took the placebo.
 
 ::::
 
-The [distribution](@pds:def-distribution) has a long right tail:
+The [distribution](@pds:def-distribution) is right-skewed:
 the [median](@sds:def-sample-median) is `r median_weeks` weeks,
 and the mean is `r round(mean_weeks, 1)` weeks.
 :::
