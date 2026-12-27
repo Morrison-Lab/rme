@@ -3,14 +3,14 @@
 
 <!-- no-figure: the example contrasts two ways to enroll patients, with no data -->
 
-A referral center enrolls patients months or years after their [diagnosis](@mds:def-diagnosis),
-and survival is measured from the diagnosis.
+A referral center enrolls patients months or years after their diagnosis,
+and time 0 is the diagnosis.
 A patient who dies before the referral never enters the study,
-so the survival times are [left-truncated](#def-left-truncation).
+so the times to death are [left-truncated](#def-left-truncation).
 
 If the center enrolled every patient on the day of the diagnosis instead,
 the entry time $V$ would be 0 for everyone.
 The patients would still have [staggered entry](#def-staggered-entry),
 because their diagnoses fall on different dates,
-but no survival time would be left-truncated.
+but no time to death would be left-truncated.
 :::

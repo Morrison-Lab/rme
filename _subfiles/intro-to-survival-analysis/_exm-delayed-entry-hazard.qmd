@@ -3,16 +3,15 @@
 
 <!-- no-figure: the example is a short calculation from two small distributions -->
 
-In a population of patients, the [probabilities](@pds:def-probability) of death at exactly 1, 2, and 3 years after diagnosis are 0.2, 0.3, and 0.5.
-Independently, 60% of the patients can enter a study at the diagnosis, $V = 0$,
-and the other 40% can enter after one year, $V = 1$.
+In a [population](@sds:def-population) of patients, the [probabilities](@pds:def-probability) of death at exactly 1, 2, and 3 years after diagnosis are 0.2, 0.3, and 0.5.
+The patients can enter a study at the diagnosis with probability $\Prf{V = 0} = 0.6$ or one year later with probability $\Prf{V = 1} = 0.4$, [independently](@pds:def-indpt) of the time of death.
 
-At time $t = 1$, the patients under observation are the ones with $V = 0$.
+At time $t = 1$, the patients [under observation](#def-delayed-entry-risk-set) are the ones with $V = 0$.
 Their chance of death at year 1 is the one in the population, as @thm-delayed-entry-hazard says:
 
 $$
 \ba
-\condPr{T = 1}{V < 1 \le T}
+\condPr{T = 1}{1 \in (V, T]}
 &= \frac{\Prf{T = 1} \Prf{V = 0}}{\Prf{T \ge 1} \Prf{V = 0}}
 \\ &\quad \text{(independence)}
 \\ &= \frac{0.2 \cdot 0.6}{1 \cdot 0.6}
@@ -23,7 +22,7 @@ $$
 $$ {#eq-exm-delayed-entry-hazard}
 
 If we ignore the entry times,
-we also count the patients who enter later as if they had been at risk at year 1.
+we also include the patients who enter later, as if they had been [at risk](#def-number-at-risk) at year 1.
 They are the ones with $V = 1$ and $T > 1$, because the others died before they could enter:
 
 $$

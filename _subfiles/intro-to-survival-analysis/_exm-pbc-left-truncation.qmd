@@ -5,7 +5,7 @@ The `pbc` dataset from the `rmb` package
 contains data from a clinical trial
 of D-penicillamine treatment in primary biliary cholangitis (PBC)
 [@dickson1989prognosis].
-If we measure survival by age,
+If we use age as the time scale,
 the ages at death are [left-truncated](#def-left-truncation),
 because each patient is only observed from the age at enrollment.
 We compute the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry at that age,
@@ -67,7 +67,7 @@ because it counts patients as at risk at ages before they enrolled,
 when their deaths could not have been recorded.
 @fig-pbc-km-truncation shows the difference at every age.
 
-If we measure survival from enrollment instead,
+If time 0 is the enrollment instead,
 every patient enters at time 0,
-and the survival times are not left-truncated.
+and the times to death are not left-truncated.
 :::

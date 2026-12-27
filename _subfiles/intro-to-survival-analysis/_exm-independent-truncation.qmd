@@ -9,6 +9,6 @@ The length of the wait then has nothing to do with how long a patient will live,
 so the truncation is [independent](#def-independent-truncation).
 
 Suppose instead that doctors refer patients whose condition gets worse.
-The entry time then carries information about the death time,
+The entry time then says something about the time of death,
 and the truncation is not independent.
 :::

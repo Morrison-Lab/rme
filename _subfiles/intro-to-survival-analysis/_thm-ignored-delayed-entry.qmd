@@ -12,13 +12,13 @@ $$ {#eq-ignored-delayed-entry}
 :::
 
 ::: proof
-Let $t_1 < t_2 < \lds$ be the event times.
+Let $t_1, t_2, \lds$ be the event times, in increasing order.
 Both estimates use the same event times and the same numbers of events $d_i$.
 They differ in the [numbers at risk](#def-number-at-risk) $r_i$ and $r^*_i$.
 Everyone in the risk set with delayed entry at $t_i$ is also in the one that ignores the entry times,
-so $r^*_i \ge r_i$.
+so $r^*_i$ is at least $r_i$.
 The people with an event at $t_i$ are in both sets,
-so $r_i \ge d_i > 0$.
+so both numbers are at least $d_i$, which is positive.
 Each factor of the Kaplan-Meier estimate then satisfies
 
 $$

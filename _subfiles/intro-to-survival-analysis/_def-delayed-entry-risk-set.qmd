@@ -4,10 +4,10 @@
 <!-- wiktionary-link: allow: the phrase extends this page's risk set to people who enter late -->
 
 Let $V_\iobs$ be the entry time of person $\iobs$,
-and let $\tilde{T}_\iobs$ be the time at which the person's follow-up ends, by the event or by censoring.
+and let $\tilde{T}_\iobs$ be the time at which the person's [follow-up](@mds:def-follow-up) ends, by the [event](@pds:def-event) or by [censoring](#def-right-censor).
 The **risk set with delayed entry** at time $t$ is the part of the [risk set](#def-risk-set) that has already entered the study:
 
 $$
-\risksetf{t} \eqdef \cb{\iobs \in \cb{1, \lds, \nobs} : V_\iobs < t \le \tilde{T}_\iobs}
+\risksetf{t} \eqdef \cb{\iobs \in \cb{1, \lds, \nobs} : t \in (V_\iobs, \tilde{T}_\iobs]}
 $$ {#eq-delayed-entry-risk-set}
 :::
