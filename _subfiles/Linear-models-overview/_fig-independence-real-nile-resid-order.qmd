@@ -1,0 +1,22 @@
+::: {#fig-independence-real-nile-resid-order}
+
+```{r}
+#| label: independence-real-nile-resid-order-plot
+#| code-fold: true
+#| fig-alt: "Line plot of residuals against year from 1871 to 1970, with a dashed line at 0. The residuals are mostly positive before 1899, mostly negative until about 1945, and mostly positive until the mid-1960s. The lowest residual, near -480, is in 1913."
+nile_df |>
+  dplyr::mutate(resid = resid(nile_lm)) |>
+  ggplot() +
+  aes(x = year, y = resid) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+  geom_line(color = "steelblue") +
+  theme_classic() +
+  labs(
+    x = "Year",
+    y = "Residual (100 million cubic meters)"
+  )
+```
+
+[Residuals](#def-resid-fitted) versus year for the linear model of annual Nile flow
+
+:::

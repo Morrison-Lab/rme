@@ -1,31 +1,60 @@
 :::{.panel-tabset}
 #### R
+@fig-lab-regression-splines shows the two fits.
+
+:::: {#fig-lab-regression-splines}
+
 ```{r}
 #| label: lab-splines-r
 #| code-fold: true
+#| fig-alt: "Scatter plot of wage against age, from 18 to 80 years, with two fitted curves that almost coincide between ages 25 and 65. Both rise from under 65 thousand dollars at age 18 to about 120 thousand near age 50. At age 80, the B-spline curve falls to about 77 thousand and the natural spline to about 93 thousand, and the B-spline band is wider."
 # Redefine age_grid so the splines section runs in isolation
-# (it's also defined in the poly-plot chunk above).
-age_grid <- seq(min(Wage$age), max(Wage$age), length.out = 200)
+# (it's also defined in the poly-plot chunk).
+age_ends <- range(Wage$age)
+age_grid <- seq(age_ends[1], age_ends[2], length.out = 200)
+grid_df <- data.frame(age = age_grid)
 knots <- c(25, 40, 60)
 fit_bs <- lm(wage ~ bs(age, knots = knots), data = Wage)
 fit_ns <- lm(wage ~ ns(age, knots = knots), data = Wage)
 
-pred_bs <- predict(fit_bs, newdata = data.frame(age = age_grid), se.fit = TRUE)
-pred_ns <- predict(fit_ns, newdata = data.frame(age = age_grid), se.fit = TRUE)
+spline_band <- function(fit, type) {
+  pred <- predict(fit, newdata = grid_df, se.fit = TRUE)
+  data.frame(
+    grid_df,
+    type = type,
+    fit = pred$fit,
+    lo  = pred$fit - 2 * pred$se.fit,
+    hi  = pred$fit + 2 * pred$se.fit
+  )
+}
+df_bs <- spline_band(fit_bs, "B-spline")
+df_ns <- spline_band(fit_ns, "Natural spline")
+df_sp <- rbind(df_bs, df_ns)
 
-df_sp <- data.frame(
-  age = rep(age_grid, 2),
-  fit = c(pred_bs$fit, pred_ns$fit),
-  lo  = c(pred_bs$fit - 2*pred_bs$se.fit, pred_ns$fit - 2*pred_ns$se.fit),
-  hi  = c(pred_bs$fit + 2*pred_bs$se.fit, pred_ns$fit + 2*pred_ns$se.fit),
-  type = rep(c("B-spline", "Natural spline"), each = 200)
-)
-ggplot(Wage, aes(age, wage)) +
+ggplot(Wage) +
+  aes(x = age, y = wage) +
   geom_point(alpha = 0.15, size = 0.6) +
-  geom_ribbon(data = df_sp, aes(y = fit, ymin = lo, ymax = hi, fill = type), alpha = 0.25) +
+  geom_ribbon(
+    data = df_sp,
+    aes(y = fit, ymin = lo, ymax = hi, fill = type),
+    alpha = 0.25
+  ) +
   geom_line(data = df_sp, aes(y = fit, colour = type), linewidth = 1) +
-  labs(x = "Age", y = "Wage", colour = NULL, fill = NULL)
+  labs(
+    x = "Age (years)",
+    y = "Wage (thousands of dollars)",
+    colour = NULL,
+    fill = NULL
+  ) +
+  theme(legend.position = "bottom")
 ```
+
+[Cubic B-spline](#def-spline) and [natural cubic spline](#def-natural-cubic-spline) fits of wage on age,
+with [knots](#def-knot) at ages 25, 40, and 60.
+Each band extends two [standard errors](@sds:def-SE) to each side.
+
+::::
+
 #### Python
 ```{python}
 #| eval: false
