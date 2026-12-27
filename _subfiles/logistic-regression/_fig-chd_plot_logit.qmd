@@ -1,0 +1,45 @@
+:::{#fig-chd_plot_logit}
+
+```{r}
+#| code-fold: true
+#| fig-height: 6
+#| fig-alt: >
+#|   The same two lines of the rate of heart disease against age.
+#|   The ticks for the log-odds on the right axis are evenly spaced,
+#|   so the low rates are spread out and the high rates are closer together.
+#|   The line for Type B dips to 0.8% at age 42
+#|   and runs off the bottom of the plot at age 56.
+# `_fig-chd-graph-prob-scale.qmd` makes `chd_plot_probs`,
+# and `_fig-chd-odds-scale.qmd` makes `odds_inv()`
+logit <- function(pi) pi |> odds() |> log()
+expit <- function(eta) eta |> exp() |> odds_inv()
+trans_logit <- trans_new(
+  name = "logit",
+  transform = logit,
+  inverse = expit
+)
+rate_ticks <- c(1:10, 15, 20) / 100
+logit_axis <- sec_axis(~ logit(.), name = "log(odds(CHD Event by 1969))")
+
+chd_plot_logit <-
+  chd_plot_probs +
+  scale_y_continuous(
+    trans = trans_logit, # this line changes the vertical spacing
+    name = chd_plot_probs$labels$y,
+    breaks = rate_ticks,
+    minor_breaks = NULL,
+    sec.axis = logit_axis
+  )
+
+print(chd_plot_logit)
+```
+
+The [proportions](@mds:def-proportion) from @fig-chd-graph-prob-scale,
+with the vertical axis spaced evenly in the [log-odds](#def-logodds).
+The left axis marks every 1% up to 10%,
+because most of the values are that low.
+None of the 27 Type B men aged 56 had CHD by 1969,
+so their log-odds is $-\infty$
+and the line leaves the plot there.
+
+:::

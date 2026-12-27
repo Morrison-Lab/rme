@@ -50,4 +50,10 @@ and sufficient adjustment sets.
 
 ## An observational study example: WCGS {#sec-pred-sel-wcgs-dag}
 
+{{< include _subfiles/causal-inference/_sec-wcgs-intro.qmd >}}
+
+{{< include _subfiles/causal-inference/_tbl-wcgs-data-dictionary.qmd >}}
+
+{{< include _subfiles/causal-inference/_fig-wcgs-dag.qmd >}}
+
 {{< include _subfiles/causal-inference/_sec-wcgs-dag.qmd >}}

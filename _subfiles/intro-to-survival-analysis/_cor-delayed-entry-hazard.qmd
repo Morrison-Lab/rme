@@ -1,0 +1,17 @@
+:::{#cor-delayed-entry-hazard}
+#### With independent truncation, the people under observation have the population's hazard
+
+By @thm-delayed-entry-hazard,
+if the [event](@pds:def-event) time $T$ is [independently truncated](#def-independent-truncation) by the entry time $V$,
+then the [hazard](#def-hazard) at time $t$ among the people [under observation](#def-delayed-entry-risk-set) is the hazard $\haz(t)$ in the [population](@sds:def-population):
+
+$$
+\lim_{\Delta \to 0} \frac{\condPr{T \in [t, t + \Delta)}{t \in (V, T]}}{\Delta} = \haz(t)
+$$ {#eq-cor-delayed-entry-hazard}
+:::
+
+::: proof
+Divide both sides of @eq-delayed-entry-hazard by $\Delta$,
+and let $\Delta$ go to 0.
+The right side becomes the [hazard](#def-hazard) $\haz(t)$, by its definition.
+:::

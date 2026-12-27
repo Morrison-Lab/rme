@@ -1,24 +1,22 @@
-
-
-A [Wald 95% confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for a single coefficient $\beta_j$ is:
+A [Wald 95% confidence interval](@sds:def-wald-ci) for a single [coefficient](#def-linear-predictor) $\b_j$ is:
 
 $$
-\beta_j \in \sb{\eb_j \pm \ciradf{\eb_j}}
-$$
+\b_j \in \sb{\eb_j \pm \ciradf{\eb_j}}
+$$ {#eq-pois-coef-ci}
 
 where $z_{1-\alpha/2} \approx 1.96$ for $\alpha = 0.05$.
 
 Because the log-rate scale is related to the rate scale by exponentiation,
-we obtain a confidence interval for the rate ratio $\exp{\beta_j}$
+we obtain a confidence interval for the [rate ratio](#def-rate-ratio-patterns) $\expf{\b_j}$
 by exponentiating both endpoints:
 
 $$
-\exp{\beta_j} \in
+\expf{\b_j} \in
   \sb{
-    \exp{\eb_j - \ciradf{\eb_j}},\;
-    \exp{\eb_j + \ciradf{\eb_j}}
+    \expf{\eb_j - \ciradf{\eb_j}},\;
+    \expf{\eb_j + \ciradf{\eb_j}}
   }
-$$
+$$ {#eq-pois-rate-ratio-ci}
 
 {{< slidebreak >}}
 
@@ -30,16 +28,16 @@ $$
 
 ### Hypothesis tests for regression coefficients
 
-To test $H_0: \beta_j = \beta_{j,0}$ against a one- or [two-sided alternative](https://morrison-lab.github.io/sds/inference.html#def-two-sided-alternative),
+To [test](@sds:sec-hypothesis-tests) $H_0: \b_j = \b_{j,0}$ against a one- or [two-sided alternative](@sds:def-two-sided-alternative),
 compute the [Wald $z$-statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test):
 
 $$
-z = \frac{\eb_j - \beta_{j,0}}{\ese{\eb_j}}
-$$
+z = \frac{\eb_j - \b_{j,0}}{\ese{\eb_j}}
+$$ {#eq-pois-coef-wald}
 
 and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the
-[standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
-The most common [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is $H_0: \beta_j = 0$,
+[standard Gaussian distribution](@pds:def-std-normal).
+The most common [null hypothesis](@sds:def-null-hypothesis) is $H_0: \b_j = 0$,
 i.e., that covariate $j$ has no association with the outcome rate.
 
 {{< slidebreak >}}
@@ -53,7 +51,7 @@ $M_1$ (with $p_1 > p_0$ parameters), use the [likelihood ratio test statistic](m
 
 $$
 G^2 = 2\sb{\est{\llik}_1 - \est{\llik}_0}
-$$
+$$ {#eq-pois-lrt}
 
 where $\est{\llik}_1$ and $\est{\llik}_0$ are the maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
 of $M_1$ and $M_0$ respectively.

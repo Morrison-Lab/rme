@@ -1,4 +1,5 @@
 ::: notes
 @fig-plos-lm-quad adds the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fit.
-The quadratic curve rises, peaks, and then declines at the largest numbers of authors.
+The quadratic curve (@fig-plos-lm-quad-fit) rises, peaks, and then declines at the largest numbers of authors.
+The smooth curve through its [residuals](#def-resid-fitted) (@fig-plos-lm-quad-resid) is close to zero except at the ends.
 :::
