@@ -1,0 +1,6 @@
+:::{#rem-predictive-margins-terminology}
+#### Where the term "predictive margins" is used
+
+The term "predictive margins" is commonly used in social science
+and in Stata's `margins` command.
+:::

@@ -1,0 +1,23 @@
+:::{#def-predictive-margins}
+
+#### Predictive margins
+
+A **predictive margin** is the [average](@sds:def-sample-mean) of the [fitted risks](#def-risk-epi)
+that a [regression model](#def-regression-model) [predicts](#def-predicted-value) at one [exposure](@pds:def-exposure) level $a$
+for a chosen set $S$ of [observations](@sds:def-observation)
+[@graubard1999predictive]:
+
+$$
+\Est{\text{PM}}(a \given S) \eqdef \avgon{S} \eprob_{a,i}
+$$ {#eq-predictive-margin}
+
+Here $\eprob_{a,i}$ is $\eprobf{a, z_i}$,
+as in [g-computation](#def-g-computation),
+and $\abs{S}$ is the number of observations in $S$.
+The choice of the set $S$ determines the [estimand](@sds:def-estimand) of the margin.
+Two standard choices of $S$ each have their own name.
+
+The term "predictive margin" is due to @graubard1999predictive.
+The underlying framework, which treats [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) as [prediction](@pds:def-prediction),
+is due to @lane1982analysis.
+:::

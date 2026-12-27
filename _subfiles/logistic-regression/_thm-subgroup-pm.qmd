@@ -1,0 +1,57 @@
+:::{#thm-subgroup-pm}
+
+#### Exposed-subgroup predictive margin estimates the observed marginal risk
+
+With the data $(Y_i, A_i, Z_i)$, $i = 1, \dots, n$, drawn [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid) from the population,
+under correct model specification,
+and with the predictor vectors uniformly bounded
+($\|x_{a,i}\| \le B < \infty$, as in @thm-g-computation-consistency),
+the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) is consistent
+for the observed marginal risk $\pi(a)$ (@def-observed-marginal-risk):
+
+$$\hat\pi_a(a) \overset{p}{\to} \pi(a)$$
+
+::: {.proof}
+
+Split the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) into the average of the **true** conditional risks
+over the exposed subgroup plus an estimation-error term:
+
+$$
+\ba
+\hat\pi_a(a)
+&= \frac{1}{n_a} \sum_{i : A_i = a} \hat\pi(a, z_i)
+&& \text{[definition of the estimator]}
+\\
+&= \frac{1}{n_a} \sum_{i : A_i = a} \teal{\pi(a, z_i)}
++ \frac{1}{n_a} \sum_{i : A_i = a} \paren{\hat\pi(a, z_i) - \teal{\pi(a, z_i)}}
+&& \text{[add and subtract the true risks]}
+\ea
+$$
+
+The estimation-error term converges to zero in probability
+by the same bounded-predictor Lipschitz bound as in @thm-g-computation-consistency:
+$\frac{1}{n_a}\sum_{i : A_i = a}\abs{\hat\pi(a, z_i) - \teal{\pi(a, z_i)}}
+\le \tfrac{B}{4}\,\|\hat\beta - \beta^*\| \overset{p}{\to} 0$.
+The observations with $A_i = a$ are an i.i.d. sample
+from the conditional distribution $f_{Z \mid A}(z \mid a)$,
+so the weak law of large numbers gives
+
+$$
+\frac{1}{n_a} \sum_{i : A_i = a} \teal{\pi(a, z_i)}
+\overset{p}{\to} \E{\teal{\pi(a, Z)} \mid A = a}.
+\qquad \text{[weak law of large numbers]}
+$$
+
+Finally, @thm-observed-marginal-risk identifies this [conditional expectation](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation)
+with the [observed marginal risk](#def-observed-marginal-risk):
+
+$$
+\E{\teal{\pi(a, Z)} \mid A = a} = \pi(a).
+\qquad \text{[observed marginal risk theorem]}
+$$
+
+Combining the three steps, $\hat\pi_a(a) \overset{p}{\to} \pi(a)$.
+
+:::
+
+:::

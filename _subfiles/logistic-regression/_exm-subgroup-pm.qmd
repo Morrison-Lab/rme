@@ -1,0 +1,66 @@
+:::{#exm-subgroup-pm}
+
+#### Illustration: exposed-subgroup predictive margin
+
+Continuing @exm-observed-marginal-risk,
+where the exposed ($A = 1$) have
+$\Pr(Z = 1 \mid A = 1) = `r round(p_z1_a1, 3)`$
+and age-specific risks $\pi(1, 0) = `r round(pi1_z0, 3)`$
+and $\pi(1, 1) = `r round(pi1_z1, 3)`$,
+averaging the [fitted risks](#def-risk-epi) over the exposed subgroup gives:
+
+$$
+\ba
+\eprob_1(1)
+&= (1 - `r round(p_z1_a1, 3)`)(`r round(pi1_z0, 3)`)
++ (`r round(p_z1_a1, 3)`)(`r round(pi1_z1, 3)`)
+&& \text{(weighted average)}
+\\
+&= `r round((1 - p_z1_a1) * pi1_z0 + p_z1_a1 * pi1_z1, 3)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-subgroup-pm-wcgs}
+
+This margin coincides with the [observed marginal risk](#def-observed-marginal-risk)
+$\pi(1) = `r round(pi1_direct, 3)`$ (@exm-observed-marginal-risk),
+not the [causal marginal risk](#def-causal-marginal-risk)
+$\pi_1 = `r round((1 - p_z1_pop) * pi1_z0 + p_z1_pop * pi1_z1, 3)`$
+(@exm-causal-marginal-risk).
+
+@fig-subgroup-pm draws this margin as the [total](@mds:def-summation) area of two bars.
+
+::: {#fig-subgroup-pm}
+
+```{r}
+#| label: subgroup-pm-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Two bars side by side whose widths add up to 1.
+#|   Men under 50 are about two thirds of the width, with risk about 0.09.
+#|   Men 50 or older are the other third, with risk about 0.16.
+#|   A red horizontal line marks the average risk, about 0.11.
+age_strata <- tibble::tibble(
+  age_group = c("Under 50", "50 or older"),
+  risk = c(pi1_z0, pi1_z1),
+  start = c(0, 1 - p_z1_a1),
+  end = c(1 - p_z1_a1, 1)
+)
+exposed_margin <- (1 - p_z1_a1) * pi1_z0 + p_z1_a1 * pi1_z1
+
+ggplot(age_strata) +
+  aes(xmin = start, xmax = end, ymin = 0, ymax = risk, fill = age_group) +
+  geom_rect(color = "gray30") +
+  geom_hline(yintercept = exposed_margin, color = "firebrick", linewidth = 1) +
+  labs(x = "Share of the Type A men", y = "Risk of CHD", fill = "Age") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Risk](#def-risk-epi) of coronary heart disease among the Type A men, by age group.
+Each bar's width is the group's share of the Type A men.
+The red line marks the average risk,
+the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin).
+
+:::
+
+:::

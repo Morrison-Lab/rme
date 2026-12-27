@@ -1,0 +1,15 @@
+:::{#def-full-sample-predictive-margin}
+
+#### Full-sample predictive margin
+
+The **full-sample predictive margin** is the [predictive margin](#def-predictive-margins)
+over the whole [sample](@sds:def-sample) of $\nobs$ [observations](@sds:def-observation),
+$S = \set{1, \dots, \nobs}$:
+
+$$
+\Est{\text{PM}}(a) \eqdef \frac{1}{\nobs}\sumin \eprob_{a,i}
+$$ {#eq-full-sample-predictive-margin}
+
+It equals the [g-computation](#def-g-computation) [estimate](@sds:def-estimate) $\eprob_a$,
+which is the same average.
+:::
