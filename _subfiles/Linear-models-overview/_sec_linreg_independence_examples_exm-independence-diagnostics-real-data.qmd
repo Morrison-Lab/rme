@@ -21,24 +21,11 @@ lmtest::bgtest(nile_lm, order = 4)
 ```
 
 In @fig-independence-real-nile-resid-order,
-the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) are mostly positive in the late 1800s,
+the [residuals](#def-resid-fitted) are mostly positive in the late 1800s,
 mostly negative in the early 1900s,
 and mostly positive again in the most recent years:
 
-```{r}
-#| label: fig-independence-real-nile-resid-order
-#| fig-cap: "Residuals versus year for Nile flow model"
-nile_df |>
-  dplyr::mutate(resid = resid(nile_lm)) |>
-  ggplot(aes(x = year, y = resid)) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
-  geom_line(color = "steelblue") +
-  theme_classic() +
-  labs(
-    x = "Year",
-    y = "Residual"
-  )
-```
+{{< include _subfiles/Linear-models-overview/_fig-independence-real-nile-resid-order.qmd >}}
 
 ##### Mauna Loa atmospheric carbon dioxide (`co2`)
 

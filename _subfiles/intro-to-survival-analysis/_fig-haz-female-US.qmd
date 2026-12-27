@@ -1,0 +1,52 @@
+::: {#fig-haz-female-US}
+
+```{r}
+#| fig-pos: "H"
+#| fig-height: 6
+#| code-fold: true
+#| fig-alt: >
+#|   Points joined by lines show the daily hazard rate against age,
+#|   from birth to 109 years.
+#|   The first day has the highest rate, about 0.003.
+#|   The rate then drops close to 0, stays there until about age 60,
+#|   and climbs to about 0.002 at age 109.
+#|   Colored labels name the points for the first day,
+#|   the rest of the first week, and the rest of the first month.
+
+# survexp.rda is stored locally in Data/survexp.rda
+# newer versions of survival dropped the first-year age breakdown
+
+here::here("Data", "survexp.rda") |>
+  load() |>
+  invisible()
+s1 <- survexp.us[, "female", "2004"]
+age1 <- c(
+  0.5 / 365.25,
+  4 / 365.25,
+  17.5 / 365.25,
+  196.6 / 365.25,
+  1:109 + 0.5
+)
+cols <- rep(1, 113)
+cols[1] <- 2
+cols[2] <- 3
+cols[3] <- 4
+
+plot(
+  age1, s1,
+  type = "b", lwd = 2,
+  xlab = "Age (years)", ylab = "Daily Hazard Rate",
+  col = cols
+)
+
+text(3, .003, "First Day", col = 2, adj = 0)
+text(3, .00030, "Rest of First Week", col = 3, adj = 0)
+text(3, .00015, "Rest of First Month", col = 4, adj = 0)
+```
+
+Daily [hazard rates](#def-hazard) by age for US females in 2004.
+The colored marks are the first day,
+the rest of the first week,
+and the rest of the first month of life.
+
+:::

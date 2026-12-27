@@ -1,0 +1,19 @@
+::: {#fig-marg-stresd}
+
+```{r}
+#| label: marg-stresd-plot
+#| code-fold: true
+#| fig-alt: "Histogram of 24 standardized residuals from about -1.5 to 1.9. Most lie in a group between -1.5 and 0. A second group lies between 0.9 and 1.9, and only one residual lies between the two groups."
+bw |>
+  ggplot() +
+  aes(x = std_resid_lm2) +
+  geom_histogram(bins = 30) +
+  theme_bw() +
+  labs(x = "Standardized residual", y = "Number of babies")
+```
+
+[Histogram](@sds:def-histogram) of the [standardized residuals](#def-stred) of the [interaction](#def-interaction) model for the `birthweight` [data](@sds:def-data-set),
+with 30 bars, the `ggplot2` default,
+chosen because bars this narrow show the gap between the two groups
+
+:::

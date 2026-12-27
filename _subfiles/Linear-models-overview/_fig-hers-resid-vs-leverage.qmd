@@ -6,5 +6,5 @@
 autoplot(hers_lm_diag, which = 5, ncol = 1) |> print()
 ```
 
-HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model: [standardized residuals](#def-stred) versus [leverage](@sds:def-leverage)
+HERS [interaction](#def-interaction) model: [standardized residuals](#def-stred) versus [leverage](@sds:def-leverage)
 :::

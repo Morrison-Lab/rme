@@ -3,7 +3,7 @@ treatment is not assigned by the investigator.
 Instead, individuals self-select into treatment,
 or treatment is assigned based on clinical or administrative criteria.
 As a result, treatment groups may differ systematically
-in ways that also affect the [outcome](Intro-to-GLMs.qmd#def-outcome) ---
+in ways that also affect the [outcome](#def-outcome) ---
 this systematic difference is called **[confounding](#def-confounding-obs)**.
 
 ## Why observational studies are harder than randomized trials {#sec-causal-obs-harder}
@@ -49,5 +49,11 @@ and sufficient adjustment sets.
 {{< include _subfiles/causal-inference/_sec-hers-ldl-effect.qmd >}}
 
 ## An observational study example: WCGS {#sec-pred-sel-wcgs-dag}
+
+{{< include _subfiles/causal-inference/_sec-wcgs-intro.qmd >}}
+
+{{< include _subfiles/causal-inference/_tbl-wcgs-data-dictionary.qmd >}}
+
+{{< include _subfiles/causal-inference/_fig-wcgs-dag.qmd >}}
 
 {{< include _subfiles/causal-inference/_sec-wcgs-dag.qmd >}}

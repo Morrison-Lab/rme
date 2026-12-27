@@ -4,11 +4,11 @@
 <!-- wiktionary-link: wrong-sense: effect modification -->
 
 Let $A$ be a binary treatment,
-$\Outvar$ an [outcome](Intro-to-GLMs.qmd#def-outcome),
-and $Z$ a [covariate](Intro-to-GLMs.qmd#def-predictors).
+$\Outvar$ an [outcome](#def-outcome),
+and $Z$ a [covariate](#def-predictors).
 Choose an effect measure, <!-- check-term-links: allow: an effect measure is a contrast of outcomes, not a measure on a set -->
-such as the [risk difference](binary-outcome-associations.qmd#def-RD) or the [risk ratio](binary-outcome-associations.qmd#def-RR).
-Let $\param(z)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its value
+such as the [risk difference](#def-RD) or the [risk ratio](#def-RR).
+Let $\param(z)$ [denote](@mcs:def-denotes) its value
 when it compares $A = 1$ with $A = 0$ among people with $Z = z$.
 
 **Effect measure modification**,

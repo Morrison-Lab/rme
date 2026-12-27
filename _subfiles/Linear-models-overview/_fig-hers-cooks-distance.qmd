@@ -6,5 +6,5 @@
 autoplot(hers_lm_diag, which = 4, ncol = 1) |> print()
 ```
 
-[Cook's distance](#def-cooks-distance) for the HERS [interaction](Intro-to-GLMs.qmd#def-interaction) model
+[Cook's distance](#def-cooks-distance) for the HERS [interaction](#def-interaction) model
 :::
