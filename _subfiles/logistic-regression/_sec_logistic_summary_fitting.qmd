@@ -24,7 +24,7 @@ $\evb$ must be computed by numerical iteration.
 $$\underbrace{\llik''(\vb)}_{(p+1) \times (p+1)} = -\underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\matr{D}}_{n \times n} \underbrace{\mX}_{n \times (p+1)}, \qquad \matr{D} \eqdef \text{diag}(\Varf{Y_i|\vX_i=\vx_i}) = \text{diag}(\pi_i(1-\pi_i))$$
 
 **[Concavity](#thm-logistic-loglik-concave)**:
-the [Hessian](@mds:def-hessian) is negative semi-definite for every $\vb$
+the [Hessian](@vcods:def-hessian) is negative semi-definite for every $\vb$
 (negative definite when $\mX$ has full column rank),
 so the [log-likelihood](@sds:def-loglik) is [concave](@mds:def-strictly-convex)
 and every solution of the score equation is a [global maximum](#cor-logistic-score-global-max).
