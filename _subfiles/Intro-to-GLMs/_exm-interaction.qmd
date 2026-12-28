@@ -2,7 +2,7 @@
 #### A linear predictor with an interaction term
 
 Suppose that a [regression model](#def-regression-model) has a numeric [covariate](#def-predictors) $\predvar$
-and a [binary covariate](@sds:def-binary-var) $z$, whose values are 0 and 1.
+and a [binary covariate](@sds:def-binary-var) $z$ with values 0 and 1.
 Its [linear predictor](#def-linear-predictor) is:
 
 $$
@@ -25,14 +25,15 @@ $$
 \ea
 $$ {#eq-exm-interaction-difference}
 
-- When $z = 0$, the difference is $2 + 4 \cd 0$, which is 2.
-- When $z = 1$, the difference is $2 + 4 \cd 1$, which is 6.
+- At $z = 0$, the difference is $2 + 4 \cd 0$, or 2.
+- At $z = 1$, the difference is $2 + 4 \cd 1$, or 6.
 
 The difference depends on $z$,
 so this model includes an [interaction](#def-interaction) between $\predvar$ and $z$.
 Its [interaction term](#def-interaction-term) is $4\predvar z$,
 and its [interaction coefficient](#def-interaction-coefficient) is 4.
-@fig-interaction-one-unit shows the two lines, which get farther apart as $\predvar$ grows.
+@fig-interaction-one-unit shows the two lines.
+They get farther apart as $\predvar$ grows.
 
 ::: {#fig-interaction-one-unit}
 

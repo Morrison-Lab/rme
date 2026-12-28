@@ -24,8 +24,8 @@ $$
 $$ {#eq-exm-no-interaction-difference}
 
 The difference is 2 at both values of $z$,
-so this model has no [interaction](#def-interaction) between $\predvar$ and $z$:
-the lines for $z = 0$ and $z = 1$ are parallel on the scale of $\lincomp$. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
+so this model has no [interaction](#def-interaction) between $\predvar$ and $z$.
+The lines for $z = 0$ and $z = 1$ are parallel on the scale of $\lincomp$. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
 
 When the [linear predictor](#def-linear-predictor) is a straight line in $\predvar$,
 that line's [slope](@mds:def-slope) is the difference in $\lincomp$ per unit difference in $\predvar$:
