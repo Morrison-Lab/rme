@@ -21,7 +21,7 @@ hurdle_nb |>
 
 [Hurdle negative binomial model](#def-hurdle-nb-reg) of the number of shared syringes in the past 30 days,
 in the needle-sharing study [@vittinghoff2e, Section 8.3.1].
-The first block gives exponentiated [coefficients](#def-linear-predictor) of the model for the positive [counts](@sds:def-count).
-The "Zero-Inflation" block gives [odds ratios](#def-OR) for a zero count.
+The first block gives exponentiated [coefficients](#def-linear-predictor) of the model for the positive [counts](@sds:def-count). <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
+The "Zero-Inflation" block gives [odds ratios](#def-OR) for a zero count. <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
 
 :::

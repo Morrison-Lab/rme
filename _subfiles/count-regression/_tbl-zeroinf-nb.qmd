@@ -17,7 +17,7 @@ zinf_nb |>
 
 Zero-inflated [negative binomial model](#def-nb-reg) of the number of shared syringes in the past 30 days,
 in the needle-sharing study [@vittinghoff2e, Section 8.3.1].
-The first block gives exponentiated [coefficients](#def-linear-predictor) of the [count](@sds:def-count) part.
-The "Zero-Inflation" block gives [odds ratios](#def-OR) for being a [structural zero](#def-structural-zero).
+The first block gives exponentiated [coefficients](#def-linear-predictor) of the [count](@sds:def-count) part. <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
+The "Zero-Inflation" block gives [odds ratios](#def-OR) for being a [structural zero](#def-structural-zero). <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
 
 :::
