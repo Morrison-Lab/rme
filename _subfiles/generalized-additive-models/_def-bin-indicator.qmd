@@ -1,0 +1,16 @@
+::::{#def-bin-indicator}
+#### Bin indicator
+<!-- wiktionary-link: no-entry: Bin indicator -->
+
+Take $K$ [cutpoints](#def-cutpoint) $c_1, c_2, \ldots, c_K$ in increasing order
+in the [support](@mds:def-support) of a [predictor](#def-predictors) $\Predvar$.
+They produce $K+1$ [bins](@sds:def-bin):
+$(-\infty, c_1]$, $(c_1, c_2]$, ..., $(c_K, \infty)$.
+Let $c_0 = -\infty$ and $c_{K+1} = \infty$.
+For each $k$ from 1 to $K+1$,
+the **bin indicator** of bin $k$ is the [indicator variable](@sds:def-indicator-variable)
+that equals 1 when $\Predvar$ is in that bin,
+and 0 otherwise [@james2021islr2e, pp. 292-293]:
+
+$$C_k(\Predvar) \eqdef \indicp{\Predvar \in (c_{k-1}, c_k]}$$ {#eq-def-bin-indicator}
+::::
