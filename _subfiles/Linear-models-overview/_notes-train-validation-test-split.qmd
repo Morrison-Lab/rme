@@ -1,0 +1,12 @@
+An [example with one random split](@sds:exm-train-validation-test-split) [predicts](@pds:def-prediction) fuel efficiency from vehicle weight,
+with the 32 cars of R's `mtcars` [data](@sds:def-data-set).
+It fits four models to the [training set](@sds:def-training-set):
+
+- The [linear fit](@sds:fig-linear-model-superimposed) falls at a constant [rate](@mds:def-rate)
+  and passes below the heaviest cars.
+- The [quadratic fit](@sds:fig-quadratic-model-superimposed) levels off for heavy cars.
+- The [cubic fit](@sds:fig-cubic-model-superimposed) turns slightly upward at the largest weights.
+- The [quartic fit](@sds:fig-quartic-model-superimposed) is similar to the cubic fit.
+
+The [validation set](@sds:def-validation-set) chooses among the four models.
+The [test set](@sds:def-test-set) then [estimates](@sds:def-estimate) the [prediction error](@sds:def-prediction-error) of the chosen model.

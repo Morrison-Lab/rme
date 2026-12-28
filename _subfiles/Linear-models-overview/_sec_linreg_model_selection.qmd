@@ -114,7 +114,7 @@ If data are limited,
 can replace a single validation split
 for more stable tuning.
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_exm-train-validation-test-split.qmd >}}
+{{< include _subfiles/Linear-models-overview/_notes-train-validation-test-split.qmd >}}
 
 ---
 
