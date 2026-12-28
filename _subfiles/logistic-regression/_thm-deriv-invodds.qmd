@@ -1,0 +1,44 @@
+:::{#thm-deriv-invodds}
+
+#### The derivative of probability by odds is the square of the probability of no event
+
+If an [event](@pds:def-event) has [odds](#def-odds) $\odds$ and [probability](@pds:def-probability) $\prob$, neither 0 nor 1,
+then the [derivative](@mds:def-derivative) $\dif{\prob}{\odds}$ of the probability $\prob$ with respect to the odds
+is the [square](@mds:def-square) $\sqf{1-\prob}$ of the probability $1-\prob$ of no event,
+which is also the [reciprocal](@mds:def-reciprocal) of the square of one plus the odds:
+
+$$
+\ba
+\dinvoddsf{\odds} &= \dif{\prob}{\odds}
+&& \text{(two notations for the derivative)}
+\\ &= \sqf{1-\prob}
+&& \text{(in terms of the probability)}
+\\ &= \frac{1}{\sqf{1+\odds}}
+&& \text{(in terms of the odds)}
+\ea
+$$ {#eq-d_prob-d_odds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Use the [inverse function rule](https://en.wikipedia.org/wiki/Inverse_function_rule), @thm-deriv-odds, and [one minus the inverse odds](#lem-one-minus-odds-inv):
+
+$$
+\ba
+\dif{\prob}{\odds} &= \invf{\dif{\odds}{\prob}}
+\\ &\quad \text{(inverse function rule)}
+\\ &= \invf{\frac{1}{\sqf{1-\prob}}}
+\\ &\quad \text{(derivative of odds function)}
+\\ &= \sqf{1-\prob}
+\\ &\quad \text{(reciprocal of a reciprocal)}
+\\ &= \sqf{\frac{1}{1+\odds}}
+\\ &\quad \text{(substitute } 1-\prob = \frac{1}{1+\odds} \text{)}
+\\ &= \frac{1}{\sqf{1+\odds}}
+\\ &\quad \text{(square of a reciprocal)}
+\ea
+$$ {#eq-prf-deriv-invodds}
+
+:::

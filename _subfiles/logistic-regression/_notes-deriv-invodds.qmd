@@ -1,0 +1,24 @@
+::: notes
+We can also [differentiate](@mds:def-derivative) the [inverse-odds function](#def-inv-odds) directly, using the [quotient rule](@mds:thm-quotient-rule):
+
+$$
+\ba
+\dif{\prob}{\odds} &= \dif{}{\odds}\paren{\frac{\odds}{1+\odds}}
+\\ &\quad \text{(probability as a function of odds)}
+\\ &= \frac{1}{1+\odds} \cd \dif{\odds}{\odds} - \frac{\odds}{\sqf{1+\odds}} \cd \dif{(1+\odds)}{\odds}
+\\ &\quad \text{(quotient rule)}
+\\ &= \frac{1}{1+\odds} \cd 1 - \frac{\odds}{\sqf{1+\odds}} \cd 1
+\\ &\quad \text{(differentiate each part)}
+\\ &= \frac{1}{1+\odds} - \frac{\odds}{\sqf{1+\odds}}
+\\ &\quad \text{(multiply)}
+\\ &= \frac{1+\odds}{\sqf{1+\odds}} - \frac{\odds}{\sqf{1+\odds}}
+\\ &\quad \text{(common denominator)}
+\\ &= \frac{1+\odds - \odds}{\sqf{1+\odds}}
+\\ &\quad \text{(subtract the fractions)}
+\\ &= \frac{1}{\sqf{1+\odds}}
+\\ &\quad \text{(cancel)}
+\\ &= \sqf{1-\prob}
+\\ &\quad \text{(one minus the probability)}
+\ea
+$$ {#eq-deriv-invodds-direct}
+:::

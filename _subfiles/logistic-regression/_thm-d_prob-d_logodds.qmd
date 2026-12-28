@@ -1,0 +1,43 @@
+:::{#thm-d_prob-d_logodds}
+
+#### Derivative of probability w.r.t. log-odds
+
+If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob$, neither 0 nor 1,
+then the [derivative](@mds:def-derivative) of that probability with respect to the [log-odds](#def-logodds) $\logodds$
+is the probability of the event times the probability of no event:
+
+$$\dif{\prob}{\logodds} = \prob(1-\prob)$$ {#eq-d_prob-d_logodds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Use the [chain rule](@mds:thm-chain-rule), @thm-d_odds-d_logodds, and @thm-deriv-invodds:
+
+$$
+\ba
+\dif{\prob}{\logodds} &= \green{\dif{\odds}{\logodds}} \cd \teal{\dif{\prob}{\odds}}
+&& \text{(chain rule)}
+\\ &= \green{\frac{\prob}{1-\prob}} \cd \teal{\sqf{1-\prob}}
+&& \text{(substitute both derivatives)}
+\\ &= \prob(1-\prob)
+&& \text{(cancel)}
+\ea
+$$ {#eq-prf-d_prob-d_logodds}
+
+Alternatively, use the [inverse function rule](https://en.wikipedia.org/wiki/Inverse_function_rule) and @thm-d_logodds-d_prob:
+
+$$
+\ba
+\dif{\prob}{\logodds} &= \invf{\dif{\logodds}{\prob}}
+&& \text{(inverse function rule)}
+\\ &= \invf{\frac{1}{\prob(1-\prob)}}
+&& \text{(derivative of log-odds by probability)}
+\\ &= \prob(1-\prob)
+&& \text{(reciprocal of a reciprocal)}
+\ea
+$$ {#eq-prf-d_prob-d_logodds-inverse}
+
+:::

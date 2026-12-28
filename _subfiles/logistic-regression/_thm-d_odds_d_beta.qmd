@@ -14,14 +14,14 @@ Applying the [vector chain rule](@vcods:thm-chain-vec) along with [the derivativ
 $$
 \ba
 \derivf{\odds}{\vb}
-&= \red{\derivf{\eta}{\vb}} \teal{\derivf{\odds}{\logodds}}
+&= \red{\derivf{\eta}{\vb}} \teal{\dif{\odds}{\logodds}}
 && \text{(vector chain rule, through } \logodds = \eta \text{)}
 \\
-&= \red{\vx} \teal{\derivf{\odds}{\logodds}}
+&= \red{\vx} \teal{\dif{\odds}{\logodds}}
 && \text{(gradient of log-odds w.r.t. coefficients: } \derivf{\eta}{\vb} = \vx \text{)}
 \\
 &= \red{\vx} \teal{\odds}
-&& \text{(derivative of odds w.r.t. log-odds: } \derivf{\odds}{\logodds} = \odds \text{)}
+&& \text{(derivative of odds w.r.t. log-odds: } \dif{\odds}{\logodds} = \odds \text{)}
 \ea
 $$ {#eq-d-odds-d-beta-proof}
 :::

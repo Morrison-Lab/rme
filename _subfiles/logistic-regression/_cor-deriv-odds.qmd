@@ -1,0 +1,30 @@
+:::{#cor-deriv-odds}
+
+#### Derivative of odds function in terms of odds
+
+By @thm-deriv-odds,
+the [derivative](@mds:def-derivative) of the [odds](#def-odds) $\odds$ with respect to the [probability](@pds:def-probability) $\prob$
+is the [square](@mds:def-square) of one plus the odds:
+
+$$\dif{\odds}{\prob} = \sqf{1+\odds}$$ {#eq-deriv-odds-odds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Use the [identity for one plus the odds](#cor-inverse-odds-nonevent):
+
+$$
+\ba
+\dif{\odds}{\prob} &= \frac{1}{\sqf{1-\prob}}
+&& \text{(derivative of odds function)}
+\\ &= \sqf{\frac{1}{1-\prob}}
+&& \text{(square of a reciprocal)}
+\\ &= \sqf{1+\odds}
+&& \text{(substitute } \frac{1}{1-\prob} = 1+\odds \text{)}
+\ea
+$$ {#eq-prf-deriv-odds-odds}
+
+:::

@@ -1,0 +1,50 @@
+:::{#cor-d_pi-d_eta-var}
+
+#### Derivative of probability w.r.t. linear predictor as a variance
+
+Suppose the [outcome](#def-outcome) $\Outvar$ is [Bernoulli](@pds:def-bernoulli)
+for people whose [covariate vector](#def-predictors) $\vX$ equals $\vx$.
+Let the [probability](@pds:def-probability) of $\Outvar = 1$ be $\prob = \condPr{\Outvar = 1}{\vX = \vx}$, neither 0 nor 1,
+and let the [linear predictor](#def-linear-predictor) $\eta$ equal the [log-odds](#def-logodds).
+Then by @thm-d_prob-d_logodds,
+the [derivative](@mds:def-derivative) $\dif{\prob}{\eta}$ of the probability $\prob$ with respect to the linear predictor
+is the [conditional variance](@pds:def-cond-variance) $\condVar{\Outvar}{\vX = \vx}$ of the outcome:
+
+$$\dif{\prob}{\eta} = \condVar{\Outvar}{\vX = \vx}$$ {#eq-d_pi-d_eta-var}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+First find the [conditional variance](@pds:def-cond-variance),
+using the [simplified expression for variance](@pds:thm-variance),
+the [expected square of a Bernoulli variable](@pds:exm-lotus),
+and the [mean of a Bernoulli variable](@pds:thm-bernoulli-mean):
+
+$$
+\ba
+\condVar{\Outvar}{\vX = \vx} &= \condE{\Outvar^2}{\vX = \vx} - \sqf{\condE{\Outvar}{\vX = \vx}}
+\\ &\quad \text{(simplified variance)}
+\\ &= \prob - \sqf{\condE{\Outvar}{\vX = \vx}}
+\\ &\quad \text{(expected square: } \condE{\Outvar^2}{\vX = \vx} = \prob \text{)}
+\\ &= \prob - \sqf{\prob}
+\\ &\quad \text{(Bernoulli mean: } \condE{\Outvar}{\vX = \vx} = \prob \text{)}
+\\ &= \prob(1-\prob)
+\\ &\quad \text{(factor out } \prob \text{)}
+\ea
+$$ {#eq-bernoulli-cond-var}
+
+The [derivative](@mds:def-derivative) has the same value:
+
+$$
+\ba
+\dif{\prob}{\eta} &= \prob(1-\prob)
+\\ &\quad \text{(derivative of probability w.r.t. log-odds)}
+\\ &= \condVar{\Outvar}{\vX = \vx}
+\\ &\quad \text{(conditional variance)}
+\ea
+$$ {#eq-prf-d_pi-d_eta-var}
+
+:::
