@@ -36,7 +36,7 @@ Now separate the $K$ intervals with a failure from the others:
 $$
 \ba
 \Lik
-&\approx \prod_\tau \Lik_\tau
+&\approx \prod_{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
 && \text{(product over intervals)}
 \\
 &= \sb{\prodto{i}{K} \Lik_{t_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}

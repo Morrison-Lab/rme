@@ -4,12 +4,14 @@
 Suppose that the conditions of @lem-censored-lik and @lem-surv-discretized hold,
 that every [follow-up](@mds:def-follow-up) time $\Outvar_j$ is a grid time,
 and that the width $\Delta t$ is small.
+Let $t_{\max}$ be the longest follow-up time.
 Leave out the factors that depend only on $\Delta t$.
 Then the [likelihood](@sds:def-lik) is approximately <!-- check-prose-symbols: allow: the display equation shows it -->
-the [product](@mds:def-product) of the [per-interval likelihood factors](#def-interval-lik-factor):
+the [product](@mds:def-product) of the [per-interval likelihood factors](#def-interval-lik-factor)
+over the grid times up to $t_{\max}$:
 
 $$
-\Lik \approx \prod_{\tau} \Lik_\tau
+\Lik \approx \prod_{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
 $$ {#eq-lik-by-interval}
 
 :::
@@ -66,19 +68,20 @@ Now match these factors to the [intervals](@mcs:def-interval).
 
 Each subject now has one factor in each interval
 whose risk set contains the subject.
+No risk set after $t_{\max}$ has any members.
 Reorder the factors to put those from the same interval together:
 
 $$
 \ba
 \Lik
-&\approx \prod_{\tau} \prod_{j \in \risksetf{\tau}}
+&\approx \prod_{\set{\tau:\ \tau \le t_{\max}}} \prod_{j \in \risksetf{\tau}}
 \begin{cases}
 q_j(\tau), & j \text{ fails in the interval}\\
 1 - q_j(\tau), & \text{otherwise}
 \end{cases}
 && \text{(regroup)}
 \\
-&= \prod_{\tau} \Lik_\tau
+&= \prod_{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
 && \text{(definition of } \Lik_\tau \text{)}
 \ea
 $$ {#eq-lik-by-interval-proof}
