@@ -2,72 +2,101 @@
 #### Score equations for simple linear regression
 (adapted from @dobson4e, Chapter 6)
 
-Using the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from @exr-prac-linreg-lik,
-derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for $\beta_0$ and $\beta_1$.
-Specifically, compute
-$\frac{\partial \llik}{\partial \beta_0} = 0$
-and
-$\frac{\partial \llik}{\partial \beta_1} = 0$,
-and show they are equivalent to the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
+Consider the [log-likelihood](@sds:def-loglik) from @exr-prac-linreg-lik.
+
+Show that the [score equations](@sds:def-score-equation)
+$\derivf{\llik}{\b_0} = 0$ and $\derivf{\llik}{\b_1} = 0$
+are equivalent to the [normal equations](@sds:def-normal-equations):
 
 $$
 \ba
-\sum_{i=1}^n y_i &= n\hat\beta_0 + \hat\beta_1 \sum_{i=1}^n x_i
+\sumin \outvar_i &= \nobs\eb_0 + \eb_1 \sumin \predvar_i
 \\
-\sum_{i=1}^n x_i y_i &= \hat\beta_0 \sum_{i=1}^n x_i + \hat\beta_1 \sum_{i=1}^n x_i^2
+\sumin \predvar_i \outvar_i &= \eb_0 \sumin \predvar_i + \eb_1 \sumin \predvar_i^2
 \ea
-$$
+$$ {#eq-prac-linreg-normal-equations}
 :::
 
 ::: {.solution}
 
-From @exr-prac-linreg-lik:
+@exr-prac-linreg-lik gives the [log-likelihood](@sds:def-loglik)
 
 $$
-\llik = -\frac{n}{2}\logf{2\pi\sigma^2}
-       - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2
-$$
+\llik = -\frac{\nobs}{2}\logf{2\pi\ss}
+       - \frac{1}{2\ss}\sumin (\outvar_i - \b_0 - \b_1 \predvar_i)^2
+$$ {#eq-prac-linreg-score-loglik}
 
-**Score with respect to $\beta_0$:**
-
-$$
-\ba
-\deriv{\beta_0}\llik
-&= -\frac{1}{2\sigma^2}\deriv{\beta_0}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2
-\\
-&= -\frac{1}{2\sigma^2}\sum_{i=1}^n 2(y_i - \beta_0 - \beta_1 x_i)(-1)
-\\
-&= \frac{1}{\sigma^2}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)
-\ea
-$$
-
-Setting equal to zero:
+**Score with respect to $\b_0$:**
 
 $$
 \ba
-0 &= \sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)
+\derivf{\llik}{\b_0}
+&= -\frac{1}{2\ss}\deriv{\b_0}\sumin (\outvar_i - \b_0 - \b_1 \predvar_i)^2
+&& \text{(first term is free of } \b_0 \text{)}
 \\
-\sum_{i=1}^n y_i &= n\beta_0 + \beta_1\sum_{i=1}^n x_i
+&= -\frac{1}{2\ss}\sumin 2(\outvar_i - \b_0 - \b_1 \predvar_i)(-1)
+&& \text{(chain rule)}
+\\
+&= \frac{1}{\ss}\sumin (\outvar_i - \b_0 - \b_1 \predvar_i)
+&& \text{(cancel the 2 and the signs)}
 \ea
-$$
+$$ {#eq-prac-linreg-score-intercept}
 
-**Score with respect to $\beta_1$:**
+Setting this score to zero gives the first [normal equation](@sds:def-normal-equations):
 
 $$
 \ba
-\deriv{\beta_1}\llik
-&= \frac{1}{\sigma^2}\sum_{i=1}^n x_i(y_i - \beta_0 - \beta_1 x_i)
+0 &= \frac{1}{\ss}\sumin (\outvar_i - \b_0 - \b_1 \predvar_i)
+&& \text{(score equation)}
+\\
+0 &= \sumin (\outvar_i - \b_0 - \b_1 \predvar_i)
+&& \text{(multiply by } \ss \text{)}
+\\
+0 &= \sumin \outvar_i - \nobs\b_0 - \b_1\sumin \predvar_i
+&& \text{(split the sum)}
+\\
+\sumin \outvar_i &= \nobs\b_0 + \b_1\sumin \predvar_i
+&& \text{(rearrange)}
 \ea
-$$
+$$ {#eq-prac-linreg-first-normal}
 
-Setting equal to zero:
+**Score with respect to $\b_1$:**
 
 $$
-\sum_{i=1}^n x_i y_i = \beta_0\sum_{i=1}^n x_i + \beta_1\sum_{i=1}^n x_i^2
-$$
+\ba
+\derivf{\llik}{\b_1}
+&= -\frac{1}{2\ss}\deriv{\b_1}\sumin (\outvar_i - \b_0 - \b_1 \predvar_i)^2
+&& \text{(first term is free of } \b_1 \text{)}
+\\
+&= -\frac{1}{2\ss}\sumin 2(\outvar_i - \b_0 - \b_1 \predvar_i)(-\predvar_i)
+&& \text{(chain rule)}
+\\
+&= \frac{1}{\ss}\sumin \predvar_i(\outvar_i - \b_0 - \b_1 \predvar_i)
+&& \text{(cancel the 2 and the signs)}
+\ea
+$$ {#eq-prac-linreg-score-slope}
 
-These score equations are the **normal equations**,
-whose solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols)/MLE [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator)
-$\hat\beta_0$ and $\hat\beta_1$.
+Setting this score to zero gives the second normal equation:
+
+$$
+\ba
+0 &= \frac{1}{\ss}\sumin \predvar_i(\outvar_i - \b_0 - \b_1 \predvar_i)
+&& \text{(score equation)}
+\\
+0 &= \sumin \predvar_i(\outvar_i - \b_0 - \b_1 \predvar_i)
+&& \text{(multiply by } \ss \text{)}
+\\
+0 &= \sumin \predvar_i \outvar_i - \b_0\sumin \predvar_i - \b_1\sumin \predvar_i^2
+&& \text{(distribute and split the sum)}
+\\
+\sumin \predvar_i \outvar_i &= \b_0\sumin \predvar_i + \b_1\sumin \predvar_i^2
+&& \text{(rearrange)}
+\ea
+$$ {#eq-prac-linreg-second-normal}
+
+Each step can be reversed,
+so the [score equations](@sds:def-score-equation) and the normal equations have the same solution.
+That solution gives the [OLS](@sds:def-ols) and [maximum likelihood estimators](@sds:def-mle)
+$\eb_0$ and $\eb_1$.
 
 :::

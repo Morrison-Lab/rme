@@ -15,9 +15,11 @@ confirming a maximum.
 $$
 \ba
 \hess(\prob; \outvar)
-&= \deriv{\prob}\sb{\frac{\outvar}{\prob} - \frac{\nobs-\outvar}{1-\prob}}
+&= \dif{}{\prob}\sb{\frac{\outvar}{\prob} - \frac{\nobs-\outvar}{1-\prob}}
+&& \text{(differentiate the score)}
 \\
 &= -\frac{\outvar}{\prob^2} - \frac{\nobs-\outvar}{(1-\prob)^2}
+&& \text{(power rule and chain rule)}
 \ea
 $$ {#eq-prac-binom-lik-hessian}
 
