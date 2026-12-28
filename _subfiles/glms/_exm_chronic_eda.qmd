@@ -1,7 +1,7 @@
 ::: {#exm-chronic-eda}
 #### Exploring the chronic medical conditions data
 
-@dobson4e [§2.2.1, Table 2.1] reports the number of chronic medical conditions
+Table 2.1 of @dobson4e [Section 2.2.1] reports the number of chronic medical conditions
 for 26 women living in a town
 and 23 women living in the country,
 all attending general practitioners.
@@ -26,7 +26,7 @@ Following the three questions of @dobson4e [§2.3.1]:
    so its scale of measurement is discrete and non-negative;
    the predictor $x$ is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([nominal](https://morrison-lab.github.io/sds/data.html#def-nominal-var)) [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable).
 
-2. @tbl-chronic-counts shows the frequency distribution of $Y$ within each group.
+2. @tbl-chronic-counts and @fig-chronic-counts show the frequency [distribution](@pds:def-distribution) of $\Outvar$ within each group.
    Both distributions are right-skewed,
    with most women reporting zero, one, or two conditions.
 
@@ -41,15 +41,48 @@ Following the three questions of @dobson4e [§2.3.1]:
 
 ```{r}
 #| code-fold: true
-table(
-  residence = chronic$residence,
-  conditions = chronic$conditions
-)
+chronic |>
+  dplyr::count(residence, conditions) |>
+  tidyr::pivot_wider(
+    names_from = conditions,
+    values_from = n,
+    values_fill = 0,
+    names_sort = TRUE
+  ) |>
+  knitr::kable()
 ```
 
 Frequency distribution of the number of chronic medical conditions,
-by residence
-[@dobson4e, §2.2.1, Table 2.1]
+by residence.
+The [data](@sds:def-data-set) are Table 2.1 of @dobson4e [Section 2.2.1].
+
+:::
+
+::: {#fig-chronic-counts}
+
+```{r}
+#| label: plot-chronic-counts
+#| code-fold: true
+#| fig-alt: >-
+#|   Two bar charts of the number of chronic conditions.
+#|   Among town women, one condition is the most common count.
+#|   Among country women, zero conditions is the most common count.
+#|   Both distributions are right-skewed.
+chronic |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = conditions) +
+  ggplot2::geom_bar() +
+  ggplot2::scale_y_continuous(breaks = seq(0, 10, by = 2)) +
+  ggplot2::facet_wrap(ggplot2::vars(residence)) +
+  ggplot2::labs(
+    x = "Number of chronic medical conditions",
+    y = "Number of women"
+  )
+```
+
+Numbers of women who reported each number of chronic medical conditions,
+by residence.
+The [data](@sds:def-data-set) are Table 2.1 of @dobson4e [Section 2.2.1].
 
 :::
 
