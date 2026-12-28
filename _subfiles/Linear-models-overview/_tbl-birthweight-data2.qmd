@@ -2,11 +2,12 @@
 
 ```{r}
 library(tidyverse)
+name_parts <- c("sex", ".value")
 bw <-
   birthweight |>
   pivot_longer(
     cols = everything(),
-    names_to = c("sex", ".value"),
+    names_to = name_parts,
     names_sep = "s "
   ) |>
   rename(age = `gestational age`) |>
