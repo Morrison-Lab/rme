@@ -1,5 +1,5 @@
 ::: proof
-For any [real number](@mcs:def-real-number) $\outvar$:
+For any [real number](@mcs:def-real-numbers) $\outvar$:
 
 $$
 \ba
