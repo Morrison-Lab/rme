@@ -269,6 +269,30 @@ entries:
       Online tutorials and homework that assume some epidemiology but no R.
     chapters: [intro-to-R]
 
+  - title: "An Introduction to R for Epidemiologists: Functions and Packages for Epidemiologists"
+    url: https://www.columbia.edu/~cjd11/charles_dimaggio/DIRE/resources/R/packages.pdf
+    by: Charles DiMaggio
+    topic: software
+    about: >-
+      Lecture slides (Spring 2015) that survey R functions and packages for epidemiologists,
+      with linear, logistic and Poisson regression examples.
+    chapters: [intro-to-R]
+
+  - title: Curriculum for Urban Injury Research and Epidemiology (CUIRE)
+    url: https://www.injuryepi.org/
+    topic: epidemiology
+    about: >-
+      A curriculum site for urban injury research and epidemiology.
+    chapters: []
+
+  - title: Introduction to R for Applied Epidemiology
+    url: https://courses.appliedepi.org/intror/
+    by: Applied Epi
+    topic: software
+    about: >-
+      An online introductory R course from Applied Epi, the group behind *The Epidemiologist R Handbook*.
+    chapters: [intro-to-R]
+
   - title: "Model to Meaning: How to Interpret Statistical Models in R and Python"
     url: https://marginaleffects.com/
     by: Vincent Arel-Bundock
