@@ -51,21 +51,25 @@ $$ {#eq-local-constant-fit}
 #|   The largest is at x = 0, and the two at x = -1 and x = 1 are crosses.
 #|   A diamond at x = 0 marks the fit, at 3.9.
 #|   A dashed horizontal line at 6.4 marks the mean of all five outcomes.
-local_example <- tibble::tibble(
-  x = c(-1, -0.5, 0, 0.5, 1),
-  y = c(10, 2, 3, 7, 10),
-  w = (1 - abs(x)^3)^3
-)
+local_example <- tibble::tribble(
+  ~x, ~y,
+  -1, 10,
+  -0.5, 2,
+  0, 3,
+  0.5, 7,
+  1, 10
+) |>
+  dplyr::mutate(w = (1 - abs(x)^3)^3)
 local_fit <- weighted.mean(local_example$y, local_example$w)
+local_mean <- mean(local_example$y)
+zero_weight <- dplyr::filter(local_example, w == 0)
 local_example |>
   dplyr::filter(w > 0) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = x, y = y) +
-  ggplot2::geom_hline(yintercept = mean(local_example$y), linetype = "dashed") +
+  ggplot2::geom_hline(yintercept = local_mean, linetype = "dashed") +
   ggplot2::geom_point(ggplot2::aes(size = w)) +
-  ggplot2::geom_point(
-    data = dplyr::filter(local_example, w == 0), shape = 4, size = 3
-  ) +
+  ggplot2::geom_point(data = zero_weight, shape = 4, size = 3) +
   ggplot2::annotate(
     "point", x = 0, y = local_fit, shape = 18, size = 5, color = "#D55E00"
   ) +

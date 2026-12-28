@@ -29,9 +29,14 @@ and their [mean](@sds:def-sample-mean) at each of the three [covariate patterns]
 #|   Six dots, two at each covariate value 0, 1, and 2.
 #|   A short horizontal bar halfway between each pair marks its mean.
 #|   The bars are at 2, 6, and 7, and a dashed straight line misses all three.
-saturated_example <- tibble::tibble(
-  x = rep(0:2, each = 2),
-  y = c(1, 3, 5, 7, 6, 8)
+saturated_example <- tibble::tribble(
+  ~x, ~y,
+  0, 1,
+  0, 3,
+  1, 5,
+  1, 7,
+  2, 6,
+  2, 8
 )
 saturated_example |>
   ggplot2::ggplot() +
