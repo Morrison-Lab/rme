@@ -33,7 +33,7 @@ so this model includes an [interaction](#def-interaction) between $\predvar$ and
 Its [interaction term](#def-interaction-term) is $4\predvar z$,
 and its [interaction coefficient](#def-interaction-coefficient) is 4.
 @fig-interaction-one-unit shows the two lines.
-They get farther apart as $\predvar$ grows.
+The gap between the lines grows with $\predvar$.
 
 ::: {#fig-interaction-one-unit}
 
