@@ -20,7 +20,7 @@ not its [conditional distribution](@pds:def-cond-distribution) $\condp{z}{\trtva
 
 ::: {.proof}
 
-Suppose that $Z$ is a [continuous random variable](@pds:def-crv).
+Suppose that $Z$ is a [continuous random variable](@pds:def-continuous-rv).
 (For a [discrete](@pds:def-discrete-rv) $Z$, a [sum](@mds:def-summation) replaces each [integral](@mds:def-riemann-integral).)
 
 $$

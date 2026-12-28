@@ -8,7 +8,7 @@
 Suppose that a [proportional hazards model](#def-ph-model) with [coefficient](@lads:def-linear-combination) [vector](@lads:def-column-vector) $\vb$ holds,
 and that $K$ subjects have the [event](@pds:def-event), all at different times.
 The **partial likelihood**, also called the **Cox partial likelihood**,
-is the [product](@mds:def-product) of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\Lik^*_i(\vb)$ of the $K$ times
+is the product of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\Lik^*_i(\vb)$ of the $K$ times
 [@klein2003survival, p. 253]:
 
 $$

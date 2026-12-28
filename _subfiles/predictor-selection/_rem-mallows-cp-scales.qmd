@@ -6,7 +6,7 @@ Many books and programs report
 $$C_p^* \eqdef \frac{\text{RSS}}{\est{\sigma}^2} - n + 2(p + 1)$$ {#eq-mallows-cp-star}
 
 for a model with an [intercept](@mds:def-intercept) and $p$ [predictors](#def-predictors),
-where RSS is its [residual sum of squares](@sds:def-rss) and $\est{\sigma}^2$ is the [residual variance](@lds:def-residual-variance) of the largest model under consideration [@mallows1973some].
+where RSS is its [residual sum of squares](@sds:def-rss) and $\est{\sigma}^2$ is the [residual variance](@sds:def-irreducible-error) of the largest model under consideration [@mallows1973some].
 The two versions are related by $C_p^* = n C_p / \est{\sigma}^2 - n + 2$.
 Since $n$ and $\est{\sigma}^2$ are the same for every candidate model,
 both versions put the models in the same order.

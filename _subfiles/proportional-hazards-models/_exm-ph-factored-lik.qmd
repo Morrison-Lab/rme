@@ -9,7 +9,7 @@ The [interval](@mcs:def-interval) that starts at year 4 contributes two factors 
 - The kept factor is $\Lik^*_i(\vb) = 1/3$ (from @exm-ph-which-subject).
 - The dropped factor is about 0.30 (from @exm-ph-whether-failure).
 
-Their [product](@mds:def-product) is about 0.10,
+Their product is about 0.10,
 the [interval failure probability](#def-interval-fail-prob) of subject 2.
 Now double the [baseline hazard](#def-base-hazard), from 0.1 to 0.2 per year.
 The approximation of the dropped factor doubles to 0.60,

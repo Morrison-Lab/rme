@@ -1,4 +1,4 @@
-The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](@mds:def-product)
+The [Kaplan-Meier estimator](#def-KM-estimator) is a product
 because the [survival function](#def-surv-fn) of a [discrete](@pds:def-discrete-rv) event time is a product too <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 [@klein2003survival, pp. 101-102].
 

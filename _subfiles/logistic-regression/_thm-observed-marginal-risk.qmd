@@ -15,7 +15,7 @@ $$ {#eq-observed-marginal-risk-expectation}
 
 ::: {.proof}
 
-Suppose that $Z$ is a [continuous random variable](@pds:def-crv).
+Suppose that $Z$ is a [continuous random variable](@pds:def-continuous-rv).
 (For a [discrete](@pds:def-discrete-rv) $Z$, a [sum](@mds:def-summation) replaces each [integral](@mds:def-riemann-integral).)
 
 $$

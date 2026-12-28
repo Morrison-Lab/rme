@@ -3,7 +3,7 @@
 | Quantity | Value for $t \ge 0$ | Where it comes from |
 |:--|:--|:--|
 | [Density](@pds:def-pdf) | $\pdf(t) = \rate \ef{-\rate t}$ | [definition](@pds:def-exponential) |
-| [Log](@mds:def-natural-log) density | $\logf{\pdf(t)} = \logf{\rate} - \rate t$ | [logarithm](@mds:def-natural-log) of a [product](@mds:def-product) |
+| [Log](@mds:def-natural-log) density | $\logf{\pdf(t)} = \logf{\rate} - \rate t$ | [logarithm](@mds:def-natural-log) of a product |
 | [Survival](#def-surv-fn) | $\surv(t) = \ef{-\rate t}$ | [integral of the density](#thm-exp-surv) |
 | [CDF](@pds:def-cdf) | $\cdf(t) = 1 - \ef{-\rate t}$ | one minus survival |
 | [Cumulative hazard](#def-cuhaz) | $\cuhaz(t) = \rate t$ | @thm-exp-cuhaz |

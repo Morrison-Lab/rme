@@ -7,7 +7,7 @@ and let $D_j \eqdef \indicp{T_j \le C_j}$ be the [indicator](@sds:def-indicator-
 Suppose that [censoring is non-informative](#def-noninformative-censoring),
 given the [covariate vectors](@sds:def-slr-covariate-vector) $\vx_j$.
 Leave out the factors that depend only on the times $C_j$.
-Then the [likelihood](@sds:def-lik) is a [product](@mds:def-product) <!-- check-prose-symbols: allow: the display equation shows it -->
+Then the [likelihood](@sds:def-lik) is a product <!-- check-prose-symbols: allow: the display equation shows it -->
 with one value of the [survival function](#def-surv-fn) for each subject
 and one value of the [conditional hazard](#def-cond-hazard) for each observed failure
 [@klein2003survival, p. 77]:
@@ -45,7 +45,7 @@ $$ {#eq-obs-lik-contribution}
 
 The second step uses the [relationship between hazard, density, and survival](#thm-hazard-dens-surv).
 The subjects are [independent](@pds:def-indpt),
-so the [likelihood](@sds:def-lik) is the [product](@mds:def-product) of these factors:
+so the [likelihood](@sds:def-lik) is the product of these factors:
 
 $$
 \Lik = \prodto{j}{\nobs} \Lik_j

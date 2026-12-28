@@ -13,7 +13,7 @@ For each time $t_i$:
 
 The **Kaplan-Meier estimator** of the [survival function](#def-surv-fn),
 also called the **product-limit estimator**,
-is the [product](@mds:def-product) of the fractions $\est{\cs}_i$ over the event times up to $t$
+is the product of the fractions $\est{\cs}_i$ over the event times up to $t$
 [@klein2003survival, p. 92; @wikipedia_kaplan_meier]:
 
 $$

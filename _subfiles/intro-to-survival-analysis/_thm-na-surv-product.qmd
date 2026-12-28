@@ -1,7 +1,7 @@
 :::{#thm-na-surv-product}
 #### The Nelson-Aalen survival estimate is a product over the event times
 
-The [Nelson-Aalen estimator of the survival function](#def-na-surv-est) $\esnaaf{t}$ is the [product](@mds:def-product) of one factor for each [event](@pds:def-event) time up to $t$:
+The [Nelson-Aalen estimator of the survival function](#def-na-surv-est) $\esnaaf{t}$ is the product of one factor for each [event](@pds:def-event) time up to $t$:
 
 $$
 \esnaaf{t} = \prod_{t_i \le t}\expf{-\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts events here -->

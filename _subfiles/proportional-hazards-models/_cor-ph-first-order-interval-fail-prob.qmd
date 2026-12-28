@@ -3,7 +3,7 @@
 
 Under the [proportional hazards model](#def-ph-model),
 the [first-order interval failure probability](#def-first-order-interval-fail-prob)
-is the [product](@mds:def-product) of a factor that every subject shares
+is the product of a factor that every subject shares
 and the subject's own [hazard ratio versus baseline](#def-hr-vs-baseline):
 
 $$
