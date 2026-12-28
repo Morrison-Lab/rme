@@ -1,0 +1,21 @@
+:::{#def-schoenfeld-residual}
+#### Schoenfeld residual
+
+<!-- wiktionary-link: no-entry: Schoenfeld -->
+
+Let $t_i$ be the time when subject $i$ has the [event](@pds:def-event),
+and let $\predvar_{jk}$ be the value of [predictor](#def-predictors) $k$ for subject $j$.
+The **Schoenfeld residual** of subject $i$ for predictor $k$
+is the subject's own value, $\predvar_{ik}$,
+minus the [weighted average](@lads:def-weighted-average) of the predictor over the [risk set](#def-risk-set) $\risksetf{t_i}$.
+The weights are the [estimated risk scores](#def-estimated-risk-score)
+[@grambsch1994proportional; @klein2003survival, p. 385]:
+
+$$
+r^S_{ik} \eqdef
+\predvar_{ik}
+- \frac{\sumover{j \in \risksetf{t_i}} \predvar_{jk}\,\ehazfactorf{\vx_j}}{\sumover{j \in \risksetf{t_i}} \ehazfactorf{\vx_j}}
+$$ {#eq-schoenfeld-residual}
+
+A [censored](#def-right-censor) subject has no Schoenfeld residual.
+:::
