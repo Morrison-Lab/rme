@@ -1,26 +1,44 @@
 :::{#exm-wcgs-age-slope}
+#### The fitted age coefficient matches the change in predicted log-odds from age 50 to 51
 
-#### The fitted WCGS age coefficient for type B participants
+<!-- no-figure: two pairs of matching numbers; a table shows them -->
+@tbl-wcgs-age-slope takes the age [coefficient](#def-linear-predictor) of the [fitted](@sds:def-fitted-model) WCGS model (`chd_glm_contrasts`)
+and compares it with the model's [predictions](#def-predicted-value) for people of ages 50 and 51 with type B personalities.
 
-The code below compares the age coefficient of the fitted model (`chd_glm_contrasts`) with the change in predicted log-odds between ages 50 and 51 for type B participants,
-and compares $\expf{\hat\beta_A}$ with the corresponding ratio of predicted odds:
+::: {#tbl-wcgs-age-slope}
 
 ```{r}
 #| label: exm-wcgs-age-slope-calc
 #| code-fold: show
-ex_new <- data.frame(
-  dibpat = factor("Type B", levels = levels(wcgs$dibpat)),
-  age = c(50, 51)
+ages_compared <- c(50, 51)
+age_points <- data.frame(dibpat = "Type B", age = ages_compared)
+age_logodds <- predict(chd_glm_contrasts, newdata = age_points)
+age_risk <- predict(
+  chd_glm_contrasts,
+  newdata = age_points,
+  type = "response"
 )
-ex_eta <- predict(chd_glm_contrasts, newdata = ex_new, type = "link")
-ex_prob <- predict(chd_glm_contrasts, newdata = ex_new, type = "response")
-ex_odds <- ex_prob / (1 - ex_prob)
-ex_bA <- unname(coef(chd_glm_contrasts)["age"])
+age_odds <- age_risk / (1 - age_risk)
+age_logodds_diff <- age_logodds[[2]] - age_logodds[[1]]
+age_odds_ratio <- age_odds[[2]] / age_odds[[1]]
+age_est <- coef(chd_glm_contrasts)[["age"]]
+exp_age_est <- exp(age_est)
+
+tibble::tribble(
+  ~Scale, ~`From the coefficient`, ~`From the predictions`,
+  "Difference in log-odds", age_est, age_logodds_diff,
+  "Odds ratio", exp_age_est, age_odds_ratio
+) |>
+  dplyr::mutate(dplyr::across(-Scale, \(value) signif(value, 4))) |>
+  knitr::kable()
 ```
 
-The age coefficient is `r round(ex_bA, 4)`
-and the difference in predicted log-odds is `r round(unname(diff(ex_eta)), 4)`.
-Also, $\expf{\hat\beta_A}$ is `r round(exp(ex_bA), 4)`
-and the ratio of predicted odds is `r round(unname(ex_odds[2] / ex_odds[1]), 4)`.
+The age [coefficient](#def-linear-predictor) of the [fitted](@sds:def-fitted-model) WCGS model,
+and the [difference in log-odds](#def-difflogodds) and [odds ratio](#def-OR) of CHD
+between ages 51 and 50 with a type B personality.
+
+:::
+
+The [coefficient](#def-linear-predictor) and the [predictions](#def-predicted-value) give the same numbers.
 
 :::

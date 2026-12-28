@@ -1,0 +1,20 @@
+:::{#cor-wcgs-age-or}
+#### The exponential of the age coefficient is the odds ratio per year of age for type B personalities
+
+In the [model](#def-logistic-regression) of @eq-wcgs-model-1,
+with the [odds ratio](#def-OR) $\ror(\Delta a = 1 \given P = p)$ of @eq-wcgs-or-age,
+the [exponential](@mds:def-exponential-function) of the age [coefficient](#def-linear-predictor) $\b_A$
+is this odds ratio for a one-year [difference](@mds:def-difference) in age,
+among people with type B personalities ($P = 0$):
+
+$$
+\expf{\b_A} = \ror(\Delta a = 1 \given P = 0)
+$$ {#eq-wcgs-age-or}
+
+:::
+
+::: proof
+@thm-wcgs-age-slope gives $\b_A$ as a [difference in log-odds](#def-difflogodds).
+The [odds ratio](#def-OR) is the [exponential](@mds:def-exponential-function) of this difference in log-odds.
+@eq-wcgs-exp-betaA, in the solution to @exr-logistic-coef-interp, derives this equation.
+:::

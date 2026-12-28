@@ -1,32 +1,56 @@
 :::{#exm-wcgs-interaction}
+#### The fitted interaction coefficient matches a difference between two changes in log-odds
 
-#### The fitted WCGS interaction coefficient
+<!-- no-figure: two pairs of matching numbers; a table shows them -->
+@tbl-wcgs-interaction takes the [interaction coefficient](#def-interaction-coefficient) of the [fitted](@sds:def-fitted-model) WCGS model (`chd_glm_contrasts`)
+and compares it with the model's [predictions](#def-predicted-value) for people of ages 50 and 51 with each personality type.
 
-The code below compares the interaction coefficient of the fitted model (`chd_glm_contrasts`) with the difference between the type A and type B changes in predicted log-odds from age 50 to age 51,
-and compares $\expf{\hat\beta_{PA}}$ with the ratio of the two odds ratios:
+::: {#tbl-wcgs-interaction}
 
 ```{r}
 #| label: exm-wcgs-interaction-calc
 #| code-fold: show
-ex_levels <- levels(wcgs$dibpat)
-ex_new <- data.frame(
-  dibpat = factor(c("Type B", "Type B", "Type A", "Type A"), levels = ex_levels),
-  age = c(50, 51, 50, 51)
+intxn_points <- tibble::tribble(
+  ~dibpat, ~age,
+  "Type B", 50,
+  "Type B", 51,
+  "Type A", 50,
+  "Type A", 51
 )
-ex_eta <- predict(chd_glm_contrasts, newdata = ex_new, type = "link")
-ex_prob <- predict(chd_glm_contrasts, newdata = ex_new, type = "response")
-ex_odds <- ex_prob / (1 - ex_prob)
-ex_or_B <- ex_odds[2] / ex_odds[1]
-ex_or_A <- ex_odds[4] / ex_odds[3]
-ex_slope_diff <- (ex_eta[4] - ex_eta[3]) - (ex_eta[2] - ex_eta[1])
-ex_bPA <- unname(coef(chd_glm_contrasts)["dibpatType A:age"])
+intxn_logodds <- predict(chd_glm_contrasts, newdata = intxn_points)
+intxn_risk <- predict(
+  chd_glm_contrasts,
+  newdata = intxn_points,
+  type = "response"
+)
+intxn_odds <- intxn_risk / (1 - intxn_risk)
+change_type_b <- intxn_logodds[[2]] - intxn_logodds[[1]]
+change_type_a <- intxn_logodds[[4]] - intxn_logodds[[3]]
+change_diff <- change_type_a - change_type_b
+or_type_b <- intxn_odds[[2]] / intxn_odds[[1]]
+or_type_a <- intxn_odds[[4]] / intxn_odds[[3]]
+or_ratio <- or_type_a / or_type_b
+intxn_est <- coef(chd_glm_contrasts)[["dibpatType A:age"]]
+exp_intxn_est <- exp(intxn_est)
+
+tibble::tribble(
+  ~Scale, ~`From the coefficient`, ~`From the predictions`,
+  "Difference between changes in log-odds", intxn_est, change_diff,
+  "Ratio of odds ratios", exp_intxn_est, or_ratio
+) |>
+  dplyr::mutate(dplyr::across(-Scale, \(value) signif(value, 4))) |>
+  knitr::kable()
 ```
 
-The interaction coefficient is `r round(ex_bPA, 4)`
-and the difference in the changes in predicted log-odds is `r round(unname(ex_slope_diff), 4)`.
-Also, $\expf{\hat\beta_{PA}}$ is `r round(exp(ex_bPA), 4)`
-and the ratio of the odds ratio for type A (`r round(unname(ex_or_A), 4)`)
-to the odds ratio for type B (`r round(unname(ex_or_B), 4)`)
-is `r round(unname(ex_or_A / ex_or_B), 4)`.
+The [interaction coefficient](#def-interaction-coefficient) of the [fitted](@sds:def-fitted-model) WCGS model,
+and the matching comparisons of [log-odds](#def-logodds) and of [odds ratios](#def-OR) of CHD per year of age,
+type A minus type B or type A over type B.
+
+:::
+
+The [coefficient](#def-linear-predictor) and the [predictions](#def-predicted-value) give the same numbers.
+The [odds ratio](#def-OR) per year of age is `r round(or_type_a, 4)` for type A personalities
+and `r round(or_type_b, 4)` for type B personalities.
+The first of these divided by the second is the [ratio](@mds:def-ratio) of odds ratios in @tbl-wcgs-interaction.
 
 :::
