@@ -1,0 +1,94 @@
+:::::{#exm-surv-product}
+#### Survival past week 3 for the placebo patients
+
+Again choose one of the 21 placebo patients in @tbl-surv-placebo-no-cens [at random](@pds:def-random-choice),
+and let $T$ be the patient's relapse week.
+The first three possible values of $T$ are weeks 1, 2, and 3.
+@tbl-surv-product [counts](@sds:def-count) the patients at each of them.
+
+::::{#tbl-surv-product}
+
+```{r}
+#| label: surv-product-placebo
+#| code-fold: true
+placebo_first <- placebo_surv |>
+  slice_head(n = 3) |>
+  select(week = t, n_past = `n with time > t`) |>
+  mutate(
+    n_reach = dplyr::lag(n_past, default = 21),
+    factor = n_past / n_reach,
+    surv = cumprod(factor)
+  ) |>
+  relocate(n_reach, .before = n_past)
+same_value <- all.equal(placebo_first$surv, placebo_first$n_past / 21)
+stopifnot(same_value)
+table_names <- c("Week", "Reached it", "Survived past it", "Factor", "Product")
+placebo_first |>
+  knitr::kable(
+    digits = 3,
+    align = "c",
+    col.names = table_names
+  )
+```
+
+Placebo patients who reached each week and who survived past it.
+The factor divides the second number by the first,
+and the last entry multiplies the factors so far.
+
+::::
+
+Each factor in @tbl-surv-product is a [conditional survival probability](#def-kappa).
+@thm-surv-product multiplies these three factors:
+
+$$
+\ba
+\survf{3}
+&= \cs_1 \cd \cs_2 \cd \cs_3
+&& \text{(product of conditional survival probabilities)}
+\\
+&= \frac{`r placebo_first$n_past[1]`}{`r placebo_first$n_reach[1]`} \cd
+\frac{`r placebo_first$n_past[2]`}{`r placebo_first$n_reach[2]`} \cd
+\frac{`r placebo_first$n_past[3]`}{`r placebo_first$n_reach[3]`}
+&& \text{(count the patients)}
+\\
+&= \frac{`r placebo_first$n_past[3]`}{`r placebo_first$n_reach[1]`}
+&& \text{(cancel)}
+\ea
+$$ {#eq-surv-product-placebo}
+
+This number is the share of the 21 patients who relapsed after week 3.
+@fig-surv-product shows the three factors as steps down the [survival function](#def-surv-fn).
+
+::::{#fig-surv-product}
+
+```{r}
+#| label: surv-product-plot
+#| code-fold: true
+#| fig-alt: "A step function that starts at 1 and drops at weeks 1, 2, and 3, to 19/21, 17/21, and 16/21. A label at each drop gives the factor: 19/21, 17/19, and 16/17."
+library(ggplot2)
+placebo_steps <- placebo_first |>
+  add_row(week = 0, surv = 1, .before = 1) |>
+  add_row(week = 4) |>
+  tidyr::fill(surv)
+placebo_labels <- placebo_first |>
+  mutate(label = paste0("\u00d7 ", n_past, "/", n_reach))
+ggplot(placebo_steps) +
+  aes(x = week, y = surv) +
+  geom_step() +
+  geom_point(data = placebo_first) +
+  geom_text(
+    data = placebo_labels,
+    aes(label = label),
+    hjust = -0.2,
+    vjust = -0.8
+  ) +
+  ylim(0, 1) +
+  labs(x = "Time in remission (weeks)", y = "Probability of remission")
+```
+
+[Survival function](#def-surv-fn) of the chosen placebo patient, for the first weeks of the 6-MP study.
+The text at each drop is the factor that multiplies the previous value.
+
+::::
+
+:::::

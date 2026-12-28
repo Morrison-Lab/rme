@@ -1,0 +1,11 @@
+:::{#rem-km-constant}
+#### The Kaplan-Meier curve is constant between event times
+
+Between two consecutive event times, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+the [product](@mds:def-product) in @eq-km-from-product gains no new factor,
+so the [Kaplan-Meier estimate](#def-KM-estimator) stays constant.
+At a time when people are [censored](#def-right-censor) and nobody has the event, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+the factor would be 1.
+Censoring affects the later factors,
+because it reduces the [number at risk](#def-number-at-risk).
+:::
