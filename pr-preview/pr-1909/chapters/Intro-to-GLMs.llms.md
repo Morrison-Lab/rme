@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:24:20 (UTC)
+Last modified: 2026-12-27: 23:38:43 (UTC)
 
 # 1 Introduction
 
@@ -294,7 +294,7 @@ The two lists use different levels of granularity to describe the same landscape
 
 Applications 6 and 7 are related but distinct: Application 6 asks whether a derived regression relationship (e.g., a coefficient or the overall model) differs across pre-defined groups, typically by comparing models fit separately for each group. Application 7 asks whether two predictors interact within a single model — that is, whether the effect of one predictor on the outcome depends on the value of another predictor. In that sense, Application 6 can be viewed as a special case of Application 7 where the grouping variable is the effect modifier.
 
-The key conceptual distinction made by Vittinghoff et al. [\[3\]](#ref-vittinghoff2e) — but not explicitly highlighted by Kleinbaum et al. [\[4\]](#ref-kleinbaum2014applied) — is between **prediction** (forecasting future outcomes) and **[causal inference](../chapters/causal-inference.llms.md)** (estimating the effect of a specific predictor). This distinction has important implications for model building strategy: prediction models can include any variables that improve predictive accuracy, while causal inference requires careful consideration of [confounding](../chapters/causal-inference.llms.md#def-confounding-obs), [mediation](../chapters/causal-inference.llms.md#def-mediator), and the causal structure of the data.
+The key conceptual distinction made by Vittinghoff et al. [\[3\]](#ref-vittinghoff2e) — but not explicitly highlighted by Kleinbaum et al. [\[4\]](#ref-kleinbaum2014applied) — is between **prediction** (forecasting future outcomes) and **[causal inference](../chapters/causal-inference.llms.md)** (estimating the effect of a specific predictor). This distinction has important implications for model building strategy: prediction models can include any variables that improve predictive accuracy, while causal inference requires careful consideration of [confounding](../chapters/causal-inference.llms.md#def-confounding-obs), [mediation](../chapters/causal-inference.llms.md#def-mediator), and the causal structure of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 ### 6.1.2 Prediction, Inference, and Causal Inference
 
@@ -716,7 +716,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > *Solution 2*. Generalized linear models have three components:
 >
-> 1.  The **[outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)** family, [conditional on](https://morrison-lab.github.io/pds/random-variables.html#def-cond-distribution) the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors): $\mathbb{p}(y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, with mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$
+> 1.  The **[outcome distribution](#def-outcome-distribution)** family, [conditional on](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) the [covariates](#def-predictors): $\mathbb{p}(y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, with mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$
 >
 > 2.  The **link function**: $g(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 >
@@ -724,7 +724,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > ------------------------------------------------------------------------
 >
-> 1.  The **outcome distribution** family (a.k.a. the **[random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)** of the model), [conditional on](https://morrison-lab.github.io/pds/random-variables.html#def-cond-distribution) the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> 1.  The **outcome distribution** family (a.k.a. the **[random component](#def-outcome-distribution)** of the model), [conditional on](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) the [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > - Gaussian (normal)
 > - [Binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)
@@ -741,7 +741,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > ------------------------------------------------------------------------
 >
-> 3.  The **link function** relating the outcome distribution to the linear component, typically through the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation-function) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
+> 3.  The **link function** relating the outcome distribution to the linear component, typically through the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation-function) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
 >
 > - identity: $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 > - [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn): ${\operatorname{log}\mathopen{}\left\{\frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
@@ -1486,7 +1486,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > >   theme_bw()
 > > ```
 > >
-> > [![](Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png "Figure 13: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
+> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-5-1.png "Figure 13: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
 > >
 > > Figure 13: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
 
@@ -1832,7 +1832,7 @@ stopifnot(
 >
 > **Exercise 6 (Identifying GLM components)** (adapted from Dobson and Barnett [\[14\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[13\]](#ref-dunn2018generalized), Chapter 5)
 >
-> A [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) has three components: the [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution), the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g$, and the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+> A [GLM](#def-glm) has three components: the [outcome distribution](#def-outcome-distribution), the [link function](#def-link-function) $g$, and the [linear predictor](#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 >
 > Consider modeling the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) (disease/no disease) as a function of continuous predictors, using the logit link.
 >
@@ -1842,9 +1842,9 @@ stopifnot(
 >
 > *Solution*. Logistic regression:
 >
-> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}(\pi_i)$
-> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: logit link, ${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\pi/(1-\pi)\right\}\mathclose{}}$
-> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> 1.  **[Outcome distribution](#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}(\pi_i)$
+> 2.  **[Link function](#def-link-function)**: logit link, ${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\pi/(1-\pi)\right\}\mathclose{}}$
+> 3.  **[Linear predictor](#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
 >
 > The mean function (inverse link) is: $\pi_i = \operatorname{expit}(\eta_i) = \frac{\text{e}^{\eta_i}}{1 + \text{e}^{\eta_i}}$.
 
@@ -1852,31 +1852,31 @@ stopifnot(
 >
 > **Exercise 7 (Identifying GLM components for count data)** Consider modeling [count data](https://morrison-lab.github.io/sds/data.html#def-count) ([number of events](https://morrison-lab.github.io/sds/data.html#def-count) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years)) as a function of continuous predictors, using the log link.
 >
-> Identify the three components of the [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), as in [Exercise 6](#exr-prac-glm-components).
+> Identify the three components of the [GLM](#def-glm), as in [Exercise 6](#exr-prac-glm-components).
 
 > **NOTE:**
 >
 > *Solution*. [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) (log-linear) regression:
 >
-> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$
-> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
-> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> 1.  **[Outcome distribution](#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)$
+> 2.  **[Link function](#def-link-function)**: [log link](#def-link-function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
+> 3.  **[Linear predictor](#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
 >
-> The [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) is the [inverse link](../chapters/Intro-to-GLMs.llms.md#def-inverse-link) applied to the linear predictor: $\mu_i = \text{e}^{\eta_i}$.
+> The [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) is the [inverse link](#def-inverse-link) applied to the linear predictor: $\mu_i = \text{e}^{\eta_i}$.
 
 > **NOTE:**
 >
-> **Exercise 8 (Identifying GLM components for a positive outcome)** Consider modeling a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), strictly positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) using a gamma distribution and [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function).
+> **Exercise 8 (Identifying GLM components for a positive outcome)** Consider modeling a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), strictly positive [outcome](#def-outcome) using a gamma distribution and [log link](#def-link-function).
 >
-> Identify the three components of the [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), as in [Exercise 6](#exr-prac-glm-components).
+> Identify the three components of the [GLM](#def-glm), as in [Exercise 6](#exr-prac-glm-components).
 
 > **NOTE:**
 >
 > *Solution*. Gamma regression with log link:
 >
-> 1.  **[Outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Gamma}(\text{mean} = \mu_i)$
-> 2.  **[Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function)**: [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
-> 3.  **[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
+> 1.  **[Outcome distribution](#def-outcome-distribution)**: $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \ \sim_{\perp\!\!\!\perp}\ \text{Gamma}(\text{mean} = \mu_i)$
+> 2.  **[Link function](#def-link-function)**: [log link](#def-link-function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$
+> 3.  **[Linear predictor](#def-linear-predictor)**: $\eta_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_p x_{ip}$
 >
 > The [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) is: $\mu_i = \text{e}^{\eta_i}$.
 

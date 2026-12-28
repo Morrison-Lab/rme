@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-27: 18:24:20 (UTC)
+Last modified: 2026-12-27: 23:38:43 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -553,7 +553,7 @@ The appropriate strategy for predictor selection depends on the inferential goal
 
 ### 2.2.1 Goal 1: Prediction
 
-The primary aim is to minimize [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error) for new observations. The predictors’ individual causal interpretations are secondary.
+The primary aim is to minimize [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) for new observations. The predictors’ individual causal interpretations are secondary.
 
 > **NOTE:**
 >
@@ -678,7 +678,7 @@ In this example, the overfit model usually has lower training [sample root mean 
 
 ## 3.3 Measures of prediction error
 
-To select a model that minimizes [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error), we need a measure of PE that does not simply increase with the number of predictors.
+To select a model that minimizes [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error), we need a measure of PE that does not simply increase with the number of predictors.
 
 For **[continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-continuous-var)**:
 

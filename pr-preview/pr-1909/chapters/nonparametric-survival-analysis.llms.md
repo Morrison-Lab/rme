@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 18:24:20 (UTC)
+Last modified: 2026-12-27: 23:38:43 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -445,10 +445,14 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 >       time,
 >       \(current_time) sum(risk_cartoon$exit_time >= current_time)
 >     ),
->     label = paste0("At risk at ", time, ": ", at_risk)
+>     label = paste(at_risk, "at risk")
 >   )
 >
+> # leave room at both sides for the labels at times 0 and 8
+> wide_margins <- ggplot2::expansion(mult = 0.08)
+>
 > ggplot2::ggplot(risk_cartoon) +
+>   ggplot2::scale_x_continuous(expand = wide_margins) +
 >   ggplot2::aes(y = person_id) +
 >   ggplot2::geom_segment(
 >     ggplot2::aes(
@@ -506,7 +510,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 >   )
 > ```
 >
-> [![](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-3-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-3-1.png "Figure 2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in Figure 2 show the number at risk at each marked time.")
+> [![Eight horizontal lines, one per person, start at time 0 and end at times from 2 to 8. Four end in a circle for an event, and four end in a square for a censoring time. Labels along the top give the number at risk: 8 at times 0 and 2, 6 at time 4, 4 at time 6, and 1 at time 8.](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-3-1.png)](nonparametric-survival-analysis_files/figure-html/unnamed-chunk-3-1.png "Figure 2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in Figure 2 show the number at risk at each marked time.")
 >
 > Figure 2: Cartoon risk-set view showing individual follow-up lines. Filled circles indicate events, filled squares indicate censoring times, and dashed lines mark selected times. Labels in [Figure 2](#fig-risk-set-dropout-cartoon) show the number at risk at each marked time.
 
@@ -1567,7 +1571,7 @@ We can plot `survfit` objects with [`plot()`](https://rdrr.io/r/graphics/plot.de
 
 ### 2.3.1 quantiles of survival curve
 
-We can extract [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) with [`quantile()`](https://rdrr.io/r/stats/quantile.html):
+We can extract [quantiles](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) with [`quantile()`](https://rdrr.io/r/stats/quantile.html):
 
 Show R code
 
