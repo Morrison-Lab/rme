@@ -34,6 +34,4 @@ knitr::kable(mira_intervals, col.names = interval_columns)
 Last negative visit, first positive visit, and infection [interval](@mcs:def-interval) of three participants in the MIRA study
 
 :::
-
-Each interval is 3 months wide, because the visits are 3 months apart.
 :::

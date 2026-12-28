@@ -3,7 +3,8 @@
 
 <!-- no-figure: a code for each of three men -->
 We use [data](@sds:def-data-set) on older men from the Osteoporotic Fractures in Men (MrOS) study [@orwoll2005design].
-A man can die before he has a fracture, so there are $K = 2$ types of event. <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+A man can die before he has a fracture,
+so there are $K = 2$ types of event. <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 @tbl-event-type-indicator shows the [event type indicators](#def-event-type-indicator) of three men.
 
 ::: {#tbl-event-type-indicator}
