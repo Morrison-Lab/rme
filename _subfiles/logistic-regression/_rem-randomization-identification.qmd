@@ -1,0 +1,22 @@
+:::{#rem-randomization-identification}
+
+#### Randomization makes the observed and causal marginal risks equal
+
+<!-- one-point-remark-ok: both paragraphs explain which design gives the assumptions of the corollary -->
+
+Complete randomization of the [exposure](@pds:def-exposure) $\Trtvar$ gives three of the assumptions of @cor-observed-equals-causal:
+
+- $Z \ind \Trtvar$,
+  because $\Trtvar$ is [independent](@pds:def-indpt) of everything that was determined before it.
+- [Conditional exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+  because $\Trtvar$ is also independent of the [potential outcomes](#def-potential-outcomes) <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+  [@hernan2020causal, Section 2.1],
+  within each level of $Z$ too.
+- [Positivity](#def-positivity), <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+  because every exposure level has a positive [probability](@pds:def-probability) in each [stratum](@sds:def-stratum).
+
+So [consistency](#def-consistency) <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+and randomization together are enough.
+But $Z \ind \Trtvar$ alone does not imply conditional exchangeability.
+
+:::

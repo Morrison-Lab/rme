@@ -1,0 +1,42 @@
+:::{#cor-observed-equals-causal}
+
+#### Observed and causal marginal risks are equal without confounding
+
+Let $Z$ be a [covariate](#def-predictors) that is [independent](@pds:def-indpt) of the [exposure](@pds:def-exposure) $\Trtvar$.
+Assume [consistency](#def-consistency), <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+[conditional exchangeability](#def-exchangeability) given $Z$, <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+and [positivity](#def-positivity). <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+Then the [observed marginal risk](#def-observed-marginal-risk) $\obsprob{\trtvar}$
+and the [causal marginal risk](#def-causal-marginal-risk) $\potprob{\trtvar}$ are equal:
+
+$$
+\obsprob{\trtvar} = \potprob{\trtvar}
+$$ {#eq-observed-equals-causal}
+
+:::
+
+::: {.proof}
+
+The [independence](@pds:def-indpt) $Z \ind \Trtvar$ makes the [conditional](@pds:def-cond-distribution) and [marginal distributions](@pds:def-marginal) of $Z$ equal:
+
+$$
+\red{\condp{z}{\trtvar}} = \red{\pf{z}}
+$$ {#eq-covariate-distribution-independent}
+
+So @thm-observed-marginal-risk and @thm-causal-marginal-risk give:
+
+$$
+\ba
+\obsprob{\trtvar}
+&= \condE{\teal{\probf{\trtvar, Z}}}{\Trtvar = \trtvar}
+&& \text{(observed marginal risk theorem)}
+\\
+&= \E{\teal{\probf{\trtvar, Z}}}
+&& \text{(independence of } Z \text{ and } \Trtvar \text{)}
+\\
+&= \potprob{\trtvar}
+&& \text{(causal marginal risk theorem)}
+\ea
+$$ {#eq-observed-equals-causal-proof}
+
+:::
