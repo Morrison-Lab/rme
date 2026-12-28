@@ -32,7 +32,7 @@ From the [Causal Inference](causal-inference.qmd) chapter:
 
 From the [Logistic Regression](logistic-regression.qmd) chapter:
 
-- the [logistic regression model](logistic-regression.qmd#def-logistic-regression)
+- the [logistic regression model](#def-logistic-regression)
 
 From [Probability for Data Science](https://morrison-lab.github.io/pds/):
 
@@ -207,7 +207,7 @@ Most statistical software does so by default
 
 ## Population means {#sec-complete-case-mean}
 
-The [complete cases](#def-complete-case) can have a different mix of [predictor](Intro-to-GLMs.qmd#def-predictors) values from the whole [population](@sds:def-population),
+The [complete cases](#def-complete-case) can have a different mix of [predictor](#def-predictors) values from the whole [population](@sds:def-population),
 so their overall mean can be wrong when every group mean is right
 [@vittinghoff2e, Section 11.2.1.4].
 
@@ -253,7 +253,7 @@ and a [missingness graph](#def-m-graph) puts that knowledge where readers can qu
 
 @thm-cc-mean-bias says
 that the [complete cases](#def-complete-case) can give the wrong [population mean](@pds:def-expectation).
-When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [missing at random](#def-mar) given [predictors](Intro-to-GLMs.qmd#def-predictors)
+When the [outcome](#def-outcome) is [missing at random](#def-mar) given [predictors](#def-predictors)
 that are recorded for everyone,
 those predictors can correct it.
 In this section, $\Outvar$ is again the variable with missing values,
@@ -295,7 +295,7 @@ Each woman's value stays recorded with the [probability](@pds:def-probability) i
 
 Each recorded person can also stand for the people like them
 whose values are missing.
-The same idea adjusts for [confounders](causal-inference.qmd#def-confounder) in [inverse probability weighting](causal-inference.qmd#def-ipw)
+The same idea adjusts for [confounders](#def-confounder) in [inverse probability weighting](#def-ipw)
 [@vittinghoff2e, Section 11.9.3].
 
 {{< slidebreak >}}
@@ -391,7 +391,7 @@ that were filled in.
 {{< slidebreak >}}
 
 When several variables have missing values,
-each one can have its own [regression model](Intro-to-GLMs.qmd#def-regression-model)
+each one can have its own [regression model](#def-regression-model)
 that [imputes](#def-imputation) it from the others.
 The models take turns
 until the imputed values settle down

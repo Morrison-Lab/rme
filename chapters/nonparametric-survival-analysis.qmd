@@ -15,22 +15,22 @@ format:
 
 <!-- check-page-length: allow: the count includes the 2,014 lines of the shared macro file, which print nothing -->
 
-This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and compares
-[survival](intro-to-survival-analysis.qmd#def-surv-fn) [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
-without assuming a parametric model for the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times.
+This chapter [estimates](@sds:def-estimate) and compares
+[survival](#def-surv-fn) [distributions](@pds:def-distribution)
+without assuming a parametric model for the [event](@pds:def-event) times.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter:
 
-- [right censoring](intro-to-survival-analysis.qmd#def-right-censor)
-- the [survival function](intro-to-survival-analysis.qmd#def-surv-fn)
-  and the [inverse survival function](intro-to-survival-analysis.qmd#def-inv-surv-fn)
-- the [median survival time](intro-to-survival-analysis.qmd#def-median-survival)
-- the [hazard](intro-to-survival-analysis.qmd#def-hazard),
-  the [discrete-time hazard](intro-to-survival-analysis.qmd#def-discrete-haz-risk),
-  and the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio)
-- the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz)
-  and [its relationship to the survival function](intro-to-survival-analysis.qmd#cor-surv-int-haz)
+- [right censoring](#def-right-censor)
+- the [survival function](#def-surv-fn)
+  and the [inverse survival function](#def-inv-surv-fn)
+- the [median survival time](#def-median-survival)
+- the [hazard](#def-hazard),
+  the [discrete-time hazard](#def-discrete-haz-risk),
+  and the [hazard ratio](#def-hazard-ratio)
+- the [cumulative hazard](#def-cuhaz)
+  and [its relationship to the survival function](#cor-surv-int-haz)
 :::
 
 {{< include _subfiles/intro-to-survival-analysis/_sec-surv-nonparametric-surv-intro.qmd >}}
@@ -53,7 +53,7 @@ Before deriving the estimator, we establish two general probability facts
 its derivation relies on:
 the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$,
 and [a lemma](#lem-cond-surv-ratio) expressing a conditional survival probability as a ratio of
-[survival function](intro-to-survival-analysis.qmd#def-surv-fn) values.
+[survival function](#def-surv-fn) values.
 :::
 
 {{< include _subfiles/intro-to-survival-analysis/_def-interval-fail-prob.qmd >}}
@@ -102,7 +102,7 @@ David Rocke's Epi 204 lecture
 [*Survival Regression with the Cox Model I*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf))
 covers [Greenwood's variance](#thm-greenwood) for the [Kaplan-Meier estimator](#def-KM-estimator),
-the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz),
+the [cumulative hazard](#def-cuhaz),
 and the [Nelson-Aalen estimator](#def-na-cuhaz-est),
 using the `bmt` data
 [@rocke2021epi204].

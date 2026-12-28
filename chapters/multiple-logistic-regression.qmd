@@ -24,15 +24,15 @@ options(digits = 6)
 
 {{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}
 
-A [logistic regression model](logistic-regression.qmd#def-logistic-regression) can have several [covariates](Intro-to-GLMs.qmd#def-predictors).
+A [logistic regression model](#def-logistic-regression) can have several [covariates](#def-predictors).
 [Likelihood ratio tests](#def-lrt) compare such models,
 and [Pearson residuals](#def-pearson-residual) show where a model fits poorly.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
-- the [logistic regression model](logistic-regression.qmd#def-logistic-regression)
-  and how to interpret its [coefficients](Intro-to-GLMs.qmd#def-linear-predictor)
+- the [logistic regression model](#def-logistic-regression)
+  and how to interpret its [coefficients](#def-linear-predictor)
 
 From the [Fitting Logistic Regression Models](fitting-logistic-regression-models.qmd) chapter:
 
@@ -60,14 +60,14 @@ and the [Hosmer-Lemeshow test](#def-hosmer-lemeshow)
 ::: {.callout-tip title="Video tutorial"}
 Josh Starmer's StatQuest video
 [*Saturated Models and Deviance*](https://www.youtube.com/watch?v=9T0wlKdew6I)
-explains [saturated models](linear-models-fit-and-selection.qmd#def-saturated-model), [null deviance](linear-models-fit-and-selection.qmd#def-null-deviance), and residual deviance
+explains [saturated models](#def-saturated-model), [null deviance](#def-null-deviance), and residual deviance
 [@starmer-statquest].
 :::
 
 ::: {.callout-tip title="Video tutorial"}
 Josh Starmer's StatQuest video
 [*Logistic Regression Details Pt 3: R-squared and p-value*](https://www.youtube.com/watch?v=xxFYro8QuXA)
-explains a likelihood-based pseudo-$R^2$ for [logistic regression](logistic-regression.qmd#def-logistic-regression)
+explains a likelihood-based pseudo-$R^2$ for [logistic regression](#def-logistic-regression)
 and the [likelihood ratio test](#def-lrt) of the fitted model against the intercept-only model
 [@starmer-statquest].
 :::
@@ -120,7 +120,7 @@ David Rocke's Epi 204 lecture
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf))
 covers residuals, [leverage](#def-leverage-glm), and influence diagnostics
 for grouped and ungrouped logistic models,
-and [overdispersion](overdispersion-excess-zeros.qmd#def-overdispersion) <!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture -->
+and [overdispersion](#def-overdispersion) <!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture -->
 [@rocke2021epi204].
 :::
 
@@ -136,10 +136,10 @@ explains how [deviance residuals](#def-deviance-residual-logistic) are computed 
 # Diagnostics for individual-level data {#sec-individual-diagnostics}
 
 Single [response residuals](#def-response-residual-logistic) say little about the fit of a model
-when each [covariate pattern](@sds:def-covariate-pattern) has one yes-or-no [outcome](Intro-to-GLMs.qmd#def-outcome).
-A model with several numeric [predictors](Intro-to-GLMs.qmd#def-predictors) usually has such patterns.
+when each [covariate pattern](@sds:def-covariate-pattern) has one yes-or-no [outcome](#def-outcome).
+A model with several numeric [predictors](#def-predictors) usually has such patterns.
 [Means](@sds:def-sample-mean) and smooth curves over many people still help,
-and so does the influence of one [observation](@sds:def-observation) on the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor).
+and so does the influence of one [observation](@sds:def-observation) on the [coefficients](#def-linear-predictor).
 
 {{< include _subfiles/logistic-regression/_setup-wcgs-individual.qmd >}}
 

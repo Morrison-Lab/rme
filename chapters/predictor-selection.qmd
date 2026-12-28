@@ -29,10 +29,10 @@ This content is adapted from:
 
 ## Explaining, predicting, and describing {#sec-explain-predict}
 
-A [regression model](Intro-to-GLMs.qmd#def-regression-model) can be built to explain, to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), or to describe,
-and the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can need a different model for each purpose [@shmueli2010explain].
-[An earlier chapter](Intro-to-GLMs.qmd#sec-pred-inf-causal) introduces [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), [statistical inference](https://morrison-lab.github.io/sds/inference.html#def-inference), and causal inference.
-Here we look at what the purpose changes when we choose [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+A [regression model](#def-regression-model) can be built to explain, to [predict](@pds:def-prediction), or to describe,
+and the same [data](@sds:def-data-set) can need a different model for each purpose [@shmueli2010explain].
+[An earlier chapter](Intro-to-GLMs.qmd#sec-pred-inf-causal) introduces [prediction](@pds:def-prediction), [statistical inference](@sds:def-inference), and causal inference.
+Here we look at what the purpose changes when we choose [covariates](@sds:def-covariate).
 
 {{< slidebreak >}}
 
@@ -42,8 +42,8 @@ Here we look at what the purpose changes when we choose [covariates](https://mor
 
 {{< include _subfiles/predictor-selection/_exm-explanatory-modeling.qmd >}}
 
-[Predictive modeling](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model) has a different purpose:
-"[predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) new or future [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)" [@shmueli2010explain, section 1.2].
+[Predictive modeling](@sds:def-predictive-model) has a different purpose:
+"[predicting](@pds:def-prediction) new or future [observations](@sds:def-observation)" [@shmueli2010explain, section 1.2].
 A third kind of modeling does neither.
 
 {{< slidebreak >}}
@@ -56,7 +56,7 @@ A third kind of modeling does neither.
 
 ### One coefficient, two purposes {#sec-one-coefficient-two-purposes}
 
-A [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) can be helpful for [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) and misleading as an explanation.
+A [covariate](@sds:def-covariate) can be helpful for [prediction](@pds:def-prediction) and misleading as an explanation.
 
 {{< slidebreak >}}
 
@@ -68,13 +68,13 @@ A [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covar
 
 ### The purpose changes each modeling step {#sec-purpose-changes-steps}
 
-@tbl-explain-predict-steps compares the steps of explanatory and [predictive modeling](https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model).
+@tbl-explain-predict-steps compares the steps of explanatory and [predictive modeling](@sds:def-predictive-model).
 
 {{< include _subfiles/predictor-selection/_tbl-explain-predict-steps.qmd >}}
 
 For example,
 length of stay in the hospital may be strongly associated with readmission,
-but a model that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) readmission on the day of admission can't use it,
+but a model that [predicts](@pds:def-prediction) readmission on the day of admission can't use it,
 because nobody knows it yet.
 
 ### The true model isn't always the best predictor {#sec-true-model-not-best}
@@ -88,7 +88,7 @@ because nobody knows it yet.
 {{< include _subfiles/predictor-selection/_thm-omit-weak-covariate.qmd >}}
 
 ::: notes
-@shmueli2010explain [Appendix] compares models with and without a second [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in the same way,
+@shmueli2010explain [Appendix] compares models with and without a second [covariate](@sds:def-covariate) in the same way,
 and cites a version for several omitted covariates.
 :::
 
@@ -117,8 +117,8 @@ see:
 David Rocke's Epi 204 lecture
 [*Prediction and Classification*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-6%20Measures%20of%20Classification%20Success.pdf))
-covers sensitivity, [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity), predictive values, and ROC curves
-for classifying outcomes with a fitted [logistic model](logistic-regression.qmd#def-logistic-regression)
+covers sensitivity, [specificity](@sds:def-specificity), predictive values, and ROC curves
+for classifying outcomes with a fitted [logistic model](#def-logistic-regression)
 [@rocke2021epi204].
 :::
 
@@ -132,9 +132,9 @@ for classifying outcomes with a fitted [logistic model](logistic-regression.qmd#
 
 A causal diagram needs an arrow or a missing arrow between every pair of variables.
 When we do not know enough to draw one,
-we can still choose [confounders](causal-inference.qmd#def-confounder) with a rule
+we can still choose [confounders](#def-confounder) with a rule
 that needs less knowledge:
-what causes the exposure, and what causes the [outcome](Intro-to-GLMs.qmd#def-outcome).
+what causes the exposure, and what causes the [outcome](#def-outcome).
 
 {{< slidebreak >}}
 
@@ -168,7 +168,7 @@ what causes the exposure, and what causes the [outcome](Intro-to-GLMs.qmd#def-ou
 
 When two predictors are highly correlated,
 each appears unimportant in the model adjusting for the other,
-even if both are [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in simpler models.
+even if both are [statistically significant](@sds:def-statistically-significant) in simpler models.
 The joint [F-test](linear-models-fit-and-selection.qmd#sec-partial-F-test) for both predictors may be highly significant,
 while the individual t-tests are not.
 
@@ -178,10 +178,10 @@ How we handle collinearity depends on the inferential goal:
   include both.
   [Cross-validation](#def-kfold) determines whether each contributes.
 - **Evaluating a primary predictor**: If the primary predictor
-  remains statistically significant after adjusting for a collinear [confounder](causal-inference.qmd#def-confounder),
+  remains statistically significant after adjusting for a collinear [confounder](#def-confounder),
   the evidence for an independent effect is convincing.
   If collinearity with a *required* confounder inflates the primary
-  predictor's [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE),
+  predictor's [standard error](@sds:def-SE),
   we may need to accept reduced precision or
   present sensitivity analyses.
 - **Collinearity among confounders**: Does not affect
@@ -248,7 +248,7 @@ The right approach depends on the **inferential goal**:
 
 **For evaluating a predictor of primary interest** (Goal 2):
 
-- Use a DAG to identify [confounders](causal-inference.qmd#def-confounder), [mediators](causal-inference.qmd#def-mediator), and [colliders](causal-inference.qmd#def-collider).
+- Use a DAG to identify [confounders](#def-confounder), [mediators](#def-mediator), and [colliders](#def-collider).
 - If you cannot draw a DAG, use the [modified disjunctive cause criterion](#def-modified-disjunctive-cause).
 - Include all well-established confounders for face validity.
 - Use backward selection with a liberal criterion ($p < 0.2$)
@@ -268,12 +268,12 @@ The right approach depends on the **inferential goal**:
 **Across all goals**:
 
 - [Collinearity](#def-collinearity) between a primary predictor and a confounder
-  can inflate [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE);
+  can inflate [standard errors](@sds:def-SE);
   between adjustment variables, it does not.
 - The EPV rule (10 events per predictor) flags potential problems
   but is not a hard limit.
 - Model selection complicates inference:
-  nominal [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are anticonservative
+  nominal [p-values](@sds:def-p-value) and [confidence intervals](@sds:def-confidence-interval) are anticonservative
   when predictors have been selected from the data.
 
 # Learning Objectives {#sec-pred-sel-objectives .unnumbered}
