@@ -44,7 +44,8 @@ $$ {#eq-mean-change-without-j}
 
 The [partial score](#thm-ph-partial-score) without $j$ has no term for $j$'s own failure,
 and it uses the risk-set covariate means without $j$ in the other terms.
-If $j$ fails, let $t_{i(j)}$ be that failure time:
+If $j$ fails, let $t_{i(j)}$ be that failure time.
+Each [sum](@mds:def-summation) runs over the failure times $t_i$ that meet the condition under its sum sign:
 
 $$
 \ba
