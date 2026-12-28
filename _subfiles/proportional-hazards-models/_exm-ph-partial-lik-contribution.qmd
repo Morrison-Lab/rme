@@ -1,0 +1,33 @@
+:::{#exm-ph-partial-lik-contribution}
+#### Contribution of the first of three events
+
+<!-- no-figure: the example computes one fraction from a four-row table -->
+
+@tbl-cox-four lists four subjects and one [covariate](@sds:def-covariate),
+which is 1 for exposed subjects and 0 for unexposed subjects.
+
+:::{#tbl-cox-four}
+
+| Subject | Years of [follow-up](@mds:def-follow-up) | Failed? | Exposed? |
+|:-------:|:------------------:|:-------:|:--------:|
+| A       | 2                  | yes    | 1        |
+| B       | 4                  | yes    | 0        |
+| C       | 5                  | yes    | 1        |
+| D       | 7                  | no     | 0        |
+
+Follow-up of four subjects
+
+:::
+
+Exposed subjects have [risk score](#def-risk-score) $\ef{\regcoef}$,
+and unexposed subjects have risk score 1.
+The first failure is subject A's, at year 2.
+All four subjects are in the [risk set](#def-risk-set) then,
+two of them exposed and two unexposed.
+The [partial likelihood contribution](#def-ph-partial-lik-contribution) of year 2 is:
+
+$$
+\Lik^*_1(\regcoef) = \frac{\ef{\regcoef}}{2 + 2\ef{\regcoef}}
+$$ {#eq-cox-four-contribution}
+
+:::

@@ -61,6 +61,8 @@ $$
 
 ### Proportional hazards model partial likelihood formula:
 
+{{< include _subfiles/proportional-hazards-models/_def-ph-partial-lik-contribution.qmd >}}
+
 {{< include _subfiles/proportional-hazards-models/_def-ph-partial-lik.qmd >}}
 
 ### Proportional hazards model baseline cumulative hazard estimator:
