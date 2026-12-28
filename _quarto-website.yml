@@ -422,6 +422,8 @@ format:
     lightbox: true
     theme: [dark, slides-palette.scss]
     include-in-header: deck-theme.html
+    # Shrinks a displayed equation that is wider than its slide (from qwt, rme#1923).
+    include-after-body: fit-slide-math.html
     embed-resources: false
     fig-cap-location: top
     html-math-method: mathjax

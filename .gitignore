@@ -41,6 +41,7 @@ site_libs/
 !page-navigation.html
 !anchor-landing.html
 !table-roles.html
+!fit-slide-math.html
 # Source HTML partial (theme dropdown), likewise not rendered output.
 !theme-picker.html
 !deck-theme.html
