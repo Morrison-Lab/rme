@@ -1,0 +1,31 @@
+::: {#tbl-bw-pred-mean}
+
+```{r}
+library(dplyr)
+new_data <- tibble(
+  age = c(36, 38, 40),
+  sex = "male"
+)
+
+pred_mean <-
+  bw_lm2 |>
+  predict(
+    newdata = new_data,
+    se.fit = TRUE
+  )
+
+t_crit_mean <- qt(0.975, df = bw_lm2$df.residual)
+
+new_data |>
+  mutate(
+    mu_hat = pred_mean$fit,
+    se = pred_mean$se.fit,
+    ci_lower = mu_hat - t_crit_mean * se,
+    ci_upper = mu_hat + t_crit_mean * se
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+[Estimated](@sds:def-estimate) mean birthweights of males born at 36, 38, and 40 weeks, with 95% [confidence intervals](@sds:def-confidence-interval), from the [standard errors](@sds:def-SE) that `predict()` reports
+
+:::

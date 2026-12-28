@@ -1,0 +1,13 @@
+::: {#tbl-bw-wald-tests}
+
+```{r}
+bw_lm2 |>
+  parameters() |>
+  print_md(
+    include_reference = TRUE
+  )
+```
+
+[Wald tests](@sds:def-wald-test) and 95% [confidence intervals](@sds:def-confidence-interval) for the [coefficients](#def-linear-predictor) of the [linear regression model](#def-lm-general-form) with an [interaction](#def-interaction) between sex and gestational age, [fitted](@sds:def-fitted-model) to the `birthweight` [data](@sds:def-data-set)
+
+:::

@@ -1,0 +1,15 @@
+::: {#tbl-bw-pred-ci}
+
+```{r}
+bw_lm2 |>
+  predict(
+    newdata = new_data,
+    interval = "confidence"
+  ) |>
+  cbind(new_data) |>
+  knitr::kable(digits = 3)
+```
+
+[Estimated](@sds:def-estimate) mean birthweights of males born at 36, 38, and 40 weeks, with 95% [confidence intervals](@sds:def-confidence-interval), from `predict()` with `interval = "confidence"`
+
+:::

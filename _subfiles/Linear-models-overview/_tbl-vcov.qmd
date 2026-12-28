@@ -1,0 +1,12 @@
+::: {#tbl-vcov}
+
+```{r}
+#| code-fold: show
+bw_lm2 |>
+  vcov() |>
+  knitr::kable(digits = 2)
+```
+
+[Estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) of the [linear regression model](#def-lm-general-form) with an [interaction](#def-interaction) between sex and gestational age, [fitted](@sds:def-fitted-model) to the `birthweight` [data](@sds:def-data-set)
+
+:::

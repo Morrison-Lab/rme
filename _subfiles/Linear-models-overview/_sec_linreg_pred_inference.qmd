@@ -33,48 +33,15 @@
 ### Estimated means in R {#sec-pred-means-r}
 
 In R, `predict()` with `se.fit = TRUE`
-computes the estimated mean $\hat\mu(\vx) = \vx'\evb$
-and its estimated standard error for each covariate pattern:
+computes the [estimated](@sds:def-estimate) mean
+and its [estimated standard error](@sds:def-estimated-standard-error) for each [covariate pattern](@sds:def-covariate-pattern).
+@tbl-bw-pred-mean uses them to compute [confidence intervals](@sds:def-confidence-interval).
 
-```{r}
-#| label: tbl-bw-pred-mean
-#| tbl-cap: "Predicted means and 95% CI for `birthweight` linear regression"
-library(dplyr)
-new_data <- tibble(
-  age = c(36, 38, 40),
-  sex = "male"
-)
+{{< include _subfiles/Linear-models-overview/_tbl-bw-pred-mean.qmd >}}
 
-pred_mean <-
-  bw_lm2 |>
-  predict(
-    newdata = new_data,
-    se.fit = TRUE
-  )
+Alternatively, `predict()` with `interval = "confidence"` gives the same result, as @tbl-bw-pred-ci shows.
 
-new_data |>
-  mutate(
-    mu_hat = pred_mean$fit,
-    se = pred_mean$se.fit,
-    ci_lower = mu_hat - qt(0.975, df = bw_lm2$df.residual) * se,
-    ci_upper = mu_hat + qt(0.975, df = bw_lm2$df.residual) * se
-  ) |>
-  knitr::kable(digits = 3)
-```
-
-Alternatively, `predict()` with `interval = "confidence"` gives the same result:
-
-```{r}
-#| label: tbl-bw-pred-ci
-#| tbl-cap: "Predicted means and 95% CI using `interval = 'confidence'`"
-bw_lm2 |>
-  predict(
-    newdata = new_data,
-    interval = "confidence"
-  ) |>
-  cbind(new_data) |>
-  knitr::kable(digits = 3)
-```
+{{< include _subfiles/Linear-models-overview/_tbl-bw-pred-ci.qmd >}}
 
 ---
 
