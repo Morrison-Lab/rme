@@ -4,7 +4,9 @@
 Suppose that the conditions of @lem-lik-by-interval and @lem-ph-whether-failure hold,
 and that each grid [interval](@mcs:def-interval) contains at most one failure.
 Let $t_1, \dots, t_K$ be the failure times,
-and let $N_\tau$ be the number of failures in the interval that starts at $\tau$.
+let $t_{\max}$ be the longest [follow-up](@mds:def-follow-up) time,
+and let $N_\tau$ be the number of failures in the interval that starts at $\tau$,
+for each grid time $\tau$ up to $t_{\max}$.
 Then the [likelihood](@sds:def-lik) is approximately <!-- check-prose-symbols: allow: the display equation shows it -->
 the [product](@mds:def-product) of the [partial likelihood](#def-ph-partial-lik)
 and a factor that contains the [baseline hazard](#def-base-hazard):
