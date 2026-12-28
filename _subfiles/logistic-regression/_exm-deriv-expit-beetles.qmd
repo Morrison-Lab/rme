@@ -26,7 +26,7 @@ $\est{\logodds} = `r round(beetles_eta_mid, 4)`$,
 and the fitted probability of death is
 $\est{\prob} = \expitf{`r round(beetles_eta_mid, 4)`} = `r round(beetles_pi_mid, 4)`$.
 By @cor-deriv-expit,
-the slope of the [expit function](#def-expit) at this fitted log-odds value is:
+the [slope](@mds:def-slope) of the [expit function](#def-expit) at this fitted log-odds value is:
 
 $$
 \dexpitf{`r round(beetles_eta_mid, 4)`}
@@ -35,7 +35,7 @@ $$
 $$ {#eq-expit-slope-beetles}
 
 @fig-expit-slope-beetles draws the [tangent line](@mds:def-tangent-line),
-which has this [slope](@mds:def-slope) and touches the [expit](#def-expit) curve at the fitted log-odds.
+which has this slope and touches the [expit](#def-expit) curve at the fitted log-odds.
 
 :::{#fig-expit-slope-beetles}
 
