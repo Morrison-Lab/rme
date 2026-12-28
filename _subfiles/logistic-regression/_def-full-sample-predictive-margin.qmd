@@ -7,7 +7,7 @@ over the whole [sample](@sds:def-sample) of $\nobs$ [observations](@sds:def-obse
 $S = \set{1, \dots, \nobs}$:
 
 $$
-\Est{\text{PM}}(a) \eqdef \frac{1}{\nobs}\sumin \eprob_{a,i}
+\epredmarginf{a} \eqdef \frac{1}{\nobs}\sumin \eprob_{a,i}
 $$ {#eq-full-sample-predictive-margin}
 
 This average is also the [g-computation](#def-g-computation) [estimate](@sds:def-estimate) $\eprob_a$.

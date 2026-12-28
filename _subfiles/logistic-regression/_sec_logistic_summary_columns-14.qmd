@@ -71,7 +71,7 @@ $$ {#eq-summary-g-computation}
 **[Predictive margin](#def-predictive-margins)** over a set $S$ of [observations](@sds:def-observation)
 
 $$
-\Est{\text{PM}}(\trtvar \given S) = \avgon{S} \eprob_{\trtvar, i}
+\epredmarginf{\trtvar \given S} = \avgon{S} \eprob_{\trtvar, i}
 $$ {#eq-summary-predictive-margin}
 
 **[Full-sample predictive margin](#def-full-sample-predictive-margin)**
@@ -79,7 +79,7 @@ $$ {#eq-summary-predictive-margin}
 
 $$
 \ba
-\Est{\text{PM}}(\trtvar)
+\epredmarginf{\trtvar}
 &= \frac{1}{\nobs} \sumin \eprob_{\trtvar, i}
 \\
 &= \eprob_{\trtvar}
@@ -88,14 +88,14 @@ $$ {#eq-summary-full-sample-margin}
 
 **[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)**
 (consistent for $\obsprob{\trtvar}$ by @thm-subgroup-pm;
-exactly $\bar{\Outvar}_{\trtvar}$ by @lem-subgroup-pm-proportion)
+exactly $\samplemean{\Outvar}{\trtvar}$ by @lem-subgroup-pm-proportion)
 
 $$
 \ba
 \eprob_{\trtvar}(\trtvar)
 &= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \eprob_{\trtvar, i}
 \\
-&= \bar{\Outvar}_{\trtvar}
+&= \samplemean{\Outvar}{\trtvar}
 \ea
 $$ {#eq-summary-subgroup-margin}
 

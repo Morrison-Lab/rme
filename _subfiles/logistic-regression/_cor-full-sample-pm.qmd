@@ -7,7 +7,7 @@ for the [causal marginal risk](#def-causal-marginal-risk) $\potprob{a}$,
 under the conditions of @thm-g-computation-consistency:
 
 $$
-\Est{\text{PM}}(a) \inprob \potprob{a}
+\epredmarginf{a} \inprob \potprob{a}
 $$ {#eq-full-sample-pm-consistent}
 
 ::: {.proof}

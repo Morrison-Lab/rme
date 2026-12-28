@@ -4,7 +4,7 @@
 
 In the WCGS example (@exm-wcgs-causal-marginal-risks),
 the [g-computation](#def-g-computation) [estimate](@sds:def-estimate) $\eprob_1$ is simultaneously
-the [full-sample predictive margin](#def-full-sample-predictive-margin) $\Est{\text{PM}}(1)$:
+the [full-sample predictive margin](#def-full-sample-predictive-margin) $\epredmarginf{1}$:
 both are the same average $\frac{1}{\nobs}\sumin \eprob_{1,i}$
 of the [fitted risks](#def-risk-epi) under Type A over the whole [sample](@sds:def-sample).
 @fig-full-sample-pm shows those fitted risks and their average.
