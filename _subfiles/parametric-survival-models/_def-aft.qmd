@@ -1,26 +1,16 @@
 :::{#def-aft}
-#### Accelerated failure time model
+#### Accelerated failure time model, AFT model
 
-An **accelerated failure time (AFT) model**
-for an event time $T$ with covariate vector $\vx$
-assumes that
+An **accelerated failure time model**
+(also called an **AFT model**)
+is a [regression model](#def-regression-model) for a time $T$
+in which the [survival function](#def-surv-fn) for [covariate pattern](@sds:def-covariate-pattern) $\vx$
+is the [baseline survival function](#def-baseline-surv) $\surv_0$,
+evaluated at the time multiplied by the [acceleration factor](#def-acceleration-factor) $\hazfactor(\vx)$
+[@klein2003survival, p. 394; @wikipedia_aft]:
 
 $$
 \surv(t \mid \vx) \eqdef \surv_0\paren{ t \cdot \hazfactor(\vx) }
 $$ {#eq-aft-surv}
 
-where:
-
-- $\surv_0(t) \eqdef \P(T > t \mid \vx = \vzero)$ is the
-  [baseline survival function](#def-baseline-surv), and
-- $\hazfactor(\vx)$ is the acceleration factor (@def-acceleration-factor).
-
-:::
-
-::: notes
-An acceleration factor $\hazfactor(\vx) > 1$ makes time pass faster
-for a subject with covariates $\vx$ than at baseline,
-so events happen sooner;
-$\hazfactor(\vx) < 1$ slows time down,
-so events happen later.
 :::

@@ -1,7 +1,7 @@
 :::{#exm-aft}
 #### An acceleration factor of 4
 
-Suppose the baseline survival function is exponential with mean 40 weeks,
+Suppose the [baseline survival function](#def-baseline-surv) is exponential with mean 40 weeks,
 $\surv_0(t) = \expf{-t/40}$,
 and a covariate pattern $\vx$ has acceleration factor $\hazfactor(\vx) = 4$.
 By @eq-aft-surv,
@@ -21,9 +21,43 @@ $$
 &\approx 0.368
 && \text{(evaluate)}
 \ea
-$$
+$$ {#eq-aft-surv-at-10}
 
 A subject with covariates $\vx$ has the same chance of lasting 10 weeks
 that a baseline subject has of lasting 40 weeks.
+@fig-aft-curves shows the two [survival functions](#def-surv-fn).
+
+:::: {#fig-aft-curves}
+
+```{r}
+#| label: aft-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Two decreasing survival curves against weeks from 0 to 80.
+#|   The curve with acceleration factor 4 falls much faster.
+#|   A horizontal dotted line at 0.368 meets it at 10 weeks
+#|   and meets the baseline curve at 40 weeks.
+library(ggplot2)
+baseline_survival <- function(t) exp(-t / 40)
+accelerated_survival <- function(t) baseline_survival(4 * t)
+survival_at_10 <- accelerated_survival(10)
+
+ggplot() +
+  geom_function(fun = baseline_survival, aes(col = "1 (baseline)")) +
+  geom_function(fun = accelerated_survival, aes(col = "4")) +
+  geom_hline(yintercept = survival_at_10, linetype = "dotted") +
+  xlim(0, 80) +
+  ylim(0, 1) +
+  labs(
+    x = "Time (weeks)",
+    y = "Probability of survival",
+    col = "Acceleration factor"
+  )
+```
+
+[Survival functions](#def-surv-fn) with [acceleration factors](#def-acceleration-factor) 1 and 4.
+The dotted line is at $\expf{-1}$.
+
+::::
 
 :::
