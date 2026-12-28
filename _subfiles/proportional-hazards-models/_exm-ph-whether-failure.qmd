@@ -37,9 +37,11 @@ one_failure_month <- one_failure_prob(1 / 12)
 The [sum](@mds:def-summation) in @eq-ph-one-failure-sum,
 with the [interval failure probabilities](#def-interval-fail-prob) from @tbl-ph-single-subj-fail,
 is `r round(one_failure_half_year, 3)`.
-@fig-ph-whether-failure shows that the two numbers get closer as the [interval](@mcs:def-interval) gets shorter.
+@fig-ph-whether-failure shows that the two numbers get closer
+as the [interval](@mcs:def-interval) gets shorter.
 For an interval of one month,
-the sum is `r round(one_failure_month, 4)` and the approximation is `r round(0.6 / 12, 4)`.
+the sum is `r round(one_failure_month, 4)`
+and the approximation is `r round(0.6 / 12, 4)`.
 
 :::{#fig-ph-whether-failure}
 

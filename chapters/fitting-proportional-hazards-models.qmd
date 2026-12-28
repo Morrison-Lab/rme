@@ -270,6 +270,8 @@ and finally the assembly that cancels the baseline hazard.
 @thm-ph-factored-lik combines the pieces.
 :::
 
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_thm-ph-factored-lik.qmd >}}
 
 {{< slidebreak >}}

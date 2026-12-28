@@ -29,7 +29,7 @@ $$
 && \text{(close to 1)}
 \\
 &\approx \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(one subject)}
+&& \text{(single-subject failure probability)}
 \ea
 $$ {#eq-ph-only-failure}
 
