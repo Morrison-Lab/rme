@@ -1,7 +1,10 @@
 ---
 title: "Alternatives to Reporting Odds Ratios"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-odds-ratio-alternatives.html
+      - ../moved-anchors.html
   revealjs:
     output-file: odds-ratio-alternatives-slides.html
   pdf:
@@ -19,8 +22,6 @@ format:
 ```{r}
 options(digits = 6)
 ```
-
-{{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}
 
 {{< include _subfiles/logistic-regression/_setup-wcgs-grouped-data.qmd >}}
 
@@ -72,62 +73,9 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 {{< include _subfiles/logistic-regression/_rem-link-constant-ratio.qmd >}}
 
-## Other link functions for Bernoulli outcomes
-
-### Estimating risk ratios with a log link
-
-<!-- No slidebreak here: the heading shares its slide with the definition. -->
-{{< include _subfiles/logistic-regression/_def-log-binomial-model.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_thm-log-binomial-rr.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-log-binomial-anthers.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_rem-log-binomial-convergence.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_rem-poisson-for-binary.qmd >}}
-
-### Modified Poisson regression
-
-<!-- No slidebreak here: the heading shares its slide with the definition. -->
-{{< include _subfiles/logistic-regression/_def-modified-poisson.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_rem-modified-poisson-variance.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-modified-poisson-wcgs.qmd >}}
-
-### Estimating risk differences with an identity link
-
-<!-- No slidebreak here: the heading shares its slide with the definition. -->
-{{< include _subfiles/logistic-regression/_def-additive-risk-model.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_thm-additive-risk-rd.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-additive-risk-wcgs.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-additive-risk-beetles.qmd >}}
-
-# Quasibinomial
-
-See [Hua Zhou](https://hua-zhou.github.io/)'s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to)
+The [Other Link Functions for Binary Outcomes](binary-outcome-link-functions.qmd) chapter fits models
+whose [coefficients](#def-linear-predictor) are
+[log](@mds:def-natural-log) [risk ratios](#def-RR) or [risk differences](#def-RD).
 
 # Summary of definitions and results {.unnumbered}
 
