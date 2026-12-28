@@ -106,7 +106,7 @@ has the higher predicted [risk score](#def-risk-score). <!-- check-forward-cross
 Naive estimates of PE evaluated on the same data used
 to fit the model are **optimistic**:
 they overstate the model's ability to predict new data.
-For example, [$R^2$](@sds:def-r-squared) always increases when a predictor is added,
+For example, [$R^2$](@sds:def-r-squared) [never decreases](#cor-r2-added-predictors) when a [predictor](#def-predictors) is added,
 even if the predictor is pure noise.
 
 **Cross-validation** provides a less optimistic estimate of PE

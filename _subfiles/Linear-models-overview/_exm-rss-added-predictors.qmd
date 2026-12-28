@@ -1,0 +1,17 @@
+:::{#exm-rss-added-predictors}
+#### RSS of two models for birthweight
+
+<!-- no-figure: the example compares two numbers. -->
+
+The model `bw_lm1` has sex and gestational age as [predictors](#def-predictors).
+The model `bw_lm2` adds their [interaction](#def-interaction):
+
+```{r}
+#| label: rss-added-predictors
+#| code-fold: show
+c(smaller = deviance(bw_lm1), larger = deviance(bw_lm2))
+```
+
+The [larger model](@sds:def-nested-regression-models) does not have the greater [RSS](@sds:def-rss),
+as @thm-rss-added-predictors says.
+:::

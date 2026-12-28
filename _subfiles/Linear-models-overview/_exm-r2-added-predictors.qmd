@@ -1,0 +1,68 @@
+:::{#exm-r2-added-predictors}
+#### Pure noise raises $R^2$
+
+We add [noise](@sds:def-noise) [predictors](#def-predictors), one at a time, to the `birthweight` model with sex and gestational age.
+Each one holds [random](@pds:def-random-variable) numbers that have nothing to do with birthweight.
+@fig-r2-added-predictors shows [$R^2$](@sds:def-r-squared) and [adjusted $R^2$](@sds:def-adjusted-r-squared) after each addition.
+
+::: {#fig-r2-added-predictors}
+
+```{r}
+#| label: r2-added-predictors
+#| code-fold: true
+#| fig-alt: |
+#|   Two lines against the number of noise predictors.
+#|   The line for R-squared rises at every step.
+#|   The line for adjusted R-squared goes up and down.
+set.seed(1)
+n_noise <- 15
+noise <- replicate(n_noise, rnorm(nrow(bw)))
+r2_after_noise <- function(k) {
+  noise_used <- noise[, seq_len(k), drop = FALSE]
+  noise_fit <- if (k == 0) {
+    bw_lm1
+  } else {
+    lm(weight ~ sex + age + noise_used, data = bw)
+  }
+  noise_summary <- summary(noise_fit)
+  tribble(
+    ~k, ~measure, ~value,
+    k, "R-squared", noise_summary$r.squared,
+    k, "Adjusted R-squared", noise_summary$adj.r.squared
+  )
+}
+r2_noise <- 0:n_noise |>
+  map(r2_after_noise) |>
+  list_rbind()
+r2_noise |>
+  ggplot() +
+  aes(x = k, y = value, color = measure, linetype = measure) +
+  geom_line() +
+  geom_point() +
+  labs(
+    x = "Number of noise predictors added",
+    y = "Value of the measure",
+    color = NULL,
+    linetype = NULL
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[$R^2$](@sds:def-r-squared) and [adjusted $R^2$](@sds:def-adjusted-r-squared) of the `birthweight` model as [noise](@sds:def-noise) [predictors](#def-predictors) are added
+
+:::
+
+```{r}
+#| include: false
+r2_first <- r2_noise |> filter(k == 0)
+r2_last <- r2_noise |> filter(k == n_noise)
+```
+
+$R^2$ goes from `r r2_first |> filter(measure == "R-squared") |> pull(value) |> round(2)`
+to `r r2_last |> filter(measure == "R-squared") |> pull(value) |> round(2)`,
+although the added predictors carry no information about birthweight.
+Adjusted $R^2$ goes from `r r2_first |> filter(measure != "R-squared") |> pull(value) |> round(2)`
+to `r r2_last |> filter(measure != "R-squared") |> pull(value) |> round(2)`,
+because it charges for each added predictor.
+:::
