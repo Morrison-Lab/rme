@@ -1,26 +1,44 @@
 :::{#exm-wcgs-personality}
+#### The fitted personality coefficient matches a difference in predicted log-odds at age 0
 
-#### The fitted WCGS personality coefficient
+<!-- no-figure: two pairs of matching numbers; a table shows them -->
+@tbl-wcgs-personality takes the personality [coefficient](#def-linear-predictor) of the [fitted](@sds:def-fitted-model) WCGS model (`chd_glm_contrasts`)
+and compares it with the model's [predictions](#def-predicted-value) for people of age 0 with each personality type.
 
-The code below compares the personality coefficient of the fitted model (`chd_glm_contrasts`) with the difference in predicted log-odds between type A and type B participants at age 0,
-and compares $\expf{\hat\beta_P}$ with the corresponding ratio of predicted odds:
+::: {#tbl-wcgs-personality}
 
 ```{r}
 #| label: exm-wcgs-personality-calc
 #| code-fold: show
-ex_new <- data.frame(
-  dibpat = factor(c("Type B", "Type A"), levels = levels(wcgs$dibpat)),
-  age = 0
+types_compared <- c("Type B", "Type A")
+personality_points <- data.frame(dibpat = types_compared, age = 0)
+personality_logodds <- predict(chd_glm_contrasts, newdata = personality_points)
+personality_risk <- predict(
+  chd_glm_contrasts,
+  newdata = personality_points,
+  type = "response"
 )
-ex_eta <- predict(chd_glm_contrasts, newdata = ex_new, type = "link")
-ex_prob <- predict(chd_glm_contrasts, newdata = ex_new, type = "response")
-ex_odds <- ex_prob / (1 - ex_prob)
-ex_bP <- unname(coef(chd_glm_contrasts)["dibpatType A"])
+personality_odds <- personality_risk / (1 - personality_risk)
+personality_diff <- personality_logodds[[2]] - personality_logodds[[1]]
+personality_or <- personality_odds[[2]] / personality_odds[[1]]
+personality_est <- coef(chd_glm_contrasts)[["dibpatType A"]]
+exp_personality_est <- exp(personality_est)
+
+tibble::tribble(
+  ~Scale, ~`From the coefficient`, ~`From the predictions`,
+  "Difference in log-odds", personality_est, personality_diff,
+  "Odds ratio", exp_personality_est, personality_or
+) |>
+  dplyr::mutate(dplyr::across(-Scale, \(value) signif(value, 4))) |>
+  knitr::kable()
 ```
 
-The personality coefficient is `r round(ex_bP, 4)`
-and the difference in predicted log-odds is `r round(unname(diff(ex_eta)), 4)`.
-Also, $\expf{\hat\beta_P}$ is `r round(exp(ex_bP), 4)`
-and the ratio of predicted odds is `r round(unname(ex_odds[2] / ex_odds[1]), 4)`.
+The personality [coefficient](#def-linear-predictor) of the [fitted](@sds:def-fitted-model) WCGS model,
+and the [difference in log-odds](#def-difflogodds) and [odds ratio](#def-OR) of CHD
+between type A and type B personalities at age 0.
+
+:::
+
+The [coefficient](#def-linear-predictor) and the [predictions](#def-predicted-value) give the same numbers.
 
 :::

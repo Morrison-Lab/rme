@@ -10,11 +10,19 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_cor-wcgs-intercept-odds.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_exm-wcgs-intercept.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_thm-wcgs-age-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-wcgs-age-or.qmd >}}
 
 {{< slidebreak >}}
 
@@ -26,11 +34,19 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_cor-wcgs-personality-or.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_exm-wcgs-personality.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_thm-wcgs-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-wcgs-interaction-or.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,19 @@
+:::{#cor-wcgs-intercept-odds}
+#### The exponential of the intercept term is the odds of CHD at age 0 for type B personalities
+
+In the [model](#def-logistic-regression) of @eq-wcgs-model-1,
+with the [odds](#def-odds) $\odds(p, a)$ of @eq-wcgs-odds-pa,
+the [exponential](@mds:def-exponential-function) of the [intercept term](#def-linear-predictor) $\b_0$
+is the odds of CHD for a person of age 0 with a type B personality ($P = 0$):
+
+$$
+\expf{\b_0} = \odds(0, 0)
+$$ {#eq-wcgs-intercept-odds}
+
+:::
+
+::: proof
+@thm-wcgs-intercept gives $\b_0$ as a [log-odds](#def-logodds).
+The [odds](#def-odds) are the [exponential](@mds:def-exponential-function) of these log-odds.
+@eq-wcgs-exp-beta0, in the solution to @exr-logistic-coef-interp, derives this equation.
+:::

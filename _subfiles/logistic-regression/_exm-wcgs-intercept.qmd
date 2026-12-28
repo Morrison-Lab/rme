@@ -1,28 +1,42 @@
 :::{#exm-wcgs-intercept}
+#### The fitted intercept term matches the predicted log-odds at age 0
 
-#### The fitted WCGS intercept as a log-odds
+<!-- no-figure: two pairs of matching numbers; a table shows them -->
+@tbl-wcgs-intercept takes the [intercept term](#def-linear-predictor) of the [fitted](@sds:def-fitted-model) WCGS model (`chd_glm_contrasts`)
+and compares it with the model's [prediction](#def-predicted-value) for a person of age 0 with a type B personality.
 
-The code below compares the intercept of the fitted model (`chd_glm_contrasts`) with the predicted log-odds for a type B participant at age 0,
-and compares $\expf{\hat\beta_0}$ with the corresponding predicted odds:
+::: {#tbl-wcgs-intercept}
 
 ```{r}
 #| label: exm-wcgs-intercept-calc
 #| code-fold: show
-ex_new <- data.frame(
-  dibpat = factor("Type B", levels = levels(wcgs$dibpat)),
-  age = 0
+intercept_points <- data.frame(dibpat = "Type B", age = 0)
+intercept_logodds <- predict(chd_glm_contrasts, newdata = intercept_points)
+intercept_risk <- predict(
+  chd_glm_contrasts,
+  newdata = intercept_points,
+  type = "response"
 )
-ex_eta <- predict(chd_glm_contrasts, newdata = ex_new, type = "link")
-ex_prob <- predict(chd_glm_contrasts, newdata = ex_new, type = "response")
-ex_odds <- ex_prob / (1 - ex_prob)
-ex_b0 <- unname(coef(chd_glm_contrasts)["(Intercept)"])
+intercept_odds <- intercept_risk / (1 - intercept_risk)
+intercept_est <- coef(chd_glm_contrasts)[["(Intercept)"]]
+exp_intercept_est <- exp(intercept_est)
+
+tibble::tribble(
+  ~Scale, ~`From the coefficient`, ~`From the predictions`,
+  "Log-odds", intercept_est, intercept_logodds,
+  "Odds", exp_intercept_est, intercept_odds
+) |>
+  dplyr::mutate(dplyr::across(-Scale, \(value) signif(value, 4))) |>
+  knitr::kable()
 ```
 
-The intercept is `r round(ex_b0, 4)`
-and the predicted log-odds is `r round(unname(ex_eta), 4)`.
-Also, $\expf{\hat\beta_0}$ is `r signif(exp(ex_b0), 3)`
-and the predicted odds is `r signif(unname(ex_odds), 3)`.
-These values are tiny because age 0 lies far outside the observed ages,
-so the intercept is an extrapolation.
+The [intercept term](#def-linear-predictor) of the [fitted](@sds:def-fitted-model) WCGS model,
+and the [predicted](#def-predicted-value) [log-odds](#def-logodds) and [odds](#def-odds) of CHD at age 0 with a type B personality.
+
+:::
+
+The [coefficient](#def-linear-predictor) and the [predictions](#def-predicted-value) give the same numbers.
+The [odds](#def-odds) are tiny because age 0 is far outside the ages in the [data](@sds:def-data-set).
+This [intercept term](#def-linear-predictor) is an extrapolation.
 
 :::

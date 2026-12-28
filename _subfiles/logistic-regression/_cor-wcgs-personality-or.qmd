@@ -1,0 +1,20 @@
+:::{#cor-wcgs-personality-or}
+#### The exponential of the personality coefficient is the odds ratio of CHD at age 0
+
+In the [model](#def-logistic-regression) of @eq-wcgs-model-1,
+with the [odds](#def-odds) $\odds(p, a)$ of @eq-wcgs-odds-pa,
+the [exponential](@mds:def-exponential-function) of the personality [coefficient](#def-linear-predictor) $\b_P$
+is the [odds ratio](#def-OR) of CHD
+that compares type A ($P = 1$) with type B ($P = 0$) personalities at age 0:
+
+$$
+\expf{\b_P} = \frac{\odds(1, 0)}{\odds(0, 0)}
+$$ {#eq-wcgs-personality-or}
+
+:::
+
+::: proof
+@thm-wcgs-personality gives $\b_P$ as a [difference in log-odds](#def-difflogodds).
+The [odds ratio](#def-OR) is the [exponential](@mds:def-exponential-function) of this difference in log-odds.
+@eq-wcgs-exp-betaP, in the solution to @exr-logistic-coef-interp, derives this equation.
+:::
