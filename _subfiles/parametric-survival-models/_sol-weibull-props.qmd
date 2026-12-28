@@ -38,7 +38,7 @@ so the [derivative](@mds:def-derivative) has the same sign as $p - 1$:
   The [Weibull distribution](@pds:def-weibull) is then the [exponential distribution](@pds:def-exponential) with that constant hazard.
 - **$p < 1$:** the derivative is negative, and the hazard decreases.
 
-These two facts also appear as separate [results](@mcs:def-result):
+Two facts in this list also appear as separate [results](@mcs:def-result):
 [the direction of the hazard](@pds:cor-weibull-hazard-monotone)
 and [the exponential special case](@pds:cor-weibull-exponential).
 Those results use one symbol for $\lambda^p$.
