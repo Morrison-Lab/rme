@@ -486,7 +486,7 @@ text-align: center;
 <li>
 <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact" class="cross-site-xref">Fisher’s exact test</a> for <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-contingency-table" class="cross-site-xref">contingency tables</a>
 </li>
-<li>Cochran–Mantel–Haenszel-Cox <a href="../chapters/nonparametric-survival-analysis.html#def-logrank-test">log-rank test</a> <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+<li>Cochran–Mantel–Haenszel-Cox <a href="../chapters/nonparametric-survival-analysis.html#def-logrank-test">log-rank test</a> <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term -->
 </li>
 </ul>
 </li>
@@ -550,7 +550,7 @@ Table&nbsp;1: Outcome types, examples, and the regression analyses that match th
 <td><a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary</a></td>
 <td>diseased/not; died/survived</td>
 <td>
-<a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+<a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> <!-- check-forward-crossrefs: allow: the Models for Binary Outcomes chapter defines this term -->
 </td>
 </tr>
 <tr class="even">
@@ -667,7 +667,7 @@ Table&nbsp;2: Comparing the categorizations of regression model uses in <span cl
 </figure>
 </div>
 <p>Applications 6 and 7 are related but distinct: Application 6 asks whether a derived regression relationship (e.g., a coefficient or the overall model) differs across pre-defined groups, typically by comparing models fit separately for each group. Application 7 asks whether two predictors interact within a single model — that is, whether the effect of one predictor on the outcome depends on the value of another predictor. In that sense, Application 6 can be viewed as a special case of Application 7 where the grouping variable is the effect modifier.</p>
-<p>The key conceptual distinction made by <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> — but not explicitly highlighted by <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> — is between <strong>prediction</strong> (forecasting future outcomes) and <strong><a href="../chapters/causal-inference.html">causal inference</a></strong> (estimating the effect of a specific predictor). This distinction has important implications for model building strategy: prediction models can include any variables that improve predictive accuracy, while causal inference requires careful consideration of <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>, <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --> <a href="../chapters/causal-inference.html#def-mediator">mediation</a>, and the causal structure of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --></p>
+<p>The key conceptual distinction made by <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> — but not explicitly highlighted by <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> — is between <strong>prediction</strong> (forecasting future outcomes) and <strong><a href="../chapters/causal-inference.html">causal inference</a></strong> (estimating the effect of a specific predictor). This distinction has important implications for model building strategy: prediction models can include any variables that improve predictive accuracy, while causal inference requires careful consideration of <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>, <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term --> <a href="../chapters/causal-inference.html#def-mediator">mediation</a>, and the causal structure of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term --></p>
 <h3 id="sec-pred-inf-causal">Prediction, Inference, and Causal Inference</h3>
 <p>The goal of <strong><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a></strong> is to forecast an outcome <span class="math inline">\(Y\)</span> for new observations, given observed predictor variables <span class="math inline">\(X_1, \ldots, X_p\)</span>. In a prediction problem, the model is often treated as a “black box”: we care about predictive accuracy, not about the exact form or interpretation of the relationship between predictors and outcome <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[5, Ch. 2]</a></span>.</p>
 </section><section class="slide level2"><div id="exm-prediction-readmission" class="theorem example">
@@ -689,67 +689,79 @@ Table&nbsp;2: Comparing the categorizations of regression model uses in <span cl
 <p>For an accessible introduction to the distinction between prediction and statistical inference, see <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[5, Ch. 2]</a></span>. For coverage of causal inference methods in an epidemiological setting, see <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 12]</a></span> and <span class="citation" data-cites="hernan2020causal">Hernán and Robins <a href="#/references" role="doc-biblioref" onclick="">[8, Pt. I]</a></span>. For an in-depth treatment, see <a href="../chapters/causal-inference.html">the causal inference chapter</a>.</p>
 </section><section id="example-adelie-penguins" class="slide level2" data-number="6.2"><h2>
 <span class="header-section-number">6.2</span> Example: Adelie penguins</h2>
-<div class="cell">
-<div class="cell-output-display">
+<p><a href="#/fig-palmer-1" class="quarto-xref">Figure&nbsp;1</a> shows the body mass and bill length of Adelie penguins. Heavier penguins tend to have longer bills.</p>
 <div id="fig-palmer-1" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-palmer-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Palmer penguins
+Figure&nbsp;1: Body mass and bill length of Adelie penguins that were measured in Antarctica <span class="citation" data-cites="palmerpenguins"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.
 </figcaption><div aria-describedby="fig-palmer-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Intro-to-GLMs_files/figure-revealjs/fig-palmer-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Palmer penguins"><img data-src="Intro-to-GLMs_files/figure-revealjs/fig-palmer-1-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/palmer-scatter-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Body mass and bill length of Adelie penguins that were measured in Antarctica [@palmerpenguins]."><img data-src="Intro-to-GLMs_files/figure-revealjs/palmer-scatter-1.png" alt="Scatterplot of body mass against bill length for Adelie penguins. Bill length runs from about 32 to 46 millimeters, and body mass from about 2,850 to 4,775 grams. The dots rise from left to right with a wide spread." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
+</div>
+</figure>
+</div>
 </section><section id="linear-regression" class="slide level2" data-number="6.3"><h2>
 <span class="header-section-number">6.3</span> Linear regression</h2>
-<div class="cell">
+<p><a href="#/fig-palmer-2" class="quarto-xref">Figure&nbsp;2</a> adds a straight line, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>ggpenguins2 <span class="ot">&lt;-</span></span>
 <span id="cb3-2"><a aria-label="2"></a>  ggpenguins <span class="sc">+</span></span>
 <span id="cb3-3"><a aria-label="3"></a>  <span class="fu">stat_smooth</span>(</span>
 <span id="cb3-4"><a aria-label="4"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
 <span id="cb3-5"><a aria-label="5"></a>    <span class="at">formula =</span> y <span class="sc">~</span> x,</span>
-<span id="cb3-6"><a aria-label="6"></a>    <span class="at">geom =</span> <span class="st">"smooth"</span></span>
-<span id="cb3-7"><a aria-label="7"></a>  )</span>
-<span id="cb3-8"><a aria-label="8"></a></span>
-<span id="cb3-9"><a aria-label="9"></a>ggpenguins2 <span class="sc">|&gt;</span> <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-palmer-2" class="quarto-float quarto-figure quarto-figure-center">
+<span id="cb3-6"><a aria-label="6"></a>    <span class="at">geom =</span> <span class="st">"smooth"</span>,</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="at">na.rm =</span> <span class="cn">TRUE</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  )</span>
+<span id="cb3-9"><a aria-label="9"></a></span>
+<span id="cb3-10"><a aria-label="10"></a>ggpenguins2 <span class="sc">|&gt;</span> <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-palmer-2" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-palmer-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Palmer penguins with linear regression fit
+Figure&nbsp;2: Body mass and bill length of Adelie penguins <span class="citation" data-cites="palmerpenguins"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>, with a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> straight line and its pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
 </figcaption><div aria-describedby="fig-palmer-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Intro-to-GLMs_files/figure-revealjs/fig-palmer-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Palmer penguins with linear regression fit"><img data-src="Intro-to-GLMs_files/figure-revealjs/fig-palmer-2-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/palmer-line-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Body mass and bill length of Adelie penguins [@palmerpenguins], with a fitted straight line and its pointwise 95% confidence band."><img data-src="Intro-to-GLMs_files/figure-revealjs/palmer-line-1.png" alt="The scatterplot of body mass against bill length for Adelie penguins, with a straight line that rises from about 3,070 grams at a bill length of 32 millimeters to about 4,380 grams at 46 millimeters. A gray band around the line is narrowest in the middle." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
+</div>
+</figure>
+</div>
 </section><section id="curved-regression-lines" class="slide level2" data-number="6.4"><h2>
 <span class="header-section-number">6.4</span> Curved regression lines</h2>
-<div class="cell">
+<p>A regression line can also be curved. <a href="#/fig-palmer-3" class="quarto-xref">Figure&nbsp;3</a> uses the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of bill length in place of bill length. For the bill lengths in these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, the curve is close to the straight line in <a href="#/fig-palmer-2" class="quarto-xref">Figure&nbsp;2</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>ggpenguins2 <span class="ot">&lt;-</span> ggpenguins <span class="sc">+</span></span>
 <span id="cb4-2"><a aria-label="2"></a>  <span class="fu">stat_smooth</span>(</span>
 <span id="cb4-3"><a aria-label="3"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
 <span id="cb4-4"><a aria-label="4"></a>    <span class="at">formula =</span> y <span class="sc">~</span> <span class="fu">log</span>(x),</span>
-<span id="cb4-5"><a aria-label="5"></a>    <span class="at">geom =</span> <span class="st">"smooth"</span></span>
-<span id="cb4-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-7"><a aria-label="7"></a>  <span class="fu">xlab</span>(<span class="st">"Bill length (mm)"</span>) <span class="sc">+</span></span>
-<span id="cb4-8"><a aria-label="8"></a>  <span class="fu">ylab</span>(<span class="st">"Body mass (g)"</span>)</span>
-<span id="cb4-9"><a aria-label="9"></a>ggpenguins2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-palmer-3" class="quarto-float quarto-figure quarto-figure-center">
+<span id="cb4-5"><a aria-label="5"></a>    <span class="at">geom =</span> <span class="st">"smooth"</span>,</span>
+<span id="cb4-6"><a aria-label="6"></a>    <span class="at">na.rm =</span> <span class="cn">TRUE</span></span>
+<span id="cb4-7"><a aria-label="7"></a>  )</span>
+<span id="cb4-8"><a aria-label="8"></a>ggpenguins2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-palmer-3" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-palmer-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Palmer penguins - curved regression lines
+Figure&nbsp;3: Body mass and bill length of Adelie penguins <span class="citation" data-cites="palmerpenguins"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>, with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> regression curve that is linear in the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of bill length and its pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
 </figcaption><div aria-describedby="fig-palmer-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Intro-to-GLMs_files/figure-revealjs/fig-palmer-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Palmer penguins - curved regression lines"><img data-src="Intro-to-GLMs_files/figure-revealjs/fig-palmer-3-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/palmer-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Body mass and bill length of Adelie penguins [@palmerpenguins], with the fitted regression curve that is linear in the logarithm of bill length and its pointwise 95% confidence band."><img data-src="Intro-to-GLMs_files/figure-revealjs/palmer-curve-1.png" alt="The scatterplot of body mass against bill length for Adelie penguins, with a curve that rises from about 3,020 grams at a bill length of 32 millimeters to about 4,330 grams at 46 millimeters. The curve bends down slightly and is close to a straight line." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
+</div>
+</figure>
+</div>
 </section><section id="multiple-regression" class="slide level2" data-number="6.5"><h2>
 <span class="header-section-number">6.5</span> Multiple regression</h2>
-<div class="cell">
+<p>A regression can use more than one <a href="#/def-predictors">predictor</a>. <a href="#/fig-palmer-4" class="quarto-xref">Figure&nbsp;4</a> uses bill length and species, and each species gets its own line.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>ggpenguins <span class="ot">&lt;-</span></span>
 <span id="cb5-2"><a aria-label="2"></a>  palmerpenguins<span class="sc">::</span>penguins <span class="sc">|&gt;</span></span>
 <span id="cb5-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(</span>
@@ -759,25 +771,33 @@ Figure&nbsp;3: Palmer penguins - curved regression lines
 <span id="cb5-7"><a aria-label="7"></a>      <span class="at">color =</span> species</span>
 <span id="cb5-8"><a aria-label="8"></a>    )</span>
 <span id="cb5-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="fu">geom_point</span>(<span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
 <span id="cb5-11"><a aria-label="11"></a>  <span class="fu">stat_smooth</span>(</span>
 <span id="cb5-12"><a aria-label="12"></a>    <span class="at">method =</span> <span class="st">"lm"</span>,</span>
 <span id="cb5-13"><a aria-label="13"></a>    <span class="at">formula =</span> y <span class="sc">~</span> x,</span>
-<span id="cb5-14"><a aria-label="14"></a>    <span class="at">geom =</span> <span class="st">"smooth"</span></span>
-<span id="cb5-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-16"><a aria-label="16"></a>  <span class="fu">xlab</span>(<span class="st">"Bill length (mm)"</span>) <span class="sc">+</span></span>
-<span id="cb5-17"><a aria-label="17"></a>  <span class="fu">ylab</span>(<span class="st">"Body mass (g)"</span>)</span>
-<span id="cb5-18"><a aria-label="18"></a>ggpenguins <span class="sc">|&gt;</span> <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-palmer-4" class="quarto-float quarto-figure quarto-figure-center">
+<span id="cb5-14"><a aria-label="14"></a>    <span class="at">geom =</span> <span class="st">"smooth"</span>,</span>
+<span id="cb5-15"><a aria-label="15"></a>    <span class="at">na.rm =</span> <span class="cn">TRUE</span></span>
+<span id="cb5-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-17"><a aria-label="17"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Bill length (mm)"</span>,</span>
+<span id="cb5-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Body mass (g)"</span>,</span>
+<span id="cb5-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="st">"Species"</span></span>
+<span id="cb5-21"><a aria-label="21"></a>  )</span>
+<span id="cb5-22"><a aria-label="22"></a>ggpenguins <span class="sc">|&gt;</span> <span class="fu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-palmer-4" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-palmer-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Palmer penguins - multiple groups
+Figure&nbsp;4: Body mass and bill length of three penguin species <span class="citation" data-cites="palmerpenguins"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>, with a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> straight line for each species and its pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
 </figcaption><div aria-describedby="fig-palmer-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Intro-to-GLMs_files/figure-revealjs/fig-palmer-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Palmer penguins - multiple groups"><img data-src="Intro-to-GLMs_files/figure-revealjs/fig-palmer-4-1.png" width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/palmer-species-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Body mass and bill length of three penguin species [@palmerpenguins], with a fitted straight line for each species and its pointwise 95% confidence band."><img data-src="Intro-to-GLMs_files/figure-revealjs/palmer-species-1.png" alt="Scatterplot of body mass against bill length for three penguin species, each in its own color with its own rising straight line and gray band. Adelie penguins have the shortest bills. Gentoo penguins are the heaviest, and their line is well above the Chinstrap line at the same bill lengths." width="672"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
 </div>
 </section><section id="modeling-non-gaussian-outcomes" class="slide level2" data-number="6.6"><h2>
 <span class="header-section-number">6.6</span> Modeling non-Gaussian outcomes</h2>
@@ -804,7 +824,7 @@ Figure&nbsp;4: Palmer penguins - multiple groups
 <span id="cb6-20"><a aria-label="20"></a><span class="fu">print</span>(plot1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-beetles-mortality" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetles-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Mortality <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a> of adult flour beetles after five hours’ <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> to gaseous carbon disulphide <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. The <code>dose</code> column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
+Figure&nbsp;5: Mortality <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a> of adult flour beetles after five hours’ <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> to gaseous carbon disulphide <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>. The <code>dose</code> column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
 </figcaption><div aria-describedby="fig-beetles-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -868,7 +888,7 @@ Figure&nbsp;5: Mortality <a href="https://morrison-lab.github.io/mds/algebra-sum
 <span id="cb7-46"><a aria-label="46"></a>plot2 <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> study_doses, <span class="at">ylim =</span> shown_risks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-beetles-plot1" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetles-plot1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Straight-line model for the mortality of adult flour beetles after five hours’ <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> to gaseous carbon disulphide <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>, with a pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
+Figure&nbsp;6: Straight-line model for the mortality of adult flour beetles after five hours’ <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> to gaseous carbon disulphide <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, with a pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
 </figcaption><div aria-describedby="fig-beetles-plot1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -887,7 +907,7 @@ Figure&nbsp;6: Straight-line model for the mortality of adult flour beetles afte
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>plot2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-beetles2" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetles2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: The straight-line model of beetle mortality <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> in <a href="#/fig-beetles-plot1" class="quarto-xref">Figure&nbsp;6</a>, drawn for doses from 40 to 100 mg/L, with its pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
+Figure&nbsp;7: The straight-line model of beetle mortality <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> in <a href="#/fig-beetles-plot1" class="quarto-xref">Figure&nbsp;6</a>, drawn for doses from 40 to 100 mg/L, with its pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
 </figcaption><div aria-describedby="fig-beetles2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -914,7 +934,7 @@ Figure&nbsp;7: The straight-line model of beetle mortality <span class="citation
 <span id="cb9-9"><a aria-label="9"></a>plot3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-beetles3" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetles3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Models of beetle mortality <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> that are linear in the dose variable and in its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>, with pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a>.
+Figure&nbsp;8: Models of beetle mortality <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> that are linear in the dose variable and in its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>, with pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a>.
 </figcaption><div aria-describedby="fig-beetles3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -951,7 +971,7 @@ Figure&nbsp;8: Models of beetle mortality <span class="citation" data-cites="bli
 <span id="cb10-19"><a aria-label="19"></a>plot4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-beetles4b" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetles4b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: S-shaped model of beetle mortality <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> beside the two linear models from <a href="#/fig-beetles3" class="quarto-xref">Figure&nbsp;8</a>, with pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a>.
+Figure&nbsp;9: S-shaped model of beetle mortality <span class="citation" data-cites="bliss1935beetles"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> beside the two linear models from <a href="#/fig-beetles3" class="quarto-xref">Figure&nbsp;8</a>, with pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a>.
 </figcaption><div aria-describedby="fig-beetles4b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -973,7 +993,7 @@ Figure&nbsp;9: S-shaped model of beetle mortality <span class="citation" data-ci
 </section><section class="slide level2"><div id="def-regression-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Regression model)</strong></span> &nbsp;</p>
 <!-- def-lhs-ok: the display names the distribution being modeled, not an equation -->
-<p>A <strong>regression model</strong> is a model for the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> of one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a>, denoted <span class="math inline">\(Y\)</span>, given the values of other variables, denoted <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <span class="citation" data-cites="wikipedia_regression_analysis"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p>A <strong>regression model</strong> is a model for the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> of one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a>, denoted <span class="math inline">\(Y\)</span>, given the values of other variables, denoted <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <span class="citation" data-cites="wikipedia_regression_analysis"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>:</p>
 <p><span id="eq-regression-model"><span class="math display">\[
 {{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}
 \tag{1}\]</span></span></p>
@@ -998,7 +1018,7 @@ Figure&nbsp;9: S-shaped model of beetle mortality <span class="citation" data-ci
 </section><section class="slide level2"><div id="def-outcome-event" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Outcome event)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: each study names its outcome event in words; the variables made from it carry the math -->
-<p>An <strong>outcome event</strong> is something that can happen to a person (or to another unit) during a study, such as a diagnosis, an injury, or a death, and whose occurrence, number, or timing we record in an <a href="#/def-outcome">outcome variable</a> <span class="citation" data-cites="wiktionary_outcome wiktionary_event"><a href="#/references" role="doc-biblioref" onclick="">[11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
+<p>An <strong>outcome event</strong> is something that can happen to a person (or to another unit) during a study, such as a diagnosis, an injury, or a death, and whose occurrence, number, or timing we record in an <a href="#/def-outcome">outcome variable</a> <span class="citation" data-cites="wiktionary_outcome wiktionary_event"><a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-outcome-event-wcgs" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Three outcome variables from one outcome event)</strong></span> &nbsp;</p>
@@ -1008,7 +1028,7 @@ Figure&nbsp;9: S-shaped model of beetle mortality <span class="citation" data-ci
 <span id="cb11-2"><a aria-label="2"></a>n_chd <span class="ot">&lt;-</span> <span class="fu">sum</span>(wcgs_events<span class="sc">$</span>chd69 <span class="sc">==</span> <span class="st">"Yes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The Western Collaborative Group Study followed 3,154 men for coronary heart disease (CHD) <span class="citation" data-cites="rosenman1975coronary"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>. The <a href="#/def-outcome-event">outcome event</a> is the first appearance of CHD, such as a heart attack. It happened to 257 of the men during the study.</p>
+<p>The Western Collaborative Group Study followed 3,154 men for coronary heart disease (CHD) <span class="citation" data-cites="rosenman1975coronary"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>. The <a href="#/def-outcome-event">outcome event</a> is the first appearance of CHD, such as a heart attack. It happened to 257 of the men during the study.</p>
 <p>The study’s <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> records this one <a href="#/def-outcome-event">event</a> in three <a href="#/def-outcome">outcome variables</a>:</p>
 <ul>
 <li>
@@ -1100,13 +1120,13 @@ Table&nbsp;3: Three <a href="#/def-outcome">outcome variables</a> that record on
 <!-- local-definition-ok: rme defines the predictors by their place in a regression model and lists each field's name for them; sds defines a covariate and a feature for prediction models -->
 <!-- wiktionary-link: allow: the names are synonyms of one term; the cited Wikipedia article lists most of them, and the cited textbook names "candidate variables" and "carriers" -->
 <!-- def-prose-ok: the predictors are named by their role in the model; no formula defines them -->
-<p>The <strong>predictor variables</strong> in a <a href="#/def-regression-model">regression model</a> are the conditioning variables defining <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">subpopulations</a> among which the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of the <a href="#/def-outcome">outcome</a> might vary <span class="citation" data-cites="wiktionary_predictor_variable wikipedia_dependent_independent_variables"><a href="#/references" role="doc-biblioref" onclick="">[14]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>. They are the variables on the right-hand side of the “|” (“pipe”) symbol.</p>
-<p>Predictors are also called <strong>regressors</strong>, <strong>covariates</strong>, <strong>independent variables</strong>, <strong>explanatory variables</strong>, <strong>risk factors</strong>, <strong>exposure variables</strong>, <strong>input variables</strong>, <strong>exogenous variables</strong>, <strong>candidate variables</strong>, <strong>carriers</strong>, <strong>manipulated variables</strong>, or <strong>features</strong> and are typically denoted <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span>. <sup>1</sup> The names <em>candidate variables</em> and <em>carriers</em> are from <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
+<p>The <strong>predictor variables</strong> in a <a href="#/def-regression-model">regression model</a> are the conditioning variables defining <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">subpopulations</a> among which the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of the <a href="#/def-outcome">outcome</a> might vary <span class="citation" data-cites="wiktionary_predictor_variable wikipedia_dependent_independent_variables"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>. They are the variables on the right-hand side of the “|” (“pipe”) symbol.</p>
+<p>Predictors are also called <strong>regressors</strong>, <strong>covariates</strong>, <strong>independent variables</strong>, <strong>explanatory variables</strong>, <strong>risk factors</strong>, <strong>exposure variables</strong>, <strong>input variables</strong>, <strong>exogenous variables</strong>, <strong>candidate variables</strong>, <strong>carriers</strong>, <strong>manipulated variables</strong>, or <strong>features</strong> and are typically denoted <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span>. <sup>1</sup> The names <em>candidate variables</em> and <em>carriers</em> are from <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 <aside><ol class="aside-footnotes"><li id="fn2"><p>The “~” (“tilde”) symbol in the notation <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> indicates that <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">column vector</a>. See <a href="https://morrison-lab.github.io/mds/notation.html">the notation page of the lab’s math notes</a> for a table of notation used in these notes.</p></li></ol></aside></section><section class="slide level2"><div id="exm-predictors" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Predictors of coronary heart disease)</strong></span> &nbsp;</p>
 <!-- no-figure: the example sorts variables by their role in a model, and it reports no quantities -->
-<p>Investigators in the <a href="#/exm-outcome-event-wcgs">Western Collaborative Group Study</a> recorded each man’s behavior pattern (<code>dibpat</code>), age (<code>age</code>), and cholesterol level (<code>chol</code>) at the start of the study, and whether he later had coronary heart disease (<code>chd69</code>) <span class="citation" data-cites="rosenman1975coronary"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+<p>Investigators in the <a href="#/exm-outcome-event-wcgs">Western Collaborative Group Study</a> recorded each man’s behavior pattern (<code>dibpat</code>), age (<code>age</code>), and cholesterol level (<code>chol</code>) at the start of the study, and whether he later had coronary heart disease (<code>chd69</code>) <span class="citation" data-cites="rosenman1975coronary"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 <ul>
 <li>In a <a href="#/def-regression-model">regression model</a> for <code>chd69</code> given <code>dibpat</code>, <code>age</code>, and <code>chol</code>, the <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> is <code>chd69</code>. The <a href="#/def-predictors">predictors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> are <code>dibpat</code>, <code>age</code>, and <code>chol</code>. One <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">subpopulation</a> is the men aged 50 with a Type A behavior pattern and a cholesterol level of 200 mg/dL.</li>
 <li>In a regression model for <code>chol</code> given <code>age</code>, the outcome is <code>chol</code>, and the only predictor is <code>age</code>.</li>
@@ -1115,7 +1135,7 @@ Table&nbsp;3: Three <a href="#/def-outcome">outcome variables</a> that record on
 </div>
 </section><section class="slide level2"><div id="tbl-regression-antonyms" class="smaller quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-regression-antonyms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Common pairings of names for the variables <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> and <span class="math inline">\(Y\)</span> in a <a href="#/def-regression-model">regression model</a> <span class="math inline">\({{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}\)</span>, adapted from <span class="citation" data-cites="wikipedia_dependent_independent_variables">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>
+Table&nbsp;4: Common pairings of names for the variables <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> and <span class="math inline">\(Y\)</span> in a <a href="#/def-regression-model">regression model</a> <span class="math inline">\({{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}\)</span>, adapted from <span class="citation" data-cites="wikipedia_dependent_independent_variables">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>
 </figcaption><div aria-describedby="tbl-regression-antonyms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="smaller caption-top">
 <thead><tr class="header">
@@ -1226,10 +1246,10 @@ Table&nbsp;4: Common pairings of names for the variables <span class="math inlin
 </li>
 </ul>
 <p>Later in this chapter, <a href="#/fig-glm-links" class="quarto-xref">Figure&nbsp;21</a> draws the inverses of these <a href="#/def-link-function">links</a> <!-- check-forward-crossrefs: allow: the figure needs @tbl-glm-links, which is in a later section --> and of the <code>probit</code>, <code>sqrt</code>, and <code>1/mu^2</code> links.</p>
-<p>Components 2 and 3 together are sometimes called the <strong>systematic component</strong> of the model (for example, in <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>).</p>
+<p>Components 2 and 3 together are sometimes called the <strong>systematic component</strong> of the model (for example, in <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>).</p>
 </div>
 </section><section class="slide level2"><div id="def-linear-predictor" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Linear predictor (linear component))</strong></span> Consider a <a href="#/def-regression-model">regression model</a> with <a href="#/def-predictors">covariates</a> <span class="math inline">\(x_1, \ldots, x_p\)</span> and coefficients <span class="math inline">\(\beta_0, \beta_1, \ldots, \beta_p\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, with a leading 1 for the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>. The <strong>linear predictor</strong> (also called the <strong>linear component</strong>) is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the numbers in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> <span class="citation" data-cites="wikipedia_linear_predictor_function dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18, p. 36]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 5 (Linear predictor (linear component))</strong></span> Consider a <a href="#/def-regression-model">regression model</a> with <a href="#/def-predictors">covariates</a> <span class="math inline">\(x_1, \ldots, x_p\)</span> and coefficients <span class="math inline">\(\beta_0, \beta_1, \ldots, \beta_p\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, with a leading 1 for the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>. The <strong>linear predictor</strong> (also called the <strong>linear component</strong>) is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the numbers in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> <span class="citation" data-cites="wikipedia_linear_predictor_function dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[17, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19, p. 36]</a></span>:</p>
 <p><span id="eq-linear-predictor"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
 \tag{3}\]</span></span></p>
@@ -1334,13 +1354,13 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 <p><span class="theorem-title"><strong>Definition 6 (Link function)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: rme states the link in terms of its own linear predictor eta, which its GLM chapters build on; sds defines the general link function (sds#698) -->
 <!-- wiktionary-link: no-entry: link function -->
-<p>Consider a <a href="#/def-regression-model">regression model</a> with <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. Let <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> be the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> of the <a href="#/def-outcome">outcome</a>. A <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-link-function" class="cross-site-xref">link function</a></strong> is a monotone, <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable function</a> that takes this conditional mean to the linear predictor <span class="citation" data-cites="wikipedia_link_function dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18, p. 57]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>. It is denoted <span class="math inline">\(g\)</span>:</p>
+<p>Consider a <a href="#/def-regression-model">regression model</a> with <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. Let <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> be the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> of the <a href="#/def-outcome">outcome</a>. A <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-link-function" class="cross-site-xref">link function</a></strong> is a monotone, <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable function</a> that takes this conditional mean to the linear predictor <span class="citation" data-cites="wikipedia_link_function dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[17, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19, p. 57]</a>, <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>. It is denoted <span class="math inline">\(g\)</span>:</p>
 <p><span id="eq-link-function"><span class="math display">\[
 {g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 \tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-inverse-link" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Inverse link, inverse link function)</strong></span> Let <span class="math inline">\(g\)</span> be a <a href="#/def-link-function">link function</a> that is strictly monotone on the set of possible <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>. <!-- check-term-links: allow: strictly increasing or strictly decreasing, not strictly convex --> The <strong>inverse link</strong> (also called the <strong>inverse link function</strong>) is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> of <span class="math inline">\(g\)</span> <span class="citation" data-cites="wiktionary_inverse wiktionary_link"><a href="#/references" role="doc-biblioref" onclick="">[20]</a>, <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>. It is denoted <span class="math inline">\({g^{-1}}\)</span>, and it takes the <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> back to the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 7 (Inverse link, inverse link function)</strong></span> Let <span class="math inline">\(g\)</span> be a <a href="#/def-link-function">link function</a> that is strictly monotone on the set of possible <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>. <!-- check-term-links: allow: strictly increasing or strictly decreasing, not strictly convex --> The <strong>inverse link</strong> (also called the <strong>inverse link function</strong>) is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> of <span class="math inline">\(g\)</span> <span class="citation" data-cites="wiktionary_inverse wiktionary_link"><a href="#/references" role="doc-biblioref" onclick="">[21]</a>, <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>. It is denoted <span class="math inline">\({g^{-1}}\)</span>, and it takes the <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> back to the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>:</p>
 <p><span id="eq-inverse-link"><span class="math display">\[
 \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{g^{-1}}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
 \tag{9}\]</span></span></p>
@@ -1473,7 +1493,7 @@ Figure&nbsp;12: The <a href="https://morrison-lab.github.io/mds/algebra-basics.h
 <p><span class="theorem-title"><strong>Definition 8 (Outcome distribution, random component)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: outcome distribution -->
 <!-- def-prose-ok: the definition names a family of distributions, and the example after it writes one out -->
-<p>In a <a href="#/def-regression-model">regression model</a>, the <strong>outcome distribution</strong> (also called the <strong>random component</strong>) is the family of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> that the model allows for the <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> given the <a href="#/def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> <span class="citation" data-cites="wikipedia_generalized_linear_model dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18, p. 57]</a>, <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>. Examples are the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a>, <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a>, and <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> families. Each distribution has a <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span>. <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">Observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> given their covariates.</p>
+<p>In a <a href="#/def-regression-model">regression model</a>, the <strong>outcome distribution</strong> (also called the <strong>random component</strong>) is the family of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> that the model allows for the <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> given the <a href="#/def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> <span class="citation" data-cites="wikipedia_generalized_linear_model dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[17, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19, p. 57]</a>, <a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>. Examples are the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a>, <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a>, and <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> families. Each distribution has a <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span>. <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">Observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> given their covariates.</p>
 </div>
 </section><section class="slide level2"><div id="exm-outcome-distribution" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Binomial outcome distribution for a group of beetles)</strong></span> Ten beetles are exposed to the same dose, <span class="math inline">\(x= 1.8\)</span>. Let the <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> be the number that die. A model with a <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a> <a href="#/def-outcome-distribution">outcome distribution</a> gives each beetle the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of death, <span class="math inline">\({\pi\mathopen{}\left(x\right)\mathclose{}}\)</span>:</p>
@@ -1510,7 +1530,7 @@ Figure&nbsp;13: The <a href="https://morrison-lab.github.io/pds/distributions.ht
 </section><section class="slide level2 scrollable"><div id="def-glm" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Generalized linear model, GLM)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: rme names the three components (random component, linear predictor, link) that its GLM chapters build on; sds defines the general model (sds#698) -->
-<p>A <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-glm" class="cross-site-xref">generalized linear model</a></strong> (<strong>GLM</strong>) is a <a href="#/def-regression-model">regression model</a> for an <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> given <a href="#/def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with three components <span class="citation" data-cites="wiktionary_glm wikipedia_generalized_linear_model dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18, p. 57]</a>, <a href="#/references" role="doc-biblioref" onclick="">[22]</a>, <a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>:</p>
+<p>A <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-glm" class="cross-site-xref">generalized linear model</a></strong> (<strong>GLM</strong>) is a <a href="#/def-regression-model">regression model</a> for an <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> given <a href="#/def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with three components <span class="citation" data-cites="wiktionary_glm wikipedia_generalized_linear_model dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[17, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19, p. 57]</a>, <a href="#/references" role="doc-biblioref" onclick="">[23]</a>, <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>:</p>
 <ol type="1">
 <li><p>an <a href="#/def-outcome-distribution">outcome distribution</a> with <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span>, where <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> given their covariates;</p></li>
 <li><p>a <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>;</p></li>
@@ -1579,7 +1599,7 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 <p><span class="theorem-title"><strong>Definition 10 (Interaction)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: rme states interaction for any regression model's linear predictor eta, which its GLM chapters build on; sds defines it for a GLM's linear combination (sds#698) -->
 <!-- def-prose-ok: the definition compares differences in the linear predictor; the examples after it give the formulas -->
-<p>Consider a <a href="#/def-regression-model">regression model</a> whose <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> includes two <a href="#/def-predictors">covariates</a> <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span>. The model includes an <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction" class="cross-site-xref">interaction</a></strong> between <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span> when the <a href="https://morrison-lab.github.io/mds/#def-difference" class="cross-site-xref">difference</a> in <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> per unit difference in <span class="math inline">\(x_j\)</span>, holding the other covariates fixed, depends on the value of <span class="math inline">\(x_k\)</span> <span class="citation" data-cites="dobson4e wiktionary_interaction"><a href="#/references" role="doc-biblioref" onclick="">[18, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>.</p>
+<p>Consider a <a href="#/def-regression-model">regression model</a> whose <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> includes two <a href="#/def-predictors">covariates</a> <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span>. The model includes an <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction" class="cross-site-xref">interaction</a></strong> between <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span> when the <a href="https://morrison-lab.github.io/mds/#def-difference" class="cross-site-xref">difference</a> in <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> per unit difference in <span class="math inline">\(x_j\)</span>, holding the other covariates fixed, depends on the value of <span class="math inline">\(x_k\)</span> <span class="citation" data-cites="dobson4e wiktionary_interaction"><a href="#/references" role="doc-biblioref" onclick="">[19, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>.</p>
 </div>
 <aside class="notes"><p><a href="#/def-interaction" class="quarto-xref">Definition&nbsp;10</a> describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: <a href="#/def-interaction" class="quarto-xref">Definition&nbsp;10</a> is stated on the scale of the linear predictor <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, which can differ from the scale of the mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 <style type="text/css">
@@ -1595,7 +1615,7 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/pds/probability-basics.h
       }</style></aside></section><section class="slide level2"><div id="def-interaction-term" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Interaction term)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: rme allows products of two or more covariates, which its GLM chapters use; sds defines the two-predictor interaction term of a GLM (sds#698) -->
-<p>An <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term" class="cross-site-xref">interaction term</a></strong> is a term in a <a href="#/def-linear-predictor">linear predictor</a> that multiplies a <a href="#/def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_{jk}\)</span> by two or more <a href="#/def-predictors">covariates</a>, such as <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span> <span class="citation" data-cites="wikipedia_interaction_term"><a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>. The interaction term is then <span class="math inline">\(\beta_{jk} x_j x_k\)</span>. A linear predictor with two covariates and their interaction term has the form:</p>
+<p>An <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term" class="cross-site-xref">interaction term</a></strong> is a term in a <a href="#/def-linear-predictor">linear predictor</a> that multiplies a <a href="#/def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_{jk}\)</span> by two or more <a href="#/def-predictors">covariates</a>, such as <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span> <span class="citation" data-cites="wikipedia_interaction_term"><a href="#/references" role="doc-biblioref" onclick="">[26]</a></span>. The interaction term is then <span class="math inline">\(\beta_{jk} x_j x_k\)</span>. A linear predictor with two covariates and their interaction term has the form:</p>
 <p><span id="eq-interaction-term"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k
 \tag{17}\]</span></span></p>
@@ -1603,7 +1623,7 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 </section><section class="slide level2"><div id="def-interaction-coefficient" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Interaction coefficient)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the defining relation is stated in words and the linear predictor it refers to is displayed in the interaction-term definition -->
-<p>The <strong>interaction coefficient</strong> of an <a href="#/def-interaction-term">interaction term</a> <span class="math inline">\(\beta_{jk} x_j x_k\)</span> is its <a href="#/def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_{jk}\)</span>, the number multiplied by the product <span class="math inline">\(x_j x_k\)</span> <span class="citation" data-cites="wiktionary_interaction wiktionary_coefficient"><a href="#/references" role="doc-biblioref" onclick="">[24]</a>, <a href="#/references" role="doc-biblioref" onclick="">[26]</a></span>.</p>
+<p>The <strong>interaction coefficient</strong> of an <a href="#/def-interaction-term">interaction term</a> <span class="math inline">\(\beta_{jk} x_j x_k\)</span> is its <a href="#/def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_{jk}\)</span>, the number multiplied by the product <span class="math inline">\(x_j x_k\)</span> <span class="citation" data-cites="wiktionary_interaction wiktionary_coefficient"><a href="#/references" role="doc-biblioref" onclick="">[25]</a>, <a href="#/references" role="doc-biblioref" onclick="">[27]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-interaction-coefficient" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (An interaction coefficient of 0.25)</strong></span> &nbsp;</p>
@@ -1911,8 +1931,8 @@ Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 </section></section><section><section id="sec-glm-fitting" class="title-slide slide level1 center" data-number="9"><h1>
 <span class="header-section-number">9</span> The model fitting process</h1>
 
-</section><section class="slide level2 scrollable"><p>The rest of this chapter is adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Ch. 2]</a></span>.</p>
-<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.1]</a></span> describes the model fitting process as follows:</p>
+</section><section class="slide level2 scrollable"><p>The rest of this chapter is adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Ch. 2]</a></span>.</p>
+<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.1]</a></span> describes the model fitting process as follows:</p>
 <blockquote>
 <p>The model fitting process described in this book involves four steps:</p>
 <ol type="1">
@@ -1922,10 +1942,10 @@ Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 <li><p>Inference—for classical or frequentist inference this involves calculating confidence intervals, testing hypotheses about the parameters in the model and interpreting the results.</p></li>
 </ol>
 </blockquote>
-<p>Note that <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.3.1]</a></span>). We will treat EDA as a “step 0” that precedes these four steps.</p>
+<p>Note that <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span> omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.1]</a></span>). We will treat EDA as a “step 0” that precedes these four steps.</p>
 </section><section id="step-0-exploratory-data-analysis" class="slide level2 scrollable" data-number="9.1"><h2>
 <span class="header-section-number">9.1</span> Step 0: Exploratory data analysis</h2>
-<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.3.1]</a></span>:</p>
+<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.1]</a></span>:</p>
 <blockquote>
 <p>Any analysis of data should begin with a consideration of each variable separately, both to check on data quality (for example, are the values plausible?) and to help with model formulation.</p>
 <ol type="1">
@@ -1935,7 +1955,7 @@ Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 </ol>
 </blockquote>
 </section><section class="slide level2 scrollable"><div id="exm-chronic-eda" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (Exploring the chronic medical conditions data)</strong></span> <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.2.1]</a>, Table 2.1</span> reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.</p>
+<p><span class="theorem-title"><strong>Example 22 (Exploring the chronic medical conditions data)</strong></span> <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.2.1]</a>, Table 2.1</span> reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 21%">
@@ -1970,7 +1990,7 @@ Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 <span id="cb25-4"><a aria-label="4"></a>chronic<span class="sc">$</span>residence <span class="ot">&lt;-</span> chronic<span class="sc">$</span>place</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Following the three questions of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.3.1]</a></span>:</p>
+<p>Following the three questions of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.1]</a></span>:</p>
 <ol type="1">
 <li><p>The outcome <span class="math inline">\(Y\)</span> is a count, so its scale of measurement is discrete and non-negative; the predictor <span class="math inline">\(x\)</span> is a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var">binary</a> (<a href="https://morrison-lab.github.io/sds/data.html#def-nominal-var">nominal</a>) <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable">indicator</a>.</p></li>
 <li><p><a href="#/tbl-chronic-counts" class="quarto-xref">Table&nbsp;5</a> shows the frequency distribution of <span class="math inline">\(Y\)</span> within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.</p></li>
@@ -1986,7 +2006,7 @@ Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 <span id="cb26-8"><a aria-label="8"></a><span class="co">#&gt;   country  9  8  5  1  0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-chronic-counts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-chronic-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Frequency distribution of the number of chronic medical conditions, by residence <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.2.1]</a>, Table 2.1</span>
+Table&nbsp;5: Frequency distribution of the number of chronic medical conditions, by residence <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.2.1]</a>, Table 2.1</span>
 </figcaption><div aria-describedby="tbl-chronic-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div>
 
@@ -1997,7 +2017,7 @@ Table&nbsp;5: Frequency distribution of the number of chronic medical conditions
 </div>
 </section><section id="step-1-model-specification" class="slide level2" data-number="9.2"><h2>
 <span class="header-section-number">9.2</span> Step 1: Model specification</h2>
-<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.3.2]</a></span> describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a <a href="#/def-glm">generalized linear model</a>, those two parts are the three components in the solution to <a href="#/exr-glm-structure" class="quarto-xref">Exercise&nbsp;4</a>: an outcome distribution, a <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, and a <a href="#/def-link-function">link function</a> <span class="math inline">\(g\)</span> with <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \eta\)</span>. We state a model as an <a href="../chapters/common-mistakes.html#def-equation-cascade">equation cascade</a> <!-- check-forward-crossrefs: allow: the next line says where the definition is --> (defined on the Common Mistakes page), with one line for each part.</p>
+<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.2]</a></span> describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a <a href="#/def-glm">generalized linear model</a>, those two parts are the three components in the solution to <a href="#/exr-glm-structure" class="quarto-xref">Exercise&nbsp;4</a>: an outcome distribution, a <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, and a <a href="#/def-link-function">link function</a> <span class="math inline">\(g\)</span> with <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \eta\)</span>. We state a model as an <a href="../chapters/common-mistakes.html#def-equation-cascade">equation cascade</a> <!-- check-forward-crossrefs: allow: the next line says where the definition is --> (defined on the Common Mistakes page), with one line for each part.</p>
 </section><section class="slide level2"><div id="exm-chronic-spec" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Specifying a model for the chronic medical conditions data)</strong></span> The outcome in <a href="#/exm-chronic-eda" class="quarto-xref">Example&nbsp;22</a> is a count with no fixed upper limit, so a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log <a href="#/def-link-function">link</a> (which is also its <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a>): <!-- check-forward-crossrefs: allow: an aside that names the topic of the canonical links page --></p>
 <!-- no-figure: this example only writes down the model, before anything is estimated -->
@@ -2031,7 +2051,7 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 </div>
 </section><section id="step-2-parameter-estimation" class="slide level2" data-number="9.3"><h2>
 <span class="header-section-number">9.3</span> Step 2: Parameter estimation</h2>
-<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.3.3]</a></span> describes the next step as estimating the model’s parameters, for example by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs">maximum likelihood</a> or by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a>. The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.</p>
+<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.3]</a></span> describes the next step as estimating the model’s parameters, for example by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs">maximum likelihood</a> or by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a>. The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.</p>
 </section><section class="slide level2"><div id="exm-chronic-mle" class="theorem example">
 <p><span class="theorem-title"><strong>Example 24 (Maximum likelihood estimates for the chronic medical conditions model)</strong></span> Let <span class="math inline">\(n_{\text{town}} \stackrel{\text{def}}{=}26\)</span> and <span class="math inline">\(n_{\text{country}} \stackrel{\text{def}}{=}23\)</span> be the group sizes, and let <span class="math inline">\({\bar{y}}_{\text{town}}\)</span> and <span class="math inline">\({\bar{y}}_{\text{country}}\)</span> be the group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample means</a>. For the model in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;23</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> is</p>
 <p><span id="eq-chronic-loglik"><span class="math display">\[
@@ -2248,7 +2268,7 @@ Figure&nbsp;19: Contours of the <a href="https://morrison-lab.github.io/sds/intr
 </div>
 </section><section id="step-3-checking-model-adequacy" class="slide level2" data-number="9.4"><h2>
 <span class="header-section-number">9.4</span> Step 3: Checking model adequacy</h2>
-<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.3.4]</a></span> describes checking a fitted model’s adequacy by examining <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a>: summaries of how far each observation falls from its <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a>. In a <a href="#/def-glm">generalized linear model</a> the outcome variance usually changes with the mean, so raw differences <span class="math inline">\(y_i - \hat{\mu}_i\)</span> are not on a common scale; dividing by an estimated <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> puts them on one.</p>
+<p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.4]</a></span> describes checking a fitted model’s adequacy by examining <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a>: summaries of how far each observation falls from its <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a>. In a <a href="#/def-glm">generalized linear model</a> the outcome variance usually changes with the mean, so raw differences <span class="math inline">\(y_i - \hat{\mu}_i\)</span> are not on a common scale; dividing by an estimated <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> puts them on one.</p>
 <p>For many of these models, the outcome <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> is a function of the mean, its <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> <span class="math inline">\(V(\mu)\)</span>: <!-- check-forward-crossrefs: allow: the list gives the two cases that this section uses --></p>
 <ul>
 <li>for a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a> outcome, <span class="math inline">\(V(\mu) = \mu\)</span>;</li>
@@ -2261,12 +2281,12 @@ Figure&nbsp;19: Contours of the <a href="https://morrison-lab.github.io/sds/intr
 <p><span id="eq-pearson-residual-glm"><span class="math display">\[
 r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
 \tag{37}\]</span></span></p>
-<p><span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 7]</a> and 8</span></p>
+<p><span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[17, Ch. 7]</a> and 8</span></p>
 </div>
 </section><section class="slide level2"><div id="def-pearson-chisq-glm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Pearson chi-squared statistic)</strong></span> The <strong>Pearson chi-squared statistic</strong> of a generalized linear model (<a href="#/def-pearson-residual-glm" class="quarto-xref">Definition&nbsp;13</a>) is <span class="math inline">\(X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2\)</span> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 7]</a> and 8</span>.</p>
+<p><span class="theorem-title"><strong>Definition 14 (Pearson chi-squared statistic)</strong></span> The <strong>Pearson chi-squared statistic</strong> of a generalized linear model (<a href="#/def-pearson-residual-glm" class="quarto-xref">Definition&nbsp;13</a>) is <span class="math inline">\(X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2\)</span> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[17, Ch. 7]</a> and 8</span>.</p>
 </div>
-<aside class="notes"><p>If the model is adequate and the fitted means are not too small, <span class="math inline">\(X^2\)</span> is approximately <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared distributed</a> with <span class="math inline">\(n - p\)</span> degrees of freedom, where <span class="math inline">\(p\)</span> is the number of regression coefficients, <!-- check-literal-math-letters: allow: the notation of the linked definition --> so <span class="math inline">\(X^2 / (n - p)\)</span> should be close to 1. A <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> well above 1 suggests <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersion</a> <!-- check-forward-crossrefs: allow: the next sentence says that a later page covers it --> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 7]</a></span>. The <a href="../chapters/overdispersion-excess-zeros.html">Overdispersion and Excess Zeros</a> page returns to overdispersion.</p>
+<aside class="notes"><p>If the model is adequate and the fitted means are not too small, <span class="math inline">\(X^2\)</span> is approximately <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared distributed</a> with <span class="math inline">\(n - p\)</span> degrees of freedom, where <span class="math inline">\(p\)</span> is the number of regression coefficients, <!-- check-literal-math-letters: allow: the notation of the linked definition --> so <span class="math inline">\(X^2 / (n - p)\)</span> should be close to 1. A <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> well above 1 suggests <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersion</a> <!-- check-forward-crossrefs: allow: the next sentence says that a later page covers it --> <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[17, Ch. 7]</a></span>. The <a href="../chapters/overdispersion-excess-zeros.html">Overdispersion and Excess Zeros</a> page returns to overdispersion.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2327,7 +2347,7 @@ Figure&nbsp;20: Pearson residuals from the Poisson model for the chronic medical
 </div>
 </section><section id="step-4-inference" class="slide level2" data-number="9.5"><h2>
 <span class="header-section-number">9.5</span> Step 4: Inference</h2>
-<p>The final step is inference: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.3.5]</a></span> lists <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a>, <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests">hypothesis tests</a> about the parameters, and interpretation of the results. By <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle">the central limit theorem for MLEs</a>, in large samples <span class="math inline">\(\hat{\beta}\)</span> is approximately Gaussian, with covariance matrix approximated by the inverse of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\(-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\)</span>. A 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci">Wald confidence interval</a> for <span class="math inline">\(\beta_j\)</span> is then <span class="math inline">\(\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span>, and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald statistic</a> <span class="math inline">\(z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span> tests <span class="math inline">\(H_0: \beta_j = 0\)</span>.</p>
+<p>The final step is inference: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.5]</a></span> lists <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a>, <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests">hypothesis tests</a> about the parameters, and interpretation of the results. By <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle">the central limit theorem for MLEs</a>, in large samples <span class="math inline">\(\hat{\beta}\)</span> is approximately Gaussian, with covariance matrix approximated by the inverse of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\(-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\)</span>. A 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci">Wald confidence interval</a> for <span class="math inline">\(\beta_j\)</span> is then <span class="math inline">\(\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span>, and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald statistic</a> <span class="math inline">\(z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span> tests <span class="math inline">\(H_0: \beta_j = 0\)</span>.</p>
 </section><section class="slide level2"><div id="exm-chronic-inference" class="theorem example">
 <p><span class="theorem-title"><strong>Example 27 (Comparing town and country women)</strong></span> &nbsp;</p>
 <!-- no-figure: one coefficient, whose interval and p-value the text gives -->
@@ -2475,7 +2495,7 @@ Table&nbsp;6: The parts of a statistical analysis
 </section><section class="slide level2"><div id="exm-analysis-parts" class="theorem example">
 <p><span class="theorem-title"><strong>Example 28 (The parts of the beetle analysis)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a list of choices, not a result to plot. -->
-<p>Here are the parts of the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> analysis <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> in <a href="#/fig-beetles4b" class="quarto-xref">Figure&nbsp;9</a>, which uses <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> from <span class="citation" data-cites="bliss1935beetles">Bliss <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
+<p>Here are the parts of the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> analysis <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> in <a href="#/fig-beetles4b" class="quarto-xref">Figure&nbsp;9</a>, which uses <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> from <span class="citation" data-cites="bliss1935beetles">Bliss <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
 <ul>
 <li>
 <strong><a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">Estimand</a></strong>: the dose that kills half of the beetles.</li>
@@ -2893,7 +2913,7 @@ Figure&nbsp;21: The <a href="#/def-inverse-link">inverse links</a> available in 
 </section><section class="slide level2"></section></section><section><section id="exercises" class="title-slide slide level1 unnumbered center"><h1>Exercises</h1>
 
 </section><section class="slide level2"><div id="exr-prac-glm-components" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Identifying GLM components)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span>, Chapter 4, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>, Chapter 5)</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Identifying GLM components)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>, Chapter 4, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>, Chapter 5)</p>
 <p>A <a href="#/def-glm">GLM</a> has three components: <!-- check-term-links: allow: "components" is ordinary English here --> the <a href="#/def-outcome-distribution">outcome distribution</a>, the <a href="#/def-link-function">link function</a> <span class="math inline">\(g\)</span>, and the <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
 <p>Consider modeling the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> (disease/no disease) as a function of continuous predictors, using the logit link.</p>
 <p>Identify the three components of the GLM. <!-- check-term-links: allow: "Identify" is an instruction here --></p>
@@ -2991,91 +3011,95 @@ Figure&nbsp;21: The <a href="#/def-inverse-link">inverse links</a> available in 
 <div class="csl-right-inline">M. A. Hernán and J. M. Robins, <em>Causal inference: What if</em>. Chapman &amp; Hall/CRC, 2020. Available: <a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/</a>
 </div>
 </div>
-<div id="ref-bliss1935beetles" class="csl-entry" role="listitem">
+<div id="ref-palmerpenguins" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">A. M. Horst, A. P. Hill, and K. B. Gorman, <em><span class="nocase">palmerpenguins</span>: <span>Palmer</span> <span>Archipelago</span> (<span>Antarctica</span>) penguin data</em>. 2020. doi: <a href="https://doi.org/10.5281/zenodo.3960218">10.5281/zenodo.3960218</a>.</div>
+</div>
+<div id="ref-bliss1935beetles" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">C. I. Bliss, <span>“The calculation of the dosage-mortality curve,”</span> <em>Annals of Applied Biology</em>, vol. 22, no. 1, pp. 134–167, 1935, doi: <a href="https://doi.org/10.1111/j.1744-7348.1935.tb07713.x">10.1111/j.1744-7348.1935.tb07713.x</a>.</div>
 </div>
 <div id="ref-wikipedia_regression_analysis" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Regression analysis — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Regression_analysis">https://en.wikipedia.org/wiki/Regression_analysis</a>
 </div>
 </div>
 <div id="ref-wiktionary_outcome" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Outcome — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/outcome">https://en.wiktionary.org/wiki/outcome</a>
 </div>
 </div>
 <div id="ref-wiktionary_event" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Event — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/event">https://en.wiktionary.org/wiki/event</a>
 </div>
 </div>
 <div id="ref-rosenman1975coronary" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, <span>“Coronary heart disease in the <span>Western Collaborative Group Study</span>: Final follow-up experience of 8 1/2 years,”</span> <em>JAMA</em>, vol. 233, no. 8, pp. 872–877, 1975, doi: <a href="https://doi.org/10.1001/jama.1975.03260080034016">10.1001/jama.1975.03260080034016</a>.</div>
 </div>
 <div id="ref-wiktionary_predictor_variable" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Predictor variable — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/predictor_variable">https://en.wiktionary.org/wiki/predictor_variable</a>
 </div>
 </div>
 <div id="ref-wikipedia_dependent_independent_variables" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Dependent and independent variables — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Dependent_and_independent_variables">https://en.wikipedia.org/wiki/Dependent_and_independent_variables</a>
 </div>
 </div>
 <div id="ref-dunn2018generalized" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">P. K. Dunn and G. K. Smyth, <em>Generalized linear models with examples in <span>R</span></em>, vol. 53. Springer, 2018. Available: <a href="https://link.springer.com/book/10.1007/978-1-4419-0118-7">https://link.springer.com/book/10.1007/978-1-4419-0118-7</a>
 </div>
 </div>
 <div id="ref-wikipedia_linear_predictor_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Linear predictor function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Linear_predictor_function">https://en.wikipedia.org/wiki/Linear_predictor_function</a>
 </div>
 </div>
 <div id="ref-dobson4e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
+<div class="csl-left-margin">[19] </div>
 <div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. Available: <a href="https://doi.org/10.1201/9781315182780">https://doi.org/10.1201/9781315182780</a>
 </div>
 </div>
 <div id="ref-wikipedia_link_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div>
+<div class="csl-left-margin">[20] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Link function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Link_function">https://en.wikipedia.org/wiki/Link_function</a>
 </div>
 </div>
 <div id="ref-wiktionary_inverse" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[20] </div>
+<div class="csl-left-margin">[21] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Inverse — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/inverse">https://en.wiktionary.org/wiki/inverse</a>
 </div>
 </div>
 <div id="ref-wiktionary_link" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div>
+<div class="csl-left-margin">[22] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Link — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/link">https://en.wiktionary.org/wiki/link</a>
 </div>
 </div>
 <div id="ref-wikipedia_generalized_linear_model" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div>
+<div class="csl-left-margin">[23] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Generalized linear model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Generalized_linear_model">https://en.wikipedia.org/wiki/Generalized_linear_model</a>
 </div>
 </div>
 <div id="ref-wiktionary_glm" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div>
+<div class="csl-left-margin">[24] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“GLM — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/GLM">https://en.wiktionary.org/wiki/GLM</a>
 </div>
 </div>
 <div id="ref-wiktionary_interaction" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div>
+<div class="csl-left-margin">[25] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Interaction — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/interaction">https://en.wiktionary.org/wiki/interaction</a>
 </div>
 </div>
 <div id="ref-wikipedia_interaction_term" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[25] </div>
+<div class="csl-left-margin">[26] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Interaction (statistics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Interaction_(statistics)">https://en.wikipedia.org/wiki/Interaction_(statistics)</a>
 </div>
 </div>
 <div id="ref-wiktionary_coefficient" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[26] </div>
+<div class="csl-left-margin">[27] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Coefficient — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/coefficient">https://en.wiktionary.org/wiki/coefficient</a>
 </div>
 </div>

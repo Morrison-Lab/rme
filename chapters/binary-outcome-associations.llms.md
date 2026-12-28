@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-28: 16:05:24 (UTC)
+Last modified: 2026-12-28: 17:39:33 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2255,7 +2255,7 @@ T. Lumley, *Complex surveys : A guide to analysis using R*. in Wiley series in s
 
 \[16\]
 
-Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Log-odds>
+Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logit>
 
 \[17\]
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 16:05:24 (UTC)
+Last modified: 2026-12-28: 17:39:33 (UTC)
 
 # 1 Introduction
 
@@ -330,86 +330,98 @@ For an accessible introduction to the distinction between prediction and statist
 
 ## 6.2 Example: Adelie penguins
 
+[Figure 1](#fig-palmer-1) shows the body mass and bill length of Adelie penguins. Heavier penguins tend to have longer bills.
+
 > **NOTE:**
 >
-> [![](Intro-to-GLMs_files/figure-revealjs/fig-palmer-1-1.png)](Intro-to-GLMs_files/figure-revealjs/fig-palmer-1-1.png "Figure 1: Palmer penguins")
+> [![Scatterplot of body mass against bill length for Adelie penguins. Bill length runs from about 32 to 46 millimeters, and body mass from about 2,850 to 4,775 grams. The dots rise from left to right with a wide spread.](Intro-to-GLMs_files/figure-revealjs/palmer-scatter-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-scatter-1.png "Figure 1: Body mass and bill length of Adelie penguins that were measured in Antarctica [@palmerpenguins].")
 >
-> Figure 1: Palmer penguins
+> Figure 1: Body mass and bill length of Adelie penguins that were measured in Antarctica [\[9\]](#ref-palmerpenguins).
 
 ## 6.3 Linear regression
 
-Show R code
-
-``` downlit
-ggpenguins2 <-
-  ggpenguins +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ x,
-    geom = "smooth"
-  )
-
-ggpenguins2 |> print()
-```
+[Figure 2](#fig-palmer-2) adds a straight line, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
 
 > **NOTE:**
 >
-> [![](Intro-to-GLMs_files/figure-revealjs/fig-palmer-2-1.png)](Intro-to-GLMs_files/figure-revealjs/fig-palmer-2-1.png "Figure 2: Palmer penguins with linear regression fit")
+> Show R code
 >
-> Figure 2: Palmer penguins with linear regression fit
+> ``` downlit
+> ggpenguins2 <-
+>   ggpenguins +
+>   stat_smooth(
+>     method = "lm",
+>     formula = y ~ x,
+>     geom = "smooth",
+>     na.rm = TRUE
+>   )
+>
+> ggpenguins2 |> print()
+> ```
+>
+> [![The scatterplot of body mass against bill length for Adelie penguins, with a straight line that rises from about 3,070 grams at a bill length of 32 millimeters to about 4,380 grams at 46 millimeters. A gray band around the line is narrowest in the middle.](Intro-to-GLMs_files/figure-revealjs/palmer-line-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-line-1.png "Figure 2: Body mass and bill length of Adelie penguins [@palmerpenguins], with a fitted straight line and its pointwise 95% confidence band.")
+>
+> Figure 2: Body mass and bill length of Adelie penguins [\[9\]](#ref-palmerpenguins), with a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.4 Curved regression lines
 
-Show R code
-
-``` downlit
-ggpenguins2 <- ggpenguins +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ log(x),
-    geom = "smooth"
-  ) +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-ggpenguins2
-```
+A regression line can also be curved. [Figure 3](#fig-palmer-3) uses the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of bill length in place of bill length. For the bill lengths in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the curve is close to the straight line in [Figure 2](#fig-palmer-2).
 
 > **NOTE:**
 >
-> [![](Intro-to-GLMs_files/figure-revealjs/fig-palmer-3-1.png)](Intro-to-GLMs_files/figure-revealjs/fig-palmer-3-1.png "Figure 3: Palmer penguins - curved regression lines")
+> Show R code
 >
-> Figure 3: Palmer penguins - curved regression lines
+> ``` downlit
+> ggpenguins2 <- ggpenguins +
+>   stat_smooth(
+>     method = "lm",
+>     formula = y ~ log(x),
+>     geom = "smooth",
+>     na.rm = TRUE
+>   )
+> ggpenguins2
+> ```
+>
+> [![The scatterplot of body mass against bill length for Adelie penguins, with a curve that rises from about 3,020 grams at a bill length of 32 millimeters to about 4,330 grams at 46 millimeters. The curve bends down slightly and is close to a straight line.](Intro-to-GLMs_files/figure-revealjs/palmer-curve-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-curve-1.png "Figure 3: Body mass and bill length of Adelie penguins [@palmerpenguins], with the fitted regression curve that is linear in the logarithm of bill length and its pointwise 95% confidence band.")
+>
+> Figure 3: Body mass and bill length of Adelie penguins [\[9\]](#ref-palmerpenguins), with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) regression curve that is linear in the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of bill length and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.5 Multiple regression
 
-Show R code
-
-``` downlit
-ggpenguins <-
-  palmerpenguins::penguins |>
-  ggplot(
-    aes(
-      x = bill_length_mm,
-      y = body_mass_g,
-      color = species
-    )
-  ) +
-  geom_point() +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ x,
-    geom = "smooth"
-  ) +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-ggpenguins |> print()
-```
+A regression can use more than one [predictor](#def-predictors). [Figure 4](#fig-palmer-4) uses bill length and species, and each species gets its own line.
 
 > **NOTE:**
 >
-> [![](Intro-to-GLMs_files/figure-revealjs/fig-palmer-4-1.png)](Intro-to-GLMs_files/figure-revealjs/fig-palmer-4-1.png "Figure 4: Palmer penguins - multiple groups")
+> Show R code
 >
-> Figure 4: Palmer penguins - multiple groups
+> ``` downlit
+> ggpenguins <-
+>   palmerpenguins::penguins |>
+>   ggplot(
+>     aes(
+>       x = bill_length_mm,
+>       y = body_mass_g,
+>       color = species
+>     )
+>   ) +
+>   geom_point(na.rm = TRUE) +
+>   stat_smooth(
+>     method = "lm",
+>     formula = y ~ x,
+>     geom = "smooth",
+>     na.rm = TRUE
+>   ) +
+>   labs(
+>     x = "Bill length (mm)",
+>     y = "Body mass (g)",
+>     color = "Species"
+>   )
+> ggpenguins |> print()
+> ```
+>
+> [![Scatterplot of body mass against bill length for three penguin species, each in its own color with its own rising straight line and gray band. Adelie penguins have the shortest bills. Gentoo penguins are the heaviest, and their line is well above the Chinstrap line at the same bill lengths.](Intro-to-GLMs_files/figure-revealjs/palmer-species-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-species-1.png "Figure 4: Body mass and bill length of three penguin species [@palmerpenguins], with a fitted straight line for each species and its pointwise 95% confidence band.")
+>
+> Figure 4: Body mass and bill length of three penguin species [\[9\]](#ref-palmerpenguins), with a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line for each species and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.6 Modeling non-Gaussian outcomes
 
@@ -444,7 +456,7 @@ ggpenguins |> print()
 >
 > [![](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]. The dose column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.")
 >
-> Figure 5: Mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
+> Figure 5: Mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[10\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
 
 ## 6.7 Why don’t we use linear regression?
 
@@ -505,7 +517,7 @@ In [Figure 6](#fig-beetles-plot1), the observed percentages follow an S shape a
 >
 > [![Percent of beetles that died against dose, for doses of 49 to 77 mg/L, with a rising straight line and a narrow shaded band around it. The eight points follow an S shape around the line: above it at the lowest dose, below it at the third and fourth doses, above it at the fifth to seventh doses, and below it at the highest dose, where the line is above 100%.](Intro-to-GLMs_files/figure-revealjs/beetles-straight-line-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-straight-line-1.png "Figure 6: Straight-line model for the mortality of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles], with a pointwise 95% confidence band.")
 >
-> Figure 6: Straight-line model for the mortality of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles), with a pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 6: Straight-line model for the mortality of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[10\]](#ref-bliss1935beetles), with a pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.8 Zoom out
 
@@ -521,7 +533,7 @@ In [Figure 7](#fig-beetles2), the line is below 0% at low doses and above 100% 
 >
 > [![The same straight line and band, drawn for doses of 40 to 100 mg/L. At 40 mg/L the whole band is below 0%, near minus 40%. At 100 mg/L the whole band is above 100%, near 170%.](Intro-to-GLMs_files/figure-revealjs/beetles-zoom-out-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-zoom-out-1.png "Figure 7: The straight-line model of beetle mortality [@bliss1935beetles] in Figure 6, drawn for doses from 40 to 100 mg/L, with its pointwise 95% confidence band.")
 >
-> Figure 7: The straight-line model of beetle mortality [\[9\]](#ref-bliss1935beetles) in [Figure 6](#fig-beetles-plot1), drawn for doses from 40 to 100 mg/L, with its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 7: The straight-line model of beetle mortality [\[10\]](#ref-bliss1935beetles) in [Figure 6](#fig-beetles-plot1), drawn for doses from 40 to 100 mg/L, with its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.9 log transformation of dose?
 
@@ -545,7 +557,7 @@ The two curves in [Figure 8](#fig-beetles3) are almost the same.
 >
 > [![Two fitted curves with shaded bands for doses of 40 to 100 mg/L. The curve for the log-transformed dose lies almost on top of the straight line, and both bands leave the range from 0% to 100% at both ends.](Intro-to-GLMs_files/figure-revealjs/beetles-log-dose-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-log-dose-1.png "Figure 8: Models of beetle mortality [@bliss1935beetles] that are linear in the dose variable and in its logarithm, with pointwise 95% confidence bands.")
 >
-> Figure 8: Models of beetle mortality [\[9\]](#ref-bliss1935beetles) that are linear in the dose variable and in its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 8: Models of beetle mortality [\[10\]](#ref-bliss1935beetles) that are linear in the dose variable and in its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.10 Logistic regression
 
@@ -579,7 +591,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > [![The two nearly straight curves of the linear models, and an S-shaped logistic regression curve, each with a shaded band. The logistic curve starts near 0% at 40 mg/L, rises steeply between 50 and 70 mg/L, and levels off near 100%. Its band stays between 0% and 100%, and narrows to almost nothing at both ends.](Intro-to-GLMs_files/figure-revealjs/beetles-logistic-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-logistic-1.png "Figure 9: S-shaped model of beetle mortality [@bliss1935beetles] beside the two linear models from Figure 8, with pointwise 95% confidence bands.")
 >
-> Figure 9: S-shaped model of beetle mortality [\[9\]](#ref-bliss1935beetles) beside the two linear models from [Figure 8](#fig-beetles3), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 9: S-shaped model of beetle mortality [\[10\]](#ref-bliss1935beetles) beside the two linear models from [Figure 8](#fig-beetles3), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 # 7 Structure of regression models
 
@@ -591,7 +603,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > **Definition 1 (Regression model)**
 >
-> A **regression model** is a model for the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), denoted $Y$, given the values of other variables, denoted $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ [\[10\]](#ref-wikipedia_regression_analysis):
+> A **regression model** is a model for the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), denoted $Y$, given the values of other variables, denoted $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ [\[11\]](#ref-wikipedia_regression_analysis):
 >
 > $${{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}
 > \tag{1}$$
@@ -620,7 +632,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > **Definition 3 (Outcome event)**
 >
-> An **outcome event** is something that can happen to a person (or to another unit) during a study, such as a diagnosis, an injury, or a death, and whose occurrence, number, or timing we record in an [outcome variable](#def-outcome) [\[11\]](#ref-wiktionary_outcome), [\[12\]](#ref-wiktionary_event).
+> An **outcome event** is something that can happen to a person (or to another unit) during a study, such as a diagnosis, an injury, or a death, and whose occurrence, number, or timing we record in an [outcome variable](#def-outcome) [\[12\]](#ref-wiktionary_outcome), [\[13\]](#ref-wiktionary_event).
 
 > **NOTE:**
 >
@@ -633,7 +645,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > n_chd <- sum(wcgs_events$chd69 == "Yes")
 > ```
 >
-> The Western Collaborative Group Study followed 3,154 men for coronary heart disease (CHD) [\[13\]](#ref-rosenman1975coronary). The [outcome event](#def-outcome-event) is the first appearance of CHD, such as a heart attack. It happened to 257 of the men during the study.
+> The Western Collaborative Group Study followed 3,154 men for coronary heart disease (CHD) [\[14\]](#ref-rosenman1975coronary). The [outcome event](#def-outcome-event) is the first appearance of CHD, such as a heart attack. It happened to 257 of the men during the study.
 >
 > The study’s [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) records this one [event](#def-outcome-event) in three [outcome variables](#def-outcome):
 >
@@ -698,15 +710,15 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > **Definition 4 (Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features))**
 >
-> The **predictor variables** in a [regression model](#def-regression-model) are the conditioning variables defining [subpopulations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) among which the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [outcome](#def-outcome) might vary [\[14\]](#ref-wiktionary_predictor_variable), [\[15\]](#ref-wikipedia_dependent_independent_variables). They are the variables on the right-hand side of the “\|” (“pipe”) symbol.
+> The **predictor variables** in a [regression model](#def-regression-model) are the conditioning variables defining [subpopulations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) among which the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [outcome](#def-outcome) might vary [\[15\]](#ref-wiktionary_predictor_variable), [\[16\]](#ref-wikipedia_dependent_independent_variables). They are the variables on the right-hand side of the “\|” (“pipe”) symbol.
 >
-> Predictors are also called **regressors**, **covariates**, **independent variables**, **explanatory variables**, **risk factors**, **exposure variables**, **input variables**, **exogenous variables**, **candidate variables**, **carriers**, **manipulated variables**, or **features** and are typically denoted $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. [^2] The names *candidate variables* and *carriers* are from Dunn and Smyth [\[16\]](#ref-dunn2018generalized).
+> Predictors are also called **regressors**, **covariates**, **independent variables**, **explanatory variables**, **risk factors**, **exposure variables**, **input variables**, **exogenous variables**, **candidate variables**, **carriers**, **manipulated variables**, or **features** and are typically denoted $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. [^2] The names *candidate variables* and *carriers* are from Dunn and Smyth [\[17\]](#ref-dunn2018generalized).
 
 > **NOTE:**
 >
 > **Example 7 (Predictors of coronary heart disease)**
 >
-> Investigators in the [Western Collaborative Group Study](#exm-outcome-event-wcgs) recorded each man’s behavior pattern (`dibpat`), age (`age`), and cholesterol level (`chol`) at the start of the study, and whether he later had coronary heart disease (`chd69`) [\[13\]](#ref-rosenman1975coronary).
+> Investigators in the [Western Collaborative Group Study](#exm-outcome-event-wcgs) recorded each man’s behavior pattern (`dibpat`), age (`age`), and cholesterol level (`chol`) at the start of the study, and whether he later had coronary heart disease (`chd69`) [\[14\]](#ref-rosenman1975coronary).
 >
 > - In a [regression model](#def-regression-model) for `chd69` given `dibpat`, `age`, and `chol`, the [outcome](#def-outcome) $Y$ is `chd69`. The [predictors](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ are `dibpat`, `age`, and `chol`. One [subpopulation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) is the men aged 50 with a Type A behavior pattern and a cholesterol level of 200 mg/dL.
 > - In a regression model for `chol` given `age`, the outcome is `chol`, and the only predictor is `age`.
@@ -728,7 +740,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > | exposure | outcome | epidemiology |
 > | feature | label or target | machine learning |
 >
-> Table 4: Common pairings of names for the variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $Y$ in a [regression model](#def-regression-model) ${{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}$, adapted from Wikipedia contributors [\[15\]](#ref-wikipedia_dependent_independent_variables)
+> Table 4: Common pairings of names for the variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $Y$ in a [regression model](#def-regression-model) ${{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}$, adapted from Wikipedia contributors [\[16\]](#ref-wikipedia_dependent_independent_variables)
 
 > **NOTE:**
 >
@@ -777,11 +789,11 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > Later in this chapter, [Figure 21](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
 >
-> Components 2 and 3 together are sometimes called the **systematic component** of the model (for example, in Dunn and Smyth [\[16\]](#ref-dunn2018generalized)).
+> Components 2 and 3 together are sometimes called the **systematic component** of the model (for example, in Dunn and Smyth [\[17\]](#ref-dunn2018generalized)).
 
 > **NOTE:**
 >
-> **Definition 5 (Linear predictor (linear component))** Consider a [regression model](#def-regression-model) with [covariates](#def-predictors) $x_1, \ldots, x_p$ and coefficients $\beta_0, \beta_1, \ldots, \beta_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), with a leading 1 for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **linear predictor** (also called the **linear component**) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the numbers in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[16, Ch. 5\]](#ref-dunn2018generalized), [\[17\]](#ref-wikipedia_linear_predictor_function), [\[18, p. 36\]](#ref-dobson4e):
+> **Definition 5 (Linear predictor (linear component))** Consider a [regression model](#def-regression-model) with [covariates](#def-predictors) $x_1, \ldots, x_p$ and coefficients $\beta_0, \beta_1, \ldots, \beta_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), with a leading 1 for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **linear predictor** (also called the **linear component**) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the numbers in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[18\]](#ref-wikipedia_linear_predictor_function), [\[19, p. 36\]](#ref-dobson4e):
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
 > \tag{3}$$
@@ -889,14 +901,14 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > **Definition 6 (Link function)**
 >
-> Consider a [regression model](#def-regression-model) with [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$ be the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [outcome](#def-outcome). A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) that takes this conditional mean to the linear predictor [\[16, Ch. 5\]](#ref-dunn2018generalized), [\[18, p. 57\]](#ref-dobson4e), [\[19\]](#ref-wikipedia_link_function). It is denoted $g$:
+> Consider a [regression model](#def-regression-model) with [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$ be the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [outcome](#def-outcome). A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) that takes this conditional mean to the linear predictor [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[19, p. 57\]](#ref-dobson4e), [\[20\]](#ref-wikipedia_link_function). It is denoted $g$:
 >
 > $${g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > \tag{8}$$
 
 > **NOTE:**
 >
-> **Definition 7 (Inverse link, inverse link function)** Let $g$ be a [link function](#def-link-function) that is strictly monotone on the set of possible [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The **inverse link** (also called the **inverse link function**) is the [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) of $g$ [\[20\]](#ref-wiktionary_inverse), [\[21\]](#ref-wiktionary_link). It is denoted ${g^{-1}}$, and it takes the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ back to the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
+> **Definition 7 (Inverse link, inverse link function)** Let $g$ be a [link function](#def-link-function) that is strictly monotone on the set of possible [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The **inverse link** (also called the **inverse link function**) is the [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) of $g$ [\[21\]](#ref-wiktionary_inverse), [\[22\]](#ref-wiktionary_link). It is denoted ${g^{-1}}$, and it takes the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ back to the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
 >
 > $$\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{g^{-1}}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
 > \tag{9}$$
@@ -1031,7 +1043,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > **Definition 8 (Outcome distribution, random component)**
 >
-> In a [regression model](#def-regression-model), the **outcome distribution** (also called the **random component**) is the family of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that the model allows for the [outcome](#def-outcome) $Y$ given the [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[16, Ch. 5\]](#ref-dunn2018generalized), [\[18, p. 57\]](#ref-dobson4e), [\[22\]](#ref-wikipedia_generalized_linear_model). Examples are the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) families. Each distribution has a [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$. [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their covariates.
+> In a [regression model](#def-regression-model), the **outcome distribution** (also called the **random component**) is the family of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that the model allows for the [outcome](#def-outcome) $Y$ given the [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[19, p. 57\]](#ref-dobson4e), [\[23\]](#ref-wikipedia_generalized_linear_model). Examples are the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) families. Each distribution has a [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$. [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their covariates.
 
 > **NOTE:**
 >
@@ -1067,7 +1079,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 >
 > **Definition 9 (Generalized linear model, GLM)**
 >
-> A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm)** (**GLM**) is a [regression model](#def-regression-model) for an [outcome](#def-outcome) $Y$ given [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[16, Ch. 5\]](#ref-dunn2018generalized), [\[18, p. 57\]](#ref-dobson4e), [\[22\]](#ref-wikipedia_generalized_linear_model), [\[23\]](#ref-wiktionary_glm):
+> A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm)** (**GLM**) is a [regression model](#def-regression-model) for an [outcome](#def-outcome) $Y$ given [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[19, p. 57\]](#ref-dobson4e), [\[23\]](#ref-wikipedia_generalized_linear_model), [\[24\]](#ref-wiktionary_glm):
 >
 > 1.  an [outcome distribution](#def-outcome-distribution) with [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$, where [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their covariates;
 >
@@ -1126,7 +1138,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >
 > **Definition 10 (Interaction)**
 >
-> Consider a [regression model](#def-regression-model) whose [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two [covariates](#def-predictors) $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the [difference](https://morrison-lab.github.io/mds/#def-difference) in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[18, Ch. 6\]](#ref-dobson4e), [\[24\]](#ref-wiktionary_interaction).
+> Consider a [regression model](#def-regression-model) whose [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two [covariates](#def-predictors) $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the [difference](https://morrison-lab.github.io/mds/#def-difference) in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[19, Ch. 6\]](#ref-dobson4e), [\[25\]](#ref-wiktionary_interaction).
 
 [Definition 10](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 10](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
@@ -1134,7 +1146,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >
 > **Definition 11 (Interaction term)**
 >
-> An **[interaction term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term)** is a term in a [linear predictor](#def-linear-predictor) that multiplies a [coefficient](#def-linear-predictor) $\beta_{jk}$ by two or more [covariates](#def-predictors), such as $x_j$ and $x_k$ [\[25\]](#ref-wikipedia_interaction_term). The interaction term is then $\beta_{jk} x_j x_k$. A linear predictor with two covariates and their interaction term has the form:
+> An **[interaction term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term)** is a term in a [linear predictor](#def-linear-predictor) that multiplies a [coefficient](#def-linear-predictor) $\beta_{jk}$ by two or more [covariates](#def-predictors), such as $x_j$ and $x_k$ [\[26\]](#ref-wikipedia_interaction_term). The interaction term is then $\beta_{jk} x_j x_k$. A linear predictor with two covariates and their interaction term has the form:
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k
 > \tag{17}$$
@@ -1143,7 +1155,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >
 > **Definition 12 (Interaction coefficient)**
 >
-> The **interaction coefficient** of an [interaction term](#def-interaction-term) $\beta_{jk} x_j x_k$ is its [coefficient](#def-linear-predictor) $\beta_{jk}$, the number multiplied by the product $x_j x_k$ [\[24\]](#ref-wiktionary_interaction), [\[26\]](#ref-wiktionary_coefficient).
+> The **interaction coefficient** of an [interaction term](#def-interaction-term) $\beta_{jk} x_j x_k$ is its [coefficient](#def-linear-predictor) $\beta_{jk}$, the number multiplied by the product $x_j x_k$ [\[25\]](#ref-wiktionary_interaction), [\[27\]](#ref-wiktionary_coefficient).
 
 > **NOTE:**
 >
@@ -1453,9 +1465,9 @@ Each [outcome distribution](#def-outcome-distribution) also singles out one [lin
 
 # 9 The model fitting process
 
-The rest of this chapter is adapted from Dobson and Barnett [\[18, Ch. 2\]](#ref-dobson4e).
+The rest of this chapter is adapted from Dobson and Barnett [\[19, Ch. 2\]](#ref-dobson4e).
 
-Dobson and Barnett [\[18, Sec. 2.1\]](#ref-dobson4e) describes the model fitting process as follows:
+Dobson and Barnett [\[19, Sec. 2.1\]](#ref-dobson4e) describes the model fitting process as follows:
 
 > The model fitting process described in this book involves four steps:
 >
@@ -1467,11 +1479,11 @@ Dobson and Barnett [\[18, Sec. 2.1\]](#ref-dobson4e) describes the model fitting
 >
 > 4.  Inference—for classical or frequentist inference this involves calculating confidence intervals, testing hypotheses about the parameters in the model and interpreting the results.
 
-Note that Dobson and Barnett [\[18\]](#ref-dobson4e) omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (Dobson and Barnett [\[18, Sec. 2.3.1\]](#ref-dobson4e)). We will treat EDA as a “step 0” that precedes these four steps.
+Note that Dobson and Barnett [\[19\]](#ref-dobson4e) omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e)). We will treat EDA as a “step 0” that precedes these four steps.
 
 ## 9.1 Step 0: Exploratory data analysis
 
-Dobson and Barnett [\[18, Sec. 2.3.1\]](#ref-dobson4e):
+Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 
 > Any analysis of data should begin with a consideration of each variable separately, both to check on data quality (for example, are the values plausible?) and to help with model formulation.
 >
@@ -1483,7 +1495,7 @@ Dobson and Barnett [\[18, Sec. 2.3.1\]](#ref-dobson4e):
 
 > **NOTE:**
 >
-> **Example 22 (Exploring the chronic medical conditions data)** Dobson and Barnett [\[18, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1 reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
+> **Example 22 (Exploring the chronic medical conditions data)** Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1 reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
 >
 > | Symbol | Meaning | Column in [`dobson::chronic`](https://rdrr.io/pkg/dobson/man/chronic.html) |
 > |----|----|----|
@@ -1499,7 +1511,7 @@ Dobson and Barnett [\[18, Sec. 2.3.1\]](#ref-dobson4e):
 > chronic$residence <- chronic$place
 > ```
 >
-> Following the three questions of Dobson and Barnett [\[18, Sec. 2.3.1\]](#ref-dobson4e):
+> Following the three questions of Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 >
 > 1.  The outcome $Y$ is a count, so its scale of measurement is discrete and non-negative; the predictor $x$ is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([nominal](https://morrison-lab.github.io/sds/data.html#def-nominal-var)) [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable).
 >
@@ -1522,11 +1534,11 @@ Dobson and Barnett [\[18, Sec. 2.3.1\]](#ref-dobson4e):
 > > #>   country  9  8  5  1  0
 > > ```
 > >
-> > Table 5: Frequency distribution of the number of chronic medical conditions, by residence [\[18, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1
+> > Table 5: Frequency distribution of the number of chronic medical conditions, by residence [\[19, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1
 
 ## 9.2 Step 1: Model specification
 
-Dobson and Barnett [\[18, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 4](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
+Dobson and Barnett [\[19, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 4](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
 
 > **NOTE:**
 >
@@ -1563,7 +1575,7 @@ Dobson and Barnett [\[18, Sec. 2.3.2\]](#ref-dobson4e) describes model specifica
 
 ## 9.3 Step 2: Parameter estimation
 
-Dobson and Barnett [\[18, Sec. 2.3.3\]](#ref-dobson4e) describes the next step as estimating the model’s parameters, for example by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.
+Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step as estimating the model’s parameters, for example by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.
 
 > **NOTE:**
 >
@@ -1791,7 +1803,7 @@ Dobson and Barnett [\[18, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 
 ## 9.4 Step 3: Checking model adequacy
 
-Dobson and Barnett [\[18, Sec. 2.3.4\]](#ref-dobson4e) describes checking a fitted model’s adequacy by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted): summaries of how far each observation falls from its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value). In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean, so raw differences $y_i - \hat{\mu}_i$ are not on a common scale; dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
+Dobson and Barnett [\[19, Sec. 2.3.4\]](#ref-dobson4e) describes checking a fitted model’s adequacy by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted): summaries of how far each observation falls from its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value). In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean, so raw differences $y_i - \hat{\mu}_i$ are not on a common scale; dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
 
 For many of these models, the outcome [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is a function of the mean, its [variance function](../chapters/canonical-links.llms.md#def-variance-function) $V(\mu)$:
 
@@ -1807,13 +1819,13 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
 > \tag{37}$$
 >
-> [\[16, Ch. 7\]](#ref-dunn2018generalized) and 8
+> [\[17, Ch. 7\]](#ref-dunn2018generalized) and 8
 
 > **NOTE:**
 >
-> **Definition 14 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 13](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[16, Ch. 7\]](#ref-dunn2018generalized) and 8.
+> **Definition 14 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 13](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[17, Ch. 7\]](#ref-dunn2018generalized) and 8.
 
-If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1. A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) well above 1 suggests [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[16, Ch. 7\]](#ref-dunn2018generalized). The [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md) page returns to overdispersion.
+If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1. A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) well above 1 suggests [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[17, Ch. 7\]](#ref-dunn2018generalized). The [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md) page returns to overdispersion.
 
 > **NOTE:**
 >
@@ -1865,7 +1877,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 
 ## 9.5 Step 4: Inference
 
-The final step is inference: Dobson and Barnett [\[18, Sec. 2.3.5\]](#ref-dobson4e) lists [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) about the parameters, and interpretation of the results. By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), in large samples $\hat{\beta}$ is approximately Gaussian, with covariance matrix approximated by the inverse of the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$. A 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_j$ is then $\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$, and the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ tests $H_0: \beta_j = 0$.
+The final step is inference: Dobson and Barnett [\[19, Sec. 2.3.5\]](#ref-dobson4e) lists [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) about the parameters, and interpretation of the results. By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), in large samples $\hat{\beta}$ is approximately Gaussian, with covariance matrix approximated by the inverse of the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$. A 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_j$ is then $\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$, and the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ tests $H_0: \beta_j = 0$.
 
 > **NOTE:**
 >
@@ -1965,7 +1977,7 @@ When two analyses of the same data disagree, comparing them part by part shows w
 >
 > **Example 28 (The parts of the beetle analysis)**
 >
-> Here are the parts of the [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) analysis in [Figure 9](#fig-beetles4b), which uses [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from Bliss [\[9\]](#ref-bliss1935beetles):
+> Here are the parts of the [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) analysis in [Figure 9](#fig-beetles4b), which uses [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from Bliss [\[10\]](#ref-bliss1935beetles):
 >
 > - **[Estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand)**: the dose that kills half of the beetles.
 > - **Study design**: an experiment in which each of 8 groups of beetles got one dose of carbon disulphide for five hours.
@@ -2203,7 +2215,7 @@ stopifnot(
 
 > **NOTE:**
 >
-> **Exercise 6 (Identifying GLM components)** (adapted from Dobson and Barnett [\[18\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[16\]](#ref-dunn2018generalized), Chapter 5)
+> **Exercise 6 (Identifying GLM components)** (adapted from Dobson and Barnett [\[19\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[17\]](#ref-dunn2018generalized), Chapter 5)
 >
 > A [GLM](#def-glm) has three components: the [outcome distribution](#def-outcome-distribution), the [link function](#def-link-function) $g$, and the [linear predictor](#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 >
@@ -2289,73 +2301,77 @@ M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC,
 
 \[9\]
 
-C. I. Bliss, “The calculation of the dosage-mortality curve,” *Annals of Applied Biology*, vol. 22, no. 1, pp. 134–167, 1935, doi: [10.1111/j.1744-7348.1935.tb07713.x](https://doi.org/10.1111/j.1744-7348.1935.tb07713.x).
+A. M. Horst, A. P. Hill, and K. B. Gorman, *palmerpenguins: Palmer Archipelago (Antarctica) penguin data*. 2020. doi: [10.5281/zenodo.3960218](https://doi.org/10.5281/zenodo.3960218).
 
 \[10\]
 
-Wikipedia contributors, “Regression analysis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Regression_analysis>
+C. I. Bliss, “The calculation of the dosage-mortality curve,” *Annals of Applied Biology*, vol. 22, no. 1, pp. 134–167, 1935, doi: [10.1111/j.1744-7348.1935.tb07713.x](https://doi.org/10.1111/j.1744-7348.1935.tb07713.x).
 
 \[11\]
 
-Wiktionary contributors, “Outcome — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/outcome>
+Wikipedia contributors, “Regression analysis — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Regression_analysis>
 
 \[12\]
 
-Wiktionary contributors, “Event — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/event>
+Wiktionary contributors, “Outcome — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/outcome>
 
 \[13\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+Wiktionary contributors, “Event — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/event>
 
 \[14\]
 
-Wiktionary contributors, “Predictor variable — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/predictor_variable>
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
 
 \[15\]
 
-Wikipedia contributors, “Dependent and independent variables — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Dependent_and_independent_variables>
+Wiktionary contributors, “Predictor variable — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/predictor_variable>
 
 \[16\]
 
-P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
+Wikipedia contributors, “Dependent and independent variables — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Dependent_and_independent_variables>
 
 \[17\]
 
-Wikipedia contributors, “Linear predictor function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_predictor_function>
+P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
 
 \[18\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+Wikipedia contributors, “Linear predictor function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_predictor_function>
 
 \[19\]
 
-Wikipedia contributors, “Link function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Link_function>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
 
 \[20\]
 
-Wiktionary contributors, “Inverse — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/inverse>
+Wikipedia contributors, “Link function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Link_function>
 
 \[21\]
 
-Wiktionary contributors, “Link — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/link>
+Wiktionary contributors, “Inverse — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/inverse>
 
 \[22\]
 
-Wikipedia contributors, “Generalized linear model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_model>
+Wiktionary contributors, “Link — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/link>
 
 \[23\]
 
-Wiktionary contributors, “GLM — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/GLM>
+Wikipedia contributors, “Generalized linear model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_model>
 
 \[24\]
 
-Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/interaction>
+Wiktionary contributors, “GLM — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/GLM>
 
 \[25\]
 
-Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_(statistics)>
+Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/interaction>
 
 \[26\]
+
+Wikipedia contributors, “Interaction (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_(statistics)>
+
+\[27\]
 
 Wiktionary contributors, “Coefficient — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/coefficient>
 

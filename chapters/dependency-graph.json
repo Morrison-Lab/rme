@@ -2339,7 +2339,7 @@
    "kind": "def",
    "title": "Deviance residual in Poisson regression",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "rme/count-regression#def-pois-pearson-residual",
@@ -2350,6 +2350,16 @@
    "title": "Pearson residual in Poisson regression",
    "external": false,
    "position": 8
+  },
+  {
+   "id": "rme/count-regression#def-pois-std-pearson-residual",
+   "site": "rme",
+   "page": "count-regression",
+   "div": "def-pois-std-pearson-residual",
+   "kind": "def",
+   "title": "Standardized Pearson residual in Poisson regression",
+   "external": false,
+   "position": 9
   },
   {
    "id": "rme/count-regression#def-poisson-reg",
@@ -2372,6 +2382,16 @@
    "position": 1
   },
   {
+   "id": "rme/count-regression#def-sign-function",
+   "site": "rme",
+   "page": "count-regression",
+   "div": "def-sign-function",
+   "kind": "def",
+   "title": "Sign function",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "rme/count-regression#thm-pois-conditional-binomial",
    "site": "rme",
    "page": "count-regression",
@@ -2389,7 +2409,7 @@
    "kind": "thm",
    "title": "The deviance of a Poisson regression model depends only on the observed and fitted counts",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/count-regression#thm-pois-deviance-residual",
@@ -2399,7 +2419,7 @@
    "kind": "thm",
    "title": "Deviance residuals in Poisson regression",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "rme/count-regression#thm-pois-fitted-totals",
@@ -2679,7 +2699,7 @@
    "kind": "cor",
    "title": "Without covariates, the Breslow estimator is the Nelson-Aalen estimator",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-ph-first-order-interval-fail-prob",
@@ -2699,7 +2719,7 @@
    "kind": "cor",
    "title": "The log partial likelihood is concave",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
@@ -2709,7 +2729,7 @@
    "kind": "def",
    "title": "Breslow estimator of the baseline cumulative hazard, Breslow's estimator",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-breslow-ties",
@@ -2719,7 +2739,7 @@
    "kind": "def",
    "title": "Breslow's partial likelihood for tied failures",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-efron-ties",
@@ -2729,7 +2749,7 @@
    "kind": "def",
    "title": "Efron's partial likelihood for tied failures",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-first-order-interval-fail-prob",
@@ -2779,7 +2799,7 @@
    "kind": "def",
    "title": "Risk-set covariate covariance matrix",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean",
@@ -2789,7 +2809,7 @@
    "kind": "def",
    "title": "Risk-set covariate mean",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-risk-set-score",
@@ -2839,7 +2859,7 @@
    "kind": "lem",
    "title": "The profile likelihood at the MLE recovers the partial likelihood",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-mle",
@@ -2849,7 +2869,7 @@
    "kind": "lem",
    "title": "Profile maximum likelihood estimate of each point mass",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-point-mass",
@@ -2859,7 +2879,7 @@
    "kind": "lem",
    "title": "Point-mass optimality of the profile baseline hazard",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-profile-lik",
@@ -2869,7 +2889,7 @@
    "kind": "lem",
    "title": "Profile likelihood in terms of point masses",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-event-chain-rule",
@@ -2877,7 +2897,7 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-ph-event-chain-rule",
    "kind": "lem",
-   "title": "Chain-rule split of an event factor",
+   "title": "The probability of an event is a \"which subject\" factor times a \"whether\" factor",
    "external": false,
    "position": 12
   },
@@ -2887,7 +2907,7 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-ph-single-subj-fail",
    "kind": "lem",
-   "title": "Single-subject failure probability in a risk set",
+   "title": "The failure probability of one subject is a shared factor times a hazard ratio",
    "external": false,
    "position": 9
   },
@@ -2897,7 +2917,7 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-ph-whether-failure",
    "kind": "lem",
-   "title": "The whether-a-failure-occurs factor",
+   "title": "The probability of one failure is a shared factor times the risk-set score total",
    "external": false,
    "position": 11
   },
@@ -2907,7 +2927,7 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-ph-which-subject",
    "kind": "lem",
-   "title": "The which-subject-fails factor",
+   "title": "The partial likelihood contribution approximates the \"which subject\" factor",
    "external": false,
    "position": 13
   },
@@ -2922,6 +2942,16 @@
    "position": 4
   },
   {
+   "id": "rme/fitting-proportional-hazards-models#thm-ph-factored-lik",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "thm-ph-factored-lik",
+   "kind": "thm",
+   "title": "The likelihood is approximately the partial likelihood times a factor that contains the baseline hazard",
+   "external": false,
+   "position": 14
+  },
+  {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
    "site": "rme",
    "page": "fitting-proportional-hazards-models",
@@ -2929,7 +2959,7 @@
    "kind": "thm",
    "title": "The full Hessian for the coefficients is minus a weighted sum of outer products",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-loglik",
@@ -2939,7 +2969,7 @@
    "kind": "thm",
    "title": "The full log-likelihood is a sum over the subjects",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-score",
@@ -2949,7 +2979,7 @@
    "kind": "thm",
    "title": "The full score is a sum of covariate vectors times observed minus expected events",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
@@ -2959,7 +2989,7 @@
    "kind": "thm",
    "title": "The partial Hessian is minus the sum of the risk-set covariance matrices",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik",
@@ -2969,7 +2999,7 @@
    "kind": "thm",
    "title": "The log partial likelihood is a sum over the event times",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-score",
@@ -2979,7 +3009,7 @@
    "kind": "thm",
    "title": "The partial score is a sum of observed minus expected covariates",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/generalized-additive-models#def-b-spline-basis",
@@ -4982,6 +5012,46 @@
    "position": 23
   },
   {
+   "id": "rme/multiple-logistic-regression#cor-wcgs-age-or",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "cor-wcgs-age-or",
+   "kind": "cor",
+   "title": "The exponential of the age coefficient is the odds ratio per year of age for type B personalities",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/multiple-logistic-regression#cor-wcgs-interaction-or",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "cor-wcgs-interaction-or",
+   "kind": "cor",
+   "title": "The exponential of the interaction coefficient is a ratio of two odds ratios",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "rme/multiple-logistic-regression#cor-wcgs-intercept-odds",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "cor-wcgs-intercept-odds",
+   "kind": "cor",
+   "title": "The exponential of the intercept term is the odds of CHD at age 0 for type B personalities",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/multiple-logistic-regression#cor-wcgs-personality-or",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "cor-wcgs-personality-or",
+   "kind": "cor",
+   "title": "The exponential of the personality coefficient is the odds ratio of CHD at age 0",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "rme/multiple-logistic-regression#def-binned-residual",
    "site": "rme",
    "page": "multiple-logistic-regression",
@@ -4989,7 +5059,7 @@
    "kind": "def",
    "title": "Binned residual",
    "external": false,
-   "position": 18
+   "position": 22
   },
   {
    "id": "rme/multiple-logistic-regression#def-cooks-distance-glm",
@@ -4999,7 +5069,7 @@
    "kind": "def",
    "title": "Cook's distance for a GLM",
    "external": false,
-   "position": 17
+   "position": 21
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-residual-logistic",
@@ -5009,7 +5079,7 @@
    "kind": "def",
    "title": "Deviance residual",
    "external": false,
-   "position": 16
+   "position": 20
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-test",
@@ -5019,7 +5089,7 @@
    "kind": "def",
    "title": "Deviance goodness-of-fit test (deviance test)",
    "external": false,
-   "position": 5
+   "position": 9
   },
   {
    "id": "rme/multiple-logistic-regression#def-dfbeta",
@@ -5029,7 +5099,7 @@
    "kind": "def",
    "title": "dfbeta",
    "external": false,
-   "position": 21
+   "position": 25
   },
   {
    "id": "rme/multiple-logistic-regression#def-dfbetas",
@@ -5039,7 +5109,7 @@
    "kind": "def",
    "title": "Standardized dfbeta, dfbetas",
    "external": false,
-   "position": 22
+   "position": 26
   },
   {
    "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow",
@@ -5049,7 +5119,7 @@
    "kind": "def",
    "title": "Hosmer-Lemeshow test",
    "external": false,
-   "position": 7
+   "position": 11
   },
   {
    "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow-stat",
@@ -5059,7 +5129,7 @@
    "kind": "def",
    "title": "Hosmer-Lemeshow statistic",
    "external": false,
-   "position": 6
+   "position": 10
   },
   {
    "id": "rme/multiple-logistic-regression#def-leverage-glm",
@@ -5069,7 +5139,7 @@
    "kind": "def",
    "title": "Leverage for a GLM",
    "external": false,
-   "position": 14
+   "position": 18
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt",
@@ -5079,7 +5149,7 @@
    "kind": "def",
    "title": "Likelihood ratio test (LRT)",
    "external": false,
-   "position": 10
+   "position": 14
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt-statistic",
@@ -5089,7 +5159,7 @@
    "kind": "def",
    "title": "Likelihood ratio test statistic",
    "external": false,
-   "position": 9
+   "position": 13
   },
   {
    "id": "rme/multiple-logistic-regression#def-nested-regression",
@@ -5099,7 +5169,7 @@
    "kind": "def",
    "title": "Nested regression models",
    "external": false,
-   "position": 8
+   "position": 12
   },
   {
    "id": "rme/multiple-logistic-regression#def-partial-residual",
@@ -5109,7 +5179,7 @@
    "kind": "def",
    "title": "Partial residual",
    "external": false,
-   "position": 20
+   "position": 24
   },
   {
    "id": "rme/multiple-logistic-regression#def-pearson-residual",
@@ -5119,7 +5189,7 @@
    "kind": "def",
    "title": "Pearson residual",
    "external": false,
-   "position": 12
+   "position": 16
   },
   {
    "id": "rme/multiple-logistic-regression#def-response-residual-logistic",
@@ -5129,7 +5199,7 @@
    "kind": "def",
    "title": "Response residual",
    "external": false,
-   "position": 11
+   "position": 15
   },
   {
    "id": "rme/multiple-logistic-regression#def-standardized-pearson-residual",
@@ -5139,7 +5209,7 @@
    "kind": "def",
    "title": "Standardized Pearson residual",
    "external": false,
-   "position": 15
+   "position": 19
   },
   {
    "id": "rme/multiple-logistic-regression#def-weighted-hat-matrix-glm",
@@ -5149,7 +5219,7 @@
    "kind": "def",
    "title": "Weighted hat matrix for a GLM",
    "external": false,
-   "position": 13
+   "position": 17
   },
   {
    "id": "rme/multiple-logistic-regression#thm-binned-residual-variance",
@@ -5159,7 +5229,7 @@
    "kind": "thm",
    "title": "The variance of a binned residual is the sum of the outcomes' variances over the squared bin size",
    "external": false,
-   "position": 19
+   "position": 23
   },
   {
    "id": "rme/multiple-logistic-regression#thm-wcgs-age-slope",
@@ -5167,9 +5237,9 @@
    "page": "multiple-logistic-regression",
    "div": "thm-wcgs-age-slope",
    "kind": "thm",
-   "title": "Interpretation of the age coefficient in the WCGS interaction model",
+   "title": "The age coefficient is the slope of the log-odds of CHD over age for type B personalities",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/multiple-logistic-regression#thm-wcgs-interaction",
@@ -5177,9 +5247,9 @@
    "page": "multiple-logistic-regression",
    "div": "thm-wcgs-interaction",
    "kind": "thm",
-   "title": "Interpretation of the interaction coefficient in the WCGS interaction model",
+   "title": "The interaction coefficient is a difference between two slopes of the log-odds over age",
    "external": false,
-   "position": 3
+   "position": 6
   },
   {
    "id": "rme/multiple-logistic-regression#thm-wcgs-intercept",
@@ -5187,7 +5257,7 @@
    "page": "multiple-logistic-regression",
    "div": "thm-wcgs-intercept",
    "kind": "thm",
-   "title": "Interpretation of the intercept in the WCGS interaction model",
+   "title": "The intercept term is the log-odds of CHD at age 0 for type B personalities",
    "external": false,
    "position": 0
   },
@@ -5197,9 +5267,9 @@
    "page": "multiple-logistic-regression",
    "div": "thm-wcgs-personality",
    "kind": "thm",
-   "title": "Interpretation of the personality coefficient in the WCGS interaction model",
+   "title": "The personality coefficient is a difference in log-odds of CHD at age 0",
    "external": false,
-   "position": 2
+   "position": 4
   },
   {
    "id": "rme/multiple-logistic-regression#thm-wcgs-strat-from-contrast",
@@ -5209,7 +5279,7 @@
    "kind": "thm",
    "title": "Converting between the corner-point and stratified parametrizations",
    "external": false,
-   "position": 4
+   "position": 8
   },
   {
    "id": "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
@@ -6142,6 +6212,16 @@
    "position": 16
   },
   {
+   "id": "rme/parametric-survival-models#cor-exp-aft-ph",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "cor-exp-aft-ph",
+   "kind": "cor",
+   "title": "An exponential AFT model is a proportional hazards model",
+   "external": false,
+   "position": 15
+  },
+  {
    "id": "rme/parametric-survival-models#cor-time-unit-hr",
    "site": "rme",
    "page": "parametric-survival-models",
@@ -6149,7 +6229,7 @@
    "kind": "cor",
    "title": "The hazard ratio does not depend on the unit of time",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/parametric-survival-models#def-acceleration-factor",
@@ -6189,7 +6269,7 @@
    "kind": "def",
    "title": "Gamma regression model",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/parametric-survival-models#thm-aft-cuhaz",
@@ -6227,9 +6307,19 @@
    "page": "parametric-survival-models",
    "div": "thm-aft-quantiles",
    "kind": "thm",
-   "title": "AFT models rescale every quantile",
+   "title": "An AFT model divides every baseline quantile by the acceleration factor",
    "external": false,
    "position": 10
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-exp-aft-surv",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-exp-aft-surv",
+   "kind": "thm",
+   "title": "An exponential AFT model raises the baseline survival function to a power",
+   "external": false,
+   "position": 14
   },
   {
    "id": "rme/parametric-survival-models#thm-exp-cuhaz",
@@ -6289,7 +6379,7 @@
    "kind": "thm",
    "title": "The standard deviation is proportional to the mean in gamma regression",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "rme/parametric-survival-models#thm-se-mle-exp",
@@ -6309,7 +6399,7 @@
    "kind": "thm",
    "title": "Changing the unit of time multiplies the hazard by the size of the new unit",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-log-linear",
@@ -6319,7 +6409,7 @@
    "kind": "thm",
    "title": "The Weibull model is a log-linear model for event times",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-ph-aft",
@@ -6329,7 +6419,7 @@
    "kind": "thm",
    "title": "A Weibull proportional hazards model is an AFT model",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-props",
@@ -8200,6 +8290,10 @@
    "rme/canonical-links#def-exponential-dispersion-family"
   ],
   [
+   "rme/canonical-links#def-canonical-link",
+   "rme/canonical-links#def-natural-parameter"
+  ],
+  [
    "rme/canonical-links#def-dispersion-parameter",
    "rme/canonical-links#def-exponential-dispersion-family"
   ],
@@ -8956,6 +9050,18 @@
    "rme/count-regression#def-poisson-reg"
   ],
   [
+   "rme/count-regression#def-pois-std-pearson-residual",
+   "rme/count-regression#def-pois-pearson-residual"
+  ],
+  [
+   "rme/count-regression#def-pois-std-pearson-residual",
+   "rme/count-regression#def-poisson-reg"
+  ],
+  [
+   "rme/count-regression#def-pois-std-pearson-residual",
+   "rme/multiple-logistic-regression#def-leverage-glm"
+  ],
+  [
    "rme/count-regression#def-poisson-reg",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -9476,16 +9582,52 @@
    "rme/fitting-proportional-hazards-models#lem-ph-breslow-point-mass"
   ],
   [
+   "rme/fitting-proportional-hazards-models#lem-ph-event-chain-rule",
+   "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
    "rme/fitting-proportional-hazards-models#lem-ph-single-subj-fail",
-   "rme/intro-to-survival-analysis#def-noninformative-censoring"
+   "rme/fitting-proportional-hazards-models#cor-ph-first-order-interval-fail-prob"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-single-subj-fail",
+   "rme/fitting-proportional-hazards-models#lem-first-order-interval-fail-approx"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-single-subj-fail",
+   "rme/nonparametric-survival-analysis#def-interval-fail-prob"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-single-subj-fail",
+   "rme/proportional-hazards-models#def-hr-vs-baseline"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-single-subj-fail",
+   "rme/proportional-hazards-models#def-ph-model"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-ph-whether-failure",
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
   ],
   [
+   "rme/fitting-proportional-hazards-models#lem-ph-whether-failure",
+   "rme/fitting-proportional-hazards-models#lem-ph-single-subj-fail"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-whether-failure",
+   "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
    "rme/fitting-proportional-hazards-models#lem-ph-which-subject",
-   "rme/fitting-proportional-hazards-models#def-ph-partial-lik"
+   "rme/fitting-proportional-hazards-models#def-ph-partial-lik-contribution"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-which-subject",
+   "rme/fitting-proportional-hazards-models#lem-ph-event-chain-rule"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-which-subject",
+   "rme/fitting-proportional-hazards-models#lem-ph-whether-failure"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-surv-discretized",
@@ -9498,6 +9640,22 @@
   [
    "rme/fitting-proportional-hazards-models#lem-surv-discretized",
    "rme/nonparametric-survival-analysis#def-interval-fail-prob"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-factored-lik",
+   "rme/fitting-proportional-hazards-models#def-ph-partial-lik"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-factored-lik",
+   "rme/fitting-proportional-hazards-models#lem-lik-by-interval"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-factored-lik",
+   "rme/fitting-proportional-hazards-models#lem-ph-whether-failure"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-factored-lik",
+   "rme/proportional-hazards-models#def-base-hazard"
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
@@ -10984,6 +11142,86 @@
    "rme/binary-outcome-associations#def-OR"
   ],
   [
+   "rme/multiple-logistic-regression#cor-wcgs-age-or",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-age-or",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-age-or",
+   "rme/logistic-regression#def-difflogodds"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-age-or",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-age-or",
+   "rme/multiple-logistic-regression#thm-wcgs-age-slope"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-interaction-or",
+   "rme/Intro-to-GLMs#def-interaction-coefficient"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-interaction-or",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-interaction-or",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-interaction-or",
+   "rme/multiple-logistic-regression#thm-wcgs-interaction"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-intercept-odds",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-intercept-odds",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-intercept-odds",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-intercept-odds",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-intercept-odds",
+   "rme/multiple-logistic-regression#thm-wcgs-intercept"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-personality-or",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-personality-or",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-personality-or",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-personality-or",
+   "rme/logistic-regression#def-difflogodds"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-personality-or",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-wcgs-personality-or",
+   "rme/multiple-logistic-regression#thm-wcgs-personality"
+  ],
+  [
    "rme/multiple-logistic-regression#def-binned-residual",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -11134,6 +11372,62 @@
   [
    "rme/multiple-logistic-regression#thm-binned-residual-variance",
    "rme/multiple-logistic-regression#def-binned-residual"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-age-slope",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-age-slope",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-age-slope",
+   "rme/logistic-regression#def-difflogodds"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-age-slope",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-interaction",
+   "rme/Intro-to-GLMs#def-interaction-coefficient"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-interaction",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-interaction",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-interaction",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-intercept",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-intercept",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-intercept",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-personality",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-personality",
+   "rme/logistic-regression#def-difflogodds"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-wcgs-personality",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/nonparametric-survival-analysis#cor-delayed-entry-hazard",
@@ -12080,6 +12374,34 @@
    "rme/overdispersion-excess-zeros#def-zero-truncated-poisson"
   ],
   [
+   "rme/parametric-survival-models#cor-exp-aft-ph",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#cor-exp-aft-ph",
+   "rme/parametric-survival-models#def-acceleration-factor"
+  ],
+  [
+   "rme/parametric-survival-models#cor-exp-aft-ph",
+   "rme/parametric-survival-models#thm-aft-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#cor-exp-aft-ph",
+   "rme/parametric-survival-models#thm-exp-aft-surv"
+  ],
+  [
+   "rme/parametric-survival-models#cor-exp-aft-ph",
+   "rme/proportional-hazards-models#def-base-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#cor-exp-aft-ph",
+   "rme/proportional-hazards-models#def-hr-vs-baseline"
+  ],
+  [
+   "rme/parametric-survival-models#cor-exp-aft-ph",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
    "rme/parametric-survival-models#cor-time-unit-hr",
    "rme/intro-to-survival-analysis#def-hazard"
   ],
@@ -12193,7 +12515,35 @@
   ],
   [
    "rme/parametric-survival-models#thm-aft-quantiles",
+   "rme/parametric-survival-models#def-acceleration-factor"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-quantiles",
    "rme/parametric-survival-models#def-aft"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-quantiles",
+   "rme/proportional-hazards-models#def-base-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-quantiles",
+   "rme/proportional-hazards-models#def-baseline-surv"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-aft-surv",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-aft-surv",
+   "rme/parametric-survival-models#def-acceleration-factor"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-aft-surv",
+   "rme/parametric-survival-models#def-aft"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-aft-surv",
+   "rme/proportional-hazards-models#def-baseline-surv"
   ],
   [
    "rme/parametric-survival-models#thm-exp-cuhaz",

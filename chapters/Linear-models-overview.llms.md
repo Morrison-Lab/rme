@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 16:05:24 (UTC)
+Last modified: 2026-12-28: 17:39:33 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1352,9 +1352,9 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 
 > **NOTE:**
 >
-> **Exercise 15 (Rescaled interaction model in R)** Use R to fit the rescaled [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model, with $A^* = A - 36$ weeks in place of $A$ in [Model 19](#eq-BW-lm-interact).
+> **Exercise 15 (Rescaled interaction model in R)** Consider the rescaled [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model, with $A^* = A - 36$ weeks in place of $A$ in [Model 19](#eq-BW-lm-interact).
 >
-> Compare its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with those of the original model.
+> Compare its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in R with those of the original model.
 
 ------------------------------------------------------------------------
 
@@ -2808,10 +2808,10 @@ $$\begin{aligned}
 >
 > [Fitted values](#def-fitted-value) and predicted values use the same formula, but they answer different questions:
 >
-> - A **fitted value** $\hat y_i$ describes an observation that is already in the dataset. Its outcome $y_i$ helped determine $\hat{\beta}$, so the model has already “seen” $y_i$.
-> - A **predicted value** $\hat y$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to estimate $\hat{\beta}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
+> - A **fitted value** $\hat{y}_i$ describes an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that is already in the dataset. Its [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{i}$ helped determine $\hat{\beta}$, so the model has already “seen” $y_{i}$.
+> - A **predicted value** $\hat{y}$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to estimate $\hat{\beta}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
 >
-> Because each observation pulls the fitted line toward itself, fitted values tend to be closer to their observed outcomes than predicted values are to the outcomes of new observations. So the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_i - \hat y_i$ tend to understate how far off the model’s predictions will be for new data.
+> Because each observation pulls the fitted line toward itself, fitted values tend to be closer to their observed outcomes than predicted values are to the outcomes of new observations. So the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_{i}- \hat{y}_i$ tend to understate how far off the model’s predictions will be for new data.
 
 > **NOTE:**
 >

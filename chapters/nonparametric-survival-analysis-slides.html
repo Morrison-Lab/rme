@@ -3289,7 +3289,7 @@ Table&nbsp;14: Sums of observed and expected events for the 6-MP data.
 </div>
 <hr>
 <p>Let group <span class="math inline">\(g = 1\)</span> be 6-MP and group <span class="math inline">\(g = 2\)</span> be placebo. The Pearson-style approximation to <a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;43</a> is</p>
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: O_g and E_g are the observed and expected counts that survdiff() prints -->
 <p><span id="eq-logrank-pearson-approx"><span class="math display">\[X^2 \approx \sum_{g=1}^{2} \frac{{\mathopen{}\left(O_g - E_g\right)\mathclose{}}^2}{E_g}, \tag{52}\]</span></span></p>
 <p>which <a href="#/tbl-logrank-pearson" class="quarto-xref">Table&nbsp;15</a> computes from <a href="#/tbl-sum-obs-exp" class="quarto-xref">Table&nbsp;14</a>:</p>
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>o_e_summ <span class="sc">|&gt;</span></span>

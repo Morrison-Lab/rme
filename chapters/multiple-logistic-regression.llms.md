@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 16:05:24 (UTC)
+Last modified: 2026-12-28: 17:39:33 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -817,151 +817,293 @@ chd_fit_layers <- list(
 
 > **NOTE:**
 >
-> **Theorem 1 (Interpretation of the intercept in the WCGS interaction model)** In the model of [Equation 1](#eq-wcgs-model-1), write $\omega(p, a) \stackrel{\text{def}}{=}\operatorname{odds}(Y=1|P=p, A=a)$ for the odds of CHD at covariate values $(p, a)$. Then the intercept $\beta_0$ is the log-odds of CHD for a person with type B personality ($P = 0$) and age $0$:
+> **Theorem 1 (The intercept term is the log-odds of CHD at age 0 for type B personalities)**
 >
-> $$\beta_{0} = \eta(P=0,A=0)$$
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$ is the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD for a person of age 0 with a type B personality ($P = 0$):
 >
-> and ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the corresponding odds:
->
-> $${\operatorname{exp}\mathopen{}\left\{\beta_{0}\right\}\mathclose{}} = \omega(P=0,A=0)$$
+> $$\beta_0 = \eta(0, 0)
+> \tag{16}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 2](#exr-logistic-coef-interp), worked in [Solution 2](#sol-logistic-coef-interp).
+> *Proof*. [Equation 3](#eq-wcgs-intxn-beta0), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Example 1 (The fitted WCGS intercept as a log-odds)** The code below compares the intercept of the fitted model (`chd_glm_contrasts`) with the predicted log-odds for a type B participant at age 0, and compares ${\operatorname{exp}\mathopen{}\left\{\hat\beta_0\right\}\mathclose{}}$ with the corresponding predicted odds:
+> **Corollary 1 (The exponential of the intercept term is the odds of CHD at age 0 for type B personalities)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega(p, a)$ of [Equation 2](#eq-wcgs-odds-pa), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$ is the odds of CHD for a person of age 0 with a type B personality ($P = 0$):
 >
-> Show R code
->
-> ``` downlit
-> ex_new <- data.frame(
->   dibpat = factor("Type B", levels = levels(wcgs$dibpat)),
->   age = 0
-> )
-> ex_eta <- predict(chd_glm_contrasts, newdata = ex_new, type = "link")
-> ex_prob <- predict(chd_glm_contrasts, newdata = ex_new, type = "response")
-> ex_odds <- ex_prob / (1 - ex_prob)
-> ex_b0 <- unname(coef(chd_glm_contrasts)["(Intercept)"])
-> ```
->
-> The intercept is -5.8033 and the predicted log-odds is -5.8033. Also, ${\operatorname{exp}\mathopen{}\left\{\hat\beta_0\right\}\mathclose{}}$ is 0.00302 and the predicted odds is 0.00302. These values are tiny because age 0 lies far outside the observed ages, so the intercept is an extrapolation.
+> $${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} = \omega(0, 0)
+> \tag{17}$$
 
 > **NOTE:**
 >
-> **Theorem 2 (Interpretation of the age coefficient in the WCGS interaction model)** In the model of [Equation 1](#eq-wcgs-model-1), write $\omega(p, a) \stackrel{\text{def}}{=}\operatorname{odds}(Y=1|P=p, A=a)$ and $\text{ϙ}_{\omega}(\Delta a = 1 | P = p) \stackrel{\text{def}}{=}\omega(p, a + 1) / \omega(p, a)$. Then for every age $a$, the age coefficient $\beta_A$ is the slope of the log-odds of CHD with respect to age among participants with type B personality ($P = 0$):
->
-> $$\beta_A
-> = \frac{\partial}{\partial a}\eta(P=0, A = a)
-> = \eta(P = 0, A = a + 1)- \eta(P = 0, A = a)$$
->
-> and ${\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}}$ is the odds ratio per one-year difference in age among participants with type B personality:
->
-> $${\operatorname{exp}\mathopen{}\left\{\beta_{A}\right\}\mathclose{}} = \text{ϙ}_{\omega}(\Delta a = 1 | P = 0)$$
+> *Proof*. [Theorem 1](#thm-wcgs-intercept) gives $\beta_0$ as a [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds). The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of these log-odds. [Equation 4](#eq-wcgs-exp-beta0), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 2](#exr-logistic-coef-interp), worked in [Solution 2](#sol-logistic-coef-interp).
+> **Example 1 (The fitted intercept term matches the predicted log-odds at age 0)**
+>
+> [Table 3](#tbl-wcgs-intercept) takes the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) for a person of age 0 with a type B personality.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > intercept_points <- data.frame(dibpat = "Type B", age = 0)
+> > intercept_logodds <- predict(chd_glm_contrasts, newdata = intercept_points)
+> > intercept_risk <- predict(
+> >   chd_glm_contrasts,
+> >   newdata = intercept_points,
+> >   type = "response"
+> > )
+> > intercept_odds <- intercept_risk / (1 - intercept_risk)
+> > intercept_est <- coef(chd_glm_contrasts)[["(Intercept)"]]
+> > exp_intercept_est <- exp(intercept_est)
+> >
+> > tibble::tribble(
+> >   ~Scale, ~`From the coefficient`, ~`From the predictions`,
+> >   "Log-odds", intercept_est, intercept_logodds,
+> >   "Odds", exp_intercept_est, intercept_odds
+> > ) |>
+> >   dplyr::mutate(dplyr::across(-Scale, \(value) signif(value, 4))) |>
+> >   knitr::kable()
+> > ```
+> >
+> > | Scale    | From the coefficient | From the predictions |
+> > |:---------|---------------------:|---------------------:|
+> > | Log-odds |            -5.803000 |            -5.803000 |
+> > | Odds     |             0.003018 |             0.003018 |
+> >
+> > Table 3: The [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [predicted](../chapters/Linear-models-overview.llms.md#def-predicted-value) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD at age 0 with a type B personality.
+>
+> The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers. The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are tiny. Age 0 is far outside the ages in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). This [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is an extrapolation.
 
 > **NOTE:**
 >
-> **Example 2 (The fitted WCGS age coefficient for type B participants)** The code below compares the age coefficient of the fitted model (`chd_glm_contrasts`) with the change in predicted log-odds between ages 50 and 51 for type B participants, and compares ${\operatorname{exp}\mathopen{}\left\{\hat\beta_A\right\}\mathclose{}}$ with the corresponding ratio of predicted odds:
+> **Theorem 2 (The age coefficient is the slope of the log-odds of CHD over age for type B personalities)**
 >
-> Show R code
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD over age, among people with type B personalities ($P = 0$). At every age $a$, it is also the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) for one more year of age:
 >
-> ``` downlit
-> ex_new <- data.frame(
->   dibpat = factor("Type B", levels = levels(wcgs$dibpat)),
->   age = c(50, 51)
-> )
-> ex_eta <- predict(chd_glm_contrasts, newdata = ex_new, type = "link")
-> ex_prob <- predict(chd_glm_contrasts, newdata = ex_new, type = "response")
-> ex_odds <- ex_prob / (1 - ex_prob)
-> ex_bA <- unname(coef(chd_glm_contrasts)["age"])
-> ```
->
-> The age coefficient is 0.0616 and the difference in predicted log-odds is 0.0616. Also, ${\operatorname{exp}\mathopen{}\left\{\hat\beta_A\right\}\mathclose{}}$ is 1.0635 and the ratio of predicted odds is 1.0635.
+> $$\begin{aligned}
+> \beta_A
+> &= \frac{\partial \eta(0, a)}{\partial a}
+> && \text{(slope)}
+> \\
+> &= \eta(0, a + 1) - \eta(0, a)
+> && \text{(one-year difference)}
+> \end{aligned}
+> \tag{18}$$
 
 > **NOTE:**
 >
-> **Theorem 3 (Interpretation of the personality coefficient in the WCGS interaction model)** In the model of [Equation 1](#eq-wcgs-model-1), write $\omega(p, a) \stackrel{\text{def}}{=}\operatorname{odds}(Y=1|P=p, A=a)$. Then the personality coefficient $\beta_P$ is the difference in log-odds of CHD between type A ($P = 1$) and type B ($P = 0$) participants at age $0$:
->
-> $$\beta_P = \eta(P = 1, A = 0) - \eta(P=0, A = 0)$$
->
-> and ${\operatorname{exp}\mathopen{}\left\{\beta_P\right\}\mathclose{}}$ is the corresponding odds ratio:
->
-> $${\operatorname{exp}\mathopen{}\left\{\beta_{P}\right\}\mathclose{}}
-> = \frac{\omega(P=1, A = 0)}{\omega(P=0, A = 0)}$$
+> *Proof*. [Equation 5](#eq-wcgs-intxn-betaA) and [Equation 6](#eq-wcgs-betaA-difference), in the solution to [Exercise 2](#exr-logistic-coef-interp), derive the two equalities.
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 2](#exr-logistic-coef-interp), worked in [Solution 2](#sol-logistic-coef-interp).
+> **Corollary 2 (The exponential of the age coefficient is the odds ratio per year of age for type B personalities)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is this odds ratio for a one-year [difference](https://morrison-lab.github.io/mds/#def-difference) in age, among people with type B personalities ($P = 0$):
+>
+> $${\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}} = \text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)
+> \tag{19}$$
 
 > **NOTE:**
 >
-> **Example 3 (The fitted WCGS personality coefficient)** The code below compares the personality coefficient of the fitted model (`chd_glm_contrasts`) with the difference in predicted log-odds between type A and type B participants at age 0, and compares ${\operatorname{exp}\mathopen{}\left\{\hat\beta_P\right\}\mathclose{}}$ with the corresponding ratio of predicted odds:
->
-> Show R code
->
-> ``` downlit
-> ex_new <- data.frame(
->   dibpat = factor(c("Type B", "Type A"), levels = levels(wcgs$dibpat)),
->   age = 0
-> )
-> ex_eta <- predict(chd_glm_contrasts, newdata = ex_new, type = "link")
-> ex_prob <- predict(chd_glm_contrasts, newdata = ex_new, type = "response")
-> ex_odds <- ex_prob / (1 - ex_prob)
-> ex_bP <- unname(coef(chd_glm_contrasts)["dibpatType A"])
-> ```
->
-> The personality coefficient is 0.3044 and the difference in predicted log-odds is 0.3044. Also, ${\operatorname{exp}\mathopen{}\left\{\hat\beta_P\right\}\mathclose{}}$ is 1.3558 and the ratio of predicted odds is 1.3558.
+> *Proof*. [Theorem 2](#thm-wcgs-age-slope) gives $\beta_A$ as a [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds). The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference in log-odds. [Equation 8](#eq-wcgs-exp-betaA), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Theorem 4 (Interpretation of the interaction coefficient in the WCGS interaction model)** In the model of [Equation 1](#eq-wcgs-model-1), write $\omega(p, a) \stackrel{\text{def}}{=}\operatorname{odds}(Y=1|P=p, A=a)$ and $\text{ϙ}_{\omega}(\Delta a = 1 | P = p) \stackrel{\text{def}}{=}\omega(p, a + 1) / \omega(p, a)$. Then for every age $a$, the interaction coefficient $\beta_{PA}$ is the difference between the slopes of the log-odds of CHD over age for type A ($P = 1$) and type B ($P = 0$) participants:
+> **Example 2 (The fitted age coefficient matches the change in predicted log-odds from age 50 to 51)**
 >
-> $$\beta_{PA} = \frac{\partial}{\partial a}\eta(P=1, A = a) - \frac{\partial}{\partial a}\eta(P=0, A = a)$$
+> [Table 4](#tbl-wcgs-age-slope) takes the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of ages 50 and 51 with type B personalities.
 >
-> and ${\operatorname{exp}\mathopen{}\left\{\beta_{PA}\right\}\mathclose{}}$ is the ratio of the odds ratios per one-year difference in age:
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ages_compared <- c(50, 51)
+> > age_points <- data.frame(dibpat = "Type B", age = ages_compared)
+> > age_logodds <- predict(chd_glm_contrasts, newdata = age_points)
+> > age_risk <- predict(
+> >   chd_glm_contrasts,
+> >   newdata = age_points,
+> >   type = "response"
+> > )
+> > age_odds <- age_risk / (1 - age_risk)
+> > age_logodds_diff <- age_logodds[[2]] - age_logodds[[1]]
+> > age_odds_ratio <- age_odds[[2]] / age_odds[[1]]
+> > age_est <- coef(chd_glm_contrasts)[["age"]]
+> > exp_age_est <- exp(age_est)
+> >
+> > tibble::tribble(
+> >   ~Scale, ~`From the coefficient`, ~`From the predictions`,
+> >   "Difference in log-odds", age_est, age_logodds_diff,
+> >   "Odds ratio", exp_age_est, age_odds_ratio
+> > ) |>
+> >   dplyr::mutate(dplyr::across(-Scale, \(value) signif(value, 4))) |>
+> >   knitr::kable()
+> > ```
+> >
+> > | Scale                  | From the coefficient | From the predictions |
+> > |:-----------------------|---------------------:|---------------------:|
+> > | Difference in log-odds |              0.06156 |              0.06156 |
+> > | Odds ratio             |              1.06300 |              1.06300 |
+> >
+> > Table 4: The age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD between ages 51 and 50 with a type B personality.
+>
+> The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers.
+
+> **NOTE:**
+>
+> **Theorem 3 (The personality coefficient is a difference in log-odds of CHD at age 0)**
+>
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_P$ is the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) of CHD between type A ($P = 1$) and type B ($P = 0$) personalities at age 0:
+>
+> $$\beta_P = \eta(1, 0) - \eta(0, 0)
+> \tag{20}$$
+
+> **NOTE:**
+>
+> *Proof*. [Equation 9](#eq-wcgs-intxn-betaP), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+
+> **NOTE:**
+>
+> **Corollary 3 (The exponential of the personality coefficient is the odds ratio of CHD at age 0)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega(p, a)$ of [Equation 2](#eq-wcgs-odds-pa), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_P$ is the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD that compares type A ($P = 1$) with type B ($P = 0$) personalities at age 0:
+>
+> $${\operatorname{exp}\mathopen{}\left\{\beta_P\right\}\mathclose{}} = \frac{\omega(1, 0)}{\omega(0, 0)}
+> \tag{21}$$
+
+> **NOTE:**
+>
+> *Proof*. [Theorem 3](#thm-wcgs-personality) gives $\beta_P$ as a [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds). The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference in log-odds. [Equation 10](#eq-wcgs-exp-betaP), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+
+> **NOTE:**
+>
+> **Example 3 (The fitted personality coefficient matches a difference in predicted log-odds at age 0)**
+>
+> [Table 5](#tbl-wcgs-personality) takes the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of age 0 with each personality type.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > types_compared <- c("Type B", "Type A")
+> > personality_points <- data.frame(dibpat = types_compared, age = 0)
+> > personality_logodds <- predict(chd_glm_contrasts, newdata = personality_points)
+> > personality_risk <- predict(
+> >   chd_glm_contrasts,
+> >   newdata = personality_points,
+> >   type = "response"
+> > )
+> > personality_odds <- personality_risk / (1 - personality_risk)
+> > personality_diff <- personality_logodds[[2]] - personality_logodds[[1]]
+> > personality_or <- personality_odds[[2]] / personality_odds[[1]]
+> > personality_est <- coef(chd_glm_contrasts)[["dibpatType A"]]
+> > exp_personality_est <- exp(personality_est)
+> >
+> > tibble::tribble(
+> >   ~Scale, ~`From the coefficient`, ~`From the predictions`,
+> >   "Difference in log-odds", personality_est, personality_diff,
+> >   "Odds ratio", exp_personality_est, personality_or
+> > ) |>
+> >   dplyr::mutate(dplyr::across(-Scale, \(value) signif(value, 4))) |>
+> >   knitr::kable()
+> > ```
+> >
+> > | Scale                  | From the coefficient | From the predictions |
+> > |:-----------------------|---------------------:|---------------------:|
+> > | Difference in log-odds |               0.3044 |               0.3044 |
+> > | Odds ratio             |               1.3560 |               1.3560 |
+> >
+> > Table 5: The personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD between type A and type B personalities at age 0.
+>
+> The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers.
+
+> **NOTE:**
+>
+> **Theorem 4 (The interaction coefficient is a difference between two slopes of the log-odds over age)**
+>
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [difference](https://morrison-lab.github.io/mds/#def-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\frac{\partial \eta(p, a)}{\partial a}$ of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) over age, type A personalities ($P = 1$) minus type B personalities ($P = 0$):
+>
+> $$\beta_{PA} = \frac{\partial \eta(1, a)}{\partial a} - \frac{\partial \eta(0, a)}{\partial a}
+> \tag{22}$$
+
+> **NOTE:**
+>
+> *Proof*. [Equation 12](#eq-wcgs-intxn-betaPA), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+
+> **NOTE:**
+>
+> **Corollary 4 (The exponential of the interaction coefficient is a ratio of two odds ratios)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two odds ratios for a one-year [difference](https://morrison-lab.github.io/mds/#def-difference) in age: the one for type A personalities ($P = 1$) over the one for type B personalities ($P = 0$):
 >
 > $${\operatorname{exp}\mathopen{}\left\{\beta_{PA}\right\}\mathclose{}} =
 > \frac
-> {\text{ϙ}_{\omega}(\Delta a = 1 | P = 1)}
-> {\text{ϙ}_{\omega}(\Delta a = 1 | P = 0)}$$
+> {\text{ϙ}_{\omega}(\Delta a = 1 \mid P = 1)}
+> {\text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)}
+> \tag{23}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 2](#exr-logistic-coef-interp), worked in [Solution 2](#sol-logistic-coef-interp).
+> *Proof*. [Theorem 4](#thm-wcgs-interaction) gives $\beta_{PA}$ as a [difference](https://morrison-lab.github.io/mds/#def-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope). The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference. [Equation 15](#eq-wcgs-exp-betaPA), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Example 4 (The fitted WCGS interaction coefficient)** The code below compares the interaction coefficient of the fitted model (`chd_glm_contrasts`) with the difference between the type A and type B changes in predicted log-odds from age 50 to age 51, and compares ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{PA}\right\}\mathclose{}}$ with the ratio of the two odds ratios:
+> **Example 4 (The fitted interaction coefficient matches a difference between two changes in log-odds)**
 >
-> Show R code
+> [Table 6](#tbl-wcgs-interaction) takes the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of ages 50 and 51 with each personality type.
 >
-> ``` downlit
-> ex_levels <- levels(wcgs$dibpat)
-> ex_new <- data.frame(
->   dibpat = factor(c("Type B", "Type B", "Type A", "Type A"), levels = ex_levels),
->   age = c(50, 51, 50, 51)
-> )
-> ex_eta <- predict(chd_glm_contrasts, newdata = ex_new, type = "link")
-> ex_prob <- predict(chd_glm_contrasts, newdata = ex_new, type = "response")
-> ex_odds <- ex_prob / (1 - ex_prob)
-> ex_or_B <- ex_odds[2] / ex_odds[1]
-> ex_or_A <- ex_odds[4] / ex_odds[3]
-> ex_slope_diff <- (ex_eta[4] - ex_eta[3]) - (ex_eta[2] - ex_eta[1])
-> ex_bPA <- unname(coef(chd_glm_contrasts)["dibpatType A:age"])
-> ```
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > intxn_points <- tibble::tribble(
+> >   ~dibpat, ~age,
+> >   "Type B", 50,
+> >   "Type B", 51,
+> >   "Type A", 50,
+> >   "Type A", 51
+> > )
+> > intxn_logodds <- predict(chd_glm_contrasts, newdata = intxn_points)
+> > intxn_risk <- predict(
+> >   chd_glm_contrasts,
+> >   newdata = intxn_points,
+> >   type = "response"
+> > )
+> > intxn_odds <- intxn_risk / (1 - intxn_risk)
+> > change_type_b <- intxn_logodds[[2]] - intxn_logodds[[1]]
+> > change_type_a <- intxn_logodds[[4]] - intxn_logodds[[3]]
+> > change_diff <- change_type_a - change_type_b
+> > or_type_b <- intxn_odds[[2]] / intxn_odds[[1]]
+> > or_type_a <- intxn_odds[[4]] / intxn_odds[[3]]
+> > or_ratio <- or_type_a / or_type_b
+> > intxn_est <- coef(chd_glm_contrasts)[["dibpatType A:age"]]
+> > exp_intxn_est <- exp(intxn_est)
+> >
+> > tibble::tribble(
+> >   ~Scale, ~`From the coefficient`, ~`From the predictions`,
+> >   "Difference between changes in log-odds", intxn_est, change_diff,
+> >   "Ratio of odds ratios", exp_intxn_est, or_ratio
+> > ) |>
+> >   dplyr::mutate(dplyr::across(-Scale, \(value) signif(value, 4))) |>
+> >   knitr::kable()
+> > ```
+> >
+> > | Scale | From the coefficient | From the predictions |
+> > |:---|---:|---:|
+> > | Difference between changes in log-odds | 0.01034 | 0.01034 |
+> > | Ratio of odds ratios | 1.01000 | 1.01000 |
+> >
+> > Table 6: The [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the matching comparisons of [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and of [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD per year of age, type A minus type B or type A over type B.
 >
-> The interaction coefficient is 0.0103 and the difference in the changes in predicted log-odds is 0.0103. Also, ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{PA}\right\}\mathclose{}}$ is 1.0104 and the ratio of the odds ratio for type A (1.0746) to the odds ratio for type B (1.0635) is 1.0104.
+> The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) per year of age is 1.0746 for type A personalities and 1.0635 for type B personalities. The first of these divided by the second is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of odds ratios in [Table 6](#tbl-wcgs-interaction).
 
 See [Section 5.1.1](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_5#Sec2_5) of Vittinghoff et al. [\[2\]](#ref-vittinghoff2e) for another perspective, also using the `wcgs` data as an example.
 
 ### 1.3.4 Interpreting the model parameter estimates
 
-[Table 3](#tbl-model-corner-point) shows the fitted model.
+[Table 7](#tbl-model-corner-point) shows the fitted model.
 
 Show R code
 
@@ -981,7 +1123,7 @@ chd_glm_contrasts |>
 > | age                   |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.01   | 0.02 | (-0.04, 0.06)  | 0.42  |  0.674  |
 >
-> Table 3: CHD model (corner-point parametrization)
+> Table 7: CHD model (corner-point parametrization)
 
 We can get the corresponding [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) estimates ($e^{\hat{\beta}}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html):
 
@@ -1002,7 +1144,7 @@ chd_glm_contrasts |>
 > | age                   |    1.06    |   0.02   |   (1.02, 1.11)   | 3.01  |  0.003  |
 > | dibpat (Type A) × age |    1.01    |   0.02   |   (0.96, 1.06)   | 0.42  |  0.674  |
 >
-> Table 4: Odds ratio estimates for CHD model
+> Table 8: Odds ratio estimates for CHD model
 
 ### 1.3.5 Stratified parametrization
 
@@ -1010,9 +1152,9 @@ We could instead use a stratified parametrization, which gives each personality 
 
 $$\eta(p, a) \stackrel{\text{def}}{=}
 \gamma_B (1 - p) + \gamma_A p + \delta_B (1 - p) a + \delta_A p a
-\tag{16}$$
+\tag{24}$$
 
-In [Equation 16](#eq-wcgs-model-strat), $\gamma_B$ and $\gamma_A$ are the stratum-specific [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), and $\delta_B$ and $\delta_A$ are the stratum-specific age slopes.
+In [Equation 24](#eq-wcgs-model-strat), $\gamma_B$ and $\gamma_A$ are the stratum-specific [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), and $\delta_B$ and $\delta_A$ are the stratum-specific age slopes.
 
 Show R code
 
@@ -1041,7 +1183,7 @@ chd_glm_strat |>
 > | dibpat (Type B) × age |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.07   | 0.01 |  (0.05, 0.10)  | 5.24  | \< .001 |
 >
-> Table 5: CHD model, stratified parametrization
+> Table 9: CHD model, stratified parametrization
 
 Again, we can get the corresponding [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) ($e^{\beta}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html):
 
@@ -1062,13 +1204,13 @@ chd_glm_strat |>
 > | dibpat (Type B) × age |    1.06    |   0.02   |   (1.02, 1.11)   | 3.01  |  0.003  |
 > | dibpat (Type A) × age |    1.07    |   0.01   |   (1.05, 1.10)   | 5.24  | \< .001 |
 >
-> Table 6: Odds ratio estimates for CHD model
+> Table 10: Odds ratio estimates for CHD model
 
-Compare with [Table 3](#tbl-model-corner-point).
+Compare with [Table 7](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> **Exercise 3** How would you compute the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the stratified parametrization ([Equation 16](#eq-wcgs-model-strat)) from the coefficients of the corner-point parametrization ([Equation 1](#eq-wcgs-model-1))?
+> **Exercise 3** How would you compute the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the stratified parametrization ([Equation 24](#eq-wcgs-model-strat)) from the coefficients of the corner-point parametrization ([Equation 1](#eq-wcgs-model-1))?
 
 > **NOTE:**
 >
@@ -1076,7 +1218,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 >
 > $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa$$
 >
-> Model 2 is the stratified parametrization fitted in `chd_glm_strat`, with linear predictor [Equation 16](#eq-wcgs-model-strat).
+> Model 2 is the stratified parametrization fitted in `chd_glm_strat`, with linear predictor [Equation 24](#eq-wcgs-model-strat).
 >
 > The two parametrizations span the same set of linear-predictor functions, so both models have the same fitted linear predictor $\eta(p, a)$. We can therefore recover the model 2 coefficients by equating the two expressions for $\eta(p, a)$ within each personality-type stratum.
 >
@@ -1096,7 +1238,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 > && \text{(drop the zero terms)}
 > \end{aligned}$$
 >
-> In model 2 ([Equation 16](#eq-wcgs-model-strat)):
+> In model 2 ([Equation 24](#eq-wcgs-model-strat)):
 >
 > $$\begin{aligned}
 > \eta(0, a)
@@ -1116,9 +1258,9 @@ Compare with [Table 3](#tbl-model-corner-point).
 > Equating the two expressions for $\eta(0, a)$, for all ages $a$:
 >
 > $$\gamma_B + \delta_B a = \beta_0 + \beta_A a
-> \tag{17}$$
+> \tag{25}$$
 >
-> Setting $a = 0$ in [Equation 17](#eq-wcgs-strat-match-b):
+> Setting $a = 0$ in [Equation 25](#eq-wcgs-strat-match-b):
 >
 > $$\begin{aligned}
 > \gamma_B + \delta_B \cdot 0
@@ -1134,7 +1276,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 > && \text{(drop the zero terms)}
 > \end{aligned}$$
 >
-> Subtracting $\gamma_B = \beta_0$ from both sides of [Equation 17](#eq-wcgs-strat-match-b) and then setting $a = 1$:
+> Subtracting $\gamma_B = \beta_0$ from both sides of [Equation 25](#eq-wcgs-strat-match-b) and then setting $a = 1$:
 >
 > $$\begin{aligned}
 > \delta_B a
@@ -1166,7 +1308,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 > && \text{(group the constant terms; factor out } a \text{)}
 > \end{aligned}$$
 >
-> In model 2 ([Equation 16](#eq-wcgs-model-strat)):
+> In model 2 ([Equation 24](#eq-wcgs-model-strat)):
 >
 > $$\begin{aligned}
 > \eta(1, a)
@@ -1202,9 +1344,9 @@ Compare with [Table 3](#tbl-model-corner-point).
 > \\
 > \delta_A &= \beta_A + \beta_{PA}
 > \end{aligned}
-> \tag{18}$$
+> \tag{26}$$
 >
-> Solving [Equation 18](#eq-wcgs-strat-from-contrast) for the model 1 coefficients inverts the conversion, so either parametrization determines the other:
+> Solving [Equation 26](#eq-wcgs-strat-from-contrast) for the model 1 coefficients inverts the conversion, so either parametrization determines the other:
 >
 > $$\begin{aligned}
 > \beta_0 &= \gamma_B
@@ -1220,7 +1362,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 > && \text{(subtract the third equation from the fourth)}
 > \end{aligned}$$
 >
-> **Numerical check:** applying [Equation 18](#eq-wcgs-strat-from-contrast) to the fitted model 1 coefficients ([Table 3](#tbl-model-corner-point)) reproduces the fitted model 2 coefficients ([Table 5](#tbl-chd-strat)):
+> **Numerical check:** applying [Equation 26](#eq-wcgs-strat-from-contrast) to the fitted model 1 coefficients ([Table 7](#tbl-model-corner-point)) reproduces the fitted model 2 coefficients ([Table 9](#tbl-chd-strat)):
 >
 > Show R code
 >
@@ -1247,7 +1389,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> **Theorem 5 (Converting between the corner-point and stratified parametrizations)** Let $\beta_0$, $\beta_P$, $\beta_A$ and $\beta_{PA}$ be the coefficients of the corner-point parametrization ([Equation 1](#eq-wcgs-model-1)). Let $\gamma_B$ and $\gamma_A$ be the stratum-specific intercepts, and $\delta_B$ and $\delta_A$ the stratum-specific age slopes, of the stratified parametrization of the same linear predictor ([Equation 16](#eq-wcgs-model-strat)). Then:
+> **Theorem 5 (Converting between the corner-point and stratified parametrizations)** Let $\beta_0$, $\beta_P$, $\beta_A$ and $\beta_{PA}$ be the coefficients of the corner-point parametrization ([Equation 1](#eq-wcgs-model-1)). Let $\gamma_B$ and $\gamma_A$ be the stratum-specific intercepts, and $\delta_B$ and $\delta_A$ the stratum-specific age slopes, of the stratified parametrization of the same linear predictor ([Equation 24](#eq-wcgs-model-strat)). Then:
 >
 > $$\begin{aligned}
 > \gamma_B &= \beta_0
@@ -1317,7 +1459,7 @@ Compare with [Table 3](#tbl-model-corner-point).
 >
 > Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and our model has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of our model, and let $\ell_{\text{full}}$ be the maximized log-likelihood of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model), which has one parameter per covariate pattern. The **deviance goodness-of-fit test**, also called the **deviance test**, uses the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of our model as its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) [\[5\]](#ref-wikipedia_deviance_statistics):
 >
-> $$D \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}} - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} \tag{19}$$
+> $$D \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}} - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} \tag{27}$$
 >
 > If our model is correct and there are enough data, then $D \ \dot{\sim} \ \chi^2(q - p)$. We compare $D$ to that $\chi^2$ distribution, and a large $D$ suggests that our model is wrong.
 
@@ -1418,7 +1560,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 >
 > The **Hosmer-Lemeshow statistic** compares the observed and expected numbers of both the events and the non-events [\[8\]](#ref-wiktionary_statistic):
 >
-> $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{20}$$
+> $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{28}$$
 >
 > In Dobson and Barnett [\[6, Sec. 7.8\]](#ref-dobson4e), p. 169, the observed frequencies are $o$ and the expected frequencies are $e$.
 
@@ -1426,7 +1568,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 >
 > **Definition 3 (Hosmer-Lemeshow test)** If each group has enough [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in it, the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat) approximately follows a $\chi^2$ distribution. Simulations found that it has approximately $g-2$ degrees of freedom [\[6, Sec. 7.5\]](#ref-dobson4e), p. 164. The **Hosmer-Lemeshow test** compares the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) to that distribution, using a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $V$ that has it [\[9\]](#ref-wikipedia_hosmer-lemeshow_test). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is:
 >
-> $$\text{p-value} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(V\ge X^2\right)\mathclose{}} \tag{21}$$
+> $$\text{p-value} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(V\ge X^2\right)\mathclose{}} \tag{29}$$
 >
 > A small p-value indicates a lack of fit.
 
@@ -1445,9 +1587,9 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > \\ &= -(s_c - \hat{s}_c)
 > && \text{(factor out } -1 \text{)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{30}$$
 >
-> So we can combine the two terms for group $c$ in [Equation 20](#eq-hosmer-lemeshow):
+> So we can combine the two terms for group $c$ in [Equation 28](#eq-hosmer-lemeshow):
 >
 > $$\begin{aligned}
 > &\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}
@@ -1466,7 +1608,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > \\ &\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c (1 - \hat{s}_c / n_c)}
 > && \text{(divide by } n_c \text{)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{31}$$
 >
 > Some books and software give the [statistic](#def-hosmer-lemeshow-stat) with this single term per group. The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is smaller than $\hat{s}_c$, so adding up $(s_c - \hat{s}_c)^2 / \hat{s}_c$ without the non-events gives a smaller number than the statistic unless $s_c = \hat{s}_c$ in every group.
 
@@ -1561,7 +1703,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > > | (0.114,0.147\] | 275 | 48 | 36.8 | 227 | 238.2 | 3.93 |
 > > | (0.147,0.222\] | 314 | 51 | 57.2 | 263 | 256.8 | 0.82 |
 > >
-> > Table 7: Observed and expected CHD events and non-events in the WCGS study, by decile of [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability)
+> > Table 11: Observed and expected CHD events and non-events in the WCGS study, by decile of [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability)
 >
 > Show R code
 >
@@ -1576,7 +1718,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > #>  7.642395  0.469158
 > ```
 >
-> Adding up the last set of values in [Table 7](#tbl-hosmer-lemeshow-wcgs) gives $X^2 = 7.64$. With $g = 10$ groups, we compare it to a $\chi^2(8)$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is $p(\chi^2(8) > 7.64) = 0.47$, so we find no [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) lack of fit. The events alone would add up to only $6.78$.
+> Adding up the last set of values in [Table 11](#tbl-hosmer-lemeshow-wcgs) gives $X^2 = 7.64$. With $g = 10$ groups, we compare it to a $\chi^2(8)$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is $p(\chi^2(8) > 7.64) = 0.47$, so we find no [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) lack of fit. The events alone would add up to only $6.78$.
 >
 > The `performance_hosmer()` function from the [{performance}](https://easystats.github.io/performance/) package does the same calculation.
 >
@@ -1622,7 +1764,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 >
 > **Example 8 (Changing the number of groups for the WCGS CHD model)**
 >
-> To see how much the grouping matters, we repeat the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) for our CHD model with 5, 8, 10, and 20 groups. These numbers of groups are arbitrary choices on both sides of the usual ten. Each time, we cut at evenly spaced [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) of the [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), so that the groups are about equal in size. [Table 8](#tbl-hosmer-lemeshow-groups) compares the four tests.
+> To see how much the grouping matters, we repeat the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) for our CHD model with 5, 8, 10, and 20 groups. These numbers of groups are arbitrary choices on both sides of the usual ten. Each time, we cut at evenly spaced [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) of the [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), so that the groups are about equal in size. [Table 12](#tbl-hosmer-lemeshow-groups) compares the four tests.
 >
 > > **NOTE:**
 > >
@@ -1659,7 +1801,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > > |     10 |      7.64 |                  8 |    0.47 |
 > > |     20 |     18.16 |                 18 |    0.45 |
 > >
-> > Table 8: [Hosmer-Lemeshow tests](#def-hosmer-lemeshow) of the WCGS CHD model with different numbers of groups
+> > Table 12: [Hosmer-Lemeshow tests](#def-hosmer-lemeshow) of the WCGS CHD model with different numbers of groups
 >
 > All four use the same model and the same participants, but the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) changes from $0.21$ to $0.76$.
 
@@ -1684,19 +1826,19 @@ The next comparison needs two models of a particular kind.
 >
 > The model in [Equation 1](#eq-wcgs-model-1) has this [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for personality type $p$ and age $a$:
 >
-> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa \tag{24}$$
+> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa \tag{32}$$
 >
 > Setting $\beta_{PA} = 0$ removes the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction):
 >
-> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a \tag{25}$$
+> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a \tag{33}$$
 >
-> So the model in [Equation 25](#eq-nested-wcgs-reduced) is [nested](#def-nested-regression) in the model in [Equation 24](#eq-nested-wcgs-full).
+> So the model in [Equation 33](#eq-nested-wcgs-reduced) is [nested](#def-nested-regression) in the model in [Equation 32](#eq-nested-wcgs-full).
 >
 > Now replace age with height $h$:
 >
-> $$\eta(p, h) = \beta_0 + \beta_P p + \beta_H h \tag{26}$$
+> $$\eta(p, h) = \beta_0 + \beta_P p + \beta_H h \tag{34}$$
 >
-> The models in [Equation 25](#eq-nested-wcgs-reduced) and [Equation 26](#eq-nested-wcgs-height) are not nested. A constraint on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a model never adds a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) to it. Each of these models has a predictor that the other one lacks, so no constraint on either model gives the other.
+> The models in [Equation 33](#eq-nested-wcgs-reduced) and [Equation 34](#eq-nested-wcgs-height) are not nested. A constraint on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a model never adds a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) to it. Each of these models has a predictor that the other one lacks, so no constraint on either model gives the other.
 
 A larger maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is not, by itself, evidence that one model is better than another: adding parameters to a model can never decrease its maximized log-likelihood, so the more complex of two nested models always fits at least as well. For [nested models](#def-nested-regression), the [likelihood ratio test](#def-lrt) accounts for this complexity difference by testing whether the improvement in fit is larger than chance alone would produce:
 
@@ -1706,7 +1848,7 @@ A larger maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLE
 >
 > Suppose a [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) with $p_{\text{red}}$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is [nested](#def-nested-regression) in a [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) with $p_{\text{full}} > p_{\text{red}}$ coefficients. Let $\hat{\theta}_{\text{full}}$ and $\hat{\theta}_{\text{red}}$ be the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the full and reduced models, respectively. The **likelihood ratio test statistic** is twice the gap between the two maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) [\[14\]](#ref-wikipedia_likelihood_ratio_test):
 >
-> $$\Lambda\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}} \tag{27}$$
+> $$\Lambda\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}} \tag{35}$$
 
 > **NOTE:**
 >
@@ -1803,7 +1945,7 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 > \\ &= 0.18
 > && \text{(multiplication)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{36}$$
 >
 > The [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) has $p_{\text{full}} = 4$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) has $p_{\text{red}} = 3$, so the null distribution is $\chi^2(p_{\text{full}} - p_{\text{red}}) = \chi^2(1)$, and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is $p(\chi^2(1) > 0.18) = 0.674$. The LRT finds no significant evidence that the interaction term improves the fit.
 >
@@ -1930,7 +2072,7 @@ chd_glm_contrasts_grouped |>
 > | age                   |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.01   | 0.02 | (-0.04, 0.06)  | 0.42  |  0.674  |
 >
-> Table 9: CHD model with grouped `wcgs` data
+> Table 13: CHD model with grouped `wcgs` data
 
 [Figure 11](#fig-wcgs-model-grouped-data) draws the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion):
 
@@ -2241,7 +2383,7 @@ For our CHD model, the [p-value](https://morrison-lab.github.io/sds/inference.ht
 >
 > Let $\mathbf{H}$ be the weighted hat matrix ([Definition 9](#def-weighted-hat-matrix-glm)). The **leverage** $h_k$ of covariate pattern $k$ is the $k$-th diagonal element of $\mathbf{H}$:
 >
-> $$h_k \stackrel{\text{def}}{=}H_{kk} \tag{29}$$
+> $$h_k \stackrel{\text{def}}{=}H_{kk} \tag{37}$$
 >
 > This definition generalizes the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) of a linear model to the weighted hat matrix.
 
@@ -2273,12 +2415,12 @@ For large sample sizes, the Pearson and [deviance residuals](#def-deviance-resid
 >
 > Here $\ell_{\text{full}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)$ is the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) contribution from [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$. Summing over the $q$ covariate patterns gives that model’s log-likelihood:
 >
-> $$\ell_{\text{full}} \stackrel{\text{def}}{=}\sum_{k=1}^{q} \ell_{\text{full}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \tag{30}$$
+> $$\ell_{\text{full}} \stackrel{\text{def}}{=}\sum_{k=1}^{q} \ell_{\text{full}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \tag{38}$$
 >
 > The **deviance residual** for covariate pattern $k$ is [\[16\]](#ref-wiktionary_deviance), [\[17\]](#ref-wiktionary_residual)
 >
 > $$d_k \stackrel{\text{def}}{=}\operatorname{sign}(y_k - n_k \hat{\pi}_k)
-> {\mathopen{}\left\{\sqrt{2[\ell_{\text{full}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)]}\right\}\mathclose{}} \tag{31}$$
+> {\mathopen{}\left\{\sqrt{2[\ell_{\text{full}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)]}\right\}\mathclose{}} \tag{39}$$
 
 ### 3.4.2 Standardized deviance residuals
 
@@ -2376,7 +2518,7 @@ stopifnot(chd_individual$converged)
 > Sort the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) by their [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) or by a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), and cut the sorted list into [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin). A **binned residual** ${\bar{\hat{\varepsilon}}}$ is the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [response residuals](#def-response-residual-logistic) $\hat{\varepsilon}_i$ in one bin [\[3\]](#ref-rocke2021epi204), [\[18\]](#ref-gelman2026arm). For a bin with $m$ observations, numbered 1 to $m$,
 >
 > $${\bar{\hat{\varepsilon}}} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{i=1}^{m} \hat{\varepsilon}_i
-> \tag{32}$$
+> \tag{40}$$
 >
 > With one observation per person, $\hat{\varepsilon}_i = {\mathopen{}\left(y_i - \hat{\pi}_i\right)\mathclose{}}$, where $y_i$ is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) (coded 0 for no and 1 for yes) and $\hat{\pi}_i$ is the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability).
 
@@ -2405,14 +2547,14 @@ stopifnot(chd_individual$converged)
 > \\ &= 0.075
 > \\ &\quad \text{(multiply)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{41}$$
 
 > **NOTE:**
 >
 > **Theorem 6 (The variance of a binned residual is the sum of the outcomes’ variances over the squared bin size)** Let $Y_1, \ldots, Y_m$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1, \ldots, \pi_m$. Let ${\bar{\Delta}} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{i=1}^{m} {\mathopen{}\left(Y_i - \pi_i\right)\mathclose{}}$ be the [binned residual](#def-binned-residual) with the true probabilities in place of the predicted ones. Its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({\bar{\Delta}}\right)\mathclose{}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the outcomes’ variances divided by the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $m$:
 >
 > $${\operatorname{Var}\mathopen{}\left({\bar{\Delta}}\right)\mathclose{}} = \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} \sum_{i=1}^{m} \pi_i {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}
-> \tag{34}$$
+> \tag{42}$$
 
 > **NOTE:**
 >
@@ -2429,7 +2571,7 @@ stopifnot(chd_individual$converged)
 > \\ &= \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} \sum_{i=1}^{m} \pi_i {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}
 > \\ &\quad \text{(variance of a Bernoulli outcome)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{43}$$
 
 > **NOTE:**
 >
@@ -2541,7 +2683,7 @@ stopifnot(chd_individual$converged)
 > The **partial residual** of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) is [\[3\]](#ref-rocke2021epi204), [\[19, Sec. 10.4\]](#ref-rms2e)
 >
 > $$\hat{\varepsilon}_{ij}^{\text{partial}} \stackrel{\text{def}}{=}\hat{\beta}_j x_{ij} + \frac{{\mathopen{}\left(y_i - \hat{\pi}_i\right)\mathclose{}}}{\hat{\pi}_i {\mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}}}
-> \tag{36}$$
+> \tag{44}$$
 >
 > where $\hat{\beta}_j$ is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $x_{ij}$ is the value of the predictor, $y_i$ is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) (coded 0 for no and 1 for yes), and $\hat{\pi}_i$ is the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability).
 
@@ -2643,7 +2785,7 @@ stopifnot(chd_individual$converged)
 > The **dfbeta** of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the change in its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ when the model is refitted without observation $i$ [\[19\]](#ref-rms2e), Equation 20.29, [\[3\]](#ref-rocke2021epi204):
 >
 > $$\text{dfbeta}_{ij} \stackrel{\text{def}}{=}{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}
-> \tag{37}$$
+> \tag{45}$$
 >
 > where $\hat{\beta}_{j(-i)}$ is the estimate from the other observations.
 
@@ -2654,7 +2796,7 @@ stopifnot(chd_individual$converged)
 > The **standardized dfbeta** (**dfbetas**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the [dfbeta](#def-dfbeta) divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ from the fit to all observations [\[19\]](#ref-rms2e), Equation 20.29:
 >
 > $$\text{dfbetas}_{ij} \stackrel{\text{def}}{=}\frac{{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
-> \tag{38}$$
+> \tag{46}$$
 >
 > The division lets us compare coefficients that have different units.
 
@@ -2746,7 +2888,7 @@ Details in [sec](../chapters/multiple-logistic-regression.llms.md#sec-gof); here
 **Deviance test** ([def](#def-deviance-test)) $$D \stackrel{\text{def}}{=}2(\ell_{\text{full}} - \ell(\hat{\beta}; \mathbf x)),
 \qquad D \ \dot{\sim} \ \chi^2(q - p)$$
 
-**Hosmer-Lemeshow test** ([def](#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 = \sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \ \dot{\sim} \ \chi^2(g-2) \tag{39}$$
+**Hosmer-Lemeshow test** ([def](#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 = \sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \ \dot{\sim} \ \chi^2(g-2) \tag{47}$$
 
 **Pearson chi-squared GOF test** (sum of squared Pearson residuals, [def](#def-pearson-residual)) $$X^2 = \sum_{k=1}^q X_k^2 \ \dot{\sim} \ \chi^2(q-p)$$
 
