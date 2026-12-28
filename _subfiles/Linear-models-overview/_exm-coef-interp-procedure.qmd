@@ -1,0 +1,113 @@
+:::{#exm-coef-interp-procedure}
+#### Interpreting the coefficients of the parallel-lines model
+
+The [linear predictor](#def-linear-predictor) of [Model @eq-lm-parallel] is the [mean](@pds:def-cond-expectation) birthweight
+at sex [indicator](@sds:def-indicator-variable) $m$ and gestational age $a$ in weeks.
+The indicator is 1 for males and 0 for females:
+
+$$
+\lincomp(m,a) = \b_0 + \b_M m + \b_A a
+$$ {#eq-exm-interp-linear-predictor}
+
+Gestational age is [continuous](@sds:def-continuous-var),
+so step 2 of the [procedure](#def-coef-interp-procedure) [differentiates](@mds:def-derivative):
+
+$$
+\ba
+\deriv{a}\lincomp(m,a)
+&= \deriv{a}\paren{\b_0 + \b_M m + \b_A a}
+&& \text{(the model)}
+\\ &= \deriv{a}\b_0 + \deriv{a}\paren{\b_M m} + \deriv{a}\paren{\b_A a}
+&& \text{(linearity)}
+\\ &= 0 + 0 + \b_A
+&& \text{(differentiate each term)}
+\\ &= \b_A
+&& \text{(add)}
+\ea
+$$ {#eq-exm-interp-age}
+
+No other [covariate](#def-predictors) is left, so step 3 changes nothing.
+The [coefficient](#def-linear-predictor) $\b_A$ is the [slope of](@mds:def-slope) mean birthweight with respect to gestational age,
+for either sex.
+
+Sex is [discrete](@sds:def-discrete-var),
+so step 2 takes a [difference](@mds:def-difference):
+
+$$
+\ba
+\lincomp(1,a) - \lincomp(0,a)
+&= \paren{\b_0 + \b_M \cdot 1 + \b_A a} - \paren{\b_0 + \b_M \cdot 0 + \b_A a}
+&& \text{(the model)}
+\\ &= \paren{\b_0 + \b_M + \b_A a} - \paren{\b_0 + \b_A a}
+&& \text{(multiply)}
+\\ &= \b_M
+&& \text{(cancel)}
+\ea
+$$ {#eq-exm-interp-sex}
+
+The covariate $a$ cancels, so step 3 changes nothing here either.
+The coefficient $\b_M$ is the difference in mean birthweight between males and females
+with the same gestational age.
+@fig-coef-interp-procedure marks both quantities on the [fitted model](@sds:def-fitted-model).
+
+::::{#fig-coef-interp-procedure}
+
+```{r}
+#| label: coef-interp-procedure
+#| code-fold: true
+#| fig-alt: >-
+#|   Two parallel rising lines of mean birthweight
+#|   against gestational age from 35 to 42 weeks.
+#|   The line for males is higher than the line for females.
+#|   A dashed vertical segment joins the lines at 37 weeks.
+#|   A step under the line for females runs from 39 to 40 weeks,
+#|   then up to the line.
+b1 <- coef(bw_lm1)
+interp_slope <- b1[["age"]]
+interp_gap <- b1[["sexmale"]]
+interp_lines <- dplyr::distinct(bw, age, sex)
+interp_lines$weight <- predict(bw_lm1, newdata = interp_lines)
+female_at <- function(age) b1[["(Intercept)"]] + interp_slope * age
+gap_bottom <- female_at(37)
+step_bottom <- female_at(39)
+
+ggplot2::ggplot(interp_lines) +
+  ggplot2::aes(x = age, y = weight, colour = sex) +
+  ggplot2::geom_line() +
+  ggplot2::annotate(
+    "segment",
+    x = 37,
+    xend = 37,
+    y = gap_bottom,
+    yend = gap_bottom + interp_gap,
+    linetype = "dashed"
+  ) +
+  ggplot2::annotate(
+    "segment",
+    x = 39,
+    xend = 40,
+    y = step_bottom,
+    yend = step_bottom
+  ) +
+  ggplot2::annotate(
+    "segment",
+    x = 40,
+    xend = 40,
+    y = step_bottom,
+    yend = step_bottom + interp_slope
+  ) +
+  ggplot2::labs(
+    x = "Gestational age (weeks)",
+    y = "Mean birthweight (grams)",
+    colour = "Sex"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Fitted](@sds:def-fitted-model) parallel-lines model for birthweight.
+The dashed segment has length $\eb_M = `r round(interp_gap, 1)`$ grams.
+The step rises by $\eb_A = `r round(interp_slope, 1)`$ grams in one week.
+
+::::
+
+:::

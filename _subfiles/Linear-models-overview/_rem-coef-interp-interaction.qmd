@@ -1,0 +1,10 @@
+:::{#rem-coef-interp-interaction}
+#### An interaction coefficient takes step 2 twice
+
+For an [interaction coefficient](#def-interaction-coefficient) $\b_{jk}$,
+apply step 2 of the [general procedure](#def-coef-interp-procedure) once for each of the two [covariates](#def-predictors).
+First [differentiate](@mds:def-derivative) or [difference](@mds:def-difference) the [linear predictor](#def-linear-predictor) with respect to $\predvar_j$.
+The result is the [slope of](@mds:def-slope) $\predvar_j$, as a [function](@mcs:def-function) of $\predvar_k$.
+Then differentiate or difference that [slope](@mds:def-slope) with respect to $\predvar_k$.
+The result is the change in slopes, which equals $\b_{jk}$.
+:::

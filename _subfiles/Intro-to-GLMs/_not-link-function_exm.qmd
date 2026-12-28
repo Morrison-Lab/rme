@@ -1,10 +1,46 @@
 :::{#exm-not-link-function}
 #### A function that is not a link function
 
-For a Gaussian outcome, whose mean can be any real number,
-$g(\mu) = \mu^2$ is not a valid link function,
-because it is not monotone on $(-\infty, \infty)$.
-Both $\mu = -1$ and $\mu = 1$ give $g(\mu) = 1$,
-so a linear predictor $\eta(\vx) = 1$ does not determine the mean,
-and $g$ has no inverse link.
+Suppose that the [outcome](#def-outcome) is [Gaussian](@pds:def-normal),
+so its [mean](@pds:def-cond-expectation) $\mean$ can be any [real number](@mcs:def-real-numbers).
+The [square](@mds:def-square) function $\linkf{\mean} = \mean^2$ is then not a [link function](#def-link-function),
+because it is not monotone:
+it falls for negative values of $\mean$ and rises for positive values.
+
+Both $\mean = -1$ and $\mean = 1$ have the square 1.
+A [linear predictor](#def-linear-predictor) value of 1 therefore does not determine the mean,
+and the square function has no [inverse link](#def-inverse-link).
+@fig-not-link-function marks these two values.
+
+::: {#fig-not-link-function}
+
+```{r}
+#| label: not-link-function
+#| code-fold: true
+#| fig-alt: >-
+#|   A U-shaped curve of the square of the mean, for means from -2 to 2.
+#|   A dashed horizontal line at height 1
+#|   crosses the curve at two points, where the mean is -1 and 1.
+square_mean <- seq(-2, 2, by = 0.05)
+square_values <- tibble::tibble(mean = square_mean, square = square_mean^2)
+square_points <- tibble::tribble(
+  ~mean, ~square,
+  -1, 1,
+  1, 1
+)
+
+ggplot2::ggplot(square_values) +
+  ggplot2::aes(x = mean, y = square) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::geom_point(data = square_points, size = 3) +
+  ggplot2::labs(x = "Mean of the outcome", y = "Square of the mean") +
+  ggplot2::theme_bw()
+```
+
+The [square](@mds:def-square) of the [mean](@pds:def-cond-expectation).
+The [points](@lads:def-real-coordinate-space) mark the two values of the mean whose square is 1.
+
+:::
+
 :::

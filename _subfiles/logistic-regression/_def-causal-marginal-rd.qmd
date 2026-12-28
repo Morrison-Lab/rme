@@ -1,0 +1,16 @@
+:::{#def-causal-marginal-rd}
+#### Causal marginal risk difference, CMRD, causal risk difference
+
+<!-- wiktionary-link: no-entry: Causal marginal risk difference, CMRD, causal risk difference -->
+
+The **causal marginal risk difference**, also called the **CMRD** or the **causal risk difference**,
+is the [risk difference](#def-RD) between [exposure](@pds:def-exposure) levels 1 and 0,
+computed from the two [causal marginal risks](#def-causal-marginal-risk)
+[@hernan2020causal, Section 1.3].
+It is denoted $\text{CMRD}$:
+
+$$
+\text{CMRD} \eqdef \prob_1 - \prob_0
+$$ {#eq-def-causal-marginal-rd}
+
+:::

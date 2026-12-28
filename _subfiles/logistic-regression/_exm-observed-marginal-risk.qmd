@@ -1,0 +1,78 @@
+:::{#exm-observed-marginal-risk}
+#### Observed marginal risk as an average over age groups
+
+@exm-observed-marginal-risk-direct [estimates](@sds:def-estimate) the [observed marginal risk](#def-observed-marginal-risk) for Type A men directly.
+Let $Z$ be the [indicator](@sds:def-indicator-variable) of an age of 50 years or older.
+
+```{r}
+#| label: wcgs-age-strata-setup
+#| code-fold: true
+
+wcgs_clean$age_ge50 <- as.numeric(wcgs_clean$age >= 50)
+wcgs_exposed <- wcgs_clean[wcgs_clean$dibpat == "Type A", ]
+pi1_z0 <- mean(wcgs_exposed$chd69_binary[wcgs_exposed$age_ge50 == 0])
+pi1_z1 <- mean(wcgs_exposed$chd69_binary[wcgs_exposed$age_ge50 == 1])
+p_z1_a1 <- mean(wcgs_exposed$age_ge50)
+round(p_z1_a1, 3)
+```
+
+Among the Type A men,
+the [estimated](@sds:def-estimate) [conditional risks](#def-cond-predicted-risk) are $\eprobf{1, 0} = `r round(pi1_z0, 3)`$ under age 50
+and $\eprobf{1, 1} = `r round(pi1_z1, 3)`$ at age 50 or older.
+The estimated [probability](@pds:def-probability) $\condPr{Z = 1}{\Trtvar = 1}$ of being 50 or older is `r round(p_z1_a1, 3)`.
+By @thm-observed-marginal-risk:
+
+$$
+\ba
+\eprobf{1}
+&= (1 - `r round(p_z1_a1, 3)`)(`r round(pi1_z0, 3)`)
++ (`r round(p_z1_a1, 3)`)(`r round(pi1_z1, 3)`)
+&& \text{(average over the age groups)}
+\\ &= `r round((1 - p_z1_a1) * pi1_z0 + p_z1_a1 * pi1_z1, 3)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-observed-marginal-risk}
+
+This average equals the direct estimate in @eq-exm-observed-marginal-risk-direct.
+@fig-observed-marginal-risk shows the two conditional risks and their average.
+
+::: {#fig-observed-marginal-risk}
+
+```{r}
+#| label: observed-marginal-risk-average
+#| code-fold: true
+#| fig-alt: >-
+#|   Two points for the estimated risk of coronary heart disease
+#|   among Type A men: about 0.09 under age 50
+#|   and about 0.16 at age 50 or older.
+#|   A dashed horizontal line at about 0.11 marks the average.
+#|   The larger point, for men under 50, is closer to the line.
+age_group_risks <- tibble::tribble(
+  ~age_group, ~risk, ~share,
+  "Under 50", pi1_z0, 1 - p_z1_a1,
+  "50 or older", pi1_z1, p_z1_a1
+) |>
+  dplyr::mutate(age_group = forcats::fct_inorder(age_group))
+
+ggplot2::ggplot(age_group_risks) +
+  ggplot2::aes(x = age_group, y = risk, size = share) +
+  ggplot2::geom_point() +
+  ggplot2::geom_hline(yintercept = pi1_direct, linetype = "dashed") +
+  ggplot2::scale_size_area(max_size = 10) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Age (years)",
+    y = "Estimated risk of CHD",
+    size = "Share of the Type A men"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Estimated](@sds:def-estimate) [conditional risks](#def-cond-predicted-risk) of CHD among Type A men, by age group.
+The dashed line marks the [observed marginal risk](#def-observed-marginal-risk).
+It is closer to the [risk](#def-risk-epi) of the larger group.
+
+:::
+
+:::

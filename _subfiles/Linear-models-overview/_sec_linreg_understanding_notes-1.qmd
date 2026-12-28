@@ -1,26 +1,39 @@
 ::: notes
-For the systematic part of the model,
-here $\vb \eqdef (\beta_0,\beta_1,\ldots,\beta_p)$
-is the coefficient vector.
+In @eq-lm-general-form,
+the symbol $\simind$ stands for "[independent](@pds:def-indpt)ly distributed as".
 
-Here $p$ is the number of [covariates](#def-predictors)
-excluding the intercept.
-The vector $\vx_i$ includes an intercept entry equal to 1,
-so $\vx_i$ has length $p+1$.
+The first line of @eq-lm-general-form is the [**random part**](#def-outcome-distribution) of the model:
+it gives each [outcome](#def-outcome) a [Gaussian distribution](@pds:def-normal).
 
-Terminology varies across texts.
-[@dobson4e, p. 36] uses this two-part formulation explicitly
-(probability distribution
-+
-mean/link equation/linear component).
-[@vittinghoff2e, pp. 72-73]
-uses the labels
-**systematic part**
-and
-**random part**.
-[@dunn2018generalized, p. 11]
-uses the labels
-**random component**
-and
-**systematic component**.
+The second line is the [**systematic part**](#def-linear-predictor):
+it states how the [mean](@pds:def-cond-expectation) depends on the [covariates](#def-predictors).
+In terms of the [coefficients](#def-linear-predictor),
+the mean is:
+
+$$
+\ba
+\mean_i
+&= \lincomp(\vpredvar_i)
+&& \text{(systematic part of the model)}
+\\
+&= \dprodf{\vpredvar_i}{\vb}
+&& \text{(linear predictor as a dot product)}
+\\
+&= \b_0 + \b_1 \predvar_{i1} + \cdots + \b_p \predvar_{ip}
+&& \text{(expand the dot product)}
+\ea
+$$ {#eq-lm-systematic-part}
+
+Here $\vb = (\b_0, \b_1, \ldots, \b_p)$ is the [vector](@lads:def-column-vector) of coefficients,
+and $p$ is the number of covariates,
+not counting the [intercept term](@sds:def-slr-intercept).
+The vector $\vpredvar_i$ starts with a 1 for the intercept term,
+so it has length $p+1$.
+
+Terminology varies across texts:
+
+- @dobson4e [p. 36] describes a model as a [probability distribution](@pds:def-distribution) and an equation for the mean,
+  and calls the right-hand side of that equation the "[linear component](#def-linear-predictor)".
+- @vittinghoff2e [pp. 72-73] use the names "systematic part" and "random part".
+- @dunn2018generalized [p. 11] use the names "[random component](#def-outcome-distribution)" and "systematic component".
 :::

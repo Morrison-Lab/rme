@@ -1,0 +1,14 @@
+:::{#exm-causal-marginal-risk-illustration}
+#### Causal marginal risk for Type A behavior
+
+<!-- no-figure: the example restates one supposed value, and a plot of one number shows nothing more -->
+
+@exm-potential-mean supposes a [proportion](@mds:def-proportion) of the WCGS cohort who would have developed CHD
+if every man in it had shown Type A behavior.
+That proportion is the [causal marginal risk](#def-causal-marginal-risk) for Type A behavior:
+
+$$
+\prob_1 = `r round(pi1_direct, 3)`
+$$ {#eq-exm-causal-marginal-risk-illustration}
+
+:::

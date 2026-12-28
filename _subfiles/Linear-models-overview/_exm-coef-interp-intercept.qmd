@@ -1,0 +1,21 @@
+:::{#exm-coef-interp-intercept}
+#### Interpreting the intercept term of the parallel-lines model
+<!-- no-figure: the example only substitutes 0 for both covariates -->
+
+In [Model @eq-lm-parallel],
+the [reference levels](@sds:def-reference-level) of sex and gestational age are both coded as 0.
+Set both [covariates](#def-predictors) to these levels in the [linear predictor](#def-linear-predictor):
+
+$$
+\ba
+\lincomp(0,0)
+&= \b_0 + \b_M \cdot 0 + \b_A \cdot 0
+&& \text{(substitute 0 for both covariates)}
+\\ &= \b_0
+&& \text{(multiply and add)}
+\ea
+$$ {#eq-exm-interp-intercept}
+
+The [intercept term](@sds:def-slr-intercept) $\b_0$ is the [mean](@pds:def-cond-expectation) birthweight of females
+at a gestational age of 0 weeks.
+:::

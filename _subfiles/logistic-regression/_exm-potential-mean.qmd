@@ -1,0 +1,21 @@
+:::{#exm-potential-mean}
+#### Potential mean for Type A behavior
+
+<!-- no-figure: the example supposes one value, and a plot of one number shows nothing more -->
+
+@exm-observed-marginal-risk-direct [estimates](@sds:def-estimate) the [risk](#def-risk-epi) of CHD
+among the men in the WCGS who had Type A behavior:
+
+$$
+\eprobf{1} = `r round(pi1_direct, 3)`
+$$ {#eq-exm-potential-mean-observed}
+
+Suppose, hypothetically, that the same [proportion](@mds:def-proportion) of the whole cohort would have developed CHD by 1969
+if every man in it had shown Type A behavior ($\trtvar = 1$).
+Under that supposition, the [potential mean](#def-potential-mean) for the cohort is:
+
+$$
+\mean_1 = `r round(pi1_direct, 3)`
+$$ {#eq-exm-potential-mean}
+
+:::

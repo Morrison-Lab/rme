@@ -1,0 +1,9 @@
+:::{#rem-coef-interp-scale}
+#### The result is on the scale of the linear predictor
+
+The [general procedure](#def-coef-interp-procedure) interprets a [coefficient](#def-linear-predictor) on the scale of the [linear predictor](#def-linear-predictor). <!-- check-term-links: allow: scale means the units of measurement here, not a scale parameter -->
+In [Gaussian linear regression](#def-lm-general-form),
+the [link function](#def-link-function) is the [identity function](https://en.wikipedia.org/wiki/Identity_function).
+The linear predictor is then the [mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vX = \vx}$,
+so the interpretation is already in the units of the mean [outcome](#def-outcome).
+:::
