@@ -58,12 +58,13 @@ In @fig-surv-discretized, the grid product stays on the curve.
 #| code-fold: true
 #| fig-alt: "A curve that falls from 1 at year 0 to about 0.82 at year 2. Four marks lie on it, at years 0, 0.5, 1, and 1.5. Text beside each of the last three says: times 0.951."
 library(ggplot2)
+factor_text <- sprintf("\u00d7 %.3f", grid_factor)
 grid_marks <-
   tibble::tibble(step = 0:3) |>
   dplyr::mutate(
     years = step / 2,
     surv = grid_factor^step,
-    text = dplyr::if_else(step == 0, "", "\u00d7 0.951")
+    text = dplyr::if_else(step == 0, "", factor_text)
   )
 ggplot(grid_marks) +
   aes(x = years, y = surv) +
