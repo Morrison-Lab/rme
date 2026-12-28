@@ -2,8 +2,10 @@
 
 #### Competing Risks Data
 
-**Competing risks data** arise when multiple events can occur,
-and follow-up can end due to occurrence of one or more of those types of events,
-precluding observation of at least one of the other event types.
+<!-- wiktionary-link: no-entry: competing risks data -->
+<!-- def-prose-ok: a kind of data, with no formula -->
+**Competing risks data** are [data](@sds:def-data-set) on the times of two or more types of event, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+in which the first event keeps us from observing at least one of the other types <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+in the same person [@klein2003survival, p. 50].
 
 :::

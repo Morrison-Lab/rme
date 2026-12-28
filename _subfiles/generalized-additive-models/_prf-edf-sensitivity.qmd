@@ -1,0 +1,30 @@
+::: proof
+Each [fitted value](#def-fitted-value) is one entry of $\matr{S}_\l \voutvar$,
+so its [partial derivative](@mds:def-partial-derivative) with respect to its own [outcome](#def-outcome) is
+
+$$
+\ba
+\deriv{\outvari} \eoutvar_i
+&= \deriv{\outvari} \sumto{j}{\nobs} (\matr{S}_\l)_{ij} \outvar_j
+&& \text{(entry } i \text{ of } \matr{S}_\l \voutvar\text{)}
+\\ &= \sumto{j}{\nobs} (\matr{S}_\l)_{ij} \deriv{\outvari} \outvar_j
+&& \text{(} \matr{S}_\l \text{ does not depend on } \voutvar\text{)}
+\\ &= (\matr{S}_\l)_{ii}
+&& \text{(only the term } j = i \text{ depends on } \outvari\text{)}
+\ea
+$$ {#eq-edf-sensitivity-one}
+
+Adding these up gives
+
+$$
+\ba
+\sumin \deriv{\outvari} \eoutvar_i
+&= \sumin (\matr{S}_\l)_{ii}
+&& \text{(@eq-edf-sensitivity-one)}
+\\ &= \trf{\matr{S}_\l}
+&& \text{(definition of the trace)}
+\\ &= \text{EDF}(\l)
+&& \text{(@def-effective-degrees-of-freedom)}
+\ea
+$$ {#eq-edf-sensitivity-sum}
+:::

@@ -1,0 +1,19 @@
+:::{#def-base-hazard}
+
+#### Baseline hazard, base hazard, reference hazard
+
+<!-- wiktionary-link: no-entry: Baseline hazard -->
+<!-- wiktionary-link: no-entry: base hazard -->
+<!-- wiktionary-link: no-entry: reference hazard -->
+
+The **baseline hazard**
+(also called the **base hazard** or **reference hazard**)
+is the [conditional hazard function](#def-cond-hazard)
+for the subpopulation of individuals
+whose [covariates](#def-predictors) are all equal to their [reference levels](@sds:def-reference-level)
+[@dobson4e, p. 228].
+It is denoted $\haz_0(t)$ or $\lambda_0(t)$:
+
+{{< include _subfiles/proportional-hazards-models/_eq-def-baseline-haz.qmd >}}
+
+:::

@@ -1,11 +1,16 @@
 :::{#def-acceleration-factor}
 #### Acceleration factor
 
-For a covariate vector $\vx$ and coefficients $\beta_1, \dots, \beta_p$,
-let $\eta(\vx) \eqdef \beta_1 x_1 + \dots + \beta_p x_p$, with no intercept.
-The **acceleration factor** is
+<!-- wiktionary-link: no-entry: acceleration factor -->
+Let $\lincomp(\vx)$ be the [linear predictor](#def-linear-predictor) $\b_1 \predvar_1 + \dots + \b_p \predvar_p$
+for [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+with no [intercept term](@sds:def-slr-intercept).
+The **acceleration factor** for $\vx$,
+denoted $\hazfactor(\vx)$,
+is the [exponential](@mds:def-exponential-function) of that linear predictor
+[@klein2003survival, p. 394]:
 
 $$
-\hazfactor(\vx) \eqdef \expf{\eta(\vx)}.
-$$
+\hazfactor(\vx) \eqdef \expf{\lincomp(\vx)}
+$$ {#eq-acceleration-factor}
 :::

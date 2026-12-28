@@ -15,15 +15,15 @@ format:
 
 # We use different probability models for different data types
 
-* Binary outcomes: [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) models
-* [Event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) outcomes: [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson)/[Negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) models
+* Binary outcomes: [Bernoulli](@pds:def-bernoulli) models
+* [Event rate](@pds:def-event-rate) outcomes: [Poisson](@pds:def-poisson)/[Negative binomial](@pds:def-nb) models
 * Time-to-event outcomes: Survival models
-* Catch-all: [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models
+* Catch-all: [Gaussian](@pds:def-normal) models
 
 # We use different link functions to connect these models with covariates
 
-* Bernoulli models: [logit](binary-outcome-associations.qmd#def-logit-fn) link
-* Count models: log link + [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset)
+* Bernoulli models: [logit](#def-logit-fn) link
+* Count models: log link + [offset](@pds:def-offset)
 * Survival models: log link
 * Gaussian models: identity link
 
@@ -31,14 +31,14 @@ format:
 have analogous structures:
 each row uses model-specific transformations to connect
 the modeled quantity
-to a [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+to a [linear predictor](#def-linear-predictor)
 $\lincomp(\vx) = \dprodf{\vx}{\vb} + \lincomp_0$.
 
 :::{#fig-model-diagrams}
 
 {{< include _subfiles/top-ten-concepts/_fig-model-diagrams-content.qmd >}}
 
-Parallel structures of [GLMs](Intro-to-GLMs.qmd#def-glm) and survival models.
+Parallel structures of [GLMs](#def-glm) and survival models.
 Each row shows the transformation chain from the modeled quantity
 to the linear predictor
 $\lincomp(\vx) = \dprodf{\vx}{\vb} + \lincomp_0$,
@@ -51,22 +51,22 @@ denotes the Cox PH baseline log-hazard term.
 
 # We use maximum likelihood estimation to fit models to data
 
-* [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)
-* [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
-* [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)
-* [hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian)
+* [likelihood](@sds:def-lik)
+* [log-likelihood](@sds:def-loglik)
+* [score function](@sds:def-score)
+* [hessian](@vcods:def-hessian)
 
 # We use asymptotic normality of MLEs to quantify uncertainty about models
 
-* [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf)
-* [expected information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf)
-* [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE)
-* [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
-* [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)
+* [observed information matrix](@sds:def-oinf)
+* [expected information matrix](@sds:def-einf)
+* [standard error](@sds:def-SE)
+* [confidence intervals](@sds:def-confidence-interval)
+* [p-values](@sds:def-p-value)
 
 # We use (log) likelihood ratios to compare models
 
-Sometimes we adjust these comparisons for model size ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic))
+Sometimes we adjust these comparisons for model size ([AIC](@sds:def-aic), [BIC](@sds:def-bic))
 
 # The right analysis depends on the context
 

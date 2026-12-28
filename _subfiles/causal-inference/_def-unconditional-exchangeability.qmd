@@ -1,7 +1,16 @@
 :::{#def-unconditional-exchangeability}
 #### Unconditional exchangeability
 
-**Unconditional exchangeability** ($A \perp\!\!\!\perp (Y(0), Y(1))$)
-holds in perfectly [randomized trials](#sec-causal-rct).
-Exchangeability conditional on $\vec{L}$ (@def-exchangeability) requires adjusting for $\vec{L}$.
+<!-- wiktionary-link: no-entry: unconditional exchangeability -->
+**Unconditional exchangeability** says that the [treatment](@pds:def-exposure) $\Trtvar$
+is [independent](@pds:def-indpt) of the [potential outcomes](#def-potential-outcomes),
+without conditioning on any [covariates](#def-predictors)
+[@hernan2020causal, Section 2.1]:
+
+<!-- def-lhs-ok: a statement of independence, not an equation -->
+$$\Trtvar \ind \paren{\Outvar(0), \Outvar(1)}$$ {#eq-unconditional-exchangeability}
+
+It holds in perfectly [randomized trials](#sec-causal-rct). <!-- check-forward-crossrefs: allow: further reading; the definition does not need that section -->
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
+[Exchangeability](#def-exchangeability) given $\vec{L}$ requires adjusting for $\vec{L}$ instead.
 :::

@@ -1,15 +1,14 @@
 :::{#def-difflog-hazard-from-baseline}
 
 #### difference in log-hazard from baseline
-::: notes
-The difference in log-hazard for covariate pattern $\vx$
-compared to the baseline covariate pattern $\vec{0}$ is:
-:::
 
-$$
-\ba
-\diffloghaz(t|\vx)
-&\eqdef \diffloghaz(t | \vx: \vec{0})
-\ea
-$$
+<!-- wiktionary-link: no-entry: difference in log-hazard from baseline -->
+The **difference in log-hazard from baseline** at time $t$ <!-- check-term-links: allow: the bold name is the term this div defines -->
+for [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+denoted $\diffloghaz(t|\vx)$,
+is the [difference in log-hazards](#def-diffloghaz)
+between $\vx$ and the covariate pattern $\vzero$ of the [baseline hazard](#def-base-hazard):
+
+$$\diffloghaz(t|\vx) \eqdef \diffloghaz(t | \vx : \vzero)$$ {#eq-def-diffloghaz-from-baseline}
+
 :::

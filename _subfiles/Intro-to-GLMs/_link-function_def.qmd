@@ -1,15 +1,18 @@
 :::{#def-link-function}
 #### Link function
 <!-- local-definition-ok: rme states the link in terms of its own linear predictor eta, which its GLM chapters build on; sds defines the general link function (sds#698) -->
+<!-- wiktionary-link: no-entry: link function -->
 
-Let $\mu(\vx) \eqdef \E{Y|\vX=\vx}$ be the conditional mean of the outcome.
-A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $g(\cdot)$
-that relates the mean to the linear predictor (@def-linear-predictor):
+Consider a [regression model](#def-regression-model) with [linear predictor](#def-linear-predictor) $\lincomp(\vx)$.
+Let $\mean(\vx) \eqdef \condE{\Outvar}{\vPredvar = \vx}$ be the [conditional mean](@pds:def-cond-expectation) of the [outcome](#def-outcome).
+A **[link function](@sds:def-link-function)** is a monotone, [differentiable function](@mds:def-differentiable)
+that takes this conditional mean to the linear predictor
+[@wikipedia_link_function;
+@dunn2018generalized, Chapter 5;
+@dobson4e, p. 57].
+It is denoted $\link$:
 
 $$
-g\paren{\mu(\vx)} \eqdef \eta(\vx)
-$$
-
-[@dobson4e, Chapter 3; @dunn2018generalized, Chapter 5;
-@wikipedia_link_function].
+\linkf{\mean(\vx)} = \lincomp(\vx)
+$$ {#eq-link-function}
 :::

@@ -1,0 +1,8 @@
+::::{#thm-bin-indicator-sum}
+#### The bin indicators sum to 1
+
+For every value of $\Predvar$,
+the $K+1$ [bin indicators](#def-bin-indicator) [sum](@mds:def-summation) to 1:
+
+$$\sumto{k}{K+1} C_k(\Predvar) = 1$$ {#eq-bin-indicator-sum}
+::::

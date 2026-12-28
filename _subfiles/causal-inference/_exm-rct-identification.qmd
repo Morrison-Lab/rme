@@ -6,8 +6,9 @@ had instead been randomized,
 each treated with probability 0.5 regardless of severity.
 Then each treatment group has the population's severity mix,
 60% non-severe and 40% severe
-(treating proportions as probabilities),
-so by consistency
+(treating [proportions](@mds:def-proportion) as probabilities).
+By [consistency](#def-consistency),
+the two groups' mean [outcomes](#def-outcome) are:
 
 $$
 \ba
@@ -22,9 +23,69 @@ $$
 &= 12
 && \text{(multiply and add)}
 \ea
-$$
+$$ {#eq-rct-severity-means}
 
-and @eq-rct-ate gives $\text{ATE} = 14 - 12 = 2$,
-the treatment's effect in every stratum.
+By @eq-rct-ate,
+the [difference](@mds:def-difference) between the two [means](@pds:def-expectation) in @eq-rct-severity-means is the [ATE](#def-ate).
+It is also the treatment's effect in every [stratum](@sds:def-stratum):
+
+$$
+\ba
+\ATE
+&= 14 - 12
+&& \text{(the two group means)} \\
+&= 2
+&& \text{(subtract)}
+\ea
+$$ {#eq-rct-severity-ate}
+
+@fig-rct-severity-mix compares the two populations.
+
+:::{#fig-rct-severity-mix}
+
+```{r}
+#| label: rct-severity-mix-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Two panels of stacked bars that show the severity mix of the untreated
+#|   and the treated patients. In the panel without randomization, 20% of the
+#|   untreated and 70% of the treated patients are severe. In the panel with
+#|   randomization, 40% of both groups are severe.
+severity_mix <- tibble::tribble(
+  ~assignment, ~treatment, ~severity, ~percent,
+  "Not randomized", "Untreated", "Mild", 80,
+  "Not randomized", "Untreated", "Severe", 20,
+  "Not randomized", "Treated", "Mild", 30,
+  "Not randomized", "Treated", "Severe", 70,
+  "Randomized", "Untreated", "Mild", 60,
+  "Randomized", "Untreated", "Severe", 40,
+  "Randomized", "Treated", "Mild", 60,
+  "Randomized", "Treated", "Severe", 40
+) |>
+  labelled::set_variable_labels(
+    treatment = "Treatment group",
+    severity = "Severity",
+    percent = "Percent of the group"
+  )
+
+severity_mix |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = .data$treatment,
+    y = .data$percent,
+    fill = .data$severity
+  ) +
+  ggplot2::geom_col(width = 0.6, color = "black") +
+  ggplot2::facet_wrap("assignment") +
+  ggplot2::scale_fill_grey(start = 1, end = 0.5) +
+  ggplot2::theme_bw()
+```
+
+Severity mix of the [treatment group](#def-cases-prospective) and the [control group](#def-cases-prospective),
+in the [population](@sds:def-population) of @exm-exchangeability-strata and after randomization.
+Randomization gives both groups the same mix.
+
+:::
 
 :::

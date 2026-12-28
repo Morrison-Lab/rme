@@ -1,13 +1,15 @@
 :::{#def-cond-loghaz}
 
-#### conditional log-hazard
+#### Conditional log-hazard function, conditional log-hazard
 
-:::: notes
-The **conditional log-hazard** function,
-denoted $\loghaz(t|\vx)$,
-is the natural logarithm of the [conditional hazard function](#def-cond-hazard):
-::::
+<!-- wiktionary-link: no-entry: Conditional log-hazard function -->
+<!-- wiktionary-link: no-entry: conditional log-hazard -->
 
-$$\loghaz(t | \vx) \eqdef \logf{\haz(t | \vx)}$$
+The **conditional log-hazard function**,
+or **conditional log-hazard**,
+is the [natural logarithm](@mds:def-natural-log) of the [conditional hazard function](#def-cond-hazard).
+It is denoted $\loghaz(t|\vx)$:
+
+$$\loghaz(t | \vx) \eqdef \logf{\haz(t | \vx)}$$ {#eq-def-cond-loghaz}
 
 :::

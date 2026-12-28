@@ -1,9 +1,16 @@
 :::{#def-exchangeability}
-#### Exchangeability (no unmeasured confounding, ignorability)
+#### Exchangeability, no unmeasured confounding, ignorability
 
-**Exchangeability** (also called **no unmeasured [confounding](#def-confounding-obs)**
-or **ignorability**) states that,
-conditional on observed covariates $\vec{L}$,
-treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of [potential outcomes](#def-potential-outcomes):
-$$A \perp\!\!\!\perp (Y(0), Y(1)) \mid \vec{L}$$
+<!-- wiktionary-link: wrong-sense: exchangeability, ignorability -->
+<!-- wiktionary-link: no-entry: exchangeability, no unmeasured confounding -->
+**Exchangeability**, also called **no unmeasured [confounding](#def-confounding-obs)** or **ignorability**,
+says that the [treatment](@pds:def-exposure) $\Trtvar$
+is [conditionally independent](@pds:def-cind) of the [potential outcomes](#def-potential-outcomes),
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
+given the measured [covariates](#def-predictors) $\vec{L}$
+[@hernan2020causal, Section 3.2; @hernan2020causal, Section 8.2]:
+
+<!-- def-lhs-ok: a statement of independence, not an equation -->
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
+$$\Trtvar \ind \paren{\Outvar(0), \Outvar(1)} \given \vec{L}$$ {#eq-exchangeability}
 :::

@@ -1,13 +1,16 @@
 :::{#def-loghaz}
 
-#### log-hazard
+#### Log-hazard function, log-hazard
 
-:::: notes
-The **log-hazard** function,
-denoted $\loghaz(t)$,
-is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the hazard function:
-::::
+<!-- wiktionary-link: no-entry: Log-hazard function -->
+<!-- wiktionary-link: no-entry: log-hazard -->
+<!-- no-graph: exm-loghaz-us-sex graphs it, after the conditional and baseline versions -->
 
-$$\loghaz(t) \eqdef \logf{\haz(t)}$$
+The **log-hazard function**,
+or **log-hazard**,
+is the [natural logarithm](@mds:def-natural-log) of the [hazard function](#def-hazard).
+It is denoted $\loghaz(t)$:
+
+$$\loghaz(t) \eqdef \logf{\haz(t)}$$ {#eq-def-loghaz}
 
 :::

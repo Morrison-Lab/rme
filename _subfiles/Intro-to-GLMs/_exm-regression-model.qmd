@@ -1,0 +1,15 @@
+:::{#exm-regression-model}
+#### Body mass given bill length
+<!-- no-figure: the example describes the line in a figure that the page already shows -->
+
+Let $\Outvar$ be the body mass of an Adelie penguin in grams,
+and let $\Predvar$ be its bill length in millimeters.
+One [regression model](#def-regression-model) says that
+among penguins with bill length $\predvar$,
+body mass has a [Gaussian distribution](@pds:def-normal)
+whose [mean](@pds:def-expectation) is on a straight line in $\predvar$.
+@fig-palmer-2 shows that line, [fitted](@sds:def-fitted-model) to the [data](@sds:def-data-set).
+
+A model for the body mass of all Adelie penguins together is not a regression model,
+because it does not condition on another variable.
+:::
