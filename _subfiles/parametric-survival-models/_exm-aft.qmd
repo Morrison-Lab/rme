@@ -1,29 +1,35 @@
 :::{#exm-aft}
 #### An acceleration factor of 4
 
-Suppose the [baseline survival function](#def-baseline-surv) is exponential with mean 40 weeks,
-$\surv_0(t) = \expf{-t/40}$,
-and a covariate pattern $\vx$ has acceleration factor $\hazfactor(\vx) = 4$.
-By @eq-aft-surv,
-the probability that a subject with covariates $\vx$ is still event-free at 10 weeks is:
+Suppose the [baseline survival function](#def-baseline-surv) is [exponential](@pds:def-exponential) with [mean](@pds:def-expectation) 40 weeks,
+$\surv_0(t) = \expf{-t/40}$.
+[Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 4$.
+@eq-aft-surv gives the [probability](@pds:def-probability) that a subject with covariate pattern $\vx$ is still event-free at 10 weeks:
 
 $$
 \ba
-\surv(10 \mid \vx)
-&= \surv_0(10 \cdot 4)
-&& \text{(AFT survival function with } t = 10 \text{ and } \hazfactor(\vx) = 4 \text{)} \\
+\survf{10 \given \vx}
+&= \surv_0\paren{10 \cd \accelfactorf{\vx}}
+&& \text{(AFT survival function)}
+\\
+&= \surv_0(10 \cd 4)
+&& \text{(substitute)}
+\\
 &= \surv_0(40)
-&& \text{(multiply)} \\
+&& \text{(multiply)}
+\\
 &= \expf{-40/40}
-&& \text{(substitute the baseline survival function)} \\
+&& \text{(baseline survival function)}
+\\
 &= \expf{-1}
-&& \text{(divide)} \\
+&& \text{(divide)}
+\\
 &\approx 0.368
 && \text{(evaluate)}
 \ea
 $$ {#eq-aft-surv-at-10}
 
-A subject with covariates $\vx$ has the same chance of lasting 10 weeks
+A subject with covariate pattern $\vx$ has the same chance of lasting 10 weeks
 that a baseline subject has of lasting 40 weeks.
 @fig-aft-curves shows the two [survival functions](#def-surv-fn).
 

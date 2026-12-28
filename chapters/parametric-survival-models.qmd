@@ -301,19 +301,30 @@ Rather than multiplying the hazard rate, covariates accelerate or decelerate the
 
 ### Relationship between PH and AFT models
 
-If the baseline distribution is exponential with parameter $\lambda$, substituting $\surv_0(t) = \expf{-\lambda t}$ into the AFT model yields:
+Two kinds of [AFT model](#def-aft) are also [proportional hazards models](#def-ph-model).
+The first kind has an [exponential](@pds:def-exponential) [baseline](#def-base-hazard).
 
-$$
-\ba
-\surv(t \mid \vx) &= \expf{-\lambda \cdot t \cdot \hazfactor(\vx)} && \text{(substituting exponential baseline into AFT formula)} \\
-&= \sb{ \expf{-\lambda t} }^{\hazfactor(\vx)} && \text{(applying exponent laws)} \\
-&= \sb{ \surv_0(t) }^{\hazfactor(\vx)} && \text{(substituting exponential baseline survival function)}
-\ea
-$$
+{{< slidebreak >}}
 
-This derivation demonstrates that the exponential AFT model is mathematically identical to the exponential PH model.
+{{< include _subfiles/parametric-survival-models/_thm-exp-aft-surv.qmd >}}
 
-The Weibull distribution has the same property.
+{{< include _subfiles/parametric-survival-models/_prf-exp-aft-surv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-aft-surv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_cor-exp-aft-ph.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-aft-ph.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-aft-ph.qmd >}}
+
+The second kind has a [Weibull](@pds:def-weibull) baseline.
 
 {{< slidebreak >}}
 

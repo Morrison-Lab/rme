@@ -2,13 +2,13 @@
 #### Mean survival with an acceleration factor of 4
 
 In @exm-aft, the [baseline survival function](#def-baseline-surv) is [exponential](@pds:def-exponential) with [mean](@pds:def-expectation) 40 weeks,
-and [covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\hazfactor(\vx) = 4$.
+and [covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 4$.
 @thm-aft-mean gives the mean for $\vx$:
 
 $$
 \ba
 \condE{T}{\vX = \vx}
-&= \frac{\condE{T}{\vX = \vzero}}{\hazfactor(\vx)}
+&= \frac{\condE{T}{\vX = \vzero}}{\accelfactorf{\vx}}
 && \text{(AFT mean)}
 \\
 &= \frac{40}{4}

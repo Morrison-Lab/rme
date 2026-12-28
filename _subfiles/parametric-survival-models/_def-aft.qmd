@@ -6,11 +6,11 @@ An **accelerated failure time model**
 is a [regression model](#def-regression-model) for a time $T$
 in which the [survival function](#def-surv-fn) for [covariate pattern](@sds:def-covariate-pattern) $\vx$
 is the [baseline survival function](#def-baseline-surv) $\surv_0$,
-evaluated at the time multiplied by the [acceleration factor](#def-acceleration-factor) $\hazfactor(\vx)$
+evaluated at the time multiplied by the [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx}$
 [@klein2003survival, p. 394; @wikipedia_aft]:
 
 $$
-\surv(t \mid \vx) \eqdef \surv_0\paren{ t \cdot \hazfactor(\vx) }
+\survf{t \given \vx} \eqdef \surv_0\paren{t \cd \accelfactorf{\vx}}
 $$ {#eq-aft-surv}
 
 :::

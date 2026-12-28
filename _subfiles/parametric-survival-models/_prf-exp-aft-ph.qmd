@@ -1,0 +1,23 @@
+::: proof
+The [hazard](#def-hazard) of the [exponential](@pds:def-exponential) [baseline](#def-base-hazard) is the constant $\haz_0(t) = \lambda$.
+Put it into @thm-aft-hazard:
+
+$$
+\ba
+\condhaz{t}{\vx}
+&= \accelfactorf{\vx} \cd \haz_0\paren{t \cd \accelfactorf{\vx}}
+&& \text{(AFT hazard)}
+\\
+&= \accelfactorf{\vx} \cd \lambda
+&& \text{(constant baseline hazard)}
+\\
+&= \accelfactorf{\vx} \cd \haz_0(t)
+&& \text{(constant baseline hazard)}
+\ea
+$$ {#eq-prf-exp-aft-ph}
+
+The [hazard ratio versus baseline](#def-hr-vs-baseline) is therefore $\accelfactorf{\vx}$.
+It is the same at every time $t$,
+which is what a [proportional hazards model](#def-ph-model) assumes.
+
+:::

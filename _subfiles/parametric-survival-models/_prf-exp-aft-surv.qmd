@@ -1,0 +1,20 @@
+::: proof
+
+$$
+\ba
+\survf{t \given \vx}
+&= \surv_0\paren{t \cd \accelfactorf{\vx}}
+&& \text{(AFT survival function)}
+\\
+&= \expf{-\lambda \cd t \cd \accelfactorf{\vx}}
+&& \text{(substitute the exponential baseline)}
+\\
+&= \sb{\expf{-\lambda t}}^{\accelfactorf{\vx}}
+&& \text{(power of an exponential)}
+\\
+&= \sb{\surv_0(t)}^{\accelfactorf{\vx}}
+&& \text{(baseline survival function)}
+\ea
+$$ {#eq-prf-exp-aft-surv}
+
+:::
