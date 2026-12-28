@@ -2,8 +2,9 @@
 
 ```{r}
 library(dplyr)
+ages <- c(36, 38, 40)
 new_data <- tibble(
-  age = c(36, 38, 40),
+  age = ages,
   sex = "male"
 )
 

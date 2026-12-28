@@ -33,9 +33,14 @@
 ### Estimated means in R {#sec-pred-means-r}
 
 In R, `predict()` with `se.fit = TRUE`
-computes the [estimated](@sds:def-estimate) mean
-and its [estimated standard error](@sds:def-estimated-standard-error) for each [covariate pattern](@sds:def-covariate-pattern).
-@tbl-bw-pred-mean uses them to compute [confidence intervals](@sds:def-confidence-interval).
+computes the [estimated](@sds:def-estimate) mean for each [covariate pattern](@sds:def-covariate-pattern) $\vx$:
+
+$$
+\estmeanf{\vx} = \tprod{\vx}{\evb}
+$$ {#eq-est-mean-in-r}
+
+It also computes the [estimated standard error](@sds:def-estimated-standard-error) of each mean.
+@tbl-bw-pred-mean uses both to compute [confidence intervals](@sds:def-confidence-interval).
 
 {{< include _subfiles/Linear-models-overview/_tbl-bw-pred-mean.qmd >}}
 
