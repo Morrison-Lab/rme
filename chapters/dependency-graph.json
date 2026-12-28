@@ -3693,7 +3693,7 @@
    "kind": "cor",
    "title": "Intraclass correlation in terms of variance components",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/intro-multilevel-models#cor-mom-vc",
@@ -3703,7 +3703,7 @@
    "kind": "cor",
    "title": "Method-of-moments estimators of the variance components",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/intro-multilevel-models#def-complete-pooling",
@@ -3713,7 +3713,7 @@
    "kind": "def",
    "title": "Complete pooling",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/intro-multilevel-models#def-crossed-effects",
@@ -3723,7 +3723,7 @@
    "kind": "def",
    "title": "Crossed random effects",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/intro-multilevel-models#def-crossed-re",
@@ -3733,7 +3733,7 @@
    "kind": "def",
    "title": "Two-way crossed random-effects model",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/intro-multilevel-models#def-exchangeable-correlation",
@@ -3743,7 +3743,7 @@
    "kind": "def",
    "title": "Exchangeable working correlation",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/intro-multilevel-models#def-fixed-effect",
@@ -3753,7 +3753,7 @@
    "kind": "def",
    "title": "Fixed effect",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "rme/intro-multilevel-models#def-gee",
@@ -3763,7 +3763,7 @@
    "kind": "def",
    "title": "Generalized estimating equations",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/intro-multilevel-models#def-glmm",
@@ -3773,7 +3773,7 @@
    "kind": "def",
    "title": "Generalized linear mixed model, GLMM",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/intro-multilevel-models#def-icc",
@@ -3783,7 +3783,7 @@
    "kind": "def",
    "title": "Intraclass correlation",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/intro-multilevel-models#def-marginal-model",
@@ -3793,7 +3793,7 @@
    "kind": "def",
    "title": "Marginal model, population-averaged model",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/intro-multilevel-models#def-mixed-model",
@@ -3803,7 +3803,7 @@
    "kind": "def",
    "title": "Mixed-effects model (mixed model)",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/intro-multilevel-models#def-nested-effects",
@@ -3813,7 +3813,7 @@
    "kind": "def",
    "title": "Nested random effects",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/intro-multilevel-models#def-nested-re",
@@ -3823,7 +3823,7 @@
    "kind": "def",
    "title": "Two-level nested random-effects model",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/intro-multilevel-models#def-no-pooling",
@@ -3833,7 +3833,7 @@
    "kind": "def",
    "title": "No pooling",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/intro-multilevel-models#def-one-way-re",
@@ -3843,7 +3843,7 @@
    "kind": "def",
    "title": "One-way random-effects model",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/intro-multilevel-models#def-partial-pooling",
@@ -3853,7 +3853,7 @@
    "kind": "def",
    "title": "Partial pooling",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/intro-multilevel-models#def-random-effect",
@@ -3863,7 +3863,7 @@
    "kind": "def",
    "title": "Random effect",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/intro-multilevel-models#def-shrinkage",
@@ -3873,7 +3873,7 @@
    "kind": "def",
    "title": "Shrinkage, shrunk estimate",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/intro-multilevel-models#def-variance-components",
@@ -3883,7 +3883,7 @@
    "kind": "def",
    "title": "Variance components",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/intro-multilevel-models#def-working-correlation",
@@ -3893,7 +3893,7 @@
    "kind": "def",
    "title": "Working correlation",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/intro-multilevel-models#lem-partial-pooling-blp",
@@ -3903,7 +3903,17 @@
    "kind": "lem",
    "title": "The partial-pooling weight minimizes mean squared error",
    "external": false,
-   "position": 21
+   "position": 22
+  },
+  {
+   "id": "rme/intro-multilevel-models#thm-cluster-pair-variance",
+   "site": "rme",
+   "page": "intro-multilevel-models",
+   "div": "thm-cluster-pair-variance",
+   "kind": "thm",
+   "title": "Correlation raises the variance of a mean and lowers the variance of a difference",
+   "external": false,
+   "position": 0
   },
   {
    "id": "rme/intro-multilevel-models#thm-crossed-re-cov",
@@ -3913,7 +3923,7 @@
    "kind": "thm",
    "title": "The covariance in the crossed model depends on which effects two measurements share",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/intro-multilevel-models#thm-ems-one-way",
@@ -3923,7 +3933,7 @@
    "kind": "thm",
    "title": "Expected mean squares in the one-way random-effects model",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/intro-multilevel-models#thm-nested-re-cov",
@@ -3933,7 +3943,7 @@
    "kind": "thm",
    "title": "Covariances in the two-level nested model",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/intro-multilevel-models#thm-partial-pooling",
@@ -3943,7 +3953,7 @@
    "kind": "thm",
    "title": "The partial-pooling estimate of a group mean is a weighted average",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/intro-multilevel-models#thm-re-cov",
@@ -3953,7 +3963,7 @@
    "kind": "thm",
    "title": "Moments of the one-way random-effects model",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/intro-to-R#def-literate-programming",
@@ -10473,6 +10483,10 @@
   ],
   [
    "rme/intro-multilevel-models#def-working-correlation",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/intro-multilevel-models#thm-cluster-pair-variance",
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 21:36:41 (UTC)
+Last modified: 2026-12-28: 22:35:49 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -792,7 +792,7 @@ grid$upper <- pred$fit + 1.96 * pred$se.fit
 
 Adapted from James et al. [\[1, Sec. 7.5\]](#ref-james2021islr2e) and Wood [\[2, Secs. 5–6\]](#ref-wood2017generalized).
 
-Regression splines force the modeler to make several choices — basis type, number of knots, knot locations — that affect the result. **Smoothing splines** sidestep that decision tree by taking a different route: they place a knot at every data point and then **penalize wiggliness** to control overfitting.
+Regression splines force the modeler to make several choices — basis type, number of knots, knot locations — that affect the result. [Smoothing splines](#def-smoothing-spline) sidestep that decision tree by taking a different route: they place a [knot](#def-knot) at every distinct value $x_{i}$ of the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), and then *penalize wiggliness* to prevent [overfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting).
 
 ## 6.1 The penalized fit
 
@@ -1078,14 +1078,20 @@ The user typically specifies a maximum dimension for the basis (`k = ...` in [`m
 
 ## 6.5 Smoothing splines vs regression splines
 
-| Aspect | Regression spline | Smoothing spline |
-|:---|:---|:---|
-| Knot count | Modeler picks $K$ (small) | One per data point ($\sim n$) |
-| Knot placement | Modeler or quantile rule | All $x_i$ values |
-| Smoothness control | Number of knots | Penalty parameter $\lambda$ |
-| Overfitting risk | Choose $K$ too large | Choose $\lambda$ too small |
-| Inference | Standard linear-model output | Bayesian / EDF-based |
-| Software default | `splines::ns(df = ...)` | `mgcv::s(...)`, [`smooth.spline()`](https://rdrr.io/r/stats/smooth.spline.html) |
+[Table 1](#tbl-spline-comparison) compares the two kinds of [spline](#def-spline).
+
+> **NOTE:**
+>
+> | Aspect | Regression spline | Smoothing spline |
+> |:---|:---|:---|
+> | [Knot](#def-knot) [count](https://morrison-lab.github.io/sds/data.html#def-count) | Modeler picks $K$ (small) | One per distinct $x_{i}$ (at most $n$) |
+> | Knot placement | Modeler or [quantile](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) rule | Every distinct $x_{i}$ |
+> | Smoothness control | Number of knots | Penalty parameter $\lambda$ |
+> | Overfitting risk | Choose $K$ too large | Choose $\lambda$ too small |
+> | Inference | Standard linear-model output | Bayesian / EDF-based |
+> | Software default | `splines::ns(df = ...)` | `mgcv::s(...)`, [`smooth.spline()`](https://rdrr.io/r/stats/smooth.spline.html) |
+>
+> Table 1: How [regression splines](https://morrison-lab.github.io/lds/chapters/splines.html#def-regression-spline) and [smoothing splines](#def-smoothing-spline) choose their knots and control their smoothness.
 
 The “inference” row reflects the typical software pairings shown in the last row, not a fundamental property of the bases. Regression splines fit via [`splines::ns()`](https://rdrr.io/r/splines/ns.html) + [`lm()`](https://rdrr.io/r/stats/lm.html) / [`glm()`](https://rdrr.io/r/stats/glm.html) use the usual linear-model machinery; smoothing splines fit via [`mgcv::s()`](https://rdrr.io/pkg/mgcv/man/s.html) + [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) use Bayesian posterior intervals. A regression spline fit through [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) with a fixed penalty (`sp = 0`) gets the Bayesian intervals too — the table is about software defaults, not the underlying bases.
 
@@ -1471,7 +1477,7 @@ To put a number on each fit, we use the [root mean squared error](https://morris
 
 $$\text{RMSE} = \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{25}$$
 
-Here the RMSE compares each fit with the true curve, which we know because we simulated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). [Table 1](#tbl-method-comparison) reports it, with the share of those values at which the band contains the true curve.
+Here the RMSE compares each fit with the true curve, which we know because we simulated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). [Table 2](#tbl-method-comparison) reports it, with the share of those values at which the band contains the true curve.
 
 > **NOTE:**
 >
@@ -1502,7 +1508,7 @@ Here the RMSE compares each fit with the true curve, which we know because we si
 > | Smoothing spline (REML)     | 0.11 |                    91 |
 > | LOESS (span = 0.5)          | 0.15 |                    73 |
 >
-> Table 1: The [smoothing spline](#def-smoothing-spline) has the smallest RMSE on this dataset, and the straight line and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) have the largest.
+> Table 2: The [smoothing spline](#def-smoothing-spline) has the smallest RMSE on this dataset, and the straight line and the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) have the largest.
 
 ## 8.1 Takeaways
 
@@ -1579,7 +1585,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.00 1.01  total = 4.01 
+  #> 1.02 1.03  total = 4.05 
   #> 
   #> REML score: 16231.9
   ```
@@ -1792,9 +1798,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000358419,-2.1343e-05]
+#> Gradient range [-0.000404069,-1.352e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -1869,9 +1875,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>              Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
-#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
+#>               Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
+#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -1882,9 +1888,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq   p-value
-#> s(age) 1.00107 1.00214 36.4005 0.0000000
-#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
+#>            edf  Ref.df  Chi.sq    p-value
+#> s(age) 1.00156 1.00312 36.3980 0.00000000
+#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
 ```
 
 Each column reports:
@@ -2044,10 +2050,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 1.1e-06 ***
+#> s(age)  1.00   1.00  26.55 5.8e-07 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 

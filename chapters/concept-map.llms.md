@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 21:36:41 (UTC)
+Last modified: 2026-12-28: 22:35:49 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 646 labeled definitions and results in the notes. They use 83 prerequisites from other sites, and there are 1401 direct dependency links in all.
+There are 647 labeled definitions and results in the notes. They use 83 prerequisites from other sites, and there are 1402 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -313,7 +313,7 @@ There are 646 labeled definitions and results in the notes. They use 83 prerequi
 >
 > | Result | Type | Site | Direct descendants | Total descendants |
 > |:---|:---|:---|---:|---:|
-> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 71 | 355 |
+> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 72 | 356 |
 > | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 20 | 304 |
 > | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 78 | 278 |
 > | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 70 | 150 |

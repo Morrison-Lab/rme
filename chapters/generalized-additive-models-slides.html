@@ -1118,7 +1118,7 @@ Figure&nbsp;3: A <a href="#/def-spline">cubic spline</a> swings away beyond the 
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p>Regression splines force the modeler to make several choices — basis type, number of knots, knot locations — that affect the result. <strong>Smoothing splines</strong> sidestep that decision tree by taking a different route: they place a knot at every data point and then <strong>penalize wiggliness</strong> to control overfitting.</p>
+      }</style></aside><p>Regression splines force the modeler to make several choices — basis type, number of knots, knot locations — that affect the result. <a href="#/def-smoothing-spline">Smoothing splines</a> sidestep that decision tree by taking a different route: <!-- check-forward-crossrefs: allow: this paragraph introduces the section's topic --> they place a <a href="#/def-knot">knot</a> at every distinct value <span class="math inline">\(x_{i}\)</span> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>, and then <em>penalize wiggliness</em> to prevent <a href="https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting" class="cross-site-xref">overfitting</a>.</p>
 </section><section id="the-penalized-fit" class="slide level2" data-number="6.1"><h2>
 <span class="header-section-number">6.1</span> The penalized fit</h2>
 <!-- No slidebreak between this
@@ -1414,12 +1414,12 @@ title-only slide. -->
 <p>The user typically specifies a maximum dimension for the basis (<code>k = ...</code> in <code><a href="https://rdrr.io/pkg/mgcv/man/s.html">mgcv::s()</a></code>) and lets the software select the effective smoothness automatically.</p>
 </section><section id="smoothing-splines-vs-regression-splines" class="slide level2" data-number="6.5"><h2>
 <span class="header-section-number">6.5</span> Smoothing splines vs regression splines</h2>
+<p><a href="#/tbl-spline-comparison" class="quarto-xref">Table&nbsp;1</a> compares the two kinds of <a href="#/def-spline">spline</a>.</p>
+<div id="tbl-spline-comparison" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-spline-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: How <a href="https://morrison-lab.github.io/lds/chapters/splines.html#def-regression-spline" class="cross-site-xref">regression splines</a> and <a href="#/def-smoothing-spline">smoothing splines</a> choose their knots and control their smoothness.
+</figcaption><div aria-describedby="tbl-spline-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Aspect</th>
 <th style="text-align: left;">Regression spline</th>
@@ -1427,14 +1427,17 @@ title-only slide. -->
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Knot count</td>
+<td style="text-align: left;">
+<a href="#/def-knot">Knot</a> <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a>
+</td>
 <td style="text-align: left;">Modeler picks <span class="math inline">\(K\)</span> (small)</td>
-<td style="text-align: left;">One per data point (<span class="math inline">\(\sim n\)</span>)</td>
+<td style="text-align: left;">One per distinct <span class="math inline">\(x_{i}\)</span> (at most <span class="math inline">\(n\)</span>)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Knot placement</td>
-<td style="text-align: left;">Modeler or quantile rule</td>
-<td style="text-align: left;">All <span class="math inline">\(x_i\)</span> values</td>
+<td style="text-align: left;">Modeler or <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile" class="cross-site-xref">quantile</a> rule</td>
+<td style="text-align: left;">Every distinct <span class="math inline">\(x_{i}\)</span>
+</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Smoothness control</td>
@@ -1461,6 +1464,9 @@ title-only slide. -->
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>The “inference” row reflects the typical software pairings shown in the last row, not a fundamental property of the bases. Regression splines fit via <code><a href="https://rdrr.io/r/splines/ns.html">splines::ns()</a></code> + <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> / <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> use the usual linear-model machinery; smoothing splines fit via <code><a href="https://rdrr.io/pkg/mgcv/man/s.html">mgcv::s()</a></code> + <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam()</a></code> use Bayesian posterior intervals. A regression spline fit through <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam()</a></code> with a fixed penalty (<code>sp = 0</code>) gets the Bayesian intervals too — the table is about software defaults, not the underlying bases.</p>
 <p>Both approaches fit <a href="#/def-spline">cubic splines</a>, and they often produce very similar fitted curves. <!-- check-term-links: allow: "fitted" here says that both methods produce such curves, not the fitted values --> They choose from different sets of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a>, though: a regression spline has knots at a few places, and a smoothing spline has a knot at every distinct <span class="math inline">\(x_{i}\)</span>. The practical difference is who picks the smoothness:</p>
 <ul>
@@ -1890,7 +1896,7 @@ Figure&nbsp;8: Seven ways to fit the same 200 <a href="https://morrison-lab.gith
 </div>
 </section><section class="slide level2"><p>To put a number on each fit, we use the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse" class="cross-site-xref">root mean squared error</a> (RMSE) over <span class="math inline">\(m = 400\)</span> equally spaced values <span class="math inline">\(x_1, \ldots, x_m\)</span> from the smallest to the largest <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a> of <span class="math inline">\(x\)</span>:</p>
 <p><span id="eq-method-comparison-rmse"><span class="math display">\[\text{RMSE} = \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{25}\]</span></span></p>
-<p>Here the RMSE compares each fit with the true curve, which we know because we simulated the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. <a href="#/tbl-method-comparison" class="quarto-xref">Table&nbsp;1</a> reports it, with the share of those values at which the band contains the true curve.</p>
+<p>Here the RMSE compares each fit with the true curve, which we know because we simulated the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. <a href="#/tbl-method-comparison" class="quarto-xref">Table&nbsp;2</a> reports it, with the share of those values at which the band contains the true curve.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>comparison <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">split</span>(bands, bands<span class="sc">$</span>method), <span class="cf">function</span>(b) {</span>
 <span id="cb20-2"><a aria-label="2"></a>  <span class="fu">data.frame</span>(</span>
 <span id="cb20-3"><a aria-label="3"></a>    <span class="at">method =</span> <span class="fu">as.character</span>(b<span class="sc">$</span>method[<span class="dv">1</span>]),</span>
@@ -1905,7 +1911,7 @@ Figure&nbsp;8: Seven ways to fit the same 200 <a href="https://morrison-lab.gith
 <span id="cb20-12"><a aria-label="12"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-method-comparison" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-method-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: The <a href="#/def-smoothing-spline">smoothing spline</a> has the smallest RMSE on this dataset, and the straight line and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial" class="cross-site-xref">quadratic</a> have the largest.
+Table&nbsp;2: The <a href="#/def-smoothing-spline">smoothing spline</a> has the smallest RMSE on this dataset, and the straight line and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial" class="cross-site-xref">quadratic</a> have the largest.
 </figcaption><div aria-describedby="tbl-method-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2050,7 +2056,7 @@ title-only slide. -->
 <span id="cb21-7"><a aria-label="7"></a><span class="co">#&gt; chol ~ dibpat + s(age, by = dibpat)</span></span>
 <span id="cb21-8"><a aria-label="8"></a><span class="co">#&gt; </span></span>
 <span id="cb21-9"><a aria-label="9"></a><span class="co">#&gt; Estimated degrees of freedom:</span></span>
-<span id="cb21-10"><a aria-label="10"></a><span class="co">#&gt; 1.00 1.01  total = 4.01 </span></span>
+<span id="cb21-10"><a aria-label="10"></a><span class="co">#&gt; 1.02 1.03  total = 4.05 </span></span>
 <span id="cb21-11"><a aria-label="11"></a><span class="co">#&gt; </span></span>
 <span id="cb21-12"><a aria-label="12"></a><span class="co">#&gt; REML score: 16231.9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -2080,7 +2086,7 @@ title-only slide. -->
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"4.14373","2":"25858.4","_rn_":"sbp_constant"},{"1":"7.38984","2":"25774.4","_rn_":"sbp_spread"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"4.14363","2":"25858.4","_rn_":"sbp_constant"},{"1":"7.39352","2":"25774.4","_rn_":"sbp_spread"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -2298,9 +2304,9 @@ Figure&nbsp;9: Mean and <a href="https://morrison-lab.github.io/pds/variance-cov
 <span id="cb27-2"><a aria-label="2"></a><span class="co">#&gt; </span></span>
 <span id="cb27-3"><a aria-label="3"></a><span class="co">#&gt; Method: REML   Optimizer: outer newton</span></span>
 <span id="cb27-4"><a aria-label="4"></a><span class="co">#&gt; full convergence after 7 iterations.</span></span>
-<span id="cb27-5"><a aria-label="5"></a><span class="co">#&gt; Gradient range [-0.000358419,-2.1343e-05]</span></span>
+<span id="cb27-5"><a aria-label="5"></a><span class="co">#&gt; Gradient range [-0.000404069,-1.352e-05]</span></span>
 <span id="cb27-6"><a aria-label="6"></a><span class="co">#&gt; (score 821.975 &amp; scale 1).</span></span>
-<span id="cb27-7"><a aria-label="7"></a><span class="co">#&gt; Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].</span></span>
+<span id="cb27-7"><a aria-label="7"></a><span class="co">#&gt; Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].</span></span>
 <span id="cb27-8"><a aria-label="8"></a><span class="co">#&gt; Model rank =  29 / 29 </span></span>
 <span id="cb27-9"><a aria-label="9"></a><span class="co">#&gt; </span></span>
 <span id="cb27-10"><a aria-label="10"></a><span class="co">#&gt; Basis dimension (k) checking results. Low p-value (k-index&lt;1) may</span></span>
@@ -2386,18 +2392,18 @@ Figure&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb30-4"><a aria-label="4"></a>             <span class="at">family =</span> <span class="fu">binomial</span>(), <span class="at">data =</span> wcgs, <span class="at">method =</span> <span class="st">"REML"</span>)</span>
 <span id="cb30-5"><a aria-label="5"></a>sm_inf <span class="ot">&lt;-</span> <span class="fu">summary</span>(m_inf)</span>
 <span id="cb30-6"><a aria-label="6"></a>sm_inf<span class="sc">$</span>p.table  <span class="co"># parametric coefficients</span></span>
-<span id="cb30-7"><a aria-label="7"></a><span class="co">#&gt;              Estimate Std. Error   z value     Pr(&gt;|z|)</span></span>
-<span id="cb30-8"><a aria-label="8"></a><span class="co">#&gt; (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141</span></span>
-<span id="cb30-9"><a aria-label="9"></a><span class="co">#&gt; dibpatType A  0.78173   0.141714   5.51627  3.46277e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-7"><a aria-label="7"></a><span class="co">#&gt;               Estimate Std. Error   z value     Pr(&gt;|z|)</span></span>
+<span id="cb30-8"><a aria-label="8"></a><span class="co">#&gt; (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141</span></span>
+<span id="cb30-9"><a aria-label="9"></a><span class="co">#&gt; dibpatType A  0.781729   0.141714   5.51626  3.46292e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Read these exactly as you would GLM coefficients.</p>
 <h3 id="smooth-terms">Smooth terms</h3>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>sm_inf<span class="sc">$</span>s.table  <span class="co"># smooth terms</span></span>
-<span id="cb31-2"><a aria-label="2"></a><span class="co">#&gt;            edf  Ref.df  Chi.sq   p-value</span></span>
-<span id="cb31-3"><a aria-label="3"></a><span class="co">#&gt; s(age) 1.00107 1.00214 36.4005 0.0000000</span></span>
-<span id="cb31-4"><a aria-label="4"></a><span class="co">#&gt; s(bmi) 1.29959 1.54968 10.8386 0.0064354</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-2"><a aria-label="2"></a><span class="co">#&gt;            edf  Ref.df  Chi.sq    p-value</span></span>
+<span id="cb31-3"><a aria-label="3"></a><span class="co">#&gt; s(age) 1.00156 1.00312 36.3980 0.00000000</span></span>
+<span id="cb31-4"><a aria-label="4"></a><span class="co">#&gt; s(bmi) 1.29791 1.54685 10.8353 0.00641275</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Each column reports:</p>
@@ -2547,10 +2553,10 @@ Figure&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb34-20"><a aria-label="20"></a><span class="co">#&gt; </span></span>
 <span id="cb34-21"><a aria-label="21"></a><span class="co">#&gt; Approximate significance of smooth terms:</span></span>
 <span id="cb34-22"><a aria-label="22"></a><span class="co">#&gt;          edf Ref.df Chi.sq p-value    </span></span>
-<span id="cb34-23"><a aria-label="23"></a><span class="co">#&gt; s(age)  1.00   1.00  26.55 1.1e-06 ***</span></span>
+<span id="cb34-23"><a aria-label="23"></a><span class="co">#&gt; s(age)  1.00   1.00  26.55 5.8e-07 ***</span></span>
 <span id="cb34-24"><a aria-label="24"></a><span class="co">#&gt; s(bmi)  1.00   1.00   2.18    0.14    </span></span>
 <span id="cb34-25"><a aria-label="25"></a><span class="co">#&gt; s(chol) 1.61   2.02  56.48 &lt; 2e-16 ***</span></span>
-<span id="cb34-26"><a aria-label="26"></a><span class="co">#&gt; s(sbp)  1.00   1.00  22.83 1.4e-06 ***</span></span>
+<span id="cb34-26"><a aria-label="26"></a><span class="co">#&gt; s(sbp)  1.00   1.00  22.83 1.7e-06 ***</span></span>
 <span id="cb34-27"><a aria-label="27"></a><span class="co">#&gt; ---</span></span>
 <span id="cb34-28"><a aria-label="28"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
 <span id="cb34-29"><a aria-label="29"></a><span class="co">#&gt; </span></span>
@@ -2663,7 +2669,7 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/classification.html#
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"5.00000","2":"1645.45","_rn_":"m_lin"},{"1":"6.02941","2":"1646.01","_rn_":"m_gam"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"5.00000","2":"1645.45","_rn_":"m_lin"},{"1":"6.02788","2":"1646.01","_rn_":"m_gam"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
