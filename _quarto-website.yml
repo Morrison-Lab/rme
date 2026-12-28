@@ -30,6 +30,7 @@ project:
     - chapters/fitting-logistic-regression-models.qmd
     - chapters/multiple-logistic-regression.qmd
     - chapters/odds-ratio-alternatives.qmd
+    - chapters/binary-outcome-link-functions.qmd
     - chapters/count-regression.qmd
     - chapters/overdispersion-excess-zeros.qmd
     - chapters/causal-inference.qmd
@@ -141,6 +142,8 @@ website:
             href: chapters/multiple-logistic-regression.qmd
           - text: "Alternatives to Reporting Odds Ratios"
             href: chapters/odds-ratio-alternatives.qmd
+          - text: "Other Link Functions for Binary Outcomes"
+            href: chapters/binary-outcome-link-functions.qmd
           - text: "Count Regression"
             href: chapters/count-regression.qmd
           - text: "Overdispersion and Excess Zeros"
@@ -243,6 +246,7 @@ website:
           - chapters/fitting-logistic-regression-models.qmd
           - chapters/multiple-logistic-regression.qmd
           - chapters/odds-ratio-alternatives.qmd
+          - chapters/binary-outcome-link-functions.qmd
           - chapters/count-regression.qmd
           - chapters/overdispersion-excess-zeros.qmd
       - section: "Model Building and Extensions"
