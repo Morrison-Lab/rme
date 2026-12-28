@@ -252,11 +252,17 @@ but because several covariates influence who is sampled,
 it can induce **selection bias** that no covariate adjustment removes.
 :::
 
+@tbl-needle-data shows the data.
+
+::: {#tbl-needle-data}
+
 ```{r}
-#| tbl-cap: "Needle-sharing data"
-#| label: tbl-needle-data
 needles
 ```
+
+The needle-sharing [data](@sds:def-data-set) [@vittinghoff2e, Section 8.3.1], for each participant.
+
+:::
 
 ---
 
@@ -386,14 +392,26 @@ as in @fig-needles.
 
 ## Covariate counts
 
+@tbl-count-needles says how many participants are in each category of three [covariates](#def-predictors).
+
+::: {#tbl-count-needles}
+
 ```{r}
-#| tbl-cap: "Counts in `needles` by sex, housing status, and multiple drug use"
-#| label: tbl-count-needles
 #| code-fold: show
 needles |>
   dplyr::select(sex, homeless, polydrug) |>
-  summary()
+  tidyr::pivot_longer(
+    cols = sex:polydrug,
+    names_to = "Covariate",
+    values_to = "Category"
+  ) |>
+  dplyr::count(Covariate, Category, name = "Participants") |>
+  knitr::kable()
 ```
+
+Numbers of participants in the needle-sharing study by sex, housing status, and multiple drug use.
+
+:::
 
 ---
 
@@ -469,9 +487,11 @@ so cannot be interpreted.
 
 ---
 
+@tbl-needles-pois gives the [estimates](@sds:def-estimate).
+
+::: {#tbl-needles-pois}
+
 ```{r}
-#| tbl-cap: "Poisson count model for needle-sharing data"
-#| label: tbl-needles-pois
 
 
 library(parameters)
@@ -479,6 +499,11 @@ glm1 |>
   parameters(exponentiate = TRUE) |>
   print_md()
 ```
+
+[Poisson regression model](#def-poisson-reg) of the number of shared syringes in the past 30 days,
+in the needle-sharing study [@vittinghoff2e, Section 8.3.1], with exponentiated [coefficients](#def-linear-predictor).
+
+:::
 
 ---
 

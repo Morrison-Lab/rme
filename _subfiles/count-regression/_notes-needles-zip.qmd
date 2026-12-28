@@ -1,0 +1,6 @@
+::: notes
+
+Another R package for zero-inflated models is
+[`pscl`](https://cran.r-project.org/web/packages/pscl/index.html) (@pscl08).
+
+:::
