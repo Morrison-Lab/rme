@@ -7,9 +7,9 @@ $$
 \ba
 \surv(t)
 &= \int_{u=t}^{\infty} \pdf(u) \, du
-\\ &\quad \text{(survival is the integral of the density after } t \text{)}
+\\ &\quad \text{(survival is the integral of the density function after } t \text{)}
 \\ &= \int_{u=t}^{\infty} \rate \ef{-\rate u} \, du
-\\ &\quad \text{(substitute the exponential density)}
+\\ &\quad \text{(substitute the exponential density function)}
 \\ &= \lim_{b \to \infty} \int_{u=t}^{b} \rate \ef{-\rate u} \, du
 \\ &\quad \text{(definition of an improper integral)}
 \\ &= \lim_{b \to \infty} \sb{-\ef{-\rate u}}_{u=t}^{b}
