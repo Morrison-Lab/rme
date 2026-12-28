@@ -174,6 +174,14 @@ jobs:
           path: _freeze
           key: quarto-freezer-${{ runner.os }}-${{ hashFiles('renv.lock') }}-main-${{ github.sha }}-${{ github.run_attempt }}
 
+      # A closed pull request's preview is deleted, so a link to it would end on
+      # the 404 page. This adds a script to that page that opens the same page of
+      # the main site instead (gha#3122).
+      - name: Send links to removed previews to the main site
+        uses: Morrison-Lab/gha/.github/actions/add-preview-redirect@v3
+        with:
+          site-dir: _site
+
       - name: Deploy to gh-pages (preserving PR previews)
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
