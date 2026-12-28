@@ -2,7 +2,7 @@
 
 The **backfitting algorithm** [@hastie2009esl2e, §9.1.1] fits an additive model by iteratively smoothing partial residuals: <!-- check-term-links: allow: ordinary English in an exercise statement -->
 
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: f_j is the smooth function of predictor j, and p the number of predictors -->
 $$\Outvar = \a + \sumto{j}{p} f_j(\Predvar_j) + \eps$$ {#eq-backfitting-additive-model}
 
 Consider $p=2$ [predictors](#def-predictors) with linear component smoothers $\est{f_j}(\Predvar_j) = \eb_j \Predvar_j$. <!-- check-term-links: allow: ordinary English in an exercise statement -->

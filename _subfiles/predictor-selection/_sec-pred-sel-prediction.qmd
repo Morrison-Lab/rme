@@ -97,9 +97,9 @@ $$
 {N_{\text{comparable}}},
 $$
 where pairs are comparable when one subject is observed to fail
-before the other is known to fail or be [censored](#def-right-censor), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+before the other is known to fail or be [censored](#def-right-censor), <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
 and concordance means the subject with earlier failure
-has the higher predicted [risk score](#def-risk-score). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+has the higher predicted [risk score](#def-risk-score). <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term -->
 
 ## Optimism and cross-validation {#sec-pred-sel-cv}
 

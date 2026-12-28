@@ -1,7 +1,7 @@
 Let group $g = 1$ be 6-MP and group $g = 2$ be placebo.
 The Pearson-style approximation to @eq-logrank-stat-2grp is
 
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: O_g and E_g are the observed and expected counts that survdiff() prints -->
 $$X^2 \approx \sumto{g}{2} \frac{\devof{O_g}{E_g}^2}{E_g},$$ {#eq-logrank-pearson-approx}
 
 which @tbl-logrank-pearson computes from @tbl-sum-obs-exp:

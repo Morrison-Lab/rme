@@ -11,9 +11,9 @@ which we give its own name:
 {{< slidebreak >}}
 
 Under causal identification assumptions
-(see [Consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-[Conditional Exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-and [Positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+(see [Consistency](#def-consistency), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+[Conditional Exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+and [Positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
 the causal marginal risk $\pi_a$ (@def-causal-marginal-risk)
 can be expressed in terms of observed data:
 

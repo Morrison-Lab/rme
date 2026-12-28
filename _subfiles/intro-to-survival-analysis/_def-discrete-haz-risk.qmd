@@ -3,13 +3,15 @@
 
 <!-- local-definition-ok: rme states the discrete-time hazard for an event time counted in follow-up intervals 1, 2, 3, ..., writes it h_k, and reads it among those still event-free; pds's definition is for any discrete random variable -->
 
-For each $k$ with $\Pr(T \ge k) > 0$,
+For each $k$ with $\Prf{T \ge k} > 0$,
 so that someone is still event-free at the start of interval $k$,
 the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is
-$\haz_k \eqdef \Pr(T = k \mid T \ge k)$,
 the probability of an event in interval $k$
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: k numbers the follow-up intervals -->
 among the people still event-free at the start of interval $k$
 [@wiktionary_discrete-time;
-@wiktionary_hazard].
+@wiktionary_hazard]:
+
+$$\haz_k \eqdef \condPr{T = k}{T \ge k}$$ {#eq-discrete-haz-risk}
+
 :::

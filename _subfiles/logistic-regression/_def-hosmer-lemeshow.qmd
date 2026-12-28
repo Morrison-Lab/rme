@@ -12,7 +12,7 @@ using a [random variable](@pds:def-random-variable) $\Chisqvar$ that has it
 [@wikipedia_hosmer-lemeshow_test].
 The [p-value](@sds:def-p-value) is:
 
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: X^2 names the statistic in def-hosmer-lemeshow-stat -->
 $$\text{p-value} \eqdef \Prf{\Chisqvar \ge X^2}$$ {#eq-hosmer-lemeshow-pval}
 
 A small p-value indicates a lack of fit.

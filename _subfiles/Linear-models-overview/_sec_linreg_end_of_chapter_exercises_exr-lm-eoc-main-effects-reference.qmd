@@ -6,10 +6,10 @@ Consider the additive model of
 
 Which of the interpretations of
 $\b_0$,
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model -->
 $\b_X$,
 and
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model -->
 $\b_Z$
 depend on the reference level
 `OJ`?
