@@ -1,0 +1,27 @@
+:::{#sol-review-exp-dist}
+#### Survival function of an exponential time
+
+[Integrate](@mds:def-riemann-integral) the [density function](@pds:def-pdf) over the times after $t$:
+
+$$
+\ba
+\surv(t)
+&= \int_{u=t}^{\infty} \pdf(u) \, du
+\\ &\quad \text{(survival is the integral of the density function after } t \text{)}
+\\ &= \int_{u=t}^{\infty} \rate \ef{-\rate u} \, du
+\\ &\quad \text{(substitute the exponential density function)}
+\\ &= \lim_{b \to \infty} \int_{u=t}^{b} \rate \ef{-\rate u} \, du
+\\ &\quad \text{(definition of an improper integral)}
+\\ &= \lim_{b \to \infty} \sb{-\ef{-\rate u}}_{u=t}^{b}
+\\ &\quad \text{(} -\ef{-\rate u} \text{ has derivative } \rate \ef{-\rate u} \text{)}
+\\ &= \ef{-\rate t} - \lim_{b \to \infty} \ef{-\rate b}
+\\ &\quad \text{(evaluate at both ends; only one term depends on } b \text{)}
+\\ &= \ef{-\rate t} - 0
+\\ &\quad \text{(} \ef{-\rate b} \to 0 \text{, because } \rate > 0 \text{)}
+\\ &= \ef{-\rate t}
+\\ &\quad \text{(subtract 0)}
+\ea
+$$ {#eq-sol-exp-surv}
+
+The first step uses @thm-survival-expressions-1.
+:::

@@ -1,0 +1,7 @@
+:::{#exr-exp-hazard}
+#### Hazard function of an exponential time
+
+Suppose $T$ has the [exponential distribution](@pds:def-exponential) of @exr-review-exp-dist.
+
+Derive the [hazard function](#def-hazard) $\haz(t)$ for $t \ge 0$.
+:::

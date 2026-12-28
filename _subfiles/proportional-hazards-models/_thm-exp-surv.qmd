@@ -2,10 +2,10 @@
 
 #### Survival function of the exponential distribution
 
-If $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with rate $\lambda > 0$,
-then for $t \ge 0$:
+If $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$,
+then for $t \ge 0$, its [survival function](#def-surv-fn) is:
 
-$$\surv(t) = e^{-\lambda t}$$
+$$\surv(t) = \ef{-\rate t}$$ {#eq-exp-surv}
 
 :::
 

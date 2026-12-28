@@ -1,0 +1,26 @@
+:::{#sol-exp-hazard}
+#### Hazard function of an exponential time
+
+Divide the [density function](@pds:def-pdf) by the [survival function](#def-surv-fn):
+
+$$
+\ba
+\haz(t)
+&= \frac{\pdf(t)}{\surv(t)}
+\\ &\quad \text{(hazard equals density over survival)}
+\\ &= \frac{\rate \ef{-\rate t}}{\ef{-\rate t}}
+\\ &\quad \text{(substitute the exponential density and survival function)}
+\\ &= \rate
+\\ &\quad \text{(cancel } \ef{-\rate t} \text{)}
+\ea
+$$ {#eq-sol-exp-hazard}
+
+The first step uses @thm-hazard-dens-surv,
+and the survival function comes from @thm-exp-surv.
+
+::: notes
+The [exponential distribution](@pds:def-exponential) has **constant [hazard](#def-hazard)**:
+$\haz(t)$ does not depend on $t$.
+:::
+
+:::
