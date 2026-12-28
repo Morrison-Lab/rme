@@ -26,11 +26,16 @@ and @exm-link-function gives $\mean(1.8) \approx 0.7685$.
 #|   An S-shaped curve of the probability of death against dose.
 #|   It rises from about 0.07 at dose 1.69 to about 0.98 at dose 1.88,
 #|   with a point at dose 1.8 and height 0.77.
-glm_doses <- tibble::tibble(dose = seq(1.69, 1.88, by = 0.01)) |>
-  dplyr::mutate(probability = plogis(-60 + 34 * dose))
+glm_dose_values <- seq(1.69, 1.88, by = 0.01)
+glm_linear_predictor <- -60 + 34 * glm_dose_values
+glm_probability <- plogis(glm_linear_predictor)
+glm_doses <- tibble::tibble(
+  dose = glm_dose_values,
+  probability = glm_probability
+)
 
 glm_dose_of_interest <- glm_doses |>
-  dplyr::filter(dplyr::near(dose, 1.8))
+  dplyr::filter(abs(dose - 1.8) < 0.005)
 
 glm_doses |>
   ggplot2::ggplot() +
