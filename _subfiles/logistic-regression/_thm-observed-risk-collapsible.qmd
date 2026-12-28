@@ -1,0 +1,40 @@
+:::{#thm-observed-risk-collapsible}
+
+#### The observed marginal risk is collapsible over a covariate that is independent of the exposure
+
+Let $Z$ be a [covariate](#def-predictors) that is [independent](@pds:def-indpt) of the [exposure](@pds:def-exposure) $\Trtvar$.
+Then the [observed marginal risk](#def-observed-marginal-risk) $\obsprob{\trtvar}$
+is the [expectation of](@pds:def-expectation) the [conditional risk](#def-cond-predicted-risk) $\probf{\trtvar, Z}$:
+
+$$
+\obsprob{\trtvar} = \E{\probf{\trtvar, Z}}
+$$ {#eq-observed-risk-collapsible}
+
+:::
+
+::: {.proof}
+
+The [observed marginal risk](#def-observed-marginal-risk) weights the [conditional risks](#def-cond-predicted-risk) by the [conditional distribution](@pds:def-cond-distribution) $\condp{z}{\trtvar}$.
+This weighting equals the [marginal distribution](@pds:def-marginal) $\pf{z}$,
+because $Z \ind \Trtvar$:
+
+$$
+\condp{z}{\trtvar} = \pf{z}
+$$ {#eq-observed-risk-collapsible-weights}
+
+So:
+
+$$
+\ba
+\obsprob{\trtvar}
+&= \condE{\probf{\trtvar, Z}}{\Trtvar = \trtvar}
+&& \text{(observed marginal risk theorem)}
+\\
+&= \E{\probf{\trtvar, Z}}
+&& \text{(the two distributions of } Z \text{ are equal)}
+\ea
+$$ {#eq-observed-risk-collapsible-proof}
+
+This proof does not need the identification assumptions of @thm-causal-marginal-risk.
+
+:::

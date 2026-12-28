@@ -1,0 +1,13 @@
+:::{#rem-collapsibility-weights}
+
+#### Some sources allow any weights in the definition of collapsibility
+
+@def-collapsibility weights the [strata](@sds:def-stratum) by the [distribution](@pds:def-distribution) of $Z$ in the [population](@sds:def-population).
+Hernán and Robins call an effect measure [collapsible](#def-collapsibility) <!-- check-term-links: allow: an effect measure is a comparison of risks, not a measure on sets -->
+if any [weighted average](@lads:def-weighted-average) of its stratum values equals its population value
+[@hernan2020causal, Section 4.6].
+The [causal marginal risk ratio](#def-causal-marginal-rr) is collapsible in that sense,
+by @thm-causal-rr-weighted-average.
+The [odds ratio](#def-OR) is collapsible in neither sense.
+
+:::

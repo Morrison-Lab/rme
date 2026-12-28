@@ -4,87 +4,21 @@
    If your sample is not representative of your target population,
    you may want to use standardization or weighting.
 
-2. **Collapsibility** (see @def-collapsibility):
-   @eq-rd-collapsible and @eq-rr-not-collapsible re-derive @thm-collapsibility concretely
-   for the risk-difference and risk-ratio/odds-ratio cases.
-   [Risk differences](#def-RD) are **[collapsible](#def-collapsibility)**:
-   the causal marginal RD ($\pi_1 - \pi_0$) equals the average
-   of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$)
-   weighted by the [marginal distribution](@pds:def-marginal) $f_Z$,
+2. **[Collapsibility](#def-collapsibility)**:
+   - The [risk difference](#def-RD) is [collapsible](#def-collapsibility).
+     @thm-collapsibility says that the [causal marginal risk difference](#def-causal-marginal-rd) is the average of the [conditional risk differences](#def-cond-rd),
+     so averaging over a [covariate](#def-predictors) causes no [collapsibility bias](#def-collapsibility-bias).
+   - The [risk ratio](#def-RR) is not collapsible in general.
+     @cor-constant-rr-collapsible says that it has no collapsibility bias
+     if the [conditional risk ratio](#def-cond-rrr) is the same in every [stratum](@sds:def-stratum).
+   - The [odds ratio](#def-OR) is not collapsible,
+     even if the [conditional odds ratio](#def-OR) is the same in every stratum.
+     The marginal odds ratio is then usually closer to 1, as in @exm-or-noncollapsible
+     [@hernan2020causal, Section 4.6;
+     @greenland1999confounding;
+     @greenland1986identifiability].
 
-   $$
-   \ba
-   \pi_1 - \pi_0
-   &= \E{\pi(1, Z)} - \E{\pi(0, Z)}
-   && \text{[causal marginal risk theorem]}
-   \\
-   &= \E{\pi(1, Z) - \pi(0, Z)}
-   && \text{[linearity of expectation]}
-   \\
-   &= \E{\text{RD}(Z)},
-   && \text{[definition of conditional risk difference]}
-   \ea
-   $$ {#eq-rd-collapsible}
-
-   so there is no collapsibility bias from averaging over a covariate $Z$.
-   [Risk ratios](#def-RR) are **not** collapsible in general:
-   when the conditional RR varies across strata,
-   the marginal RR does not equal the marginal-distribution-weighted average
-   of conditional RRs, $\E{\text{RR}(Z)}$,
-   because a ratio of [expectations](@pds:def-expectation) is not the same as an expectation of ratios:
-
-   $$
-   \ba
-   \frac{\pi_1}{\pi_0}
-   &= \frac{\E{\pi(1, Z)}}{\E{\pi(0, Z)}}
-   && \text{[causal marginal risk theorem]}
-   \\
-   &\neq \E{\frac{\pi(1, Z)}{\pi(0, Z)}}
-   && \text{[ratio of expectations, not expectation of ratios]}
-   \\
-   &= \E{\text{RR}(Z)}.
-   && \text{[definition of conditional risk ratio]}
-   \ea
-   $$ {#eq-rr-not-collapsible}
-
-   Unlike the [odds ratio](#def-OR), though,
-   this discrepancy is entirely a consequence of the conditional RR *varying* across strata:
-   when the [conditional risk ratio](#def-cond-rrr) is instead **constant**,
-   $\text{RR}(z) = r$ for every $z$,
-   the marginal RR reproduces it exactly:
-
-   $$
-   \ba
-   \pi_1
-   &= \E{\pi(1, Z)}
-   && \text{[causal marginal risk theorem]}
-   \\
-   &= \E{\text{RR}(Z) \cdot \pi(0, Z)}
-   && \text{[definition of conditional risk ratio]}
-   \\
-   &= \E{r \cdot \pi(0, Z)}
-   && \text{[constant conditional risk ratio]}
-   \\
-   &= r \cdot \E{\pi(0, Z)}
-   && \text{[linearity of expectation]}
-   \\
-   &= r \cdot \pi_0
-   && \text{[causal marginal risk theorem]}
-   \ea
-   $$
-
-   so $\pi_1 / \pi_0 = r$:
-   like the risk difference, the risk ratio is collapsible
-   under a homogeneous conditional effect.
-
-   Odds ratios are non-collapsible in a **stronger** sense than risk ratios:
-   even when the conditional OR is the same in every stratum,
-   the marginal OR is generally different from it (closer to the null)
-   [@hernan2020causal, Chapter 4; @greenland1999confounding; @greenland1986identifiability],
-   whereas a constant conditional RD or RR always reproduces
-   the corresponding marginal RD or RR exactly
-   (the marginal RD is the average $\E{\text{RD}(Z)}$ of the stratum-specific RDs
-   by @thm-collapsibility, and the average of a constant is that constant).
+   Non-collapsibility is not the same as [effect-measure modification](#def-effect-measure-modification). <!-- check-forward-crossrefs: allow: a contrast with a later topic, which this passage does not rely on -->
 
 3. **Bootstrap sample size**:
    A [confidence interval](@sds:def-confidence-interval) needs more bootstrap resamples than a [standard error](@sds:def-SE),

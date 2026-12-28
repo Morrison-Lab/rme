@@ -1,81 +1,46 @@
 :::{#exm-collapsibility}
 
-#### Collapsibility: numerical illustration
+#### Collapsing three comparisons of Type A and Type B behavior over age
 
 <!-- no-figure: the example compares six numbers, and the table lets a reader check them to four decimal places -->
 
-Continuing the WCGS example with `dibpat` as the exposure,
-`chd69` as the outcome, and age 50 or older as $Z$
-(@exm-observed-marginal-risk):
-the causal marginal risk (@def-causal-marginal-risk) standardizes
-**both** exposure groups' stratum-specific risks
-to the same population age distribution $f_Z(z)$
-(@rem-observed-vs-causal-marginal-risk),
-so this standardization is exactly the common weighting @def-collapsibility requires --
-no simplifying assumptions needed:
+@tbl-wcgs-collapsibility has three ways to compare the two behavior patterns in @exm-collapsible-rd.
+The first set of values compares the standardized [risks](#def-risk-epi) of the whole cohort.
+The second set is the [weighted average](@lads:def-weighted-average) of the comparisons within the two age groups.
+Its weights are the shares of the cohort in each age group.
+
+::: {#tbl-wcgs-collapsibility}
 
 ```{r}
 #| label: wcgs-collapsibility
 #| code-fold: true
+rr_average <- sum(strata$weight * strata$RR)
+or_average <- sum(strata$weight * strata$OR)
 
-wcgs_nonexposed <- wcgs_clean[wcgs_clean$dibpat == "Type B", ]
-pi0_z0 <- mean(wcgs_nonexposed$chd69_binary[wcgs_nonexposed$age_ge50 == 0])
-pi0_z1 <- mean(wcgs_nonexposed$chd69_binary[wcgs_nonexposed$age_ge50 == 1])
-
-strata <- tibble::tibble(
-  stratum = c("Z = 0 (under 50)", "Z = 1 (50 or older)"),
-  weight  = c(1 - p_z1_pop, p_z1_pop),
-  pi_0    = c(pi0_z0, pi0_z1),
-  pi_1    = c(pi1_z0, pi1_z1)
-) |>
-  dplyr::mutate(
-    RD = pi_1 - pi_0,
-    RR = pi_1 / pi_0,
-    OR = (pi_1 / (1 - pi_1)) / (pi_0 / (1 - pi_0))
-  )
-
-pi1_marg <- sum(strata$weight * strata$pi_1)
-pi0_marg <- sum(strata$weight * strata$pi_0)
-
-tibble::tibble(
-  Measure = c("Risk difference", "Risk ratio", "Odds ratio"),
-  Marginal = c(
-    pi1_marg - pi0_marg,
-    pi1_marg / pi0_marg,
-    (pi1_marg / (1 - pi1_marg)) / (pi0_marg / (1 - pi0_marg))
-  ),
-  `Weighted avg. conditional` = c(
-    sum(strata$weight * strata$RD),
-    sum(strata$weight * strata$RR),
-    sum(strata$weight * strata$OR)
-  ),
-  `Marginal = weighted avg. conditional?` = c("Yes", "No", "No")
+tibble::tribble(
+  ~Comparison, ~`Whole cohort`, ~`Average over age groups`,
+  "Risk difference", pi1_marg - pi0_marg, rd_average,
+  "Risk ratio", pi1_marg / pi0_marg, rr_average,
+  "Odds ratio",
+  (pi1_marg / (1 - pi1_marg)) / (pi0_marg / (1 - pi0_marg)),
+  or_average
 ) |>
   knitr::kable(digits = 4)
 ```
 
-The marginal risk difference equals the weighted average
-of the [conditional risk differences](#def-cond-rd) exactly, as @thm-collapsibility guarantees.
-The marginal risk ratio and marginal odds ratio both differ
-from the weighted average of their conditional counterparts --
-though the [risk ratio](#def-RR)'s discrepancy only shows up in the fourth decimal place here,
-because the [conditional risk ratios](#def-cond-rrr) happen to be nearly homogeneous
-across the two age strata
-($`r sprintf("%.3f", strata$RR[1])`$ vs. $`r sprintf("%.3f", strata$RR[2])`$).
-
-Non-collapsibility is distinct from [effect-measure modification](#def-effect-measure-modification). <!-- check-forward-crossrefs: allow: a contrast with a later topic, which this passage does not rely on -->
-The [conditional odds ratios](#def-OR) vary more across strata
-($`r sprintf("%.3f", strata$OR[1])`$ vs. $`r sprintf("%.3f", strata$OR[2])`$),
-and for the risk ratio, that near-homogeneity is exactly what keeps its discrepancy small here:
-if the conditional risk ratio were instead **constant** across strata,
-the marginal risk ratio would reproduce it exactly,
-just like the [risk difference](#def-RD).
-The odds ratio's discrepancy is different in kind:
-even if the conditional odds ratio were held *constant* across strata,
-the marginal odds ratio would generally still differ from it
-(and lie closer to the null) [@hernan2020causal, Chapter 4; @greenland1999confounding; @greenland1986identifiability],
-whereas a constant conditional risk difference or risk ratio
-always reproduces the corresponding marginal measure exactly.
-
+[Estimated](@sds:def-estimate) comparisons of CHD [risk](#def-risk-epi) between Type A and Type B behavior in the WCGS:
+with the risks of the whole cohort weighted by age, and averaged over the two age groups.
 :::
 
+- The two values of the [risk difference](#def-RD) are equal,
+  as @thm-collapsibility says.
+- The two values of the [risk ratio](#def-RR) first differ in the fourth decimal place.
+  They are close,
+  because the [conditional risk ratios](#def-cond-rrr) are nearly equal:
+  `r sprintf("%.3f", strata$RR[1])` under age 50 and `r sprintf("%.3f", strata$RR[2])` at age 50 or older.
+  Equal conditional risk ratios would make the two values equal,
+  by @cor-constant-rr-collapsible.
+- The two values of the [odds ratio](#def-OR) differ more.
+  The [conditional odds ratios](#def-OR) are `r sprintf("%.3f", strata$OR[1])` and `r sprintf("%.3f", strata$OR[2])`.
+
+:::

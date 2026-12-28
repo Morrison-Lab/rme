@@ -1,0 +1,101 @@
+:::{#exm-collapsible-rd}
+
+#### The risk difference for coronary heart disease is collapsible over age
+
+Take behavior pattern as the [exposure](@pds:def-exposure) in the WCGS,
+and let $Z$ be the [indicator](@sds:def-indicator-variable) of an age of 50 years or older.
+@tbl-wcgs-collapsibility-strata [estimates](@sds:def-estimate) the [conditional risks](#def-cond-predicted-risk)
+and the [conditional risk difference](#def-cond-rd) $\RD\paren{z}$ in each age [stratum](@sds:def-stratum):
+
+::: {#tbl-wcgs-collapsibility-strata}
+
+```{r}
+#| label: wcgs-collapsibility-strata
+#| code-fold: true
+
+wcgs_nonexposed <- wcgs_clean[wcgs_clean$dibpat == "Type B", ]
+pi0_z0 <- mean(wcgs_nonexposed$chd69_binary[wcgs_nonexposed$age_ge50 == 0])
+pi0_z1 <- mean(wcgs_nonexposed$chd69_binary[wcgs_nonexposed$age_ge50 == 1])
+
+strata <- tibble::tribble(
+  ~stratum, ~weight, ~pi_0, ~pi_1,
+  "Under 50 (z = 0)", 1 - p_z1_pop, pi0_z0, pi1_z0,
+  "50 or older (z = 1)", p_z1_pop, pi0_z1, pi1_z1
+) |>
+  dplyr::mutate(
+    RD = pi_1 - pi_0,
+    RR = pi_1 / pi_0,
+    OR = (pi_1 / (1 - pi_1)) / (pi_0 / (1 - pi_0))
+  )
+
+pi1_marg <- sum(strata$weight * strata$pi_1)
+pi0_marg <- sum(strata$weight * strata$pi_0)
+rd_average <- sum(strata$weight * strata$RD)
+
+strata |>
+  dplyr::select(
+    Age = stratum,
+    `Share of the cohort` = weight,
+    `Risk, Type B` = pi_0,
+    `Risk, Type A` = pi_1,
+    `Risk difference` = RD
+  ) |>
+  knitr::kable(digits = 4)
+```
+
+[Estimated](@sds:def-estimate) [conditional risks](#def-cond-predicted-risk) of CHD and [conditional risk differences](#def-cond-rd) in the WCGS, by age.
+:::
+
+The [weighted average](@lads:def-weighted-average) of the two conditional risk differences estimates $\E{\RD\paren{Z}}$.
+It is `r sprintf("%.4f", rd_average)`.
+
+[Standardizing](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) the two [risks](#def-risk-epi) to the ages of the whole cohort first,
+and then subtracting,
+estimates the [causal marginal risk difference](#def-causal-marginal-rd):
+
+$$
+\ba
+\eCMRD
+&= `r sprintf("%.4f", pi1_marg)` - `r sprintf("%.4f", pi0_marg)`
+&& \text{(subtract the standardized risks)}
+\\
+&= `r sprintf("%.4f", pi1_marg - pi0_marg)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-collapsible-rd-marginal}
+
+The two estimates are equal,
+so the [risk difference](#def-RD) is [collapsible](#def-collapsibility) over age here.
+@fig-collapsible-rd draws the average.
+
+::: {#fig-collapsible-rd}
+
+```{r}
+#| label: collapsible-rd-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two bars side by side whose widths add up to 1.
+#|   Men under 50 are about 0.7 of the width,
+#|   with a risk difference of about 0.05.
+#|   Men 50 or older are the rest, with a risk difference of about 0.08.
+#|   A red horizontal line between the two bar heights marks the average.
+rd_bars <- strata |>
+  dplyr::mutate(end = cumsum(weight), start = end - weight)
+
+ggplot2::ggplot(rd_bars) +
+  ggplot2::aes(xmin = start, xmax = end, ymin = 0, ymax = RD, fill = stratum) +
+  ggplot2::geom_rect(colour = "gray30") +
+  ggplot2::geom_hline(yintercept = rd_average, colour = "firebrick") +
+  ggplot2::labs(x = "Share of the cohort", y = "Risk difference", fill = "Age") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Estimated](@sds:def-estimate) [conditional risk differences](#def-cond-rd) for CHD, Type A minus Type B, by age.
+Each bar's width is the share of the cohort in that age group.
+The red line marks their [weighted average](@lads:def-weighted-average),
+which is also the estimated [causal marginal risk difference](#def-causal-marginal-rd).
+
+:::
+
+:::
