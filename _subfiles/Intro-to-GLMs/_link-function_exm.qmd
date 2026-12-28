@@ -22,7 +22,7 @@ $$
 \ea
 $$ {#eq-exm-inverse-logit-link}
 
-With this link function, the mean is:
+By @eq-exm-inverse-logit-link, the mean is:
 
 $$
 \ba
@@ -40,7 +40,7 @@ $$
 \ea
 $$ {#eq-exm-logit-link-mean}
 
-Applying the link function to the mean in @eq-exm-logit-link-mean recovers the linear predictor.
+Applying @eq-exm-logit-link to the mean in @eq-exm-logit-link-mean recovers the linear predictor.
 First find the mean divided by one minus the mean:
 
 $$
@@ -55,7 +55,7 @@ $$
 \ea
 $$ {#eq-exm-logit-link-ratio}
 
-Then take the [logarithm](@mds:def-natural-log):
+Then take the [logarithm](@mds:def-natural-log) of the [ratio](@mds:def-ratio) in @eq-exm-logit-link-ratio:
 
 $$
 \ba
@@ -80,10 +80,10 @@ The same linear predictor then gives the mean $\ef{1.2} \approx 3.320$.
 #| code-fold: true
 #| fig-alt: >-
 #|   Two panels of the mean against the linear predictor from -3 to 3.
-#|   With the logit link, an S-shaped curve stays between 0 and 1,
-#|   with a point at linear predictor 1.2 and mean 0.77.
-#|   With the log link, an exponential curve rises to about 20,
+#|   Left, with the log link, an exponential curve rises to about 20,
 #|   with a point at linear predictor 1.2 and mean 3.32.
+#|   Right, with the logit link, an S-shaped curve stays between 0 and 1,
+#|   with a point at linear predictor 1.2 and mean 0.77.
 link_eta <- seq(-3, 3, by = 0.1)
 link_means <- dplyr::bind_rows(
   Logit = tibble::tibble(eta = link_eta) |>
@@ -92,11 +92,8 @@ link_means <- dplyr::bind_rows(
     dplyr::mutate(mean = exp(eta)),
   .id = "link"
 )
-link_points <- tibble::tribble(
-  ~link, ~eta, ~mean,
-  "Logit", 1.2, 0.7685,
-  "Log", 1.2, 3.320
-)
+link_points <- link_means |>
+  dplyr::filter(abs(eta - 1.2) < 0.005)
 
 ggplot2::ggplot(link_means) +
   ggplot2::aes(x = eta, y = mean) +
