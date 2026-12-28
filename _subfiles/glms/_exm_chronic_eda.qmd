@@ -72,7 +72,7 @@ chronic |>
   ggplot2::ggplot() +
   ggplot2::aes(x = conditions) +
   ggplot2::geom_bar() +
-  ggplot2::scale_y_continuous(breaks = seq(0, 10, by = 2)) +
+  ggplot2::scale_y_continuous(breaks = 2 * 0:5) +
   ggplot2::facet_wrap(ggplot2::vars(residence)) +
   ggplot2::labs(
     x = "Number of chronic medical conditions",
