@@ -1663,7 +1663,7 @@ Figure&nbsp;6: Effects of vaccination on influenza for the two people in <a href
 <p><span id="eq-rct-positive"><span class="math display">\[{\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}} \in (0, 1) \tag{26}\]</span></span></p>
 <p>Then for each treatment level <span class="math inline">\(a\in \mathopen{}\left\{0, 1\right\}\mathclose{}\)</span>, the <a href="../chapters/odds-ratio-alternatives.html#def-potential-mean">mean potential outcome</a> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of the participants who had that treatment level:</p>
 <p><span id="eq-rct-mean"><span class="math display">\[{\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid A= a\right]\mathclose{}}} \tag{27}\]</span></span></p>
-<p>The <a href="#/def-ate">ATE</a> is the <a href="https://morrison-lab.github.io/mds/#def-difference" class="cross-site-xref">difference</a> between the two groups’ mean outcomes:</p>
+<p>The <a href="#/def-ate">ATE</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> between the two groups’ mean outcomes:</p>
 <p><span id="eq-rct-ate"><span class="math display">\[\operatorname{ATE}= {{\mathbb{E}\mathopen{}\left[Y \mid A= 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid A= 0\right]\mathclose{}}} \tag{28}\]</span></span></p>
 </div>
 <div class="proof">
@@ -1704,7 +1704,7 @@ Figure&nbsp;6: Effects of vaccination on influenza for the two people in <a href
 &amp;&amp; \text{(multiply and add)}
 \end{aligned}
 \tag{31}\]</span></span></p>
-<p>By <a href="#/eq-rct-ate" class="quarto-xref">Equation&nbsp;28</a>, the <a href="https://morrison-lab.github.io/mds/#def-difference" class="cross-site-xref">difference</a> between the two <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> in <a href="#/eq-rct-severity-means" class="quarto-xref">Equation&nbsp;31</a> is the <a href="#/def-ate">ATE</a>. It is also the treatment’s effect in every <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a>:</p>
+<p>By <a href="#/eq-rct-ate" class="quarto-xref">Equation&nbsp;28</a>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> between the two <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> in <a href="#/eq-rct-severity-means" class="quarto-xref">Equation&nbsp;31</a> is the <a href="#/def-ate">ATE</a>. It is also the treatment’s effect in every <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a>:</p>
 <p><span id="eq-rct-severity-ate"><span class="math display">\[
 \begin{aligned}
 \operatorname{ATE}

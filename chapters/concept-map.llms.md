@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 17:39:33 (UTC)
+Last modified: 2026-12-28: 19:12:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 641 labeled definitions and results in the notes. They use 83 prerequisites from other sites, and there are 1378 direct dependency links in all.
+There are 643 labeled definitions and results in the notes. They use 83 prerequisites from other sites, and there are 1384 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -313,56 +313,56 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 >
 > | Result | Type | Site | Direct descendants | Total descendants |
 > |:---|:---|:---|---:|---:|
-> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 70 | 349 |
-> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 20 | 298 |
-> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 78 | 272 |
+> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 70 | 351 |
+> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 20 | 300 |
+> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 78 | 274 |
 > | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 68 | 147 |
-> | [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) | Definition | pds | 8 | 85 |
+> | [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) | Definition | pds | 8 | 82 |
 > | [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) | Definition | pds | 2 | 76 |
-> | [Right censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) | Definition | rme | 6 | 70 |
-> | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 29 | 69 |
+> | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 29 | 74 |
+> | [Right censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) | Definition | rme | 6 | 71 |
 > | [Predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) | Definition | rme | 9 | 68 |
 > | [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) | Definition | pds | 1 | 66 |
 > | [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) | Definition | pds | 1 | 66 |
 > | [Odds](../chapters/binary-outcome-associations.llms.md#def-odds) | Definition | rme | 33 | 65 |
 > | [Fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) | Definition | rme | 23 | 62 |
-> | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Definition | pds | 2 | 59 |
-> | [Risk set, at-risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) | Definition | rme | 13 | 59 |
-> | [Conditional hazard function, conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) | Definition | rme | 6 | 59 |
-> | [surv fn](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn) | Definition | pds | 1 | 58 |
-> | [Survival function, survivor function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | Definition | rme | 31 | 57 |
-> | [Baseline hazard, base hazard, reference hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) | Definition | rme | 13 | 48 |
-> | [Conditional log-hazard function, conditional log-hazard](../chapters/proportional-hazards-models.llms.md#def-cond-loghaz) | Definition | rme | 3 | 47 |
+> | [Conditional hazard function, conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) | Definition | rme | 6 | 61 |
+> | [Risk set, at-risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) | Definition | rme | 13 | 60 |
+> | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Definition | pds | 2 | 56 |
+> | [surv fn](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn) | Definition | pds | 1 | 55 |
+> | [Survival function, survivor function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | Definition | rme | 31 | 54 |
+> | [Baseline hazard, base hazard, reference hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) | Definition | rme | 14 | 50 |
+> | [Conditional log-hazard function, conditional log-hazard](../chapters/proportional-hazards-models.llms.md#def-cond-loghaz) | Definition | rme | 3 | 49 |
 > | [Potential outcomes (counterfactual outcomes)](../chapters/causal-inference.llms.md#def-potential-outcomes) | Definition | rme | 18 | 45 |
-> | [difference in log-hazards](../chapters/proportional-hazards-models.llms.md#def-diffloghaz) | Definition | rme | 2 | 43 |
-> | [difference in log-hazard from baseline](../chapters/proportional-hazards-models.llms.md#def-difflog-hazard-from-baseline) | Definition | rme | 2 | 41 |
+> | [difference in log-hazards](../chapters/proportional-hazards-models.llms.md#def-diffloghaz) | Definition | rme | 2 | 45 |
+> | [difference in log-hazard from baseline](../chapters/proportional-hazards-models.llms.md#def-difflog-hazard-from-baseline) | Definition | rme | 2 | 43 |
+> | [Cox proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) | Definition | rme | 14 | 41 |
 > | [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) | Definition | mds | 2 | 39 |
-> | [Cox proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) | Definition | rme | 13 | 39 |
 > | [Logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) | Definition | rme | 26 | 37 |
 > | [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) | Definition | pds | 1 | 36 |
 > | [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) | Definition | rme | 22 | 35 |
 > | [Number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) | Definition | rme | 17 | 33 |
 > | [Gaussian linear regression model, normal linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) | Definition | rme | 15 | 31 |
 > | [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) | Definition | rme | 20 | 29 |
+> | [Risk score, hazard multiplier, partial hazard](../chapters/proportional-hazards-models.llms.md#def-risk-score) | Definition | rme | 9 | 29 |
 > | [Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) | Definition | rme | 9 | 28 |
-> | [Risk score, hazard multiplier, partial hazard](../chapters/proportional-hazards-models.llms.md#def-risk-score) | Definition | rme | 9 | 28 |
+> | [Cumulative hazard function, cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | Definition | rme | 14 | 28 |
 > | [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) | Definition | rme | 15 | 26 |
 > | [Outcome distribution, random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) | Definition | rme | 2 | 25 |
 > | [Outcome event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) | Definition | rme | 1 | 25 |
 > | [Risk (incidence proportion, cumulative incidence)](../chapters/binary-outcome-associations.llms.md#def-risk-epi) | Definition | rme | 10 | 24 |
 > | [Generalized linear model, GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) | Definition | rme | 10 | 23 |
-> | [Cumulative hazard function, cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | Definition | rme | 14 | 23 |
 > | [Confounder](../chapters/causal-inference.llms.md#def-confounder) | Definition | rme | 1 | 21 |
-> | [Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) | Definition | rme | 6 | 21 |
 > | [Confounding](../chapters/causal-inference.llms.md#def-confounding-obs) | Definition | rme | 2 | 20 |
 > | [pdf](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | Definition | pds | 1 | 19 |
 > | [pmf](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) | Definition | pds | 1 | 19 |
+> | [Risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score) | Definition | rme | 10 | 19 |
 > | [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) | Definition | sds | 2 | 19 |
 > | [indpt](https://morrison-lab.github.io/pds/independence.html#def-indpt) | Definition | pds | 7 | 18 |
 > | [Exponential dispersion family](../chapters/canonical-links.llms.md#def-exponential-dispersion-family) | Definition | rme | 7 | 18 |
 > | [Exchangeability, no unmeasured confounding, ignorability](../chapters/causal-inference.llms.md#def-exchangeability) | Definition | rme | 8 | 18 |
 > | [Observed outcome](../chapters/causal-inference.llms.md#def-observed-outcome) | Definition | rme | 1 | 18 |
-> | [Risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score) | Definition | rme | 8 | 18 |
+> | [Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) | Definition | rme | 6 | 18 |
 > | [Conditional predicted risk, conditional risk](../chapters/odds-ratio-alternatives.llms.md#def-cond-predicted-risk) | Definition | rme | 9 | 18 |
 > | [Consistency](../chapters/causal-inference.llms.md#def-consistency) | Definition | rme | 10 | 17 |
 > | [Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) | Definition | rme | 8 | 17 |
@@ -373,6 +373,7 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [Partial likelihood contribution](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik-contribution) | Definition | rme | 2 | 13 |
 > | [risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio) | Definition | sds | 1 | 13 |
 > | [Relative risk ratio (risk ratio, probability ratio)](../chapters/binary-outcome-associations.llms.md#def-RR) | Definition | rme | 10 | 12 |
+> | [Baseline cumulative hazard, base cumulative hazard, reference cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) | Definition | rme | 7 | 12 |
 > | [glm saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model) | Definition | sds | 1 | 12 |
 > | [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) | Definition | mds | 2 | 11 |
 > | [Individual causal effect](../chapters/causal-inference.llms.md#def-individual-causal-effect) | Definition | rme | 4 | 11 |
@@ -418,10 +419,8 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [Derivative of probability w.r.t. log-odds](../chapters/logistic-regression.llms.md#thm-d_prob-d_logodds) | Theorem | rme | 4 | 7 |
 > | [G-computation, g-formula](../chapters/odds-ratio-alternatives.llms.md#def-g-computation) | Definition | rme | 4 | 7 |
 > | [Acceleration factor](../chapters/parametric-survival-models.llms.md#def-acceleration-factor) | Definition | rme | 6 | 7 |
-> | [Baseline cumulative hazard, base cumulative hazard, reference cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) | Definition | rme | 4 | 7 |
 > | [Baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) | Definition | rme | 3 | 7 |
 > | [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) | Definition | mds | 1 | 6 |
-> | [The likelihood of censored data is a product of survival and hazard values](../chapters/fitting-proportional-hazards-models.llms.md#lem-censored-lik) | Lemma | rme | 2 | 6 |
 > | [Piecewise polynomial](../chapters/generalized-additive-models.llms.md#def-piecewise-polynomial) | Definition | rme | 2 | 6 |
 > | [Hazard equals density over survival](../chapters/intro-to-survival-analysis.llms.md#thm-hazard-dens-surv) | Theorem | rme | 1 | 6 |
 > | [Difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) | Definition | rme | 5 | 6 |
@@ -453,7 +452,6 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [Matched set](../chapters/study-designs.llms.md#def-matched-set) | Definition | rme | 3 | 5 |
 > | [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) | Definition | sds | 1 | 5 |
 > | [hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) | Definition | sds | 1 | 5 |
-> | [mle](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) | Definition | sds | 5 | 5 |
 > | [riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) | Definition | mds | 1 | 4 |
 > | [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) | Definition | mds | 1 | 4 |
 > | [One plus odds in terms of non-event probability](../chapters/binary-outcome-associations.llms.md#cor-inverse-odds-nonevent) | Corollary | rme | 1 | 4 |
@@ -479,6 +477,7 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [rss](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) | Definition | sds | 2 | 4 |
 > | [slr covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) | Definition | sds | 1 | 4 |
 > | [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) | Definition | sds | 3 | 4 |
+> | [mle](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) | Definition | sds | 4 | 4 |
 > | [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) | Definition | sds | 1 | 4 |
 > | [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) | Definition | cie | 3 | 3 |
 > | [conditional prob](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) | Definition | pds | 1 | 3 |
@@ -495,7 +494,8 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [Unconditional exchangeability](../chapters/causal-inference.llms.md#def-unconditional-exchangeability) | Definition | rme | 3 | 3 |
 > | [Per-observation log-likelihood component](../chapters/fitting-logistic-regression-models.llms.md#lem-logistic-loglik-component) | Lemma | rme | 1 | 3 |
 > | [Gradient of odds w.r.t. coefficients](../chapters/fitting-logistic-regression-models.llms.md#thm-d_odds_d_beta) | Theorem | rme | 2 | 3 |
-> | [Point-mass optimality of the profile baseline hazard](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-breslow-point-mass) | Lemma | rme | 1 | 3 |
+> | [The likelihood of censored data is a product of survival and hazard values](../chapters/fitting-proportional-hazards-models.llms.md#lem-censored-lik) | Lemma | rme | 2 | 3 |
+> | [The likelihood of a step function has one factor for each event time](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-breslow-profile-lik) | Lemma | rme | 3 | 3 |
 > | [The probability of one failure is a shared factor times the risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-whether-failure) | Lemma | rme | 2 | 3 |
 > | [The partial score is a sum of observed minus expected covariates](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score) | Theorem | rme | 3 | 3 |
 > | [Cutpoint](../chapters/generalized-additive-models.llms.md#def-cutpoint) | Definition | rme | 1 | 3 |
@@ -528,7 +528,6 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [Chain rule applied to the score component](../chapters/fitting-logistic-regression-models.llms.md#lem-logistic-score-comp) | Lemma | rme | 1 | 2 |
 > | [Breslow estimator of the baseline cumulative hazard, Breslow’s estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est) | Definition | rme | 2 | 2 |
 > | [Per-interval likelihood factor](../chapters/fitting-proportional-hazards-models.llms.md#def-interval-lik-factor) | Definition | rme | 1 | 2 |
-> | [Profile likelihood in terms of point masses](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-breslow-profile-lik) | Lemma | rme | 2 | 2 |
 > | [The probability of an event is a “which subject” factor times a “whether” factor](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-event-chain-rule) | Lemma | rme | 1 | 2 |
 > | [The survival function at a grid time is a product over the grid intervals](../chapters/fitting-proportional-hazards-models.llms.md#lem-surv-discretized) | Lemma | rme | 1 | 2 |
 > | [The full log-likelihood is a sum over the subjects](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-full-loglik) | Theorem | rme | 2 | 2 |
@@ -604,6 +603,8 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [LASSO estimate](../chapters/automated-predictor-selection.llms.md#def-lasso) | Definition | rme | 1 | 1 |
 > | [Prediction sum of squares (predicted residual sum of squares, PRESS)](../chapters/automated-predictor-selection.llms.md#def-press) | Definition | rme | 1 | 1 |
 > | [Probability as a function of odds](../chapters/binary-outcome-associations.llms.md#thm-odds-to-prob) | Theorem | rme | 1 | 1 |
+> | [Additive risk model](../chapters/binary-outcome-link-functions.llms.md#def-additive-risk-model) | Definition | rme | 1 | 1 |
+> | [Log-binomial model](../chapters/binary-outcome-link-functions.llms.md#def-log-binomial-model) | Definition | rme | 1 | 1 |
 > | [Cause-Specific Hazard Function](../chapters/building-cox-models.llms.md#def-cause-specific-hazard) | Definition | rme | 1 | 1 |
 > | [Fine-Gray model, proportional subdistribution hazards model](../chapters/building-cox-models.llms.md#def-fine-gray) | Definition | rme | 1 | 1 |
 > | [Covariate-by-time interaction in a Cox model](../chapters/building-cox-models.llms.md#def-ph-time-interaction) | Definition | rme | 1 | 1 |
@@ -628,7 +629,7 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [Variance of the estimated log-odds](../chapters/fitting-logistic-regression-models.llms.md#thm-var-logodds) | Theorem | rme | 1 | 1 |
 > | [Breslow’s partial likelihood for tied failures](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-ties) | Definition | rme | 1 | 1 |
 > | [The likelihood is approximately a product of per-interval factors](../chapters/fitting-proportional-hazards-models.llms.md#lem-lik-by-interval) | Lemma | rme | 1 | 1 |
-> | [Profile maximum likelihood estimate of each point mass](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-breslow-mle) | Lemma | rme | 1 | 1 |
+> | [The best jump is one divided by the risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-breslow-mle) | Lemma | rme | 1 | 1 |
 > | [The partial likelihood contribution approximates the “which subject” factor](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-which-subject) | Lemma | rme | 1 | 1 |
 > | [Effective degrees of freedom](../chapters/generalized-additive-models.llms.md#def-effective-degrees-of-freedom) | Definition | rme | 1 | 1 |
 > | [Local regression estimate at](../chapters/generalized-additive-models.llms.md#def-local-regression) $x_0$ | Definition | rme | 1 | 1 |
@@ -679,11 +680,9 @@ There are 641 labeled definitions and results in the notes. They use 83 prerequi
 > | [Greenwood’s estimator for variance of Kaplan-Meier survival estimator](../chapters/nonparametric-survival-analysis.llms.md#thm-greenwood) | Theorem | rme | 1 | 1 |
 > | [Reaching a possible event time is equivalent to surviving past the previous one](../chapters/nonparametric-survival-analysis.llms.md#thm-km-gaps) | Theorem | rme | 1 | 1 |
 > | [Log-rank statistic, two groups](../chapters/nonparametric-survival-analysis.llms.md#thm-logrank-two-group) | Theorem | rme | 1 | 1 |
-> | [Additive risk model](../chapters/odds-ratio-alternatives.llms.md#def-additive-risk-model) | Definition | rme | 1 | 1 |
 > | [Causal marginal risk difference, CMRD, causal risk difference](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-rd) | Definition | rme | 1 | 1 |
 > | [Collapsibility](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility) | Definition | rme | 1 | 1 |
 > | [Conditional risk difference](../chapters/odds-ratio-alternatives.llms.md#def-cond-rd) | Definition | rme | 1 | 1 |
-> | [Log-binomial model](../chapters/odds-ratio-alternatives.llms.md#def-log-binomial-model) | Definition | rme | 1 | 1 |
 > | [The causal marginal risk ratio is a weighted average of the conditional risk ratios](../chapters/odds-ratio-alternatives.llms.md#thm-causal-rr-weighted-average) | Theorem | rme | 1 | 1 |
 > | [Marginal mean under an identity link when the covariates are associated](../chapters/odds-ratio-alternatives.llms.md#thm-marginal-mean-nonindep) | Theorem | rme | 1 | 1 |
 > | [Marginal mean under an identity link with an interaction](../chapters/odds-ratio-alternatives.llms.md#thm-marginal-mean-nonindep-interaction) | Theorem | rme | 1 | 1 |

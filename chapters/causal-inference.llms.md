@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-28: 17:39:33 (UTC)
+Last modified: 2026-12-28: 19:12:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1113,7 +1113,7 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 >
 > $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid A= a\right]\mathclose{}}} \tag{27}$$
 >
-> The [ATE](#def-ate) is the [difference](https://morrison-lab.github.io/mds/#def-difference) between the two groups’ mean outcomes:
+> The [ATE](#def-ate) is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two groups’ mean outcomes:
 >
 > $$\operatorname{ATE}= {{\mathbb{E}\mathopen{}\left[Y \mid A= 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid A= 0\right]\mathclose{}}} \tag{28}$$
 
@@ -1159,7 +1159,7 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > \end{aligned}
 > \tag{31}$$
 >
-> By [Equation 28](#eq-rct-ate), the [difference](https://morrison-lab.github.io/mds/#def-difference) between the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in [Equation 31](#eq-rct-severity-means) is the [ATE](#def-ate). It is also the treatment’s effect in every [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum):
+> By [Equation 28](#eq-rct-ate), the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in [Equation 31](#eq-rct-severity-means) is the [ATE](#def-ate). It is also the treatment’s effect in every [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum):
 >
 > $$\begin{aligned}
 > \operatorname{ATE}

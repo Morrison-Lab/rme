@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 17:39:33 (UTC)
+Last modified: 2026-12-28: 19:12:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1277,331 +1277,14 @@ In many applications, we split the data into training, validation, and [test set
 
 Keeping the test set untouched during model building helps avoid optimistic bias from repeatedly trying many models. If data are limited, $k$-fold cross-validation can replace a single validation split for more stable tuning.
 
-> **NOTE:**
->
-> **Example 12 (Numerical example)** The following example ([Example 12](#exm-train-validation-test-split)) uses R’s built-in `mtcars` dataset ($n=32$ cars) to predict fuel efficiency (`mpg`) from vehicle weight (`wt`). It uses one random split to compare linear, quadratic, cubic, and quartic models (`mpg ~ wt`, `mpg ~ wt + I(wt^2)`, `mpg ~ wt + I(wt^2) + I(wt^3)`, and `mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4)`) on a validation set, then reports the chosen model’s test [sRMSE](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) on untouched test data [\[15, p. 213\]](#ref-james2021islr2e).
->
-> ``` downlit
-> set.seed(108)
-> n <- nrow(mtcars)
->
-> n_train <- floor(0.6 * n)
-> n_valid <- floor(0.2 * n)
->
-> idx_train <- sample.int(n, size = n_train)
-> idx_remaining <- setdiff(seq_len(n), idx_train)
-> idx_valid <- sample(idx_remaining, size = n_valid)
-> idx_test <- setdiff(idx_remaining, idx_valid)
->
-> split_sizes <- tibble::tibble(
->   split = c("training", "validation", "test"),
->   n = c(length(idx_train), length(idx_valid), length(idx_test))
-> )
-> ```
->
-> > **NOTE:**
-> >
-> > Show R code
-> >
-> > ``` downlit
-> > split_sizes
-> > ```
-> >
-> > Table 4: Sizes of the training, validation, and test splits
->
-> Show R code
->
-> ``` downlit
-> train_dat <- mtcars[idx_train, ]
-> valid_dat <- mtcars[idx_valid, ]
-> test_dat <- mtcars[idx_test, ]
->
-> model_linear <- lm(mpg ~ wt, data = train_dat)
-> model_quadratic <- lm(mpg ~ wt + I(wt^2), data = train_dat)
-> model_cubic <- lm(mpg ~ wt + I(wt^2) + I(wt^3), data = train_dat)
-> model_quartic <- lm(
->   mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4),
->   data = train_dat
-> )
->
-> compute_rmse <- function(model, data) {
->   sqrt(mean((data$mpg - predict(model, newdata = data))^2))
-> }
->
-> candidate_models <- list(
->   linear = model_linear,
->   quadratic = model_quadratic,
->   cubic = model_cubic,
->   quartic = model_quartic
-> )
->
-> validation_results <- tibble::tibble(
->   model = names(candidate_models)
-> ) |>
->   dplyr::mutate(
->     training_sRMSE = purrr::map_dbl(
->       model,
->       \(model_name) compute_rmse(candidate_models[[model_name]], train_dat)
->     ),
->     validation_sRMSE = purrr::map_dbl(
->       model,
->       \(model_name) compute_rmse(candidate_models[[model_name]], valid_dat)
->     )
->   )
->
-> model_labels <- c(
->   linear = "linear model",
->   quadratic = "quadratic model",
->   cubic = "cubic model",
->   quartic = "quartic model"
-> )
->
-> chosen_model_name <-
->   validation_results |>
->   dplyr::arrange(validation_sRMSE) |>
->   dplyr::slice(1) |>
->   dplyr::pull(model)
->
-> chosen_model_label <- model_labels[[chosen_model_name]]
->
-> chosen_model <- candidate_models[[chosen_model_name]]
-> chosen_model_validation_rmse <- compute_rmse(chosen_model, valid_dat)
->
-> performance_comparison <- tibble::tibble(
->   split = c("validation", "test"),
->   model = chosen_model_name,
->   sRMSE = c(
->     chosen_model_validation_rmse,
->     compute_rmse(chosen_model, test_dat)
->   )
-> )
-> ```
->
-> Show R code
->
-> ``` downlit
-> partition_colors <- c(
->   training = "#1b9e77",
->   validation = "#d95f02",
->   test = "#7570b3"
-> )
-> partition_shapes <- c(
->   training = 16,
->   validation = 17,
->   test = 15
-> )
-> wt_range <- range(c(train_dat$wt, valid_dat$wt, test_dat$wt))
-> mpg_range <- range(c(train_dat$mpg, valid_dat$mpg, test_dat$mpg))
-> wt_grid <- seq(wt_range[1], wt_range[2], length.out = 200)
-> ```
->
-> The next four figures draw each candidate model, fit to the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) only, over all three [partitions](https://morrison-lab.github.io/sds/model-validation.html#def-data-splits). The linear fit ([Figure 9](#fig-linear-model-superimposed)) falls at a constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) and passes below the heaviest cars. The [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fit ([Figure 10](#fig-quadratic-model-superimposed)) levels off for heavy cars. The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) fit ([Figure 11](#fig-cubic-model-superimposed)) and the quartic fit ([Figure 12](#fig-quartic-model-superimposed)) are similar to each other, and both turn slightly upward at the largest weights.
->
-> Show R code
->
-> ``` downlit
-> plot(
->   train_dat$wt,
->   train_dat$mpg,
->   xlab = "wt",
->   ylab = "mpg",
->   pch = partition_shapes[["training"]],
->   xlim = wt_range,
->   ylim = mpg_range,
->   col = partition_colors[["training"]]
-> )
-> points(
->   valid_dat$wt,
->   valid_dat$mpg,
->   pch = partition_shapes[["validation"]],
->   col = partition_colors[["validation"]]
-> )
-> points(
->   test_dat$wt,
->   test_dat$mpg,
->   pch = partition_shapes[["test"]],
->   col = partition_colors[["test"]]
-> )
-> abline(model_linear, col = "blue", lwd = 2)
-> legend(
->   "topright",
->   legend = c("training", "validation", "test", "linear fit"),
->   col = c(unname(partition_colors), "blue"),
->   pch = c(unname(partition_shapes), NA),
->   lty = c(NA, NA, NA, 1),
->   lwd = c(NA, NA, NA, 2),
->   bty = "n"
-> )
-> ```
->
-> > **NOTE:**
-> >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted linear regression line is superimposed.](linear-models-fit-and-selection_files/figure-revealjs/fig-linear-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-revealjs/fig-linear-model-superimposed-1.png "Figure 9: Linear model fit superimposed on data partitions")
-> >
-> > Figure 9: Linear model fit superimposed on data partitions
->
-> Show R code
->
-> ``` downlit
-> plot(
->   train_dat$wt,
->   train_dat$mpg,
->   xlab = "wt",
->   ylab = "mpg",
->   pch = partition_shapes[["training"]],
->   xlim = wt_range,
->   ylim = mpg_range,
->   col = partition_colors[["training"]]
-> )
-> points(
->   valid_dat$wt,
->   valid_dat$mpg,
->   pch = partition_shapes[["validation"]],
->   col = partition_colors[["validation"]]
-> )
-> points(
->   test_dat$wt,
->   test_dat$mpg,
->   pch = partition_shapes[["test"]],
->   col = partition_colors[["test"]]
-> )
-> quadratic_pred <- predict(
->   model_quadratic,
->   newdata = data.frame(wt = wt_grid)
-> )
-> lines(wt_grid, quadratic_pred, col = "blue", lwd = 2)
-> legend(
->   "topright",
->   legend = c("training", "validation", "test", "quadratic fit"),
->   col = c(unname(partition_colors), "blue"),
->   pch = c(unname(partition_shapes), NA),
->   lty = c(NA, NA, NA, 1),
->   lwd = c(NA, NA, NA, 2),
->   bty = "n"
-> )
-> ```
->
-> > **NOTE:**
-> >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted quadratic curve is superimposed.](linear-models-fit-and-selection_files/figure-revealjs/fig-quadratic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-revealjs/fig-quadratic-model-superimposed-1.png "Figure 10: Quadratic model fit superimposed on data partitions")
-> >
-> > Figure 10: Quadratic model fit superimposed on data partitions
->
-> Show R code
->
-> ``` downlit
-> plot(
->   train_dat$wt,
->   train_dat$mpg,
->   xlab = "wt",
->   ylab = "mpg",
->   pch = partition_shapes[["training"]],
->   xlim = wt_range,
->   ylim = mpg_range,
->   col = partition_colors[["training"]]
-> )
-> points(
->   valid_dat$wt,
->   valid_dat$mpg,
->   pch = partition_shapes[["validation"]],
->   col = partition_colors[["validation"]]
-> )
-> points(
->   test_dat$wt,
->   test_dat$mpg,
->   pch = partition_shapes[["test"]],
->   col = partition_colors[["test"]]
-> )
-> cubic_pred <- predict(
->   model_cubic,
->   newdata = data.frame(wt = wt_grid)
-> )
-> lines(wt_grid, cubic_pred, col = "blue", lwd = 2)
-> legend(
->   "topright",
->   legend = c("training", "validation", "test", "cubic fit"),
->   col = c(unname(partition_colors), "blue"),
->   pch = c(unname(partition_shapes), NA),
->   lty = c(NA, NA, NA, 1),
->   lwd = c(NA, NA, NA, 2),
->   bty = "n"
-> )
-> ```
->
-> > **NOTE:**
-> >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted cubic curve is superimposed.](linear-models-fit-and-selection_files/figure-revealjs/fig-cubic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-revealjs/fig-cubic-model-superimposed-1.png "Figure 11: Cubic model fit superimposed on data partitions")
-> >
-> > Figure 11: Cubic model fit superimposed on data partitions
->
-> Show R code
->
-> ``` downlit
-> plot(
->   train_dat$wt,
->   train_dat$mpg,
->   xlab = "wt",
->   ylab = "mpg",
->   pch = partition_shapes[["training"]],
->   xlim = wt_range,
->   ylim = mpg_range,
->   col = partition_colors[["training"]]
-> )
-> points(
->   valid_dat$wt,
->   valid_dat$mpg,
->   pch = partition_shapes[["validation"]],
->   col = partition_colors[["validation"]]
-> )
-> points(
->   test_dat$wt,
->   test_dat$mpg,
->   pch = partition_shapes[["test"]],
->   col = partition_colors[["test"]]
-> )
-> quartic_pred <- predict(
->   model_quartic,
->   newdata = data.frame(wt = wt_grid)
-> )
-> lines(wt_grid, quartic_pred, col = "blue", lwd = 2)
-> legend(
->   "topright",
->   legend = c("training", "validation", "test", "quartic fit"),
->   col = c(unname(partition_colors), "blue"),
->   pch = c(unname(partition_shapes), NA),
->   lty = c(NA, NA, NA, 1),
->   lwd = c(NA, NA, NA, 2),
->   bty = "n"
-> )
-> ```
->
-> > **NOTE:**
-> >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions. The fitted quartic curve is superimposed.](linear-models-fit-and-selection_files/figure-revealjs/fig-quartic-model-superimposed-1.png)](linear-models-fit-and-selection_files/figure-revealjs/fig-quartic-model-superimposed-1.png "Figure 12: Quartic model fit superimposed on data partitions")
-> >
-> > Figure 12: Quartic model fit superimposed on data partitions
->
-> > **NOTE:**
-> >
-> > Show R code
-> >
-> > ``` downlit
-> > validation_results
-> > ```
-> >
-> > Table 5: Training and validation sRMSE for candidate models
->
-> The chosen model is the linear model, because it has the lower validation sRMSE.
->
-> > **NOTE:**
-> >
-> > Show R code
-> >
-> > ``` downlit
-> > performance_comparison
-> > ```
-> >
-> > Table 6: Validation and test sRMSE for the chosen model
+An [example with one random split](https://morrison-lab.github.io/sds/model-validation.html#exm-train-validation-test-split) [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) fuel efficiency from vehicle weight, with the 32 cars of R’s `mtcars` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). It fits four models to the [training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set):
+
+- The [linear fit](https://morrison-lab.github.io/sds/model-validation.html#fig-linear-model-superimposed) falls at a constant [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) and passes below the heaviest cars.
+- The [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) [fit](https://morrison-lab.github.io/sds/model-validation.html#fig-quadratic-model-superimposed) levels off for heavy cars.
+- The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) [fit](https://morrison-lab.github.io/sds/model-validation.html#fig-cubic-model-superimposed) turns slightly upward at the largest weights.
+- The [quartic fit](https://morrison-lab.github.io/sds/model-validation.html#fig-quartic-model-superimposed) is similar to the cubic fit.
+
+The [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set) chooses among the four models. The [test set](https://morrison-lab.github.io/sds/model-validation.html#def-test-set) then [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of the chosen model.
 
 ------------------------------------------------------------------------
 
@@ -1650,7 +1333,7 @@ cv_results |>
   summarize(.by = model, mean_error = mean(errs))
 ```
 
-[Figure 13](#fig-cv-carbohydrate) compares the two models. Each of the 10 repeats divides the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) into five folds again, and gives one [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) for each model.
+[Figure 9](#fig-cv-carbohydrate) compares the two models. Each of the 10 repeats divides the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) into five folds again, and gives one [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) for each model.
 
 > **NOTE:**
 >
@@ -1666,9 +1349,9 @@ cv_results |>
 >   )
 > ```
 >
-> [![Two horizontal boxplots of cross-validated root mean squared error, one for the model with weight and protein and one for the model that also has age. The two boxes overlap.](linear-models-fit-and-selection_files/figure-revealjs/cv-carbohydrate-boxplots-1.png)](linear-models-fit-and-selection_files/figure-revealjs/cv-carbohydrate-boxplots-1.png "Figure 13: Cross-validated root mean squared error of two linear models for the carbohydrate data [@dobson4e], from 10 repeats with five folds each.")
+> [![Two horizontal boxplots of cross-validated root mean squared error, one for the model with weight and protein and one for the model that also has age. The two boxes overlap.](linear-models-fit-and-selection_files/figure-revealjs/cv-carbohydrate-boxplots-1.png)](linear-models-fit-and-selection_files/figure-revealjs/cv-carbohydrate-boxplots-1.png "Figure 9: Cross-validated root mean squared error of two linear models for the carbohydrate data [@dobson4e], from 10 repeats with five folds each.")
 >
-> Figure 13: [Cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) of two [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e), from 10 repeats with five [folds](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) each.
+> Figure 9: [Cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) of two [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e), from 10 repeats with five [folds](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) each.
 
 ------------------------------------------------------------------------
 
@@ -1865,7 +1548,7 @@ fit <- glmnet(x, y)
 
 ------------------------------------------------------------------------
 
-[Figure 14](#fig-carbs-lasso) shows how the lasso [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) change as $\lambda$ increases from left to right. All three coefficients shrink to zero: `age` gets there first, then `weight`, and finally `protein`.
+[Figure 10](#fig-carbs-lasso) shows how the lasso [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) change as $\lambda$ increases from left to right. All three coefficients shrink to zero: `age` gets there first, then `weight`, and finally `protein`.
 
 > **NOTE:**
 >
@@ -1875,9 +1558,9 @@ fit <- glmnet(x, y)
 > autoplot(fit, xvar = "lambda")
 > ```
 >
-> [![Three lines, one for each coefficient, plotted against the log of lambda. All three move toward zero from left to right. The age line reaches zero first, then weight, then protein.](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-path-1.png)](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-path-1.png "Figure 14: Lasso coefficients of the three predictors in the carbohydrate data [@dobson4e], at different values of \lambda. The numbers along the top say how many coefficients are not zero.")
+> [![Three lines, one for each coefficient, plotted against the log of lambda. All three move toward zero from left to right. The age line reaches zero first, then weight, then protein.](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-path-1.png)](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-path-1.png "Figure 10: Lasso coefficients of the three predictors in the carbohydrate data [@dobson4e], at different values of \lambda. The numbers along the top say how many coefficients are not zero.")
 >
-> Figure 14: [Lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the three [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e), at different values of $\lambda$. The numbers along the top say how many coefficients are not zero.
+> Figure 10: [Lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the three [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e), at different values of $\lambda$. The numbers along the top say how many coefficients are not zero.
 
 ------------------------------------------------------------------------
 
@@ -1897,7 +1580,7 @@ cvfit
 #> 1se  2.149     6    58.2 13.7       2
 ```
 
-[Figure 15](#fig-carbs-lasso-cv) shows the [cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) at each value of $\lambda$. Its horizontal axis is $-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}$, so $\lambda$ decreases from left to right.
+[Figure 11](#fig-carbs-lasso-cv) shows the [cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) at each value of $\lambda$. Its horizontal axis is $-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}$, so $\lambda$ decreases from left to right.
 
 > **NOTE:**
 >
@@ -1907,9 +1590,9 @@ cvfit
 > plot(cvfit)
 > ```
 >
-> [![Dots with error bars for the cross-validated mean squared error of the lasso, plotted against minus the log of lambda. The dots fall steeply at the left and are nearly flat after that. Dotted vertical lines mark two choices of lambda.](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-cv-1.png)](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-cv-1.png "Figure 15: Cross-validated mean squared error of the lasso for the carbohydrate data [@dobson4e]. Each bar is two standard errors long, with its dot in the middle. The right dotted line marks the \lambda with the smallest mean squared error. The left dotted line marks the \lambda that the one-standard-error rule chooses. The numbers along the top say how many coefficients are not zero.")
+> [![Dots with error bars for the cross-validated mean squared error of the lasso, plotted against minus the log of lambda. The dots fall steeply at the left and are nearly flat after that. Dotted vertical lines mark two choices of lambda.](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-cv-1.png)](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-cv-1.png "Figure 11: Cross-validated mean squared error of the lasso for the carbohydrate data [@dobson4e]. Each bar is two standard errors long, with its dot in the middle. The right dotted line marks the \lambda with the smallest mean squared error. The left dotted line marks the \lambda that the one-standard-error rule chooses. The numbers along the top say how many coefficients are not zero.")
 >
-> Figure 15: [Cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of the [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e). Each bar is two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) long, with its dot in the middle. The right dotted line marks the $\lambda$ with the smallest mean squared error. The left dotted line marks the $\lambda$ that the [one-standard-error rule](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) chooses. The numbers along the top say how many [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are not zero.
+> Figure 11: [Cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of the [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e). Each bar is two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) long, with its dot in the middle. The right dotted line marks the $\lambda$ with the smallest mean squared error. The left dotted line marks the $\lambda$ that the [one-standard-error rule](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) chooses. The numbers along the top say how many [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are not zero.
 
 ------------------------------------------------------------------------
 
@@ -1958,7 +1641,7 @@ x_max <- 1
 
 ------------------------------------------------------------------------
 
-[Figure 16](#fig-chisq-plot) shows the [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) for this [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt). The red line marks the observed [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is the area under the curve to the right of that line. The gray region shows the part of that area that fits in the plot.
+[Figure 12](#fig-chisq-plot) shows the [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) for this [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt). The red line marks the observed [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is the area under the curve to the right of that line. The gray region shows the part of that area that fits in the plot.
 
 > **NOTE:**
 >
@@ -1995,9 +1678,9 @@ x_max <- 1
 > chisq_plot |> print()
 > ```
 >
-> [![A chi-square density curve that falls steeply from left to right. A red vertical line marks the observed test statistic. The area under the curve to the right of the line is gray.](linear-models-fit-and-selection_files/figure-revealjs/chisq-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/chisq-plot-1.png "Figure 16: Chi-square density with 1 degree of freedom.  The red line is at the likelihood ratio statistic of these data, 0.232. The gray area is the part of the p-value that fits in the plot.")
+> [![A chi-square density curve that falls steeply from left to right. A red vertical line marks the observed test statistic. The area under the curve to the right of the line is gray.](linear-models-fit-and-selection_files/figure-revealjs/chisq-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/chisq-plot-1.png "Figure 12: Chi-square density with 1 degree of freedom.  The red line is at the likelihood ratio statistic of these data, 0.232. The gray area is the part of the p-value that fits in the plot.")
 >
-> Figure 16: [Chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) with 1 degree of freedom. The red line is at the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) of these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), 0.232. The gray area is the part of the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) that fits in the plot.
+> Figure 12: [Chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) with 1 degree of freedom. The red line is at the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) of these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), 0.232. The gray area is the part of the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) that fits in the plot.
 
 ------------------------------------------------------------------------
 
@@ -2073,7 +1756,7 @@ $$H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}
 
 > **NOTE:**
 >
-> **Example 13 (Nested models: `birthweight` data)**
+> **Example 12 (Nested models: `birthweight` data)**
 >
 > This example applies the [reduced model](#def-reduced-model), [full model](#def-full-model), and [nested models](#def-nested-lm) definitions to the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The reduced model has $p_1 = 3$ parameters:
 >
@@ -2201,12 +1884,12 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 > **NOTE:**
 >
-> **Example 14 (Two errors, rotated by 30 degrees)** Take two [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 2. Let the first [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{U}$ be the horizontal unit [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), and let the second be the vertical one, both turned by 30 degrees:
+> **Example 13 (Two errors, rotated by 30 degrees)** Take two [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 2. Let the first [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{U}$ be the horizontal unit [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), and let the second be the vertical one, both turned by 30 degrees:
 >
 > $$\mathbf{U} = \begin{pmatrix}\cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ\end{pmatrix}
 > \tag{30}$$
 >
-> [Figure 17](#fig-rotated-errors) shows 1,000 simulated [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise), before and after the rotation. The cloud on the left has no preferred direction, so turning it changes nothing about its shape. Dividing by $\sigma$ then gives each coordinate a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of about 1.
+> [Figure 13](#fig-rotated-errors) shows 1,000 simulated [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise), before and after the rotation. The cloud on the left has no preferred direction, so turning it changes nothing about its shape. Dividing by $\sigma$ then gives each coordinate a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of about 1.
 >
 > > **NOTE:**
 > >
@@ -2251,9 +1934,9 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > >   ggplot2::labs(x = "First coordinate", y = "Second coordinate")
 > > ```
 > >
-> > [![Two scatterplots of the same 1,000 simulated points. On the left, the two errors form a round cloud around zero, mostly within 6 units, with two arrows at a right angle, turned 30 degrees counterclockwise from the axes. On the right, the rotated and rescaled errors form a round cloud mostly within 3 units.](linear-models-fit-and-selection_files/figure-revealjs/rotated-errors-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/rotated-errors-plot-1.png "Figure 17: 1,000 simulated pairs of independent Gaussian errors (left, with arrows along the columns of \mathbf{U}) and the matching pairs (Z_1, Z_2) (right)")
+> > [![Two scatterplots of the same 1,000 simulated points. On the left, the two errors form a round cloud around zero, mostly within 6 units, with two arrows at a right angle, turned 30 degrees counterclockwise from the axes. On the right, the rotated and rescaled errors form a round cloud mostly within 3 units.](linear-models-fit-and-selection_files/figure-revealjs/rotated-errors-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/rotated-errors-plot-1.png "Figure 13: 1,000 simulated pairs of independent Gaussian errors (left, with arrows along the columns of \mathbf{U}) and the matching pairs (Z_1, Z_2) (right)")
 > >
-> > Figure 17: 1,000 simulated [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) (left, with arrows along the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{U}$) and the matching pairs $(Z_1, Z_2)$ (right)
+> > Figure 13: 1,000 simulated [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) (left, with arrows along the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{U}$) and the matching pairs $(Z_1, Z_2)$ (right)
 >
 > In this [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study), the [sample standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of $Z_1$ and $Z_2$ are 0.97 and 0.98, and their [sample correlation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) is 0.
 
@@ -2339,7 +2022,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 > **NOTE:**
 >
-> **Example 15 (Splitting the squared errors of a simulated birthweight sample)** In [Example 13](#exm-nested-lm-bw), the [reduced model](#def-nested-lm) has $p_1 = 3$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [full model](#def-nested-lm) has $p_2 = 4$. We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 24 birthweights for which the reduced model holds, because then we know the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise): the true [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of `bw_lm1`, and $\sigma$ is its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), 177 grams.
+> **Example 14 (Splitting the squared errors of a simulated birthweight sample)** In [Example 12](#exm-nested-lm-bw), the [reduced model](#def-nested-lm) has $p_1 = 3$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [full model](#def-nested-lm) has $p_2 = 4$. We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 24 birthweights for which the reduced model holds, because then we know the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise): the true [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of `bw_lm1`, and $\sigma$ is its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), 177 grams.
 >
 > Show R code
 >
@@ -2376,7 +2059,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > rss_sim
 > ```
 >
-> The two calculations agree, as [Lemma 2](#lem-rss-rotated) says. [Figure 18](#fig-rss-rotated-bw) shows every term $\sigma^2Z_j^2$. The two [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) differ by exactly one term, the one with $j = 4$.
+> The two calculations agree, as [Lemma 2](#lem-rss-rotated) says. [Figure 14](#fig-rss-rotated-bw) shows every term $\sigma^2Z_j^2$. The two [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) differ by exactly one term, the one with $j = 4$.
 >
 > > **NOTE:**
 > >
@@ -2403,9 +2086,9 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Bar chart of 24 squared rotated errors, in thousands of squared grams, in the order of the rotated coordinates. Bars 1 to 3 are in neither residual sum of squares, bar 4, with height 99, is only in that of the reduced model, and bars 5 to 24 are in both.](linear-models-fit-and-selection_files/figure-revealjs/rss-rotated-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/rss-rotated-plot-1.png "Figure 18: Squared rotated errors \sigma^2Z_j^2 in one simulated birthweight sample, by the residual sums of squares that contain them")
+> > [![Bar chart of 24 squared rotated errors, in thousands of squared grams, in the order of the rotated coordinates. Bars 1 to 3 are in neither residual sum of squares, bar 4, with height 99, is only in that of the reduced model, and bars 5 to 24 are in both.](linear-models-fit-and-selection_files/figure-revealjs/rss-rotated-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/rss-rotated-plot-1.png "Figure 14: Squared rotated errors \sigma^2Z_j^2 in one simulated birthweight sample, by the residual sums of squares that contain them")
 > >
-> > Figure 18: Squared rotated [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\sigma^2Z_j^2$ in one simulated birthweight [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), by the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) that contain them
+> > Figure 14: Squared rotated [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\sigma^2Z_j^2$ in one simulated birthweight [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), by the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) that contain them
 
 > **NOTE:**
 >
@@ -2472,7 +2155,7 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 
 > **NOTE:**
 >
-> **Example 16 (Partial F-statistics in 10,000 simulated birthweight samples)** We repeat the [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) in [Example 15](#exm-rss-rotated-bw) 10,000 times. The [reduced model](#def-nested-lm) holds in every simulated [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), so each rejection of $H_0$ is a false positive: a rejection of a [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that is true.
+> **Example 15 (Partial F-statistics in 10,000 simulated birthweight samples)** We repeat the [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) in [Example 14](#exm-rss-rotated-bw) 10,000 times. The [reduced model](#def-nested-lm) holds in every simulated [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), so each rejection of $H_0$ is a false positive: a rejection of a [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that is true.
 >
 > Show R code
 >
@@ -2493,7 +2176,7 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 > #> [1] 0.0499
 > ```
 >
-> [Figure 19](#fig-partial-F-null-bw) compares the simulated [F-statistics](#def-partial-F-statistic) with the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) in [Theorem 2](#thm-partial-F-null-dist). The bars are 0.5 wide, because narrower bars would be uneven in the tail, where few simulated values fall.
+> [Figure 15](#fig-partial-F-null-bw) compares the simulated [F-statistics](#def-partial-F-statistic) with the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) in [Theorem 2](#thm-partial-F-null-dist). The bars are 0.5 wide, because narrower bars would be uneven in the tail, where few simulated values fall.
 >
 > > **NOTE:**
 > >
@@ -2525,9 +2208,9 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 > > )
 > > ```
 > >
-> > [![Histogram of 10,000 simulated F-statistics with a density curve and a dashed line at the 5% critical value, 4.35. The bars fall steeply from zero and follow the curve closely, also to the right of the dashed line.](linear-models-fit-and-selection_files/figure-revealjs/partial-F-null-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/partial-F-null-plot-1.png "Figure 19: Partial F-statistics from 10,000 simulated birthweight samples in which the reduced model holds, with the density of the F-distribution with 1 and 20 degrees of freedom (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.")
+> > [![Histogram of 10,000 simulated F-statistics with a density curve and a dashed line at the 5% critical value, 4.35. The bars fall steeply from zero and follow the curve closely, also to the right of the dashed line.](linear-models-fit-and-selection_files/figure-revealjs/partial-F-null-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/partial-F-null-plot-1.png "Figure 15: Partial F-statistics from 10,000 simulated birthweight samples in which the reduced model holds, with the density of the F-distribution with 1 and 20 degrees of freedom (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.")
 > >
-> > Figure 19: [Partial F-statistics](#def-partial-F-statistic) from 10,000 simulated birthweight [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in which the [reduced model](#def-nested-lm) holds, with the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with 1 and 20 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.
+> > Figure 15: [Partial F-statistics](#def-partial-F-statistic) from 10,000 simulated birthweight [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in which the [reduced model](#def-nested-lm) holds, with the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with 1 and 20 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.
 >
 > At the 5% [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level), the [partial F-test](#sec-partial-F-test) rejects $H_0$ in 5% of the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
 
@@ -2612,7 +2295,7 @@ So $\lambda \approx q \cdot F$ for large $n$, and both statistics have the same 
 
 > **NOTE:**
 >
-> **Example 17 (False positives of the likelihood ratio test at the birthweight sample size)** We compute the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) in [Equation 43](#eq-gaussian-LRT) for the 10,000 simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in [Example 16](#exm-partial-F-null-bw), in which $H_0$ is true.
+> **Example 16 (False positives of the likelihood ratio test at the birthweight sample size)** We compute the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) in [Equation 43](#eq-gaussian-LRT) for the 10,000 simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in [Example 15](#exm-partial-F-null-bw), in which $H_0$ is true.
 >
 > Show R code
 >
@@ -2627,7 +2310,7 @@ So $\lambda \approx q \cdot F$ for large $n$, and both statistics have the same 
 > #> 0.0761000 0.0771815
 > ```
 >
-> [Figure 20](#fig-lrt-false-positives-bw) compares them with the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) that the approximate [test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) uses. The bars are 0.5 wide, because [Figure 19](#fig-partial-F-null-bw) uses the same width.
+> [Figure 16](#fig-lrt-false-positives-bw) compares them with the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) that the approximate [test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) uses. The bars are 0.5 wide, because [Figure 15](#fig-partial-F-null-bw) uses the same width.
 >
 > > **NOTE:**
 > >
@@ -2639,9 +2322,9 @@ So $\lambda \approx q \cdot F$ for large $n$, and both statistics have the same 
 > > )
 > > ```
 > >
-> > [![Histogram of 10,000 simulated likelihood ratio statistics with a density curve and a dashed line at the 5% critical value, 3.84. The bars fall steeply from zero. To the right of the dashed line, most bars reach above the curve.](linear-models-fit-and-selection_files/figure-revealjs/lrt-null-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/lrt-null-plot-1.png "Figure 20: Likelihood ratio statistics from the simulated samples in Figure 19, with the density of the chi-square distribution with 1 degree of freedom (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.")
+> > [![Histogram of 10,000 simulated likelihood ratio statistics with a density curve and a dashed line at the 5% critical value, 3.84. The bars fall steeply from zero. To the right of the dashed line, most bars reach above the curve.](linear-models-fit-and-selection_files/figure-revealjs/lrt-null-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/lrt-null-plot-1.png "Figure 16: Likelihood ratio statistics from the simulated samples in Figure 15, with the density of the chi-square distribution with 1 degree of freedom (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.")
 > >
-> > Figure 20: [Likelihood ratio statistics](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) from the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in [Figure 19](#fig-partial-F-null-bw), with the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with 1 [degree of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.
+> > Figure 16: [Likelihood ratio statistics](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) from the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) in [Figure 15](#fig-partial-F-null-bw), with the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with 1 [degree of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) (curve) and its 5% critical value (dashed line). The vertical axis stops at 0.3, to show the tail.
 >
 > The [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) rejects $H_0$ in 7.6% of the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), instead of the intended 5%.
 >
@@ -2677,7 +2360,7 @@ So $\lambda \approx q \cdot F$ for large $n$, and both statistics have the same 
 >
 > - The **F-test** is **exact** — it has the correct $F_{q,n-p_2}$ null distribution for any sample size $n$, provided the errors are Gaussian. It accounts for the estimation of $\sigma^2$ via the residual degrees of freedom.
 >
-> - The **LRT** is **approximate** — it relies on the asymptotic $\chi^2_q$ distribution, which requires large $n$ and ignores the uncertainty in the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\sigma^2$. In small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), it therefore rejects a true $H_0$ too often ([Example 17](#exm-lrt-false-positives-bw)).
+> - The **LRT** is **approximate** — it relies on the asymptotic $\chi^2_q$ distribution, which requires large $n$ and ignores the uncertainty in the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\sigma^2$. In small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), it therefore rejects a true $H_0$ too often ([Example 16](#exm-lrt-false-positives-bw)).
 >
 > Both tests give similar [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) for large $n$. For small to moderate $n$, the F-test is preferred because it is exact.
 >
@@ -2695,7 +2378,7 @@ anova(bw_lm1, bw_lm2)
 
 > **NOTE:**
 >
-> Table 7
+> Table 4
 
 `anova(bw_lm1, bw_lm2)` performs the partial F-test comparing the reduced model `bw_lm1` (parallel slopes, no interaction) against the full model `bw_lm2` (with sex-age interaction). The output shows the RSS for each model, the difference, the F-statistic, and the p-value.
 
@@ -2709,7 +2392,7 @@ lmtest::lrtest(bw_lm1, bw_lm2)
 
 > **NOTE:**
 >
-> Table 8
+> Table 5
 
 Compare the p-values from [`anova()`](https://rdrr.io/r/stats/anova.html) (exact F-test) and [`lmtest::lrtest()`](https://rdrr.io/pkg/lmtest/man/lrtest.html) (approximate LRT). They are similar but not identical: the F-test uses the $F_{1, n-4}$ distribution, while the LRT uses the asymptotic $\chi^2_1$ distribution. For large $n$, these p-values converge.
 
@@ -2746,7 +2429,7 @@ To understand the computation, we can replicate the F-statistic manually:
 > #> p-val = 0.663893
 > ```
 >
-> Table 9
+> Table 6
 
 The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot F$ for large $n$.
 
@@ -2762,7 +2445,7 @@ The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot
 > #> LRT p-val (chi^2)   = 0.629806
 > ```
 >
-> Table 10
+> Table 7
 
 The LRT statistic $\lambda$ and $q \cdot F$ are close in value, illustrating the asymptotic equivalence [Equation 44](#eq-F-LRT-approx).
 
@@ -2834,7 +2517,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> **Example 18 (Setting the interaction coefficient to 0 in the birthweight model)** The [full model](#def-nested-lm) in [Example 13](#exm-nested-lm-bw) has a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), $\beta_{AM}$.
+> **Example 17 (Setting the interaction coefficient to 0 in the birthweight model)** The [full model](#def-nested-lm) in [Example 12](#exm-nested-lm-bw) has a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), $\beta_{AM}$.
 >
 > Show R code
 >
@@ -2846,7 +2529,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > rss_reduced <- deviance(bw_lm1)
 > ```
 >
-> Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is -18.42, and $v_j$ is 0.05345. If we set the coefficient to 0, [Lemma 3](#lem-rss-one-coef) says that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by 6,346. The two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) agree: the [reduced model](#def-nested-lm) has a residual sum of squares of 658,771, and the full model has 652,425. [Figure 21](#fig-rss-one-coef) shows the residual sum of squares for other values of the coefficient.
+> Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is -18.42, and $v_j$ is 0.05345. If we set the coefficient to 0, [Lemma 3](#lem-rss-one-coef) says that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) goes up by 6,346. The two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) agree: the [reduced model](#def-nested-lm) has a residual sum of squares of 658,771, and the full model has 652,425. [Figure 17](#fig-rss-one-coef) shows the residual sum of squares for other values of the coefficient.
 >
 > > **NOTE:**
 > >
@@ -2870,9 +2553,9 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > >   )
 > > ```
 > >
-> > [![Residual sum of squares in thousands against the chosen value of the interaction coefficient, from -60 to 20 grams per week. The curve is a parabola with its lowest point at the estimate, about -18. A second point marks the value 0, where the curve is slightly higher.](linear-models-fit-and-selection_files/figure-revealjs/rss-one-coef-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/rss-one-coef-plot-1.png "Figure 21: Residual sum of squares after setting the interaction coefficient to a chosen value and estimating the others again. The line comes from Equation 46, and the two dots come from the fitted models.")
+> > [![Residual sum of squares in thousands against the chosen value of the interaction coefficient, from -60 to 20 grams per week. The curve is a parabola with its lowest point at the estimate, about -18. A second point marks the value 0, where the curve is slightly higher.](linear-models-fit-and-selection_files/figure-revealjs/rss-one-coef-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/rss-one-coef-plot-1.png "Figure 17: Residual sum of squares after setting the interaction coefficient to a chosen value and estimating the others again. The line comes from Equation 46, and the two dots come from the fitted models.")
 > >
-> > Figure 21: [Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) after setting the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) to a chosen value and [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again. The line comes from [Equation 46](#eq-rss-one-coef), and the two dots come from the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+> > Figure 17: [Residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) after setting the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) to a chosen value and [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the others again. The line comes from [Equation 46](#eq-rss-one-coef), and the two dots come from the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 
 > **NOTE:**
 >
@@ -2928,7 +2611,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 
 > **NOTE:**
 >
-> **Example 19 (The two tests of the birthweight interaction)**
+> **Example 18 (The two tests of the birthweight interaction)**
 >
 > Show R code
 >
@@ -2938,9 +2621,9 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > nu <- df.residual(bw_lm2)
 > ```
 >
-> For the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) in [Example 18](#exm-rss-one-coef), the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is -0.441 with 20 df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is 0.195, and the [partial F-statistic](#def-partial-F-statistic) is 0.195. The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are 0.6639 from the [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and 0.6639 from the F-test.
+> For the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) in [Example 17](#exm-rss-one-coef), the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) is -0.441 with 20 df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is 0.195, and the [partial F-statistic](#def-partial-F-statistic) is 0.195. The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are 0.6639 from the [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and 0.6639 from the F-test.
 >
-> [Figure 22](#fig-partial-f-t) shows the two p-values as areas.
+> [Figure 18](#fig-partial-f-t) shows the two p-values as areas.
 >
 > > **NOTE:**
 > >
@@ -2970,13 +2653,13 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > >   labs(x = "Value of the test statistic", y = "Density")
 > > ```
 > >
-> > [![Two density curves with shaded areas. In the left panel, the t density is a symmetric bell curve, and both tails beyond plus and minus 0.44 are shaded. In the right panel, the F density falls steeply from its highest values near 0, and the right tail beyond 0.19 is shaded.](linear-models-fit-and-selection_files/figure-revealjs/partial-f-t-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/partial-f-t-plot-1.png "Figure 22: Null distributions of the t-statistic and the F-statistic. In each panel, the shaded area is the p-value.")
+> > [![Two density curves with shaded areas. In the left panel, the t density is a symmetric bell curve, and both tails beyond plus and minus 0.44 are shaded. In the right panel, the F density falls steeply from its highest values near 0, and the right tail beyond 0.19 is shaded.](linear-models-fit-and-selection_files/figure-revealjs/partial-f-t-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/partial-f-t-plot-1.png "Figure 18: Null distributions of the t-statistic and the F-statistic. In each panel, the shaded area is the p-value.")
 > >
-> > Figure 22: Null [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and the F-statistic. In each panel, the shaded area is the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
+> > Figure 18: Null [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [t-statistic](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test) and the F-statistic. In each panel, the shaded area is the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
 
 > **NOTE:**
 >
-> **Example 20 (An F-test that no single t-test can replace)** R includes a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) called `PlantGrowth`, which gives the dry mass of 30 plants ([Figure 23](#fig-f-not-t)). Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.
+> **Example 19 (An F-test that no single t-test can replace)** R includes a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) called `PlantGrowth`, which gives the dry mass of 30 plants ([Figure 19](#fig-f-not-t)). Ten plants had no treatment, ten had treatment 1, and ten had treatment 2.
 >
 > Show R code
 >
@@ -3013,15 +2696,15 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > >   labs(x = "", y = "Dry mass")
 > > ```
 > >
-> > [![Dot plot of dry plant mass in three groups, with group means marked. The mean of treatment 1 is about 4.7, below the mean without treatment, about 5.0, and the mean of treatment 2 is about 5.5, above it. The groups overlap.](linear-models-fit-and-selection_files/figure-revealjs/f-not-t-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/f-not-t-plot-1.png "Figure 23: Dry mass in the PlantGrowth data. Diamonds mark the group means.")
+> > [![Dot plot of dry plant mass in three groups, with group means marked. The mean of treatment 1 is about 4.7, below the mean without treatment, about 5.0, and the mean of treatment 2 is about 5.5, above it. The groups overlap.](linear-models-fit-and-selection_files/figure-revealjs/f-not-t-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/f-not-t-plot-1.png "Figure 19: Dry mass in the PlantGrowth data. Diamonds mark the group means.")
 > >
-> > Figure 23: Dry mass in the `PlantGrowth` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Diamonds mark the group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
+> > Figure 19: Dry mass in the `PlantGrowth` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Diamonds mark the group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
 
 > **NOTE:**
 >
 > *Remark 2* (The same pattern in large samples).
 >
-> The z-test and the [chi-square test](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) have the same relationship ([Table 11](#tbl-t-f-z-chisq)). We use them when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is known, or in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+> The z-test and the [chi-square test](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) have the same relationship ([Table 8](#tbl-t-f-z-chisq)). We use them when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is known, or in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
 >
 > > **NOTE:**
 > >
@@ -3030,7 +2713,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > > | [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate), [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors | [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test), $\nu$ df | F-test, $q$ and $\nu$ df | $F = T^2$ |
 > > | Known, or large [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) | z-test | [chi-square test](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), $q$ df | $\chi^2 = Z^2$ |
 > >
-> > Table 11: Methods for one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) or several.
+> > Table 8: Methods for one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) or several.
 >
 > As $\nu$ grows, the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) approaches the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), and the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $q$ times the F-statistic approaches the [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $q$ df. With $q = 1$, the 5% critical value of the F-test is 4.96 for $\nu = 10$, 3.94 for $\nu = 100$, and 3.84 for $\nu = 10{,}000$. The [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) critical value is 3.84, which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the z critical value, 1.96.
 

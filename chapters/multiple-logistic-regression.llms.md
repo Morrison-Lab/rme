@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 17:39:33 (UTC)
+Last modified: 2026-12-28: 19:12:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -671,7 +671,7 @@ chd_fit_layers <- list(
 > \end{aligned}
 > \tag{6}$$
 >
-> $\beta_A$ is the difference in log-odds of CHD per one-year [difference](https://morrison-lab.github.io/mds/#def-difference) in age, between two people with type B personalities.
+> $\beta_A$ is the difference in log-odds of CHD per one-year [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in age, between two people with type B personalities.
 >
 > The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for a one-year difference in age, among people with personality type $p$, is denoted
 >
@@ -901,7 +901,7 @@ chd_fit_layers <- list(
 
 > **NOTE:**
 >
-> **Corollary 2 (The exponential of the age coefficient is the odds ratio per year of age for type B personalities)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is this odds ratio for a one-year [difference](https://morrison-lab.github.io/mds/#def-difference) in age, among people with type B personalities ($P = 0$):
+> **Corollary 2 (The exponential of the age coefficient is the odds ratio per year of age for type B personalities)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is this odds ratio for a one-year [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in age, among people with type B personalities ($P = 0$):
 >
 > $${\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}} = \text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)
 > \tag{19}$$
@@ -1024,7 +1024,7 @@ chd_fit_layers <- list(
 >
 > **Theorem 4 (The interaction coefficient is a difference between two slopes of the log-odds over age)**
 >
-> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [difference](https://morrison-lab.github.io/mds/#def-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\frac{\partial \eta(p, a)}{\partial a}$ of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) over age, type A personalities ($P = 1$) minus type B personalities ($P = 0$):
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\frac{\partial \eta(p, a)}{\partial a}$ of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) over age, type A personalities ($P = 1$) minus type B personalities ($P = 0$):
 >
 > $$\beta_{PA} = \frac{\partial \eta(1, a)}{\partial a} - \frac{\partial \eta(0, a)}{\partial a}
 > \tag{22}$$
@@ -1035,7 +1035,7 @@ chd_fit_layers <- list(
 
 > **NOTE:**
 >
-> **Corollary 4 (The exponential of the interaction coefficient is a ratio of two odds ratios)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two odds ratios for a one-year [difference](https://morrison-lab.github.io/mds/#def-difference) in age: the one for type A personalities ($P = 1$) over the one for type B personalities ($P = 0$):
+> **Corollary 4 (The exponential of the interaction coefficient is a ratio of two odds ratios)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two odds ratios for a one-year [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in age: the one for type A personalities ($P = 1$) over the one for type B personalities ($P = 0$):
 >
 > $${\operatorname{exp}\mathopen{}\left\{\beta_{PA}\right\}\mathclose{}} =
 > \frac
@@ -1045,7 +1045,7 @@ chd_fit_layers <- list(
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 4](#thm-wcgs-interaction) gives $\beta_{PA}$ as a [difference](https://morrison-lab.github.io/mds/#def-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope). The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference. [Equation 15](#eq-wcgs-exp-betaPA), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+> *Proof*. [Theorem 4](#thm-wcgs-interaction) gives $\beta_{PA}$ as a [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope). The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference. [Equation 15](#eq-wcgs-exp-betaPA), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
@@ -1435,7 +1435,7 @@ Compare with [Table 7](#tbl-model-corner-point).
 > ex_max_gap <- max(abs(ex_converted - ex_direct))
 > ```
 >
-> The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.
+> The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.
 
 # 2 Model comparisons for logistic models
 
