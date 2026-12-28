@@ -985,7 +985,7 @@ Figure&nbsp;9: S-shaped model of beetle mortality <span class="citation" data-ci
 <p>A model for the body mass of all Adelie penguins together is not a regression model, because it does not condition on another variable.</p>
 </div>
 </section><section class="slide level2"><div id="exr-name-regression-model-variables" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3</strong></span> What are some of the names used for the variables in a regression model <span class="math inline">\(\mathbb{P}(Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span>?</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Names for the variables)</strong></span> What are some of the names used for the variables <span class="math inline">\(Y\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> in a <a href="#/def-regression-model">regression model</a> <span class="math inline">\({{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="def-outcome" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label))</strong></span> &nbsp;</p>
@@ -1113,9 +1113,9 @@ Table&nbsp;3: Three <a href="#/def-outcome">outcome variables</a> that record on
 </ul>
 <p>The variable <code>chol</code> is a predictor in the first model and the outcome in the second: the model gives a variable its role, not the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a>.</p>
 </div>
-</section><section class="slide level2 scrollable"><div id="tbl-regression-antonyms" class="smaller quarto-float quarto-figure quarto-figure-center">
+</section><section class="slide level2"><div id="tbl-regression-antonyms" class="smaller quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-regression-antonyms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Common pairings of terms for variables <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> and <span class="math inline">\(Y\)</span> in regression models <span class="math inline">\(P(Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})\)</span> <sup>1</sup>
+Table&nbsp;4: Common pairings of names for the variables <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> and <span class="math inline">\(Y\)</span> in a <a href="#/def-regression-model">regression model</a> <span class="math inline">\({{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}\)</span>, adapted from <span class="citation" data-cites="wikipedia_dependent_independent_variables">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>
 </figcaption><div aria-describedby="tbl-regression-antonyms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="smaller caption-top">
 <thead><tr class="header">
@@ -1169,33 +1169,43 @@ Table&nbsp;4: Common pairings of terms for variables <span class="math inline">\
 </div>
 </figure>
 </div>
-<aside><ol class="aside-footnotes"><li id="fn3"><p>adapted from <a href="https://en.wikipedia.org/wiki/Dependent_and_independent_variables#Synonyms" class="uri">https://en.wikipedia.org/wiki/Dependent_and_independent_variables#Synonyms</a></p></li></ol></aside></section><section class="slide level2"><div id="exr-glm-structure" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-glm-structure" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4</strong></span> What is the general structure of a generalized linear model?</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="sol-glm-structure" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>Generalized linear models have three components:</p>
 <ol type="1">
-<li><p>The <strong><a href="#/def-outcome-distribution">outcome distribution</a></strong> family, <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional on</a> the <a href="#/def-predictors">covariates</a>: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --> <span class="math inline">\(\mathbb{p}(y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, with mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> <!-- check-informal-definitions: allow: local notation for the list --></p></li>
-<li><p>The <strong>link function</strong>: <span class="math inline">\(g(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></p></li>
-<li><p>The <strong>linear component</strong>: <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \beta\)</span></p></li>
+<li><p>The <strong><a href="#/def-outcome-distribution">outcome distribution</a></strong> family, <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional on</a> the <a href="#/def-predictors">covariates</a>: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --> <span class="math inline">\({{\mathbb{p}\mathopen{}\left(y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\)</span>, with mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> <!-- check-informal-definitions: allow: local notation for the list --></p></li>
+<li><p>The <strong><a href="#/def-link-function">link function</a></strong>: <span class="math inline">\({g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --></p></li>
+<li><p>The <strong><a href="#/def-linear-predictor">linear component</a></strong>: <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --></p></li>
 </ol>
 <hr>
 <ol type="1">
 <li>The <strong>outcome distribution</strong> family (a.k.a. the <strong><a href="#/def-outcome-distribution">random component</a></strong> of the model), <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --> <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional on</a> the <a href="#/def-predictors">covariates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</li>
 </ol>
 <ul>
-<li>Gaussian (normal)</li>
+<li>
+<a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> (normal)</li>
 <li><a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">Binomial</a></li>
-<li>Poisson</li>
-<li>Exponential</li>
-<li>Gamma</li>
-<li>Negative binomial</li>
+<li><a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a></li>
+<li><a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">Exponential</a></li>
+<li><a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">Gamma</a></li>
+<li><a href="https://morrison-lab.github.io/pds/#def-neg-binomial" class="cross-site-xref">Negative binomial</a></li>
 </ul>
 <hr>
 <ol start="2" type="1">
-<li>The <strong>linear component</strong> (a.k.a. the <em>linear predictor</em> or <em>linear functional form</em>) describing how the covariates combine to define subpopulations:</li>
+<li>The <strong>linear component</strong> (a.k.a. the <em><a href="#/def-linear-predictor">linear predictor</a></em> or <em>linear functional form</em>) <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce --> describing how the <a href="#/def-predictors">covariates</a> combine to define <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">subpopulations</a>:</li>
 </ol>
-<p><span id="eqn-fadde55d" class="equation-anchor-auto"><span class="math display">\[\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \beta_0 + \beta_1 x_1 + \beta_2 x_2 + ...\]</span></span></p>
+<p><span id="eq-glm-structure-linear-component"><span class="math display">\[
+\begin{aligned}
+\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+&amp;&amp; \text{(linear component)}
+\\
+&amp;= \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
+&amp;&amp; \text{(write out the sum)}
+\end{aligned}
+\tag{2}\]</span></span></p>
 <hr>
 <ol start="3" type="1">
 <li>The <strong>link function</strong> relating the outcome distribution to the linear component, typically through the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation-function" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
@@ -1215,14 +1225,14 @@ Table&nbsp;4: Common pairings of terms for variables <span class="math inline">\
 <li>clog-log: <span class="math inline">\({\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>
 </li>
 </ul>
-<p>Later in this chapter, <a href="#/fig-glm-links" class="quarto-xref">Figure&nbsp;19</a> draws the inverses of these <a href="#/def-link-function">links</a> <!-- check-forward-crossrefs: allow: the figure needs @tbl-glm-links, which is in a later section --> and of the <code>probit</code>, <code>sqrt</code>, and <code>1/mu^2</code> links.</p>
+<p>Later in this chapter, <a href="#/fig-glm-links" class="quarto-xref">Figure&nbsp;20</a> draws the inverses of these <a href="#/def-link-function">links</a> <!-- check-forward-crossrefs: allow: the figure needs @tbl-glm-links, which is in a later section --> and of the <code>probit</code>, <code>sqrt</code>, and <code>1/mu^2</code> links.</p>
 <p>Components 2 and 3 together are sometimes called the <strong>systematic component</strong> of the model (for example, in <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>).</p>
 </div>
 </section><section class="slide level2"><div id="def-linear-predictor" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Linear predictor (linear component))</strong></span> Consider a <a href="#/def-regression-model">regression model</a> with <a href="#/def-predictors">covariates</a> <span class="math inline">\(x_1, \ldots, x_p\)</span> and coefficients <span class="math inline">\(\beta_0, \beta_1, \ldots, \beta_p\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, with a leading 1 for the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>. The <strong>linear predictor</strong> (also called the <strong>linear component</strong>) is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the numbers in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> <span class="citation" data-cites="wikipedia_linear_predictor_function dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18, p. 36]</a></span>:</p>
 <p><span id="eq-linear-predictor"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
-\tag{2}\]</span></span></p>
+\tag{3}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-predictor" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Computing a linear predictor)</strong></span> Suppose a <a href="#/def-regression-model">regression model</a> has one <a href="#/def-predictors">covariate</a>, dose <span class="math inline">\(x\)</span>, with <a href="#/def-linear-predictor">coefficients</a> <span class="math inline">\(\beta_0 = -60\)</span> and <span class="math inline">\(\beta_1 = 34\)</span>. At dose <span class="math inline">\(x= 1.8\)</span>:</p>
@@ -1238,7 +1248,7 @@ Table&nbsp;4: Common pairings of terms for variables <span class="math inline">\
 \\ &amp;= 1.2
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{3}\]</span></span></p>
+\tag{4}\]</span></span></p>
 <p><a href="#/fig-linear-predictor-dose" class="quarto-xref">Figure&nbsp;10</a> shows this <a href="#/def-linear-predictor">linear predictor</a> as the dose rises.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>dose_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.69</span>, <span class="fl">1.8</span>, <span class="fl">1.88</span>)</span>
 <span id="cb13-2"><a aria-label="2"></a>doses <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">dose =</span> dose_values) <span class="sc">|&gt;</span></span>
@@ -1274,7 +1284,7 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 <p><span class="theorem-title"><strong>Theorem 1 (The linear predictor is a product of two vectors)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}\)</span> be a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1, \ldots, \beta_p)}^{\top}\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">column vector</a> of <a href="#/def-linear-predictor">coefficients</a>. Then the <a href="#/def-linear-predictor">linear predictor</a> is the product of the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\)</span> and the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
 <p><span id="eq-linear-predictor-product"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times (p+1)} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(p+1) \times 1}
-\tag{4}\]</span></span></p>
+\tag{5}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-linear-predictor-product-proof"><span class="math display">\[
@@ -1287,7 +1297,7 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 \\ &amp;= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;&amp; \text{(definition of the linear predictor)}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{6}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-predictor-product" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (The same linear predictor as a product)</strong></span> &nbsp;</p>
@@ -1305,7 +1315,7 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 \\ &amp;= 1.2
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-linear-predictor-linear-in-coefficients" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Linear in the coefficients, not in the covariates). </span>The <a href="#/def-linear-predictor">linear predictor</a> must be linear in the <a href="#/def-linear-predictor"><strong>coefficients</strong></a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. It need not be linear in the original <a href="#/def-predictors">covariates</a>, because each <span class="math inline">\(x_j\)</span> can itself be a transformation of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, such as <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\text{dose}\right\}\mathclose{}}\)</span>, <span class="math inline">\(\text{age}^2\)</span>, or a product of two covariates.</p>
@@ -1327,13 +1337,13 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 <p>Consider a <a href="#/def-regression-model">regression model</a> with <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. Let <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> be the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> of the <a href="#/def-outcome">outcome</a>. A <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-link-function" class="cross-site-xref">link function</a></strong> is a monotone, <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable function</a> that takes this conditional mean to the linear predictor <span class="citation" data-cites="wikipedia_link_function dunn2018generalized dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18, p. 57]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>. It is denoted <span class="math inline">\(g\)</span>:</p>
 <p><span id="eq-link-function"><span class="math display">\[
 {g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-\tag{7}\]</span></span></p>
+\tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-inverse-link" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Inverse link, inverse link function)</strong></span> Let <span class="math inline">\(g\)</span> be a <a href="#/def-link-function">link function</a> that is strictly monotone on the set of possible <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>. <!-- check-term-links: allow: strictly increasing or strictly decreasing, not strictly convex --> The <strong>inverse link</strong> (also called the <strong>inverse link function</strong>) is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> of <span class="math inline">\(g\)</span> <span class="citation" data-cites="wiktionary_inverse wiktionary_link"><a href="#/references" role="doc-biblioref" onclick="">[20]</a>, <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>. It is denoted <span class="math inline">\({g^{-1}}\)</span>, and it takes the <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> back to the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>:</p>
 <p><span id="eq-inverse-link"><span class="math display">\[
 \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{g^{-1}}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
-\tag{8}\]</span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-link-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Logit and log links)</strong></span> Take the <a href="#/def-linear-predictor">linear predictor</a> value <span class="math inline">\(\eta= 1.2\)</span> from <a href="#/exm-linear-predictor" class="quarto-xref">Example&nbsp;8</a>.</p>
@@ -1343,15 +1353,15 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 {g\mathopen{}\left(\mu\right)\mathclose{}} &amp;= {\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}}
 \\ &amp;= {\operatorname{log}\mathopen{}\left\{\frac{\mu}{1-\mu}\right\}\mathclose{}}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p>Its <a href="#/def-inverse-link">inverse link</a> is the <a href="../chapters/binary-outcome-associations.html#def-expit">expit function</a>: <!-- check-forward-crossrefs: allow: this example writes the function out in the next equation; a later chapter defines it --></p>
 <p><span id="eq-exm-inverse-logit-link"><span class="math display">\[
 \begin{aligned}
 {{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}} &amp;= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
 \\ &amp;= \frac{1}{1 + \text{e}^{-\eta}}
 \end{aligned}
-\tag{10}\]</span></span></p>
-<p>By <a href="#/eq-exm-inverse-logit-link" class="quarto-xref">Equation&nbsp;10</a>, the mean is:</p>
+\tag{11}\]</span></span></p>
+<p>By <a href="#/eq-exm-inverse-logit-link" class="quarto-xref">Equation&nbsp;11</a>, the mean is:</p>
 <p><span id="eq-exm-logit-link-mean"><span class="math display">\[
 \begin{aligned}
 \mu
@@ -1366,8 +1376,8 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 \\ &amp;\approx 0.7685
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{11}\]</span></span></p>
-<p>Applying <a href="#/eq-exm-logit-link" class="quarto-xref">Equation&nbsp;9</a> to the mean in <a href="#/eq-exm-logit-link-mean" class="quarto-xref">Equation&nbsp;11</a> recovers the linear predictor. First find the mean divided by one minus the mean:</p>
+\tag{12}\]</span></span></p>
+<p>Applying <a href="#/eq-exm-logit-link" class="quarto-xref">Equation&nbsp;10</a> to the mean in <a href="#/eq-exm-logit-link-mean" class="quarto-xref">Equation&nbsp;12</a> recovers the linear predictor. First find the mean divided by one minus the mean:</p>
 <p><span id="eq-exm-logit-link-ratio"><span class="math display">\[
 \begin{aligned}
 \frac{\mu}{1-\mu}
@@ -1378,8 +1388,8 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 \\ &amp;= \text{e}^{1.2}
 &amp;&amp; \text{(reciprocal of an exponential)}
 \end{aligned}
-\tag{12}\]</span></span></p>
-<p>Then take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> in <a href="#/eq-exm-logit-link-ratio" class="quarto-xref">Equation&nbsp;12</a>:</p>
+\tag{13}\]</span></span></p>
+<p>Then take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> in <a href="#/eq-exm-logit-link-ratio" class="quarto-xref">Equation&nbsp;13</a>:</p>
 <p><span id="eq-exm-logit-link-recover"><span class="math display">\[
 \begin{aligned}
 {g\mathopen{}\left(\mu\right)\mathclose{}}
@@ -1388,7 +1398,7 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 \\ &amp;= 1.2
 &amp;&amp; \text{(the logarithm inverts the exponential function)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>With the <a href="#/def-link-function">log link</a> <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span> instead, the inverse link is <span class="math inline">\({{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>. The same linear predictor then gives the mean <span class="math inline">\(\text{e}^{1.2} \approx 3.320\)</span>.</p>
 <p><a href="#/fig-exm-inverse-links" class="quarto-xref">Figure&nbsp;11</a> draws both inverse links.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>link_eta <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
@@ -1469,7 +1479,7 @@ Figure&nbsp;12: The <a href="https://morrison-lab.github.io/mds/algebra-basics.h
 <p><span class="theorem-title"><strong>Example 14 (Binomial outcome distribution for a group of beetles)</strong></span> Ten beetles are exposed to the same dose, <span class="math inline">\(x= 1.8\)</span>. Let the <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> be the number that die. A model with a <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a> <a href="#/def-outcome-distribution">outcome distribution</a> gives each beetle the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of death, <span class="math inline">\(\pi(x)\)</span>:</p>
 <p><span id="eq-exm-outcome-distribution"><span class="math display">\[
 Y\mid X= x\ \sim \ {\operatorname{Bin}\mathopen{}\left(10, \pi(x)\right)\mathclose{}}
-\tag{14}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>By <a href="#/exm-link-function" class="quarto-xref">Example&nbsp;12</a>, <span class="math inline">\(\pi(1.8) \approx 0.7685\)</span>. <a href="#/fig-outcome-distribution-beetles" class="quarto-xref">Figure&nbsp;13</a> shows the <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial distribution</a> with this probability.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>prob_death <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fl">1.2</span>)</span>
 <span id="cb16-2"><a aria-label="2"></a></span>
@@ -1508,7 +1518,7 @@ Figure&nbsp;13: The <a href="https://morrison-lab.github.io/pds/distributions.ht
 </ol>
 <p><span id="eq-glm"><span class="math display">\[
 {g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-\tag{15}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 <aside class="notes"><p>A GLM specifies model structure only: its coefficients <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> can be estimated by maximum likelihood, by Bayesian methods, or by other inference methods.</p>
 <style type="text/css">
@@ -1588,7 +1598,7 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 <p>An <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term" class="cross-site-xref">interaction term</a></strong> is a term in a <a href="#/def-linear-predictor">linear predictor</a> that multiplies a <a href="#/def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_{jk}\)</span> by two or more <a href="#/def-predictors">covariates</a>, such as <span class="math inline">\(x_j\)</span> and <span class="math inline">\(x_k\)</span> <span class="citation" data-cites="wikipedia_interaction_term"><a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>. The interaction term is then <span class="math inline">\(\beta_{jk} x_j x_k\)</span>. A linear predictor with two covariates and their interaction term has the form:</p>
 <p><span id="eq-interaction-term"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k
-\tag{16}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-interaction-coefficient" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Interaction coefficient)</strong></span> &nbsp;</p>
@@ -1600,191 +1610,220 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 <!-- no-figure: the result is one number and one slope formula, which the text states. -->
 <p>In the <a href="#/def-linear-predictor">linear predictor</a> <span id="eq-exm-interaction-coefficient"><span class="math display">\[
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + 1 x_k + 0.25 x_j x_k,
-\tag{17}\]</span></span> the <a href="#/def-interaction-term">interaction term</a> is <span class="math inline">\(0.25 x_j x_k\)</span>, so the <a href="#/def-interaction-coefficient">interaction coefficient</a> is <span class="math inline">\(\beta_{jk} = 0.25\)</span>. Collecting the terms in <span class="math inline">\(x_k\)</span> gives <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + (1 + 0.25 x_j) x_k\)</span>, so the <span class="math inline">\(x_k\)</span> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is <span class="math inline">\(1 + 0.25 x_j\)</span>: it grows by <span class="math inline">\(0.25\)</span> for each one-unit increase in <span class="math inline">\(x_j\)</span>.</p>
+\tag{18}\]</span></span> the <a href="#/def-interaction-term">interaction term</a> is <span class="math inline">\(0.25 x_j x_k\)</span>, so the <a href="#/def-interaction-coefficient">interaction coefficient</a> is <span class="math inline">\(\beta_{jk} = 0.25\)</span>. Collecting the terms in <span class="math inline">\(x_k\)</span> gives <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + (1 + 0.25 x_j) x_k\)</span>, so the <span class="math inline">\(x_k\)</span> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is <span class="math inline">\(1 + 0.25 x_j\)</span>: it grows by <span class="math inline">\(0.25\)</span> for each one-unit increase in <span class="math inline">\(x_j\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-interaction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 17 (A linear predictor with an interaction term)</strong></span> Suppose a model has a numeric covariate <span class="math inline">\(x\)</span>, a binary covariate <span class="math inline">\(z \in \{0, 1\}\)</span>, and linear predictor</p>
-<p><span id="eqn-565c54a6" class="equation-anchor-auto"><span class="math display">\[\eta(x, z) = 1 + 2x + 3z + 4xz.\]</span></span></p>
-<p>The difference in <span class="math inline">\(\eta\)</span> per unit difference in <span class="math inline">\(x\)</span>, holding <span class="math inline">\(z\)</span> fixed, is:</p>
-<p><span id="eqn-d34c9c09" class="equation-anchor-auto"><span class="math display">\[
+</section><section class="slide level2"><div id="exm-interaction-one-unit" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (A linear predictor with an interaction term)</strong></span> Suppose that a <a href="#/def-regression-model">regression model</a> has a numeric <a href="#/def-predictors">covariate</a> <span class="math inline">\(x\)</span> and a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary covariate</a> <span class="math inline">\(z\)</span> with values 0 and 1. Its <a href="#/def-linear-predictor">linear predictor</a> is:</p>
+<p><span id="eq-exm-interaction"><span class="math display">\[
+\eta(x, z) = 1 + 2x+ 3z + 4xz
+\tag{19}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/#def-difference" class="cross-site-xref">difference</a> in <span class="math inline">\(\eta\)</span> per unit difference in <span class="math inline">\(x\)</span>, at the same value of <span class="math inline">\(z\)</span>, is:</p>
+<p><span id="eq-exm-interaction-difference"><span class="math display">\[
 \begin{aligned}
-\eta(x + 1, z) - \eta(x, z)
-&amp;= \mathopen{}\left[1 + 2(x + 1) + 3z + 4(x + 1)z\right]\mathclose{} - \mathopen{}\left[1 + 2x + 3z + 4xz\right]\mathclose{}
+\eta(x+ 1, z) - \eta(x, z)
+&amp;= \mathopen{}\left[1 + 2(x+ 1) + 3z + 4(x+ 1)z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z + 4xz\right]\mathclose{}
 &amp;&amp; \text{(substitute into } \eta\text{)}
 \\
-&amp;= \mathopen{}\left[1 + 2x + 2 + 3z + 4xz + 4z\right]\mathclose{} - \mathopen{}\left[1 + 2x + 3z + 4xz\right]\mathclose{}
+&amp;= \mathopen{}\left[1 + 2x+ 2 + 3z + 4xz + 4z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z + 4xz\right]\mathclose{}
 &amp;&amp; \text{(distribute)}
 \\
 &amp;= 2 + 4z
 &amp;&amp; \text{(cancel shared terms)}
 \end{aligned}
-\]</span></span></p>
+\tag{20}\]</span></span></p>
 <ul>
-<li>When <span class="math inline">\(z = 0\)</span>: the difference is <span class="math inline">\(2 + 4 \cdot 0 = 2\)</span>.</li>
-<li>When <span class="math inline">\(z = 1\)</span>: the difference is <span class="math inline">\(2 + 4 \cdot 1 = 6\)</span>.</li>
+<li>At <span class="math inline">\(z = 0\)</span>, the difference is <span class="math inline">\(2 + 4 \cdot 0\)</span>, or 2.</li>
+<li>At <span class="math inline">\(z = 1\)</span>, the difference is <span class="math inline">\(2 + 4 \cdot 1\)</span>, or 6.</li>
 </ul>
-<p>The difference per unit of <span class="math inline">\(x\)</span> depends on <span class="math inline">\(z\)</span>, so this model includes an interaction between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>, and <span class="math inline">\(4xz\)</span> is its interaction term, with interaction coefficient <span class="math inline">\(4\)</span>.</p>
+<p>The difference depends on <span class="math inline">\(z\)</span>, so this model includes an <a href="#/def-interaction">interaction</a> between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>. Its <a href="#/def-interaction-term">interaction term</a> is <span class="math inline">\(4xz\)</span>, and its <a href="#/def-interaction-coefficient">interaction coefficient</a> is 4. <a href="#/fig-interaction-one-unit" class="quarto-xref">Figure&nbsp;15</a> shows the two lines. The gap between the lines grows with <span class="math inline">\(x\)</span>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>one_unit_data <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">z =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">eta =</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> z <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> x <span class="sc">*</span> z, <span class="at">z =</span> <span class="fu">factor</span>(z))</span>
+<span id="cb18-3"><a aria-label="3"></a></span>
+<span id="cb18-4"><a aria-label="4"></a>one_unit_data <span class="sc">|&gt;</span></span>
+<span id="cb18-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb18-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> eta, <span class="at">colour =</span> z, <span class="at">linetype =</span> z) <span class="sc">+</span></span>
+<span id="cb18-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb18-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Linear predictor"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-interaction-one-unit" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-interaction-one-unit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: The <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(1 + 2x+ 3z + 4xz\)</span> at the two values of <span class="math inline">\(z\)</span>.
+</figcaption><div aria-describedby="fig-interaction-one-unit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;15: The linear predictor 1 + 2x+ 3z + 4xz at the two values of z."><img data-src="Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png" alt="Two straight lines of the linear predictor against x, from x = 0 to 3. The line for z = 0 rises from 1 to 7. The line for z = 1 rises from 4 to 22. The gap between the lines grows from 3 to 15. " width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="exm-no-interaction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (A linear predictor without an interaction term (counterexample))</strong></span> Now drop the interaction term, so that <span class="math inline">\(\eta(x, z) = 1 + 2x + 3z\)</span>. Then:</p>
-<p><span id="eqn-e92c1bc6" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 18 (A linear predictor without an interaction term (counterexample))</strong></span> Now drop the <a href="#/def-interaction-term">interaction term</a> from the <a href="#/def-linear-predictor">linear predictor</a>:</p>
+<p><span id="eq-exm-no-interaction"><span class="math display">\[
+\eta(x, z) = 1 + 2x+ 3z
+\tag{21}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/#def-difference" class="cross-site-xref">difference</a> in <span class="math inline">\(\eta\)</span> per unit difference in <span class="math inline">\(x\)</span>, at the same value of <span class="math inline">\(z\)</span>, is:</p>
+<p><span id="eq-exm-no-interaction-difference"><span class="math display">\[
 \begin{aligned}
-\eta(x + 1, z) - \eta(x, z)
-&amp;= \mathopen{}\left[1 + 2(x + 1) + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x + 3z\right]\mathclose{}
+\eta(x+ 1, z) - \eta(x, z)
+&amp;= \mathopen{}\left[1 + 2(x+ 1) + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z\right]\mathclose{}
 &amp;&amp; \text{(substitute into } \eta\text{)}
 \\
-&amp;= \mathopen{}\left[1 + 2x + 2 + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x + 3z\right]\mathclose{}
+&amp;= \mathopen{}\left[1 + 2x+ 2 + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z\right]\mathclose{}
 &amp;&amp; \text{(distribute)}
 \\
 &amp;= 2
 &amp;&amp; \text{(cancel shared terms)}
 \end{aligned}
-\]</span></span></p>
-<p>The difference per unit of <span class="math inline">\(x\)</span> is <span class="math inline">\(2\)</span> at both <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(z = 1\)</span>, so this model has no interaction between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>: the lines for <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(z = 1\)</span> are parallel on the scale of <span class="math inline">\(\eta\)</span>.</p>
-</div>
-</section><section class="slide level2"><p>When the <a href="#/def-linear-predictor">linear predictor</a> is a straight line in <span class="math inline">\(x\)</span>, that line’s <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> is the difference in <span class="math inline">\(\eta\)</span> per unit difference in <span class="math inline">\(x\)</span>: <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures --> the rise divided by the run. <a href="#/fig-interaction-slopes" class="quarto-xref">Figure&nbsp;15</a> draws the linear predictors from <a href="#/exm-no-interaction" class="quarto-xref">Example&nbsp;18</a> and <a href="#/exm-interaction" class="quarto-xref">Example&nbsp;17</a>. Without the <a href="#/def-interaction-term">interaction term</a>, both lines rise by <span class="math inline">\(2\)</span> over a run of <span class="math inline">\(1\)</span>, so they are parallel. With it, one line rises by <span class="math inline">\(2\)</span> and the other by <span class="math inline">\(6\)</span>, so they are not parallel.</p>
+\tag{22}\]</span></span></p>
+<p>The difference is 2 at both values of <span class="math inline">\(z\)</span>, so this model has no <a href="#/def-interaction">interaction</a> between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>. The lines for <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(z = 1\)</span> are parallel on the scale of <span class="math inline">\(\eta\)</span>. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here --></p>
+<p>When the <a href="#/def-linear-predictor">linear predictor</a> is a straight line in <span class="math inline">\(x\)</span>, that line’s <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is the difference in <span class="math inline">\(\eta\)</span> per unit difference in <span class="math inline">\(x\)</span>: the rise divided by the run. <a href="#/fig-interaction-slopes" class="quarto-xref">Figure&nbsp;16</a> draws this linear predictor beside the one from <a href="#/exm-interaction-one-unit" class="quarto-xref">Example&nbsp;17</a>. Without the <a href="#/def-interaction-term">interaction term</a>, both lines rise by <span class="math inline">\(2\)</span> over a run of <span class="math inline">\(1\)</span>, so they are parallel. With it, one line rises by <span class="math inline">\(2\)</span> and the other by <span class="math inline">\(6\)</span>, so they are not parallel.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>eta_no_interaction <span class="ot">&lt;-</span> <span class="cf">function</span>(x, z) <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> z</span>
-<span id="cb18-2"><a aria-label="2"></a>eta_interaction <span class="ot">&lt;-</span> <span class="cf">function</span>(x, z) <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> z <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> x <span class="sc">*</span> z</span>
-<span id="cb18-3"><a aria-label="3"></a></span>
-<span id="cb18-4"><a aria-label="4"></a>slope_panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"No interaction term"</span>, <span class="st">"With interaction term"</span>)</span>
-<span id="cb18-5"><a aria-label="5"></a></span>
-<span id="cb18-6"><a aria-label="6"></a>line_data <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb18-7"><a aria-label="7"></a>  <span class="at">panel =</span> <span class="fu">factor</span>(slope_panels, slope_panels),</span>
-<span id="cb18-8"><a aria-label="8"></a>  <span class="at">z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb18-9"><a aria-label="9"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb18-10"><a aria-label="10"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb18-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb18-12"><a aria-label="12"></a>    <span class="at">eta =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
-<span id="cb18-13"><a aria-label="13"></a>      panel <span class="sc">==</span> slope_panels[<span class="dv">1</span>],</span>
-<span id="cb18-14"><a aria-label="14"></a>      <span class="fu">eta_no_interaction</span>(x, z),</span>
-<span id="cb18-15"><a aria-label="15"></a>      <span class="fu">eta_interaction</span>(x, z)</span>
-<span id="cb18-16"><a aria-label="16"></a>    ),</span>
-<span id="cb18-17"><a aria-label="17"></a>    <span class="at">z =</span> <span class="fu">factor</span>(z)</span>
-<span id="cb18-18"><a aria-label="18"></a>  )</span>
-<span id="cb18-19"><a aria-label="19"></a></span>
-<span id="cb18-20"><a aria-label="20"></a><span class="co"># one rise-over-run step per line, from x = 1 to x = 2</span></span>
-<span id="cb18-21"><a aria-label="21"></a>step_data <span class="ot">&lt;-</span> line_data <span class="sc">|&gt;</span></span>
-<span id="cb18-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(x <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb18-23"><a aria-label="23"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> x, <span class="at">values_from =</span> eta, <span class="at">names_prefix =</span> <span class="st">"eta_"</span>)</span>
-<span id="cb18-24"><a aria-label="24"></a></span>
-<span id="cb18-25"><a aria-label="25"></a>slope_plot <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(line_data) <span class="sc">+</span></span>
-<span id="cb18-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> eta, <span class="at">colour =</span> z) <span class="sc">+</span></span>
-<span id="cb18-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb18-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb18-29"><a aria-label="29"></a>    <span class="at">data =</span> step_data,</span>
-<span id="cb18-30"><a aria-label="30"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">1</span>, <span class="at">xend =</span> <span class="dv">2</span>, <span class="at">y =</span> eta_1, <span class="at">yend =</span> eta_1),</span>
-<span id="cb18-31"><a aria-label="31"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb18-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb18-34"><a aria-label="34"></a>    <span class="at">data =</span> step_data,</span>
-<span id="cb18-35"><a aria-label="35"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">2</span>, <span class="at">xend =</span> <span class="dv">2</span>, <span class="at">y =</span> eta_1, <span class="at">yend =</span> eta_2),</span>
-<span id="cb18-36"><a aria-label="36"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb18-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb18-39"><a aria-label="39"></a>    <span class="at">data =</span> step_data,</span>
-<span id="cb18-40"><a aria-label="40"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb18-41"><a aria-label="41"></a>      <span class="at">x =</span> <span class="fl">2.08</span>,</span>
-<span id="cb18-42"><a aria-label="42"></a>      <span class="at">y =</span> (eta_1 <span class="sc">+</span> eta_2) <span class="sc">/</span> <span class="dv">2</span>,</span>
-<span id="cb18-43"><a aria-label="43"></a>      <span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"rise"</span>, eta_2 <span class="sc">-</span> eta_1)</span>
-<span id="cb18-44"><a aria-label="44"></a>    ),</span>
-<span id="cb18-45"><a aria-label="45"></a>    <span class="at">hjust =</span> <span class="dv">0</span>,</span>
-<span id="cb18-46"><a aria-label="46"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
-<span id="cb18-47"><a aria-label="47"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>panel) <span class="sc">+</span></span>
-<span id="cb18-49"><a aria-label="49"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb18-50"><a aria-label="50"></a>    <span class="at">x =</span> <span class="st">"Covariate, x"</span>,</span>
-<span id="cb18-51"><a aria-label="51"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Linear predictor, "</span> <span class="sc">*</span> <span class="fu">eta</span>(x, z)),</span>
-<span id="cb18-52"><a aria-label="52"></a>    <span class="at">colour =</span> <span class="st">"z"</span></span>
-<span id="cb18-53"><a aria-label="53"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-54"><a aria-label="54"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb18-55"><a aria-label="55"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>eta_no_interaction <span class="ot">&lt;-</span> <span class="cf">function</span>(x, z) <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> z</span>
+<span id="cb19-2"><a aria-label="2"></a>eta_interaction <span class="ot">&lt;-</span> <span class="cf">function</span>(x, z) <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> z <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> x <span class="sc">*</span> z</span>
+<span id="cb19-3"><a aria-label="3"></a></span>
+<span id="cb19-4"><a aria-label="4"></a>slope_panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"No interaction term"</span>, <span class="st">"With interaction term"</span>)</span>
+<span id="cb19-5"><a aria-label="5"></a></span>
+<span id="cb19-6"><a aria-label="6"></a>line_data <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb19-7"><a aria-label="7"></a>  <span class="at">panel =</span> <span class="fu">factor</span>(slope_panels, slope_panels),</span>
+<span id="cb19-8"><a aria-label="8"></a>  <span class="at">z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb19-9"><a aria-label="9"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb19-10"><a aria-label="10"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb19-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb19-12"><a aria-label="12"></a>    <span class="at">eta =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb19-13"><a aria-label="13"></a>      panel <span class="sc">==</span> slope_panels[<span class="dv">1</span>],</span>
+<span id="cb19-14"><a aria-label="14"></a>      <span class="fu">eta_no_interaction</span>(x, z),</span>
+<span id="cb19-15"><a aria-label="15"></a>      <span class="fu">eta_interaction</span>(x, z)</span>
+<span id="cb19-16"><a aria-label="16"></a>    ),</span>
+<span id="cb19-17"><a aria-label="17"></a>    <span class="at">z =</span> <span class="fu">factor</span>(z)</span>
+<span id="cb19-18"><a aria-label="18"></a>  )</span>
+<span id="cb19-19"><a aria-label="19"></a></span>
+<span id="cb19-20"><a aria-label="20"></a><span class="co"># one rise-over-run step per line, from x = 1 to x = 2</span></span>
+<span id="cb19-21"><a aria-label="21"></a>step_data <span class="ot">&lt;-</span> line_data <span class="sc">|&gt;</span></span>
+<span id="cb19-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(x <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb19-23"><a aria-label="23"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> x, <span class="at">values_from =</span> eta, <span class="at">names_prefix =</span> <span class="st">"eta_"</span>)</span>
+<span id="cb19-24"><a aria-label="24"></a></span>
+<span id="cb19-25"><a aria-label="25"></a>slope_plot <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(line_data) <span class="sc">+</span></span>
+<span id="cb19-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> eta, <span class="at">colour =</span> z) <span class="sc">+</span></span>
+<span id="cb19-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb19-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb19-29"><a aria-label="29"></a>    <span class="at">data =</span> step_data,</span>
+<span id="cb19-30"><a aria-label="30"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">1</span>, <span class="at">xend =</span> <span class="dv">2</span>, <span class="at">y =</span> eta_1, <span class="at">yend =</span> eta_1),</span>
+<span id="cb19-31"><a aria-label="31"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb19-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb19-34"><a aria-label="34"></a>    <span class="at">data =</span> step_data,</span>
+<span id="cb19-35"><a aria-label="35"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">2</span>, <span class="at">xend =</span> <span class="dv">2</span>, <span class="at">y =</span> eta_1, <span class="at">yend =</span> eta_2),</span>
+<span id="cb19-36"><a aria-label="36"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb19-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb19-39"><a aria-label="39"></a>    <span class="at">data =</span> step_data,</span>
+<span id="cb19-40"><a aria-label="40"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb19-41"><a aria-label="41"></a>      <span class="at">x =</span> <span class="fl">2.08</span>,</span>
+<span id="cb19-42"><a aria-label="42"></a>      <span class="at">y =</span> (eta_1 <span class="sc">+</span> eta_2) <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb19-43"><a aria-label="43"></a>      <span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"rise"</span>, eta_2 <span class="sc">-</span> eta_1)</span>
+<span id="cb19-44"><a aria-label="44"></a>    ),</span>
+<span id="cb19-45"><a aria-label="45"></a>    <span class="at">hjust =</span> <span class="dv">0</span>,</span>
+<span id="cb19-46"><a aria-label="46"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
+<span id="cb19-47"><a aria-label="47"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-48"><a aria-label="48"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>panel) <span class="sc">+</span></span>
+<span id="cb19-49"><a aria-label="49"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb19-50"><a aria-label="50"></a>    <span class="at">x =</span> <span class="st">"Covariate, x"</span>,</span>
+<span id="cb19-51"><a aria-label="51"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Linear predictor, "</span> <span class="sc">*</span> <span class="fu">eta</span>(x, z)),</span>
+<span id="cb19-52"><a aria-label="52"></a>    <span class="at">colour =</span> <span class="st">"z"</span></span>
+<span id="cb19-53"><a aria-label="53"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-54"><a aria-label="54"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb19-55"><a aria-label="55"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>slope_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>slope_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-interaction-slopes" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-interaction-slopes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15: <a href="#/def-linear-predictor">Linear predictors</a> without and with an <a href="#/def-interaction-term">interaction term</a>. The dashed steps show the rise in <span class="math inline">\(\eta\)</span> over a run of <span class="math inline">\(1\)</span>.
+Figure&nbsp;16: <a href="#/def-linear-predictor">Linear predictors</a> without and with an <a href="#/def-interaction-term">interaction term</a>. The dashed steps show the rise in <span class="math inline">\(\eta\)</span> over a run of <span class="math inline">\(1\)</span>.
 </figcaption><div aria-describedby="fig-interaction-slopes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;15: Linear predictors without and with an interaction term. The dashed steps show the rise in \eta over a run of 1."><img data-src="Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png" alt="Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x." width="672"></a></p>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;16: Linear predictors without and with an interaction term. The dashed steps show the rise in \eta over a run of 1."><img data-src="Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png" alt="Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 </figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="exm-parallel-at-one-point" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Curves that are parallel at only one point)</strong></span> The <a href="#/def-linear-predictor">linear predictor</a> can also be a curve in <span class="math inline">\(x\)</span>. Suppose <span class="math inline">\(z \in \{0, 1\}\)</span> and</p>
-<p><span id="eq-parallel-at-one-point"><span class="math display">\[\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2) \tag{18}\]</span></span></p>
+<p><span id="eq-parallel-at-one-point"><span class="math display">\[\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2) \tag{23}\]</span></span></p>
 <ul>
 <li>When <span class="math inline">\(z = 0\)</span>, this curve is the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a> <span class="math inline">\(x^2\)</span>, whose <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> is <span class="math inline">\(2x\)</span>.</li>
 <li>When <span class="math inline">\(z = 1\)</span>, it is the straight line <span class="math inline">\(3 + 4x\)</span>, whose derivative is <span class="math inline">\(4\)</span>.</li>
 </ul>
-<p>A curve’s <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> at a given value of <span class="math inline">\(x\)</span> is its derivative there, so two curves are parallel at that value when their derivatives there are equal. Here <span class="math inline">\(2x = 4\)</span> only at <span class="math inline">\(x = 2\)</span>. At <span class="math inline">\(x = 2\)</span> the two curves in <a href="#/fig-parallel-at-one-point" class="quarto-xref">Figure&nbsp;16</a> have the same slope, and at every other <span class="math inline">\(x\)</span> they do not.</p>
+<p>A curve’s <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> at a given value of <span class="math inline">\(x\)</span> is its derivative there, so two curves are parallel at that value when their derivatives there are equal. Here <span class="math inline">\(2x = 4\)</span> only at <span class="math inline">\(x = 2\)</span>. At <span class="math inline">\(x = 2\)</span> the two curves in <a href="#/fig-parallel-at-one-point" class="quarto-xref">Figure&nbsp;17</a> have the same slope, and at every other <span class="math inline">\(x\)</span> they do not.</p>
 <p>Being parallel at one point is therefore not enough to rule out an <a href="#/def-interaction">interaction</a>. <!-- check-term-links: allow: "point" here is one value of x on the plot, in its everyday sense --> Without an interaction between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>, the two curves have equal slopes at every <span class="math inline">\(x\)</span>, so the gap between them never changes.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>eta_curves <span class="ot">&lt;-</span> <span class="cf">function</span>(x, z) x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> z <span class="sc">*</span> (<span class="dv">3</span> <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> x <span class="sc">-</span> x<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb20-2"><a aria-label="2"></a></span>
-<span id="cb20-3"><a aria-label="3"></a>curve_data <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb20-4"><a aria-label="4"></a>  <span class="at">z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb20-5"><a aria-label="5"></a>  <span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">101</span>)</span>
-<span id="cb20-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb20-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">eta =</span> <span class="fu">eta_curves</span>(x, z), <span class="at">z =</span> <span class="fu">factor</span>(z))</span>
-<span id="cb20-8"><a aria-label="8"></a></span>
-<span id="cb20-9"><a aria-label="9"></a><span class="co"># the slope at each x is 2x when z = 0, and 4 when z = 1</span></span>
-<span id="cb20-10"><a aria-label="10"></a>tangent_data <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb20-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb20-12"><a aria-label="12"></a>    <span class="at">eta =</span> <span class="fu">eta_curves</span>(x, z),</span>
-<span id="cb20-13"><a aria-label="13"></a>    <span class="at">slope =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(z <span class="sc">==</span> <span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> x, <span class="dv">4</span>),</span>
-<span id="cb20-14"><a aria-label="14"></a>    <span class="at">z =</span> <span class="fu">factor</span>(z)</span>
-<span id="cb20-15"><a aria-label="15"></a>  )</span>
-<span id="cb20-16"><a aria-label="16"></a></span>
-<span id="cb20-17"><a aria-label="17"></a>parallel_plot <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(curve_data) <span class="sc">+</span></span>
-<span id="cb20-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> eta, <span class="at">colour =</span> z) <span class="sc">+</span></span>
-<span id="cb20-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb20-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb20-21"><a aria-label="21"></a>    <span class="at">data =</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(tangent_data, z <span class="sc">==</span> <span class="dv">0</span>),</span>
-<span id="cb20-22"><a aria-label="22"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb20-23"><a aria-label="23"></a>      <span class="at">x =</span> x <span class="sc">-</span> <span class="fl">0.9</span>,</span>
-<span id="cb20-24"><a aria-label="24"></a>      <span class="at">xend =</span> x <span class="sc">+</span> <span class="fl">0.9</span>,</span>
-<span id="cb20-25"><a aria-label="25"></a>      <span class="at">y =</span> eta <span class="sc">-</span> <span class="fl">0.9</span> <span class="sc">*</span> slope,</span>
-<span id="cb20-26"><a aria-label="26"></a>      <span class="at">yend =</span> eta <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> slope</span>
-<span id="cb20-27"><a aria-label="27"></a>    ),</span>
-<span id="cb20-28"><a aria-label="28"></a>    <span class="at">colour =</span> <span class="st">"black"</span>,</span>
-<span id="cb20-29"><a aria-label="29"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb20-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> tangent_data, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb20-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb20-33"><a aria-label="33"></a>    <span class="at">data =</span> tangent_data,</span>
-<span id="cb20-34"><a aria-label="34"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb20-35"><a aria-label="35"></a>      <span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"slope"</span>, slope),</span>
-<span id="cb20-36"><a aria-label="36"></a>      <span class="at">vjust =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(z <span class="sc">==</span> <span class="dv">0</span>, <span class="dv">2</span>, <span class="sc">-</span><span class="fl">1.2</span>),</span>
-<span id="cb20-37"><a aria-label="37"></a>      <span class="at">hjust =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(z <span class="sc">==</span> <span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.1</span>)</span>
-<span id="cb20-38"><a aria-label="38"></a>    ),</span>
-<span id="cb20-39"><a aria-label="39"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
-<span id="cb20-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb20-42"><a aria-label="42"></a>    <span class="at">x =</span> <span class="st">"Covariate, x"</span>,</span>
-<span id="cb20-43"><a aria-label="43"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Linear predictor, "</span> <span class="sc">*</span> <span class="fu">eta</span>(x, z)),</span>
-<span id="cb20-44"><a aria-label="44"></a>    <span class="at">colour =</span> <span class="st">"z"</span></span>
-<span id="cb20-45"><a aria-label="45"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb20-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>eta_curves <span class="ot">&lt;-</span> <span class="cf">function</span>(x, z) x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> z <span class="sc">*</span> (<span class="dv">3</span> <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> x <span class="sc">-</span> x<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb21-2"><a aria-label="2"></a></span>
+<span id="cb21-3"><a aria-label="3"></a>curve_data <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb21-4"><a aria-label="4"></a>  <span class="at">z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb21-5"><a aria-label="5"></a>  <span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">101</span>)</span>
+<span id="cb21-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb21-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">eta =</span> <span class="fu">eta_curves</span>(x, z), <span class="at">z =</span> <span class="fu">factor</span>(z))</span>
+<span id="cb21-8"><a aria-label="8"></a></span>
+<span id="cb21-9"><a aria-label="9"></a><span class="co"># the slope at each x is 2x when z = 0, and 4 when z = 1</span></span>
+<span id="cb21-10"><a aria-label="10"></a>tangent_data <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb21-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb21-12"><a aria-label="12"></a>    <span class="at">eta =</span> <span class="fu">eta_curves</span>(x, z),</span>
+<span id="cb21-13"><a aria-label="13"></a>    <span class="at">slope =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(z <span class="sc">==</span> <span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> x, <span class="dv">4</span>),</span>
+<span id="cb21-14"><a aria-label="14"></a>    <span class="at">z =</span> <span class="fu">factor</span>(z)</span>
+<span id="cb21-15"><a aria-label="15"></a>  )</span>
+<span id="cb21-16"><a aria-label="16"></a></span>
+<span id="cb21-17"><a aria-label="17"></a>parallel_plot <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(curve_data) <span class="sc">+</span></span>
+<span id="cb21-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> eta, <span class="at">colour =</span> z) <span class="sc">+</span></span>
+<span id="cb21-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb21-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb21-21"><a aria-label="21"></a>    <span class="at">data =</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(tangent_data, z <span class="sc">==</span> <span class="dv">0</span>),</span>
+<span id="cb21-22"><a aria-label="22"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb21-23"><a aria-label="23"></a>      <span class="at">x =</span> x <span class="sc">-</span> <span class="fl">0.9</span>,</span>
+<span id="cb21-24"><a aria-label="24"></a>      <span class="at">xend =</span> x <span class="sc">+</span> <span class="fl">0.9</span>,</span>
+<span id="cb21-25"><a aria-label="25"></a>      <span class="at">y =</span> eta <span class="sc">-</span> <span class="fl">0.9</span> <span class="sc">*</span> slope,</span>
+<span id="cb21-26"><a aria-label="26"></a>      <span class="at">yend =</span> eta <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> slope</span>
+<span id="cb21-27"><a aria-label="27"></a>    ),</span>
+<span id="cb21-28"><a aria-label="28"></a>    <span class="at">colour =</span> <span class="st">"black"</span>,</span>
+<span id="cb21-29"><a aria-label="29"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb21-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> tangent_data, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb21-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb21-33"><a aria-label="33"></a>    <span class="at">data =</span> tangent_data,</span>
+<span id="cb21-34"><a aria-label="34"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb21-35"><a aria-label="35"></a>      <span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"slope"</span>, slope),</span>
+<span id="cb21-36"><a aria-label="36"></a>      <span class="at">vjust =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(z <span class="sc">==</span> <span class="dv">0</span>, <span class="dv">2</span>, <span class="sc">-</span><span class="fl">1.2</span>),</span>
+<span id="cb21-37"><a aria-label="37"></a>      <span class="at">hjust =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(z <span class="sc">==</span> <span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.1</span>)</span>
+<span id="cb21-38"><a aria-label="38"></a>    ),</span>
+<span id="cb21-39"><a aria-label="39"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
+<span id="cb21-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb21-42"><a aria-label="42"></a>    <span class="at">x =</span> <span class="st">"Covariate, x"</span>,</span>
+<span id="cb21-43"><a aria-label="43"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Linear predictor, "</span> <span class="sc">*</span> <span class="fu">eta</span>(x, z)),</span>
+<span id="cb21-44"><a aria-label="44"></a>    <span class="at">colour =</span> <span class="st">"z"</span></span>
+<span id="cb21-45"><a aria-label="45"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb21-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>parallel_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>parallel_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-parallel-at-one-point" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-parallel-at-one-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16: The two curves from <a href="#/eq-parallel-at-one-point" class="quarto-xref">Equation&nbsp;18</a>, with <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line">tangent lines</a> to the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a> (dashed) at <span class="math inline">\(x = 1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span>
+Figure&nbsp;17: The two curves from <a href="#/eq-parallel-at-one-point" class="quarto-xref">Equation&nbsp;23</a>, with <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line">tangent lines</a> to the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a> (dashed) at <span class="math inline">\(x = 1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span>
 </figcaption><div aria-describedby="fig-parallel-at-one-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;16: The two curves from Equation&nbsp;18, with tangent lines to the parabola (dashed) at x = 1, 2, and 3"><img data-src="Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png" alt="A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2." width="672"></a></p>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;17: The two curves from Equation&nbsp;23, with tangent lines to the parabola (dashed) at x = 1, 2, and 3"><img data-src="Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png" alt="A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1811,23 +1850,23 @@ Figure&nbsp;16: The two curves from <a href="#/eq-parallel-at-one-point" class="
 </div>
 </section><section class="slide level2"><div id="exm-interaction-mean-scale" class="theorem example">
 <p><span class="theorem-title"><strong>Example 20 (Differences in the mean without an interaction term)</strong></span> Let <span class="math inline">\(x\)</span> be a numeric <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> and <span class="math inline">\(z \in \{0, 1\}\)</span> a binary covariate. Suppose a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> has <a href="#/def-linear-predictor">linear predictor</a></p>
-<p><span id="eq-interaction-mean-scale-eta"><span class="math display">\[\eta(x, z) = -2 + x + z, \tag{19}\]</span></span></p>
+<p><span id="eq-interaction-mean-scale-eta"><span class="math display">\[\eta(x, z) = -2 + x + z, \tag{24}\]</span></span></p>
 <p>with no <a href="#/def-interaction-term">interaction term</a>, so that the <a href="#/def-outcome">outcome</a> mean is <span class="math inline">\(\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}\)</span>, the <a href="#/def-inverse-link">inverse</a> of the <a href="../chapters/binary-outcome-associations.html#def-logodds">logit</a> link applied to <span class="math inline">\(\eta(x, z)\)</span>.</p>
-<p>The difference in <span class="math inline">\(\eta\)</span> per unit difference in <span class="math inline">\(x\)</span> is 1 for both values of <span class="math inline">\(z\)</span>, <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values --> so this model has no <a href="#/def-interaction">interaction</a> between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span> on the scale of <span class="math inline">\(\eta\)</span>. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here --> The difference in the mean per unit difference in <span class="math inline">\(x\)</span> is not the same for both values of <span class="math inline">\(z\)</span>: <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values --> it is 0.150 when <span class="math inline">\(z = 0\)</span> (from 0.119 to 0.269) and 0.231 when <span class="math inline">\(z = 1\)</span> (from 0.269 to 0.500). On the scale of the mean, then, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here --> the curves for <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(z = 1\)</span> in <a href="#/fig-interaction-mean-scale" class="quarto-xref">Figure&nbsp;17</a> are not parallel, although the linear predictor has no interaction term.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>curves <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.05</span>), <span class="at">z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
-<span id="cb22-2"><a aria-label="2"></a>curves<span class="sc">$</span>mu <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">+</span> curves<span class="sc">$</span>x <span class="sc">+</span> curves<span class="sc">$</span>z)</span>
-<span id="cb22-3"><a aria-label="3"></a>curves<span class="sc">$</span>z <span class="ot">&lt;-</span> <span class="fu">factor</span>(curves<span class="sc">$</span>z)</span>
-<span id="cb22-4"><a aria-label="4"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(curves, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mu, <span class="at">color =</span> z)) <span class="sc">+</span></span>
-<span id="cb22-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb22-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate x"</span>, <span class="at">y =</span> <span class="st">"Mean of the outcome"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The difference in <span class="math inline">\(\eta\)</span> per unit difference in <span class="math inline">\(x\)</span> is 1 for both values of <span class="math inline">\(z\)</span>, <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values --> so this model has no <a href="#/def-interaction">interaction</a> between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span> on the scale of <span class="math inline">\(\eta\)</span>. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here --> The difference in the mean per unit difference in <span class="math inline">\(x\)</span> is not the same for both values of <span class="math inline">\(z\)</span>: <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values --> it is 0.150 when <span class="math inline">\(z = 0\)</span> (from 0.119 to 0.269) and 0.231 when <span class="math inline">\(z = 1\)</span> (from 0.269 to 0.500). On the scale of the mean, then, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here --> the curves for <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(z = 1\)</span> in <a href="#/fig-interaction-mean-scale" class="quarto-xref">Figure&nbsp;18</a> are not parallel, although the linear predictor has no interaction term.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>curves <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.05</span>), <span class="at">z =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
+<span id="cb23-2"><a aria-label="2"></a>curves<span class="sc">$</span>mu <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">+</span> curves<span class="sc">$</span>x <span class="sc">+</span> curves<span class="sc">$</span>z)</span>
+<span id="cb23-3"><a aria-label="3"></a>curves<span class="sc">$</span>z <span class="ot">&lt;-</span> <span class="fu">factor</span>(curves<span class="sc">$</span>z)</span>
+<span id="cb23-4"><a aria-label="4"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(curves, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> mu, <span class="at">color =</span> z)) <span class="sc">+</span></span>
+<span id="cb23-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb23-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate x"</span>, <span class="at">y =</span> <span class="st">"Mean of the outcome"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-interaction-mean-scale" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-interaction-mean-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17: Mean of the <a href="#/def-outcome">outcome</a> against <span class="math inline">\(x\)</span> for each value of <span class="math inline">\(z\)</span>
+Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span class="math inline">\(x\)</span> for each value of <span class="math inline">\(z\)</span>
 </figcaption><div aria-describedby="fig-interaction-mean-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;17: Mean of the outcome against x for each value of z"><img data-src="Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png" alt="Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x." width="672"></a></p>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;18: Mean of the outcome against x for each value of z"><img data-src="Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png" alt="Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1859,11 +1898,11 @@ Figure&nbsp;17: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 </section><section class="slide level2"><div id="exm-link-slope-numeric" class="theorem example">
 <p><span class="theorem-title"><strong>Example 21 (A logistic model with no interaction)</strong></span> Suppose the mean <span class="math inline">\(\mu\)</span> of a binary outcome, which is its probability, satisfies <span class="math inline">\(\operatorname{logit}(\mu) = -2 + 1 \cdot x + 1.5 \cdot z\)</span>, with <span class="math inline">\(z \in \{0, 1\}\)</span>. The coefficient of <span class="math inline">\(x\)</span> is the same at both values of <span class="math inline">\(z\)</span>, so the odds ratio for a one-unit increase in <span class="math inline">\(x\)</span> is <span class="math inline">\(e^1\)</span> at both values of <span class="math inline">\(z\)</span>. The code below computes the change in probability for the same increase in <span class="math inline">\(x\)</span>, from <span class="math inline">\(x = 0\)</span> to <span class="math inline">\(x = 1\)</span>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>risk_diff <span class="ot">&lt;-</span> <span class="cf">function</span>(z) {</span>
-<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">*</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> z) <span class="sc">-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">*</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> z)</span>
-<span id="cb23-3"><a aria-label="3"></a>}</span>
-<span id="cb23-4"><a aria-label="4"></a>rd0 <span class="ot">&lt;-</span> <span class="fu">risk_diff</span>(<span class="dv">0</span>)</span>
-<span id="cb23-5"><a aria-label="5"></a>rd1 <span class="ot">&lt;-</span> <span class="fu">risk_diff</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>risk_diff <span class="ot">&lt;-</span> <span class="cf">function</span>(z) {</span>
+<span id="cb24-2"><a aria-label="2"></a>  <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">*</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> z) <span class="sc">-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">*</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> z)</span>
+<span id="cb24-3"><a aria-label="3"></a>}</span>
+<span id="cb24-4"><a aria-label="4"></a>rd0 <span class="ot">&lt;-</span> <span class="fu">risk_diff</span>(<span class="dv">0</span>)</span>
+<span id="cb24-5"><a aria-label="5"></a>rd1 <span class="ot">&lt;-</span> <span class="fu">risk_diff</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>For <span class="math inline">\(z = 0\)</span>, the probability rises by 0.15; for <span class="math inline">\(z = 1\)</span>, it rises by 0.245. The odds ratio is the same in both subgroups, but the difference in probabilities is not.</p>
@@ -1925,10 +1964,10 @@ Figure&nbsp;17: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 </tbody>
 </table>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">data</span>(chronic, <span class="at">package =</span> <span class="st">"dobson"</span>)</span>
-<span id="cb24-2"><a aria-label="2"></a>chronic<span class="sc">$</span>conditions <span class="ot">&lt;-</span> chronic<span class="sc">$</span>number</span>
-<span id="cb24-3"><a aria-label="3"></a>chronic<span class="sc">$</span>country <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(chronic<span class="sc">$</span>place <span class="sc">==</span> <span class="st">"country"</span>)</span>
-<span id="cb24-4"><a aria-label="4"></a>chronic<span class="sc">$</span>residence <span class="ot">&lt;-</span> chronic<span class="sc">$</span>place</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">data</span>(chronic, <span class="at">package =</span> <span class="st">"dobson"</span>)</span>
+<span id="cb25-2"><a aria-label="2"></a>chronic<span class="sc">$</span>conditions <span class="ot">&lt;-</span> chronic<span class="sc">$</span>number</span>
+<span id="cb25-3"><a aria-label="3"></a>chronic<span class="sc">$</span>country <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(chronic<span class="sc">$</span>place <span class="sc">==</span> <span class="st">"country"</span>)</span>
+<span id="cb25-4"><a aria-label="4"></a>chronic<span class="sc">$</span>residence <span class="ot">&lt;-</span> chronic<span class="sc">$</span>place</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Following the three questions of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.3.1]</a></span>:</p>
@@ -1937,14 +1976,14 @@ Figure&nbsp;17: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 <li><p><a href="#/tbl-chronic-counts" class="quarto-xref">Table&nbsp;5</a> shows the frequency distribution of <span class="math inline">\(Y\)</span> within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.</p></li>
 <li><p>The mean number of conditions among all women might differ between town and country. In these data, the town women report more conditions on average (<a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> 1.423) than the country women (sample mean 0.913), so residence might be associated with the outcome.</p></li>
 </ol>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">table</span>(</span>
-<span id="cb25-2"><a aria-label="2"></a>  <span class="at">residence =</span> chronic<span class="sc">$</span>residence,</span>
-<span id="cb25-3"><a aria-label="3"></a>  <span class="at">conditions =</span> chronic<span class="sc">$</span>conditions</span>
-<span id="cb25-4"><a aria-label="4"></a>)</span>
-<span id="cb25-5"><a aria-label="5"></a><span class="co">#&gt;          conditions</span></span>
-<span id="cb25-6"><a aria-label="6"></a><span class="co">#&gt; residence  0  1  2  3  4</span></span>
-<span id="cb25-7"><a aria-label="7"></a><span class="co">#&gt;   town     6 10  4  5  1</span></span>
-<span id="cb25-8"><a aria-label="8"></a><span class="co">#&gt;   country  9  8  5  1  0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">table</span>(</span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="at">residence =</span> chronic<span class="sc">$</span>residence,</span>
+<span id="cb26-3"><a aria-label="3"></a>  <span class="at">conditions =</span> chronic<span class="sc">$</span>conditions</span>
+<span id="cb26-4"><a aria-label="4"></a>)</span>
+<span id="cb26-5"><a aria-label="5"></a><span class="co">#&gt;          conditions</span></span>
+<span id="cb26-6"><a aria-label="6"></a><span class="co">#&gt; residence  0  1  2  3  4</span></span>
+<span id="cb26-7"><a aria-label="7"></a><span class="co">#&gt;   town     6 10  4  5  1</span></span>
+<span id="cb26-8"><a aria-label="8"></a><span class="co">#&gt;   country  9  8  5  1  0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-chronic-counts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-chronic-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;5: Frequency distribution of the number of chronic medical conditions, by residence <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 2.2.1]</a>, Table 2.1</span>
@@ -2070,19 +2109,19 @@ e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 \end{aligned}
 \]</span></span></p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>ybar_town <span class="ot">&lt;-</span> <span class="fu">mean</span>(chronic<span class="sc">$</span>conditions[chronic<span class="sc">$</span>country <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb26-2"><a aria-label="2"></a>ybar_country <span class="ot">&lt;-</span> <span class="fu">mean</span>(chronic<span class="sc">$</span>conditions[chronic<span class="sc">$</span>country <span class="sc">==</span> <span class="dv">1</span>])</span>
-<span id="cb26-3"><a aria-label="3"></a>b0_hat <span class="ot">&lt;-</span> <span class="fu">log</span>(ybar_town)</span>
-<span id="cb26-4"><a aria-label="4"></a>b1_hat <span class="ot">&lt;-</span> <span class="fu">log</span>(ybar_country <span class="sc">/</span> ybar_town)</span>
-<span id="cb26-5"><a aria-label="5"></a></span>
-<span id="cb26-6"><a aria-label="6"></a>chronic_glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb26-7"><a aria-label="7"></a>  conditions <span class="sc">~</span> country,</span>
-<span id="cb26-8"><a aria-label="8"></a>  <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
-<span id="cb26-9"><a aria-label="9"></a>  <span class="at">data =</span> chronic</span>
-<span id="cb26-10"><a aria-label="10"></a>)</span>
-<span id="cb26-11"><a aria-label="11"></a><span class="fu">coef</span>(chronic_glm)</span>
-<span id="cb26-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)     country </span></span>
-<span id="cb26-13"><a aria-label="13"></a><span class="co">#&gt;    0.352821   -0.443793</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>ybar_town <span class="ot">&lt;-</span> <span class="fu">mean</span>(chronic<span class="sc">$</span>conditions[chronic<span class="sc">$</span>country <span class="sc">==</span> <span class="dv">0</span>])</span>
+<span id="cb27-2"><a aria-label="2"></a>ybar_country <span class="ot">&lt;-</span> <span class="fu">mean</span>(chronic<span class="sc">$</span>conditions[chronic<span class="sc">$</span>country <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb27-3"><a aria-label="3"></a>b0_hat <span class="ot">&lt;-</span> <span class="fu">log</span>(ybar_town)</span>
+<span id="cb27-4"><a aria-label="4"></a>b1_hat <span class="ot">&lt;-</span> <span class="fu">log</span>(ybar_country <span class="sc">/</span> ybar_town)</span>
+<span id="cb27-5"><a aria-label="5"></a></span>
+<span id="cb27-6"><a aria-label="6"></a>chronic_glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb27-7"><a aria-label="7"></a>  conditions <span class="sc">~</span> country,</span>
+<span id="cb27-8"><a aria-label="8"></a>  <span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
+<span id="cb27-9"><a aria-label="9"></a>  <span class="at">data =</span> chronic</span>
+<span id="cb27-10"><a aria-label="10"></a>)</span>
+<span id="cb27-11"><a aria-label="11"></a><span class="fu">coef</span>(chronic_glm)</span>
+<span id="cb27-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)     country </span></span>
+<span id="cb27-13"><a aria-label="13"></a><span class="co">#&gt;    0.352821   -0.443793</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>With <span class="math inline">\(\bar{y}_{\text{town}} = 37/26 \approx\)</span> 1.4231 and <span class="math inline">\(\bar{y}_{\text{country}} = 21/23 \approx\)</span> 0.9130, the closed-form estimates are <span class="math inline">\(\hat{\beta}_0 \approx\)</span> 0.3528 and <span class="math inline">\(\hat{\beta}_1 \approx\)</span> -0.4438, matching the coefficients that <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> finds numerically. The <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted means</a> are the group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample means</a>: <span class="math inline">\(\hat{\mu}_i = \bar{y}_{\text{town}}\)</span> for town women and <span class="math inline">\(\hat{\mu}_i = \bar{y}_{\text{country}}\)</span> for country women.</p>
@@ -2128,7 +2167,7 @@ e^{\beta_0} &amp;= \bar{y}_{\text{town}}
 <p>For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in a <a href="#/def-glm">generalized linear model</a> with <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> <span class="math inline">\(V(\mu)\)</span> <!-- check-forward-crossrefs: allow: the text before this definition gives the two variance functions that this page uses --> and <a href="../chapters/canonical-links.html#def-dispersion-parameter">dispersion parameter</a> <span class="math inline">\(\phi = 1\)</span>, <!-- check-forward-crossrefs: allow: the condition holds for the Poisson and Bernoulli models on this page --> the <strong>Pearson residual</strong> is</p>
 <p><span id="eq-pearson-residual-glm"><span class="math display">\[
 r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
-\tag{20}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p><span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[16, Ch. 7]</a> and 8</span></p>
 </div>
 </section><section class="slide level2"><div id="def-pearson-chisq-glm" class="theorem definition">
@@ -2164,27 +2203,27 @@ r_i
 \end{aligned}
 \]</span></span></p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>r_pearson <span class="ot">&lt;-</span> <span class="fu">residuals</span>(chronic_glm, <span class="at">type =</span> <span class="st">"pearson"</span>)</span>
-<span id="cb27-2"><a aria-label="2"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(r_pearson<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb27-3"><a aria-label="3"></a>df_resid <span class="ot">&lt;-</span> <span class="fu">df.residual</span>(chronic_glm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>r_pearson <span class="ot">&lt;-</span> <span class="fu">residuals</span>(chronic_glm, <span class="at">type =</span> <span class="st">"pearson"</span>)</span>
+<span id="cb28-2"><a aria-label="2"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(r_pearson<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb28-3"><a aria-label="3"></a>df_resid <span class="ot">&lt;-</span> <span class="fu">df.residual</span>(chronic_glm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#/fig-chronic-pearson" class="quarto-xref">Figure&nbsp;18</a> plots all 49 Pearson residuals. The largest residual in absolute value is 2.184, and the Pearson chi-squared statistic is <span class="math inline">\(X^2 \approx\)</span> 43.66 on <span class="math inline">\(49 - 2 =\)</span> 47 residual degrees of freedom, so <span class="math inline">\(X^2 / 47 \approx\)</span> 0.929. No residual is extreme, and the ratio is below 1, so the data show no sign of more variability than the Poisson model allows.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb28-2"><a aria-label="2"></a>chronic<span class="sc">$</span>pearson <span class="ot">&lt;-</span> r_pearson</span>
-<span id="cb28-3"><a aria-label="3"></a><span class="fu">ggplot</span>(chronic, <span class="fu">aes</span>(<span class="at">x =</span> residence, <span class="at">y =</span> pearson)) <span class="sc">+</span></span>
-<span id="cb28-4"><a aria-label="4"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb28-5"><a aria-label="5"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb28-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Residence"</span>, <span class="at">y =</span> <span class="st">"Pearson residual"</span>) <span class="sc">+</span></span>
-<span id="cb28-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-chronic-pearson" class="quarto-xref">Figure&nbsp;19</a> plots all 49 Pearson residuals. The largest residual in absolute value is 2.184, and the Pearson chi-squared statistic is <span class="math inline">\(X^2 \approx\)</span> 43.66 on <span class="math inline">\(49 - 2 =\)</span> 47 residual degrees of freedom, so <span class="math inline">\(X^2 / 47 \approx\)</span> 0.929. No residual is extreme, and the ratio is below 1, so the data show no sign of more variability than the Poisson model allows.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb29-2"><a aria-label="2"></a>chronic<span class="sc">$</span>pearson <span class="ot">&lt;-</span> r_pearson</span>
+<span id="cb29-3"><a aria-label="3"></a><span class="fu">ggplot</span>(chronic, <span class="fu">aes</span>(<span class="at">x =</span> residence, <span class="at">y =</span> pearson)) <span class="sc">+</span></span>
+<span id="cb29-4"><a aria-label="4"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb29-5"><a aria-label="5"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">height =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb29-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Residence"</span>, <span class="at">y =</span> <span class="st">"Pearson residual"</span>) <span class="sc">+</span></span>
+<span id="cb29-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-chronic-pearson" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chronic-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;18: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
+Figure&nbsp;19: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
 </figcaption><div aria-describedby="fig-chronic-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;18: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence"><img data-src="Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png" alt="Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2." width="672"></a></p>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Figure&nbsp;19: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence"><img data-src="Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png" alt="Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2215,7 +2254,7 @@ Figure&nbsp;18: Pearson residuals from the Poisson model for the chronic medical
 &amp;= \underbrace{\begin{pmatrix}58 &amp; 21 \\ 21 &amp; 21\end{pmatrix}}_{2 \times 2}
 &amp;&amp; \text{(} 37 + 21 = 58 \text{)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant">determinant</a> is <span class="math inline">\(58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777\)</span>, so its inverse is</p>
 <p><span id="eqn-414436e3" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -2242,17 +2281,17 @@ Figure&nbsp;18: Pearson residuals from the Poisson model for the chronic medical
 &amp;\approx 0.0746
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>so <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.0746} \approx 0.2732\)</span>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>se_b1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">21</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">37</span>)</span>
-<span id="cb29-2"><a aria-label="2"></a>ci_b1 <span class="ot">&lt;-</span> b1_hat <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se_b1</span>
-<span id="cb29-3"><a aria-label="3"></a>z_b1 <span class="ot">&lt;-</span> b1_hat <span class="sc">/</span> se_b1</span>
-<span id="cb29-4"><a aria-label="4"></a>p_b1 <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(z_b1))</span>
-<span id="cb29-5"><a aria-label="5"></a><span class="fu">summary</span>(chronic_glm)<span class="sc">$</span>coefficients</span>
-<span id="cb29-6"><a aria-label="6"></a><span class="co">#&gt;              Estimate Std. Error  z value  Pr(&gt;|z|)</span></span>
-<span id="cb29-7"><a aria-label="7"></a><span class="co">#&gt; (Intercept)  0.352821   0.164399  2.14613 0.0318627</span></span>
-<span id="cb29-8"><a aria-label="8"></a><span class="co">#&gt; country     -0.443793   0.273214 -1.62434 0.1043026</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>se_b1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">21</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">37</span>)</span>
+<span id="cb30-2"><a aria-label="2"></a>ci_b1 <span class="ot">&lt;-</span> b1_hat <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se_b1</span>
+<span id="cb30-3"><a aria-label="3"></a>z_b1 <span class="ot">&lt;-</span> b1_hat <span class="sc">/</span> se_b1</span>
+<span id="cb30-4"><a aria-label="4"></a>p_b1 <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fu">abs</span>(z_b1))</span>
+<span id="cb30-5"><a aria-label="5"></a><span class="fu">summary</span>(chronic_glm)<span class="sc">$</span>coefficients</span>
+<span id="cb30-6"><a aria-label="6"></a><span class="co">#&gt;              Estimate Std. Error  z value  Pr(&gt;|z|)</span></span>
+<span id="cb30-7"><a aria-label="7"></a><span class="co">#&gt; (Intercept)  0.352821   0.164399  2.14613 0.0318627</span></span>
+<span id="cb30-8"><a aria-label="8"></a><span class="co">#&gt; country     -0.443793   0.273214 -1.62434 0.1043026</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <ul>
@@ -2369,63 +2408,63 @@ Table&nbsp;6: The parts of a statistical analysis
 <p>We start from the analysis in <a href="#/exm-analysis-parts" class="quarto-xref">Example&nbsp;28</a> and change one part at a time.</p>
 <p>If the <a href="#/def-link-function">link function</a> is <span class="math inline">\(g\)</span>, then the dose that kills a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion">proportion</a> <span class="math inline">\(p\)</span> of the beetles is <span class="math inline">\(10^x\)</span> mg/L, where <span class="math inline">\(x\)</span> solves <span class="math inline">\(g(p) = \beta_0 + \beta_1 x\)</span>:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>lethal_dose <span class="ot">&lt;-</span> <span class="cf">function</span>(b, <span class="at">link =</span> <span class="st">"logit"</span>, <span class="at">p =</span> <span class="fl">0.5</span>) {</span>
-<span id="cb30-2"><a aria-label="2"></a>  <span class="dv">10</span><span class="sc">^</span>((<span class="fu">make.link</span>(link)<span class="sc">$</span><span class="fu">linkfun</span>(p) <span class="sc">-</span> b[[<span class="dv">1</span>]]) <span class="sc">/</span> b[[<span class="dv">2</span>]])</span>
-<span id="cb30-3"><a aria-label="3"></a>}</span>
-<span id="cb30-4"><a aria-label="4"></a></span>
-<span id="cb30-5"><a aria-label="5"></a><span class="co"># Numerical implementation: Newton-Raphson steps with a Cholesky factorization</span></span>
-<span id="cb30-6"><a aria-label="6"></a>x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span>dose, <span class="at">data =</span> beetles)</span>
-<span id="cb30-7"><a aria-label="7"></a>b_cholesky <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
-<span id="cb30-8"><a aria-label="8"></a><span class="cf">for</span> (step <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) {</span>
-<span id="cb30-9"><a aria-label="9"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fu">drop</span>(x <span class="sc">%*%</span> b_cholesky))</span>
-<span id="cb30-10"><a aria-label="10"></a>  score <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(x, beetles<span class="sc">$</span>died <span class="sc">-</span> beetles<span class="sc">$</span>n <span class="sc">*</span> p)</span>
-<span id="cb30-11"><a aria-label="11"></a>  information <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(x, x <span class="sc">*</span> beetles<span class="sc">$</span>n <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p))</span>
-<span id="cb30-12"><a aria-label="12"></a>  newton_step <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">chol2inv</span>(<span class="fu">chol</span>(information)) <span class="sc">%*%</span> score)</span>
-<span id="cb30-13"><a aria-label="13"></a>  b_cholesky <span class="ot">&lt;-</span> b_cholesky <span class="sc">+</span> newton_step</span>
-<span id="cb30-14"><a aria-label="14"></a>}</span>
-<span id="cb30-15"><a aria-label="15"></a></span>
-<span id="cb30-16"><a aria-label="16"></a><span class="co"># Computation: a general-purpose optimizer</span></span>
-<span id="cb30-17"><a aria-label="17"></a>neg_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(b) {</span>
-<span id="cb30-18"><a aria-label="18"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(b[<span class="dv">1</span>] <span class="sc">+</span> b[<span class="dv">2</span>] <span class="sc">*</span> beetles<span class="sc">$</span>dose)</span>
-<span id="cb30-19"><a aria-label="19"></a>  <span class="sc">-</span><span class="fu">sum</span>(<span class="fu">dbinom</span>(beetles<span class="sc">$</span>died, beetles<span class="sc">$</span>n, p, <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb30-20"><a aria-label="20"></a>}</span>
-<span id="cb30-21"><a aria-label="21"></a>fit_optim <span class="ot">&lt;-</span> <span class="fu">optim</span>(</span>
-<span id="cb30-22"><a aria-label="22"></a>  <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), neg_loglik,</span>
-<span id="cb30-23"><a aria-label="23"></a>  <span class="at">method =</span> <span class="st">"BFGS"</span>, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">maxit =</span> <span class="dv">1000</span>, <span class="at">reltol =</span> <span class="fl">1e-14</span>)</span>
-<span id="cb30-24"><a aria-label="24"></a>)</span>
-<span id="cb30-25"><a aria-label="25"></a></span>
-<span id="cb30-26"><a aria-label="26"></a><span class="co"># Estimation framework: least squares on the observed proportions</span></span>
-<span id="cb30-27"><a aria-label="27"></a>fit_ls <span class="ot">&lt;-</span> <span class="fu">nls</span>(</span>
-<span id="cb30-28"><a aria-label="28"></a>  pct <span class="sc">~</span> <span class="fu">plogis</span>(b0 <span class="sc">+</span> b1 <span class="sc">*</span> dose),</span>
-<span id="cb30-29"><a aria-label="29"></a>  <span class="at">data =</span> beetles, <span class="at">start =</span> <span class="fu">list</span>(<span class="at">b0 =</span> <span class="sc">-</span><span class="dv">60</span>, <span class="at">b1 =</span> <span class="dv">34</span>)</span>
-<span id="cb30-30"><a aria-label="30"></a>)</span>
-<span id="cb30-31"><a aria-label="31"></a></span>
-<span id="cb30-32"><a aria-label="32"></a><span class="co"># Probability model: complementary log-log link</span></span>
-<span id="cb30-33"><a aria-label="33"></a>cloglog_family <span class="ot">&lt;-</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"cloglog"</span>)</span>
-<span id="cb30-34"><a aria-label="34"></a>fit_cloglog <span class="ot">&lt;-</span> <span class="fu">update</span>(beetles_glm_grouped, <span class="at">family =</span> cloglog_family)</span>
-<span id="cb30-35"><a aria-label="35"></a></span>
-<span id="cb30-36"><a aria-label="36"></a><span class="co"># Stop if any of the fits did not converge</span></span>
-<span id="cb30-37"><a aria-label="37"></a><span class="fu">stopifnot</span>(</span>
-<span id="cb30-38"><a aria-label="38"></a>  beetles_glm_grouped<span class="sc">$</span>converged,</span>
-<span id="cb30-39"><a aria-label="39"></a>  <span class="fu">max</span>(<span class="fu">abs</span>(newton_step)) <span class="sc">&lt;</span> <span class="fl">1e-8</span>,</span>
-<span id="cb30-40"><a aria-label="40"></a>  fit_optim<span class="sc">$</span>convergence <span class="sc">==</span> <span class="dv">0</span>,</span>
-<span id="cb30-41"><a aria-label="41"></a>  fit_ls<span class="sc">$</span>convInfo<span class="sc">$</span>isConv,</span>
-<span id="cb30-42"><a aria-label="42"></a>  fit_cloglog<span class="sc">$</span>converged</span>
-<span id="cb30-43"><a aria-label="43"></a>)</span>
-<span id="cb30-44"><a aria-label="44"></a></span>
-<span id="cb30-45"><a aria-label="45"></a>b_original <span class="ot">&lt;-</span> <span class="fu">coef</span>(beetles_glm_grouped)</span>
-<span id="cb30-46"><a aria-label="46"></a>half_dose <span class="ot">&lt;-</span> <span class="fu">lethal_dose</span>(b_original)</span>
-<span id="cb30-47"><a aria-label="47"></a>lethal_dose_90pct <span class="ot">&lt;-</span> <span class="fu">lethal_dose</span>(b_original, <span class="at">p =</span> <span class="fl">0.9</span>)</span>
-<span id="cb30-48"><a aria-label="48"></a>half_dose_cholesky <span class="ot">&lt;-</span> <span class="fu">lethal_dose</span>(b_cholesky)</span>
-<span id="cb30-49"><a aria-label="49"></a>half_doses <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb30-50"><a aria-label="50"></a>  <span class="at">original =</span> half_dose,</span>
-<span id="cb30-51"><a aria-label="51"></a>  <span class="at">cholesky =</span> half_dose_cholesky,</span>
-<span id="cb30-52"><a aria-label="52"></a>  <span class="at">optim =</span> <span class="fu">lethal_dose</span>(fit_optim<span class="sc">$</span>par),</span>
-<span id="cb30-53"><a aria-label="53"></a>  <span class="at">ls =</span> <span class="fu">lethal_dose</span>(<span class="fu">coef</span>(fit_ls)),</span>
-<span id="cb30-54"><a aria-label="54"></a>  <span class="at">cloglog =</span> <span class="fu">lethal_dose</span>(<span class="fu">coef</span>(fit_cloglog), <span class="at">link =</span> <span class="st">"cloglog"</span>),</span>
-<span id="cb30-55"><a aria-label="55"></a>  <span class="at">dose_90 =</span> lethal_dose_90pct</span>
-<span id="cb30-56"><a aria-label="56"></a>)</span>
-<span id="cb30-57"><a aria-label="57"></a>half_doses <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, half_doses) <span class="sc">|&gt;</span> <span class="fu">setNames</span>(<span class="fu">names</span>(half_doses))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>lethal_dose <span class="ot">&lt;-</span> <span class="cf">function</span>(b, <span class="at">link =</span> <span class="st">"logit"</span>, <span class="at">p =</span> <span class="fl">0.5</span>) {</span>
+<span id="cb31-2"><a aria-label="2"></a>  <span class="dv">10</span><span class="sc">^</span>((<span class="fu">make.link</span>(link)<span class="sc">$</span><span class="fu">linkfun</span>(p) <span class="sc">-</span> b[[<span class="dv">1</span>]]) <span class="sc">/</span> b[[<span class="dv">2</span>]])</span>
+<span id="cb31-3"><a aria-label="3"></a>}</span>
+<span id="cb31-4"><a aria-label="4"></a></span>
+<span id="cb31-5"><a aria-label="5"></a><span class="co"># Numerical implementation: Newton-Raphson steps with a Cholesky factorization</span></span>
+<span id="cb31-6"><a aria-label="6"></a>x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span>dose, <span class="at">data =</span> beetles)</span>
+<span id="cb31-7"><a aria-label="7"></a>b_cholesky <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb31-8"><a aria-label="8"></a><span class="cf">for</span> (step <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) {</span>
+<span id="cb31-9"><a aria-label="9"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="fu">drop</span>(x <span class="sc">%*%</span> b_cholesky))</span>
+<span id="cb31-10"><a aria-label="10"></a>  score <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(x, beetles<span class="sc">$</span>died <span class="sc">-</span> beetles<span class="sc">$</span>n <span class="sc">*</span> p)</span>
+<span id="cb31-11"><a aria-label="11"></a>  information <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(x, x <span class="sc">*</span> beetles<span class="sc">$</span>n <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p))</span>
+<span id="cb31-12"><a aria-label="12"></a>  newton_step <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">chol2inv</span>(<span class="fu">chol</span>(information)) <span class="sc">%*%</span> score)</span>
+<span id="cb31-13"><a aria-label="13"></a>  b_cholesky <span class="ot">&lt;-</span> b_cholesky <span class="sc">+</span> newton_step</span>
+<span id="cb31-14"><a aria-label="14"></a>}</span>
+<span id="cb31-15"><a aria-label="15"></a></span>
+<span id="cb31-16"><a aria-label="16"></a><span class="co"># Computation: a general-purpose optimizer</span></span>
+<span id="cb31-17"><a aria-label="17"></a>neg_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(b) {</span>
+<span id="cb31-18"><a aria-label="18"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(b[<span class="dv">1</span>] <span class="sc">+</span> b[<span class="dv">2</span>] <span class="sc">*</span> beetles<span class="sc">$</span>dose)</span>
+<span id="cb31-19"><a aria-label="19"></a>  <span class="sc">-</span><span class="fu">sum</span>(<span class="fu">dbinom</span>(beetles<span class="sc">$</span>died, beetles<span class="sc">$</span>n, p, <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb31-20"><a aria-label="20"></a>}</span>
+<span id="cb31-21"><a aria-label="21"></a>fit_optim <span class="ot">&lt;-</span> <span class="fu">optim</span>(</span>
+<span id="cb31-22"><a aria-label="22"></a>  <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), neg_loglik,</span>
+<span id="cb31-23"><a aria-label="23"></a>  <span class="at">method =</span> <span class="st">"BFGS"</span>, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">maxit =</span> <span class="dv">1000</span>, <span class="at">reltol =</span> <span class="fl">1e-14</span>)</span>
+<span id="cb31-24"><a aria-label="24"></a>)</span>
+<span id="cb31-25"><a aria-label="25"></a></span>
+<span id="cb31-26"><a aria-label="26"></a><span class="co"># Estimation framework: least squares on the observed proportions</span></span>
+<span id="cb31-27"><a aria-label="27"></a>fit_ls <span class="ot">&lt;-</span> <span class="fu">nls</span>(</span>
+<span id="cb31-28"><a aria-label="28"></a>  pct <span class="sc">~</span> <span class="fu">plogis</span>(b0 <span class="sc">+</span> b1 <span class="sc">*</span> dose),</span>
+<span id="cb31-29"><a aria-label="29"></a>  <span class="at">data =</span> beetles, <span class="at">start =</span> <span class="fu">list</span>(<span class="at">b0 =</span> <span class="sc">-</span><span class="dv">60</span>, <span class="at">b1 =</span> <span class="dv">34</span>)</span>
+<span id="cb31-30"><a aria-label="30"></a>)</span>
+<span id="cb31-31"><a aria-label="31"></a></span>
+<span id="cb31-32"><a aria-label="32"></a><span class="co"># Probability model: complementary log-log link</span></span>
+<span id="cb31-33"><a aria-label="33"></a>cloglog_family <span class="ot">&lt;-</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"cloglog"</span>)</span>
+<span id="cb31-34"><a aria-label="34"></a>fit_cloglog <span class="ot">&lt;-</span> <span class="fu">update</span>(beetles_glm_grouped, <span class="at">family =</span> cloglog_family)</span>
+<span id="cb31-35"><a aria-label="35"></a></span>
+<span id="cb31-36"><a aria-label="36"></a><span class="co"># Stop if any of the fits did not converge</span></span>
+<span id="cb31-37"><a aria-label="37"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb31-38"><a aria-label="38"></a>  beetles_glm_grouped<span class="sc">$</span>converged,</span>
+<span id="cb31-39"><a aria-label="39"></a>  <span class="fu">max</span>(<span class="fu">abs</span>(newton_step)) <span class="sc">&lt;</span> <span class="fl">1e-8</span>,</span>
+<span id="cb31-40"><a aria-label="40"></a>  fit_optim<span class="sc">$</span>convergence <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb31-41"><a aria-label="41"></a>  fit_ls<span class="sc">$</span>convInfo<span class="sc">$</span>isConv,</span>
+<span id="cb31-42"><a aria-label="42"></a>  fit_cloglog<span class="sc">$</span>converged</span>
+<span id="cb31-43"><a aria-label="43"></a>)</span>
+<span id="cb31-44"><a aria-label="44"></a></span>
+<span id="cb31-45"><a aria-label="45"></a>b_original <span class="ot">&lt;-</span> <span class="fu">coef</span>(beetles_glm_grouped)</span>
+<span id="cb31-46"><a aria-label="46"></a>half_dose <span class="ot">&lt;-</span> <span class="fu">lethal_dose</span>(b_original)</span>
+<span id="cb31-47"><a aria-label="47"></a>lethal_dose_90pct <span class="ot">&lt;-</span> <span class="fu">lethal_dose</span>(b_original, <span class="at">p =</span> <span class="fl">0.9</span>)</span>
+<span id="cb31-48"><a aria-label="48"></a>half_dose_cholesky <span class="ot">&lt;-</span> <span class="fu">lethal_dose</span>(b_cholesky)</span>
+<span id="cb31-49"><a aria-label="49"></a>half_doses <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb31-50"><a aria-label="50"></a>  <span class="at">original =</span> half_dose,</span>
+<span id="cb31-51"><a aria-label="51"></a>  <span class="at">cholesky =</span> half_dose_cholesky,</span>
+<span id="cb31-52"><a aria-label="52"></a>  <span class="at">optim =</span> <span class="fu">lethal_dose</span>(fit_optim<span class="sc">$</span>par),</span>
+<span id="cb31-53"><a aria-label="53"></a>  <span class="at">ls =</span> <span class="fu">lethal_dose</span>(<span class="fu">coef</span>(fit_ls)),</span>
+<span id="cb31-54"><a aria-label="54"></a>  <span class="at">cloglog =</span> <span class="fu">lethal_dose</span>(<span class="fu">coef</span>(fit_cloglog), <span class="at">link =</span> <span class="st">"cloglog"</span>),</span>
+<span id="cb31-55"><a aria-label="55"></a>  <span class="at">dose_90 =</span> lethal_dose_90pct</span>
+<span id="cb31-56"><a aria-label="56"></a>)</span>
+<span id="cb31-57"><a aria-label="57"></a>half_doses <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, half_doses) <span class="sc">|&gt;</span> <span class="fu">setNames</span>(<span class="fu">names</span>(half_doses))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="tbl-change-analysis-part" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[30,45,25]">
@@ -2691,37 +2730,37 @@ Table&nbsp;9: Link functions available in R’s <code><a href="https://rdrr.io/r
 <p>For the last outcome, the canonical inverse link of the gamma family would also be allowed, but the log link keeps the fitted means positive for every value of the linear predictor and makes <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> a ratio of means, just as in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;23</a>.</p>
 </div>
 </section><section class="slide level2"><div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="co"># the inverse link: from the linear predictor eta to the mean mu</span></span>
-<span id="cb31-2"><a aria-label="2"></a>link_curve <span class="ot">&lt;-</span> <span class="cf">function</span>(link, panel, label_at, <span class="at">from =</span> <span class="sc">-</span><span class="dv">4</span>) {</span>
-<span id="cb31-3"><a aria-label="3"></a>  eta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">seq</span>(from, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.01</span>), label_at)</span>
-<span id="cb31-4"><a aria-label="4"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb31-5"><a aria-label="5"></a>    <span class="at">link =</span> link,</span>
-<span id="cb31-6"><a aria-label="6"></a>    <span class="at">panel =</span> panel,</span>
-<span id="cb31-7"><a aria-label="7"></a>    <span class="at">eta =</span> eta,</span>
-<span id="cb31-8"><a aria-label="8"></a>    <span class="at">mu =</span> <span class="fu">make.link</span>(link)<span class="sc">$</span><span class="fu">linkinv</span>(eta),</span>
-<span id="cb31-9"><a aria-label="9"></a>    <span class="at">label =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="cn">NA</span>, <span class="fu">length</span>(eta) <span class="sc">-</span> <span class="dv">1</span>), link)</span>
-<span id="cb31-10"><a aria-label="10"></a>  )</span>
-<span id="cb31-11"><a aria-label="11"></a>}</span>
-<span id="cb31-12"><a aria-label="12"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Any mean"</span>, <span class="st">"Means between 0 and 1"</span>, <span class="st">"Positive means"</span>)</span>
-<span id="cb31-13"><a aria-label="13"></a>glm_links <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
-<span id="cb31-14"><a aria-label="14"></a>  <span class="fu">link_curve</span>(<span class="st">"identity"</span>, panels[<span class="dv">1</span>], <span class="at">label_at =</span> <span class="fl">1.5</span>),</span>
-<span id="cb31-15"><a aria-label="15"></a>  <span class="fu">link_curve</span>(<span class="st">"logit"</span>, panels[<span class="dv">2</span>], <span class="at">label_at =</span> <span class="sc">-</span><span class="dv">2</span>),</span>
-<span id="cb31-16"><a aria-label="16"></a>  <span class="fu">link_curve</span>(<span class="st">"probit"</span>, panels[<span class="dv">2</span>], <span class="at">label_at =</span> <span class="fl">1.2</span>),</span>
-<span id="cb31-17"><a aria-label="17"></a>  <span class="fu">link_curve</span>(<span class="st">"cloglog"</span>, panels[<span class="dv">2</span>], <span class="at">label_at =</span> <span class="sc">-</span><span class="fl">0.5</span>),</span>
-<span id="cb31-18"><a aria-label="18"></a>  <span class="fu">link_curve</span>(<span class="st">"log"</span>, panels[<span class="dv">3</span>], <span class="at">label_at =</span> <span class="sc">-</span><span class="fl">0.5</span>),</span>
-<span id="cb31-19"><a aria-label="19"></a>  <span class="fu">link_curve</span>(<span class="st">"inverse"</span>, panels[<span class="dv">3</span>], <span class="at">label_at =</span> <span class="fl">0.4</span>, <span class="at">from =</span> <span class="fl">0.01</span>),</span>
-<span id="cb31-20"><a aria-label="20"></a>  <span class="fu">link_curve</span>(<span class="st">"1/mu^2"</span>, panels[<span class="dv">3</span>], <span class="at">label_at =</span> <span class="fl">3.2</span>, <span class="at">from =</span> <span class="fl">0.01</span>),</span>
-<span id="cb31-21"><a aria-label="21"></a>  <span class="fu">link_curve</span>(<span class="st">"sqrt"</span>, panels[<span class="dv">3</span>], <span class="at">label_at =</span> <span class="fl">1.9</span>, <span class="at">from =</span> <span class="fl">0.01</span>)</span>
-<span id="cb31-22"><a aria-label="22"></a>)</span>
-<span id="cb31-23"><a aria-label="23"></a>glm_links<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(glm_links<span class="sc">$</span>panel, <span class="at">levels =</span> panels)</span>
-<span id="cb31-24"><a aria-label="24"></a>cloglog_at_zero <span class="ot">&lt;-</span> <span class="fu">make.link</span>(<span class="st">"cloglog"</span>)<span class="sc">$</span><span class="fu">linkinv</span>(<span class="dv">0</span>)</span>
-<span id="cb31-25"><a aria-label="25"></a><span class="fu">stopifnot</span>(</span>
-<span id="cb31-26"><a aria-label="26"></a>  <span class="fu">make.link</span>(<span class="st">"logit"</span>)<span class="sc">$</span><span class="fu">linkinv</span>(<span class="dv">0</span>) <span class="sc">==</span> <span class="fl">0.5</span>,</span>
-<span id="cb31-27"><a aria-label="27"></a>  <span class="fu">make.link</span>(<span class="st">"probit"</span>)<span class="sc">$</span><span class="fu">linkinv</span>(<span class="dv">0</span>) <span class="sc">==</span> <span class="fl">0.5</span></span>
-<span id="cb31-28"><a aria-label="28"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="co"># the inverse link: from the linear predictor eta to the mean mu</span></span>
+<span id="cb32-2"><a aria-label="2"></a>link_curve <span class="ot">&lt;-</span> <span class="cf">function</span>(link, panel, label_at, <span class="at">from =</span> <span class="sc">-</span><span class="dv">4</span>) {</span>
+<span id="cb32-3"><a aria-label="3"></a>  eta <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">seq</span>(from, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.01</span>), label_at)</span>
+<span id="cb32-4"><a aria-label="4"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb32-5"><a aria-label="5"></a>    <span class="at">link =</span> link,</span>
+<span id="cb32-6"><a aria-label="6"></a>    <span class="at">panel =</span> panel,</span>
+<span id="cb32-7"><a aria-label="7"></a>    <span class="at">eta =</span> eta,</span>
+<span id="cb32-8"><a aria-label="8"></a>    <span class="at">mu =</span> <span class="fu">make.link</span>(link)<span class="sc">$</span><span class="fu">linkinv</span>(eta),</span>
+<span id="cb32-9"><a aria-label="9"></a>    <span class="at">label =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="cn">NA</span>, <span class="fu">length</span>(eta) <span class="sc">-</span> <span class="dv">1</span>), link)</span>
+<span id="cb32-10"><a aria-label="10"></a>  )</span>
+<span id="cb32-11"><a aria-label="11"></a>}</span>
+<span id="cb32-12"><a aria-label="12"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Any mean"</span>, <span class="st">"Means between 0 and 1"</span>, <span class="st">"Positive means"</span>)</span>
+<span id="cb32-13"><a aria-label="13"></a>glm_links <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb32-14"><a aria-label="14"></a>  <span class="fu">link_curve</span>(<span class="st">"identity"</span>, panels[<span class="dv">1</span>], <span class="at">label_at =</span> <span class="fl">1.5</span>),</span>
+<span id="cb32-15"><a aria-label="15"></a>  <span class="fu">link_curve</span>(<span class="st">"logit"</span>, panels[<span class="dv">2</span>], <span class="at">label_at =</span> <span class="sc">-</span><span class="dv">2</span>),</span>
+<span id="cb32-16"><a aria-label="16"></a>  <span class="fu">link_curve</span>(<span class="st">"probit"</span>, panels[<span class="dv">2</span>], <span class="at">label_at =</span> <span class="fl">1.2</span>),</span>
+<span id="cb32-17"><a aria-label="17"></a>  <span class="fu">link_curve</span>(<span class="st">"cloglog"</span>, panels[<span class="dv">2</span>], <span class="at">label_at =</span> <span class="sc">-</span><span class="fl">0.5</span>),</span>
+<span id="cb32-18"><a aria-label="18"></a>  <span class="fu">link_curve</span>(<span class="st">"log"</span>, panels[<span class="dv">3</span>], <span class="at">label_at =</span> <span class="sc">-</span><span class="fl">0.5</span>),</span>
+<span id="cb32-19"><a aria-label="19"></a>  <span class="fu">link_curve</span>(<span class="st">"inverse"</span>, panels[<span class="dv">3</span>], <span class="at">label_at =</span> <span class="fl">0.4</span>, <span class="at">from =</span> <span class="fl">0.01</span>),</span>
+<span id="cb32-20"><a aria-label="20"></a>  <span class="fu">link_curve</span>(<span class="st">"1/mu^2"</span>, panels[<span class="dv">3</span>], <span class="at">label_at =</span> <span class="fl">3.2</span>, <span class="at">from =</span> <span class="fl">0.01</span>),</span>
+<span id="cb32-21"><a aria-label="21"></a>  <span class="fu">link_curve</span>(<span class="st">"sqrt"</span>, panels[<span class="dv">3</span>], <span class="at">label_at =</span> <span class="fl">1.9</span>, <span class="at">from =</span> <span class="fl">0.01</span>)</span>
+<span id="cb32-22"><a aria-label="22"></a>)</span>
+<span id="cb32-23"><a aria-label="23"></a>glm_links<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(glm_links<span class="sc">$</span>panel, <span class="at">levels =</span> panels)</span>
+<span id="cb32-24"><a aria-label="24"></a>cloglog_at_zero <span class="ot">&lt;-</span> <span class="fu">make.link</span>(<span class="st">"cloglog"</span>)<span class="sc">$</span><span class="fu">linkinv</span>(<span class="dv">0</span>)</span>
+<span id="cb32-25"><a aria-label="25"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb32-26"><a aria-label="26"></a>  <span class="fu">make.link</span>(<span class="st">"logit"</span>)<span class="sc">$</span><span class="fu">linkinv</span>(<span class="dv">0</span>) <span class="sc">==</span> <span class="fl">0.5</span>,</span>
+<span id="cb32-27"><a aria-label="27"></a>  <span class="fu">make.link</span>(<span class="st">"probit"</span>)<span class="sc">$</span><span class="fu">linkinv</span>(<span class="dv">0</span>) <span class="sc">==</span> <span class="fl">0.5</span></span>
+<span id="cb32-28"><a aria-label="28"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#/fig-glm-links" class="quarto-xref">Figure&nbsp;19</a> draws the <a href="#/def-inverse-link">inverse link</a> for each <a href="#/def-link-function">link</a> in <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;9</a>. The curves turn a <a href="#/def-linear-predictor">linear predictor</a> into a <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>:</p>
+<p><a href="#/fig-glm-links" class="quarto-xref">Figure&nbsp;20</a> draws the <a href="#/def-inverse-link">inverse link</a> for each <a href="#/def-link-function">link</a> in <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;9</a>. The curves turn a <a href="#/def-linear-predictor">linear predictor</a> into a <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>:</p>
 <ul>
 <li>
 <em>Any mean.</em> The <code>identity</code> link leaves the linear predictor unchanged, so the mean can be negative.</li>
@@ -2730,27 +2769,27 @@ Table&nbsp;9: Link functions available in R’s <code><a href="https://rdrr.io/r
 <li>
 <em>A positive mean.</em> The <code>log</code> link allows every value of <span class="math inline">\(\eta\)</span>, including negative ones. The other three curves are drawn only for <span class="math inline">\(\eta &gt; 0\)</span>, as <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;9</a> requires. The <code>inverse</code> and <code>1/mu^2</code> curves fall as <span class="math inline">\(\eta\)</span> increases, so a larger linear predictor gives a smaller mean.</li>
 </ul>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>glm_links <span class="sc">|&gt;</span></span>
-<span id="cb32-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(panel <span class="sc">!=</span> panels[<span class="dv">3</span>] <span class="sc">|</span> mu <span class="sc">&lt;=</span> <span class="dv">4</span>) <span class="sc">|&gt;</span></span>
-<span id="cb32-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb32-4"><a aria-label="4"></a>  <span class="fu">aes</span>(<span class="at">x =</span> eta, <span class="at">y =</span> mu, <span class="at">colour =</span> link) <span class="sc">+</span></span>
-<span id="cb32-5"><a aria-label="5"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb32-6"><a aria-label="6"></a>  <span class="fu">geom_label</span>(<span class="fu">aes</span>(<span class="at">label =</span> label), <span class="at">na.rm =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb32-7"><a aria-label="7"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb32-8"><a aria-label="8"></a>  <span class="fu">labs</span>(</span>
-<span id="cb32-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Linear predictor, "</span> <span class="sc">*</span> eta),</span>
-<span id="cb32-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Mean, "</span> <span class="sc">*</span> mu)</span>
-<span id="cb32-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb32-12"><a aria-label="12"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb32-13"><a aria-label="13"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>glm_links <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(panel <span class="sc">!=</span> panels[<span class="dv">3</span>] <span class="sc">|</span> mu <span class="sc">&lt;=</span> <span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb33-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb33-4"><a aria-label="4"></a>  <span class="fu">aes</span>(<span class="at">x =</span> eta, <span class="at">y =</span> mu, <span class="at">colour =</span> link) <span class="sc">+</span></span>
+<span id="cb33-5"><a aria-label="5"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb33-6"><a aria-label="6"></a>  <span class="fu">geom_label</span>(<span class="fu">aes</span>(<span class="at">label =</span> label), <span class="at">na.rm =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb33-7"><a aria-label="7"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb33-8"><a aria-label="8"></a>  <span class="fu">labs</span>(</span>
+<span id="cb33-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Linear predictor, "</span> <span class="sc">*</span> eta),</span>
+<span id="cb33-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Mean, "</span> <span class="sc">*</span> mu)</span>
+<span id="cb33-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb33-12"><a aria-label="12"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb33-13"><a aria-label="13"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-glm-links" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-glm-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19: The <a href="#/def-inverse-link">inverse links</a> available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>, grouped by the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> that they allow.
+Figure&nbsp;20: The <a href="#/def-inverse-link">inverse links</a> available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>, grouped by the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> that they allow.
 </figcaption><div aria-describedby="fig-glm-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/glm-links-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Figure&nbsp;19: The inverse links available in R’s glm(), grouped by the means that they allow."><img data-src="Intro-to-GLMs_files/figure-revealjs/glm-links-1.png" alt="Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0." width="768"></a></p>
+<figure><p><a href="Intro-to-GLMs_files/figure-revealjs/glm-links-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;20: The inverse links available in R’s glm(), grouped by the means that they allow."><img data-src="Intro-to-GLMs_files/figure-revealjs/glm-links-1.png" alt="Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0." width="768"></a></p>
 </figure>
 </div>
 </div>
