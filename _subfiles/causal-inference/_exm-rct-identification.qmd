@@ -82,7 +82,7 @@ severity_mix |>
   ggplot2::theme_bw()
 ```
 
-Severity mix of the [treatment group](#def-cases-prospective) and the [control group](#def-cases-prospective),
+Severity mix of the [treatment group](#def-treatment-group) and the [control group](#def-control-group),
 in the [population](@sds:def-population) of @exm-exchangeability-strata and after randomization.
 Randomization gives both groups the same mix.
 
