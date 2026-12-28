@@ -138,9 +138,7 @@ used only by this proof, so we develop them here rather than in the
 [Intro to Survival Analysis](intro-to-survival-analysis.qmd) chapter.
 One piece carries over from the
 [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
-the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$
-(introduced there ahead of the [Kaplan-Meier](#def-KM-estimator) section, since the
-Kaplan-Meier derivation also relies on it).
+the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$.
 From it we build its [first-order approximation](#def-first-order-interval-fail-prob),
 the [censored-data likelihood](#lem-censored-lik),
 the [exact discretized survival factor](#lem-surv-discretized),
@@ -156,6 +154,14 @@ and the [likelihood regrouped by interval](#lem-lik-by-interval):
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_lem-first-order-interval-fail-approx.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-first-order-interval-fail-approx.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-surv-discretized.qmd >}}
 
 {{< slidebreak >}}
@@ -168,6 +174,10 @@ and the [likelihood regrouped by interval](#lem-lik-by-interval):
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_exm-interval-lik-factor.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-lik-by-interval.qmd >}}
 
 {{< slidebreak >}}
@@ -177,7 +187,7 @@ Under the proportional-hazards model, the first-order interval failure probabili
 splits into a shared baseline factor and a subject-specific [hazard ratio](#def-hr-vs-baseline):
 :::
 
-{{< include _subfiles/proportional-hazards-models/_def-ph-first-order-interval-fail-prob.qmd >}}
+{{< include _subfiles/proportional-hazards-models/_cor-ph-first-order-interval-fail-prob.qmd >}}
 
 {{< slidebreak >}}
 
@@ -191,6 +201,10 @@ and finally the assembly that cancels the baseline hazard.
 :::
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-single-subj-fail.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-single-subj-fail.qmd >}}
 
 {{< include _subfiles/proportional-hazards-models/_def-ph-risk-set-score.qmd >}}
 

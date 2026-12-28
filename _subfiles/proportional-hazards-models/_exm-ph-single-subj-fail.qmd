@@ -1,0 +1,21 @@
+:::{#exm-ph-single-subj-fail}
+#### Failure probabilities in a three-subject risk set
+
+This example introduces a running scenario reused later in this section:
+the risk set $R(t_i) = \set{1, 2, 3}$ at $t_i = 4$ yr,
+with hazard ratios $\red{\hazfactor(\vx_1)} = 1$, $\red{\hazfactor(\vx_2)} = 2$, $\red{\hazfactor(\vx_3)} = 3$,
+baseline $\blue{\haz_0(4)} = 0.1$/yr, and grid width $\Delta t = 0.5$ yr,
+so the shared factor is $\blue{\haz_0(4)\,\Delta t} = 0.05$.
+Subject $2$ is the one who fails at $t_i$.
+By @eq-ph-single-subj,
+
+$$
+q^*_1(4) = 0.05,
+\qquad
+q^*_2(4) = 0.10,
+\qquad
+q^*_3(4) = 0.15 ,
+$$
+
+each the shared $0.05$ scaled by that subject's hazard ratio $\red{\hazfactor(\vx_j)}$.
+:::

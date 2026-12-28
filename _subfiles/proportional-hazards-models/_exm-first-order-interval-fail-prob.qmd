@@ -1,32 +1,25 @@
 :::{#exm-first-order-interval-fail-prob}
-#### First-order approximation versus the exact value
+#### First-order interval failure probability for a constant hazard
 
-Continue the setup of the
-[interval failure probability example](#exm-interval-fail-prob):
-subject $j$ has constant hazard $\haz(t) = 0.1$ per year,
-on the half-year interval $[4.0,\, 4.5)$ with $\Delta t = 0.5$ years.
-The first-order approximation replaces the exact value with the hazard times the interval width:
+<!-- no-figure: the example multiplies two numbers, so there is no curve or data to plot -->
+
+As in the [example of an exact interval failure probability](#exm-interval-fail-prob),
+suppose that subject $j$ has a constant [hazard](#def-hazard) of 0.1 per year,
+and consider the half-year [interval](@mcs:def-interval) $[4.0,\, 4.5)$.
+The [first-order interval failure probability](#def-first-order-interval-fail-prob) at year 4 is:
 
 $$
 \ba
 q^*_j(4.0)
-&= \haz(4.0)\,\Delta t
+&= \condhaz{4.0}{\vx_j}\,\Delta t
 && \text{(definition of } q^*_j \text{)}
 \\
-&= 0.1 \times 0.5
-&& \text{(substitute } \haz = 0.1,\ \Delta t = 0.5\text{)}
+&= 0.1 \cd 0.5
+&& \text{(substitute the hazard and the width)}
 \\
-&= 0.05 .
-&& \text{(arithmetic)}
+&= 0.05
+&& \text{(multiply)}
 \ea
-$$
+$$ {#eq-exm-first-order-interval-fail-prob}
 
-The first-order approximation $q^*_j(4.0) = 0.05$ overstates the exact value $q_j(4.0) \approx 0.0488$
-by about $0.0012$, a relative error of roughly $2.5\%$.
-The discrepancy is exactly the leading term dropped by the [linearization](@mds:def-linear-approximation)
-$1 - \expf{-x} = x - \frac{x^2}{2} + \cdots$:
-here $x = \haz(4.0)\,\Delta t = 0.05$,
-so the dropped term is $\frac{x^2}{2} = \frac{0.05^2}{2} \approx 0.00125$,
-which shrinks to zero as $\Delta t \to 0$.
-This vanishing discrepancy is why proofs based on this discretization become exact in the continuous-time limit.
 :::

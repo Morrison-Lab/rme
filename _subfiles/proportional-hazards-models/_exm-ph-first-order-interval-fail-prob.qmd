@@ -1,30 +1,31 @@
 :::{#exm-ph-first-order-interval-fail-prob}
-#### First-order approximation under the PH model
+#### First-order probability under the proportional hazards model
 
-Take a half-year interval $[4.0,\, 4.5)$ with $\Delta t = 0.5$ yr,
-baseline hazard $\blue{\haz_0(4.0) = 0.1}$/yr,
-and a subject with hazard ratio $\red{\hazfactor(\vx_j)} = 2$.
-The proportional-hazards factorization splits the first-order probability
-into the shared baseline factor and the subject's hazard ratio:
+<!-- no-figure: the example multiplies three numbers, so there is no curve or data to plot -->
+
+Consider the half-year [interval](@mcs:def-interval) $[4.0,\, 4.5)$, with $\Delta t = 0.5$ years.
+Suppose that the [baseline hazard](#def-base-hazard) at year 4 is 0.1 per year,
+and that subject $j$ has a [hazard ratio versus baseline](#def-hr-vs-baseline) of 2.
+Then @cor-ph-first-order-interval-fail-prob gives:
 
 $$
 \ba
 q^*_j(4.0)
-&= \blue{\haz_0(4.0)\,\Delta t}\;\red{\hazfactor(\vx_j)}
-&& \text{(definition of } q^*_j \text{)}
+&= \blue{\haz_0(4.0)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+&& \text{(baseline factor times hazard ratio)}
 \\
-&= \blue{(0.1 \times 0.5)}\;\red{2}
-&& \text{(substitute } \haz_0 = 0.1,\ \Delta t = 0.5,\ \hazfactor = 2\text{)}
+&= \blue{\paren{0.1 \cd 0.5}} \cd \red{2}
+&& \text{(substitute the values)}
 \\
-&= \blue{0.05}\;\red{2}
-&& \text{(arithmetic)}
+&= \blue{0.05} \cd \red{2}
+&& \text{(multiply)}
 \\
-&= 0.10 .
-&& \text{(arithmetic)}
+&= 0.10
+&& \text{(multiply)}
 \ea
-$$
+$$ {#eq-exm-ph-first-order-interval-fail-prob}
 
-Equivalently, the subject's total hazard is
-$\haz(4.0 \mid \vx_j) = \blue{\haz_0(4.0)}\,\red{\hazfactor(\vx_j)} = 0.2$/yr,
-so $q^*_j(4.0) = \haz(4.0 \mid \vx_j)\,\Delta t = 0.2 \times 0.5 = 0.10$.
+The definition gives the same answer.
+The subject's own [hazard](#def-cond-hazard) is $\condhaz{4.0}{\vx_j} = 0.1 \cd 2$, or 0.2 per year,
+and 0.2 per year times half a year is 0.10.
 :::

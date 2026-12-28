@@ -3,21 +3,24 @@
 
 <!-- no-figure: the example computes one probability, so there is no curve or data to plot -->
 
-Suppose subject $j$ has constant [hazard](#def-hazard) $\haz(t) = 0.1$ per year,
-and consider the half-year interval $[4.0,\, 4.5)$, so $\Delta t = 0.5$ years.
-By @lem-cond-surv-ratio and the [survival/cumulative-hazard relationship](#cor-surv-int-haz),
-the exact probability that $j$ fails in this interval, given survival to year $4$, is
+Suppose that subject $j$ has a constant [hazard](#def-hazard) of $\haz(t) = 0.1$ per year,
+and that [censoring is non-informative](#def-noninformative-censoring).
+Consider the half-year [interval](@mcs:def-interval) $[4.0,\, 4.5)$, with $\Delta t = 0.5$ years.
+The [interval failure probability](#def-interval-fail-prob) at year 4 is:
 
 $$
 \ba
 q_j(4.0)
-&= \Pr\sb{j \text{ fails in } [4.0,\, 4.5) \mid j \text{ at risk at } 4.0}
+&= \condPr{T_j \in [4.0,\, 4.5)}{j \in \risksetf{4.0}}
 && \text{(definition of } q_j \text{)}
 \\
-&= 1 - \Pr\sb{j \text{ survives past } 4.5 \mid j \text{ at risk at } 4.0}
+&= \condPr{T_j \in [4.0,\, 4.5)}{T_j \ge 4.0}
+&& \text{(non-informative censoring)}
+\\
+&= 1 - \condPr{T_j \ge 4.5}{T_j \ge 4.0}
 && \text{(complement rule)}
 \\
-&= 1 - \frac{\surv(4.5)}{\surv(4.0)}
+&= 1 - \frac{\survf{4.5}}{\survf{4.0}}
 && \text{(conditional survival ratio)}
 \\
 &= 1 - \frac{\expf{-\int_{0}^{4.5} \haz(u)\,du}}
@@ -30,14 +33,17 @@ q_j(4.0)
 &= 1 - \expf{-\int_{4.0}^{4.5} 0.1 \,du}
 && \text{(substitute } \haz(u) = 0.1\text{)}
 \\
-&= 1 - \expf{-0.1 \times 0.5}
-&& \text{(constant integrand over width } \Delta t = 0.5\text{)}
+&= 1 - \expf{-0.1 \cd 0.5}
+&& \text{(integral of a constant)}
 \\
 &= 1 - \expf{-0.05}
-&& \text{(arithmetic)}
+&& \text{(multiply)}
 \\
-&\approx 0.0488 .
-&& \text{(evaluate } e^{-0.05} \approx 0.9512\text{)}
+&\approx 0.0488
+&& \text{(arithmetic)}
 \ea
-$$
+$$ {#eq-exm-interval-fail-prob}
+
+The fourth step uses @lem-cond-surv-ratio,
+and the fifth uses the [relationship between survival and cumulative hazard](#cor-surv-int-haz).
 :::

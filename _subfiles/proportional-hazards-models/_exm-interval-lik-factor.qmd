@@ -1,0 +1,17 @@
+:::{#exm-interval-lik-factor}
+#### Per-interval factor for a three-subject risk set
+
+<!-- no-figure: the example writes out one product of three factors, so there is no curve or data to plot -->
+
+Suppose that the [risk set](#def-risk-set) at time $\tau$ is $\risksetf{\tau} = \set{1, 2, 3}$.
+Subject 2 has the [event](@pds:def-event) during the [interval](@mcs:def-interval) that starts at $\tau$,
+and subjects 1 and 3 do not.
+Then the [per-interval likelihood factor](#def-interval-lik-factor) is:
+
+$$
+\Lik_\tau = \devof{1}{q_1(\tau)} \cd q_2(\tau) \cd \devof{1}{q_3(\tau)}
+$$ {#eq-exm-interval-lik-factor}
+
+Subjects 1 and 3 each contribute the [probability](@pds:def-probability) of having no event,
+and subject 2 contributes the probability of having one.
+:::

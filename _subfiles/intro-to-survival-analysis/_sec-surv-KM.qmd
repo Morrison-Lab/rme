@@ -34,6 +34,14 @@ so for any time $t$ we simply count the fraction of patients whose event time is
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-to-survival-analysis/_def-interval-fail-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-interval-fail-prob.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-to-survival-analysis/_def-number-at-risk.qmd >}}
 
 {{< slidebreak >}}

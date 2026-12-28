@@ -1,0 +1,62 @@
+:::{#exm-first-order-interval-fail-approx}
+#### First-order approximation versus the exact value
+
+At a constant [hazard](#def-hazard) of 0.1 per year and a width of half a year,
+the [exact probability](#exm-interval-fail-prob) is $q_j(4.0) \approx 0.0488$,
+and @exm-first-order-interval-fail-prob gives the approximation $q^*_j(4.0) = 0.05$.
+The approximation is about `r round(0.05 - (1 - exp(-0.05)), 4)` too large,
+which is `r round(100 * (0.05 / (1 - exp(-0.05)) - 1), 1)`% of the exact value.
+
+The [Taylor series](@mds:def-taylor-series) of the [exponential function](@mds:def-exponential-function)
+shows where this [difference](@mds:def-difference) comes from.
+The exact value is $1 - \expf{-q^*_j(4.0)}$, whose expansion begins:
+
+$$
+1 - \expf{-q^*_j(4.0)} = q^*_j(4.0) - \frac{\sqf{q^*_j(4.0)}}{2} + \cdots
+$$ {#eq-first-order-taylor}
+
+The approximation keeps only the first term.
+The next term is the largest one that it drops, and it is `r 0.05^2 / 2` here.
+
+@fig-first-order-interval-fail compares the two probabilities at other widths.
+They get closer as the width shrinks,
+so proofs that use this approximation become exact in the [limit](@mds:def-limit) $\Delta t \to 0$.
+
+::: {#fig-first-order-interval-fail}
+
+```{r}
+#| label: plot-first-order-interval-fail
+#| code-fold: true
+#| fig-alt: |
+#|   Line graph of failure probability against interval width from 0 to 5 years.
+#|   The first-order line is straight and reaches 0.5 at a width of 5 years.
+#|   The exact curve bends below it and reaches about 0.39.
+#|   The two agree closely for widths below one year.
+#| fig-height: 3.5
+yearly_hazard <- 0.1
+widths <- seq(0, 5, by = 0.05)
+exact_probs <- 1 - exp(-yearly_hazard * widths)
+exact <- tibble::tibble(width = widths, prob = exact_probs, type = "Exact")
+first_order <- tibble::tibble(
+  width = widths,
+  prob = yearly_hazard * widths,
+  type = "First-order"
+)
+
+exact |>
+  dplyr::bind_rows(first_order) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = width, y = prob, colour = type, linetype = type) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "Interval width (years)",
+    y = "Failure probability",
+    colour = NULL,
+    linetype = NULL
+  )
+```
+
+[Interval failure probability](#def-interval-fail-prob) and its [first-order approximation](#def-first-order-interval-fail-prob), at a constant [hazard](#def-hazard) of 0.1 per year.
+:::
+
+:::

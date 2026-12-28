@@ -49,26 +49,18 @@ From the [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) cha
 # The Kaplan-Meier Product Limit Estimator {#sec-km}
 
 ::: notes
-Before deriving the estimator, we establish two general probability facts
-its derivation relies on:
-the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$,
-and [a lemma](#lem-cond-surv-ratio) expressing a conditional survival probability as a ratio of
-[survival function](#def-surv-fn) values.
+Before deriving the [estimator](@sds:def-estimator),
+we prove [a lemma](#lem-cond-surv-ratio) that its [derivation](@mcs:def-derivation) relies on.
+The lemma writes the [conditional probability](@pds:def-conditional-prob) of surviving past one time,
+given [survival](#def-surv-fn) past an earlier one,
+as a [ratio](@mds:def-ratio) of [survival function](#def-surv-fn) values.
 :::
-
-{{< include _subfiles/intro-to-survival-analysis/_def-interval-fail-prob.qmd >}}
-
-{{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_lem-cond-surv-ratio.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_exm-cond-surv-ratio.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/intro-to-survival-analysis/_exm-interval-fail-prob.qmd >}}
 
 {{< slidebreak >}}
 
