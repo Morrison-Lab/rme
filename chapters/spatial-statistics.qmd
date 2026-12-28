@@ -213,7 +213,7 @@ a method also known as [Gaussian](@pds:def-normal) process regression or kriging
   It covers point patterns, <!-- check-term-links: allow: a point pattern is a set of locations, not a point estimate -->
   [spatial autocorrelation](#def-spatial-autocorrelation),
   kriging, and spatial regression,
-  mostly with environmental [data](@sds:def-data).
+  mostly with environmental [data](@sds:def-data-set).
 
 # References {.unnumbered}
 

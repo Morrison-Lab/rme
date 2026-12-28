@@ -11,7 +11,7 @@
 * [Poisson](@pds:def-poisson)
 * [Exponential](@pds:def-exponential)
 * [Gamma](@pds:def-gamma)
-* [Negative binomial](@pds:def-neg-binomial)
+* [Negative binomial](@pds:def-nb)
 
 {{< slidebreak >}}
 

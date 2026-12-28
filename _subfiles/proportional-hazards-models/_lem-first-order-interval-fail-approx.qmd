@@ -1,7 +1,7 @@
 :::{#lem-first-order-interval-fail-approx}
 #### The first-order probability approximates the interval failure probability
 
-Suppose that $T_j$ is a [continuous random variable](@pds:def-crv),
+Suppose that $T_j$ is a [continuous random variable](@pds:def-continuous-rv),
 and that [censoring is non-informative](#def-noninformative-censoring).
 For a small [interval](@mcs:def-interval) width $\Delta t$,
 the [first-order interval failure probability](#def-first-order-interval-fail-prob) $q^*_j(\tau)$

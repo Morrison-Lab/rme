@@ -5,7 +5,7 @@ Suppose that a [proportional hazards model](#def-ph-model) holds,
 and that the conditions of @lem-first-order-interval-fail-approx hold for subject $j$.
 For a small [interval](@mcs:def-interval) width $\Delta t$,
 the [interval failure probability](#def-interval-fail-prob) of subject $j$ at time $t_i$
-is approximately the [product](@mds:def-product) of a factor that every subject shares
+is approximately the product of a factor that every subject shares
 and the subject's [hazard ratio versus baseline](#def-hr-vs-baseline):
 
 $$

@@ -7,7 +7,7 @@ Consider the grid [interval](@mcs:def-interval) that starts at time $\tau$,
 and the [risk set](#def-risk-set) $\risksetf{\tau}$.
 Let $q_m(\tau)$ be the [interval failure probability](#def-interval-fail-prob) of subject $m$.
 The **per-interval likelihood factor** at $\tau$
-is a [product](@mds:def-product) with one factor for each member of the risk set.
+is a product with one factor for each member of the risk set.
 The factor of subject $m$ is $q_m(\tau)$
 if the subject has the [event](@pds:def-event) during the interval,
 and $1 - q_m(\tau)$ if not:

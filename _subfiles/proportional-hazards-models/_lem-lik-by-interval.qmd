@@ -7,7 +7,7 @@ and that the width $\Delta t$ is small.
 Let $t_{\max}$ be the longest follow-up time.
 Leave out the factors that depend only on $\Delta t$.
 Then the [likelihood](@sds:def-lik) is approximately <!-- check-prose-symbols: allow: the display equation shows it -->
-the [product](@mds:def-product) of the [per-interval likelihood factors](#def-interval-lik-factor)
+the product of the [per-interval likelihood factors](#def-interval-lik-factor)
 over the grid times up to $t_{\max}$:
 
 $$

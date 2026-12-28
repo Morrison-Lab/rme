@@ -2,10 +2,10 @@
 #### Times between grid times
 
 If a time $t$ falls inside an [interval](@mcs:def-interval),
-the [product](@mds:def-product) in @lem-surv-discretized gives the [survival function](#def-surv-fn) at a nearby grid time.
+the product in @lem-surv-discretized gives the [survival function](#def-surv-fn) at a nearby grid time.
 As the width $\Delta t$ goes to 0,
 that grid time approaches $t$.
 The survival function has no jumps,
-because $T_j$ is a [continuous random variable](@pds:def-crv),
+because $T_j$ is a [continuous random variable](@pds:def-continuous-rv),
 so the product [converges](@mds:def-convergent-sequence) to $\survf{t \given \vx_j}$.
 :::

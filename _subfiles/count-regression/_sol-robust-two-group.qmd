@@ -24,7 +24,7 @@ S_1 & S_1
 \end{bmatrix}}_{2 \times 2}
 $$ {#eq-sol-robust-middle}
 
-The [variance](@pds:def-variance) of $\eb_1$ is the lower-right element of the [product](@mds:def-product).
+The [variance](@pds:def-variance) of $\eb_1$ is the lower-right element of the product.
 It uses the second [row of](@lads:def-matrix-row) $\inv{\matr{A}}$ on both sides:
 
 $$

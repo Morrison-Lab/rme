@@ -1,6 +1,6 @@
 ::: notes
 One [bin](@sds:def-bin) is left out because of @thm-bin-indicator-sum.
-All $K+1$ [bin indicators](#def-bin-indicator) together with an [intercept term](@sds:def-slr-intercept) would be [linearly dependent](@lads:def-linear-dependence).
+All $K+1$ [bin indicators](#def-bin-indicator) together with an [intercept term](@sds:def-slr-intercept) would be [linearly dependent](@lads:def-linearly-independent).
 
 The model has $K$ [coefficients](#def-linear-predictor) for the bins, one for each bin except the reference bin,
 plus the intercept term.

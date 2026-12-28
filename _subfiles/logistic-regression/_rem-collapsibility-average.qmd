@@ -3,7 +3,7 @@
 
 @eq-def-collapsibility takes a [weighted average](@lads:def-weighted-average) of $\param(Z)$ over the [marginal distribution](@pds:def-marginal) of $Z$.
 The [law of the unconscious statistician](@pds:thm-lotus) writes that average out
-for a [discrete](@pds:def-discrete-rv) and for a [continuous](@pds:def-crv) $Z$:
+for a [discrete](@pds:def-discrete-rv) and for a [continuous](@pds:def-continuous-rv) $Z$:
 
 $$
 \E{\param(Z)} =

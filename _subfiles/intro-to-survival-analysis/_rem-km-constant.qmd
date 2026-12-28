@@ -2,7 +2,7 @@
 #### The Kaplan-Meier curve is constant between event times
 
 Between two consecutive event times, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
-the [product](@mds:def-product) in @eq-km-from-product gains no new factor,
+the product in @eq-km-from-product gains no new factor,
 so the [Kaplan-Meier estimate](#def-KM-estimator) stays constant.
 At a time when people are [censored](#def-right-censor) and nobody has the event, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 the factor would be 1.

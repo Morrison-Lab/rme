@@ -21,7 +21,7 @@ $$ {#eq-ph-one-failure}
 
 Exactly one subject fails when some member $k$ of the [risk set](#def-risk-set) fails
 and no other member does.
-The [events](@pds:def-event) for different $k$ are [disjoint](@pds:def-disjoint),
+The [events](@pds:def-event) for different $k$ are [disjoint](@pds:def-mutually-exclusive),
 so their [probabilities](@pds:def-probability) add:
 
 $$

@@ -1,7 +1,7 @@
 :::{#sol-hurdle-loglik}
 By @thm-hurdle-pmf, a zero contributes $1 - \probs_{+\iobs}(\vecf{\g})$ to the [likelihood](@sds:def-lik),
 and a positive [count](@sds:def-count) contributes $\probs_{+\iobs}(\vecf{\g}) \, \Lik_{+\iobs}(\vb)$.
-The [observations](@sds:def-observation) are [independent](@pds:def-indpt), so the likelihood is the [product](@mds:def-product) of these contributions:
+The [observations](@sds:def-observation) are [independent](@pds:def-indpt), so the likelihood is the product of these contributions:
 
 $$
 \ba

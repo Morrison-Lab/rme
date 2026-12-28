@@ -1,13 +1,13 @@
 :::{#lem-surv-discretized}
 #### The survival function at a grid time is a product over the grid intervals
 
-Suppose that $T_j$ is a [continuous random variable](@pds:def-crv),
+Suppose that $T_j$ is a [continuous random variable](@pds:def-continuous-rv),
 and that [censoring is non-informative](#def-noninformative-censoring).
 Divide time into [intervals](@mcs:def-interval) of width $\Delta t$, starting at time 0.
 Let $q_j(\tau)$ be the [interval failure probability](#def-interval-fail-prob) of subject $j$
 for the interval that starts at $\tau$.
 Then the [survival function](#def-surv-fn) at a start time $t$
-is the [product](@mds:def-product) of the [probabilities](@pds:def-probability) of surviving each earlier interval:
+is the product of the [probabilities](@pds:def-probability) of surviving each earlier interval:
 
 $$
 \survf{t \given \vx_j} = \prod_{\set{\tau:\ \tau < t}} \devof{1}{q_j(\tau)}
