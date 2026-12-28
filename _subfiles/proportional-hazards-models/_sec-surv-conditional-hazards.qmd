@@ -1,76 +1,30 @@
-:::{#def-cond-hazard}
-#### conditional hazard
-
-The **conditional hazard** of [outcome](#def-outcome) $T$ at value $t$,
-given [covariate vector](@sds:def-slr-covariate-vector) $\vx$,
-is the [conditional density](@pds:def-cond-pdf) of the [event](@pds:def-event) $T=t$,
-given $T \ge t$ and $\vX = \vx$:
-
-{{< include _subfiles/proportional-hazards-models/_eq-def-cond-haz.qmd >}}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_def-cond-hazard.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-base-hazard}
+{{< include _subfiles/proportional-hazards-models/_def-base-hazard.qmd >}}
 
-#### baseline hazard (base hazard, reference hazard)
-
-:::: notes
-The **baseline hazard**, **base hazard**, or **reference hazard**,
-denoted $\haz_0(t)$ or $\lambda_0(t)$,
-is the [hazard function](#def-hazard)
-for the subpopulation of individuals
-whose covariates are all equal to their [reference levels](@sds:def-reference-level):
-
-::::
-
-{{< include _subfiles/proportional-hazards-models/_eq-def-baseline-haz.qmd >}}
-
-:::
-
-::: notes
-The baseline hazard is *somewhat* analogous to
-the intercept term in [linear regression](#def-lm-general-form),
-but it is **not** a [mean](@pds:def-expectation).
-:::
+{{< include _subfiles/proportional-hazards-models/_notes-base-hazard.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-Similarly:
-:::
+{{< include _subfiles/proportional-hazards-models/_exm-cond-hazard-us-sex.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_def-base-cuhaz.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-Also:
-:::
-
-:::{#def-baseline-surv}
-#### Baseline survival function
-
-The **baseline survival function**
-is the [survival function](#def-surv-fn)
-for an individual whose covariates
-are all equal to their default values.
-
-$$\surv_0(t) \eqdef \surv(t | \vX = \vzero)$$
-:::
+{{< include _subfiles/proportional-hazards-models/_def-baseline-surv.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-Now, let's define ***how*** the hazard function depends on covariates.
-We typically use a log link to model the relationship between
-the hazard function, $\haz(t|\vx)$, and
-the linear component, $\loghaz(t|\vx)$,
-as in Poisson models ([models for count outcomes](count-regression.qmd));
-specifically:
+{{< include _subfiles/proportional-hazards-models/_exm-baseline-surv-us-sex.qmd >}}
 
-:::
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_notes-log-link.qmd >}}
 
 {{< include _subfiles/proportional-hazards-models/_def-loghaz.qmd >}}
 
@@ -78,10 +32,7 @@ specifically:
 
 {{< include _subfiles/proportional-hazards-models/_def_cond-loghaz.qmd >}}
 
-::: notes
-In contrast with Poisson regression,
-here $\loghaz(t|\vx)$ depends on **both** $t$ **and** $\vx$.
-:::
+{{< include _subfiles/proportional-hazards-models/_notes-cond-loghaz.qmd >}}
 
 {{< slidebreak >}}
 
@@ -89,29 +40,15 @@ here $\loghaz(t|\vx)$ depends on **both** $t$ **and** $\vx$.
 
 {{< slidebreak >}}
 
-:::{#thm-haz-from-loghaz}
-#### Hazard from log-hazard
-
-$$
-\ba
-\haz(t|\vx) &= \expf{\loghaz(t|\vx)}
-\ea
-$$
-:::
+{{< include _subfiles/proportional-hazards-models/_exm-loghaz-us-sex.qmd >}}
 
 {{< slidebreak >}}
 
-::: proof
+{{< include _subfiles/proportional-hazards-models/_thm-haz-from-loghaz.qmd >}}
 
-$$
-\ba
-\expf{\loghaz(t|\vx)}
-&\eqdef \expf{\logf{\haz(t|\vx)}} && \text{(definition of log-hazard)} \\
-&= \haz(t|\vx) && \text{(the exponential function inverts the logarithm)}
-\ea
-$$ {#eq-hazard-from-log-hazard-1}
+{{< slidebreak >}}
 
-:::
+{{< include _subfiles/proportional-hazards-models/_prf-haz-from-loghaz.qmd >}}
 
 {{< slidebreak >}}
 
@@ -144,27 +81,8 @@ $$ {#eq-hazard-from-log-hazard-1}
 
 {{< slidebreak >}}
 
-:::{#cor-diffloghaz-log-HR}
-
-#### Difference of log-hazard from baseline equals log of the hazard factor
-
-$$\diffloghaz(t|\vx) = \logf{\hazfactor(t| \vx)}$$
-
-:::
+{{< include _subfiles/proportional-hazards-models/_cor-diffloghaz-log-hr.qmd >}}
 
 {{< slidebreak >}}
 
-::: proof
-
-This derivation uses @thm-diff-loghaz.
-
-$$
-\ba
-\diffloghaz(t|\vx)
-&\eqdef \diffloghaz(t|\vx : \vzero) && \text{(definition of log-hazard difference from baseline)} \\
-&= \logf{\hr(t|\vx : \vzero)} && \text{(applying the log-hazard-difference theorem with } \vxs = \vzero\text{)} \\
-&\eqdef \logf{\hazfactor(t|\vx)} && \text{(definition of hazard factor } \hazfactor(t|\vx) \eqdef \hr(t|\vx : \vzero)\text{)}
-\ea
-$$ {#eq-difference-of-log-hazard-from-1}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_prf-diffloghaz-log-hr.qmd >}}
