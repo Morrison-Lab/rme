@@ -50,23 +50,25 @@ The one for the difference contains 0 only if we assume independence.
 #|   Two estimates in hours, each with two 95% confidence intervals.
 #|   For the average of the drugs, assuming independence narrows the interval.
 #|   For the difference, assuming independence widens it until it includes zero.
-pair_estimates <- c(mean(sleep_wide$average), mean(sleep_wide$difference))
+mean_average <- mean(sleep_wide$average)
+mean_difference <- mean(sleep_wide$difference)
 pair_labels <- c("Average of the drugs", "Difference between the drugs")
+pair_dodge <- ggplot2::position_dodge(width = 0.5)
 t_paired <- qt(0.975, df = n_patients - 1)
 t_independent <- qt(0.975, df = 2 * n_patients - 2)
 tibble::tribble(
   ~quantity, ~method, ~estimate, ~half_width,
-  pair_labels[1], "Uses the correlation", pair_estimates[1], t_paired * se_mean,
-  pair_labels[1], "Assumes independence", pair_estimates[1], t_independent * naive_mean,
-  pair_labels[2], "Uses the correlation", pair_estimates[2], t_paired * se_diff,
-  pair_labels[2], "Assumes independence", pair_estimates[2], t_independent * naive_diff
+  pair_labels[1], "Uses the correlation", mean_average, t_paired * se_mean,
+  pair_labels[1], "Assumes independence", mean_average, t_independent * naive_mean,
+  pair_labels[2], "Uses the correlation", mean_difference, t_paired * se_diff,
+  pair_labels[2], "Assumes independence", mean_difference, t_independent * naive_diff
 ) |>
   ggplot2::ggplot() +
   ggplot2::aes(x = estimate, y = quantity, colour = method, shape = method) +
   ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
   ggplot2::geom_pointrange(
     ggplot2::aes(xmin = estimate - half_width, xmax = estimate + half_width),
-    position = ggplot2::position_dodge(width = 0.5)
+    position = pair_dodge
   ) +
   ggplot2::labs(x = "Extra sleep (hours)", y = "", colour = "", shape = "") +
   ggplot2::theme_bw() +
