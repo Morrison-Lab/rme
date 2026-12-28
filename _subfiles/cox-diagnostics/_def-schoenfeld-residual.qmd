@@ -3,7 +3,7 @@
 
 <!-- wiktionary-link: no-entry: Schoenfeld -->
 
-Let $t_i$ be the time when subject $i$ fails,
+Let $t_i$ be the time when subject $i$ has the [event](@pds:def-event),
 and let $\predvar_{jk}$ be the value of [predictor](#def-predictors) $k$ for subject $j$.
 The **Schoenfeld residual** of subject $i$ for predictor $k$
 is the subject's own value, $\predvar_{ik}$,
@@ -14,7 +14,7 @@ The weights are the [estimated risk scores](#def-estimated-risk-score)
 $$
 r^S_{ik} \eqdef
 \predvar_{ik}
-- \frac{\sum_{j\in \risksetf{t_i}} \predvar_{jk}\,\ehazfactorf{\vx_j}}{\sum_{j\in \risksetf{t_i}} \ehazfactorf{\vx_j}}
+- \frac{\sumover{j \in \risksetf{t_i}} \predvar_{jk}\,\ehazfactorf{\vx_j}}{\sumover{j \in \risksetf{t_i}} \ehazfactorf{\vx_j}}
 $$ {#eq-schoenfeld-residual}
 
 A [censored](#def-right-censor) subject has no Schoenfeld residual.
