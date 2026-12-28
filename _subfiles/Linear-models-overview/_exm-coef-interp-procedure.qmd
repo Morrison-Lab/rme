@@ -64,11 +64,7 @@ with the same gestational age.
 b1 <- coef(bw_lm1)
 interp_slope <- b1[["age"]]
 interp_gap <- b1[["sexmale"]]
-interp_ages <- range(bw$age)
-interp_lines <- tidyr::expand_grid(
-  age = interp_ages,
-  sex = factor(levels(bw$sex), levels = levels(bw$sex))
-)
+interp_lines <- dplyr::distinct(bw, age, sex)
 interp_lines$weight <- predict(bw_lm1, newdata = interp_lines)
 female_at <- function(age) b1[["(Intercept)"]] + interp_slope * age
 gap_bottom <- female_at(37)
@@ -87,10 +83,17 @@ ggplot2::ggplot(interp_lines) +
   ) +
   ggplot2::annotate(
     "segment",
-    x = c(39, 40),
-    xend = c(40, 40),
-    y = c(step_bottom, step_bottom),
-    yend = c(step_bottom, step_bottom + interp_slope)
+    x = 39,
+    xend = 40,
+    y = step_bottom,
+    yend = step_bottom
+  ) +
+  ggplot2::annotate(
+    "segment",
+    x = 40,
+    xend = 40,
+    y = step_bottom,
+    yend = step_bottom + interp_slope
   ) +
   ggplot2::labs(
     x = "Gestational age (weeks)",
