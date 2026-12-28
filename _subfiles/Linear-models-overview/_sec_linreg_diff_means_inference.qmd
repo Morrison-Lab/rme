@@ -50,38 +50,7 @@
 
 In R, we can compute the CI for the difference in means
 by computing the predicted means for both covariate patterns
-and applying the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) formula directly:
+and applying @thm-est-se-diff-means directly.
+@tbl-bw-diff-means shows the result.
 
-```{r}
-#| label: tbl-bw-diff-means
-#| tbl-cap: "95% CI for difference in birthweight means (male vs. female)"
-library(dplyr)
-new_data_pair <- tibble(
-  sex = factor(c("female", "male"), levels = levels(bw$sex)),
-  age = c(40, 40)
-)
-
-pred_pair <-
-  bw_lm2 |>
-  predict(
-    newdata = new_data_pair,
-    se.fit = TRUE
-  )
-
-design_mat <- model.matrix(delete.response(terms(bw_lm2)), new_data_pair)
-delta_x <- design_mat[2, ] - design_mat[1, ]
-
-sigma_hat <- vcov(bw_lm2)
-
-diff_mean_hat <- diff(pred_pair$fit)
-se_diff <- sqrt(t(delta_x) %*% sigma_hat %*% delta_x)
-t_crit <- qt(0.975, df = bw_lm2$df.residual)
-
-tibble(
-  diff_mean = diff_mean_hat,
-  se = as.numeric(se_diff),
-  ci_lower = diff_mean_hat - t_crit * se,
-  ci_upper = diff_mean_hat + t_crit * se
-) |>
-  knitr::kable(digits = 3)
-```
+{{< include _subfiles/Linear-models-overview/_tbl-bw-diff-means.qmd >}}

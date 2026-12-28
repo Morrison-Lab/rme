@@ -1,0 +1,43 @@
+::: {#tbl-bw-diff-means}
+
+```{r}
+library(dplyr)
+new_data_pair <- tribble(
+  ~sex, ~age,
+  "female", 40,
+  "male", 40
+) |>
+  mutate(sex = factor(sex, levels = c("female", "male")))
+
+pred_pair <-
+  bw_lm2 |>
+  predict(
+    newdata = new_data_pair,
+    se.fit = TRUE
+  )
+
+design_mat <-
+  terms(bw_lm2) |>
+  delete.response() |>
+  model.matrix(data = new_data_pair)
+delta_x <- design_mat[2, ] - design_mat[1, ]
+
+sigma_hat <- vcov(bw_lm2)
+
+diff_mean_hat <- diff(pred_pair$fit)
+var_diff <- t(delta_x) %*% sigma_hat %*% delta_x
+se_diff <- sqrt(var_diff[1, 1])
+t_crit <- qt(0.975, df = bw_lm2$df.residual)
+
+tibble(
+  diff_mean = diff_mean_hat,
+  se = se_diff,
+  ci_lower = diff_mean_hat - t_crit * se,
+  ci_upper = diff_mean_hat + t_crit * se
+) |>
+  knitr::kable(digits = 3)
+```
+
+[Estimated](@sds:def-estimate) [difference](@mds:def-signed-difference) in mean birthweight between males and females born at 40 weeks, with its [standard error](@sds:def-SE) and 95% [confidence interval](@sds:def-confidence-interval)
+
+:::

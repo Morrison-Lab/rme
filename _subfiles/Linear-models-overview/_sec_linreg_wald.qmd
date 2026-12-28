@@ -21,17 +21,10 @@ $$\hat\beta_k \pm t_{n-p}(0.975) \cdot \widehat{SE}(\hat\beta_k)$$
 #### In R
 
 In R, `parameters()` from the `parameters` package automatically computes
-[Wald tests](@sds:def-wald-test) and confidence intervals for [linear regression model](#def-lm-general-form) coefficients:
+[Wald tests](@sds:def-wald-test) and [confidence intervals](@sds:def-confidence-interval) for [linear regression model](#def-lm-general-form) [coefficients](#def-linear-predictor),
+as in @tbl-bw-wald-tests.
 
-```{r}
-#| label: tbl-bw-wald-tests
-#| tbl-cap: "Wald tests and 95% CIs for `birthweight` linear regression"
-bw_lm2 |>
-  parameters() |>
-  print_md(
-    include_reference = TRUE
-  )
-```
+{{< include _subfiles/Linear-models-overview/_tbl-bw-wald-tests.qmd >}}
 
 To understand what's happening,
 let's replicate these results by hand for the interaction term.
@@ -74,9 +67,7 @@ $$
 \end{aligned}
 $$
 
-::: notes
-This manual calculation matches the result in @tbl-bw-wald-tests.
-:::
+The result matches the [p-value](@sds:def-p-value) in @tbl-bw-wald-tests.
 
 #### Confidence intervals {.smaller}
 
@@ -102,9 +93,7 @@ confint_t <- beta_hat + c(-1, 1) * confint_radius_t
 print(confint_t)
 ```
 
-::: notes
-This calculated confidence interval also matches.
-:::
+The result matches the [confidence interval](@sds:def-confidence-interval) in @tbl-bw-wald-tests.
 
 #### Gaussian approximations {.smaller}
 

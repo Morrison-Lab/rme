@@ -1,0 +1,50 @@
+::: {#exm-vcov-bw}
+#### Covariance matrix of the birthweight coefficients
+
+<!-- no-figure: the example lays out one matrix and prints its values -->
+
+The [interaction model](Linear-models-overview.qmd#eq-BW-lm-interact) of birthweight has four [coefficients](#def-linear-predictor),
+so the [covariance matrix](@pds:def-cov-vec-x) of its [estimates](@sds:def-estimate) $\evb = \tp{(\eb_0, \eb_M, \eb_A, \eb_{AM})}$ has this layout:
+
+$$
+\ba
+&\Covt(\evb)
+\\
+&=
+\begin{array}{c|cccc}
+ & \eb_0 & \eb_M & \eb_A & \eb_{AM}
+\\
+\hline
+\eb_0 & \Var{\eb_0} & \Covs{\eb_0}{\eb_M} & \Covs{\eb_0}{\eb_A} & \Covs{\eb_0}{\eb_{AM}}
+\\
+\eb_M & \Covs{\eb_M}{\eb_0} & \Var{\eb_M} & \Covs{\eb_M}{\eb_A} & \Covs{\eb_M}{\eb_{AM}}
+\\
+\eb_A & \Covs{\eb_A}{\eb_0} & \Covs{\eb_A}{\eb_M} & \Var{\eb_A} & \Covs{\eb_A}{\eb_{AM}}
+\\
+\eb_{AM} & \Covs{\eb_{AM}}{\eb_0} & \Covs{\eb_{AM}}{\eb_M} & \Covs{\eb_{AM}}{\eb_A} & \Var{\eb_{AM}}
+\end{array}
+\ea
+$$ {#eq-vcov-bw}
+
+@tbl-vcov shows the estimate of this [matrix](@lads:def-matrix).
+
+{{< include _subfiles/Linear-models-overview/_tbl-vcov.qmd >}}
+
+The [square roots](@mds:def-square-root) of the [diagonal entries](@lads:def-diagonal-entry) are the [standard errors](@sds:def-SE) of the coefficient estimates:
+
+```{r}
+#| code-fold: show
+bw_lm2 |>
+  vcov() |>
+  diag() |>
+  sqrt()
+```
+
+@tbl-mod-intx shows the same standard errors,
+with the [confidence intervals](@sds:def-confidence-interval) and [p-values](@sds:def-p-value) that they give.
+So we can compute confidence intervals, [hypothesis tests](@sds:sec-hypothesis-tests), and p-values
+exactly as in the one-variable case.
+
+{{< include _subfiles/Linear-models-overview/_tbl-mod-intx.qmd >}}
+
+:::
