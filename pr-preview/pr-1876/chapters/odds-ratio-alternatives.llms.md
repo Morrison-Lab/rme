@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 21:11:41 (UTC)
+Last modified: 2026-12-28: 0:24:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -943,7 +943,7 @@ Under the identification assumptions of [Theorem 5](#thm-causal-marginal-risk),
 > > $$\frac{1}{n}\sum_{i=1}^n\mathopen{}\left|\hat\pi(a, z_i) - {{\color{teal}{\pi(a, z_i)}}}\right|\mathclose{}
 > > \le \tfrac{B}{4}\,\|\hat\beta - \beta^*\| \overset{p}{\to} 0$$
 > >
-> > (a uniform bound that pointwise convergence of the individual terms, correlated through the shared $\hat\beta$, would not provide on its own). The remaining term averages the true risks over an i.i.d. sample $z_1, \dots, z_n$ from the [marginal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $f_Z$, so the weak law of large numbers gives
+> > (a uniform bound that pointwise convergence of the individual terms, correlated through the shared $\hat\beta$, would not provide on its own). The remaining term averages the true risks over an i.i.d. sample $z_1, \dots, z_n$ from the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) $f_Z$, so the weak law of large numbers gives
 > >
 > > $$\frac{1}{n}\sum_{i=1}^n{{\color{teal}{\pi(a, z_i)}}}
 > > \overset{p}{\to} {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}}.
@@ -1718,7 +1718,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 
 1.  **Target population**: The marginal effect is specific to the covariate distribution in your sample. If your sample is not representative of your target population, you may want to use standardization or weighting.
 
-2.  **Collapsibility** (see [Definition 16](#def-collapsibility)): [Equation 25](#eq-rd-collapsible) and [Equation 26](#eq-rr-not-collapsible) re-derive [Theorem 8](#thm-collapsibility) concretely for the risk-difference and risk-ratio/odds-ratio cases. [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are **[collapsible](#def-collapsibility)**: the causal marginal RD ($\pi_1 - \pi_0$) equals the average of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$) weighted by the [marginal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $f_Z$,
+2.  **Collapsibility** (see [Definition 16](#def-collapsibility)): [Equation 25](#eq-rd-collapsible) and [Equation 26](#eq-rr-not-collapsible) re-derive [Theorem 8](#thm-collapsibility) concretely for the risk-difference and risk-ratio/odds-ratio cases. [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are **[collapsible](#def-collapsibility)**: the causal marginal RD ($\pi_1 - \pi_0$) equals the average of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$) weighted by the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) $f_Z$,
 
     $$\begin{aligned}
     \pi_1 - \pi_0

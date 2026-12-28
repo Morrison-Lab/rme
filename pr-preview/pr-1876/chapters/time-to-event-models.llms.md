@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 21:11:41 (UTC)
+Last modified: 2026-12-28: 0:24:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -163,7 +163,7 @@ The [time-to-event models](../chapters/time-to-event-models.llms.md) module has 
 
 3.  The [Proportional Hazards Models](../chapters/proportional-hazards-models.llms.md) chapter introduces the [Cox proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model), which relates [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) to a [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) through [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio).
 
-4.  The [Fitting Proportional Hazards Models](../chapters/fitting-proportional-hazards-models.llms.md) chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the model’s [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) using the [partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik).
+4.  The [Fitting Proportional Hazards Models](../chapters/fitting-proportional-hazards-models.llms.md) chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the model’s [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) using the [partial likelihood](../chapters/exam-formula-sheet.llms.md#def-ph-partial-lik).
 
 5.  The [Building Cox Models](../chapters/building-cox-models.llms.md) chapter checks a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with [residuals](../chapters/building-cox-models.llms.md#def-schoenfeld-residual), modifies it, and introduces [competing risks](../chapters/building-cox-models.llms.md#def-competing-risks).
 
