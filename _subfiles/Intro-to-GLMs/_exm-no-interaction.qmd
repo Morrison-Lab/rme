@@ -1,7 +1,36 @@
-When the [linear predictor](#def-linear-predictor) is a straight line in $x$,
-that line's [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the difference in $\eta$ per unit difference in $x$: <!-- check-term-links: allow: "difference" here is ordinary subtraction, not one of the defined effect measures -->
+:::{#exm-no-interaction}
+#### A linear predictor without an interaction term (counterexample)
+
+Now drop the [interaction term](#def-interaction-term) from the [linear predictor](#def-linear-predictor):
+
+$$
+\lincomp(\predvar, z) = 1 + 2\predvar + 3z
+$$ {#eq-exm-no-interaction}
+
+The [difference](@mds:def-difference) in $\lincomp$ per unit difference in $\predvar$, at the same value of $z$, is:
+
+$$
+\ba
+\lincomp(\predvar + 1, z) - \lincomp(\predvar, z)
+&= \sb{1 + 2(\predvar + 1) + 3z} - \sb{1 + 2\predvar + 3z}
+&& \text{(substitute into } \lincomp\text{)}
+\\
+&= \sb{1 + 2\predvar + 2 + 3z} - \sb{1 + 2\predvar + 3z}
+&& \text{(distribute)}
+\\
+&= 2
+&& \text{(cancel shared terms)}
+\ea
+$$ {#eq-exm-no-interaction-difference}
+
+The difference is 2 at both values of $z$,
+so this model has no [interaction](#def-interaction) between $\predvar$ and $z$.
+The lines for $z = 0$ and $z = 1$ are parallel on the scale of $\lincomp$. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
+
+When the [linear predictor](#def-linear-predictor) is a straight line in $\predvar$,
+that line's [slope](@mds:def-slope) is the difference in $\lincomp$ per unit difference in $\predvar$:
 the rise divided by the run.
-@fig-interaction-slopes draws the linear predictors from @exm-no-interaction and @exm-interaction.
+@fig-interaction-slopes draws this linear predictor beside the one from @exm-interaction-one-unit.
 Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$,
 so they are parallel.
 With it, one line rises by $2$ and the other by $6$,
@@ -77,6 +106,8 @@ slope_plot
 ```
 
 [Linear predictors](#def-linear-predictor) without and with an [interaction term](#def-interaction-term).
-The dashed steps show the rise in $\eta$ over a run of $1$.
+The dashed steps show the rise in $\lincomp$ over a run of $1$.
+
+:::
 
 :::

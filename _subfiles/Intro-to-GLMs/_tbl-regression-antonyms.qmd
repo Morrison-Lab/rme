@@ -1,6 +1,6 @@
 ::: {#tbl-regression-antonyms .smaller}
 
-$\vX$ | $Y$ | usual context
+$\vPredvar$ | $\Outvar$ | usual context
 ----- | ------ | ----
 input | output |
 independent | dependent |
@@ -11,6 +11,7 @@ manipulated | measured | randomized controlled experiments
 exposure | outcome | epidemiology
 feature | label or target | machine learning
 
-Common pairings of terms for variables $\vX$ and $Y$ in regression models $P(Y|\vX)$ ^[adapted from <https://en.wikipedia.org/wiki/Dependent_and_independent_variables#Synonyms>]
+Common pairings of names for the variables $\vPredvar$ and $\Outvar$ in a [regression model](#def-regression-model) $\condPr{\Outvar}{\vPredvar}$,
+adapted from @wikipedia_dependent_independent_variables
 
 :::

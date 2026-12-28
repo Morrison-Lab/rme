@@ -1,9 +1,9 @@
 Generalized linear models have three components:
 
 1.   The **[outcome distribution](#def-outcome-distribution)** family, [conditional on](@pds:def-cond-distribution) the [covariates](#def-predictors): <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
-$\p(\outvar \given \vX = \vx)$, with mean $\mean(\vx) \eqdef \condE{\Outvar}{\vX = \vx}$ <!-- check-informal-definitions: allow: local notation for the list -->
+$\condp{\outvar}{\vPredvar = \vx}$, with mean $\mean(\vx) \eqdef \condE{\Outvar}{\vPredvar = \vx}$ <!-- check-informal-definitions: allow: local notation for the list -->
 
-2.  The **link function**: $g(\mu(\vx)) = \eta(\vx)$
+2.  The **[link function](#def-link-function)**: $\linkf{\mean(\vx)} = \lincomp(\vx)$ <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
 
-3.   The **linear component**: $\eta(\vx) = \vx \cdot \beta$
+3.   The **[linear component](#def-linear-predictor)**: $\lincomp(\vx) = \dprod{\vx}{\vb}$ <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
 

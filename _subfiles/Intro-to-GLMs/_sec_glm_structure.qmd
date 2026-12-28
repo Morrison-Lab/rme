@@ -1,36 +1,45 @@
 {{< include _subfiles/Intro-to-GLMs/_sec_glm_structure_brief.qmd >}}
 
----
+{{< slidebreak >}}
 
 1.   The **outcome distribution** family
 (a.k.a. the **[random component](#def-outcome-distribution)** of the model), <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
-[conditional on](@pds:def-cond-distribution) the [covariates](#def-predictors) $\vX = \vx$:
+[conditional on](@pds:def-cond-distribution) the [covariates](#def-predictors) $\vPredvar = \vx$:
 
-* Gaussian (normal)
+* [Gaussian](@pds:def-normal) (normal)
 * [Binomial](@pds:def-binomial)
-* Poisson
-* Exponential
-* Gamma
-* Negative binomial
+* [Poisson](@pds:def-poisson)
+* [Exponential](@pds:def-exponential)
+* [Gamma](@pds:def-gamma)
+* [Negative binomial](@pds:def-neg-binomial)
 
----
+{{< slidebreak >}}
 
 2.   The **linear component**
-(a.k.a. the *linear predictor* or *linear functional form*)
-describing how the covariates combine to define subpopulations:
+(a.k.a. the *[linear predictor](#def-linear-predictor)* or *linear functional form*) <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
+describing how the [covariates](#def-predictors) combine to define [subpopulations](@sds:def-population):
 
-$$\eta(\vx) \eqdef \vx \' \vb = \b_0 + \b_1 x_1 + \b_2 x_2 + ...$$
+$$
+\ba
+\lincomp(\vx)
+&= \dprod{\vx}{\vb}
+&& \text{(linear component)}
+\\
+&= \b_0 + \b_1 \predvar_1 + \cdots + \b_p \predvar_p
+&& \text{(write out the sum)}
+\ea
+$$ {#eq-glm-structure-linear-component}
 
----
+{{< slidebreak >}}
 
 3.  The **link function** relating the outcome distribution
 to the linear component, typically through the [conditional mean](@pds:def-cond-expectation-function) $\mean(\vx)$: <!-- check-forward-crossrefs: allow: this list names the three components that the next definitions introduce -->
 
-* identity: $\mean(\vx) = \eta(\vx)$ <!-- check-term-links: allow: the identity function, not an equation that always holds -->
-* [logit function](#def-logit-fn): $\logf{\frac{\mean(\vx)}{1-\mean(\vx)}} = \eta(\vx)$ <!-- check-forward-crossrefs: allow: the formula beside the link is all that this list needs -->
-* [log](@mds:def-natural-log): $\logf{\mean(\vx)} = \eta(\vx)$
-* inverse: $\invf{\mean(\vx)} = \eta(\vx)$ <!-- check-term-links: allow: the reciprocal, not an inverse function -->
-* clog-log: $\logf{-\logf{1-\mean(\vx)}} = \eta(\vx)$
+* identity: $\mean(\vx) = \lincomp(\vx)$ <!-- check-term-links: allow: the identity function, not an equation that always holds -->
+* [logit function](#def-logit-fn): $\logf{\frac{\mean(\vx)}{1-\mean(\vx)}} = \lincomp(\vx)$ <!-- check-forward-crossrefs: allow: the formula beside the link is all that this list needs -->
+* [log](@mds:def-natural-log): $\logf{\mean(\vx)} = \lincomp(\vx)$
+* inverse: $\invf{\mean(\vx)} = \lincomp(\vx)$ <!-- check-term-links: allow: the reciprocal, not an inverse function -->
+* clog-log: $\logf{-\logf{1-\mean(\vx)}} = \lincomp(\vx)$
 
 Later in this chapter, @fig-glm-links draws the inverses of these [links](#def-link-function) <!-- check-forward-crossrefs: allow: the figure needs @tbl-glm-links, which is in a later section -->
 and of the `probit`, `sqrt`, and `1/mu^2` links.
