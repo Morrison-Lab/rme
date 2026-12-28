@@ -1,33 +1,45 @@
 ::: proof
-For any real $y$:
+For any [real number](@mcs:def-real-number) $\outvar$:
 
 $$
 \ba
-\P(Y_i > y)
-&= \P(T_i > \ef{y})
-&& \text{(} \log \text{ is increasing)} \\
-&= \expf{-\theta_i (\lambda \ef{y})^p}
-&& \text{(Weibull PH survival function at } \ef{y} \text{)} \\
-&= \expf{-\ef{\eta_i} (\lambda \ef{y})^p}
-&& \text{(} \theta_i = \ef{\eta_i} \text{)} \\
-&= \expf{-\ef{\eta_i} \lambda^p \ef{p y}}
-&& \text{(power of a product)} \\
-&= \expf{-\ef{\eta_i} \ef{p \logf{\lambda}} \ef{p y}}
-&& \text{(} \lambda^p = \ef{p \logf{\lambda}} \text{)} \\
-&= \expf{-\ef{\eta_i + p \logf{\lambda} + p y}}
-&& \text{(product rule for exponentials)} \\
-&= \expf{-\ef{\eta_i + (y - \alpha)/\sigma}}
-&& \text{(substitute } p = 1/\sigma,\ \logf{\lambda} = -\alpha \text{)} \\
-&= \expf{-\ef{(y - \alpha + \sigma \eta_i)/\sigma}}
-&& \text{(common denominator } \sigma \text{)} \\
-&= \Pf{W > \frac{y - \alpha + \sigma \eta_i}{\sigma}}
-&& \text{(Gumbel survival function)} \\
-&= \Pf{\sigma W > y - \alpha + \sigma \eta_i}
-&& \text{(multiply both sides by } \sigma > 0 \text{)} \\
-&= \Pf{\alpha - \sigma \eta_i + \sigma W > y}
-&& \text{(add } \alpha - \sigma \eta_i \text{ to both sides)}
+\condPr{\logf{T} > \outvar}{\vx}
+&= \condPr{T > \ef{\outvar}}{\vx}
+&& \text{(exponentiate)}
+\\
+&= \expf{-\hazfactorf{\vx} \cd (\lambda \ef{\outvar})^p}
+&& \text{(Weibull PH survival)}
+\\
+&= \expf{-\ef{\lincomp(\vx)} \cd (\lambda \ef{\outvar})^p}
+&& \text{(risk score)}
+\\
+&= \expf{-\ef{\lincomp(\vx)} \cd \lambda^p \cd \ef{p \outvar}}
+&& \text{(power of a product)}
+\\
+&= \expf{-\ef{\lincomp(\vx)} \cd \ef{p \logf{\lambda}} \cd \ef{p \outvar}}
+&& \text{(} \lambda = \ef{\logf{\lambda}} \text{)}
+\\
+&= \expf{-\ef{\lincomp(\vx) + p \logf{\lambda} + p \outvar}}
+&& \text{(add exponents)}
+\\
+&= \expf{-\ef{\lincomp(\vx) - \alpha/\sigma + \outvar/\sigma}}
+&& \text{(substitute } \alpha \text{ and } \sigma \text{)}
+\\
+&= \expf{-\ef{(\outvar - \alpha + \sigma \lincomp(\vx))/\sigma}}
+&& \text{(common denominator)}
+\\
+&= \Prf{W > \frac{\outvar - \alpha + \sigma \lincomp(\vx)}{\sigma}}
+&& \text{(extreme value tail)}
+\\
+&= \Prf{\sigma W > \outvar - \alpha + \sigma \lincomp(\vx)}
+&& \text{(multiply by } \sigma > 0 \text{)}
+\\
+&= \Prf{\alpha - \sigma \lincomp(\vx) + \sigma W > \outvar}
+&& \text{(add } \alpha - \sigma \lincomp(\vx) \text{)}
 \ea
-$$
+$$ {#eq-prf-weibull-log-linear}
 
-The two random variables have the same survival function, so they have the same distribution.
+The two variables exceed every number $\outvar$ with the same [probability](@pds:def-probability).
+They therefore have the same [distribution](@pds:def-distribution).
+
 :::

@@ -1,0 +1,5 @@
+::: proof
+An [AFT model](#def-aft) has $\survf{t \given \vx} = \surv_0\paren{t \cd \accelfactorf{\vx}}$.
+@thm-weibull-ph-aft gives this form, with $\hazfactorf{\vx}^{1/p}$ in the place of $\accelfactorf{\vx}$.
+
+:::

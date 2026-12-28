@@ -1,0 +1,9 @@
+:::{#rem-std-extreme-value}
+#### Extreme values can be minima or maxima
+
+The [standard extreme value distribution](#def-std-extreme-value) of @klein2003survival is a model for [minima](@mds:def-minimum).
+Its other name is the standard minimum Gumbel [distribution](@pds:def-distribution).
+The standard Gumbel distribution on Wikipedia is a model for [maxima](@mds:def-maximum).
+It is the [distribution](@pds:def-distribution) of $-W$ [@wikipedia_gumbel].
+
+:::

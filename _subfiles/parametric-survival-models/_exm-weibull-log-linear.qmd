@@ -1,32 +1,101 @@
 :::{#exm-weibull-log-linear}
 #### Median event times from the log-linear form
 
-Take $\lambda = 0.1$ and $p = 2$,
-so $\alpha = -\logf{0.1} = \logf{10} \approx 2.3026$ and $\sigma = 0.5$.
-The median of $W$ solves $\expf{-\ef{w}} = 0.5$,
-so $\ef{w} = \logf{2}$ and $w = \logf{\logf{2}} \approx -0.3665$.
-Because $\alpha - \sigma \eta + \sigma W$ is an increasing function of $W$,
-the median of $Y$ is that function evaluated at the median of $W$.
+In @exm-weibull-ph-aft, $\lambda = 0.05$ and $p = 2$.
+In @thm-weibull-log-linear, these values give $\alpha = -\logf{0.05} \approx 2.9957$ and $\sigma = 1/2$.
+The [median](@pds:def-quantile-function) of $W$ is $-0.3665$, from @eq-exm-std-extreme-value.
 
-For a baseline subject ($\eta = 0$):
+The [baseline](#def-base-hazard) has [linear predictor](#def-linear-predictor) 0.
+The [log](@mds:def-natural-log) of its [median](#def-median-survival) is:
 
 $$
 \ba
-\text{median}(Y)
-&= \alpha + \sigma \cdot (-0.3665)
-&& \text{(log-linear form at the median of } W \text{)} \\
-&= 2.3026 - 0.1833
-&& \text{(multiply)} \\
-&= 2.1193
+\alpha + \sigma \cd (-0.3665)
+&\approx 2.9957 - 0.1833
+&& \text{(substitute)}
+\\
+&= 2.8124
 && \text{(subtract)}
 \ea
+$$ {#eq-exm-weibull-base-median}
+
+```{r}
+#| include: false
+log_two <- log(2)
+weibull_base_median <- sqrt(log_two) / 0.05
+```
+
+The baseline median is $\ef{2.8124}$, about `r round(weibull_base_median, 2)` weeks.
+
+[Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [risk score](#def-risk-score) 4,
+so its linear predictor is $\lincomp(\vx) = \logf{4} \approx 1.3863$.
+The log of its median is the log of the baseline median minus:
+
 $$
+\ba
+\sigma \cd \lincomp(\vx)
+&= \frac{1}{2} \cd \logf{4}
+&& \text{(substitute)}
+\\
+&= \logf{4^{1/2}}
+&& \text{(logarithm of a power)}
+\\
+&= \logf{2}
+&& \text{(square root)}
+\ea
+$$ {#eq-exm-weibull-median-shift}
 
-so the median event time is $\ef{2.1193} \approx 8.33$.
-Directly, $\surv_0(8.33) = \expf{-(0.833)^2} = \expf{-0.694} \approx 0.5$.
+The median for $\vx$ is the baseline median divided by 2, about `r round(weibull_base_median / 2, 2)` weeks.
+The divisor is the [acceleration factor](#def-acceleration-factor) in @eq-exm-weibull-accel-factor.
+@fig-weibull-log-linear marks both medians on a log time axis.
 
-For a subject with hazard ratio $\theta = 4$, so $\eta = \logf{4} \approx 1.3863$,
-the median of $Y$ shifts by $-\sigma \eta = -0.5 \cdot 1.3863 \approx -0.6931$,
-so the median event time is multiplied by $\ef{-0.6931} = 0.5$,
-giving $8.33 \cdot 0.5 \approx 4.16$.
+:::: {#fig-weibull-log-linear}
+
+```{r}
+#| label: weibull-log-linear-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Two survival curves of the same shape against weeks from 1 to 64,
+#|   on a log axis.
+#|   They cross height 0.5 at 8.3 weeks for risk score 4
+#|   and at 16.7 weeks for the baseline, both marked with dots.
+library(ggplot2)
+log_axis_base_surv <- function(t) exp(-(0.05 * t)^2)
+log_axis_x_surv <- function(t) exp(-4 * (0.05 * t)^2)
+weibull_medians <-
+  tibble::tribble(
+    ~score, ~week,
+    "1 (baseline)", weibull_base_median,
+    "4", weibull_base_median / 2
+  )
+week_limits <- c(1, 64)
+week_ticks <- 2^(0:6)
+
+ggplot() +
+  geom_function(fun = log_axis_base_surv, aes(col = "1 (baseline)")) +
+  geom_function(fun = log_axis_x_surv, aes(col = "4")) +
+  geom_hline(yintercept = 0.5, linetype = "dotted") +
+  geom_point(
+    data = weibull_medians,
+    aes(x = week, y = 0.5, col = score),
+    size = 3
+  ) +
+  scale_x_log10(limits = week_limits, breaks = week_ticks) + # check-unexplained-choices: allow
+  ylim(0, 1) +
+  labs(
+    x = "Time (weeks, log scale)",
+    y = "Probability of survival",
+    col = "Risk score"
+  ) +
+  theme_bw()
+```
+
+[Weibull](@pds:def-weibull) [survival functions](#def-surv-fn) with [risk scores](#def-risk-score) 1 and 4,
+on a [log](@mds:def-natural-log) time axis.
+Each tick is twice the one before it.
+The two curves have the same shape, one tick apart.
+The dots mark the [medians](#def-median-survival).
+
+::::
+
 :::
