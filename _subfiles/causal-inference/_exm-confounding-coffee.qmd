@@ -1,19 +1,28 @@
+<!-- check-literal-math-letters: ignore-file -->
 :::{#exm-confounding-coffee}
 #### Confounding of coffee and lung cancer by smoking
 
 Consider a hypothetical cohort of 1000 adults,
-with coffee drinking $A$ ($A = 1$ for daily coffee),
-lung cancer $Y$ ($Y = 1$ for diagnosis during follow-up),
+with coffee drinking $\Trtvar$ ($\Trtvar = 1$ for daily coffee),
+lung cancer $\Outvar$ ($\Outvar = 1$ for diagnosis during [follow-up](@mds:def-follow-up)),
 and smoking $L$ ($L = 1$ for smokers).
 Suppose coffee has **no** effect on lung cancer,
-so that $Y_i(1) = Y_i(0)$ for every individual,
+so that $\Outvar_i(1) = \Outvar_i(0)$ for every individual $i$,
 but smokers are both more likely to drink coffee
-and more likely to develop lung cancer:
+and more likely to develop lung cancer.
+@tbl-confounding-coffee has the numbers.
 
-| $L$ | coffee | no coffee | $\Pf{Y = 1 \mid A = 1, L}$ | $\Pf{Y = 1 \mid A = 0, L}$ |
+:::{#tbl-confounding-coffee}
+
+| $L$ | coffee | no coffee | $\condPr{\Outvar = 1}{\Trtvar = 1, L}$ | $\condPr{\Outvar = 1}{\Trtvar = 0, L}$ |
 |:---:|:---:|:---:|:---:|:---:|
 | 0 (nonsmokers) | 200 | 500 | 0.01 | 0.01 |
 | 1 (smokers) | 200 | 100 | 0.10 | 0.10 |
+
+Numbers of coffee drinkers and non-drinkers in a hypothetical cohort of 1000 adults,
+and their [risks](#def-risk-epi) of lung cancer, by smoking status.
+
+:::
 
 Within each smoking stratum,
 the risk difference is $0$,
@@ -22,25 +31,25 @@ Ignoring smoking:
 
 $$
 \ba
-\Pf{Y = 1 \mid A = 1}
+\condPr{\Outvar = 1}{\Trtvar = 1}
 &= \frac{200 \cdot 0.01 + 200 \cdot 0.10}{400}
-&& \text{(average over all 400)} \\
+&& \text{(average)} \\
 &= \frac{2 + 20}{400}
 && \text{(multiply)} \\
 &= \frac{22}{400}
 && \text{(add)} \\
 &= 0.055
 && \text{(divide)} \\
-\Pf{Y = 1 \mid A = 0}
+\condPr{\Outvar = 1}{\Trtvar = 0}
 &= \frac{500 \cdot 0.01 + 100 \cdot 0.10}{600}
-&& \text{(average over all 600)} \\
+&& \text{(average)} \\
 &= \frac{5 + 10}{600}
 && \text{(multiply)} \\
 &= \frac{15}{600}
 && \text{(add)} \\
 &= 0.025
 && \text{(divide)} \\
-\Pf{Y = 1 \mid A = 1} - \Pf{Y = 1 \mid A = 0}
+\condPr{\Outvar = 1}{\Trtvar = 1} - \condPr{\Outvar = 1}{\Trtvar = 0}
 &= 0.055 - 0.025
 && \text{(substitute)} \\
 &= 0.03
@@ -50,14 +59,15 @@ $$ {#eq-confounding-coffee-crude}
 
 The crude risk difference of $0.03$ suggests that coffee is harmful,
 even though coffee has no effect in this cohort.
-Because $Y_i(0) = Y_i(1) = Y_i$ for everyone here,
-the crude risks are also the mean [potential outcomes](#def-potential-outcomes) under no coffee in each group:
-$\E{Y(0) \mid A = 1} = 0.055 \neq 0.025 = \E{Y(0) \mid A = 0}$.
-So $A \not\ind Y(0)$,
+Coffee changes nobody's [outcome](#def-outcome) here,
+so the crude [risks](#def-risk-epi) are also the [mean potential outcomes](#def-potential-mean) under no coffee in each group:
+$\condE{\Outvar(0)}{\Trtvar = 1} = 0.055$
+and $\condE{\Outvar(0)}{\Trtvar = 0} = 0.025$.
+So $\Trtvar \not\ind \Outvar(0)$,
 which is the dependence
 described in @rem-confounding-potential-outcomes.
 Smoking $L$ is a [confounder](#def-confounder):
-it is a common cause of $A$ and $Y$.
+it is a common cause of $\Trtvar$ and $\Outvar$.
 
 @fig-confounding-coffee shows the risks within each smoking group and for everyone together.
 

@@ -1,47 +1,99 @@
+<!-- check-literal-math-letters: ignore-file -->
 :::{#exm-exchangeability-strata}
 #### A population where exchangeability holds only within strata
 
-Consider a large population of 1000 patients,
-with a binary covariate $L$ (disease severity: $L = 1$ for severe)
-and treatment $A$.
+Consider a large [population](@sds:def-population) of 1000 patients,
+with a [binary covariate](@sds:def-binary-var) $L$ (disease severity: $L = 1$ for severe)
+and [treatment](@pds:def-exposure) $\Trtvar$.
 Severe patients are more likely to be treated,
-and both potential outcomes are higher for severe patients
-(treating proportions as probabilities):
+and both [potential outcomes](#def-potential-outcomes) are higher for severe patients.
+@tbl-exchangeability-strata treats [proportions](@mds:def-proportion) as [probabilities](@pds:def-probability).
 
-| $L$ | patients | $\Pf{A = 1 \mid L}$ | treated | untreated | $\E{Y(1) \mid L}$ | $\E{Y(0) \mid L}$ |
+:::{#tbl-exchangeability-strata}
+
+| $L$ | patients | $\condPr{\Trtvar = 1}{L}$ | treated | untreated | $\condE{\Outvar(1)}{L}$ | $\condE{\Outvar(0)}{L}$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 0 | 600 | 0.2 | 120 | 480 | 10 | 8 |
 | 1 | 400 | 0.7 | 280 | 120 | 20 | 18 |
 
-Within each severity stratum,
-suppose treatment was assigned as if at random,
-so that $A \ind (Y(0), Y(1)) \mid L$:
-conditional exchangeability (@def-exchangeability) holds with $\vec{L} = L$.
+[Treatment](@pds:def-exposure) and [mean potential outcomes](#def-potential-mean) in a hypothetical [population](@sds:def-population) of 1000 patients,
+by disease severity ($L = 1$ for severe).
 
-Unconditional exchangeability (@def-unconditional-exchangeability) fails, though.
-Averaging $Y(0)$ over the strata in proportion to each treatment group's members:
+:::
+
+Within each severity [stratum](@sds:def-stratum),
+suppose treatment was assigned as if at random,
+so that $\Trtvar \ind \paren{\Outvar(0), \Outvar(1)} \given L$:
+[conditional exchangeability](#def-exchangeability) holds with $\vec{L} = L$.
+
+[Unconditional exchangeability](#def-unconditional-exchangeability) fails, though.
+We average $\Outvar(0)$ over the strata in proportion to the members of each [treatment group](#def-treatment-group):
 
 $$
 \ba
-\E{Y(0) \mid A = 1}
+\condE{\Outvar(0)}{\Trtvar = 1}
 &= \frac{120 \cdot 8 + 280 \cdot 18}{400}
 && \text{(average over the 400 treated)} \\
 &= \frac{960 + 5040}{400}
 && \text{(multiply)} \\
+&= \frac{6000}{400}
+&& \text{(add)} \\
 &= 15
-&& \text{(add and divide)} \\
-\E{Y(0) \mid A = 0}
+&& \text{(divide)} \\
+\condE{\Outvar(0)}{\Trtvar = 0}
 &= \frac{480 \cdot 8 + 120 \cdot 18}{600}
 && \text{(average over the 600 untreated)} \\
 &= \frac{3840 + 2160}{600}
 && \text{(multiply)} \\
+&= \frac{6000}{600}
+&& \text{(add)} \\
 &= 10
-&& \text{(add and divide)}
+&& \text{(divide)}
 \ea
-$$
+$$ {#eq-exchangeability-strata}
 
 The treated group would have had a higher mean outcome even without treatment,
 because it contains more severe patients,
-so $A$ is not independent of $Y(0)$.
+so $\Trtvar$ is not [independent](@pds:def-indpt) of $\Outvar(0)$.
+@fig-exchangeability-strata shows both comparisons.
+
+::::{#fig-exchangeability-strata}
+
+```{r}
+#| label: exchangeability-strata-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Bar chart of the mean outcome without treatment, for treated and
+#|   untreated patients, in three panels. The two bars are equal among
+#|   non-severe patients, at 8, and among severe patients, at 18.
+#|   For everyone together, the bar for treated patients is 15
+#|   and the bar for untreated patients is 10.
+severity_levels <- c("Non-severe", "Severe", "Everyone")
+untreated_means <- tibble::tribble(
+  ~severity,    ~group,      ~mean_untreated,
+  "Non-severe", "Treated",   8,
+  "Non-severe", "Untreated", 8,
+  "Severe",     "Treated",   18,
+  "Severe",     "Untreated", 18,
+  "Everyone",   "Treated",   15,
+  "Everyone",   "Untreated", 10
+) |>
+  dplyr::mutate(severity = factor(severity, severity_levels))
+ggplot2::ggplot(untreated_means) +
+  ggplot2::aes(x = group, y = mean_untreated) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::geom_text(ggplot2::aes(label = mean_untreated), vjust = -0.4) +
+  ggplot2::facet_wrap(ggplot2::vars(severity)) +
+  ggplot2::expand_limits(y = 20) +
+  ggplot2::labs(x = "", y = "Mean outcome without treatment") +
+  ggplot2::theme_bw()
+```
+
+Mean [outcome](#def-outcome) that the patients of @exm-exchangeability-strata would have without [treatment](@pds:def-exposure).
+The treated and the untreated patients have the same mean within each severity [stratum](@sds:def-stratum),
+but not when the strata are combined.
+
+::::
 
 :::

@@ -1,0 +1,138 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-crude-vs-stratified-rd}
+#### A crude risk difference that reverses within age groups
+
+Consider a hypothetical [population](@sds:def-population) of 1000 adults,
+with a binary [treatment](@pds:def-exposure) $\Trtvar$ ($\Trtvar = 1$ for treated),
+a [binary outcome](@sds:def-binary-var) $\Outvar$ ($\Outvar = 1$ for death within a year),
+and a [binary covariate](@sds:def-binary-var) $L$ ($L = 1$ for age 65 or older).
+Older adults are more likely to be treated,
+and older adults are also more likely to die,
+whether or not they are treated.
+@tbl-crude-vs-stratified-rd has the numbers.
+
+:::{#tbl-crude-vs-stratified-rd}
+
+| $L$ | treated | untreated | $\condPr{\Outvar = 1}{\Trtvar = 1, L}$ | $\condPr{\Outvar = 1}{\Trtvar = 0, L}$ |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 (younger) | 100 | 500 | 0.05 | 0.10 |
+| 1 (older) | 300 | 100 | 0.30 | 0.40 |
+
+Numbers of treated and untreated adults in a hypothetical [population](@sds:def-population) of 1000,
+and their [risks](#def-risk-epi) of death within a year, by age group.
+
+:::
+
+Within each age group,
+the treated have less [risk](#def-risk-epi) than the untreated,
+as the age-specific [risk differences](#def-RD) show:
+
+$$
+\ba
+\RD_{L = 0}
+&= \condPr{\Outvar = 1}{\Trtvar = 1, L = 0} - \condPr{\Outvar = 1}{\Trtvar = 0, L = 0}
+&& \text{(define)} \\
+&= 0.05 - 0.10
+&& \text{(substitute)} \\
+&= -0.05
+&& \text{(subtract)} \\
+\RD_{L = 1}
+&= \condPr{\Outvar = 1}{\Trtvar = 1, L = 1} - \condPr{\Outvar = 1}{\Trtvar = 0, L = 1}
+&& \text{(define)} \\
+&= 0.30 - 0.40
+&& \text{(substitute)} \\
+&= -0.10
+&& \text{(subtract)}
+\ea
+$$ {#eq-crude-vs-stratified-strata}
+
+Ignoring age,
+the risk in each [treatment group](#def-treatment-group) averages the age-specific risks
+in proportion to that group's own age distribution:
+
+$$
+\ba
+\condPr{\Outvar = 1}{\Trtvar = 1}
+&= \frac{100 \cdot 0.05 + 300 \cdot 0.30}{400}
+&& \text{(average)} \\
+&= \frac{5 + 90}{400}
+&& \text{(multiply)} \\
+&= \frac{95}{400}
+&& \text{(add)} \\
+&= 0.2375
+&& \text{(divide)} \\
+\condPr{\Outvar = 1}{\Trtvar = 0}
+&= \frac{500 \cdot 0.10 + 100 \cdot 0.40}{600}
+&& \text{(average)} \\
+&= \frac{50 + 40}{600}
+&& \text{(multiply)} \\
+&= \frac{90}{600}
+&& \text{(add)} \\
+&= 0.15
+&& \text{(divide)} \\
+\RD_{\text{crude}}
+&= \condPr{\Outvar = 1}{\Trtvar = 1} - \condPr{\Outvar = 1}{\Trtvar = 0}
+&& \text{(define)} \\
+&= 0.2375 - 0.15
+&& \text{(substitute)} \\
+&= 0.0875
+&& \text{(subtract)}
+\ea
+$$ {#eq-crude-vs-stratified-crude}
+
+@fig-crude-vs-stratified-rd shows the reversal.
+
+::::{#fig-crude-vs-stratified-rd}
+
+```{r}
+#| label: crude-vs-stratified-rd-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Bar chart of the risk of death for treated and untreated adults in three
+#|   panels. The bar for the treated is lower among younger adults,
+#|   0.05 against 0.10, and among older adults, 0.30 against 0.40.
+#|   For everyone together, the bar for the treated is higher,
+#|   0.2375 against 0.15.
+age_levels <- c("Younger", "Older", "Everyone")
+death_risks <- tibble::tribble(
+  ~age,       ~group,      ~people, ~deaths,
+  "Younger",  "Treated",   100,     5,
+  "Younger",  "Untreated", 500,     50,
+  "Older",    "Treated",   300,     90,
+  "Older",    "Untreated", 100,     40,
+  "Everyone", "Treated",   400,     95,
+  "Everyone", "Untreated", 600,     90
+) |>
+  dplyr::mutate(risk = deaths / people, age = factor(age, age_levels))
+ggplot2::ggplot(death_risks) +
+  ggplot2::aes(x = group, y = risk) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
+  ggplot2::facet_wrap(ggplot2::vars(age)) +
+  ggplot2::expand_limits(y = 0.45) +
+  ggplot2::labs(x = "", y = "Risk of death within a year") +
+  ggplot2::theme_bw()
+```
+
+[Risk](#def-risk-epi) of death by [treatment](@pds:def-exposure) in the [population](@sds:def-population) of @exm-crude-vs-stratified-rd.
+The treated have less risk within each age group
+and more risk when the two groups are combined.
+
+::::
+
+The crude risk difference of $+0.0875$ is a correct *descriptive* answer:
+in this population,
+treated adults really did die more often than untreated adults.
+It is a misleading answer to the *causal* question
+"would treating someone raise or lower their risk?",
+because 75% of the treated group is older,
+compared with about 17% of the untreated group.
+If age were the only factor that influenced both who was treated and who died,
+the age-specific risk differences ($-0.05$ and $-0.10$)
+would compare like with like,
+and they say that treatment lowers risk.
+The rest of this chapter makes precise
+when a comparison of this kind has a causal interpretation.
+
+:::
