@@ -7,12 +7,12 @@ Let $T$ be the time of a participant's first event of any type. <!-- check-term-
 Let $T_k^*$ equal $T$ if that event has type $k$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 and $\infty$ if it has any other type.
 The **subdistribution hazard** for event type $k$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-denoted $\haz_k^*(t)$,
+denoted $\subdisthazf{k}{t}$,
 is the [hazard](#def-hazard) of $T_k^*$ [@fine1999proportional;
 @wiktionary_subdistribution; @wiktionary_hazard]:
 
 $$
-\haz_k^*(t) \eqdef \condp{T_k^* = t}{T_k^* \ge t}
+\subdisthazf{k}{t} \eqdef \condp{T_k^* = t}{T_k^* \ge t}
 $$ {#eq-subdist-hazard}
 
 Its [denominator](@mds:def-denominator) includes the participants who haven't had an event before time $t$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->

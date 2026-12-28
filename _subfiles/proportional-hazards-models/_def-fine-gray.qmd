@@ -15,9 +15,9 @@ for event type $k$ is a [Cox model](#def-ph-model) for the [subdistribution haza
 @wiktionary_subdistribution; @wiktionary_hazards]:
 
 $$
-\haz_k^*(t \given \vx) \eqdef \haz_{k,0}^*(t) \cdot \expf{\reglincomb}
+\subdisthazf{k}{t \given \vx} \eqdef \subdisthazf{k,0}{t} \cd \expf{\reglincomb}
 $$ {#eq-fine-gray}
 
-Here $\haz_{k,0}^*(t)$ is the [baseline](#def-base-hazard) subdistribution hazard.
+Here $\subdisthazf{k,0}{t}$ is the [baseline](#def-base-hazard) subdistribution hazard.
 As in a Cox model, the [ratio](@mds:def-ratio) of two people's subdistribution hazards doesn't change over time.
 :::
