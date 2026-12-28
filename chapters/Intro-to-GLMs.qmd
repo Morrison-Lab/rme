@@ -74,84 +74,33 @@ individually
 
 ## Example: Adelie penguins
 
-```{r}
-#| label: fig-palmer-1
-#| fig-cap: Palmer penguins
-#| echo: false
+@fig-palmer-1 shows the body mass and bill length of Adelie penguins.
+Heavier penguins tend to have longer bills.
 
-library(ggplot2)
-library(plotly)
-library(dplyr)
-ggpenguins <-
-  palmerpenguins::penguins |>
-  dplyr::filter(species == "Adelie") |>
-  ggplot(
-  ) +
-  aes(x = bill_length_mm, y = body_mass_g) +
-  geom_point() +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-
-print(ggpenguins)
-```
+{{< include _subfiles/Intro-to-GLMs/_fig-palmer-scatter.qmd >}}
 
 ## Linear regression
 
-```{r}
-#| label: fig-palmer-2
-#| fig-cap: Palmer penguins with linear regression fit
-ggpenguins2 <-
-  ggpenguins +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ x,
-    geom = "smooth"
-  )
+@fig-palmer-2 adds a straight line,
+[fitted](@sds:def-fitted-model) by [linear regression](@sds:def-linear-regression).
 
-ggpenguins2 |> print()
-```
+{{< include _subfiles/Intro-to-GLMs/_fig-palmer-line.qmd >}}
 
 ## Curved regression lines
 
-```{r}
-#| label: fig-palmer-3
-#| fig-cap: Palmer penguins - curved regression lines
-ggpenguins2 <- ggpenguins +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ log(x),
-    geom = "smooth"
-  ) +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-ggpenguins2
-```
+A regression line can also be curved.
+@fig-palmer-3 uses the [logarithm](@mds:def-natural-log) of bill length in place of bill length.
+For the bill lengths in these [data](@sds:def-data-set), the curve is close to the straight line in @fig-palmer-2.
+
+{{< include _subfiles/Intro-to-GLMs/_fig-palmer-curve.qmd >}}
 
 ## Multiple regression
 
-```{r}
-#| label: fig-palmer-4
-#| fig-cap: "Palmer penguins - multiple groups"
+A regression can use more than one [predictor](#def-predictors).
+@fig-palmer-4 uses bill length and species,
+and each species gets its own line.
 
-ggpenguins <-
-  palmerpenguins::penguins |>
-  ggplot(
-    aes(
-      x = bill_length_mm,
-      y = body_mass_g,
-      color = species
-    )
-  ) +
-  geom_point() +
-  stat_smooth(
-    method = "lm",
-    formula = y ~ x,
-    geom = "smooth"
-  ) +
-  xlab("Bill length (mm)") +
-  ylab("Body mass (g)")
-ggpenguins |> print()
-```
+{{< include _subfiles/Intro-to-GLMs/_fig-palmer-species.qmd >}}
 
 ## Modeling non-Gaussian outcomes
 
