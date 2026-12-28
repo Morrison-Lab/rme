@@ -77,7 +77,8 @@ compute_marginal_rd <- function(model,
   mean(risk_exposed) - mean(risk_unexposed)
 }
 
-# rd_hat is defined in _sec-marginal-risk-differences.qmd (chunk wcgs-causal-marginal-rd);
+# rd_hat is defined in _exm-causal-marginal-rd.qmd (chunk wcgs-causal-marginal-rd);
 # alias it here so both computation paths stay in sync
 marginal_rd_est <- rd_hat
+marginal_rd_est
 ```

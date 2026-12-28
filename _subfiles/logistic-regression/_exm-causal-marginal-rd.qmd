@@ -1,0 +1,61 @@
+:::{#exm-causal-marginal-rd}
+#### Estimated causal marginal risk difference in the WCGS
+
+@exm-wcgs-causal-marginal-risks [estimates](@sds:def-estimate) the two [causal marginal risks](#def-causal-marginal-risk) of CHD,
+$\eprob_1$ for Type A behavior and $\eprob_0$ for Type B behavior.
+The [causal marginal risk difference](#def-causal-marginal-rd) is estimated by their difference: <!-- check-term-links: allow: the subtraction of two numbers, which the linked definition states -->
+
+```{r}
+#| label: wcgs-causal-marginal-rd
+rd_hat <- pi1_hat - pi0_hat
+rd_hat
+```
+
+$$
+\ba
+\Est{\text{CMRD}}
+&= \eprob_1 - \eprob_0
+&& \text{(definition)}
+\\
+&\approx `r round(pi1_hat, 4)` - `r round(pi0_hat, 4)`
+&& \text{(substitute)}
+\\
+&\approx `r round(rd_hat, 4)`
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-causal-marginal-rd}
+
+@fig-causal-marginal-rd compares this estimate with the [observed marginal risk difference](#def-observed-marginal-rd) from @exm-observed-marginal-rd.
+The [estimated](@sds:def-estimate) causal marginal risk difference is smaller,
+since [g-computation](#def-g-computation) adjusts for age
+and the Type A men in the WCGS are older on average.
+
+::: {#fig-causal-marginal-rd}
+
+```{r}
+#| label: causal-marginal-rd-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two bars of estimated risk differences between Type A and Type B behavior.
+#|   The bar for the observed marginal risk difference is at about 0.062.
+#|   The bar for the causal marginal risk difference is lower, at about 0.056.
+marginal_differences <- tibble::tribble(
+  ~type, ~difference,
+  "Causal", rd_hat,
+  "Observed", rd_obs
+)
+ggplot2::ggplot(marginal_differences) +
+  ggplot2::aes(x = type, y = difference) +
+  ggplot2::geom_col(width = 0.5) +
+  ggplot2::scale_x_discrete(limits = rev) +
+  ggplot2::labs(x = "Marginal risk difference", y = "Estimate") +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [observed marginal risk difference](#def-observed-marginal-rd)
+and [causal marginal risk difference](#def-causal-marginal-rd) of CHD,
+Type A minus Type B.
+
+:::
+
+:::
