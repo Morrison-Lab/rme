@@ -1,59 +1,20 @@
-:::{#def-predictive-margins}
-
-#### Predictive margins
-
-A **predictive margin** is the fitted risk $\hat\pi(a, z)$
-averaged over a chosen set of observations $S$
-[the term is due to @graubard1999predictive;
-@lane1982analysis develop the underlying standardization-as-prediction framework]:
-
-$$
-\widehat{\text{PM}}(a \mid S) \eqdef \frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i}
-$$
-
-using the shorthand $\hat\pi_{a,i} = \hat\pi(a, z_i)$ from @def-g-computation,
-where $|S|$ is the number of observations in $S$.
-The choice of the averaging set $S$ determines which [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) the margin targets;
-the two standard choices each have their own name.
-:::
+{{< include _subfiles/logistic-regression/_def-predictive-margins.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#rem-predictive-margins-terminology}
-#### Where the term "predictive margins" is used
-
-The term "predictive margins" is commonly used in social science
-and in Stata's `margins` command.
-:::
+{{< include _subfiles/logistic-regression/_rem-predictive-margins-terminology.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-full-sample-predictive-margin}
-
-#### Full-sample predictive margin
-
-The **full-sample predictive margin** averages the fitted risks
-over the **whole sample** $S = \{1, \dots, n\}$:
-
-$$
-\widehat{\text{PM}}(a) \eqdef \frac{1}{n}\sumin \hat\pi_{a,i} = \hat\pi_a
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_rem-predictive-margin-sets.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-full-sample-pm}
+{{< include _subfiles/logistic-regression/_def-full-sample-predictive-margin.qmd >}}
 
-#### Illustration: full-sample predictive margin
+{{< slidebreak >}}
 
-In the WCGS example (@exm-wcgs-causal-marginal-risks),
-the [g-computation](#def-g-computation) estimate $\hat\pi_1$ is simultaneously
-the full-sample predictive margin $\widehat{\text{PM}}(1)$:
-both are the same average $\frac{1}{n}\sumin \hat\pi_{1,i}$
-of the fitted Type A risks over the whole sample.
-
-:::
+{{< include _subfiles/logistic-regression/_exm-full-sample-pm.qmd >}}
 
 Because the [full-sample predictive margin](#def-full-sample-predictive-margin) is defined identically
 to the g-computation [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) (@exm-full-sample-pm),
@@ -61,22 +22,7 @@ it inherits the same consistency guarantee:
 
 {{< slidebreak >}}
 
-:::{#cor-full-sample-pm}
-
-#### Full-sample predictive margin estimates the causal marginal risk
-
-The [full-sample predictive margin](#def-full-sample-predictive-margin) is consistent
-for the causal marginal risk $\pi_a$ (@def-causal-marginal-risk):
-
-$$\widehat{\text{PM}}(a) = \hat\pi_a \overset{p}{\to} \pi_a$$
-
-::: {.proof}
-The full-sample predictive margin $\frac{1}{n}\sumin \hat\pi_{a,i}$
-is, term for term, the g-computation [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat\pi_a$ of @def-g-computation,
-so its consistency for $\pi_a$ is exactly @thm-g-computation-consistency.
-:::
-
-:::
+{{< include _subfiles/logistic-regression/_cor-full-sample-pm.qmd >}}
 
 The WCGS [predictive margin](#def-predictive-margins) computed in @exm-full-sample-pm
 is therefore consistent for the [causal marginal risk](#def-causal-marginal-risk) $\pi_1$

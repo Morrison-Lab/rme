@@ -1,0 +1,42 @@
+:::{#exm-full-sample-pm}
+
+#### Illustration: full-sample predictive margin
+
+In the WCGS example (@exm-wcgs-causal-marginal-risks),
+the [g-computation](#def-g-computation) [estimate](@sds:def-estimate) $\eprob_1$ is simultaneously
+the [full-sample predictive margin](#def-full-sample-predictive-margin) $\Est{\text{PM}}(1)$:
+both are the same average $\frac{1}{\nobs}\sumin \eprob_{1,i}$
+of the [fitted risks](#def-risk-epi) under Type A over the whole [sample](@sds:def-sample).
+@fig-full-sample-pm shows those fitted risks and their average.
+The [histogram](@sds:def-histogram) has one [bin](@sds:def-bin) per [percentage point](https://en.wikipedia.org/wiki/Percentage_point),
+because its values lie between 6% and 22%.
+
+::: {#fig-full-sample-pm}
+
+```{r}
+#| label: full-sample-pm-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Histogram of the fitted risks of CHD for all men if each were Type A.
+#|   The bars run from about 0.06 to 0.22.
+#|   They are tallest at the lowest risks and shrink toward the highest ones.
+#|   A red vertical line marks the average, about 0.11.
+library(ggplot2)
+type_a_risks <- wcgs_counterfactual_a |>
+  mutate(risk = predict(fit, newdata = wcgs_counterfactual_a, type = "response"))
+
+ggplot(type_a_risks) +
+  aes(x = risk) +
+  geom_histogram(binwidth = 0.01, boundary = 0, fill = "gray75", color = "gray30") +
+  geom_vline(xintercept = pi1_hat, color = "firebrick", linewidth = 1) +
+  labs(x = "Fitted risk of CHD under Type A", y = "Number of men") +
+  theme_bw()
+```
+
+[Fitted risks](#def-risk-epi) of coronary heart disease if every man in the Western Collaborative Group Study were Type A.
+The red line marks their average,
+the [full-sample predictive margin](#def-full-sample-predictive-margin).
+
+:::
+
+:::

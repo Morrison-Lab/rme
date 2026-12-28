@@ -1,0 +1,20 @@
+:::{#def-subgroup-predictive-margin}
+
+#### Exposed-subgroup predictive margin
+<!-- no-graph: its argument names an exposure group, so it takes one value per group, and the example after this definition plots one of them -->
+
+The **exposed-subgroup predictive margin** is the [predictive margin](#def-predictive-margins)
+over only the [observations](@sds:def-observation) whose observed [exposure](@pds:def-exposure) is $\Trtvar = a$,
+$S = \setbuild{i}{\Trtvar_i = a}$.
+It is denoted $\eprob_a(a)$:
+
+$$
+\eprob_a(a) \eqdef \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \eprob_{a,i}
+$$ {#eq-subgroup-predictive-margin}
+
+Here $\groupsize{a}$ is the number of observations with $\Trtvar_i = a$.
+The subscript records the exposure level at which the model [predicts](#def-predicted-value) the [risks](#def-risk-epi),
+and the [argument](@mcs:def-argument) records the subgroup over which the margin [averages](@sds:def-sample-mean) them.
+The [full-sample predictive margin](#def-full-sample-predictive-margin) $\eprob_a$ averages over every observation instead.
+
+:::

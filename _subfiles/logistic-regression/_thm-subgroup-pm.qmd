@@ -1,0 +1,72 @@
+:::{#thm-subgroup-pm}
+
+#### Exposed-subgroup predictive margin estimates the observed marginal risk
+
+Suppose:
+
+- the [data](@sds:def-data-set) $(\Outvar_i, \Trtvar_i, Z_i)$, $i = 1, \dots, \nobs$,
+  are drawn [i.i.d.](@pds:def-iid) from the [population](@sds:def-population),
+- the outcome regression is correctly specified,
+- and, as in @thm-g-computation-consistency,
+  the [norm](@lads:def-norm) of every [predictor](#def-predictors) [vector](@lads:def-column-vector) is at most some constant $B$:
+  $\norm{\predvar_{a,i}} \le B$ for every $i$.
+
+Then the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) is [consistent](@sds:def-consistent)
+for the [observed marginal risk](#def-observed-marginal-risk) $\prob\paren{a}$:
+
+$$
+\eprob_a(a) \inprob \prob\paren{a}
+$$ {#eq-subgroup-pm-consistent}
+
+::: {.proof}
+
+Split the [estimator](@sds:def-estimator) into the average of the **true** conditional risks
+over the exposed subgroup plus an estimation-error term:
+
+$$
+\ba
+\eprob_a(a)
+&= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \eprobf{a, z_i}
+&& \text{[definition]}
+\\
+&= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\prob\paren{a, z_i}}
++ \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\prob\paren{a, z_i}}}
+&& \text{[split each fitted risk]}
+\ea
+$$ {#eq-subgroup-pm-split}
+
+The estimation-error term converges to zero in probability
+by the same bounded-predictor Lipschitz bound as in @thm-g-computation-consistency:
+
+$$
+\ba
+\frac{1}{\groupsize{a}}\sum_{i : \Trtvar_i = a}\abs{\eprobf{a, z_i} - \teal{\prob\paren{a, z_i}}}
+&\le \tfrac{B}{4}\,\norm{\eb - \b^*}
+&& \text{[Lipschitz bound]}
+\\
+&\inprob 0
+&& \text{[consistency of } \eb \text{]}
+\ea
+$$ {#eq-subgroup-pm-error}
+
+The [observations](@sds:def-observation) with $\Trtvar_i = a$ are a [random sample](@sds:def-random-sample)
+from the [conditional distribution](@pds:def-cond-distribution) of $Z$ in the exposed subgroup.
+So the weak law of large numbers gives:
+
+$$
+\frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\prob\paren{a, z_i}}
+\inprob \condE{\teal{\prob\paren{a, Z}}}{\Trtvar = a}
+$$ {#eq-subgroup-pm-wlln}
+
+Finally, @thm-observed-marginal-risk identifies this [conditional expectation](@pds:def-cond-expectation)
+with the observed marginal risk:
+
+$$
+\condE{\teal{\prob\paren{a, Z}}}{\Trtvar = a} = \prob\paren{a}
+$$ {#eq-subgroup-pm-identify}
+
+Combining the three steps gives @eq-subgroup-pm-consistent.
+
+:::
+
+:::
