@@ -40,8 +40,7 @@ $$
 \evb \inprob \vb^*
 $$ {#eq-g-computation-mle}
 
-By @thm-logistic-cond-risk,
-each conditional risk is the [expit](#def-expit) of a [linear predictor](#def-linear-predictor).
+@thm-logistic-cond-risk gives each conditional risk as the [expit](#def-expit) of a [linear predictor](#def-linear-predictor).
 @cor-deriv-expit gives the [derivative of](@mds:def-derivative) the [expit function](#def-expit),
 which is at most $\tfrac{1}{4}$.
 By the [mean value theorem](https://en.wikipedia.org/wiki/Mean_value_theorem),
