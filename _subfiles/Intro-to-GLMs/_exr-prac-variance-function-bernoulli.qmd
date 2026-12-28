@@ -1,0 +1,24 @@
+::: {#exr-prac-variance-function-bernoulli}
+#### Variance function of the Bernoulli distribution
+
+Consider $\Outvar \sim \Bernoulli(\prob)$.
+
+Find the [variance function](#def-variance-function),
+as in [Exercise @exr-prac-variance-function-poisson].
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+The [variance](@pds:def-variance) of a [Bernoulli distribution](@pds:def-bernoulli) is $\prob(1-\prob)$,
+and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$.
+Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+
+$$
+V(\prob) = \prob(1-\prob)
+$$ {#eq-prac-variance-function-bernoulli}
+
+The variance is largest at $\prob = 0.5$.
+
+:::

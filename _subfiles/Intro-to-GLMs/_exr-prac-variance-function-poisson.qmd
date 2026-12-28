@@ -1,0 +1,29 @@
+::: {#exr-prac-variance-function-poisson}
+#### Variance function of the Poisson distribution
+(adapted from @dobson4e, Chapter 3, and @dunn2018generalized, Chapter 5)
+
+The [variance](@pds:def-variance) of a [distribution](@pds:def-distribution)
+in the [exponential dispersion family](#def-exponential-dispersion-family) has the form $\Varf{\Outvar} = \phi\, V(\mean)$.
+In this product, $V$ is the [variance function](#def-variance-function)
+and $\phi$ is the [dispersion parameter](#def-dispersion-parameter).
+
+Consider $\Outvar \sim \Pois(\mean)$.
+
+Find the variance function.
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+The [variance](@pds:def-variance) of a [Poisson distribution](@pds:def-poisson) equals its mean,
+and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$.
+Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+
+$$
+V(\mean) = \mean
+$$ {#eq-prac-variance-function-poisson}
+
+Overdispersion occurs when the empirical variance exceeds the mean.
+
+:::
