@@ -1,7 +1,10 @@
 ---
 title: "Goodness of Fit and Model Selection for Linear Models"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-linear-models-fit-and-selection.html
+      - ../moved-anchors.html
   revealjs:
     output-file: linear-models-fit-and-selection-slides.html
   pdf:
