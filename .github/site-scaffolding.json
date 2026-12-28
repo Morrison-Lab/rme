@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "path": "chapters/dependency-graph.js",
+      "source_path": "build-dependency-graph/dependency-graph.js",
+      "commit": "4756010713d4a24834f8a1847e306be7e54fc76b",
+      "sha256": "9a700d732f9bc4697a9a9bfcbdfd645a6598b3575003403e59e7852ce5f695a0",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/4756010713d4a24834f8a1847e306be7e54fc76b/build-dependency-graph/dependency-graph.js",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "tools/build_dependency_graph.py",
+      "source_path": "build-dependency-graph/build_dependency_graph.py",
+      "commit": "b26c5a32ecb3ed8812e49087350b15a4d7f25b2e",
+      "sha256": "3b0ad443bc6100a3d50ff491cc2ce18648493ff463cda12767573b93c1029888",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/b26c5a32ecb3ed8812e49087350b15a4d7f25b2e/build-dependency-graph/build_dependency_graph.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "tools/tests/test_build_dependency_graph.py",
+      "source_path": "build-dependency-graph/tests/test_build_dependency_graph.py",
+      "commit": "b26c5a32ecb3ed8812e49087350b15a4d7f25b2e",
+      "sha256": "abfd8cb949abfd3b9e95cabadc8e459fb7d4247582075a552f0401ea8336c8c0",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/b26c5a32ecb3ed8812e49087350b15a4d7f25b2e/build-dependency-graph/tests/test_build_dependency_graph.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "fit-slide-math.html",
+      "source_path": "fit-slide-math.html",
+      "commit": "83a0ac020f0bbbc77da838f81c9dff515d241c17",
+      "sha256": "7f64c038903f2e5b8fac6f9ef73900e368bde73d34f2119844e60ccc9984dcd5",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/83a0ac020f0bbbc77da838f81c9dff515d241c17/fit-slide-math.html",
+      "source_repo": "Morrison-Lab/qwt",
+      "source_ref": "main"
+    }
+  ]
+}
