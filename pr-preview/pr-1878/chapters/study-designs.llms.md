@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-27: 20:07:18 (UTC)
+Last modified: 2026-12-28: 0:25:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -812,7 +812,7 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 >
 > *Remark 4* (Links to the Cox model, and limits of matching).
 >
-> The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik): a [matched set](#def-matched-set) plays the role of a [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set), and its case plays the role of the person who fails. The [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html) function uses this fact. It fits a stratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each set is a stratum [\[16\]](#ref-therneau2024survival).
+> The [conditional likelihood](#def-matched-conditional-lik) has the form of a [Cox partial likelihood](../chapters/exam-formula-sheet.llms.md#def-ph-partial-lik): a [matched set](#def-matched-set) plays the role of a [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set), and its case plays the role of the person who fails. The [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html) function uses this fact. It fits a stratified [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each set is a stratum [\[16\]](#ref-therneau2024survival).
 >
 > A matching variable has the same value for everyone in a set, so its term cancels in [Equation 10](#eq-matched-set-prob) just as the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) does. A matched study therefore can’t [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the association between a matching variable and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
 

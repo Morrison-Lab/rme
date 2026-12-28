@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-27: 20:07:18 (UTC)
+Last modified: 2026-12-28: 0:25:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -129,12 +129,12 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 >
 > **Definition 1 (Additive hazards model, Aalen’s additive model)**
 >
-> An **additive hazards model**, also called **Aalen’s additive model**, is a model for the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) given a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $p$ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[1\]](#ref-wiktionary_additive), [\[2\]](#ref-wiktionary_hazards), [\[3\]](#ref-wiktionary_model). It adds the covariates’ contributions together, and each [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) is a function of time [\[4, Sec. 2\]](#ref-lu2022additive), [\[5\]](#ref-aalen1989linear):
+> An **additive hazards model**, also called **Aalen’s additive model**, is a model for the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) given a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $p$ [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[1\]](#ref-wiktionary_additive), [\[2\]](#ref-wiktionary_hazards), [\[3\]](#ref-wiktionary_model). It adds the covariates’ contributions together, and each [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) is a function of time [\[4, Sec. 2\]](#ref-lu2022additive), [\[5\]](#ref-aalen1989linear):
 >
 > $${\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0(t) + \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)}_{p \times 1}
 > \tag{1}$$
 >
-> Here $\beta_0(t)$ is the hazard at time $t$ when every covariate is 0, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)$ is the vector of the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) $\beta_1(t), \ldots, \beta_p(t)$.
+> Here $\beta_0(t)$ is the hazard at time $t$ when every covariate is 0, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t)$ is the vector of the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\beta_1(t), \ldots, \beta_p(t)$.
 
 > **NOTE:**
 >
@@ -260,7 +260,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> **Example 3 (Reading a cumulative coefficient from its slope)** At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_j(t)$. In [Example 1](#exm-additive-haz), the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of exposure is constant, and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
+> **Example 3 (Reading a cumulative coefficient from its slope)** At time $t$, the curve $B_j(t)$ has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_j(t)$. In [Example 1](#exm-additive-haz), the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of exposure is constant, and its [cumulative coefficient](#def-cumulative-coef) is a straight line:
 >
 > $$B_1(t) = \int_0^t 0.05 \, du = 0.05 \cdot t
 > \tag{6}$$
@@ -378,7 +378,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 >
 > **Definition 3 (Aalen estimator)**
 >
-> The **Aalen estimator** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [cumulative coefficients](#def-cumulative-coef) $B_0(t), B_1(t), \ldots, B_p(t)$ together [\[8\]](#ref-wiktionary_estimator). At each event time, it regresses event [indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), and it adds up the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) from those regressions [\[4, Sec. 3\]](#ref-lu2022additive):
+> The **Aalen estimator** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [cumulative coefficients](#def-cumulative-coef) $B_0(t), B_1(t), \ldots, B_p(t)$ together [\[8\]](#ref-wiktionary_estimator). At each event time, it regresses event [indicators](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), and it adds up the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) from those regressions [\[4, Sec. 3\]](#ref-lu2022additive):
 >
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{B}}\vphantom{B}}}(t) \stackrel{\text{def}}{=}\sum_{i:\, t_i \le t}
 > \underbrace{{\mathopen{}\left({\mathbf{X}_i}^{\top} \mathbf{X}_i\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
@@ -418,7 +418,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > n_relapse <- sum(anderson_week1$relapse_now)
 > ```
 >
-> The [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for men is $2 / 20 = 0.1$, because 2 of the 20 men and none of the 22 women relapse in week 1. [Figure 5](#fig-aalen-est-first-step) shows the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+> The [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) for men is $2 / 20 = 0.1$, because 2 of the 20 men and none of the 22 women relapse in week 1. [Figure 5](#fig-aalen-est-first-step) shows the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
 >
 > > **NOTE:**
 > >
@@ -444,7 +444,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> *Remark 1* (Omitting a regression that has no unique solution). The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) in [Equation 10](#eq-aalen-est) is defined only if the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{X}_i$ are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent). When it is not defined, that term of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is set to 0 [\[4, Sec. 3\]](#ref-lu2022additive). For example, only men are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) in week 23 of the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) for that week cannot separate the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) for sex from the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept).
+> *Remark 1* (Omitting a regression that has no unique solution). The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) in [Equation 10](#eq-aalen-est) is defined only if the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{X}_i$ are [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent). When it is not defined, that term of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is set to 0 [\[4, Sec. 3\]](#ref-lu2022additive). For example, only men are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) in week 23 of the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) for that week cannot separate the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) for sex from the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept).
 
 > **NOTE:**
 >
@@ -619,7 +619,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >
 > > Figure 7: [Aalen estimates](#def-aalen-est) of the [cumulative coefficients](#def-cumulative-coef) for treatment, sex, and `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement. The dashed curves are pointwise 95% [confidence limits](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
-> [Table 1](#tbl-aalen-est-leukemia) gives the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html). The signs of the [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) agree with the signs of the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) in `anderson_cox1`: the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
+> [Table 1](#tbl-aalen-est-leukemia) gives the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html). The signs of the [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) agree with the signs of the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) in `anderson_cox1`: the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
 >
 > > **NOTE:**
 > >
