@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-27: 23:55:47 (UTC)
+Last modified: 2026-12-28: 0:32:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -130,7 +130,7 @@ Whether any of the three is a good idea depends on [the purpose of the model](..
 
 > **TIP:**
 >
-> David Rocke’s Epi 204 lecture [*Variable Selection and Model Choice*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-08.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-4%20Variable%20Selection%20and%20Model%20Choice.pdf)) covers comparing logistic models with [`drop1()`](https://rdrr.io/r/stats/add1.html), [`add1()`](https://rdrr.io/r/stats/add1.html), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), stepwise selection with [`step()`](https://rdrr.io/r/stats/step.html), and how heavy variable selection produces spurious findings and [overfitting](../chapters/predictor-selection.llms.md#def-overfitting) [\[3\]](#ref-rocke2021epi204).
+> David Rocke’s Epi 204 lecture [*Variable Selection and Model Choice*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-08.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-4%20Variable%20Selection%20and%20Model%20Choice.pdf)) covers comparing logistic models with [`drop1()`](https://rdrr.io/r/stats/add1.html), [`add1()`](https://rdrr.io/r/stats/add1.html), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), stepwise selection with [`step()`](https://rdrr.io/r/stats/step.html), and how heavy variable selection produces spurious findings and [overfitting](#def-overfitting) [\[3\]](#ref-rocke2021epi204).
 
 Testing-based selection methods use statistical tests (such as [F-tests](../chapters/linear-models-fit-and-selection.llms.md#sec-partial-F-test) or [likelihood ratio tests](../chapters/multiple-logistic-regression.llms.md#def-lrt)) to decide which predictors to include in a model.
 
@@ -140,12 +140,12 @@ Testing-based selection methods use statistical tests (such as [F-tests](../chap
 >
 > Stepwise regression has well-known problems:
 >
-> - It tends to select too many variables ([overfitting](../chapters/predictor-selection.llms.md#def-overfitting)).
+> - It tends to select too many variables ([overfitting](#def-overfitting)).
 > - [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) after selection.
 > - It ignores model uncertainty.
 > - Results can be unstable across different samples.
 >
-> Consider using subject-matter knowledge ([DAGs](../chapters/causal-inference.llms.md#sec-pred-sel-dag)), [cross-validation](../chapters/predictor-selection.llms.md#def-kfold), or penalized methods (such as [LASSO](#sec-pred-sel-lasso)) instead. See Heinze et al. [\[2\]](#ref-heinze2018variable) for a thorough review.
+> Consider using subject-matter knowledge ([DAGs](../chapters/causal-inference.llms.md#sec-pred-sel-dag)), [cross-validation](#def-kfold), or penalized methods (such as [LASSO](#sec-pred-sel-lasso)) instead. See Heinze et al. [\[2\]](#ref-heinze2018variable) for a thorough review.
 
 The basic idea of stepwise selection:
 
@@ -773,7 +773,7 @@ The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#
 
 For intermediate values of $\lambda$, some coefficients are exactly zero (excluded), while others are shrunk but non-zero.
 
-The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predictor-selection.llms.md#def-kfold).
+The optimal $\lambda$ is usually chosen by [cross-validation](#def-kfold).
 
 > **NOTE:**
 >

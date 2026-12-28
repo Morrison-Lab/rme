@@ -234,6 +234,16 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cor.callout {
   border-left-color: #00838F;
 }
@@ -244,35 +254,25 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
   border-left-color: #4E342E;
@@ -284,6 +284,36 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-prp.callout {
   border-left-color: #827717;
 }
@@ -294,15 +324,15 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -323,36 +353,6 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1209,7 +1209,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-27: 23:55:47 (UTC)</p>
+      <p class="date">Last modified: 2026-12-28: 0:32:48 (UTC)</p>
     </div>
   </div>
   
@@ -1541,23 +1541,23 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
 </figcaption><div aria-describedby="tbl-wcgs-demos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="uvwoxzzqfp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uvwoxzzqfp table {
+<div id="gubhwaftqj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gubhwaftqj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#uvwoxzzqfp thead, #uvwoxzzqfp tbody, #uvwoxzzqfp tfoot, #uvwoxzzqfp tr, #uvwoxzzqfp td, #uvwoxzzqfp th {
+#gubhwaftqj thead, #gubhwaftqj tbody, #gubhwaftqj tfoot, #gubhwaftqj tr, #gubhwaftqj td, #gubhwaftqj th {
   border-style: none;
 }
 
-#uvwoxzzqfp p {
+#gubhwaftqj p {
   margin: 0;
   padding: 0;
 }
 
-#uvwoxzzqfp .gt_table {
+#gubhwaftqj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1583,12 +1583,12 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-left-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_caption {
+#gubhwaftqj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#uvwoxzzqfp .gt_title {
+#gubhwaftqj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1600,7 +1600,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-width: 0;
 }
 
-#uvwoxzzqfp .gt_subtitle {
+#gubhwaftqj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1612,7 +1612,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-top-width: 0;
 }
 
-#uvwoxzzqfp .gt_heading {
+#gubhwaftqj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1624,13 +1624,13 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_bottom_border {
+#gubhwaftqj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_col_headings {
+#gubhwaftqj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1645,7 +1645,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_col_heading {
+#gubhwaftqj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1665,7 +1665,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   overflow-x: hidden;
 }
 
-#uvwoxzzqfp .gt_column_spanner_outer {
+#gubhwaftqj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1677,15 +1677,15 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 4px;
 }
 
-#uvwoxzzqfp .gt_column_spanner_outer:first-child {
+#gubhwaftqj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#uvwoxzzqfp .gt_column_spanner_outer:last-child {
+#gubhwaftqj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#uvwoxzzqfp .gt_column_spanner {
+#gubhwaftqj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1697,11 +1697,11 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   width: 100%;
 }
 
-#uvwoxzzqfp .gt_spanner_row {
+#gubhwaftqj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#uvwoxzzqfp .gt_group_heading {
+#gubhwaftqj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1727,7 +1727,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   text-align: left;
 }
 
-#uvwoxzzqfp .gt_empty_group_heading {
+#gubhwaftqj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1742,15 +1742,15 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   vertical-align: middle;
 }
 
-#uvwoxzzqfp .gt_from_md > :first-child {
+#gubhwaftqj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#uvwoxzzqfp .gt_from_md > :last-child {
+#gubhwaftqj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#uvwoxzzqfp .gt_row {
+#gubhwaftqj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1769,7 +1769,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   overflow-x: hidden;
 }
 
-#uvwoxzzqfp .gt_stub {
+#gubhwaftqj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1782,7 +1782,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#uvwoxzzqfp .gt_stub_row_group {
+#gubhwaftqj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1796,15 +1796,15 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   vertical-align: top;
 }
 
-#uvwoxzzqfp .gt_row_group_first td {
+#gubhwaftqj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#uvwoxzzqfp .gt_row_group_first th {
+#gubhwaftqj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#uvwoxzzqfp .gt_summary_row {
+#gubhwaftqj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1814,16 +1814,16 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#uvwoxzzqfp .gt_first_summary_row {
+#gubhwaftqj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_first_summary_row.thick {
+#gubhwaftqj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#uvwoxzzqfp .gt_last_summary_row {
+#gubhwaftqj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1833,7 +1833,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_grand_summary_row {
+#gubhwaftqj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1843,7 +1843,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#uvwoxzzqfp .gt_first_grand_summary_row {
+#gubhwaftqj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1853,7 +1853,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-top-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_last_grand_summary_row_top {
+#gubhwaftqj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1863,11 +1863,11 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_striped {
+#gubhwaftqj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#uvwoxzzqfp .gt_table_body {
+#gubhwaftqj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1876,7 +1876,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_footnotes {
+#gubhwaftqj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1890,7 +1890,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_footnote {
+#gubhwaftqj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1899,7 +1899,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#uvwoxzzqfp .gt_sourcenotes {
+#gubhwaftqj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1913,7 +1913,7 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#uvwoxzzqfp .gt_sourcenote {
+#gubhwaftqj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1921,72 +1921,72 @@ Table&nbsp;2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#uvwoxzzqfp .gt_left {
+#gubhwaftqj .gt_left {
   text-align: left;
 }
 
-#uvwoxzzqfp .gt_center {
+#gubhwaftqj .gt_center {
   text-align: center;
 }
 
-#uvwoxzzqfp .gt_right {
+#gubhwaftqj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#uvwoxzzqfp .gt_font_normal {
+#gubhwaftqj .gt_font_normal {
   font-weight: normal;
 }
 
-#uvwoxzzqfp .gt_font_bold {
+#gubhwaftqj .gt_font_bold {
   font-weight: bold;
 }
 
-#uvwoxzzqfp .gt_font_italic {
+#gubhwaftqj .gt_font_italic {
   font-style: italic;
 }
 
-#uvwoxzzqfp .gt_super {
+#gubhwaftqj .gt_super {
   font-size: 65%;
 }
 
-#uvwoxzzqfp .gt_footnote_marks {
+#gubhwaftqj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#uvwoxzzqfp .gt_asterisk {
+#gubhwaftqj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#uvwoxzzqfp .gt_indent_1 {
+#gubhwaftqj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#uvwoxzzqfp .gt_indent_2 {
+#gubhwaftqj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#uvwoxzzqfp .gt_indent_3 {
+#gubhwaftqj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#uvwoxzzqfp .gt_indent_4 {
+#gubhwaftqj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#uvwoxzzqfp .gt_indent_5 {
+#gubhwaftqj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#uvwoxzzqfp .katex-display {
+#gubhwaftqj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#uvwoxzzqfp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gubhwaftqj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3810,7 +3810,7 @@ Table&nbsp;6: Odds ratio estimates for CHD model
 <span><span class="va">ex_max_gap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">ex_converted</span> <span class="op">-</span> <span class="va">ex_direct</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.</p>
+<p>The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.</p>
 </div>
 </div>
 </div>
@@ -7642,15 +7642,15 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb72-26"><a href="#cb72-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb72-27"><a href="#cb72-27" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_setup-beetles-data.qmd &gt;}}</span>
 <span id="cb72-28"><a href="#cb72-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb72-29"><a href="#cb72-29" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">logistic regression model</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span> can have several <span class="co">[</span><span class="ot">covariates</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span>.</span>
+<span id="cb72-29"><a href="#cb72-29" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">logistic regression model</span><span class="co">](#def-logistic-regression)</span> can have several <span class="co">[</span><span class="ot">covariates</span><span class="co">](#def-predictors)</span>.</span>
 <span id="cb72-30"><a href="#cb72-30" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Likelihood ratio tests</span><span class="co">](#def-lrt)</span> compare such models,</span>
 <span id="cb72-31"><a href="#cb72-31" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">Pearson residuals</span><span class="co">](#def-pearson-residual)</span> show where a model fits poorly.</span>
 <span id="cb72-32"><a href="#cb72-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb72-33"><a href="#cb72-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" title="Prerequisites"}</span>
 <span id="cb72-34"><a href="#cb72-34" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Models for Binary Outcomes</span><span class="co">](logistic-regression.qmd)</span> chapter:</span>
 <span id="cb72-35"><a href="#cb72-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb72-36"><a href="#cb72-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">logistic regression model</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span></span>
-<span id="cb72-37"><a href="#cb72-37" aria-hidden="true" tabindex="-1"></a>  and how to interpret its <span class="co">[</span><span class="ot">coefficients</span><span class="co">](Intro-to-GLMs.qmd#def-linear-predictor)</span></span>
+<span id="cb72-36"><a href="#cb72-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">logistic regression model</span><span class="co">](#def-logistic-regression)</span></span>
+<span id="cb72-37"><a href="#cb72-37" aria-hidden="true" tabindex="-1"></a>  and how to interpret its <span class="co">[</span><span class="ot">coefficients</span><span class="co">](#def-linear-predictor)</span></span>
 <span id="cb72-38"><a href="#cb72-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb72-39"><a href="#cb72-39" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Fitting Logistic Regression Models</span><span class="co">](fitting-logistic-regression-models.qmd)</span> chapter:</span>
 <span id="cb72-40"><a href="#cb72-40" aria-hidden="true" tabindex="-1"></a></span>
@@ -7678,14 +7678,14 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb72-62"><a href="#cb72-62" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video tutorial"}</span>
 <span id="cb72-63"><a href="#cb72-63" aria-hidden="true" tabindex="-1"></a>Josh Starmer's StatQuest video</span>
 <span id="cb72-64"><a href="#cb72-64" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Saturated Models and Deviance*</span><span class="co">](https://www.youtube.com/watch?v=9T0wlKdew6I)</span></span>
-<span id="cb72-65"><a href="#cb72-65" aria-hidden="true" tabindex="-1"></a>explains <span class="co">[</span><span class="ot">saturated models</span><span class="co">](linear-models-fit-and-selection.qmd#def-saturated-model)</span>, <span class="co">[</span><span class="ot">null deviance</span><span class="co">](linear-models-fit-and-selection.qmd#def-null-deviance)</span>, and residual deviance</span>
+<span id="cb72-65"><a href="#cb72-65" aria-hidden="true" tabindex="-1"></a>explains <span class="co">[</span><span class="ot">saturated models</span><span class="co">](#def-saturated-model)</span>, <span class="co">[</span><span class="ot">null deviance</span><span class="co">](#def-null-deviance)</span>, and residual deviance</span>
 <span id="cb72-66"><a href="#cb72-66" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@starmer-statquest</span><span class="co">]</span>.</span>
 <span id="cb72-67"><a href="#cb72-67" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb72-68"><a href="#cb72-68" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb72-69"><a href="#cb72-69" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Video tutorial"}</span>
 <span id="cb72-70"><a href="#cb72-70" aria-hidden="true" tabindex="-1"></a>Josh Starmer's StatQuest video</span>
 <span id="cb72-71"><a href="#cb72-71" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Logistic Regression Details Pt 3: R-squared and p-value*</span><span class="co">](https://www.youtube.com/watch?v=xxFYro8QuXA)</span></span>
-<span id="cb72-72"><a href="#cb72-72" aria-hidden="true" tabindex="-1"></a>explains a likelihood-based pseudo-$R^2$ for <span class="co">[</span><span class="ot">logistic regression</span><span class="co">](logistic-regression.qmd#def-logistic-regression)</span></span>
+<span id="cb72-72"><a href="#cb72-72" aria-hidden="true" tabindex="-1"></a>explains a likelihood-based pseudo-$R^2$ for <span class="co">[</span><span class="ot">logistic regression</span><span class="co">](#def-logistic-regression)</span></span>
 <span id="cb72-73"><a href="#cb72-73" aria-hidden="true" tabindex="-1"></a>and the <span class="co">[</span><span class="ot">likelihood ratio test</span><span class="co">](#def-lrt)</span> of the fitted model against the intercept-only model</span>
 <span id="cb72-74"><a href="#cb72-74" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@starmer-statquest</span><span class="co">]</span>.</span>
 <span id="cb72-75"><a href="#cb72-75" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -7738,7 +7738,7 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb72-122"><a href="#cb72-122" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">slides</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture5_Diagnostics_Logistic_Regression.pdf)</span>)</span>
 <span id="cb72-123"><a href="#cb72-123" aria-hidden="true" tabindex="-1"></a>covers residuals, <span class="co">[</span><span class="ot">leverage</span><span class="co">](#def-leverage-glm)</span>, and influence diagnostics</span>
 <span id="cb72-124"><a href="#cb72-124" aria-hidden="true" tabindex="-1"></a>for grouped and ungrouped logistic models,</span>
-<span id="cb72-125"><a href="#cb72-125" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">overdispersion</span><span class="co">](overdispersion-excess-zeros.qmd#def-overdispersion)</span> <span class="co">&lt;!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture --&gt;</span></span>
+<span id="cb72-125"><a href="#cb72-125" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">overdispersion</span><span class="co">](#def-overdispersion)</span> <span class="co">&lt;!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture --&gt;</span></span>
 <span id="cb72-126"><a href="#cb72-126" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@rocke2021epi204</span><span class="co">]</span>.</span>
 <span id="cb72-127"><a href="#cb72-127" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb72-128"><a href="#cb72-128" aria-hidden="true" tabindex="-1"></a></span>
@@ -7754,10 +7754,10 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb72-138"><a href="#cb72-138" aria-hidden="true" tabindex="-1"></a><span class="fu"># Diagnostics for individual-level data {#sec-individual-diagnostics}</span></span>
 <span id="cb72-139"><a href="#cb72-139" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb72-140"><a href="#cb72-140" aria-hidden="true" tabindex="-1"></a>Single <span class="co">[</span><span class="ot">response residuals</span><span class="co">](#def-response-residual-logistic)</span> say little about the fit of a model</span>
-<span id="cb72-141"><a href="#cb72-141" aria-hidden="true" tabindex="-1"></a>when each <span class="co">[</span><span class="ot">covariate pattern</span><span class="co">](@sds:def-covariate-pattern)</span> has one yes-or-no <span class="co">[</span><span class="ot">outcome</span><span class="co">](Intro-to-GLMs.qmd#def-outcome)</span>.</span>
-<span id="cb72-142"><a href="#cb72-142" aria-hidden="true" tabindex="-1"></a>A model with several numeric <span class="co">[</span><span class="ot">predictors</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span> usually has such patterns.</span>
+<span id="cb72-141"><a href="#cb72-141" aria-hidden="true" tabindex="-1"></a>when each <span class="co">[</span><span class="ot">covariate pattern</span><span class="co">](@sds:def-covariate-pattern)</span> has one yes-or-no <span class="co">[</span><span class="ot">outcome</span><span class="co">](#def-outcome)</span>.</span>
+<span id="cb72-142"><a href="#cb72-142" aria-hidden="true" tabindex="-1"></a>A model with several numeric <span class="co">[</span><span class="ot">predictors</span><span class="co">](#def-predictors)</span> usually has such patterns.</span>
 <span id="cb72-143"><a href="#cb72-143" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Means</span><span class="co">](@sds:def-sample-mean)</span> and smooth curves over many people still help,</span>
-<span id="cb72-144"><a href="#cb72-144" aria-hidden="true" tabindex="-1"></a>and so does the influence of one <span class="co">[</span><span class="ot">observation</span><span class="co">](@sds:def-observation)</span> on the <span class="co">[</span><span class="ot">coefficients</span><span class="co">](Intro-to-GLMs.qmd#def-linear-predictor)</span>.</span>
+<span id="cb72-144"><a href="#cb72-144" aria-hidden="true" tabindex="-1"></a>and so does the influence of one <span class="co">[</span><span class="ot">observation</span><span class="co">](@sds:def-observation)</span> on the <span class="co">[</span><span class="ot">coefficients</span><span class="co">](#def-linear-predictor)</span>.</span>
 <span id="cb72-145"><a href="#cb72-145" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb72-146"><a href="#cb72-146" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/logistic-regression/_setup-wcgs-individual.qmd &gt;}}</span>
 <span id="cb72-147"><a href="#cb72-147" aria-hidden="true" tabindex="-1"></a></span>

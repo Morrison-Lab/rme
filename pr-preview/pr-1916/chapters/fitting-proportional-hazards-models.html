@@ -234,6 +234,16 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -243,16 +253,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -264,65 +264,15 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -334,6 +284,36 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -344,15 +324,35 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1164,7 +1164,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-27: 23:55:47 (UTC)</p>
+      <p class="date">Last modified: 2026-12-28: 0:32:48 (UTC)</p>
     </div>
   </div>
   
@@ -1262,7 +1262,7 @@ window.Quarto = {
 text-align: center;
 }
 </style>
-<!-- check-sources-record: allow: this page holds the estimation sections of the proportional hazards chapter and adds no topic --><p>This chapter <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimates</a> the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">coefficients</a> and the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> of the <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>.</p>
+<!-- check-sources-record: allow: this page holds the estimation sections of the proportional hazards chapter and adds no topic --><p>This chapter <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> and the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> of the <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>.</p>
 <p>Like the <a href="../chapters/proportional-hazards-models.html">Proportional Hazards Models</a> chapter, it colors the <span class="math inline">\({{\color{blue}{\text{baseline hazard}}}}\)</span> and the <span class="math inline">\({{\color{red}{\text{covariate hazard ratio}}}}\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -2240,7 +2240,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {{\color{red}{\theta_{{\mathbb{h
 <p>We maximize this partial likelihood numerically with respect to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> (which determines <span class="math inline">\(\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> and <span class="math inline">\(\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span>). When there are tied event times some adjustments are needed, but the likelihood is similar. Crucially, the baseline hazard never enters, so we obtain <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> without estimating <span class="math inline">\({\mathbb{h}}_0\)</span>.</p>
 </div>
 <div class="notes">
-<p><strong>Stage 2: estimating the baseline hazard.</strong> Once we have the coefficient estimates <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= (\hat\beta_1, \ldots, \hat\beta_p)\)</span> — and hence <span class="math inline">\(\hat\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> and <span class="math inline">\(\hat\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> — the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> by the <a href="#def-breslow-baseline-cuhaz-est">Breslow estimator</a> <span class="citation" data-cites="breslow1975analysis"><a href="#ref-breslow1975analysis" role="doc-biblioref">[3]</a></span>:</p>
+<p><strong>Stage 2: estimating the baseline hazard.</strong> Once we have the coefficient estimates <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= (\hat\beta_1, \ldots, \hat\beta_p)\)</span> — and hence <span class="math inline">\(\hat\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> and <span class="math inline">\(\hat\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> — the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> by the <a href="#def-breslow-baseline-cuhaz-est">Breslow estimator</a> <span class="citation" data-cites="breslow1975analysis"><a href="#ref-breslow1975analysis" role="doc-biblioref">[3]</a></span>:</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="true" aria-label="Toggle callout">
@@ -2292,7 +2292,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {{\color{red}{\theta_{{\mathbb{h
 </div>
 </div>
 <div class="notes">
-<p>Several other <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimators</a> have also been proposed. To derive it as a <a href="https://morrison-lab.github.io/sds/mle-models.html#def-profile-loglik">profile likelihood</a>, substitute the proportional-hazards decomposition into the full censored-data likelihood (<a href="#lem-censored-lik" class="quarto-xref">Lemma&nbsp;2</a>):</p>
+<p>Several other <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimators</a> have also been proposed. To derive it as a <a href="https://morrison-lab.github.io/sds/mle-models.html#def-profile-loglik" class="cross-site-xref">profile likelihood</a>, substitute the proportional-hazards decomposition into the full censored-data likelihood (<a href="#lem-censored-lik" class="quarto-xref">Lemma&nbsp;2</a>):</p>
 </div>
 <p><span id="eq-ph-breslow-full-lik"><span class="math display">\[
 \mathcal{L}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}},\,{\mathbb{h}}_0(\cdot)\right]\mathclose{}
@@ -2301,7 +2301,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {{\color{red}{\theta_{{\mathbb{h
     {\operatorname{exp}\mathopen{}\left\{-{{\color{blue}{{\mathbb{H}}_0(\tilde{T}_j)}}}\,{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right\}\mathclose{}},
 \tag{15}\]</span></span></p>
 <div class="notes">
-<p>where <span class="math inline">\(\delta_j\)</span> is the event <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable">indicator</a> and <span class="math inline">\(\tilde{T}_j\)</span> the observed time for subject <span class="math inline">\(j\)</span> — the same quantities denoted <span class="math inline">\(D_j\)</span> and <span class="math inline">\(Y_j\)</span> in the censored-data likelihood lemma, so <span class="math inline">\(\tilde{T}_j = Y_j = \min(T_j, C_j)\)</span> and <span class="math inline">\(\delta_j = D_j\)</span> — using <span class="math inline">\({\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{\color{blue}{{\mathbb{h}}_0(t)}}}\,{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}\)</span> (by the <a href="../chapters/proportional-hazards-models.html#thm-ph-haz-decomp">hazard decomposition</a>) and <span class="math inline">\(\mathbb{S}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{-{{\color{blue}{{\mathbb{H}}_0(t)}}}\,{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}\right\}\mathclose{}}\)</span> (by the <a href="../chapters/proportional-hazards-models.html#thm-ph-cuhaz">cumulative hazard factorization</a>, using <span class="math inline">\(\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}\)</span> from the <a href="../chapters/intro-to-survival-analysis.html#cor-surv-int-haz">survival/cumulative hazard relationship</a>). Take the coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> as given and maximize over the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> <span class="math inline">\({\mathbb{h}}_0(\cdot)\)</span>. We build up to the Breslow estimator’s profile-likelihood justification through a chain of lemmas: the <a href="#lem-ph-breslow-point-mass">point-mass form</a> of the maximizing hazard, the <a href="#lem-ph-breslow-profile-lik">resulting profile likelihood</a>, the <a href="#lem-ph-breslow-mle">maximizer of each point mass</a>, and the <a href="#lem-ph-breslow-closes-loop">assembly that recovers the partial likelihood</a>.</p>
+<p>where <span class="math inline">\(\delta_j\)</span> is the event <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> and <span class="math inline">\(\tilde{T}_j\)</span> the observed time for subject <span class="math inline">\(j\)</span> — the same quantities denoted <span class="math inline">\(D_j\)</span> and <span class="math inline">\(Y_j\)</span> in the censored-data likelihood lemma, so <span class="math inline">\(\tilde{T}_j = Y_j = \min(T_j, C_j)\)</span> and <span class="math inline">\(\delta_j = D_j\)</span> — using <span class="math inline">\({\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{\color{blue}{{\mathbb{h}}_0(t)}}}\,{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}\)</span> (by the <a href="../chapters/proportional-hazards-models.html#thm-ph-haz-decomp">hazard decomposition</a>) and <span class="math inline">\(\mathbb{S}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{-{{\color{blue}{{\mathbb{H}}_0(t)}}}\,{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}\right\}\mathclose{}}\)</span> (by the <a href="../chapters/proportional-hazards-models.html#thm-ph-cuhaz">cumulative hazard factorization</a>, using <span class="math inline">\(\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}\)</span> from the <a href="../chapters/intro-to-survival-analysis.html#cor-surv-int-haz">survival/cumulative hazard relationship</a>). Take the coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> as given and maximize over the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> <span class="math inline">\({\mathbb{h}}_0(\cdot)\)</span>. We build up to the Breslow estimator’s profile-likelihood justification through a chain of lemmas: the <a href="#lem-ph-breslow-point-mass">point-mass form</a> of the maximizing hazard, the <a href="#lem-ph-breslow-profile-lik">resulting profile likelihood</a>, the <a href="#lem-ph-breslow-mle">maximizer of each point mass</a>, and the <a href="#lem-ph-breslow-closes-loop">assembly that recovers the partial likelihood</a>.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="true" aria-label="Toggle callout">
@@ -2672,7 +2672,7 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in R(t_i)} {{\color{red}{\theta_{{\mathbb{h
 </section><section id="maximizing-the-partial-likelihood" class="level1" data-number="2"><h1 data-number="2">
 <span class="header-section-number">2</span> Maximizing the partial likelihood</h1>
 <div class="notes">
-<p>The <a href="#def-ph-partial-lik">partial likelihood</a> has no closed-form <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum">maximum</a> in general. Software maximizes its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">logarithm</a> with <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson">Newton’s method</a>, which needs the gradient (the partial score) and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian">Hessian</a>. Both <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivatives</a> are <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sums</a> over the event times of summaries of the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
+<p>The <a href="#def-ph-partial-lik">partial likelihood</a> has no closed-form <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> in general. Software maximizes its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> with <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson" class="cross-site-xref">Newton’s method</a>, which needs the gradient (the partial score) and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian" class="cross-site-xref">Hessian</a>. Both <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivatives</a> are <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a> over the event times of summaries of the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 </div>
 <section id="the-log-partial-likelihood" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="the-log-partial-likelihood">
 <span class="header-section-number">2.1</span> The log partial likelihood</h2>
@@ -2843,7 +2843,7 @@ Table&nbsp;1: Follow-up of four subjects
 </div>
 </div>
 <div class="notes">
-<p>In <a href="#eq-ph-risk-set-mean" class="quarto-xref">Equation&nbsp;27</a>, each <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector">covariate vector</a> is multiplied by its subject’s <a href="#lem-ph-which-subject">which-subject-fails probability</a>. So the <a href="#def-ph-risk-set-mean">risk-set covariate mean</a> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> covariate vector of the subject who fails, given that one of the subjects <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> fails at that time.</p>
+<p>In <a href="#eq-ph-risk-set-mean" class="quarto-xref">Equation&nbsp;27</a>, each <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> is multiplied by its subject’s <a href="#lem-ph-which-subject">which-subject-fails probability</a>. So the <a href="#def-ph-risk-set-mean">risk-set covariate mean</a> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> covariate vector of the subject who fails, given that one of the subjects <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> fails at that time.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="true" aria-label="Toggle callout">
@@ -5690,9 +5690,9 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- check-sources-record: allow: this page holds the estimation sections of the proportional hazards chapter and adds no topic --&gt;</span></span>
 <span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>This chapter <span class="co">[</span><span class="ot">estimates</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimate)</span></span>
-<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">coefficients</span><span class="co">](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination)</span> and the <span class="co">[</span><span class="ot">baseline cumulative hazard</span><span class="co">](proportional-hazards-models.qmd#def-base-cuhaz)</span></span>
-<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>of the <span class="co">[</span><span class="ot">proportional hazards model</span><span class="co">](proportional-hazards-models.qmd#def-ph-model)</span>.</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>This chapter <span class="co">[</span><span class="ot">estimates</span><span class="co">](@sds:def-estimate)</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">coefficients</span><span class="co">](@lads:def-linear-combination)</span> and the <span class="co">[</span><span class="ot">baseline cumulative hazard</span><span class="co">](#def-base-cuhaz)</span></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>of the <span class="co">[</span><span class="ot">proportional hazards model</span><span class="co">](#def-ph-model)</span>.</span>
 <span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>Like the <span class="co">[</span><span class="ot">Proportional Hazards Models</span><span class="co">](proportional-hazards-models.qmd)</span> chapter, it colors the</span>
 <span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>$\blue{\text{baseline hazard}}$ and the $\red{\text{covariate hazard ratio}}$.</span>
@@ -5700,16 +5700,16 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" title="Prerequisites"}</span>
 <span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Proportional Hazards Models</span><span class="co">](proportional-hazards-models.qmd)</span> chapter:</span>
 <span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">proportional hazards model</span><span class="co">](proportional-hazards-models.qmd#def-ph-model)</span>,</span>
-<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>  its <span class="co">[</span><span class="ot">baseline hazard</span><span class="co">](proportional-hazards-models.qmd#def-base-hazard)</span>,</span>
-<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>  and its <span class="co">[</span><span class="ot">risk score</span><span class="co">](proportional-hazards-models.qmd#def-risk-score)</span></span>
-<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">cumulative hazard factorization</span><span class="co">](proportional-hazards-models.qmd#thm-ph-cuhaz)</span></span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">proportional hazards model</span><span class="co">](#def-ph-model)</span>,</span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>  its <span class="co">[</span><span class="ot">baseline hazard</span><span class="co">](#def-base-hazard)</span>,</span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>  and its <span class="co">[</span><span class="ot">risk score</span><span class="co">](#def-risk-score)</span></span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">cumulative hazard factorization</span><span class="co">](#thm-ph-cuhaz)</span></span>
 <span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-33"><a href="#cb23-33" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Nonparametric Survival Analysis</span><span class="co">](nonparametric-survival-analysis.qmd)</span> chapter:</span>
 <span id="cb23-34"><a href="#cb23-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">risk set</span><span class="co">](nonparametric-survival-analysis.qmd#def-risk-set)</span></span>
-<span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">interval failure probability</span><span class="co">](nonparametric-survival-analysis.qmd#def-interval-fail-prob)</span></span>
-<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">Nelson-Aalen estimator</span><span class="co">](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)</span></span>
+<span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">risk set</span><span class="co">](#def-risk-set)</span></span>
+<span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">interval failure probability</span><span class="co">](#def-interval-fail-prob)</span></span>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>the <span class="co">[</span><span class="ot">Nelson-Aalen estimator</span><span class="co">](#def-na-cuhaz-est)</span></span>
 <span id="cb23-38"><a href="#cb23-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-39"><a href="#cb23-39" aria-hidden="true" tabindex="-1"></a>From the <span class="co">[</span><span class="ot">Introduction to Survival Analysis</span><span class="co">](intro-to-survival-analysis.qmd)</span> chapter:</span>
 <span id="cb23-40"><a href="#cb23-40" aria-hidden="true" tabindex="-1"></a></span>
@@ -5734,18 +5734,18 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-59"><a href="#cb23-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb23-60"><a href="#cb23-60" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-61"><a href="#cb23-61" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb23-62"><a href="#cb23-62" aria-hidden="true" tabindex="-1"></a>Fitting a <span class="co">[</span><span class="ot">proportional hazards model</span><span class="co">](proportional-hazards-models.qmd#def-ph-model)</span> means estimating two pieces:</span>
+<span id="cb23-62"><a href="#cb23-62" aria-hidden="true" tabindex="-1"></a>Fitting a <span class="co">[</span><span class="ot">proportional hazards model</span><span class="co">](#def-ph-model)</span> means estimating two pieces:</span>
 <span id="cb23-63"><a href="#cb23-63" aria-hidden="true" tabindex="-1"></a>the coefficients $\vb = (\beta_1, \ldots, \beta_p)$ that govern the covariate effects,</span>
-<span id="cb23-64"><a href="#cb23-64" aria-hidden="true" tabindex="-1"></a>and the <span class="co">[</span><span class="ot">baseline hazard</span><span class="co">](proportional-hazards-models.qmd#def-base-hazard)</span> $\haz_0(t)$.</span>
+<span id="cb23-64"><a href="#cb23-64" aria-hidden="true" tabindex="-1"></a>and the <span class="co">[</span><span class="ot">baseline hazard</span><span class="co">](#def-base-hazard)</span> $\haz_0(t)$.</span>
 <span id="cb23-65"><a href="#cb23-65" aria-hidden="true" tabindex="-1"></a>We estimate them in two stages:</span>
 <span id="cb23-66"><a href="#cb23-66" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-67"><a href="#cb23-67" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>estimate $\vb$ by maximizing a <span class="co">[</span><span class="ot">*partial likelihood*</span><span class="co">](#def-ph-partial-lik)</span> in which the unknown baseline $\haz_0(t)$ cancels out,</span>
 <span id="cb23-68"><a href="#cb23-68" aria-hidden="true" tabindex="-1"></a>   so the covariate effects can be fit without committing to a shape for the baseline;</span>
-<span id="cb23-69"><a href="#cb23-69" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>then, with $\evb$ in hand, estimate the <span class="co">[</span><span class="ot">baseline cumulative hazard</span><span class="co">](proportional-hazards-models.qmd#def-base-cuhaz)</span> $\cuhaz_0(t)$ by the <span class="co">[</span><span class="ot">Breslow estimator</span><span class="co">](#def-breslow-baseline-cuhaz-est)</span>.</span>
+<span id="cb23-69"><a href="#cb23-69" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>then, with $\evb$ in hand, estimate the <span class="co">[</span><span class="ot">baseline cumulative hazard</span><span class="co">](#def-base-cuhaz)</span> $\cuhaz_0(t)$ by the <span class="co">[</span><span class="ot">Breslow estimator</span><span class="co">](#def-breslow-baseline-cuhaz-est)</span>.</span>
 <span id="cb23-70"><a href="#cb23-70" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-71"><a href="#cb23-71" aria-hidden="true" tabindex="-1"></a>Throughout, assume for simplicity that there are no tied event times;</span>
 <span id="cb23-72"><a href="#cb23-72" aria-hidden="true" tabindex="-1"></a>let $t_1 &lt; t_2 &lt; \cdots &lt; t_K$ be the distinct event times for the whole data set,</span>
-<span id="cb23-73"><a href="#cb23-73" aria-hidden="true" tabindex="-1"></a>let $R(t_i)$ be the <span class="co">[</span><span class="ot">risk set</span><span class="co">](nonparametric-survival-analysis.qmd#def-risk-set)</span> at time $t_i$,</span>
+<span id="cb23-73"><a href="#cb23-73" aria-hidden="true" tabindex="-1"></a>let $R(t_i)$ be the <span class="co">[</span><span class="ot">risk set</span><span class="co">](#def-risk-set)</span> at time $t_i$,</span>
 <span id="cb23-74"><a href="#cb23-74" aria-hidden="true" tabindex="-1"></a>and let $(i)$ denote the subject who fails at $t_i$ (unique under the no-ties assumption).</span>
 <span id="cb23-75"><a href="#cb23-75" aria-hidden="true" tabindex="-1"></a>Recall the model:</span>
 <span id="cb23-76"><a href="#cb23-76" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -5800,8 +5800,8 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-125"><a href="#cb23-125" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Intro to Survival Analysis</span><span class="co">](intro-to-survival-analysis.qmd)</span> chapter.</span>
 <span id="cb23-126"><a href="#cb23-126" aria-hidden="true" tabindex="-1"></a>One piece carries over from the</span>
 <span id="cb23-127"><a href="#cb23-127" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Nonparametric Survival Analysis</span><span class="co">](nonparametric-survival-analysis.qmd)</span> chapter:</span>
-<span id="cb23-128"><a href="#cb23-128" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">interval failure probability</span><span class="co">](nonparametric-survival-analysis.qmd#def-interval-fail-prob)</span> $q_j(\tau)$</span>
-<span id="cb23-129"><a href="#cb23-129" aria-hidden="true" tabindex="-1"></a>(introduced there ahead of the <span class="co">[</span><span class="ot">Kaplan-Meier</span><span class="co">](nonparametric-survival-analysis.qmd#def-KM-estimator)</span> section, since the</span>
+<span id="cb23-128"><a href="#cb23-128" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">interval failure probability</span><span class="co">](#def-interval-fail-prob)</span> $q_j(\tau)$</span>
+<span id="cb23-129"><a href="#cb23-129" aria-hidden="true" tabindex="-1"></a>(introduced there ahead of the <span class="co">[</span><span class="ot">Kaplan-Meier</span><span class="co">](#def-KM-estimator)</span> section, since the</span>
 <span id="cb23-130"><a href="#cb23-130" aria-hidden="true" tabindex="-1"></a>Kaplan-Meier derivation also relies on it).</span>
 <span id="cb23-131"><a href="#cb23-131" aria-hidden="true" tabindex="-1"></a>From it we build its <span class="co">[</span><span class="ot">first-order approximation</span><span class="co">](#def-first-order-interval-fail-prob)</span>,</span>
 <span id="cb23-132"><a href="#cb23-132" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">censored-data likelihood</span><span class="co">](#lem-censored-lik)</span>,</span>
@@ -5836,7 +5836,7 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-161"><a href="#cb23-161" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-162"><a href="#cb23-162" aria-hidden="true" tabindex="-1"></a>::: notes</span>
 <span id="cb23-163"><a href="#cb23-163" aria-hidden="true" tabindex="-1"></a>Under the proportional-hazards model, the first-order interval failure probability</span>
-<span id="cb23-164"><a href="#cb23-164" aria-hidden="true" tabindex="-1"></a>splits into a shared baseline factor and a subject-specific <span class="co">[</span><span class="ot">hazard ratio</span><span class="co">](proportional-hazards-models.qmd#def-hr-vs-baseline)</span>:</span>
+<span id="cb23-164"><a href="#cb23-164" aria-hidden="true" tabindex="-1"></a>splits into a shared baseline factor and a subject-specific <span class="co">[</span><span class="ot">hazard ratio</span><span class="co">](#def-hr-vs-baseline)</span>:</span>
 <span id="cb23-165"><a href="#cb23-165" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb23-166"><a href="#cb23-166" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-167"><a href="#cb23-167" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_def-ph-first-order-interval-fail-prob.qmd &gt;}}</span>
@@ -5886,15 +5886,15 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-211"><a href="#cb23-211" aria-hidden="true" tabindex="-1"></a>**Stage 2: estimating the baseline hazard.**</span>
 <span id="cb23-212"><a href="#cb23-212" aria-hidden="true" tabindex="-1"></a>Once we have the coefficient estimates $\evb = (\hat\beta_1, \ldots, \hat\beta_p)$ ---</span>
 <span id="cb23-213"><a href="#cb23-213" aria-hidden="true" tabindex="-1"></a>and hence $\hat\diffloghaz(\vx)$ and $\hat\hazfactor(\vx)$ ---</span>
-<span id="cb23-214"><a href="#cb23-214" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">baseline cumulative hazard</span><span class="co">](proportional-hazards-models.qmd#def-base-cuhaz)</span> is <span class="co">[</span><span class="ot">estimated</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimate)</span> by the <span class="co">[</span><span class="ot">Breslow estimator</span><span class="co">](#def-breslow-baseline-cuhaz-est)</span></span>
+<span id="cb23-214"><a href="#cb23-214" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">baseline cumulative hazard</span><span class="co">](#def-base-cuhaz)</span> is <span class="co">[</span><span class="ot">estimated</span><span class="co">](@sds:def-estimate)</span> by the <span class="co">[</span><span class="ot">Breslow estimator</span><span class="co">](#def-breslow-baseline-cuhaz-est)</span></span>
 <span id="cb23-215"><a href="#cb23-215" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@breslow1975analysis</span><span class="co">]</span>:</span>
 <span id="cb23-216"><a href="#cb23-216" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb23-217"><a href="#cb23-217" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-218"><a href="#cb23-218" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_def-breslow-baseline-cuhaz-est.qmd &gt;}}</span>
 <span id="cb23-219"><a href="#cb23-219" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-220"><a href="#cb23-220" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb23-221"><a href="#cb23-221" aria-hidden="true" tabindex="-1"></a>Several other <span class="co">[</span><span class="ot">estimators</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimator)</span> have also been proposed.</span>
-<span id="cb23-222"><a href="#cb23-222" aria-hidden="true" tabindex="-1"></a>To derive it as a <span class="co">[</span><span class="ot">profile likelihood</span><span class="co">](https://morrison-lab.github.io/sds/mle-models.html#def-profile-loglik)</span>, substitute the proportional-hazards</span>
+<span id="cb23-221"><a href="#cb23-221" aria-hidden="true" tabindex="-1"></a>Several other <span class="co">[</span><span class="ot">estimators</span><span class="co">](@sds:def-estimator)</span> have also been proposed.</span>
+<span id="cb23-222"><a href="#cb23-222" aria-hidden="true" tabindex="-1"></a>To derive it as a <span class="co">[</span><span class="ot">profile likelihood</span><span class="co">](@sds:def-profile-loglik)</span>, substitute the proportional-hazards</span>
 <span id="cb23-223"><a href="#cb23-223" aria-hidden="true" tabindex="-1"></a>decomposition into the full censored-data likelihood</span>
 <span id="cb23-224"><a href="#cb23-224" aria-hidden="true" tabindex="-1"></a>(@lem-censored-lik):</span>
 <span id="cb23-225"><a href="#cb23-225" aria-hidden="true" tabindex="-1"></a>:::</span>
@@ -5907,14 +5907,14 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-232"><a href="#cb23-232" aria-hidden="true" tabindex="-1"></a>$$ {#eq-ph-breslow-full-lik}</span>
 <span id="cb23-233"><a href="#cb23-233" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-234"><a href="#cb23-234" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb23-235"><a href="#cb23-235" aria-hidden="true" tabindex="-1"></a>where $\delta_j$ is the event <span class="co">[</span><span class="ot">indicator</span><span class="co">](https://morrison-lab.github.io/sds/data.html#def-indicator-variable)</span> and $\tilde{T}_j$ the observed time for subject $j$</span>
+<span id="cb23-235"><a href="#cb23-235" aria-hidden="true" tabindex="-1"></a>where $\delta_j$ is the event <span class="co">[</span><span class="ot">indicator</span><span class="co">](@sds:def-indicator-variable)</span> and $\tilde{T}_j$ the observed time for subject $j$</span>
 <span id="cb23-236"><a href="#cb23-236" aria-hidden="true" tabindex="-1"></a>--- the same quantities denoted $D_j$ and $Y_j$ in the censored-data likelihood lemma,</span>
 <span id="cb23-237"><a href="#cb23-237" aria-hidden="true" tabindex="-1"></a>so $\tilde{T}_j = Y_j = \min(T_j, C_j)$ and $\delta_j = D_j$ ---</span>
-<span id="cb23-238"><a href="#cb23-238" aria-hidden="true" tabindex="-1"></a>using $\haz(t \given \vx) = \blue{\haz_0(t)}\,\red{\hazfactor(\vx)}$ (by the <span class="co">[</span><span class="ot">hazard decomposition</span><span class="co">](proportional-hazards-models.qmd#thm-ph-haz-decomp)</span>)</span>
+<span id="cb23-238"><a href="#cb23-238" aria-hidden="true" tabindex="-1"></a>using $\haz(t \given \vx) = \blue{\haz_0(t)}\,\red{\hazfactor(\vx)}$ (by the <span class="co">[</span><span class="ot">hazard decomposition</span><span class="co">](#thm-ph-haz-decomp)</span>)</span>
 <span id="cb23-239"><a href="#cb23-239" aria-hidden="true" tabindex="-1"></a>and $\surv(t \given \vx) = \expf{-\blue{\cuhaz_0(t)}\,\red{\hazfactor(\vx)}}$</span>
-<span id="cb23-240"><a href="#cb23-240" aria-hidden="true" tabindex="-1"></a>(by the <span class="co">[</span><span class="ot">cumulative hazard factorization</span><span class="co">](proportional-hazards-models.qmd#thm-ph-cuhaz)</span>, using $\surv(t) = \expf{-\cuhaz(t)}$ from the</span>
-<span id="cb23-241"><a href="#cb23-241" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">survival/cumulative hazard relationship</span><span class="co">](intro-to-survival-analysis.qmd#cor-surv-int-haz)</span>).</span>
-<span id="cb23-242"><a href="#cb23-242" aria-hidden="true" tabindex="-1"></a>Take the coefficient vector $\vb$ as given and maximize over the <span class="co">[</span><span class="ot">baseline hazard</span><span class="co">](proportional-hazards-models.qmd#def-base-hazard)</span> $\haz_0(\cdot)$.</span>
+<span id="cb23-240"><a href="#cb23-240" aria-hidden="true" tabindex="-1"></a>(by the <span class="co">[</span><span class="ot">cumulative hazard factorization</span><span class="co">](#thm-ph-cuhaz)</span>, using $\surv(t) = \expf{-\cuhaz(t)}$ from the</span>
+<span id="cb23-241"><a href="#cb23-241" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">survival/cumulative hazard relationship</span><span class="co">](#cor-surv-int-haz)</span>).</span>
+<span id="cb23-242"><a href="#cb23-242" aria-hidden="true" tabindex="-1"></a>Take the coefficient vector $\vb$ as given and maximize over the <span class="co">[</span><span class="ot">baseline hazard</span><span class="co">](#def-base-hazard)</span> $\haz_0(\cdot)$.</span>
 <span id="cb23-243"><a href="#cb23-243" aria-hidden="true" tabindex="-1"></a>We build up to the Breslow estimator's profile-likelihood justification through a chain of lemmas:</span>
 <span id="cb23-244"><a href="#cb23-244" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">point-mass form</span><span class="co">](#lem-ph-breslow-point-mass)</span> of the maximizing hazard, the <span class="co">[</span><span class="ot">resulting profile likelihood</span><span class="co">](#lem-ph-breslow-profile-lik)</span>,</span>
 <span id="cb23-245"><a href="#cb23-245" aria-hidden="true" tabindex="-1"></a>the <span class="co">[</span><span class="ot">maximizer of each point mass</span><span class="co">](#lem-ph-breslow-mle)</span>, and the <span class="co">[</span><span class="ot">assembly that recovers the partial likelihood</span><span class="co">](#lem-ph-breslow-closes-loop)</span>.</span>
@@ -5944,10 +5944,10 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-269"><a href="#cb23-269" aria-hidden="true" tabindex="-1"></a><span class="fu"># Maximizing the partial likelihood</span></span>
 <span id="cb23-270"><a href="#cb23-270" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-271"><a href="#cb23-271" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb23-272"><a href="#cb23-272" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](#def-ph-partial-lik)</span> has no closed-form <span class="co">[</span><span class="ot">maximum</span><span class="co">](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum)</span> in general.</span>
-<span id="cb23-273"><a href="#cb23-273" aria-hidden="true" tabindex="-1"></a>Software maximizes its <span class="co">[</span><span class="ot">logarithm</span><span class="co">](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log)</span> with <span class="co">[</span><span class="ot">Newton's method</span><span class="co">](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson)</span>,</span>
-<span id="cb23-274"><a href="#cb23-274" aria-hidden="true" tabindex="-1"></a>which needs the gradient (the partial score) and the <span class="co">[</span><span class="ot">Hessian</span><span class="co">](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian)</span>.</span>
-<span id="cb23-275"><a href="#cb23-275" aria-hidden="true" tabindex="-1"></a>Both <span class="co">[</span><span class="ot">derivatives</span><span class="co">](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative)</span> are <span class="co">[</span><span class="ot">sums</span><span class="co">](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)</span> over the event times of summaries of the <span class="co">[</span><span class="ot">risk set</span><span class="co">](nonparametric-survival-analysis.qmd#def-risk-set)</span>. <span class="co">&lt;!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --&gt;</span></span>
+<span id="cb23-272"><a href="#cb23-272" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](#def-ph-partial-lik)</span> has no closed-form <span class="co">[</span><span class="ot">maximum</span><span class="co">](@mds:def-maximum)</span> in general.</span>
+<span id="cb23-273"><a href="#cb23-273" aria-hidden="true" tabindex="-1"></a>Software maximizes its <span class="co">[</span><span class="ot">logarithm</span><span class="co">](@mds:def-natural-log)</span> with <span class="co">[</span><span class="ot">Newton's method</span><span class="co">](@sds:def-newton-raphson)</span>,</span>
+<span id="cb23-274"><a href="#cb23-274" aria-hidden="true" tabindex="-1"></a>which needs the gradient (the partial score) and the <span class="co">[</span><span class="ot">Hessian</span><span class="co">](@sds:def-hessian)</span>.</span>
+<span id="cb23-275"><a href="#cb23-275" aria-hidden="true" tabindex="-1"></a>Both <span class="co">[</span><span class="ot">derivatives</span><span class="co">](@mds:def-derivative)</span> are <span class="co">[</span><span class="ot">sums</span><span class="co">](@mds:def-summation)</span> over the event times of summaries of the <span class="co">[</span><span class="ot">risk set</span><span class="co">](#def-risk-set)</span>. <span class="co">&lt;!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --&gt;</span></span>
 <span id="cb23-276"><a href="#cb23-276" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb23-277"><a href="#cb23-277" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-278"><a href="#cb23-278" aria-hidden="true" tabindex="-1"></a><span class="fu">## The log partial likelihood</span></span>
@@ -5967,9 +5967,9 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-292"><a href="#cb23-292" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_def-ph-risk-set-mean.qmd &gt;}}</span>
 <span id="cb23-293"><a href="#cb23-293" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-294"><a href="#cb23-294" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb23-295"><a href="#cb23-295" aria-hidden="true" tabindex="-1"></a>In @eq-ph-risk-set-mean, each <span class="co">[</span><span class="ot">covariate vector</span><span class="co">](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector)</span> is multiplied by its subject's <span class="co">[</span><span class="ot">which-subject-fails probability</span><span class="co">](#lem-ph-which-subject)</span>.</span>
-<span id="cb23-296"><a href="#cb23-296" aria-hidden="true" tabindex="-1"></a>So the <span class="co">[</span><span class="ot">risk-set covariate mean</span><span class="co">](#def-ph-risk-set-mean)</span> is the <span class="co">[</span><span class="ot">expected</span><span class="co">](https://morrison-lab.github.io/pds/expectation.html#def-expectation)</span> covariate vector of the subject who fails,</span>
-<span id="cb23-297"><a href="#cb23-297" aria-hidden="true" tabindex="-1"></a>given that one of the subjects <span class="co">[</span><span class="ot">at risk</span><span class="co">](nonparametric-survival-analysis.qmd#def-number-at-risk)</span> fails at that time.</span>
+<span id="cb23-295"><a href="#cb23-295" aria-hidden="true" tabindex="-1"></a>In @eq-ph-risk-set-mean, each <span class="co">[</span><span class="ot">covariate vector</span><span class="co">](@sds:def-slr-covariate-vector)</span> is multiplied by its subject's <span class="co">[</span><span class="ot">which-subject-fails probability</span><span class="co">](#lem-ph-which-subject)</span>.</span>
+<span id="cb23-296"><a href="#cb23-296" aria-hidden="true" tabindex="-1"></a>So the <span class="co">[</span><span class="ot">risk-set covariate mean</span><span class="co">](#def-ph-risk-set-mean)</span> is the <span class="co">[</span><span class="ot">expected</span><span class="co">](@pds:def-expectation)</span> covariate vector of the subject who fails,</span>
+<span id="cb23-297"><a href="#cb23-297" aria-hidden="true" tabindex="-1"></a>given that one of the subjects <span class="co">[</span><span class="ot">at risk</span><span class="co">](#def-number-at-risk)</span> fails at that time.</span>
 <span id="cb23-298"><a href="#cb23-298" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb23-299"><a href="#cb23-299" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-300"><a href="#cb23-300" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
@@ -6031,7 +6031,7 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb23-356"><a href="#cb23-356" aria-hidden="true" tabindex="-1"></a><span class="fu">## The full log-likelihood</span></span>
 <span id="cb23-357"><a href="#cb23-357" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-358"><a href="#cb23-358" aria-hidden="true" tabindex="-1"></a>::: notes</span>
-<span id="cb23-359"><a href="#cb23-359" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](#def-ph-partial-lik)</span> leaves out the <span class="co">[</span><span class="ot">baseline hazard</span><span class="co">](proportional-hazards-models.qmd#def-base-hazard)</span>.</span>
+<span id="cb23-359"><a href="#cb23-359" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](#def-ph-partial-lik)</span> leaves out the <span class="co">[</span><span class="ot">baseline hazard</span><span class="co">](#def-base-hazard)</span>.</span>
 <span id="cb23-360"><a href="#cb23-360" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">full log-likelihood</span><span class="co">](#thm-ph-full-loglik)</span> keeps it.</span>
 <span id="cb23-361"><a href="#cb23-361" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb23-362"><a href="#cb23-362" aria-hidden="true" tabindex="-1"></a></span>
