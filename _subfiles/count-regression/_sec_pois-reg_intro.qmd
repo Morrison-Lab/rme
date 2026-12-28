@@ -1,13 +1,14 @@
 ::: notes
-This chapter presents models for
-[count data](https://morrison-lab.github.io/sds/data.html#sec-count-vars) outcomes.
-With covariates,
-the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\lambda$
-becomes a function of the covariate vector
-$\vX = \tp{(X_1, \dots, X_p)} \in \reals^p$.
-Typically, count data models use
-a $\logf{}$ [link function](Intro-to-GLMs.qmd#sec-why-link),
-and thus an $\exp{}$ inverse-link function.
+These [regression models](#def-regression-model) are for [outcomes](#def-outcome) that are [counts](@sds:def-count).
+In a model with [covariates](#def-predictors),
+the [event rate](@pds:def-event-rate) $\rate$ is a function of the [covariate vector](@sds:def-slr-covariate-vector):
+
+$$
+\vPredvar = \tp{(\Predvar_1, \dots, \Predvar_p)} \in \reals^p
+$$ {#eq-count-covariate-vector}
+
+Count models typically use the [log link](#def-link-function).
+Their [inverse link function](#def-inverse-link) is the [exponential function](@mds:def-exponential-function).
 :::
 
 {{< slidebreak >}}

@@ -1,0 +1,11 @@
+:::{#rem-pois-leverage}
+#### Poisson regression uses the fitted means as leverage weights
+
+For a [logistic regression model](#def-logistic-regression),
+the [leverage](#def-leverage-glm) uses [binomial](@pds:def-binomial) weights,
+and each leverage belongs to a [covariate pattern](@sds:def-covariate-pattern).
+In a [Poisson regression model](#def-poisson-reg),
+the weight of [observation](@sds:def-observation) $\iobs$ is its [fitted value](#def-fitted-value) $\emean_\iobs$.
+Each leverage here belongs to one observation.
+
+:::

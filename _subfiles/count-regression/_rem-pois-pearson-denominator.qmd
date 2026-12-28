@@ -7,6 +7,6 @@ not of the [residual](#def-resid-fitted) $\outvar_i - \emean_i$.
 The residual varies less than the outcome,
 because fitting the model pulls $\emean_i$ toward $\outvar_i$.
 That pull is stronger for [observations](@sds:def-observation) with a higher [leverage](#def-leverage-glm).
-[Standardized Pearson residuals](#def-standardized-pearson-residual) correct for it.
+[Standardized Pearson residuals](#def-pois-std-pearson-residual) correct for it. <!-- check-forward-crossrefs: allow: the next section defines them -->
 
 :::
