@@ -1,0 +1,50 @@
+:::{#exm-na-surv-est}
+#### Probability of staying in remission for 7 weeks
+
+In @exm-na-cuhaz-est,
+the [Nelson-Aalen estimate](#def-na-cuhaz-est) of the [cumulative hazard](#def-cuhaz) at week 7 is about `r sprintf("%.3f", na_6mp_week_7$cuhaz)`.
+The [Nelson-Aalen estimate of the survival function](#def-na-surv-est) is:
+
+$$
+\ba
+\esnaaf{7}
+&= \expf{-\ecuhaz_{NA}(7)}
+&& \text{(definition of the estimator)}
+\\
+&\approx 0.817
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-na-surv-est-example}
+
+So the [estimated](@sds:def-estimate) [probability](@pds:def-probability) of staying in remission for more than 7 weeks is about `r sprintf("%.0f", 100 * na_6mp_week_7$surv)`%.
+@fig-na-surv-est shows $\esnaaf{t}$ at every time $t$.
+
+::: {#fig-na-surv-est}
+
+```{r}
+#| label: na-surv-est-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Decreasing step function of time in weeks.
+#|   It is 1 until week 6, drops to about 0.87,
+#|   and falls in six smaller drops to about 0.47 at week 23.
+#|   A point marks the value 0.82 at week 7.
+na_6mp_steps |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = week, y = surv) +
+  ggplot2::geom_step(linewidth = 1) +
+  ggplot2::geom_point(data = na_6mp_week_7, size = 3) +
+  ggplot2::ylim(0, 1) +
+  ggplot2::labs(
+    x = "Time in remission (weeks)",
+    y = "Estimated probability of remission"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Nelson-Aalen estimate of the survival function](#def-na-surv-est) for the 21 patients who received 6-MP.
+The [point](@lads:def-real-coordinate-space) marks week 7.
+
+:::
+
+:::
