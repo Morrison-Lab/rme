@@ -3,17 +3,17 @@
 #### Full-sample predictive margin estimates the causal marginal risk
 
 The [full-sample predictive margin](#def-full-sample-predictive-margin) is [consistent](@sds:def-consistent)
-for the [causal marginal risk](#def-causal-marginal-risk) $\prob_a$,
+for the [causal marginal risk](#def-causal-marginal-risk) $\potprob{a}$,
 under the conditions of @thm-g-computation-consistency:
 
 $$
-\Est{\text{PM}}(a) \inprob \prob_a
+\Est{\text{PM}}(a) \inprob \potprob{a}
 $$ {#eq-full-sample-pm-consistent}
 
 ::: {.proof}
 The [full-sample predictive margin](#def-full-sample-predictive-margin) $\frac{1}{\nobs}\sumin \eprob_{a,i}$
 is, term for term, the [g-computation](#def-g-computation) [estimator](@sds:def-estimator) $\eprob_a$.
-So its [consistency](@sds:def-consistent) for $\prob_a$ is exactly @thm-g-computation-consistency.
+So its [consistency](@sds:def-consistent) for $\potprob{a}$ is exactly @thm-g-computation-consistency.
 :::
 
 :::

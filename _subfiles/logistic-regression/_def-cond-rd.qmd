@@ -9,7 +9,7 @@ computed from the two [conditional risks](#def-cond-predicted-risk) at $z$.
 It is denoted $\RD\paren{z}$:
 
 $$
-\RD\paren{z} \eqdef \prob\paren{1, z} - \prob\paren{0, z}
+\RD\paren{z} \eqdef \probf{1, z} - \probf{0, z}
 $$ {#eq-def-cond-rd}
 
 :::

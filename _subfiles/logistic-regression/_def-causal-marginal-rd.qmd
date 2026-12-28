@@ -7,10 +7,10 @@ The **causal marginal risk difference**, also called the **CMRD** or the **causa
 is the [risk difference](#def-RD) between [exposure](@pds:def-exposure) levels 1 and 0,
 computed from the two [causal marginal risks](#def-causal-marginal-risk)
 [@hernan2020causal, Section 1.3].
-It is denoted $\text{CMRD}$:
+It is denoted $\CMRD$:
 
 $$
-\text{CMRD} \eqdef \prob_1 - \prob_0
+\CMRD \eqdef \potprob{1} - \potprob{0}
 $$ {#eq-def-causal-marginal-rd}
 
 :::

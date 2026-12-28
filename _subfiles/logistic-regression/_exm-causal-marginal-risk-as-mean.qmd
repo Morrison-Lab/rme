@@ -4,7 +4,7 @@
 <!-- no-figure: the example computes one number from another, and a plot of one number shows nothing more -->
 
 @exm-causal-marginal-risk-illustration supposes a [causal marginal risk](#def-causal-marginal-risk)
-of $\prob_1 = `r round(pi1_direct, 3)`$.
+of $\potprob{1} = `r round(pi1_direct, 3)`$.
 The [potential mean](#def-potential-mean) computed from it is:
 
 $$
@@ -18,7 +18,7 @@ $$
 \ea
 $$ {#eq-exm-causal-marginal-risk-as-mean}
 
-The result is equal to $\prob_1$,
+The result is equal to $\potprob{1}$,
 as @thm-causal-marginal-risk-equals-mean says.
 
 :::

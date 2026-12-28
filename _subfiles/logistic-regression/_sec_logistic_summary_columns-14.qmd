@@ -1,44 +1,122 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Conditional predicted risk** ([def](#def-cond-predicted-risk))
-$$\pi(a, z) \eqdef \Pr(Y = 1 \mid A = a, Z = z)$$
+**[Conditional risk](#def-cond-predicted-risk)**
 
-**Conditional RD and RR** ([def](#def-cond-rd), [def](#def-cond-rrr))
-$$\text{RD}(z) \eqdef \pi(1, z) - \pi(0, z),
-\qquad \text{RR}(z) \eqdef \frac{\pi(1, z)}{\pi(0, z)}$$
+$$
+\ba
+&\probf{\trtvar, z}
+\\
+&\quad = \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}
+\ea
+$$ {#eq-summary-cond-risk}
 
-**Observed marginal risk** ([def](#def-observed-marginal-risk); standardization form by [thm](#thm-observed-marginal-risk))
-$$\pi(a) \eqdef \Pr(Y = 1 \mid A = a) = \E{\pi(a, Z) \mid A = a}$$
+**[Conditional risk difference](#def-cond-rd)** and **[conditional risk ratio](#def-cond-rrr)**
 
-**[Potential mean](#def-potential-mean) and [causal marginal risk](#def-causal-marginal-risk)**
-(identification form by [thm](#thm-causal-marginal-risk))
-$$\mu_a \eqdef \E{Y^a},
-\qquad \pi_a \eqdef \Pr(Y^a = 1) = \E{\pi(a, Z)}$$
+$$
+\ba
+\RD\paren{z} &= \probf{1, z} - \probf{0, z}
+\\
+\RR\paren{z} &= \frac{\probf{1, z}}{\probf{0, z}}
+\ea
+$$ {#eq-summary-cond-contrasts}
+
+**[Observed marginal risk](#def-observed-marginal-risk)**
+(the second form is @thm-observed-marginal-risk)
+
+$$
+\ba
+\obsprob{\trtvar}
+&= \condPr{\Outvar = 1}{\Trtvar = \trtvar}
+\\
+&= \condE{\probf{\trtvar, Z}}{\Trtvar = \trtvar}
+\ea
+$$ {#eq-summary-observed-risk}
+
+**[Potential mean](#def-potential-mean)**
+
+$$
+\potmean{\trtvar} = \E{\Outvar^{\trtvar}}
+$$ {#eq-summary-potential-mean}
+
+**[Causal marginal risk](#def-causal-marginal-risk)**
+(the second form is @thm-causal-marginal-risk)
+
+$$
+\ba
+\potprob{\trtvar}
+&= \Pr(\Outvar^{\trtvar} = 1)
+\\
+&= \E{\probf{\trtvar, Z}}
+\ea
+$$ {#eq-summary-causal-risk}
 
 **No confounding: observed = causal** ([cor](#cor-observed-equals-causal);
 the two [estimands](@sds:def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk))
-$$Z \ind A \implies \pi(a) = \pi_a$$
 
-**G-computation estimator** ([def](#def-g-computation); consistent for $\pi_a$ by [thm](#thm-g-computation-consistency))
-$$\hat\pi_a \eqdef \frac{1}{n}\sumin \hat\pi_{a,i},
-\qquad \hat\pi_{a,i} \eqdef \hat\pi(a, z_i)$$
+$$
+\paren{Z \ind \Trtvar} \implies \paren{\obsprob{\trtvar} = \potprob{\trtvar}}
+$$ {#eq-summary-no-confounding}
 
-**[Predictive margins](#def-predictive-margins)**
-(full-sample form [def](#def-full-sample-predictive-margin) is consistent for $\pi_a$ by [cor](#cor-full-sample-pm))
-$$\widehat{\text{PM}}(a \mid S) \eqdef \frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i},
-\qquad \widehat{\text{PM}}(a) \eqdef \frac{1}{n}\sumin \hat\pi_{a,i} = \hat\pi_a$$
+**[G-computation](#def-g-computation)** [estimator](@sds:def-estimator)
+([consistent](@sds:def-consistent) for $\potprob{\trtvar}$ by @thm-g-computation-consistency)
+
+$$
+\ba
+\eprob_{\trtvar} &= \frac{1}{\nobs} \sumin \eprob_{\trtvar, i}
+\\
+\eprob_{\trtvar, i} &= \eprobf{\trtvar, z_i}
+\ea
+$$ {#eq-summary-g-computation}
+
+**[Predictive margin](#def-predictive-margins)** over a set $S$ of [observations](@sds:def-observation)
+
+$$
+\Est{\text{PM}}(\trtvar \given S) = \avgon{S} \eprob_{\trtvar, i}
+$$ {#eq-summary-predictive-margin}
+
+**[Full-sample predictive margin](#def-full-sample-predictive-margin)**
+(consistent for $\potprob{\trtvar}$ by @cor-full-sample-pm)
+
+$$
+\ba
+\Est{\text{PM}}(\trtvar)
+&= \frac{1}{\nobs} \sumin \eprob_{\trtvar, i}
+\\
+&= \eprob_{\trtvar}
+\ea
+$$ {#eq-summary-full-sample-margin}
 
 **[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)**
-(consistent for $\pi(a)$ by [thm](#thm-subgroup-pm);
-exactly $\bar Y_a$ by [lem](#lem-subgroup-pm-proportion))
-$$\hat\pi_a(a) \eqdef \frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a$$
+(consistent for $\obsprob{\trtvar}$ by @thm-subgroup-pm;
+exactly $\bar{\Outvar}_{\trtvar}$ by @lem-subgroup-pm-proportion)
 
-**Observed marginal RD and RR** ([def](#def-observed-marginal-rd), [def](#def-observed-marginal-rr))
-$$\text{OMRD} \eqdef \pi(1) - \pi(0),
-\qquad \text{OMRR} \eqdef \frac{\pi(1)}{\pi(0)}$$
+$$
+\ba
+\eprob_{\trtvar}(\trtvar)
+&= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \eprob_{\trtvar, i}
+\\
+&= \bar{\Outvar}_{\trtvar}
+\ea
+$$ {#eq-summary-subgroup-margin}
 
-**Causal marginal RD and RR** ([def](#def-causal-marginal-rd), [def](#def-causal-marginal-rr))
-$$\text{CMRD} \eqdef \pi_1 - \pi_0,
-\qquad \text{CMRR} \eqdef \frac{\pi_1}{\pi_0}$$
+**[Observed marginal risk difference](#def-observed-marginal-rd)** and **[observed marginal risk ratio](#def-observed-marginal-rr)**
+
+$$
+\ba
+\OMRD &= \obsprob{1} - \obsprob{0}
+\\
+\OMRR &= \frac{\obsprob{1}}{\obsprob{0}}
+\ea
+$$ {#eq-summary-observed-contrasts}
+
+**[Causal marginal risk difference](#def-causal-marginal-rd)** and **[causal marginal risk ratio](#def-causal-marginal-rr)**
+
+$$
+\ba
+\CMRD &= \potprob{1} - \potprob{0}
+\\
+\CMRR &= \frac{\potprob{1}}{\potprob{0}}
+\ea
+$$ {#eq-summary-causal-contrasts}
 
 :::

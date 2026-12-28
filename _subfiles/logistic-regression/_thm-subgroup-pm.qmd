@@ -12,10 +12,10 @@ Suppose:
   $\norm{\predvar_{a,i}} \le B$ for every $i$.
 
 Then the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) is [consistent](@sds:def-consistent)
-for the [observed marginal risk](#def-observed-marginal-risk) $\prob\paren{a}$:
+for the [observed marginal risk](#def-observed-marginal-risk) $\obsprob{a}$:
 
 $$
-\eprob_a(a) \inprob \prob\paren{a}
+\eprob_a(a) \inprob \obsprob{a}
 $$ {#eq-subgroup-pm-consistent}
 
 ::: {.proof}
@@ -29,8 +29,8 @@ $$
 &= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \eprobf{a, z_i}
 && \text{[definition]}
 \\
-&= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\prob\paren{a, z_i}}
-+ \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\prob\paren{a, z_i}}}
+&= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\probf{a, z_i}}
++ \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\probf{a, z_i}}}
 && \text{[split each fitted risk]}
 \ea
 $$ {#eq-subgroup-pm-split}
@@ -40,7 +40,7 @@ by the same bounded-predictor Lipschitz bound as in @thm-g-computation-consisten
 
 $$
 \ba
-\frac{1}{\groupsize{a}}\sum_{i : \Trtvar_i = a}\abs{\eprobf{a, z_i} - \teal{\prob\paren{a, z_i}}}
+\frac{1}{\groupsize{a}}\sum_{i : \Trtvar_i = a}\abs{\eprobf{a, z_i} - \teal{\probf{a, z_i}}}
 &\le \tfrac{B}{4}\,\norm{\eb - \b^*}
 && \text{[Lipschitz bound]}
 \\
@@ -54,15 +54,15 @@ from the [conditional distribution](@pds:def-cond-distribution) of $Z$ in the ex
 So the weak law of large numbers gives:
 
 $$
-\frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\prob\paren{a, z_i}}
-\inprob \condE{\teal{\prob\paren{a, Z}}}{\Trtvar = a}
+\frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\probf{a, z_i}}
+\inprob \condE{\teal{\probf{a, Z}}}{\Trtvar = a}
 $$ {#eq-subgroup-pm-wlln}
 
 Finally, @thm-observed-marginal-risk identifies this [conditional expectation](@pds:def-cond-expectation)
 with the observed marginal risk:
 
 $$
-\condE{\teal{\prob\paren{a, Z}}}{\Trtvar = a} = \prob\paren{a}
+\condE{\teal{\probf{a, Z}}}{\Trtvar = a} = \obsprob{a}
 $$ {#eq-subgroup-pm-identify}
 
 Combining the three steps gives @eq-subgroup-pm-consistent.

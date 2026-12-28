@@ -6,10 +6,10 @@
 The **observed marginal risk** at level $\trtvar$ of an [exposure](@pds:def-exposure) $\Trtvar$
 is the [risk](#def-risk-epi) of a [binary outcome](@sds:def-binary-var) $\Outvar$ among the people whose exposure is $\trtvar$
 [@hernan2020causal, Section 1.5].
-It is denoted $\prob\paren{\trtvar}$:
+It is denoted $\obsprob{\trtvar}$:
 
 $$
-\prob\paren{\trtvar} \eqdef \condPr{\Outvar = 1}{\Trtvar = \trtvar}
+\obsprob{\trtvar} \eqdef \condPr{\Outvar = 1}{\Trtvar = \trtvar}
 $$ {#eq-def-observed-marginal-risk}
 
 :::

@@ -13,7 +13,7 @@ rr_hat
 
 $$
 \ba
-\Est{\text{CMRR}}
+\eCMRR
 &= \frac{\eprob_1}{\eprob_0}
 && \text{(definition)}
 \\

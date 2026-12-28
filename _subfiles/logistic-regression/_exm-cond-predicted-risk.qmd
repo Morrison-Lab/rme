@@ -35,7 +35,7 @@ risks_at_50 <- risk_by_age |>
 risks_at_50
 ```
 
-The [conditional risk](#def-cond-predicted-risk) for Type A men aged 50 is $\prob\paren{1, 50}$.
+The [conditional risk](#def-cond-predicted-risk) for Type A men aged 50 is $\probf{1, 50}$.
 One [estimate](@sds:def-estimate) of it is the [proportion](@mds:def-proportion) of those men who developed CHD:
 
 $$
