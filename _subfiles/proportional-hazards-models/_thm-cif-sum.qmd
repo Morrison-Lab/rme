@@ -1,0 +1,32 @@
+::: {#thm-cif-sum}
+#### Cumulative incidences add up to the probability of any event
+
+Suppose that each [event](#def-outcome-event) has exactly one of the types $1$ to $K$.
+Let $\surv(t)$ be the [probability](@pds:def-probability) that a participant is still event-free after time $t$.
+The [cumulative incidences](#def-cumulative-incidence) of all the types add up to the probability of an event of any type by time $t$:
+
+$$
+\sumto{k}{K} \cumincf{k}{t} = 1 - \surv(t)
+$$ {#eq-cif-sum}
+:::
+
+::: proof
+Let $T$ be the time of the participant's first [event](#def-outcome-event).
+
+$$
+\ba
+\sumto{k}{K} \cumincf{k}{t}
+&= \sumto{k}{K} \Prf{T \le t, \text{ the event has type } k}
+&& \text{(definition of cumulative incidence)}
+\\
+&= \Prf{T \le t}
+&& \text{(the types are disjoint and cover every event)}
+\\
+&= 1 - \Prf{T > t}
+&& \text{(complement rule)}
+\\
+&= 1 - \surv(t)
+&& \text{(definition of } \surv \text{)}
+\ea
+$$ {#eq-prf-cif-sum}
+:::

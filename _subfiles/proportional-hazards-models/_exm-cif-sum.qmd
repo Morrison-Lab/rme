@@ -1,0 +1,12 @@
+::: {#exm-cif-sum}
+#### Fractures and deaths in the MrOS study
+
+<!-- no-figure: the example adds two numbers. -->
+
+At 5 years of [follow-up](@mds:def-follow-up),
+the [estimated](@sds:def-estimate) [cumulative incidence](#def-cumulative-incidence) is `r round(fracture_cif_five_yr * 100, 1)`% for fracture
+and `r round(death_cif_five_yr * 100, 1)`% for death without fracture.
+@thm-cif-sum says that the [probability](@pds:def-probability) of either one by 5 years is their [sum](@mds:def-summation),
+estimated here as `r round((fracture_cif_five_yr + death_cif_five_yr) * 100, 1)`%.
+The other `r round((1 - fracture_cif_five_yr - death_cif_five_yr) * 100, 1)`% of men are estimated to be alive without a fracture at 5 years.
+:::
