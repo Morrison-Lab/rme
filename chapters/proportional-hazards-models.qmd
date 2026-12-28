@@ -60,7 +60,7 @@ David Rocke's Epi 204 lecture
 [*Survival Regression with the Cox Model I*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf))
 builds from Kaplan-Meier and Nelson-Aalen estimates for the `bmt` data
-to the Cox proportional hazards model and its partial likelihood
+to the [Cox proportional hazards model](#def-ph-model) and its [partial likelihood](#def-ph-partial-lik) <!-- check-forward-crossrefs: allow: the note lists what the video covers -->
 [@rocke2021epi204].
 :::
 

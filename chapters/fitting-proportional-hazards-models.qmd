@@ -47,7 +47,7 @@ From the [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) cha
 David Rocke's Epi 204 lecture
 [*Survival Regression with the Cox Model II*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-06.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture11SurvivalRegression.pdf))
-covers partial likelihood estimation,
+covers [partial likelihood](#def-ph-partial-lik) [estimation](@sds:def-estimator), <!-- check-forward-crossrefs: allow: the note lists what the video covers -->
 adjustment for ties,
 the `coxph()` function,
 inference for hazard ratios,
@@ -111,12 +111,25 @@ $$
 
 ::: notes
 Because the baseline factor cancels, this conditional probability depends only on $\vb$.
-Multiplying these probabilities across the $K$ event times gives the **partial likelihood**:
+It is the [contribution](#def-ph-partial-lik-contribution) of the time $t_i$ to the [partial likelihood](#def-ph-partial-lik),
+which multiplies these [probabilities](@pds:def-probability) across the $K$ [event](@pds:def-event) times.
 :::
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_def-ph-partial-lik-contribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-partial-lik-contribution.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_def-ph-partial-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-partial-lik.qmd >}}
 
 ::: notes
 To prove that this partial likelihood is free of the baseline hazard,

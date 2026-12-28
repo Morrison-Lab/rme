@@ -1,0 +1,27 @@
+:::{#def-ph-partial-lik-contribution}
+#### Partial likelihood contribution
+
+<!-- wiktionary-link: no-entry: partial likelihood contribution -->
+
+<!-- check-example-placement: allow: exm-ph-partial-lik-contribution follows it in the chapter; the exam formula sheet lists formulas only -->
+
+Suppose that a [proportional hazards model](#def-ph-model) holds,
+and that its [coefficient](@lads:def-linear-combination) [vector](@lads:def-column-vector) is $\vb$.
+Suppose also that no two subjects in the [data](@sds:def-data-set) have the [event](@pds:def-event) at the same time.
+Let $t_1, \dots, t_K$ be the times of the events, in increasing order.
+For each time $t_i$:
+
+- $(i)$ is the subject who has the event at $t_i$;
+- $\risksetf{t_i}$ is the [risk set](#def-risk-set) at $t_i$;
+- $\hazfactorf{\vx_k} = \expf{\dprod{\vx_k}{\vb}}$ is the [risk score](#def-risk-score) of subject $k$.
+
+The **partial likelihood contribution** of time $t_i$ is the risk score of the subject who has the event then,
+divided by the [total](@mds:def-summation) risk score of the risk set
+[@klein2003survival, p. 257]:
+
+$$
+\Lik^*_i(\vb) \eqdef
+\frac{\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+$$ {#eq-ph-partial-lik-contribution}
+
+:::
