@@ -4,7 +4,8 @@
 #| label: beetles-pred-logodds
 #| code-fold: true
 library(dplyr)
-new_doses <- tibble(dose = c(1.7, 1.8, 1.9))
+dose_values <- c(1.7, 1.8, 1.9)
+new_doses <- tibble(dose = dose_values)
 
 pred_logodds <-
   beetles_glm_ungrouped |>
