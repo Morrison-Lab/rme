@@ -7,10 +7,10 @@ The **observed marginal risk difference**, also called the **OMRD** or the **ass
 is the [risk difference](#def-RD) between [exposure](@pds:def-exposure) levels 1 and 0,
 computed from the two [observed marginal risks](#def-observed-marginal-risk)
 [@hernan2020causal, Section 1.5].
-It is denoted $\text{OMRD}$:
+It is denoted $\OMRD$:
 
 $$
-\text{OMRD} \eqdef \prob\paren{1} - \prob\paren{0}
+\OMRD \eqdef \obsprob{1} - \obsprob{0}
 $$ {#eq-def-observed-marginal-rd}
 
 :::

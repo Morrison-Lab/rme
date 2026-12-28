@@ -8,10 +8,10 @@ at level $\trtvar$ of an [exposure](@pds:def-exposure) $\Trtvar$ and value $z$ o
 is the [conditional probability](@pds:def-conditional-prob) in the [population](@sds:def-population)
 that $\Outvar = 1$,
 given that the exposure is $\trtvar$ and the covariate is $z$.
-It is denoted $\prob\paren{\trtvar, z}$:
+It is denoted $\probf{\trtvar, z}$:
 
 $$
-\prob\paren{\trtvar, z} \eqdef \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}
+\probf{\trtvar, z} \eqdef \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}
 $$ {#eq-def-cond-predicted-risk}
 
 :::

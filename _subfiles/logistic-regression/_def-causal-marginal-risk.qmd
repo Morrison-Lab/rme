@@ -9,10 +9,10 @@ is the [probability](@pds:def-probability) $\Pr(\Outvar^{\trtvar} = 1)$
 that the [potential outcome](#def-potential-outcomes) $\Outvar^{\trtvar}$ <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
 of a [binary outcome](@sds:def-binary-var) equals 1
 [@hernan2020causal, Section 1.2].
-It is denoted $\prob_{\trtvar}$:
+It is denoted $\potprob{\trtvar}$:
 
 $$
-\prob_{\trtvar} \eqdef \Pr(\Outvar^{\trtvar} = 1)
+\potprob{\trtvar} \eqdef \Pr(\Outvar^{\trtvar} = 1)
 $$ {#eq-def-causal-marginal-risk}
 
 :::

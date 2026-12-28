@@ -7,10 +7,10 @@ The **observed marginal risk ratio**, also called the **OMRR** or the **associat
 is the [risk ratio](#def-RR) that compares [exposure](@pds:def-exposure) level 1 with level 0,
 computed from the two [observed marginal risks](#def-observed-marginal-risk)
 [@hernan2020causal, Section 1.5].
-It is denoted $\text{OMRR}$:
+It is denoted $\OMRR$:
 
 $$
-\text{OMRR} \eqdef \frac{\prob\paren{1}}{\prob\paren{0}}
+\OMRR \eqdef \frac{\obsprob{1}}{\obsprob{0}}
 $$ {#eq-def-observed-marginal-rr}
 
 :::

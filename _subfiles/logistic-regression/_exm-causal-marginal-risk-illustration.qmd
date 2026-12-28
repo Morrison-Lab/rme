@@ -8,7 +8,7 @@ if every man in it had shown Type A behavior.
 That proportion is the [causal marginal risk](#def-causal-marginal-risk) for Type A behavior:
 
 $$
-\prob_1 = `r round(pi1_direct, 3)`
+\potprob{1} = `r round(pi1_direct, 3)`
 $$ {#eq-exm-causal-marginal-risk-illustration}
 
 :::

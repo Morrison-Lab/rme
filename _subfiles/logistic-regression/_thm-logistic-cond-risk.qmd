@@ -5,13 +5,13 @@ If a [logistic regression model](#def-logistic-regression) has a [binary](@sds:d
 and a [covariate](#def-predictors) $Z$,
 
 $$
-\logitf{\prob\paren{\trtvar, z}} = \b_0 + \b_{\Trtvar} \trtvar + \b_Z z
+\logitf{\probf{\trtvar, z}} = \b_0 + \b_{\Trtvar} \trtvar + \b_Z z
 $$ {#eq-logistic-rr-rd-model}
 
-then the [conditional risk](#def-cond-predicted-risk) $\prob\paren{\trtvar, z}$ is the [expit](#def-expit) of the [linear predictor](#def-linear-predictor):
+then the [conditional risk](#def-cond-predicted-risk) $\probf{\trtvar, z}$ is the [expit](#def-expit) of the [linear predictor](#def-linear-predictor):
 
 $$
-\prob\paren{\trtvar, z} = \expitf{\b_0 + \b_{\Trtvar} \trtvar + \b_Z z}
+\probf{\trtvar, z} = \expitf{\b_0 + \b_{\Trtvar} \trtvar + \b_Z z}
 $$ {#eq-logistic-cond-risk}
 
 :::
@@ -22,8 +22,8 @@ The [expit function](#def-expit) is the [inverse](#thm-logit-expit) of the [logi
 
 $$
 \ba
-\prob\paren{\trtvar, z}
-&= \expitf{\logitf{\prob\paren{\trtvar, z}}}
+\probf{\trtvar, z}
+&= \expitf{\logitf{\probf{\trtvar, z}}}
 && \text{(expit undoes logit)}
 \\
 &= \expitf{\b_0 + \b_{\Trtvar} \trtvar + \b_Z z}

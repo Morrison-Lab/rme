@@ -14,7 +14,7 @@ pi0_direct <- mean(wcgs_clean$chd69_binary[wcgs_clean$dibpat == "Type B"])
 round(pi1_direct, 3)
 ```
 
-The [observed marginal risk](#def-observed-marginal-risk) for Type A men is $\prob\paren{1} = \condPr{\Outvar = 1}{\Trtvar = 1}$.
+The [observed marginal risk](#def-observed-marginal-risk) for Type A men is $\obsprob{1} = \condPr{\Outvar = 1}{\Trtvar = 1}$.
 Its [estimate](@sds:def-estimate) is the [proportion](@mds:def-proportion) of the Type A men who developed CHD:
 
 $$

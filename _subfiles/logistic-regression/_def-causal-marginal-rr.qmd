@@ -7,10 +7,10 @@ The **causal marginal risk ratio**, also called the **CMRR** or the **causal ris
 is the [risk ratio](#def-RR) that compares [exposure](@pds:def-exposure) level 1 with level 0,
 computed from the two [causal marginal risks](#def-causal-marginal-risk)
 [@hernan2020causal, Section 1.3].
-It is denoted $\text{CMRR}$:
+It is denoted $\CMRR$:
 
 $$
-\text{CMRR} \eqdef \frac{\prob_1}{\prob_0}
+\CMRR \eqdef \frac{\potprob{1}}{\potprob{0}}
 $$ {#eq-def-causal-marginal-rr}
 
 :::

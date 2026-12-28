@@ -13,7 +13,7 @@ rd_obs
 
 $$
 \ba
-\Est{\text{OMRD}}
+\eOMRD
 &= \eprobf{1} - \eprobf{0}
 && \text{(definition)}
 \\

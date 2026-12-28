@@ -13,7 +13,7 @@ rr_obs
 
 $$
 \ba
-\Est{\text{OMRR}}
+\eOMRR
 &= \frac{\eprobf{1}}{\eprobf{0}}
 && \text{(definition)}
 \\
