@@ -14,11 +14,11 @@ This appendix lists the package versions
 currently recorded in `renv.lock`.
 @tbl-renv-package-versions is generated directly from the lockfile.
 
+::: {#tbl-renv-package-versions}
+
 ```{r}
-#| label: tbl-renv-package-versions
-#| tbl-cap: "Package versions recorded in `renv.lock`."
+#| label: renv-package-versions
 #| echo: false
-#| code-fold: false
 
 lock <- tryCatch(
   jsonlite::fromJSON(here::here("renv.lock")),
@@ -52,3 +52,7 @@ package_versions <- data.frame(
 package_versions <- dplyr::arrange(package_versions, Package)
 knitr::kable(package_versions)
 ```
+
+Package versions recorded in `renv.lock`.
+
+:::

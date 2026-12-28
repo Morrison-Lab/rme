@@ -95,7 +95,7 @@ we can identify the minimum adjustment set
 needed to estimate the total causal effect of HT on CHD.
 
 ```{r}
-#| label: tbl-hers-adj
+#| label: hers-adjustment-sets
 adjustmentSets(
   hers_dag,
   exposure = "HT",
