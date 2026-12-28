@@ -1,59 +1,61 @@
-:::{#exm-interaction}
+:::{#exm-interaction-one-unit}
 #### A linear predictor with an interaction term
 
-Suppose a model has a numeric covariate $x$, a binary covariate $z \in \{0, 1\}$,
-and linear predictor
+Suppose that a [regression model](#def-regression-model) has a numeric [covariate](#def-predictors) $\predvar$
+and a [binary covariate](@sds:def-binary-var) $z$, whose values are 0 and 1.
+Its [linear predictor](#def-linear-predictor) is:
 
-$$\eta(x, z) = 1 + 2x + 3z + 4xz.$$
+$$
+\lincomp(\predvar, z) = 1 + 2\predvar + 3z + 4\predvar z
+$$ {#eq-exm-interaction}
 
-The difference in $\eta$ per unit difference in $x$, holding $z$ fixed, is:
+The [difference](@mds:def-difference) in $\lincomp$ per unit difference in $\predvar$, at the same value of $z$, is:
 
 $$
 \ba
-\eta(x + 1, z) - \eta(x, z)
-&= \sb{1 + 2(x + 1) + 3z + 4(x + 1)z} - \sb{1 + 2x + 3z + 4xz}
-&& \text{(substitute into } \eta\text{)}
+\lincomp(\predvar + 1, z) - \lincomp(\predvar, z)
+&= \sb{1 + 2(\predvar + 1) + 3z + 4(\predvar + 1)z} - \sb{1 + 2\predvar + 3z + 4\predvar z}
+&& \text{(substitute into } \lincomp\text{)}
 \\
-&= \sb{1 + 2x + 2 + 3z + 4xz + 4z} - \sb{1 + 2x + 3z + 4xz}
+&= \sb{1 + 2\predvar + 2 + 3z + 4\predvar z + 4z} - \sb{1 + 2\predvar + 3z + 4\predvar z}
 && \text{(distribute)}
 \\
 &= 2 + 4z
 && \text{(cancel shared terms)}
 \ea
-$$
+$$ {#eq-exm-interaction-difference}
 
-- When $z = 0$: the difference is $2 + 4 \cdot 0 = 2$.
-- When $z = 1$: the difference is $2 + 4 \cdot 1 = 6$.
+- When $z = 0$, the difference is $2 + 4 \cd 0$, which is 2.
+- When $z = 1$, the difference is $2 + 4 \cd 1$, which is 6.
 
-The difference per unit of $x$ depends on $z$,
-so this model includes an interaction between $x$ and $z$,
-and $4xz$ is its interaction term,
-with interaction coefficient $4$.
+The difference depends on $z$,
+so this model includes an [interaction](#def-interaction) between $\predvar$ and $z$.
+Its [interaction term](#def-interaction-term) is $4\predvar z$,
+and its [interaction coefficient](#def-interaction-coefficient) is 4.
+@fig-interaction-one-unit shows the two lines, which get farther apart as $\predvar$ grows.
+
+::: {#fig-interaction-one-unit}
+
+```{r}
+#| label: plot-interaction-one-unit
+#| code-fold: true
+#| fig-alt: |
+#|   Two straight lines of the linear predictor against x, from x = 0 to 3.
+#|   The line for z = 0 rises from 1 to 7.
+#|   The line for z = 1 rises from 4 to 22.
+#|   The gap between the lines grows from 3 to 15.
+#| fig-height: 3.5
+one_unit_data <- tidyr::expand_grid(z = 0:1, x = 0:3) |>
+  dplyr::mutate(eta = 1 + 2 * x + 3 * z + 4 * x * z, z = factor(z))
+
+one_unit_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = eta, colour = z, linetype = z) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(x = "Covariate, x", y = "Linear predictor")
+```
+
+The [linear predictor](#def-linear-predictor) $1 + 2\predvar + 3z + 4\predvar z$ at the two values of $z$.
 :::
 
-{{< slidebreak >}}
-
-:::{#exm-no-interaction}
-#### A linear predictor without an interaction term (counterexample)
-
-Now drop the interaction term, so that $\eta(x, z) = 1 + 2x + 3z$.
-Then:
-
-$$
-\ba
-\eta(x + 1, z) - \eta(x, z)
-&= \sb{1 + 2(x + 1) + 3z} - \sb{1 + 2x + 3z}
-&& \text{(substitute into } \eta\text{)}
-\\
-&= \sb{1 + 2x + 2 + 3z} - \sb{1 + 2x + 3z}
-&& \text{(distribute)}
-\\
-&= 2
-&& \text{(cancel shared terms)}
-\ea
-$$
-
-The difference per unit of $x$ is $2$ at both $z = 0$ and $z = 1$,
-so this model has no interaction between $x$ and $z$:
-the lines for $z = 0$ and $z = 1$ are parallel on the scale of $\eta$.
 :::

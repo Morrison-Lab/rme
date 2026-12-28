@@ -1,5 +1,7 @@
 :::{#exr-name-regression-model-variables}
+#### Names for the variables
 
-What are some of the names used for the variables in a regression model $\P(Y|\vX)$?
+What are some of the names used for the variables $\Outvar$ and $\vPredvar$
+in a [regression model](#def-regression-model) $\condPr{\Outvar}{\vPredvar}$?
 
 :::
