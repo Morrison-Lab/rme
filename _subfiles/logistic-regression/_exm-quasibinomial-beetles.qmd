@@ -70,15 +70,20 @@ but the quasibinomial [confidence band](@sds:def-confidence-interval) is wider (
 #|   Proportion of beetles killed against dose, with an S-shaped fitted curve.
 #|   The curve rises from about 6 percent to about 98 percent.
 #|   The quasibinomial confidence band surrounds the narrower binomial band.
-quasi_grid <- tibble::tibble(
-  dose = seq(min(beetles$dose), max(beetles$dose), length.out = 200)
-)
+dose_range <- range(beetles$dose)
+dose_values <- seq(dose_range[1], dose_range[2], length.out = 200)
+quasi_grid <- tibble::tibble(dose = dose_values)
 quasi_fit <- predict(beetles_binomial, newdata = quasi_grid, se.fit = TRUE)
 z_mult <- qnorm(0.975)
 t_mult <- qt(0.975, df = quasi_df) * sqrt(quasi_theta)
+half_quasi <- quasi_grid |>
+  dplyr::mutate(half = t_mult * quasi_fit$se.fit)
+half_binomial <- quasi_grid |>
+  dplyr::mutate(half = z_mult * quasi_fit$se.fit)
+band_colors <- c(Quasibinomial = "#56B4E9", Binomial = "#D55E00")
 quasi_bands <- dplyr::bind_rows(
-  Quasibinomial = dplyr::mutate(quasi_grid, half = t_mult * quasi_fit$se.fit),
-  Binomial = dplyr::mutate(quasi_grid, half = z_mult * quasi_fit$se.fit),
+  Quasibinomial = half_quasi,
+  Binomial = half_binomial,
   .id = "Model"
 ) |>
   dplyr::mutate(
@@ -86,7 +91,7 @@ quasi_bands <- dplyr::bind_rows(
     risk = plogis(eta),
     lower = plogis(eta - half),
     upper = plogis(eta + half),
-    Model = factor(Model, levels = c("Quasibinomial", "Binomial"))
+    Model = forcats::fct_inorder(Model)
   )
 ggplot(quasi_bands) +
   aes(x = dose) +
@@ -94,7 +99,7 @@ ggplot(quasi_bands) +
   geom_line(aes(y = risk)) +
   geom_point(aes(y = pct), data = beetles) +
   scale_y_continuous(labels = scales::percent) +
-  scale_fill_manual(values = c(Quasibinomial = "#56B4E9", Binomial = "#D55E00")) +
+  scale_fill_manual(values = band_colors) +
   labs(
     x = "Log10 dose of carbon disulphide (mg/L)",
     y = "Beetles killed",

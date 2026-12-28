@@ -8,10 +8,11 @@ For the flour beetles, we replace the [logit link](#def-logit-fn) with the compl
 
 ```{r}
 #| code-fold: show
+quasi_cloglog <- quasibinomial(link = "cloglog")
 beetles_quasi_cloglog <- glm(
   formula = cbind(died, survived) ~ dose,
   data = beetles,
-  family = quasibinomial(link = "cloglog")
+  family = quasi_cloglog
 )
 stopifnot(beetles_quasi_cloglog$converged)
 cloglog_theta <- summary(beetles_quasi_cloglog)$dispersion
@@ -38,7 +39,7 @@ beetles |>
     `Complementary log-log` = residuals(beetles_quasi_cloglog, type = "pearson")
   ) |>
   tidyr::pivot_longer(
-    cols = c("Logit", "Complementary log-log"),
+    cols = Logit:`Complementary log-log`,
     names_to = "link",
     values_to = "residual"
   ) |>
