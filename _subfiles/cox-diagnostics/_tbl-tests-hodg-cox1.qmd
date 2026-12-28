@@ -1,0 +1,20 @@
+:::: {#tbl-tests-hodg-cox1}
+
+```{r}
+#| label: tests-hodg-cox1
+#| code-fold: true
+hodg_cox1_glance <- broom::glance(hodg_cox1)
+tibble::tribble(
+  ~Test, ~Statistic, ~p,
+  "Likelihood ratio", hodg_cox1_glance$statistic.log, hodg_cox1_glance$p.value.log,
+  "Wald", hodg_cox1_glance$statistic.wald, hodg_cox1_glance$p.value.wald,
+  "Score (logrank)", hodg_cox1_glance$statistic.sc, hodg_cox1_glance$p.value.sc
+) |>
+  dplyr::mutate(p = scales::pvalue(p)) |>
+  dplyr::rename(`p-value` = p) |>
+  knitr::kable(digits = 2)
+```
+
+Three [tests](@sds:sec-hypothesis-tests) of the [null hypothesis](@sds:def-null-hypothesis) that every [log hazard ratio](#def-loghaz) in @tbl-summary-hodg_cox1 is zero.
+
+::::

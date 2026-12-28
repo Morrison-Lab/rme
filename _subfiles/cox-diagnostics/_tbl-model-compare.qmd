@@ -1,0 +1,19 @@
+:::: {#tbl-model-compare}
+
+```{r}
+#| label: model-compare
+#| code-fold: true
+list(
+  "hodg_cox2: gtype*dtype + score + wt2" = hodg_cox2_zph,
+  "hodg_cox3: gtype + score + wt2 + strata(dtype)" = hodg_cox3_zph,
+  "hodg_cox4: score + wt2 + strata(dtype, gtype)" = hodg_cox4_zph
+) |>
+  purrr::map_dbl(\(zph) zph$table["GLOBAL", "p"]) |>
+  tibble::enframe("Model", "Global test p-value") |>
+  knitr::kable(digits = 3)
+```
+
+[P-values](@sds:def-p-value) from the global [test](@sds:sec-hypothesis-tests) of [proportional hazards](#def-pha) in `cox.zph()`
+for three [Cox models](#def-ph-model) of 43 lymphoma patients.
+
+::::

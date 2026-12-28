@@ -26,24 +26,16 @@ antimetabolite.
 
 {{< slidebreak >}}
 
-```{r}
-#| tbl-cap: "`drug6mp` pediatric acute leukemia data"
-#| label: tbl-drug6mp
-library(KMsurv)
-data(drug6mp)
-drug6mp <- drug6mp |> tibble::as_tibble()
-drug6mp
-```
+@tbl-drug6mp shows the [data](@sds:def-data-set).
+
+{{< include _subfiles/intro-to-survival-analysis/_tbl-drug6mp.qmd >}}
 
 ##### Data documentation for `drug6mp`
 
-```{r, printr.help.sections = c("description", "format")}
-#| fig-cap: Data documentation for `drug6mp`
-#| label: fig-drug6mp-helpdoc
-# library(printr) # inserts help-file output into markdown output
-library(KMsurv)
-?drug6mp
-```
+@tbl-drug6mp-dictionary describes the variables,
+following the help page (`?KMsurv::drug6mp`).
+
+{{< include _subfiles/intro-to-survival-analysis/_tbl-drug6mp-dictionary.qmd >}}
 
 The help page gives the times in months,
 but they are in weeks.
@@ -53,12 +45,9 @@ and the [`leuk2` data](https://search.r-project.org/CRAN/refmans/bpcp/html/leuk2
 
 ##### Descriptive Statistics {.smaller}
 
-```{r}
-#| tbl-cap: "Summary statistics for `drug6mp` data"
-#| label: tbl-drug6mp-summary
-#| code-fold: show
-summary(drug6mp)
-```
+@tbl-drug6mp-summary summarizes each variable.
+
+{{< include _subfiles/intro-to-survival-analysis/_tbl-drug6mp-summary.qmd >}}
 
 ::: notes
 

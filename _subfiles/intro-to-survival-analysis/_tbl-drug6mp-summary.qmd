@@ -1,0 +1,13 @@
+:::: {#tbl-drug6mp-summary}
+
+```{r}
+#| label: drug6mp-summary
+#| code-fold: show
+drug6mp |>
+  summary() |>
+  knitr::kable(row.names = FALSE)
+```
+
+Summary [statistics](@sds:def-statistic) of the `drug6mp` [data](@sds:def-data-set).
+
+::::
