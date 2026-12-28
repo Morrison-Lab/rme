@@ -1,7 +1,11 @@
 :::{#def-mediator}
 #### Mediator
 
-A **mediator** $M$ is a variable that lies on the causal pathway
-from the exposure $X$ to the outcome $Y$:
-$$X \to M \to Y$$
+<!-- wiktionary-link: wrong-sense: mediator -->
+A **mediator** $M$ is a variable that lies on a [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path)
+from the [exposure](@pds:def-exposure) $\Predvar$ to the [outcome](#def-outcome) $\Outvar$
+[@wikipedia_mediation_statistics]:
+
+<!-- def-lhs-ok: a diagram of arrows, not an equation -->
+$$\Predvar \to M \to \Outvar$$ {#eq-mediator}
 :::

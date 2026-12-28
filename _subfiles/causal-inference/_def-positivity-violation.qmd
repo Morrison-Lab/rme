@@ -1,7 +1,13 @@
 :::{#def-positivity-violation}
 #### Positivity violation
 
-A failure of positivity is sometimes called a **positivity violation**.
-When near-zero probabilities occur in small strata,
-the failure is called a practical positivity violation.
+<!-- wiktionary-link: no-entry: positivity violation -->
+A **positivity violation** is a failure of [positivity](#def-positivity):
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
+at some value $\vec{l}$ in the [support](@mds:def-support) of the [covariates](#def-predictors) $\vec{L}$,
+either nobody or everybody receives the [treatment](@pds:def-exposure):
+
+<!-- def-lhs-ok: a condition on a probability -->
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
+$$\condPr{\Trtvar = 1}{\vec{L} = \vec{l}} \in \cb{0, 1}$$ {#eq-positivity-violation}
 :::
