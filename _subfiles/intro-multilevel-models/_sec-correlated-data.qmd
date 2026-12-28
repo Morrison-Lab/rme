@@ -32,6 +32,9 @@ if $\rho$ is positive [@vittinghoff2e, pp. 301-304]:
   its standard error is too large if we ignore the correlation,
   because each cluster is compared with itself.
 
+We cite this rule for larger clusters rather than prove it.
+@exm-cluster-pair-variance shows both directions for clusters of two.
+
 Two kinds of model term describe clusters.
 
 {{< slidebreak >}}
