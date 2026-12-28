@@ -30,7 +30,7 @@
 
 ---
 
-#### In R
+### Estimated means in R {#sec-pred-means-r}
 
 In R, `predict()` with `se.fit = TRUE`
 computes the estimated mean $\hat\mu(\vx) = \vx'\evb$
