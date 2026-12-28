@@ -1,0 +1,113 @@
+::: {#exm-quasibinomial-beetles}
+
+#### Quasibinomial standard errors for the flour beetles
+
+The flour beetle [data](@sds:def-data-set) have `r nrow(beetles)` doses,
+and a [logistic regression model](#def-logistic-regression) with the dose as its [covariate](@sds:def-covariate) has two [coefficients](#def-linear-predictor).
+We fit [quasibinomial regression](#def-quasibinomial) with the same [outcome](#def-outcome) and covariate:
+
+```{r}
+#| code-fold: show
+beetles_binomial <- glm(
+  formula = cbind(died, survived) ~ dose,
+  data = beetles,
+  family = binomial
+)
+beetles_quasi <- update(beetles_binomial, family = quasibinomial)
+stopifnot(beetles_binomial$converged, beetles_quasi$converged)
+quasi_theta <- summary(beetles_quasi)$dispersion
+quasi_theta
+```
+
+```{r}
+#| include: false
+quasi_x2 <- sum(residuals(beetles_binomial, type = "pearson")^2)
+quasi_df <- df.residual(beetles_binomial)
+quasi_se <- sqrt(diag(vcov(beetles_binomial)))[["dose"]]
+stopifnot(
+  all.equal(quasi_theta, quasi_x2 / quasi_df, tolerance = 1e-4),
+  all.equal(coef(beetles_quasi), coef(beetles_binomial))
+)
+```
+
+The [Pearson chi-squared statistic](#def-pearson-chisq-glm) gives the same dispersion [estimate](@sds:def-estimate):
+
+$$
+\ba
+\eth
+&= \frac{`r sprintf("%.2f", quasi_x2)`}{`r nrow(beetles)` - 2}
+&& \text{(substitute)}
+\\
+&= \frac{`r sprintf("%.2f", quasi_x2)`}{`r quasi_df`}
+&& \text{(subtract)}
+\\
+&\approx `r sprintf("%.2f", quasi_theta)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-quasibinomial-theta}
+
+So the [standard error](@sds:def-SE) of the dose coefficient becomes:
+
+$$
+\ba
+\sqrt{\eth} \cdot `r sprintf("%.2f", quasi_se)`
+&\approx `r sprintf("%.2f", sqrt(quasi_theta))` \cdot `r sprintf("%.2f", quasi_se)`
+&& \text{(take the square root)}
+\\
+&\approx `r sprintf("%.2f", sqrt(quasi_theta) * quasi_se)`
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-quasibinomial-se}
+
+The two models have the same [fitted values](#def-fitted-value),
+but the quasibinomial [confidence band](@sds:def-confidence-interval) is wider (@fig-quasibinomial-beetles).
+
+::: {#fig-quasibinomial-beetles}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Proportion of beetles killed against dose, with an S-shaped fitted curve.
+#|   The curve rises from about 6 percent to about 98 percent.
+#|   The quasibinomial confidence band surrounds the narrower binomial band.
+quasi_grid <- tibble::tibble(
+  dose = seq(min(beetles$dose), max(beetles$dose), length.out = 200)
+)
+quasi_fit <- predict(beetles_binomial, newdata = quasi_grid, se.fit = TRUE)
+z_mult <- qnorm(0.975)
+t_mult <- qt(0.975, df = quasi_df) * sqrt(quasi_theta)
+quasi_bands <- dplyr::bind_rows(
+  Quasibinomial = dplyr::mutate(quasi_grid, half = t_mult * quasi_fit$se.fit),
+  Binomial = dplyr::mutate(quasi_grid, half = z_mult * quasi_fit$se.fit),
+  .id = "Model"
+) |>
+  dplyr::mutate(
+    eta = rep(quasi_fit$fit, times = 2),
+    risk = plogis(eta),
+    lower = plogis(eta - half),
+    upper = plogis(eta + half),
+    Model = factor(Model, levels = c("Quasibinomial", "Binomial"))
+  )
+ggplot(quasi_bands) +
+  aes(x = dose) +
+  geom_ribbon(aes(ymin = lower, ymax = upper, fill = Model), alpha = 0.5) +
+  geom_line(aes(y = risk)) +
+  geom_point(aes(y = pct), data = beetles) +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(values = c(Quasibinomial = "#56B4E9", Binomial = "#D55E00")) +
+  labs(
+    x = "Log10 dose of carbon disulphide (mg/L)",
+    y = "Beetles killed",
+    fill = "95% confidence band"
+  ) +
+  theme_bw(base_size = 14) +
+  theme(legend.position = "bottom")
+```
+
+[Fitted](@sds:def-fitted-model) [risk](#def-risk-epi) of death for the flour beetles (curve)
+and [proportions](@mds:def-proportion) of the beetles that died (dots),
+with 95% [confidence bands](@sds:def-confidence-interval) from [binomial](@pds:def-binomial) and [quasibinomial regression](#def-quasibinomial).
+
+:::
+
+:::

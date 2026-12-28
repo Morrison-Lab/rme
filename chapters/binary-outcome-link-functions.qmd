@@ -90,10 +90,23 @@ From the [Alternatives to Reporting Odds Ratios](odds-ratio-alternatives.qmd) ch
 
 # Quasibinomial
 
-A quasibinomial model multiplies the [binomial](@pds:def-binomial) [variance](@pds:def-variance) by a dispersion factor,
-and [estimates](@sds:def-estimate) that factor from the [data](@sds:def-data-set).
-The model has a [mean](@pds:def-expectation) and a variance but no [likelihood](@sds:def-lik).
-To see how the estimates are found,
+<!-- No slidebreak here: the heading shares its slide with the definition. -->
+{{< include _subfiles/logistic-regression/_def-quasibinomial.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-quasibinomial-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-quasibinomial-wrong-link.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-quasibinomial-grouped.qmd >}}
+
+[Quasipoisson regression](#def-quasipoisson) makes the same change to a [Poisson regression model](#def-poisson-reg). <!-- check-forward-crossrefs: allow: a pointer to a later chapter on counts -->
+To see how the [estimates](@sds:def-estimate) are found,
 read [Hua Zhou](https://hua-zhou.github.io/)'s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to).
 
 # References {.unnumbered}

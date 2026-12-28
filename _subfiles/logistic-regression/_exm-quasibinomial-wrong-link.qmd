@@ -1,0 +1,64 @@
+::: {#exm-quasibinomial-wrong-link}
+
+#### A better link function removes the extra variation (counterexample)
+
+A large dispersion [estimate](@sds:def-estimate) can also come from a wrong [link function](#def-link-function)
+or a missing [covariate](@sds:def-covariate) [@dobson4e, p. 167].
+For the flour beetles, we replace the [logit link](#def-logit-fn) with the complementary log-log [link](#def-link-function):
+
+```{r}
+#| code-fold: show
+beetles_quasi_cloglog <- glm(
+  formula = cbind(died, survived) ~ dose,
+  data = beetles,
+  family = quasibinomial(link = "cloglog")
+)
+stopifnot(beetles_quasi_cloglog$converged)
+cloglog_theta <- summary(beetles_quasi_cloglog)$dispersion
+c(logit = quasi_theta, cloglog = cloglog_theta)
+```
+
+The dispersion estimate falls from `r sprintf("%.2f", quasi_theta)` to `r sprintf("%.2f", cloglog_theta)`.
+So these [data](@sds:def-data-set) show no extra [variance](@pds:def-variance) once the link fits,
+and wider [standard errors](@sds:def-SE) would hide a problem with the curve.
+@fig-quasibinomial-wrong-link shows the problem:
+the [Pearson residuals](#def-pearson-residual-glm) of the [logit](#def-logit-fn) model follow a curve.
+
+::: {#fig-quasibinomial-wrong-link}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Pearson residuals against dose for two links, in two panels.
+#|   With the logit link they start above zero, dip below it, and end above it.
+#|   With the complementary log-log link they stay closer to zero.
+beetles |>
+  dplyr::mutate(
+    Logit = residuals(beetles_quasi, type = "pearson"),
+    `Complementary log-log` = residuals(beetles_quasi_cloglog, type = "pearson")
+  ) |>
+  tidyr::pivot_longer(
+    cols = c("Logit", "Complementary log-log"),
+    names_to = "link",
+    values_to = "residual"
+  ) |>
+  dplyr::mutate(link = forcats::fct_inorder(link)) |>
+  ggplot() +
+  aes(x = dose, y = residual) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_segment(aes(xend = dose, yend = 0)) +
+  geom_point(size = 2) +
+  facet_wrap(~link) +
+  labs(
+    x = "Log10 dose of carbon disulphide (mg/L)",
+    y = "Pearson residual"
+  ) +
+  theme_bw(base_size = 14)
+```
+
+[Pearson residuals](#def-pearson-residual-glm) of the flour beetle [counts](@sds:def-count)
+under two [link functions](#def-link-function).
+
+:::
+
+:::

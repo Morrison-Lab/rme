@@ -1,0 +1,25 @@
+::: {#def-quasibinomial}
+
+#### Quasibinomial regression
+
+<!-- wiktionary-link: no-entry: quasibinomial regression -->
+<!-- no-graph: the example after this definition plots the fitted risks and their confidence bands -->
+**Quasibinomial regression** has the [risk](#def-risk-epi) $\risk(\vx)$ of a [logistic regression model](#def-logistic-regression),
+and multiplies the [binomial](@pds:def-binomial) [variance](@pds:def-variance) $\condVar{\Outvar}{\vX = \vx}$ by a dispersion factor $\th > 0$.
+At a [covariate pattern](@sds:def-covariate-pattern) $\vx$ with $\groupsize{\vx}$ [observations](@sds:def-observation),
+the number $\Outvar$ of observations with [outcome](#def-outcome) 1 has this variance
+[@dobson4e, p. 167]:
+
+$$
+\condVar{\Outvar}{\vX = \vx} = \th \cdot \groupsize{\vx} \cdot \risk(\vx) \cdot \devof{1}{\risk(\vx)}
+$$ {#eq-quasibinomial-var}
+
+It does not assume a complete [distribution](@pds:def-distribution) for $\Outvar$,
+so it has no [likelihood](@sds:def-lik).
+It [estimates](@sds:def-estimate) the [coefficients](#def-linear-predictor) $\vb$ with the [logistic regression](#def-logistic-regression) estimate $\evb$.
+Its estimate $\eth$ is the [Pearson chi-squared statistic](#def-pearson-chisq-glm)
+divided by the number of covariate patterns minus the number of coefficients.
+Its [standard error](@sds:def-SE) of each $\eb_j$
+is the logistic regression one multiplied by $\sqrt{\eth}$.
+
+:::
