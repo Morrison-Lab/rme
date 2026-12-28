@@ -4,7 +4,7 @@
 Suppose that the [baseline cumulative hazard](#def-base-cuhaz) is a step function
 with jumps $\haz_{01}, \dots, \haz_{0K}$ at the distinct [event](@pds:def-event) times $t_1, \dots, t_K$.
 Suppose also that only one subject, subject $(i)$, fails at each time $t_i$.
-Then the [likelihood](@sds:def-lik) in @eq-ph-breslow-jump-lik is a [product](@mds:def-product) over the event times, <!-- check-prose-symbols: allow: the display equation shows it -->
+Then the [likelihood](@sds:def-lik) in @eq-ph-breslow-jump-lik is a product over the event times, <!-- check-prose-symbols: allow: the display equation shows it -->
 where $S_i$ is the [risk-set score total](#def-ph-risk-set-score):
 
 $$

@@ -2,7 +2,8 @@
 #### Removing a jump at year 3
 
 Subjects 1, 2, 3, and 4 have [risk scores](#def-risk-score) 1, 2, 3, and 4.
-Subject 4 fails at year 2, and subject 2 fails at year 4.
+Subject 4 fails at year 2,
+and subject 2 fails at year 4.
 Subjects 1 and 3 are [censored](#def-right-censor) at year 5.
 
 Suppose that $\cuhaz_0$ jumps by 0.10 at year 2, by 0.05 at year 3, and by 0.15 at year 4.

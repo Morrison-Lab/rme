@@ -1,8 +1,8 @@
 ::: {.proof}
 
-@lem-ph-breslow-point-mass says that a step function with jumps only at the event times <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+First, @lem-ph-breslow-point-mass says that a step function with jumps only at the event times <!-- check-term-links: allow: a happening such as a death, not a probability event -->
 has the largest [likelihood](@sds:def-lik).
-@lem-ph-breslow-mle gives its jumps.
+Second, @lem-ph-breslow-mle gives the jumps that make this likelihood largest.
 Add them up:
 
 $$
