@@ -1,0 +1,83 @@
+:::::{#exm-surv-discretized}
+#### Survival to 18 months in three half-year steps
+
+Suppose that subject $j$ has a constant [hazard](#def-hazard) of 0.1 per year.
+Divide time into half-year [intervals](@mcs:def-interval).
+Three intervals start before year 1.5: at years 0, 0.5, and 1.0.
+
+```{r}
+#| label: surv-discretized-values
+#| include: false
+grid_factor <- exp(-0.05)
+surv_18_months <- exp(-0.15)
+```
+
+The hazard is constant,
+so the [probability](@pds:def-probability) of surviving each interval is the same as in the [example of an exact interval failure probability](#exm-interval-fail-prob):
+
+$$
+\ba
+1 - q_j(\tau)
+&= 1 - \devof{1}{\expf{-0.05}}
+&& \text{(substitute } q_j(\tau) \text{)}
+\\
+&= \expf{-0.05}
+&& \text{(simplify)}
+\\
+&\approx `r round(grid_factor, 4)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-surv-discretized-factor}
+
+@lem-surv-discretized multiplies the three factors:
+
+$$
+\ba
+\survf{1.5 \given \vx_j}
+&= \devof{1}{q_j(0)} \cd \devof{1}{q_j(0.5)} \cd \devof{1}{q_j(1.0)}
+&& \text{(product over the intervals)}
+\\
+&= \expf{-0.05} \cd \expf{-0.05} \cd \expf{-0.05}
+&& \text{(substitute each factor)}
+\\
+&= \expf{-0.15}
+&& \text{(add the exponents)}
+\\
+&\approx `r round(surv_18_months, 4)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-surv-discretized}
+
+The [survival function](#def-surv-fn) of a constant hazard, $\expf{-0.1\, t}$, has the same value at $t = 1.5$.
+In @fig-surv-discretized, the grid product stays on the curve.
+
+::::{#fig-surv-discretized}
+
+```{r}
+#| label: surv-discretized-plot
+#| code-fold: true
+#| fig-alt: "A curve that falls from 1 at year 0 to about 0.82 at year 2. Four marks lie on it, at years 0, 0.5, 1, and 1.5. Text beside each of the last three says: times 0.951."
+library(ggplot2)
+grid_marks <-
+  tibble::tibble(step = 0:3) |>
+  dplyr::mutate(
+    years = step / 2,
+    surv = grid_factor^step,
+    text = dplyr::if_else(step == 0, "", "\u00d7 0.951")
+  )
+ggplot(grid_marks) +
+  aes(x = years, y = surv) +
+  geom_function(fun = \(t) exp(-0.1 * t), xlim = 0:1 * 2) +
+  geom_point(size = 2) +
+  geom_text(aes(label = text), hjust = -0.2, vjust = -0.6) +
+  ylim(0.75, 1) +
+  labs(x = "Time (years)", y = "Survival probability")
+```
+
+[Survival function](#def-surv-fn) for a constant [hazard](#def-hazard) of 0.1 per year,
+with marks at the grid times.
+The text is the factor that multiplies the value at the previous mark.
+
+::::
+
+:::::

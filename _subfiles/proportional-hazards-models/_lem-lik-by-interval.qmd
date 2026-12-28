@@ -1,75 +1,86 @@
 :::{#lem-lik-by-interval}
-#### Likelihood regrouped by interval
+#### The likelihood is approximately a product of per-interval factors
 
-Substituting @eq-surv-discretized into @eq-obs-lik
-and regrouping the factors by interval,
-the likelihood is the product of the per-interval likelihood factors (@def-interval-lik-factor):
+Suppose that the conditions of @lem-censored-lik and @lem-surv-discretized hold,
+that every [follow-up](@mds:def-follow-up) time $\Outvar_j$ is a grid time,
+and that the width $\Delta t$ is small.
+Leave out the factors that depend only on $\Delta t$.
+Then the [likelihood](@sds:def-lik) is approximately <!-- check-prose-symbols: allow: the display equation shows it -->
+the [product](@mds:def-product) of the [per-interval likelihood factors](#def-interval-lik-factor):
 
 $$
-\Lik
-\approx
-\prod_{\tau} \Lik_\tau ,
+\Lik \approx \prod_{\tau} \Lik_\tau
 $$ {#eq-lik-by-interval}
 
-so each interval $\tau$ contributes one factor per member of its risk set $R(\tau)$.
-Under the no-ties assumption each interval holds at most one failure.
 :::
 
 {{< slidebreak >}}
 
-::: proof
-By @lem-censored-lik and @lem-surv-discretized,
-substituting the discretized survival factor into the likelihood
-and replacing the failure subject's hazard-density factor $\haz(Y_j \mid \vx_j)^{D_j}$
-by $\paren{q_j(Y_j) / \Delta t}^{D_j}$,
-via the first-order approximation $q_j(Y_j) \approx \haz(Y_j \mid \vx_j)\,\Delta t$ (@def-first-order-interval-fail-prob)
-rearranged to $\haz(Y_j \mid \vx_j) \approx q_j(Y_j) / \Delta t$,
-then absorbing the constant $\Delta t^{-D_j}$ (which is independent of all model parameters),
+::: {.proof}
+
+@lem-first-order-interval-fail-approx approximates the [interval failure probability](#def-interval-fail-prob) at $\Outvar_j$:
 
 $$
+q_j(\Outvar_j) \approx \condhaz{\Outvar_j}{\vx_j}\,\Delta t
+$$ {#eq-interval-fail-at-follow-up}
+
+Divide both sides by $\Delta t$:
+
+$$
+\condhaz{\Outvar_j}{\vx_j} \approx \frac{q_j(\Outvar_j)}{\Delta t}
+$$ {#eq-haz-from-interval-fail}
+
+Rewrite each subject's factor in @eq-obs-lik:
+
+$$
+\ba
 \Lik
-\approx
-\prod_{j=1}^{n}
-\sb{
-q_j(Y_j)^{D_j}
-\prod_{\tau < Y_j}\paren{1 - q_j(\tau)}
-}.
+&= \prodto{j}{\nobs} \survf{\Outvar_j \given \vx_j}\, \condhaz{\Outvar_j}{\vx_j}^{D_j}
+&& \text{(censored-data likelihood)}
+\\
+&= \prodto{j}{\nobs} \sb{\prod_{\set{\tau:\ \tau < \Outvar_j}} \devof{1}{q_j(\tau)}} \condhaz{\Outvar_j}{\vx_j}^{D_j}
+&& \text{(survival over the grid)}
+\\
+&\approx \prodto{j}{\nobs} \sb{\prod_{\set{\tau:\ \tau < \Outvar_j}} \devof{1}{q_j(\tau)}} \paren{\frac{q_j(\Outvar_j)}{\Delta t}}^{D_j}
+&& \text{(first-order approximation)}
+\ea
+$$ {#eq-lik-by-subject-steps}
+
+Leave out the factors of $\Delta t$:
+
+$$
+\Lik \approx \prodto{j}{\nobs} \sb{\prod_{\set{\tau:\ \tau < \Outvar_j}} \devof{1}{q_j(\tau)}} q_j(\Outvar_j)^{D_j}
 $$ {#eq-lik-by-subject}
 
-Each factor in @eq-lik-by-subject is indexed by a (subject, interval) pair:
-subject $j$ contributes one factor to every interval $\tau$ with $j \in R(\tau)$ ---
-a failure factor $q_j(\tau)$ if $j$ fails in $\tau$,
-and a survival factor $1 - q_j(\tau)$ otherwise.
-Reindexing the double product by interval instead of by subject
-collects, for each $\tau$, exactly one factor from every member $m \in R(\tau)$ ---
-the per-interval likelihood factor $\Lik_\tau$ of @def-interval-lik-factor ---
-giving @eq-lik-by-interval.
-The $\approx$ is inherited from the density approximation in @eq-lik-by-subject;
-the regrouping itself is an exact reindexing of the same factors.
-:::
+Now match these factors to the [intervals](@mcs:def-interval).
 
-:::{#exm-lik-by-interval}
-#### Regrouping a two-subject likelihood
+- **Before $\Outvar_j$:** subject $j$ contributes $1 - q_j(\tau)$ to each interval
+  that starts before $\Outvar_j$.
+- **At $\Outvar_j$, for a failure:** if $D_j = 1$,
+  the subject contributes $q_j(\Outvar_j)$ to the interval that starts at $\Outvar_j$.
+- **At $\Outvar_j$, for a [censored](#def-right-censor) subject:** if $D_j = 0$,
+  the subject is still in the [risk set](#def-risk-set) at $\Outvar_j$
+  but has no factor in @eq-lik-by-subject for that interval.
+  The factor $1 - q_j(\Outvar_j)$ is close to 1,
+  so multiply it in.
 
-Take two subjects at risk over two intervals with left endpoints $\tau = 0$ and $\tau = 1$.
-Subject $1$ survives interval $0$ and fails in interval $1$;
-subject $2$ survives both intervals.
-Grouping the factors **by subject** (@eq-lik-by-subject) gives
+Each subject now has one factor in each interval
+whose risk set contains the subject.
+Reorder the factors to put those from the same interval together:
 
 $$
-\underbrace{\paren{1 - q_1(0)}\,q_1(1)}_{\text{subject 1}}
-\;\times\;
-\underbrace{\paren{1 - q_2(0)}\paren{1 - q_2(1)}}_{\text{subject 2}} ,
-$$
+\ba
+\Lik
+&\approx \prod_{\tau} \prod_{j \in \risksetf{\tau}}
+\begin{cases}
+q_j(\tau), & j \text{ fails in the interval}\\
+1 - q_j(\tau), & \text{otherwise}
+\end{cases}
+&& \text{(regroup)}
+\\
+&= \prod_{\tau} \Lik_\tau
+&& \text{(definition of } \Lik_\tau \text{)}
+\ea
+$$ {#eq-lik-by-interval-proof}
 
-while grouping the *same* factors **by interval** (@eq-lik-by-interval) gives
-
-$$
-\underbrace{\paren{1 - q_1(0)}\paren{1 - q_2(0)}}_{\tau = 0,\ \text{no failure}}
-\;\times\;
-\underbrace{q_1(1)\paren{1 - q_2(1)}}_{\tau = 1,\ \text{subject 1 fails}} .
-$$
-
-The two products contain identical factors;
-regrouping only changes the order of multiplication, which is why it is exact.
 :::
