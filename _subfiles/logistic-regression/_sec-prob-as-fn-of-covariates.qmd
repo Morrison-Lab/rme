@@ -1,15 +1,22 @@
-If there are only a few distinct $X_i$ values, we can model $\pi_i$
-separately for each value of $X_i$.
+Let $\prob_\iobs$ be the [probability](@pds:def-probability) that $\Outvar_\iobs = 1$.
+If the [covariate](#def-predictors) $\Predvar_\iobs$ has only a few distinct values,
+we can [estimate](@sds:def-estimate) one probability for each value.
 
-Otherwise, we need regression.
+Otherwise, we need a [regression model](#def-regression-model).
+It gives the [conditional probability](@pds:def-conditional-prob) as a [function](@mcs:def-function) of the [linear predictor](#def-linear-predictor):
 
 $$
-\begin{aligned}
-\prob(\vx) &= \condPr{\Outvar = 1}{\vX = \vx}\\
-&= f(\vx \cdot \vb)
-\end{aligned}
+\ba
+\probf{\vx}
+&= \condPr{\Outvar = 1}{\vX = \vx}
+\\
+&= \invlinkf{\dprod{\vx}{\vb}}
+\ea
 $$ {#eq-prob-fn-general}
 
-Typically, we use the $\expit$ inverse-link:
+Here $\invlink$ is the [inverse link function](#def-inverse-link).
+[Logistic regression](#def-logistic-regression) uses the [expit function](#def-expit):
 
-$$\prob(\vx) = \expit(\vx \cdot \vb)$$ {#eq-logistic-link}
+$$
+\probf{\vx} = \expitf{\dprod{\vx}{\vb}}
+$$ {#eq-logistic-link}
