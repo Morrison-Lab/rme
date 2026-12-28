@@ -1,0 +1,55 @@
+:::{#exm-exp-cuhaz-rate}
+#### Cumulative hazard at a rate of 0.1 per week
+
+Suppose that the [event](@pds:def-event) time in weeks is [exponential](@pds:def-exponential) with [rate](@mds:def-rate) $\rate = 0.1$.
+@thm-exp-cuhaz gives the [cumulative hazard](#def-cuhaz) at 10 weeks:
+
+$$
+\ba
+\cuhaz(10)
+&= 0.1 \cd 10
+&& \text{(exponential cumulative hazard)}
+\\
+&= 1
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-exp-cuhaz-rate}
+
+@fig-exp-cuhaz-rate shows the whole function.
+It is a straight line,
+and its [slope](@mds:def-slope) is the rate.
+
+:::: {#fig-exp-cuhaz-rate}
+
+```{r}
+#| label: exp-cuhaz-rate-line
+#| code-fold: true
+#| fig-alt: >
+#|   A straight line from 0,
+#|   cumulative hazard against weeks from 0 to 30.
+#|   A dot marks the point at 10 weeks, where the cumulative hazard is 1.
+#|   The line reaches 3 at 30 weeks.
+library(ggplot2)
+event_rate <- 0.1
+exp_cuhaz <- function(t) event_rate * t
+marked_week <- 10
+marked_cuhaz <- exp_cuhaz(marked_week)
+
+ggplot() +
+  geom_function(fun = exp_cuhaz) +
+  annotate("point", x = marked_week, y = marked_cuhaz, size = 3) +
+  xlim(0, 30) +
+  labs(
+    x = "Time (weeks)",
+    y = "Cumulative hazard"
+  ) +
+  theme_bw()
+```
+
+[Cumulative hazard](#def-cuhaz) of an [exponential](@pds:def-exponential) time
+with [rate](@mds:def-rate) 0.1 per week.
+The dot is at 10 weeks.
+
+::::
+
+:::

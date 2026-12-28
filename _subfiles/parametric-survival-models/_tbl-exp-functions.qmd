@@ -1,0 +1,14 @@
+::: {#tbl-exp-functions}
+
+| Quantity | Value for $t \ge 0$ | Where it comes from |
+|:--|:--|:--|
+| [Density](@pds:def-pdf) | $\pdf(t) = \rate \ef{-\rate t}$ | [definition](@pds:def-exponential) |
+| [Log](@mds:def-natural-log) density | $\logf{\pdf(t)} = \logf{\rate} - \rate t$ | [logarithm](@mds:def-natural-log) of a [product](@mds:def-product) |
+| [Survival](#def-surv-fn) | $\surv(t) = \ef{-\rate t}$ | [integral of the density](#thm-exp-surv) |
+| [CDF](@pds:def-cdf) | $\cdf(t) = 1 - \ef{-\rate t}$ | one minus survival |
+| [Cumulative hazard](#def-cuhaz) | $\cuhaz(t) = \rate t$ | @thm-exp-cuhaz |
+| [Hazard](#def-hazard) | $\haz(t) = \rate$ | [density over survival](#thm-exp-hazard) |
+
+Density, survival, and hazard of an [exponential](@pds:def-exponential) time with [rate](@mds:def-rate) $\rate > 0$
+
+:::

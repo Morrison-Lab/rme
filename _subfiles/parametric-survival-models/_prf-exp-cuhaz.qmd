@@ -1,0 +1,28 @@
+::: proof
+
+$$
+\ba
+\cuhaz(t)
+&= -\logf{\surv(t)}
+&& \text{(cumulative hazard from survival)}
+\\
+&= -\logf{\ef{-\rate t}}
+&& \text{(exponential survival function)}
+\\
+&= -(-\rate t)
+&& \text{(log undoes the exponential)}
+\\
+&= \rate t
+&& \text{(cancel the signs)}
+\ea
+$$ {#eq-prf-exp-cuhaz}
+
+The first step solves the [survival function written with the cumulative hazard](#cor-surv-int-haz)
+for the [cumulative hazard](#def-cuhaz).
+Taking the [derivative of](@mds:def-derivative) @eq-thm-exp-cuhaz recovers the [constant hazard](#thm-exp-hazard):
+
+$$
+\dif{}{t} \paren{\rate t} = \rate
+$$ {#eq-prf-exp-haz-from-cuhaz}
+
+:::
