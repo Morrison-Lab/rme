@@ -279,10 +279,11 @@ entries:
     chapters: [intro-to-R]
 
   - title: Curriculum for Urban Injury Research and Epidemiology (CUIRE)
-    url: https://www.injuryepi.org/
+    url: https://injuryepi.org/
     topic: epidemiology
     about: >-
-      A curriculum site for urban injury research and epidemiology.
+      A site for students and public health practitioners interested in epidemiological methods
+      for injuries and surgical research, with an introductory R course and injury code and abstracts.
     chapters: []
 
   - title: Introduction to R for Applied Epidemiology
