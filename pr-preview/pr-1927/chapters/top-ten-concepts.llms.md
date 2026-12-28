@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 23:53:43 (UTC)
+Last modified: 2026-12-28: 0:31:24 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -203,7 +203,7 @@ run_graphs <- TRUE
 - [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)
 - [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
 - [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)
-- [hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian)
+- [hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian)
 
 # 4 We use asymptotic normality of MLEs to quantify uncertainty about models
 

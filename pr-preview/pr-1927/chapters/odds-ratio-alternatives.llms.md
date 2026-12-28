@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 23:53:43 (UTC)
+Last modified: 2026-12-28: 0:31:24 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -981,13 +981,20 @@ The WCGS estimate $\hat\pi_1$ computed in [Example 13](#exm-wcgs-causal-margina
 > $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a,i}
 > \tag{22}$$
 >
-> Here $\hat{\pi}_{a,i}$ is ${\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}$, as in [g-computation](#def-g-computation), and $\mathopen{}\left|S\right|\mathclose{}$ is the number of observations in $S$. The choice of the set $S$ determines the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) of the margin. Two standard choices of $S$ have their own names: the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), and only the observations with exposure level $a$.
+> Here $\hat{\pi}_{a,i}$ is ${\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}$, as in [g-computation](#def-g-computation), and $\mathopen{}\left|S\right|\mathclose{}$ is the number of observations in $S$. The choice of the set $S$ determines the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) of the margin.
 >
 > The term “predictive margin” is due to Graubard and Korn [\[9\]](#ref-graubard1999predictive). The underlying framework, which treats [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) as [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), is due to Lane and Nelder [\[10\]](#ref-lane1982analysis).
 
 > **NOTE:**
 >
 > *Remark 5* (Where the term “predictive margins” is used). The term “predictive margins” is commonly used in social science and in Stata’s `margins` command [\[11\]](#ref-williams2012margins).
+
+> **NOTE:**
+>
+> *Remark 6* (Two standard sets to average over). Two standard choices of the set $S$ in [Equation 22](#eq-predictive-margin) have names of their own, defined next with one example each:
+>
+> - the [full-sample predictive margin](#def-full-sample-predictive-margin) [averages](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) over the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)
+> - the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) averages over the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a$
 
 > **NOTE:**
 >
@@ -1962,11 +1969,11 @@ Counterparts in the lab’s other notes:
 
 > **NOTE:**
 >
-> *Remark 6* (No single coefficient of a logistic model is the log risk ratio). In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with one exposure coded 0 or 1, ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), and the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is ${\operatorname{expit}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$. By [Theorem 9](#thm-logistic-rr-reference-risk), the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) needs both $\beta_0$ and $\beta_1$. With more [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), it needs all of their values too. So two groups that share an odds ratio have different risk ratios if their reference risks differ, unless the odds ratio is 1.
+> *Remark 7* (No single coefficient of a logistic model is the log risk ratio). In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with one exposure coded 0 or 1, ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), and the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is ${\operatorname{expit}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$. By [Theorem 9](#thm-logistic-rr-reference-risk), the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) needs both $\beta_0$ and $\beta_1$. With more [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), it needs all of their values too. So two groups that share an odds ratio have different risk ratios if their reference risks differ, unless the odds ratio is 1.
 
 > **NOTE:**
 >
-> *Remark 7* (The link chooses which ratio stays constant). In a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the same at every reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) changes. A model with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) reverses the two: the risk ratio ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the same at every reference risk, and the odds ratio changes. Neither assumption follows from the definitions, so compare the fit of both models to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> *Remark 8* (The link chooses which ratio stays constant). In a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the same at every reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) changes. A model with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) reverses the two: the risk ratio ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the same at every reference risk, and the odds ratio changes. Neither assumption follows from the definitions, so compare the fit of both models to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 ## 2.3 Other link functions for Bernoulli outcomes
 
@@ -2124,11 +2131,11 @@ Counterparts in the lab’s other notes:
 
 > **NOTE:**
 >
-> *Remark 8* (Log-binomial models often fail to converge). A [log-binomial model](#def-log-binomial-model) needs $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \leq 0$ at every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), because a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) cannot be positive. A [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) can take any sign, so a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) needs no such condition. So software often fails to [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) on a log-binomial model [\[20, Sec. 7.9\]](#ref-dobson4e), p. 172.
+> *Remark 9* (Log-binomial models often fail to converge). A [log-binomial model](#def-log-binomial-model) needs $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \leq 0$ at every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), because a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) cannot be positive. A [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) can take any sign, so a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) needs no such condition. So software often fails to [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) on a log-binomial model [\[20, Sec. 7.9\]](#ref-dobson4e), p. 172.
 
 > **NOTE:**
 >
-> *Remark 9* (A Poisson model as the fallback). If a [log-binomial model](#def-log-binomial-model) does not [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence), a common fallback keeps the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) and changes the [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) to [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson). A Poisson [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) can be any positive number, so a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) can exceed 1 without a warning. This substitution changes the model’s *structure*, not only the way we fit the model.
+> *Remark 10* (A Poisson model as the fallback). If a [log-binomial model](#def-log-binomial-model) does not [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence), a common fallback keeps the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) and changes the [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) to [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson). A Poisson [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) can be any positive number, so a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) can exceed 1 without a warning. This substitution changes the model’s *structure*, not only the way we fit the model.
 
 ### 2.3.2 Modified Poisson regression
 
@@ -2140,7 +2147,7 @@ Counterparts in the lab’s other notes:
 
 > **NOTE:**
 >
-> *Remark 10* (Poisson standard errors are too large for a binary outcome).
+> *Remark 11* (Poisson standard errors are too large for a binary outcome).
 >
 > A [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) with mean $\pi$ has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\pi$. A [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with the same mean has variance $\pi\cdot (1 - \pi)$, which is smaller. So the Poisson [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too large for a binary outcome, and the gap grows with the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi). [Robust standard errors](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) use the spread of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) instead of the Poisson variance.
 >

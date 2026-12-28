@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-27: 23:53:43 (UTC)
+Last modified: 2026-12-28: 0:31:24 (UTC)
 
 ------------------------------------------------------------------------
 

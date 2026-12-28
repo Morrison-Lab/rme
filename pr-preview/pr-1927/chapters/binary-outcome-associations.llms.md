@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-27: 23:53:43 (UTC)
+Last modified: 2026-12-28: 0:31:24 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1037,10 +1037,12 @@ For example, in [Example 10](#exm-odds), the probability and odds differ by $6.
 
 > **NOTE:**
 >
-> **Definition 11 (inverse odds function)** $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \stackrel{\text{def}}{=}\frac{\omega}{1 + \omega}
-> \tag{21}$$
+> **Definition 11 (inverse odds function)**
 >
-> can be called the **inverse-odds function**.
+> The **inverse-odds function**, denoted ${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}$, divides the [odds](#def-odds) $\omega$ by 1 plus the odds:
+>
+> $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \stackrel{\text{def}}{=}\frac{\omega}{1 + \omega}
+> \tag{21}$$
 
 > **NOTE:**
 >

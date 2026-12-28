@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 23:53:43 (UTC)
+Last modified: 2026-12-28: 0:31:24 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -372,7 +372,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 > \qquad
 > \theta(\tilde x) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\tilde x)\right\}\mathclose{}}$$
 >
-> ***Linear functional-form assumption*** (used to write the covariate term as a [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination)): $$\Delta\eta(\tilde x) = \tilde x \cdot \tilde\beta
+> ***Linear functional-form assumption*** (used to write the covariate term as a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination)): $$\Delta\eta(\tilde x) = \tilde x \cdot \tilde\beta
 > = \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c$$
 >
 > Notice that the baseline hazard ${\mathbb{h}}_0(t)$ is carried along symbolically the whole time — we never assume a shape for it.
