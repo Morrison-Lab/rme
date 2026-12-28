@@ -62,8 +62,8 @@ Each dashed line is one $\outvari - \mean_i$.
 
 :::
 
-Each $\outvari - \mean_i$ is added up twice,
-once as it is and once multiplied by $\predvari$:
+The terms $\outvari - \mean_i$ are summed twice:
+once unweighted, and once weighted by $\predvari$:
 
 $$
 \ba
