@@ -64,6 +64,5 @@ True [mean](@pds:def-expectation) and [estimated](@sds:def-estimate) [coverage p
 
 Averaged over $\predvar$, the [coverage probability](@sds:def-coverage-probability) is `r mean(band_coverage) |> round(2)`, close to 0.95.
 At a single $\predvar$, it goes from `r min(band_coverage) |> round(2)` to `r max(band_coverage) |> round(2)`.
-It is least near the top of the hill, at $\predvar = `r band_x[which.min(band_coverage)] |> round(2)`$,
-because the smoothing penalty flattens sharp bends.
+It is least near the top of the hill, at $\predvar = `r band_x[which.min(band_coverage)] |> round(2)`$.
 :::
