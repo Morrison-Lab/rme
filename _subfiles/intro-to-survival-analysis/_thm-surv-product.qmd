@@ -1,0 +1,72 @@
+:::{#thm-surv-product}
+#### The survival function is a product of conditional survival probabilities
+
+Suppose that the event time $T$ is [discrete](@pds:def-discrete-rv). <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+Let $t_1, t_2, \dots$ be its possible values in increasing order, all of them positive.
+Let $\cs_k$ be the [conditional survival probability](#def-kappa) at $t_k$.
+Then the [survival function](#def-surv-fn) at each $t_i$ is:
+
+$$
+\survf{t_i} = \prodto{k}{i} \cs_k
+$$ {#eq-surv-product}
+:::
+
+:::{.proof}
+Let $t_0 \eqdef 0$.
+For each $k$ from 1 to $i$:
+
+$$
+\ba
+\cs_k
+&= \condPr{T > t_k}{T \ge t_k}
+&& \text{(definition of } \cs_k \text{)}
+\\
+&= \condPr{T > t_k}{T > t_{k-1}}
+&& \text{(no possible values between } t_{k-1} \text{ and } t_k \text{)}
+\\
+&= \frac{\survf{t_k}}{\survf{t_{k-1}}}
+&& \text{(conditional survival as a ratio)}
+\ea
+$$ {#eq-surv-product-ratio}
+
+The second step uses @thm-km-gaps,
+and the third step uses @lem-cond-surv-ratio.
+Multiply both sides by $\survf{t_{k-1}}$:
+
+$$
+\survf{t_k} = \cs_k \survf{t_{k-1}}
+$$ {#eq-surv-product-recursion}
+
+Every possible value of $T$ is positive,
+so the [survival function](#def-surv-fn) starts at 1:
+
+$$
+\survf{t_0} = 1
+$$ {#eq-surv-product-start}
+
+Apply @eq-surv-product-recursion for $k = i$,
+then for $k = i - 1$,
+and so on down to $k = 1$:
+
+$$
+\ba
+\survf{t_i}
+&= \cs_i \survf{t_{i-1}}
+&& \text{(recursion with } k = i \text{)}
+\\
+&= \cs_i \cs_{i-1} \survf{t_{i-2}}
+&& \text{(recursion with } k = i - 1 \text{)}
+\\
+&\;\;\vdots
+\\
+&= \cs_i \cs_{i-1} \cdots \cs_1 \survf{t_0}
+&& \text{(recursion with } k = 1 \text{)}
+\\
+&= \cs_i \cs_{i-1} \cdots \cs_1
+&& \text{(} \survf{t_0} = 1 \text{)}
+\\
+&= \prodto{k}{i} \cs_k
+&& \text{(product notation)}
+\ea
+$$ {#eq-surv-product-steps}
+:::

@@ -1,0 +1,31 @@
+:::{#exm-km-gaps}
+#### Placebo patients between weeks 5 and 8
+
+<!-- no-figure: one count of patients -->
+
+@tbl-surv-placebo-no-cens lists the relapse weeks of the 21 placebo patients in the 6-MP study.
+Choose one of these patients [at random](@pds:def-random-choice),
+and let $T$ be the patient's relapse week.
+Nobody relapsed in week 6 or 7,
+so weeks 5 and 8 are consecutive possible values of $T$.
+@thm-km-gaps says that the [probability](@pds:def-probability) of reaching week 8 is the probability of surviving past week 5:
+
+```{r}
+#| label: km-gaps-placebo
+#| include: false
+n_after_5 <- sum(placebo_times > 5)
+n_from_8 <- sum(placebo_times >= 8)
+stopifnot(n_after_5 == n_from_8)
+```
+
+$$
+\ba
+\Prf{T \ge 8}
+&= \Prf{T > 5}
+&& \text{(no possible values between 5 and 8)}
+\\
+&= \frac{`r n_after_5`}{21}
+&& \text{(patients who relapsed after week 5)}
+\ea
+$$ {#eq-km-gaps-placebo}
+:::

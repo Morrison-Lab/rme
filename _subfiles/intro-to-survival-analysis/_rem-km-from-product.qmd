@@ -1,0 +1,24 @@
+:::{#rem-km-from-product}
+#### The Kaplan-Meier estimator replaces each factor with a fraction
+
+<!-- one-point-remark-ok: the second paragraph explains the numerator of the fraction -->
+
+The factors $\cs_k$ in @thm-surv-product are unknown.
+The [Kaplan-Meier estimator](#def-KM-estimator) [estimates](@sds:def-estimate) each one
+with the [fraction](@mds:def-fraction) of the $r_k$ people [at risk](#def-number-at-risk) at $t_k$ who don't have the event then, $\est{\cs}_k$: <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+
+$$
+\ba
+\eskmf{t}
+&= \prod_{\set{k:\ t_k \le t}} \est{\cs}_k
+&& \text{(estimate each factor)}
+\\
+&= \prod_{\set{k:\ t_k \le t}} \frac{r_k - d_k}{r_k} % <!-- check-macro-expansions: allow: d_k counts events here -->
+&& \text{(} d_k \text{ of the } r_k \text{ people have the event)}
+\ea
+$$ {#eq-km-from-product}
+
+People who are [censored](#def-right-censor) at $t_k$ stay in the [numerator](@mds:def-numerator).
+A censored person's event time is later than the censoring time, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+so that person did survive past $t_k$.
+:::
