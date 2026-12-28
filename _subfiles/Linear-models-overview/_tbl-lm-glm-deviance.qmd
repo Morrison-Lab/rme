@@ -1,0 +1,13 @@
+:::{#tbl-lm-glm-deviance}
+
+| Topic | [Gaussian linear regression](#def-lm-general-form) | Non-Gaussian [GLMs](#def-glm) (such as [Poisson](#def-poisson-reg) and [binomial](@pds:def-binomial)) | <!-- check-forward-crossrefs: allow: names one example; the link leads to the exact definition -->
+|:---|:---|:---|
+| [Deviance](#def-deviance) | $(\RSS - \RSS_{\mathrm{sat}})/\evarpar$ | $2\devof{\satllik}{\llikf{\evb}}$ |
+| `deviance()` in R | Returns the [RSS](@sds:def-rss) | Returns $2\devof{\satllik}{\llikf{\evb}}$ |
+| Saturated model reference | Per covariate pattern | Per covariate pattern (grouped) or per observation (ungrouped) |
+| Dispersion $\phi$ | Unknown, and [estimated](@sds:def-estimate) as $\RSS/(\nobs-p)$ | Known ($\phi = 1$) |
+| Test for nested models | F-test (exact) | $\chi^2$-test (asymptotic) |
+
+[Deviance](#def-deviance) in [Gaussian linear models](#def-lm-general-form) and in other [generalized linear models](#def-glm).
+
+:::

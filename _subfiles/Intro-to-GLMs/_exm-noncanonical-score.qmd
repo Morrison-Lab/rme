@@ -1,0 +1,44 @@
+:::{#exm-noncanonical-score}
+#### Score of a Poisson model with the identity link (counterexample)
+
+<!-- no-figure: the example compares two formulas for one score vector -->
+
+With a non-canonical [link](#def-link-function), @eq-canonical-score need not hold.
+Take a [Poisson](@pds:def-poisson) [outcome](#def-outcome) with the [identity link](#def-link-function),
+so $\mean_i = \vx_i \cdot \vb$.
+The [log-likelihood](@sds:def-loglik) of a single [observation](@sds:def-observation) is
+$\llik_i = \outvari \logf{\mean_i} - \mean_i - \logf{\factorial{\outvari}}$, so:
+
+$$
+\ba
+\derivf{\llik_i}{\vb}
+&= \derivf{\mean_i}{\vb} \cdot \derivf{\llik_i}{\mean_i}
+&& \text{(chain rule)}
+\\ &= \vx_i \paren{\frac{\outvari}{\mean_i} - 1}
+&& \text{(differentiate each factor)}
+\\ &= \vx_i \frac{\outvari - \mean_i}{\mean_i}
+&& \text{(common denominator)}
+\ea
+$$ {#eq-noncanonical-score}
+
+Each $\outvari - \mean_i$ is divided by $\mean_i$.
+@tbl-noncanonical-score has two hypothetical [observations](@sds:def-observation) and their [means](@pds:def-expectation) at $\vb = \tp{(1, 1)}$.
+
+:::{#tbl-noncanonical-score}
+
+| $i$ | $\tp{\vx_i}$ | $\outvari$ | $\mean_i$ | $\outvari - \mean_i$ |
+|:---:|:---:|:---:|:---:|:---:|
+| 1 | $(1, 0)$ | 2 | 1 | 1 |
+| 2 | $(1, 1)$ | 1 | 2 | -1 |
+
+Two hypothetical [observations](@sds:def-observation),
+with their [means](@pds:def-expectation) in a [Poisson model](#def-poisson-reg) <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+with the [identity link](#def-link-function) whose [coefficients](#def-linear-predictor) are both one.
+
+:::
+
+The correct [score](@sds:def-score) is
+$\tp{(1, 0)} \cdot \frac{1}{1} + \tp{(1, 1)} \cdot \frac{-1}{2} = \tp{(0.5, -0.5)}$,
+whereas @eq-canonical-score would give
+$\tp{(1, 0)} \cdot 1 + \tp{(1, 1)} \cdot (-1) = \tp{(0, -1)}$.
+:::

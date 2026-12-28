@@ -72,12 +72,6 @@ From the [Introduction to GLMs](Intro-to-GLMs.qmd) chapter:
 
 {{< slidebreak >}}
 
-@fig-variance-functions draws the three [variance functions](#def-variance-function).
-
-{{< include _subfiles/Intro-to-GLMs/_fig-variance-functions.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/Intro-to-GLMs/_rem-variance-function-variance.qmd >}}
 
 # Canonical links {#sec-canonical-link}
@@ -107,6 +101,12 @@ From the [Introduction to GLMs](Intro-to-GLMs.qmd) chapter:
 {{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_exm-canonical-score.qmd >}}
+
+{{< include _subfiles/Intro-to-GLMs/_notes-canonical-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-noncanonical-score.qmd >}}
 
 # Residuals under a canonical link
 

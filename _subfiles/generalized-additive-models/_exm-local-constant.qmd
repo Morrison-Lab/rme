@@ -1,38 +1,88 @@
 ::::{#exm-local-constant}
 #### A tricube-weighted average
 
-Take the target point $x_0 = 0$
-and a local neighborhood of five observations
-whose farthest member lies at distance 1 from $x_0$,
-so the scaled distances are $u_i = x_i - x_0 = x_i$:
+Suppose we want the [local regression estimate at](#def-local-regression) zero,
+from a neighborhood of five hypothetical [observations](@sds:def-observation)
+whose farthest members are one unit away.
+@tbl-local-constant lists their [tricube kernel](#def-tricube-kernel) weights $w_i = K(\predvari - 0)$.
 
-| $x_i$ | $y_i$ | $w_i = K(u_i) = (1 - \abs{u_i}^3)^3$ |
-|---|---|---|
+:::{#tbl-local-constant}
+
+| $\predvari$ | $\outvari$ | $w_i = (1 - \abs{\predvari}^3)^3$ |
+|:---:|:---:|:---:|
 | $-1$ | 10 | $(1 - 1)^3 = 0$ |
 | $-0.5$ | 2 | $(1 - 0.125)^3 \approx 0.6699$ |
 | $0$ | 3 | $(1 - 0)^3 = 1$ |
 | $0.5$ | 7 | $(1 - 0.125)^3 \approx 0.6699$ |
 | $1$ | 10 | $(1 - 1)^3 = 0$ |
 
-By @thm-local-constant:
+Five hypothetical [observations](@sds:def-observation)
+and their [tricube kernel](#def-tricube-kernel) weights for an [estimate](@sds:def-estimate) at zero.
+
+:::
+
+@thm-local-constant gives the [estimate](@sds:def-estimate):
 
 $$
 \ba
 \est{f}(0)
 &= \frac{0 \cdot 10 + 0.6699 \cdot 2 + 1 \cdot 3 + 0.6699 \cdot 7 + 0 \cdot 10}
 {0 + 0.6699 + 1 + 0.6699 + 0}
-&& \text{(substitute the table)}
-\\ &\approx \frac{1.3398 + 3 + 4.6895}{0.6699 + 1 + 0.6699}
-&& \text{(multiply, and drop the zero terms)}
-\\ &= \frac{9.0293}{2.3398}
+&& \text{(substitute)}
+\\ &\approx \frac{0 + 1.3398 + 3 + 4.6893 + 0}{0 + 0.6699 + 1 + 0.6699 + 0}
+&& \text{(multiply)}
+\\ &= \frac{9.0291}{2.3398}
 && \text{(add)}
 \\ &\approx 3.859
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-local-constant-fit}
 
-The two observations at distance 1 get zero weight,
-so the large outcomes $y = 10$ at $x = \pm 1$ do not affect the fit,
-and the closer observation at $x = 0$ counts more than those at $x = \pm 0.5$.
-The unweighted sample mean of all five outcomes would be $32/5 = 6.4$.
+@fig-local-constant shows the estimate beside the [sample mean](@sds:def-sample-mean) of all five [outcomes](#def-outcome), $32/5 = 6.4$.
+
+::: {#fig-local-constant}
+
+```{r}
+#| label: local-constant-plot
+#| code-fold: true
+#| fig-height: 3.2
+#| fig-alt: >
+#|   Five dots, larger for a larger weight.
+#|   The largest is at x = 0, and the two at x = -1 and x = 1 are crosses.
+#|   A diamond at x = 0 marks the fit, at 3.9.
+#|   A dashed horizontal line at 6.4 marks the mean of all five outcomes.
+local_example <- tibble::tibble(
+  x = c(-1, -0.5, 0, 0.5, 1),
+  y = c(10, 2, 3, 7, 10),
+  w = (1 - abs(x)^3)^3
+)
+local_fit <- weighted.mean(local_example$y, local_example$w)
+local_example |>
+  dplyr::filter(w > 0) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_hline(yintercept = mean(local_example$y), linetype = "dashed") +
+  ggplot2::geom_point(ggplot2::aes(size = w)) +
+  ggplot2::geom_point(
+    data = dplyr::filter(local_example, w == 0), shape = 4, size = 3
+  ) +
+  ggplot2::annotate(
+    "point", x = 0, y = local_fit, shape = 18, size = 5, color = "#D55E00"
+  ) +
+  ggplot2::scale_size_area(max_size = 6) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "Covariate x", y = "Outcome y", size = "Weight") +
+  ggplot2::theme_bw()
+```
+
+The [local regression estimate at](#def-local-regression) zero (diamond).
+Each dot is an [observation](@sds:def-observation) with a larger area for a larger weight,
+and each cross is one with weight zero.
+The dashed line marks the unweighted [sample mean](@sds:def-sample-mean).
+
+:::
+
+The two observations one unit away get zero weight,
+so their large outcomes do not affect the fit.
+The observation at zero gets more weight than those half a unit away.
 ::::
