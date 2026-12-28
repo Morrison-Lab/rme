@@ -1,0 +1,21 @@
+:::{#exm-linear-predictor-product}
+#### The same linear predictor as a product
+<!-- no-figure: the example only multiplies a row of two numbers by a column of two numbers -->
+
+In @exm-linear-predictor, $\vx = \tp{(1, 1.8)}$ and $\vb = \tp{(-60, 34)}$.
+By @thm-linear-predictor-product:
+
+$$
+\ba
+\lincomp(1.8)
+&= \tprod{\vx}{\vb}
+&& \text{(product form)}
+\\ &= 1 \cdot (-60) + 1.8 \cdot 34
+&& \text{(row times column)}
+\\ &= -60 + 61.2
+&& \text{(multiply)}
+\\ &= 1.2
+&& \text{(add)}
+\ea
+$$ {#eq-exm-linear-predictor-product}
+:::

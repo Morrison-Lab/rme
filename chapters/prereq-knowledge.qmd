@@ -6,51 +6,51 @@ If you haven't passed one of these courses, talk to me ASAP.
 ## Epi 202: probability models
 
 - Probability distributions
-    -   [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial)
-    -   [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
-    -   [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
-    -   [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
+    -   [binomial](@pds:def-binomial)
+    -   [Poisson](@pds:def-poisson)
+    -   [Gaussian](@pds:def-normal)
+    -   [exponential](@pds:def-exponential)
 
 ---
 
 - Characteristics of probability distributions
-    - [Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), median, mode, [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function)
-    - [Variance](@pds:def-variance), [standard deviation](@pds:def-sd), [overdispersion](overdispersion-excess-zeros.qmd#def-overdispersion) <!-- check-forward-crossrefs: allow: this list links each term to the page that teaches it -->
+    - [Mean](@pds:def-expectation), median, mode, [quantiles](@pds:def-quantile-function)
+    - [Variance](@pds:def-variance), [standard deviation](@pds:def-sd), [overdispersion](#def-overdispersion) <!-- check-forward-crossrefs: allow: this list links each term to the page that teaches it -->
 
 ---
 
 - Characteristics of samples
-    - [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt), dependence, [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov), [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)
-    - ranks, [order statistics](https://morrison-lab.github.io/sds/nonparametric-models.html#def-order-statistics)
-    - [identical](https://morrison-lab.github.io/pds/independence.html#def-ident) vs nonidentical distribution (homogeneity vs heterogeneity)
+    - [independence](@pds:def-indpt), dependence, [covariance](@pds:def-cov), [correlation](@pds:def-correlation)
+    - ranks, [order statistics](@sds:def-order-statistics)
+    - [identical](@pds:def-ident) vs nonidentical distribution (homogeneity vs heterogeneity)
     - Laws of Large Numbers
-    - [Central Limit Theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) for the mean of an iid sample
+    - [Central Limit Theorem](@pds:thm-clt) for the mean of an iid sample
 
 ## Epi 203: inference for one or several homogenous populations {.smaller}
 
-* the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) inference framework:
-    + [likelihood functions](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)
-    + [log-likelihood functions](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
-    + [score functions](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)
-    + [estimating equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation)
-    + [information matrices](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf)
-    + [point estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
-    + [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE)
-    + [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
-    + [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests)
-    + [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)
+* the [maximum likelihood](@sds:sec-intro-MLEs) inference framework:
+    + [likelihood functions](@sds:def-lik)
+    + [log-likelihood functions](@sds:def-loglik)
+    + [score functions](@sds:def-score)
+    + [estimating equations](@sds:def-score-equation)
+    + [information matrices](@sds:def-oinf)
+    + [point estimates](@sds:def-estimate)
+    + [standard errors](@sds:def-SE)
+    + [confidence intervals](@sds:def-confidence-interval)
+    + [hypothesis tests](@sds:sec-hypothesis-tests)
+    + [p-values](@sds:def-p-value)
 
 ---
 
 * Hypothesis tests for one, two, and >2 groups:
-    + [t-tests](https://morrison-lab.github.io/sds/basic-statistical-methods.html#sec-two-sample-t-test)/[ANOVA](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) for Gaussian models
-    + [chi-square tests](https://morrison-lab.github.io/sds/categorical-tests.html#def-chi-square-test) for binomial and Poisson models
+    + [t-tests](@sds:sec-two-sample-t-test)/[ANOVA](@sds:def-one-way-anova) for Gaussian models
+    + [chi-square tests](@sds:def-chi-square-test) for binomial and Poisson models
     + nonparametric tests:
         - Wilcoxon signed-rank test for matched pairs
         - Mann--Whitney/Kruskal-Wallis rank sum test 
         for $\geq 2$ independent samples
-        - [Fisher's exact test](https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact) for [contingency tables](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-contingency-table)
-        - Cochran--Mantel--Haenszel-Cox [log-rank test](nonparametric-survival-analysis.qmd#def-logrank-test)
+        - [Fisher's exact test](@sds:def-fishers-exact) for [contingency tables](@sds:def-contingency-table)
+        - Cochran--Mantel--Haenszel-Cox [log-rank test](#def-logrank-test) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 
 ---
 

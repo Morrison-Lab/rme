@@ -1,10 +1,10 @@
 In a [case-control study](@sds:def-case-control-study),
 investigators find people who developed a disease (the *[cases](@sds:def-case)*)
 and choose a comparison group (the *[controls](@sds:def-control)*).
-They then compare the [odds](binary-outcome-associations.qmd#def-odds) of a past exposure in the two groups.
+They then compare the [odds](#def-odds) of a past exposure in the two groups.
 
 We can think of the study as a [sample](@sds:def-sample) from a cohort:
-a group of people who were all [at risk](intro-to-survival-analysis.qmd#def-number-at-risk) of the disease, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+a group of people who were all [at risk](#def-number-at-risk) of the disease, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
 and who were followed over some period.
 The investigators have the cases from this cohort,
 but only some of the other people.

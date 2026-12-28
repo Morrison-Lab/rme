@@ -1,17 +1,17 @@
 ::: proof
 In the [random-intercept model](#def-one-way-re),
-different groups are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+different groups are [independent](@pds:def-indpt),
 and the parameters are known.
-Only the $\nobs_j$ [outcomes](Intro-to-GLMs.qmd#def-outcome) of group $j$,
+Only the $\nobs_j$ [outcomes](#def-outcome) of group $j$,
 $\outvar_{1j}, \ldots, \outvar_{\nobs_j j}$,
 depend on its mean $\mean_j$.
-Given $\mean_j$, those outcomes are independent with [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) $\ndist{\mean_j, \sigma^2}$,
+Given $\mean_j$, those outcomes are independent with [distribution](@pds:def-distribution) $\ndist{\mean_j, \sigma^2}$,
 and $\mean_j$ itself has distribution $\ndist{\mean, \sigma_\alpha^2}$.
 
-Let $a \eqdef \nobs_j / \sigma^2$ and $b \eqdef 1 / \sigma_\alpha^2$ be the two [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision),
+Let $a \eqdef \nobs_j / \sigma^2$ and $b \eqdef 1 / \sigma_\alpha^2$ be the two [precisions](@pds:def-precision),
 and let $k_1, k_2, k_3$ be terms that do not depend on $\mean_j$.
-By [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes),
-the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $\mean_j$ is:
+By [Bayes' theorem](@pds:thm-bayes),
+the [logarithm](@mds:def-natural-log) of the [conditional density](@pds:def-cond-density) of $\mean_j$ is:
 
 $$
 \ba
@@ -45,7 +45,7 @@ $$ {#eq-prf-partial-pooling-log-density}
 {{< slidebreak >}}
 
 Let $m \eqdef \frac{a\bar{\outvar}_j + b\mean}{a + b}$.
-[Completing the square](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-completing-the-square) in $\mean_j$:
+[Completing the square](@mds:def-completing-the-square) in $\mean_j$:
 
 $$
 \ba
@@ -61,8 +61,8 @@ $$
 \ea
 $$ {#eq-prf-partial-pooling-square}
 
-This function of $\mean_j$ is the logarithm of a [normal density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density) with mean $m$,
-so $m$ is the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of $\mean_j$:
+This function of $\mean_j$ is the logarithm of a [normal density](@pds:thm-normal-density) with mean $m$,
+so $m$ is the [conditional mean](@pds:def-cond-expectation) of $\mean_j$:
 
 $$
 \ba

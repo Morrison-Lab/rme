@@ -1,22 +1,23 @@
 :::{#sol-odds-probs}
+#### Probability of an event with odds of 1
+
+Apply the [inverse-odds function](#def-inv-odds) to $\odds = 1$:
+
 $$
 \ba
-\pi 
-&= \invoddsf{1} 
+\prob
+&= \invoddsf{1}
+&& \text{(probability is the inverse odds of } \odds \text{)}
 \\
 &= \frac{1}{1+1}
+&& \text{(substitute } \odds = 1 \text{)}
 \\
-&=\frac{1}{2}
+&= \frac{1}{2}
+&& \text{(addition)}
 \\
-&= .5
+&= 0.5
+&& \text{(division)}
 \ea
-$$
-$$
-\ba
-\odds - \prob &= 1 - .5 
-\\
-&= .5
-\ea
-$$
+$$ {#eq-sol-odds-probs}
 
 :::

@@ -1,6 +1,6 @@
 {{< include _subfiles/logistic-regression/_sec-potential-mean.qmd >}}
 
-For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var),
+For a [binary outcome](@sds:def-binary-var),
 the potential mean is a probability,
 which we give its own name:
 
@@ -11,9 +11,9 @@ which we give its own name:
 {{< slidebreak >}}
 
 Under causal identification assumptions
-(see [Consistency](causal-inference.qmd#def-consistency),
-[Conditional Exchangeability](causal-inference.qmd#def-exchangeability),
-and [Positivity](causal-inference.qmd#def-positivity)),
+(see [Consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[Conditional Exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+and [Positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 the causal marginal risk $\pi_a$ (@def-causal-marginal-risk)
 can be expressed in terms of observed data:
 

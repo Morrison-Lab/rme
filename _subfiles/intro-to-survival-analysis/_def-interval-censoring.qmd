@@ -1,0 +1,14 @@
+:::{#def-interval-censoring}
+
+#### Interval censoring
+
+<!-- wiktionary-link: no-entry: interval censoring -->
+**Interval censoring** happens
+when the exact time $T$ of an event is not known, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+but we know that $T$ is after one time $t_1$ of the person's [follow-up](@mds:def-follow-up)
+and no later than another time $t_2$
+[@klein2003survival, p. 71; @wikipedia_censoring_statistics]:
+
+<!-- def-lhs-ok: what interval censoring tells us about the event time -->
+$$T \in (t_1, t_2]$$ {#eq-interval-censoring}
+:::

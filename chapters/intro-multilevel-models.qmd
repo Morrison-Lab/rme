@@ -98,8 +98,8 @@ Richard McElreath's
 [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q)
 (Statistical Rethinking 2026, Lecture B01)
 introduces multilevel models and [partial pooling](#def-partial-pooling). <!-- check-forward-crossrefs: allow: describes what a reading covers -->
-The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm).
-The same model structures can also be fit by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
+The lecture fits these models using [Bayesian inference](@sds:def-bayesian-paradigm).
+The same model structures can also be fit by [maximum likelihood](@sds:def-mle),
 as this chapter does with `lmer()`
 [@mcelreath2026rethinking].
 :::
@@ -113,7 +113,7 @@ David Rocke's Epi 204 lecture
 [*Multilevel Models II*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-06-01.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture17MultilevelModelsII.pdf))
 covers adding county-level uranium as a group-level predictor for the radon data,
-and multilevel [logistic regression](logistic-regression.qmd#def-logistic-regression) with `glmer()`
+and multilevel [logistic regression](#def-logistic-regression) with `glmer()`
 [@rocke2021epi204].
 :::
 
@@ -122,7 +122,7 @@ Richard McElreath's
 [*Multilevel Model Expansion*](https://www.youtube.com/watch?v=Nv2rm1s9q6I)
 (Statistical Rethinking 2026, Lecture B02)
 continues Lecture B01's treatment of multilevel models,
-again using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm)
+again using [Bayesian inference](@sds:def-bayesian-paradigm)
 [@mcelreath2026rethinking].
 :::
 
@@ -134,9 +134,9 @@ again using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inf
 
 # Marginal models and generalized estimating equations {#sec-gee}
 
-The [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) of a [mixed-effects](#def-mixed-model) [logistic model](logistic-regression.qmd#def-logistic-regression) compare [outcomes](Intro-to-GLMs.qmd#def-outcome) within one group.
-Some questions are about the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) instead,
-such as how much an intervention would reduce the average [risk](binary-outcome-associations.qmd#def-risk-epi) across all herds.
+The [coefficients](#def-linear-predictor) of a [mixed-effects](#def-mixed-model) [logistic model](#def-logistic-regression) compare [outcomes](#def-outcome) within one group.
+Some questions are about the whole [population](@sds:def-population) instead,
+such as how much an intervention would reduce the average [risk](#def-risk-epi) across all herds.
 
 {{< slidebreak >}}
 

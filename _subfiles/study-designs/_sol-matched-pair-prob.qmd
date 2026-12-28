@@ -1,7 +1,7 @@
 :::{#sol-matched-pair-prob}
 #### The probability of being the case
 
-[Odds](binary-outcome-associations.qmd#def-odds) of 1/4 are a [probability](@pds:def-probability) of 1/5,
+[Odds](#def-odds) of 1/4 are a [probability](@pds:def-probability) of 1/5,
 and odds of 3/4 are a probability of 3/7.
 
 - Only the first person is a case with probability $\frac{1}{5} \cdot \frac{4}{7} = \frac{4}{35}$.

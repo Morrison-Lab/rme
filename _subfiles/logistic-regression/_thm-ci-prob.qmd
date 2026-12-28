@@ -2,8 +2,8 @@
 
 #### Confidence interval for a predicted probability
 
-In a [logistic regression model](logistic-regression.qmd#def-logistic-regression),
-let $(L, R)$ be a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds $\logodds(\vx) = \dprodf{\vx}{\vb}$.
+In a [logistic regression model](#def-logistic-regression),
+let $(L, R)$ be a 95% [confidence interval](@sds:def-confidence-interval) for the log-odds $\logodds(\vx) = \dprodf{\vx}{\vb}$.
 Then:
 
 $$\pi(\vx) \in \paren{\expit(L), \expit(R)}$$

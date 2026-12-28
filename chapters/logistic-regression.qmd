@@ -41,9 +41,9 @@ This content is adapted from:
 
 ::: notes
 This chapter assumes familiarity with
-the measures of association for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) ---
-[risks](binary-outcome-associations.qmd#def-risk-epi), [risk differences](binary-outcome-associations.qmd#def-RD) and ratios, [odds](binary-outcome-associations.qmd#def-odds), [odds ratios](binary-outcome-associations.qmd#def-OR),
-and the [logit](binary-outcome-associations.qmd#def-logit-fn) and [expit](binary-outcome-associations.qmd#def-expit) functions ---
+the measures of association for [binary outcomes](@sds:def-binary-var) ---
+[risks](#def-risk-epi), [risk differences](#def-RD) and ratios, [odds](#def-odds), [odds ratios](#def-OR),
+and the [logit](#def-logit-fn) and [expit](#def-expit) functions ---
 which are reviewed in
 [Measures of Association for Binary Outcomes](binary-outcome-associations.qmd).
 :::
@@ -57,7 +57,7 @@ David Rocke's Epi 204 lecture
 [*Introduction to Logistic Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-03-30.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-1%20Introduction%20to%20Logistic%20Regression.pdf))
 continues from [risks and odds ratios](binary-outcome-associations.qmd)
-to [generalized linear models](Intro-to-GLMs.qmd#def-glm), the [logit](binary-outcome-associations.qmd#def-logit-fn) link,
+to [generalized linear models](#def-glm), the [logit](#def-logit-fn) link,
 and fitting and interpreting [logistic regression models](#def-logistic-regression) in R
 [@rocke2021epi204].
 :::
@@ -66,8 +66,8 @@ and fitting and interpreting [logistic regression models](#def-logistic-regressi
 Josh Starmer's StatQuest video
 [*StatQuest: Logistic Regression*](https://www.youtube.com/watch?v=yIYKR4sgzI8)
 gives a visual overview of logistic regression:
-modeling the probability of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var),
-and fitting the model by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) rather than least squares
+modeling the probability of a [binary outcome](@sds:def-binary-var),
+and fitting the model by [maximum likelihood](@sds:def-mle) rather than least squares
 [@starmer-statquest].
 :::
 
@@ -95,8 +95,8 @@ rather than the maximum likelihood estimation used in this chapter
 ::: {.callout-tip title="Video tutorial"}
 Josh Starmer's StatQuest video
 [*Logistic Regression Details Pt1: Coefficients*](https://www.youtube.com/watch?v=vN5cNN2-HWE)
-explains how [logistic regression](#def-logistic-regression) coefficients are interpreted on the [log-odds](binary-outcome-associations.qmd#def-logodds) scale,
-for both continuous and [categorical predictors](https://morrison-lab.github.io/sds/data.html#def-categorical-var)
+explains how [logistic regression](#def-logistic-regression) coefficients are interpreted on the [log-odds](#def-logodds) scale,
+for both continuous and [categorical predictors](@sds:def-categorical-var)
 [@starmer-statquest].
 :::
 

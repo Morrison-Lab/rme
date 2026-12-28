@@ -33,11 +33,11 @@ This content is adapted from:
 David Rocke's Epi 204 lecture
 [*Poisson Regression*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-22.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-8%20Poisson%20Regression.pdf))
-covers Poisson regression with a log link and a population [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset),
+covers Poisson regression with a log link and a population [offset](@pds:def-offset),
 rate ratios,
 residual diagnostics,
 goodness of fit,
-and [overdispersion](overdispersion-excess-zeros.qmd#def-overdispersion), <!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture -->
+and [overdispersion](#def-overdispersion), <!-- check-forward-crossrefs: allow: lists the topics of a recorded lecture -->
 using Danish lung cancer incidence data
 [@rocke2021epi204].
 :::
@@ -49,8 +49,8 @@ Richard McElreath's
 accompanies Chapters 10 and 11 of @statrethink2e,
 which cover generalized linear models for binary and count outcomes,
 including Poisson regression.
-The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm)
-rather than the [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) used in this chapter
+The lecture fits these models using [Bayesian inference](@sds:def-bayesian-paradigm)
+rather than the [maximum likelihood estimation](@sds:def-mle) used in this chapter
 [@mcelreath2026rethinking].
 :::
 
@@ -179,6 +179,10 @@ rather than the [maximum likelihood estimation](https://morrison-lab.github.io/s
 
 ## Residuals
 {{< include _subfiles/count-regression/_sec_poisson_dx.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_def-pois-deviance-residual.qmd >}}
 
 {{< slidebreak >}}
 

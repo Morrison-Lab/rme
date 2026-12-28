@@ -12,7 +12,7 @@
 
 Since $\surv(t)=\expf{-\cuhaz(t)}$, the Nelson-Aalen cumulative
 hazard estimate can be converted into an alternate estimate of the
-[survival function](intro-to-survival-analysis.qmd#def-surv-fn):
+[survival function](#def-surv-fn):
 
 $$
 \ba

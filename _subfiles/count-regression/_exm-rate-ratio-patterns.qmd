@@ -1,22 +1,24 @@
 :::{#exm-rate-ratio-patterns}
 #### Rate ratio for smoking
 
+<!-- no-figure: the example is a ratio of two numbers -->
+
 In @exm-poisson-reg,
-smokers ($x_1 = 1$) have hospitalization rate $0.003$ per person-year
-and non-smokers ($x_1 = 0$) have rate $0.002$ per person-year,
+smokers ($\predvar_1 = 1$) have hospitalization [rate](@pds:def-event-rate) $0.003$ per [person-year](@mds:def-person-years)
+and non-smokers ($\predvar_1 = 0$) have rate $0.002$ per person-year,
 so by @def-rate-ratio-patterns:
 
 $$
 \ba
-\rateratio(x_1 = 1 : x_1 = 0)
-&= \frac{\lambda(x_1 = 1)}{\lambda(x_1 = 0)}
+\rateratio(1 : 0)
+&= \frac{\rate(1)}{\rate(0)}
 && \text{(definition of rate ratio)} \\
 &= \frac{0.003}{0.002}
 && \text{(substitute the two rates)} \\
 &= 1.5
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-exm-rate-ratio-patterns}
 
 Smokers are hospitalized at 1.5 times the rate of non-smokers.
 

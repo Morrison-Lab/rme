@@ -29,19 +29,19 @@ knitr::kable(
 )
 ```
 
-Fit of a line to the four [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of @exm-press, with the error for each point when it is left out of the fit.
+Fit of a line to the four [points](@lads:def-real-coordinate-space) of @exm-press, with the error for each point when it is left out of the fit.
 
 ::::
 
-The last [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) @tbl-press-points is the [residual](linear-model-diagnostics.qmd#def-resid-fitted) divided by one minus the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage).
-Its [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to a [PRESS](#def-press) of `r round(sum(press_table$left_out_error^2), 2)`,
-larger than the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss), `r round(sum(press_table$residual^2), 2)`,
+The last [column of](@lads:def-matrix-column) @tbl-press-points is the [residual](#def-resid-fitted) divided by one minus the [leverage](@sds:def-leverage).
+Its [squares](@mds:def-square) [sum](@mds:def-summation) to a [PRESS](#def-press) of `r round(sum(press_table$left_out_error^2), 2)`,
+larger than the [residual sum of squares](@sds:def-rss), `r round(sum(press_table$residual^2), 2)`,
 because every leverage is between 0 and 1.
 
-The fourth [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) can be checked directly.
-The line [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the first three [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is $1.5 + 0.5x$,
-which [predicts](Linear-models-overview.qmd#def-predicted-value) $1.5 + 0.5 \cdot 3 = 3$ at $x = 3$.
-The [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) there is 6, so the [prediction](Linear-models-overview.qmd#def-predicted-value) misses by 3,
+The fourth [row](@lads:def-matrix-row) can be checked directly.
+The line [fitted](@sds:def-fitted-model) to the first three [points](@lads:def-real-coordinate-space) is $1.5 + 0.5x$,
+which [predicts](#def-predicted-value) $1.5 + 0.5 \cdot 3 = 3$ at $x = 3$.
+The [outcome](@pds:def-outcome) there is 6, so the [prediction](#def-predicted-value) misses by 3,
 the same as $0.9 / (1 - 0.7)$ from the single fit to all four points.
 @fig-press shows that miss as a dotted line.
 The fourth point pulls the solid line toward itself, so its residual there is smaller than the miss.
@@ -77,7 +77,7 @@ ggplot2::ggplot(press_data) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines for the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in @exm-press: one [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to all four [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), the other to the first three.
+[Least squares](@sds:def-ols) lines for the [data](@sds:def-data-set) in @exm-press: one [fitted](@sds:def-fitted-model) to all four [points](@lads:def-real-coordinate-space), the other to the first three.
 The dotted segment is the error made when the fourth point is predicted by the line fitted without it.
 
 ::::

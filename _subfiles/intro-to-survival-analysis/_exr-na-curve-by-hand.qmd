@@ -66,13 +66,13 @@ Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exi
 :::
 
 **Step 5: convert the result.**
-The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](intro-to-survival-analysis.qmd#def-surv-fn) is:
+The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](@sds:def-estimate) [survival function](#def-surv-fn) is:
 
 $$\esnaaf{y} = \expf{-\ecuhaz_{NA}(y)}$$ {#eq-na-steps-survival}
 
-The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
-is the [product of the exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#cor-exp-sum),
-so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is also a product over the exit times up to $\outvar$:
+The [exponential](@mds:def-exponential-function) of a [sum](@mds:def-summation)
+is the [product of the exponentials](@mds:cor-exp-sum),
+so this [estimate](@sds:def-estimate) is also a product over the exit times up to $\outvar$:
 
 $$\esnaaf{\outvar} = \prod_{\set{j:\ \outvar_j \le \outvar}} \expf{-\ehaz(\outvar_j)}$$ {#eq-na-steps-product}
 
@@ -86,7 +86,7 @@ $$\esnaaf{\outvar} = \prod_{\set{j:\ \outvar_j \le \outvar}} \expf{-\ehaz(\outva
 knitr::kable(cbind(km_columns[, c(1, 8)], na_columns), align = "c")
 ```
 
-Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](intro-to-survival-analysis.qmd#def-surv-fn) at each exit time.
+Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](@sds:def-estimate) [survival function](#def-surv-fn) at each exit time.
 
 :::
 

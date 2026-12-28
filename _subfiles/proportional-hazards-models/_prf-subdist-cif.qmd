@@ -2,9 +2,9 @@
 The time $T_k^*$ in @def-subdist-hazard is at most $t$
 exactly when an event of type $k$ comes first and happens by time $t$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 So the [cumulative incidence](#def-cumulative-incidence) is $F_k(t) = \Prf{T_k^* \le t}$.
-The [survival function](intro-to-survival-analysis.qmd#def-surv-fn) of $T_k^*$ is therefore $1 - F_k(t)$.
+The [survival function](#def-surv-fn) of $T_k^*$ is therefore $1 - F_k(t)$.
 Let $f_k(t)$ be the [derivative](@mds:def-derivative) of $F_k(t)$.
-[The hazard is the density divided by the survival function](intro-to-survival-analysis.qmd#thm-hazard-dens-surv):
+[The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
 
 $$
 \ba

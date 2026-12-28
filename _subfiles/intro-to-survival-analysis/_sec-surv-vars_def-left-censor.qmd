@@ -1,6 +1,15 @@
 :::{#def-left-censor}
 
-#### Left Censoring
+#### Left censoring
 
-**Left censoring** occurs when the event is known to have already happened before the first observation time --- we know only that the event time is less than some observed time $t$.
+<!-- wiktionary-link: no-entry: left censoring -->
+**Left censoring** happens
+when a person's event has already happened <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+before the start of their [follow-up](@mds:def-follow-up).
+We then know only that their event time $T$ is earlier than <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+the first time $t$ that we saw them
+[@klein2003survival, p. 70; @wikipedia_censoring_statistics]:
+
+<!-- def-lhs-ok: what left censoring tells us about the event time -->
+$$T < t$$ {#eq-left-censoring}
 :::

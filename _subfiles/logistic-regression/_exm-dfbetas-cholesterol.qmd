@@ -21,7 +21,7 @@ and his [leverage](#def-leverage-glm) is among the five largest.
 Yet his [dfbetas](#def-dfbetas) for cholesterol is only `r sprintf("%.2f", standardized_dfbeta(chd_individual, "chol")[highest_chol])`.
 The model gives him a high [predicted probability](@sds:def-predicted-probability) of heart disease,
 and he developed it,
-so taking him out changes the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) little.
+so taking him out changes the [coefficient](#def-linear-predictor) little.
 
 His cholesterol may still be a recording mistake,
 and the [Generalized Additive Models](generalized-additive-models.qmd) chapter leaves him out.

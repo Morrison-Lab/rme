@@ -2,7 +2,7 @@
 #### Weighting the recorded LDL values
 
 We [estimate](@sds:def-estimate) the [probability](@pds:def-probability) of a recorded value by the [proportion](@mds:def-proportion) recorded in each baseline group, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
-and give each recorded woman an [inverse probability weight](causal-inference.qmd#def-ipw),
+and give each recorded woman an [inverse probability weight](#def-ipw),
 one divided by that proportion.
 
 ```{r}
@@ -20,7 +20,7 @@ so none of them enters the [mean](@sds:def-sample-mean).
 The result is `r sprintf("%.1f", mean_ipw)` mg/dL,
 the same as in @exm-standardize-missing.
 @fig-ipw-missing shows
-that these [weights](causal-inference.qmd#def-ipw) also bring the whole curve close to the curve of all the values.
+that these [weights](#def-ipw) also bring the whole curve close to the curve of all the values.
 
 :::{#fig-ipw-missing}
 

@@ -1,16 +1,19 @@
 ::::{#def-smoothing-spline}
-#### Smoothing spline (penalized least squares)
+#### Smoothing spline
 
-Among all twice-differentiable functions $g$, the **smoothing
-spline with smoothing parameter $\l \ge 0$** is the minimizer of
-[@wikipedia_smoothing_spline]:
+<!-- local-definition-ok: the fit statement and its penalty are what this chapter's theorems and exercises use -->
+A **smoothing spline** with smoothing parameter $\l \in [0, \infty)$
+is the [function](@mcs:def-function) $g$,
+among those that have a [second derivative](@mds:def-second-derivative),
+that minimizes a penalized [residual sum of squares](@sds:def-rss)
+[@james2021islr2e, Section 7.5.1; @wikipedia_smoothing_spline]:
 
-$$
+<!-- check-literal-math-letters: allow: g is this chapter's letter for a candidate curve -->
+$$\est{g}_\l \eqdef \argmin_g \cb{
 \ub{\sumin \devof{\outvari}{g(\predvari)}^2}_{\text{fit to data}}
-+ \l \ub{\int_{t=-\infty}^{\infty} \sqf{g''(t)} \, dt}_{\text{penalty on wiggliness}}
-$$ {#eq-smoothing-spline}
+{} + \l \, \ub{\int_{t=-\infty}^{\infty} \sqf{g''(t)} \, dt}_{\text{penalty on wiggliness}}
+}$$ {#eq-smoothing-spline}
 
-The first term rewards close fit to the [data](@sds:def-data-set).
-The second term penalizes a large [second derivative](@mds:def-second-derivative) $g''(t)$,
-that is, a fast change in [slope](@mds:def-slope).
+- The first term rewards close fit to the [data](@sds:def-data-set).
+- The second term penalizes a large second derivative $g''(t)$, that is, a fast change in [slope](@mds:def-slope).
 ::::

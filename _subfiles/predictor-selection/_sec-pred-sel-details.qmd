@@ -22,8 +22,8 @@ Conversely, adding a single collinear covariate can degrade it severely.
 
 The rule is best used as a **warning flag**:
 if the EPV falls below 10,
-check whether the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are unusually large,
-and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](multiple-logistic-regression.qmd#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value)
+check whether the [standard errors](@sds:def-SE) are unusually large,
+and whether [Wald](@sds:def-wald-test) and [likelihood ratio test](#def-lrt) [p-values](@sds:def-p-value)
 give consistent results.
 If problems are detected, tighten the backward selection criterion
 (e.g., to $p < 0.15$ or $p < 0.10$)
@@ -35,7 +35,7 @@ The main alternatives to backward selection are:
 
 - **Best subsets**: screens all possible subsets of candidate predictors
   and selects the model minimizing a summary measure
-  (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure).
+  (adjusted $R^2$, [AIC](@sds:def-aic), or a cross-validated PE measure).
   Computationally intensive for large sets of predictors.
 
 - **Forward selection**: starts with an empty model and adds
@@ -66,7 +66,7 @@ if at least one member passes the inclusion criterion on its own.
 ## Model selection complicates inference {#sec-pred-sel-inference}
 
 When predictors are selected from the data,
-the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) computed as if the model
+the [p-values](@sds:def-p-value) and [confidence intervals](@sds:def-confidence-interval) computed as if the model
 were pre-specified are no longer valid.
 
 Specific problems include:

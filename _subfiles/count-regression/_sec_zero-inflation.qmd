@@ -61,6 +61,22 @@ $$ {#eq-zinf-joint}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/count-regression/_exr-zinf-pmf-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-zinf-pmf-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exr-zinf-pmf-positive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_sol-zinf-pmf-positive.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/count-regression/_thm-zip-pmf.qmd >}}
 
 {{< slidebreak >}}

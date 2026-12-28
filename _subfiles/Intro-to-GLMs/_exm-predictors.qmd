@@ -1,0 +1,20 @@
+:::{#exm-predictors}
+#### Predictors of coronary heart disease
+<!-- no-figure: the example sorts variables by their role in a model, and it reports no quantities -->
+
+Investigators in the [Western Collaborative Group Study](#exm-outcome-event-wcgs)
+recorded each man's behavior pattern (`dibpat`),
+age (`age`), and cholesterol level (`chol`) at the start of the study,
+and whether he later had coronary heart disease (`chd69`) [@rosenman1975coronary].
+
+- In a [regression model](#def-regression-model) for `chd69` given `dibpat`, `age`, and `chol`,
+  the [outcome](#def-outcome) $\Outvar$ is `chd69`.
+  The [predictors](#def-predictors) $\vPredvar$ are `dibpat`, `age`, and `chol`.
+  One [subpopulation](@sds:def-population) is the men aged 50
+  with a Type A behavior pattern and a cholesterol level of 200 mg/dL.
+- In a regression model for `chol` given `age`,
+  the outcome is `chol`, and the only predictor is `age`.
+
+The variable `chol` is a predictor in the first model and the outcome in the second:
+the model gives a variable its role, not the [data set](@sds:def-data-set).
+:::

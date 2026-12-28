@@ -1,8 +1,13 @@
 ::::{#def-basis-expansion}
 #### Basis expansion
 
-A **basis expansion** of $X$ is a fixed (data-free) set of functions $b_1(X), \ldots, b_K(X)$.
-The basis-expansion regression model replaces $X$ with these transformations:
+<!-- wiktionary-link: no-entry: basis expansion -->
+A **basis expansion** of a [predictor](#def-predictors) $\Predvar$ is a list of $K$ [functions](@mcs:def-function) of $\Predvar$
+that are chosen ahead of time
+[@james2021islr2e, Section 7.3; @wood2017generalized, Section 4.2.1]:
 
-$$y_i = \b_0 + \b_1 b_1(x_i) + \b_2 b_2(x_i) + \cdots + \b_K b_K(x_i) + \eps_i.$$
+<!-- check-literal-math-letters: allow: b is this chapter's letter for the basis functions -->
+$$\vec{b}(\Predvar) \eqdef \paren{b_1(\Predvar), \ldots, b_K(\Predvar)}$$ {#eq-basis-expansion}
+
+Each $b_k$ is a [basis function](@lds:def-basis-function).
 ::::

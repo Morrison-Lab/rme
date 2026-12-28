@@ -4,7 +4,7 @@
 We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](@sds:def-linear-regression) in @exm-single-imputation.
 Each [imputation](#def-imputation) draws two kinds of [random values](@pds:def-random):
 
-- new values of the [residual standard error](@lds:def-residual-standard-error) and the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor),
+- new values of the [residual standard error](@lds:def-residual-standard-error) and the [coefficients](#def-linear-predictor),
   because we only have [estimates](@sds:def-estimate) of them
 - a [residual](@lds:def-residual) for each woman,
   because her value wouldn't fall exactly on the line

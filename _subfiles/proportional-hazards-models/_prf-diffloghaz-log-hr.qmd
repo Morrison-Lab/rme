@@ -1,0 +1,13 @@
+::: proof
+The three steps use @def-difflog-hazard-from-baseline, @thm-diff-loghaz, and @def-hr-vs-baseline, in that order:
+
+$$
+\ba
+\diffloghaz(t|\vx)
+&\eqdef \diffloghaz(t|\vx : \vzero) && \text{(definition of log-hazard difference from baseline)} \\
+&= \logf{\hr(t|\vx : \vzero)} && \text{(applying the log-hazard-difference theorem with } \vxs = \vzero\text{)} \\
+&\eqdef \logf{\hazfactor(t|\vx)} && \text{(definition of the hazard ratio versus baseline)}
+\ea
+$$ {#eq-difference-of-log-hazard-from-1}
+
+:::

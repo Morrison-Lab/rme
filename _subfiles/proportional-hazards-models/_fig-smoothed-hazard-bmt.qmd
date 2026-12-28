@@ -22,6 +22,6 @@ ggplot(bmt_smooth) +
   theme(legend.position = "bottom")
 ```
 
-Smoothed [hazards](intro-to-survival-analysis.qmd#def-hazard) of relapse or death in the `bmt` [data](@sds:def-data-set).
+Smoothed [hazards](#def-hazard) of relapse or death in the `bmt` [data](@sds:def-data-set).
 
 :::

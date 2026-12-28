@@ -1,0 +1,26 @@
+:::{#exm-odds-to-prob}
+#### Probability of an event with odds of 3/2
+
+<!-- no-figure: one value of the odds put into a formula -->
+
+If the [odds](#def-odds) of an [event](@pds:def-event) are $\odds = 3/2$,
+then @thm-odds-to-prob gives its [probability](@pds:def-probability):
+
+$$
+\ba
+\prob
+&= \frac{\odds}{1 + \odds}
+&& \text{(probability as a function of odds)}
+\\
+&= \frac{3/2}{1 + 3/2}
+&& \text{(substitute } \odds = 3/2 \text{)}
+\\
+&= \frac{3/2}{5/2}
+&& \text{(addition)}
+\\
+&= \frac{3}{5}
+&& \text{(multiply top and bottom by 2)}
+\ea
+$$ {#eq-exm-odds-to-prob}
+
+:::

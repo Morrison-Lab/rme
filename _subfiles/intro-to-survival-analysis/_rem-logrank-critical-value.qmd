@@ -1,0 +1,9 @@
+:::{#rem-logrank-critical-value}
+#### The log-rank test compares its statistic with a quantile
+
+At [significance level](@sds:def-significance-level) $\siglevel$,
+the [log-rank test](#def-logrank-test) rejects $H_0$
+when its [p-value](@sds:def-p-value) is at most $\siglevel$.
+The p-value is at most $\siglevel$ exactly
+when $\chi^2_{\text{LR}}$ is at least the $1 - \siglevel$ [quantile](@pds:def-quantile-function) of the $\chi^2_1$ [distribution](@pds:def-distribution).
+:::
