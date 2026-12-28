@@ -7,7 +7,7 @@ Let $\Outvar$ be an [outcome](#def-outcome) whose [conditional distribution](@pd
 and let $\vPredvar = (\Predvar_1, \ldots, \Predvar_p)$ be [predictors](#def-predictors).
 A **generalized additive model** (GAM) specifies [@wikipedia_generalized_additive_model]:
 
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: f_j is the smooth function of predictor j -->
 $$\linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = \b_0 + f_1(\predvar_1) + f_2(\predvar_2) + \cdots + f_p(\predvar_p)$$ {#eq-gam}
 
 - $\link$ is a [link function](#def-link-function)

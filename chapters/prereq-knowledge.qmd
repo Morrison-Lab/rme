@@ -50,7 +50,7 @@ If you haven't passed one of these courses, talk to me ASAP.
         - Mann--Whitney/Kruskal-Wallis rank sum test 
         for $\geq 2$ independent samples
         - [Fisher's exact test](@sds:def-fishers-exact) for [contingency tables](@sds:def-contingency-table)
-        - Cochran--Mantel--Haenszel-Cox [log-rank test](#def-logrank-test) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+        - Cochran--Mantel--Haenszel-Cox [log-rank test](#def-logrank-test) <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term -->
 
 ---
 

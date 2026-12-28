@@ -19,7 +19,7 @@ The two models are:
 - Researcher B uses the **log** link:
   $\logf{\pi} = \beta_0 + \beta_1 x$
 
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: the exercise defines pi(x) and x in its notation list -->
 Write $\pi(x)$ as an explicit function of $x$
 for each model.
 :::

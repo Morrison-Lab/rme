@@ -11,7 +11,7 @@ but we don't know the actual event time,
 as when a patient is still alive at the end of the study.
 -   Observations can also be **[left-censored](#def-left-censor)**,
 meaning we know the event has already happened at time $t$,
-or **[interval-censored](#def-interval-censoring)**, <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+or **[interval-censored](#def-interval-censoring)**, <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term -->
 meaning that we only know that the event happened between times $t_1$ and $t_2$.
 -   Analysis is difficult if censoring is associated with treatment.
 
@@ -35,7 +35,7 @@ meaning that we only know that the event happened between times $t_1$ and $t_2$.
 
 <!-- The anchor keeps old links to #def-interval-censor working; the definition now lives in the nonparametric survival analysis chapter (rme#1524). -->
 []{#def-interval-censor}
-See the [definition of interval censoring](#def-interval-censoring) in the [nonparametric survival analysis](nonparametric-survival-analysis.qmd) chapter. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+See the [definition of interval censoring](#def-interval-censoring) in the [nonparametric survival analysis](nonparametric-survival-analysis.qmd) chapter. <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term -->
 In the notation of this chapter,
 the event is known to have occurred within an interval $(t_1, t_2]$. <!-- check-term-links: allow: "interval" is the ordinary time span here, not the defined term -->
 

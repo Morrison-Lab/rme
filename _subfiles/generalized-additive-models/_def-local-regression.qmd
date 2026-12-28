@@ -2,7 +2,7 @@
 #### Local regression estimate at $\predvar_0$
 <!-- local-definition-ok: covers local polynomials of any low degree, while the lds definition covers straight lines only -->
 
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: f is the regression function and s the span -->
 To [estimate](@sds:def-estimate) the regression function $f(\predvar_0)$ at a value $\predvar_0$ of the [predictor](#def-predictors) $\Predvar$:
 
 1. Choose a bandwidth $s \in (0, 1]$, also called the [span](@lds:def-span).

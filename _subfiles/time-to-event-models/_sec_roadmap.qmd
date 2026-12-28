@@ -2,32 +2,32 @@ The [time-to-event models](time-to-event-models.qmd) module has eight chapters.
 
 1. The [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) chapter
 defines the basic quantities for time-to-event data:
-[right censoring](#def-right-censor), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-the [survival function](#def-surv-fn), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-the [hazard function](#def-hazard), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-and the [cumulative hazard](#def-cuhaz). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[right censoring](#def-right-censor), <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
+the [survival function](#def-surv-fn), <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
+the [hazard function](#def-hazard), <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
+and the [cumulative hazard](#def-cuhaz). <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
 
 2. The [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter
 [estimates](@sds:def-estimate) and compares survival [distributions](@pds:def-distribution)
 without a parametric model, using
-the [Kaplan-Meier estimator](#def-KM-estimator), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-the [log-rank test](#def-logrank-test), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-and the [Nelson-Aalen estimator](#def-na-cuhaz-est). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+the [Kaplan-Meier estimator](#def-KM-estimator), <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term -->
+the [log-rank test](#def-logrank-test), <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term -->
+and the [Nelson-Aalen estimator](#def-na-cuhaz-est). <!-- check-forward-crossrefs: allow: the Nonparametric Survival Analysis chapter defines this term -->
 
 3. The [Proportional Hazards Models](proportional-hazards-models.qmd) chapter
-introduces the [Cox proportional hazards model](#def-ph-model), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+introduces the [Cox proportional hazards model](#def-ph-model), <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term -->
 which relates [covariates](#def-predictors) to a
-[baseline hazard](#def-base-hazard) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-through [hazard ratios](#def-hazard-ratio). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[baseline hazard](#def-base-hazard) <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term -->
+through [hazard ratios](#def-hazard-ratio). <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
 
 4. The [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd) chapter
 [estimates](@sds:def-estimate) the model's [coefficients](@lads:def-linear-combination) using the
-[partial likelihood](#def-ph-partial-lik). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[partial likelihood](#def-ph-partial-lik). <!-- check-forward-crossrefs: allow: the Fitting Proportional Hazards Models chapter defines this term -->
 
 5. The [Building Cox Models](building-cox-models.qmd) chapter
-checks a [fitted model](@sds:def-fitted-model) with [residuals](#def-schoenfeld-residual), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+checks a [fitted model](@sds:def-fitted-model) with [residuals](#def-schoenfeld-residual), <!-- check-forward-crossrefs: allow: the Building Cox Models chapter defines this term -->
 modifies it,
-and introduces [competing risks](#def-competing-risks). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+and introduces [competing risks](#def-competing-risks). <!-- check-forward-crossrefs: allow: the Building Cox Models chapter defines this term -->
 
 6. The [Additive Hazards Models](additive-hazards-models.qmd) chapter
 compares [hazards](#def-hazard) by their difference instead of their ratio. <!-- check-forward-crossrefs: allow: this list says what each later chapter covers --> <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
@@ -37,6 +37,6 @@ asks when a [hazard ratio](#def-hazard-ratio) describes the effect of a treatmen
 
 8. The [Parametric Survival Models](parametric-survival-models.qmd) chapter
 assumes a specific distributional family for the event times,
-such as the [exponential regression model](#def-exp-reg) <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+such as the [exponential regression model](#def-exp-reg) <!-- check-forward-crossrefs: allow: the Parametric Survival Models chapter defines this term -->
 and the [Weibull distribution](@pds:def-weibull),
-and introduces [accelerated failure time models](#def-aft). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+and introduces [accelerated failure time models](#def-aft). <!-- check-forward-crossrefs: allow: the Parametric Survival Models chapter defines this term -->
