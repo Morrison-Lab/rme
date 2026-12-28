@@ -1,0 +1,25 @@
+:::{#exm-ph-risk-set-score}
+#### Risk-set score total in the three-subject risk set
+
+<!-- no-figure: the example adds three numbers -->
+
+In @exm-ph-single-subj-fail,
+the [risk set](#def-risk-set) at year 4 is $\risksetf{4} = \set{1, 2, 3}$.
+The [risk scores](#def-risk-score) of subjects 1, 2, and 3 are 1, 2, and 3.
+The [risk-set score total](#def-ph-risk-set-score) is:
+
+$$
+\ba
+\red{S_i}
+&= \red{\hazfactorf{\vx_1}} + \red{\hazfactorf{\vx_2}} + \red{\hazfactorf{\vx_3}}
+&& \text{(definition of } S_i \text{)}
+\\
+&= 1 + 2 + 3
+&& \text{(substitute the risk scores)}
+\\
+&= 6
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-ph-risk-set-score-example}
+
+:::

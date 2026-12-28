@@ -1,19 +1,19 @@
 :::{#def-risk-score}
+#### Risk score, hazard multiplier, partial hazard
 
-#### Risk Score (hazard multiplier, partial hazard)
+<!-- wiktionary-link: wrong-sense: risk score -->
+<!-- wiktionary-link: no-entry: hazard multiplier -->
+<!-- wiktionary-link: no-entry: partial hazard -->
 
-In a Cox proportional hazards model (see @def-ph-model)
-with coefficient vector $\vb$,
-the **risk score** (also called the **hazard multiplier** or **partial hazard**)
-for a subject with covariate vector $\vx$ is:
+Suppose that a [proportional hazards model](#def-ph-model) holds,
+and that its [coefficient](@lads:def-linear-combination) [vector](@lads:def-column-vector) is $\vb$.
+The **risk score** of a subject,
+also called the **hazard multiplier** or the **partial hazard**,
+is the [exponential](@mds:def-exponential-function) of the [dot product](@lads:def-dot-product) of $\vb$ and the subject's [covariate vector](@sds:def-slr-covariate-vector) $\vx$
+[@therneau2026survival]:
 
-$$\hazfactorf{\vx} \eqdef \expf{\reglincomb}$$
+$$
+\hazfactorf{\vx} \eqdef \expf{\dprod{\vx}{\vb}}
+$$ {#eq-risk-score}
 
 :::
-
-::: notes
-The risk score $\hazfactorf{\vx}$ is a theoretical quantity
-depending on the true (unknown) parameter $\vb$.
-:::
-
-{{< slidebreak >}}

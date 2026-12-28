@@ -243,6 +243,10 @@ intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-int
 
 {{< include _subfiles/proportional-hazards-models/_def-estimated-risk-score.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-estimated-risk-score.qmd >}}
+
 ### Schoenfeld residuals
 
 :::{#def-schoenfeld-residual}

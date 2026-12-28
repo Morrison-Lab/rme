@@ -68,6 +68,22 @@ to the Cox proportional hazards model and its partial likelihood
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_def-risk-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-risk-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-risk-score-unknown.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-risk-score-log.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_sec-ph-properties.qmd >}}
 
 # Testing the proportional hazards assumption

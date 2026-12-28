@@ -1,0 +1,73 @@
+:::{#exm-estimated-risk-score}
+#### Estimated risk scores of the lymphoma patients
+
+@fig-estimated-risk-score shows the [estimated risk score](#def-estimated-risk-score) of each patient in the `hodg` [data](@sds:def-data-set),
+from the [fitted model](@sds:def-fitted-model) in @tbl-summary-hodg_cox1.
+The setting `reference = "zero"` makes `predict()` use $\expf{\dprod{\vx}{\evb}}$ itself.
+Without this setting,
+`predict()` divides every score by the same constant,
+which depends on the average [covariate](@sds:def-covariate) values.
+
+::: {#fig-estimated-risk-score}
+
+```{r}
+#| label: estimated-risk-score-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Scatterplot of the estimated risk score, on a logarithmic scale,
+#|   against the Karnofsky score, for 43 patients in four groups.
+#|   In every group the risk score falls as the Karnofsky score rises.
+hodg_risk <-
+  hodg2 |>
+  mutate(
+    risk_score = hodg_cox1 |>
+      predict(type = "risk", reference = "zero"),
+    group = paste(dtype, gtype, sep = ", ")
+  )
+
+two_rows <- ggplot2::guide_legend(nrow = 2)
+
+hodg_risk |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = score,
+    y = risk_score,
+    color = group,
+    shape = group
+  ) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(
+    x = "Karnofsky score",
+    y = "Estimated risk score (log scale)",
+    color = NULL,
+    shape = NULL
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::guides(
+    color = two_rows,
+    shape = two_rows
+  )
+```
+
+[Estimated risk scores](#def-estimated-risk-score) of 43 lymphoma patients, by Karnofsky score and group
+
+:::
+
+```{r}
+#| include: false
+n_below_one <- sum(hodg_risk$risk_score < 1)
+lowest_karnofsky <- min(hodg_risk$score)
+karnofsky_factor <- exp(10 * coef(hodg_cox1)[["score"]])
+```
+
+In each group, patients with higher Karnofsky scores tend to have smaller estimated risk scores.
+An increase of 10 in the Karnofsky score multiplies the estimated risk score by `r sprintf("%.2f", karnofsky_factor)`,
+if the other covariates stay the same.
+
+The estimated risk score is less than 1 for `r n_below_one` of the 43 patients.
+These scores are small because the [baseline](#def-base-hazard) patient has a Karnofsky score of 0,
+and the lowest Karnofsky score in these data is `r lowest_karnofsky`.
+
+:::

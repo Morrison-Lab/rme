@@ -181,6 +181,10 @@ and finally the assembly that cancels the baseline hazard.
 
 {{< include _subfiles/proportional-hazards-models/_def-ph-risk-set-score.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-risk-set-score.qmd >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-ph-whether-failure.qmd >}}
 
 {{< slidebreak >}}
