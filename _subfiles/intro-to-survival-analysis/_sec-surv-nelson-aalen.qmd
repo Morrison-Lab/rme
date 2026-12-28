@@ -2,6 +2,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-to-survival-analysis/_exm-na-cuhaz-est.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-to-survival-analysis/_thm-var-NA-est.qmd >}}
 
 {{< slidebreak >}}
@@ -10,23 +14,23 @@
 
 {{< slidebreak >}}
 
-Since $\surv(t)=\expf{-\cuhaz(t)}$, the Nelson-Aalen cumulative
-hazard estimate can be converted into an alternate estimate of the
-[survival function](#def-surv-fn):
+{{< include _subfiles/intro-to-survival-analysis/_def-na-surv-est.qmd >}}
 
-$$
-\ba
-\esnaaf{t}
-&= \expf{-\hat{\cuhaz}_{NA}(t)}\\
-&= \expf{-\sum_{t_i \le t}\frac{d_i}{r_i}}\\
-&= \prod_{t_i \le t}\expf{-\frac{d_i}{r_i}}\\
-&= \prod_{t_i \le t}\hat{\cs}^{NA}_i
-\ea
-$$
+{{< slidebreak >}}
 
-where $\hat{\cs}^{NA}_i = \expf{-\hat{\haz}_i} = \expf{-d_i/r_i}$
-is the Nelson-Aalen conditional survival factor
-(compare with the KM factor $\hat{\cs}^{KM}_i = 1 - d_i/r_i$).
+{{< include _subfiles/intro-to-survival-analysis/_exm-na-surv-est.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-na-surv-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-na-surv-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_rem-na-km-factors.qmd >}}
 
 ---
 

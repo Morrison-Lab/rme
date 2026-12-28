@@ -1,0 +1,66 @@
+:::{#exm-na-cuhaz-est}
+#### Cumulative hazard of relapse for the 6-MP patients
+
+Of the 21 patients who received 6-MP,
+3 relapsed in week 6.
+In week 7, 17 patients were still [at risk](#def-number-at-risk), and 1 relapsed.
+The [Nelson-Aalen estimate](#def-na-cuhaz-est) at week 7 adds the two [hazard](#def-discrete-haz-risk) [estimates](@sds:def-estimate):
+
+$$
+\ba
+\ecuhaz_{NA}(7)
+&= \ehaz_1 + \ehaz_2
+&& \text{(two event times up to week 7)}
+\\
+&= \frac{3}{21} + \frac{1}{17}
+&& \text{(events divided by number at risk)}
+\\
+&\approx 0.202
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-na-cuhaz-est-example}
+
+@fig-na-cuhaz-est shows the estimate at every time.
+It stays constant between relapses.
+
+::: {#fig-na-cuhaz-est}
+
+```{r}
+#| label: na-cuhaz-est-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Increasing step function of time in weeks.
+#|   It is 0 until week 6, jumps to about 0.14,
+#|   and rises in six more jumps to about 0.75 at week 23.
+#|   A point marks the value 0.20 at week 7.
+na_6mp <- survival::survfit(
+  survival::Surv(t2, relapse) ~ 1,
+  data = drug6mp
+)
+na_6mp_steps <-
+  tibble::tibble(
+    week = na_6mp$time,
+    cuhaz = na_6mp$cumhaz
+  ) |>
+  tibble::add_row(week = 0, cuhaz = 0, .before = 1) |>
+  dplyr::mutate(surv = exp(-cuhaz))
+na_6mp_week_7 <- na_6mp_steps |> dplyr::filter(week == 7)
+
+na_6mp_steps |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = week, y = cuhaz) +
+  ggplot2::geom_step(linewidth = 1) +
+  ggplot2::geom_point(data = na_6mp_week_7, size = 3) +
+  ggplot2::labs(
+    x = "Time in remission (weeks)",
+    y = "Estimated cumulative hazard of relapse"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Nelson-Aalen estimate](#def-na-cuhaz-est) for the 21 patients who received 6-MP.
+The [point](@lads:def-real-coordinate-space) marks week 7.
+
+:::
+
+:::

@@ -1,0 +1,10 @@
+:::{#rem-na-km-factors}
+#### The Nelson-Aalen and Kaplan-Meier estimates use different factors
+
+At each [event](@pds:def-event) time $t_i$,
+the [Nelson-Aalen estimate of the survival function](#def-na-surv-est) has the factor
+$\est{\cs}^{NA}_i = \expf{-\ehaz_i}$.
+The [Kaplan-Meier estimate](#def-KM-estimator) has the factor $\est{\cs}^{KM}_i = 1 - \ehaz_i$ there.
+The two factors are close when few of the people [at risk](#def-number-at-risk) have the event at $t_i$.
+
+:::
