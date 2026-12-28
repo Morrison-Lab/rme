@@ -1,0 +1,29 @@
+:::{#exm-lik-by-interval}
+#### Regrouping a two-subject likelihood
+
+<!-- no-figure: the example reorders one product of four factors, so there is no curve or data to plot -->
+
+Two subjects are [at risk](#def-number-at-risk) at the start of two [intervals](@mcs:def-interval), at times 0 and 1.
+Subject 1 survives the first interval and fails in the second.
+Subject 2 survives both.
+Grouped by subject, as in @eq-lik-by-subject, the [likelihood](@sds:def-lik) is:
+
+$$
+\Lik \approx
+\underbrace{\devof{1}{q_1(0)}\, q_1(1)}_{\text{subject 1}}
+\cd
+\underbrace{\devof{1}{q_2(0)} \devof{1}{q_2(1)}}_{\text{subject 2}}
+$$ {#eq-exm-lik-by-subject}
+
+Grouped by interval, as in @eq-lik-by-interval, it is:
+
+$$
+\Lik \approx
+\underbrace{\devof{1}{q_1(0)} \devof{1}{q_2(0)}}_{\Lik_0\text{: nobody fails}}
+\cd
+\underbrace{q_1(1) \devof{1}{q_2(1)}}_{\Lik_1\text{: subject 1 fails}}
+$$ {#eq-exm-lik-by-interval}
+
+Both products have the same four factors in a different order.
+
+:::
