@@ -90,7 +90,11 @@ From the [Alternatives to Reporting Odds Ratios](odds-ratio-alternatives.qmd) ch
 
 # Quasibinomial
 
-See [Hua Zhou](https://hua-zhou.github.io/)'s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to)
+A quasibinomial model multiplies the [binomial](@pds:def-binomial) [variance](@pds:def-variance) by a dispersion factor,
+and [estimates](@sds:def-estimate) that factor from the [data](@sds:def-data-set).
+The model has a [mean](@pds:def-expectation) and a variance but no [likelihood](@sds:def-lik).
+To see how the estimates are found,
+read [Hua Zhou](https://hua-zhou.github.io/)'s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to).
 
 # References {.unnumbered}
 
