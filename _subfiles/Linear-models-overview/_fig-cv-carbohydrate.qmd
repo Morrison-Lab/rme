@@ -1,0 +1,24 @@
+::: {#fig-cv-carbohydrate}
+
+```{r}
+#| label: cv-carbohydrate-boxplots
+#| code-fold: true
+#| fig-alt: |
+#|   Two horizontal boxplots of cross-validated root mean squared error,
+#|   one for the model with weight and protein
+#|   and one for the model that also has age.
+#|   The two boxes overlap.
+cv_results |>
+  ggplot(aes(y = model, x = errs)) +
+  geom_boxplot() +
+  labs(
+    x = "Cross-validated root mean squared error",
+    y = "Predictors"
+  )
+```
+
+[Cross-validated](@sds:def-kfold) [root mean squared error](@sds:def-prediction-rmse) of two [linear models](#def-lm-general-form)
+for the `carbohydrate` [data](@sds:def-data-set) [@dobson4e],
+from 10 repeats with five [folds](@sds:def-kfold) each.
+
+:::

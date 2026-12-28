@@ -1,0 +1,18 @@
+::: {#fig-carbs-lasso}
+
+```{r}
+#| label: carbs-lasso-path
+#| code-fold: true
+#| fig-alt: |
+#|   Three lines, one for each coefficient, plotted against the log of lambda.
+#|   All three move toward zero from left to right.
+#|   The age line reaches zero first, then weight, then protein.
+autoplot(fit, xvar = "lambda")
+```
+
+[Lasso](@lds:def-lasso) [coefficients](#def-linear-predictor) of the three [predictors](#def-predictors)
+in the `carbohydrate` [data](@sds:def-data-set) [@dobson4e],
+at different values of $\lambda$.
+The numbers along the top say how many coefficients are not zero.
+
+:::

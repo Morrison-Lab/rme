@@ -1,0 +1,45 @@
+::: {#fig-chisq-plot}
+
+```{r}
+#| label: chisq-plot
+#| code-fold: true
+#| fig-alt: |
+#|   A chi-square density curve that falls steeply from left to right.
+#|   A red vertical line marks the observed test statistic.
+#|   The area under the curve to the right of the line is gray.
+
+d_log_LR <- function(x, df = delta_df) dchisq(x, df = df)
+
+shaded_range <- c(2 * log_LR, x_max)
+
+chisq_plot <-
+  ggplot() +
+  geom_function(fun = d_log_LR) +
+  stat_function(
+    fun = d_log_LR,
+    xlim = shaded_range,
+    geom = "area",
+    fill = "gray"
+  ) +
+  geom_segment(
+    aes(
+      x = 2 * log_LR,
+      xend = 2 * log_LR,
+      y = 0,
+      yend = d_log_LR(2 * log_LR)
+    ),
+    col = "red"
+  ) +
+  xlim(0.0001, x_max) +
+  ylim(0, 4) +
+  ylab("Density, p(X=x)") +
+  xlab("Likelihood-ratio test statistic [x] = 2 * log(likelihood ratio)") +
+  theme_classic()
+chisq_plot |> print()
+```
+
+[Chi-square](@sds:def-chi-square-dist) [density](@pds:def-pdf) with `r delta_df` degree of freedom. <!-- check-term-links: allow: the linked chi-square definition says what its degrees of freedom are -->
+The red line is at the [likelihood ratio statistic](@sds:def-lrt-stat) of these [data](@sds:def-data-set), `r round(2 * log_LR, 3)`.
+The gray area is the part of the [p-value](@sds:def-p-value) that fits in the plot.
+
+:::
