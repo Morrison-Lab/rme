@@ -1,0 +1,16 @@
+:::: {#tbl-chd-glm-contrasts-OR}
+
+```{r}
+#| label: chd-glm-contrasts-OR
+#| code-fold: true
+chd_glm_contrasts |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
+
+Exponentiated [estimates](@sds:def-estimate) of the [coefficients](#def-linear-predictor)
+of the [logistic regression model](#def-logistic-regression)
+for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS),
+with type B personality as the [reference level](@sds:def-reference-level).
+
+::::

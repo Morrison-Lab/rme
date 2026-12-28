@@ -1,0 +1,19 @@
+:::{#sol-compare-grouped-ungrouped}
+
+::: notes
+They seem the same! But not quite:
+:::
+
+```{r}
+#| code-fold: show
+logLik(beetles_glm_grouped)
+logLik(beetles_glm_ungrouped)
+```
+
+::: notes
+The difference is due to the binomial coefficient
+$\binom{n}{x}$ which isn't included in the
+individual-observations (Bernoulli) version of the model.
+:::
+
+:::

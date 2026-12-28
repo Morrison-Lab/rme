@@ -1,0 +1,18 @@
+:::: {#tbl-beetles-model-fitted-values}
+
+```{r}
+#| label: beetles-model-fitted-values
+#| code-fold: show
+beetles |>
+  dplyr::transmute(
+    dose,
+    `fitted()` = fitted(beetles_glm_grouped),
+    `predict()` = predict(beetles_glm_grouped, type = "response")
+  ) |>
+  knitr::kable(digits = 4)
+```
+
+[Fitted](@sds:def-fitted-model) [probabilities](@pds:def-probability) of death at each beetle dose,
+from `fitted()` and from `predict()` with `type = "response"`.
+
+::::

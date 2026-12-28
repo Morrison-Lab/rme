@@ -1,0 +1,15 @@
+:::: {#tbl-beetles-wald-tests}
+
+```{r}
+#| label: beetles-wald-tests
+#| code-fold: true
+beetles_glm_ungrouped |>
+  parameters() |>
+  print_md()
+```
+
+[Wald tests](@sds:def-wald-test) and 95% [confidence intervals](@sds:def-confidence-interval)
+for the [coefficients](#def-linear-predictor) of the [logistic regression model](#def-logistic-regression)
+for beetle deaths by dose.
+
+::::

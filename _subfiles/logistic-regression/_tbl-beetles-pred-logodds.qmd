@@ -1,0 +1,33 @@
+:::: {#tbl-beetles-pred-logodds}
+
+```{r}
+#| label: beetles-pred-logodds
+#| code-fold: true
+library(dplyr)
+new_doses <- tibble(dose = c(1.7, 1.8, 1.9))
+
+pred_logodds <-
+  beetles_glm_ungrouped |>
+  predict(
+    newdata = new_doses,
+    type = "link",
+    se.fit = TRUE
+  )
+
+new_doses |>
+  mutate(
+    logodds_hat = pred_logodds$fit,
+    se = pred_logodds$se.fit,
+    ci_lower_logodds = logodds_hat - 1.96 * se,
+    ci_upper_logodds = logodds_hat + 1.96 * se,
+    pi_hat = plogis(logodds_hat),
+    ci_lower_prob = plogis(ci_lower_logodds),
+    ci_upper_prob = plogis(ci_upper_logodds)
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+[Estimated](@sds:def-estimate) [log-odds](#def-logodds) and [probabilities](@pds:def-probability) of death at three beetle doses,
+with 95% [confidence intervals](@sds:def-confidence-interval).
+
+::::

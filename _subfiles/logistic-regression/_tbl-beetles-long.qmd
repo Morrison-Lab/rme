@@ -1,0 +1,11 @@
+:::: {#tbl-beetles-long}
+
+```{r}
+#| label: beetles-long-data
+#| code-fold: true
+beetles_long
+```
+
+The beetle [data](@sds:def-data-set) in long format, with one row for each beetle. <!-- check-term-links: allow: a row of this table, not of a matrix -->
+
+::::

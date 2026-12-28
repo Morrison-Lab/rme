@@ -31,11 +31,9 @@ here::here() |>
 A copy is also available on
 [Kaggle](https://www.kaggle.com/datasets/nmd2104/wcgs-data).
 
-```{r}
-#| label: tbl-wcgs
-#| tbl-cap: "`wcgs` data"
-wcgs
-```
+@tbl-wcgs shows the [data](@sds:def-data-set) before any cleaning.
+
+{{< include _subfiles/logistic-regression/_tbl-wcgs.qmd >}}
 
 {{< slidebreak >}}
 
@@ -176,28 +174,14 @@ Or in more formal notation:
 
 @tbl-model-corner-point shows the fitted model.
 
-```{r}
-#| label: tbl-model-corner-point
-#| tbl-cap: "CHD model (corner-point parametrization)"
-
-library(parameters)
-chd_glm_contrasts |>
-  parameters() |>
-  print_md()
-```
+{{< include _subfiles/logistic-regression/_tbl-model-corner-point.qmd >}}
 
 {{< slidebreak >}}
 
-We can get the corresponding [odds ratio](#def-OR) estimates ($e^{\hat{\beta}}$s) 
-by passing `exponentiate = TRUE` to `parameters()`:
+We can get the corresponding [odds ratio](#def-OR) [estimates](@sds:def-estimate) ($\ef{\eb}$s)
+by passing `exponentiate = TRUE` to `parameters()`, as in @tbl-chd-glm-contrasts-OR.
 
-```{r}
-#| tbl-cap: "Odds ratio estimates for CHD model"
-#| label: tbl-chd-glm-contrasts-OR
-chd_glm_contrasts |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
+{{< include _subfiles/logistic-regression/_tbl-chd-glm-contrasts-OR.qmd >}}
 
 
 ### Stratified parametrization
@@ -224,26 +208,16 @@ chd_glm_strat <- glm(
 )
 ```
 
-```{r}
-#| tbl-cap: "CHD model, stratified parametrization"
-#| label: tbl-chd-strat
-chd_glm_strat |>
-  parameters() |>
-  print_md()
-```
+@tbl-chd-strat shows the [fitted model](@sds:def-fitted-model).
+
+{{< include _subfiles/logistic-regression/_tbl-chd-strat.qmd >}}
 
 {{< slidebreak >}}
 
-Again, we can get the corresponding [odds ratios](#def-OR) ($e^{\beta}$s) by passing
-`exponentiate = TRUE` to `parameters()`:
+Again, we can get the corresponding [odds ratios](#def-OR) ($\ef{\b}$s) by passing
+`exponentiate = TRUE` to `parameters()`, as in @tbl-chd-glm-strat-OR.
 
-```{r}
-#| tbl-cap: "Odds ratio estimates for CHD model"
-#| label: tbl-chd-glm-strat-OR
-chd_glm_strat |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
+{{< include _subfiles/logistic-regression/_tbl-chd-glm-strat-OR.qmd >}}
 
 Compare with @tbl-model-corner-point.
 

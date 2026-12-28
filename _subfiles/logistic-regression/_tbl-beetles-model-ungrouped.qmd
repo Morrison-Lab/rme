@@ -1,0 +1,22 @@
+:::{#tbl-beetles-model-ungrouped}
+
+```{r}
+#| label: beetles-ungrouped-param-ests
+beetles_glm_ungrouped <-
+  beetles_long |>
+  glm(
+    formula = outcome ~ dose,
+    family = "binomial"
+  )
+
+beetles_glm_ungrouped |>
+  parameters() |>
+  print_md()
+```
+
+[Estimates](@sds:def-estimate) of the [coefficients](#def-linear-predictor)
+of the [logistic regression model](#def-logistic-regression)
+for beetle deaths by dose,
+[fitted](@sds:def-fitted-model) to one [Bernoulli](@pds:def-bernoulli) [outcome](#def-outcome) per beetle.
+
+:::

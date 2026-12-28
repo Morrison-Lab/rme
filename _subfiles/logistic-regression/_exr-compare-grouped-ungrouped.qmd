@@ -1,0 +1,5 @@
+:::{#exr-compare-grouped-ungrouped}
+#### Compare grouped and individual fits
+
+Compare the model in @tbl-beetles-model-ungrouped with the grouped-observations model in @tbl-beetles-model-grouped.
+:::

@@ -41,25 +41,13 @@ For the intercept ($k = 0$), $e^{\beta_0}$ is the baseline odds
 ### Wald tests and confidence intervals in R
 
 In R, `parameters()` from the `parameters` package automatically computes
-[Wald tests](@sds:def-wald-test) and [confidence intervals](@sds:def-confidence-interval) for [logistic regression model](#def-logistic-regression) coefficients:
+[Wald tests](@sds:def-wald-test) and [confidence intervals](@sds:def-confidence-interval) for [logistic regression model](#def-logistic-regression) [coefficients](#def-linear-predictor), as in @tbl-beetles-wald-tests.
 
-```{r}
-#| label: tbl-beetles-wald-tests
-#| tbl-cap: "Wald tests and 95% CIs for `beetles` logistic regression"
-beetles_glm_ungrouped |>
-  parameters() |>
-  print_md()
-```
+{{< include _subfiles/logistic-regression/_tbl-beetles-wald-tests.qmd >}}
 
 Pass `exponentiate = TRUE` to `parameters()` to report
 exponentiated coefficients.
 The intercept is then interpreted as baseline [odds](#def-odds),
-while the non-intercept coefficients are [odds ratios](#def-OR):
+while the non-intercept coefficients are [odds ratios](#def-OR) (@tbl-beetles-wald-tests-OR).
 
-```{r}
-#| label: tbl-beetles-wald-tests-OR
-#| tbl-cap: "Exponentiated coefficients and 95% CIs for `beetles`"
-beetles_glm_ungrouped |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
+{{< include _subfiles/logistic-regression/_tbl-beetles-wald-tests-OR.qmd >}}

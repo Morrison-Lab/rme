@@ -1,0 +1,17 @@
+:::: {#tbl-model-corner-point}
+
+```{r}
+#| label: model-corner-point
+#| code-fold: true
+library(parameters)
+chd_glm_contrasts |>
+  parameters() |>
+  print_md()
+```
+
+[Estimates](@sds:def-estimate) of the [coefficients](#def-linear-predictor)
+of the [logistic regression model](#def-logistic-regression)
+for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS),
+with type B personality as the [reference level](@sds:def-reference-level).
+
+::::
