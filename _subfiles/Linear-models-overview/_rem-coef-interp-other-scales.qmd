@@ -1,0 +1,15 @@
+:::{#rem-coef-interp-other-scales}
+#### Other models need one more step
+
+In other [GLMs](#def-glm) and in [proportional hazards models](#def-ph-model), <!-- check-forward-crossrefs: allow: names a model that a later chapter covers -->
+the [linear predictor](#def-linear-predictor) is a transformed version of the [mean](@pds:def-cond-expectation) or of the [hazard](#def-hazard). <!-- check-forward-crossrefs: allow: names a model that a later chapter covers -->
+After the [general procedure](#def-coef-interp-procedure),
+apply the [inverse link](#def-inverse-link), or exponentiate,
+to interpret the result in the units of the [outcome](#def-outcome).
+The transformed versions include:
+
+- the [log-odds](#def-logodds), for [logistic regression](#def-logistic-regression); <!-- check-forward-crossrefs: allow: names a model that a later chapter covers -->
+- the log-rate, for [Poisson regression](#def-poisson-reg); <!-- check-forward-crossrefs: allow: names a model that a later chapter covers -->
+- the [log-hazard](#def-loghaz), for [Cox models](#def-ph-model). <!-- check-forward-crossrefs: allow: names a model that a later chapter covers -->
+
+:::
