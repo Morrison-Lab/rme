@@ -1,0 +1,16 @@
+:::{#def-number-at-risk}
+#### Number at risk
+
+<!-- wiktionary-link: no-entry: Number at risk -->
+
+The **number at risk** at time $t$
+is the number of subjects in the [risk set](#def-risk-set) $\risksetf{t}$
+[@klein2003survival, pp. 91-92]:
+
+$$
+r(t) \eqdef \card{\risksetf{t}}
+$$ {#eq-def-number-at-risk}
+
+At the $i$th [event](@pds:def-event) time $t_i$, the number at risk is denoted $r_i$, as a short form of $r(t_i)$.
+
+:::
