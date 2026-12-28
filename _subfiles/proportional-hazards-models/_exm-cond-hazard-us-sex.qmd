@@ -1,0 +1,64 @@
+:::{#exm-cond-hazard-us-sex}
+
+#### Hazards of death for US males and females
+
+Let $T$ be a person's age at death in years.
+Let $\predvar = 1$ for males and $\predvar = 0$ for females,
+so females are the [reference level](@sds:def-reference-level).
+@fig-cond-hazard-us-sex plots both [conditional hazard functions](#def-cond-hazard)
+at the 2004 US death [rates](@mds:def-rate),
+which the `survival` package stores as `survexp.us`.
+
+:::: {#fig-cond-hazard-us-sex}
+
+```{r}
+#| label: cond-hazard-us-sex
+#| code-fold: true
+#| fig-alt: >
+#|   Two lines of deaths per 1000 person-years against age,
+#|   from 1 to 40 years.
+#|   The line for males rises steeply from age 13 to age 22,
+#|   to about three times the height of the line for females,
+#|   and both lines climb together after age 30.
+library(dplyr)
+library(ggplot2)
+ages <- 1:40
+rate_table <- survival::survexp.us
+us_rates <-
+  c("male", "female") |>
+  purrr::map(\(sex) {
+    daily <- rate_table[as.character(ages), sex, "2004"]
+    tibble(sex = sex, age = ages, hazard = daily * 365.25)
+  }) |>
+  bind_rows()
+us_rate_at_22 <- us_rates |>
+  filter(age == 22) |>
+  mutate(per_1000 = 1000 * hazard)
+haz_male_22 <- us_rate_at_22$per_1000[1]
+haz_female_22 <- us_rate_at_22$per_1000[2]
+
+us_rates |>
+  ggplot() +
+  aes(x = age, y = 1000 * hazard, col = sex, linetype = sex) +
+  geom_line() +
+  labs(
+    x = "Age (years)",
+    y = "Deaths per 1000 person-years",
+    col = "Sex",
+    linetype = "Sex"
+  )
+```
+
+[Conditional hazard functions](#def-cond-hazard) of death
+for US males and females aged 1 to 40 years,
+at 2004 [rates](@mds:def-rate).
+
+::::
+
+The curve for females is the [baseline hazard](#def-base-hazard) $\haz_0(t)$.
+At age 22,
+it is $\haz_0(22) = `r round(haz_female_22, 2)`$ deaths per 1000 [person-years](@mds:def-person-years).
+The [conditional hazard](#def-cond-hazard) for males at that age is
+$\haz(22 | \predvar = 1) = `r round(haz_male_22, 2)`$ deaths per 1000 person-years.
+
+:::

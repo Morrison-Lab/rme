@@ -22,7 +22,7 @@ This content is adapted from:
 
 # Introduction {#sec-auto-sel-intro}
 
-The [data](@sds:def-data-set) can choose the [predictors](Intro-to-GLMs.qmd#def-predictors) in three ways:
+The [data](@sds:def-data-set) can choose the [predictors](#def-predictors) in three ways:
 
 - by [test statistics](@sds:def-test-statistic)
 - by criteria such as [AIC](@sds:def-aic) and [BIC](@sds:def-bic)
@@ -41,14 +41,14 @@ David Rocke's Epi 204 lecture
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-4%20Variable%20Selection%20and%20Model%20Choice.pdf))
 covers comparing logistic models with `drop1()`, `add1()`, [AIC](@sds:def-aic), and [BIC](@sds:def-bic),
 stepwise selection with `step()`,
-and how heavy variable selection produces spurious findings and [overfitting](predictor-selection.qmd#def-overfitting)
+and how heavy variable selection produces spurious findings and [overfitting](#def-overfitting)
 [@rocke2021epi204].
 :::
 
 ::: notes
 
 Testing-based selection methods use statistical tests
-(such as [F-tests](linear-models-fit-and-selection.qmd#sec-partial-F-test) or [likelihood ratio tests](multiple-logistic-regression.qmd#def-lrt))
+(such as [F-tests](linear-models-fit-and-selection.qmd#sec-partial-F-test) or [likelihood ratio tests](#def-lrt))
 to decide which predictors to include in a model.
 
 :::
@@ -60,13 +60,13 @@ to decide which predictors to include in a model.
 
 Stepwise regression has well-known problems:
 
-- It tends to select too many variables ([overfitting](predictor-selection.qmd#def-overfitting)).
+- It tends to select too many variables ([overfitting](#def-overfitting)).
 - [P-values](@sds:def-p-value) and [confidence intervals](@sds:def-confidence-interval) are [biased](@sds:def-bias) after selection.
 - It ignores model uncertainty.
 - Results can be unstable across different samples.
 
 Consider using subject-matter knowledge ([DAGs](causal-inference.qmd#sec-pred-sel-dag)),
-[cross-validation](predictor-selection.qmd#def-kfold), or penalized methods (such as [LASSO](#sec-pred-sel-lasso)) instead.
+[cross-validation](#def-kfold), or penalized methods (such as [LASSO](#sec-pred-sel-lasso)) instead.
 See @heinze2018variable for a thorough review.
 :::
 
@@ -159,7 +159,7 @@ only if they were [fitted](@sds:def-fitted-model) to the same [rows](@lads:def-m
 ## Leave-one-out prediction error {#sec-pred-sel-press}
 
 [AIC](@sds:def-aic) and [BIC](@sds:def-bic) judge a model by its maximized [likelihood](@sds:def-lik), less a penalty for its size.
-[PRESS](#def-press) instead is based on how far the model's [predictions](Linear-models-overview.qmd#def-predicted-value) fall from [observations](@sds:def-observation) that were not used to fit it.
+[PRESS](#def-press) instead is based on how far the model's [predictions](#def-predicted-value) fall from [observations](@sds:def-observation) that were not used to fit it.
 
 {{< slidebreak >}}
 
@@ -180,7 +180,7 @@ only if they were [fitted](@sds:def-fitted-model) to the same [rows](@lads:def-m
 ## Mallows's $C_p$ {#sec-pred-sel-cp}
 
 [Mallows's $C_p$](@sds:def-mallows-cp) is the [residual sum of squares](@sds:def-rss) divided by $n$,
-plus a penalty of $2 \est{\sigma}^2 / n$ for each [predictor](Intro-to-GLMs.qmd#def-predictors).
+plus a penalty of $2 \est{\sigma}^2 / n$ for each [predictor](#def-predictors).
 Here $\est{\sigma}^2$ is the [residual variance](@lds:def-residual-variance) of the largest model under consideration.
 A smaller value is better.
 If the residual variance is treated as known,
@@ -252,7 +252,7 @@ for the `r nobs(models_ldl[[1]])` participants with recorded body mass index.
 
 :::
 
-[AIC](@sds:def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](Intro-to-GLMs.qmd#def-predictors).
+[AIC](@sds:def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](#def-predictors).
 [BIC](@sds:def-bic) charges more per predictor,
 and it favors the model with only hormone therapy and statins.
 
@@ -261,12 +261,12 @@ and it favors the model with only hormone therapy and statins.
 - A single [validation set](@sds:def-validation-set) is the simplest check:
   fit each model to one part of the [data](@sds:def-data-set) and compare their errors on the other part.
   The answer depends on how the data happened to be split.
-- [$k$-fold cross-validation](predictor-selection.qmd#def-kfold) uses every [observation](@sds:def-observation) for both jobs,
+- [$k$-fold cross-validation](#def-kfold) uses every [observation](@sds:def-observation) for both jobs,
   but it fits each model $k$ times.
   It works for any kind of model, not only for [least squares](@sds:def-ols).
 - [Nested cross-validation](@sds:def-nested-cv) is for estimating the [prediction error](@pds:def-prediction-error) of a model that was itself chosen by cross-validation.
 - The [bootstrap](@sds:def-bootstrap-sample) refits the model to [samples](@sds:def-sample) drawn with replacement,
-  and compares its [predictions](Linear-models-overview.qmd#def-predicted-value) with the observations that each sample left out
+  and compares its [predictions](#def-predicted-value) with the observations that each sample left out
   [@hastie2009esl2e, section 7.11].
 
 # Penalized regression {#sec-pred-sel-lasso}
@@ -296,7 +296,7 @@ For intermediate values of $\lambda$,
 some coefficients are exactly zero (excluded),
 while others are shrunk but non-zero.
 
-The optimal $\lambda$ is usually chosen by [cross-validation](predictor-selection.qmd#def-kfold).
+The optimal $\lambda$ is usually chosen by [cross-validation](#def-kfold).
 
 {{< slidebreak >}}
 

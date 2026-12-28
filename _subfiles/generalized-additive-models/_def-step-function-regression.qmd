@@ -1,23 +1,14 @@
 ::::{#def-step-function-regression}
 #### Step-function regression
-<!-- def-equiv-ok: the first display defines the bin indicators and the second states the model they enter -->
+<!-- wiktionary-link: no-entry: Step-function regression -->
 
-Choose [cutpoints](#def-cutpoint) $c_1 < c_2 < \cdots < c_K$ in the [support](@mds:def-support) of $\Predvar$,
-producing $K+1$ bins:
-$(-\infty, c_1]$, $(c_1, c_2]$, ..., $(c_K, \infty)$.
-Using the conventions $c_0 = -\infty$ and $c_{K+1} = \infty$, define indicator
-variables
+A **step-function regression** model
+is a [linear regression model](@sds:def-linear-regression)
+whose [covariates](#def-predictors) are the [bin indicators](#def-bin-indicator) of one [predictor](#def-predictors),
+except the [indicator](@sds:def-indicator-variable) of one [bin](@sds:def-bin),
+which is the [reference category](@sds:def-reference-level)
+[@james2021islr2e, p. 293].
+With bin 1 as the reference category, the model is:
 
-$$C_k(X) \eqdef \indicp{c_{k-1} < X \le c_k}, \quad k = 1, \ldots, K+1.$$
-
-Because $\sum_{k=1}^{K+1} C_k(X) = 1$ for every $X$ (exactly one indicator is "on"), the full set of $K+1$ indicators plus an intercept is linearly dependent.
-One bin is therefore dropped as the **reference category**.
-Taking bin $1$ as the reference and using $C_2, \ldots, C_{K+1}$, the identified step-function regression model is
-
-$$y_i = \b_0 + \b_2 C_2(x_i) + \b_3 C_3(x_i) + \cdots + \b_{K+1} C_{K+1}(x_i) + \eps_i,$$
-
-with $K$ free slope parameters (one per non-reference bin) plus the
-intercept. $\b_0$ is the expected response in the reference bin and
-$\b_k$ ($k \ge 2$) is the contrast in mean response between bin $k$
-and the reference bin.
+$$\outvari = \b_0 + \b_2 C_2(\predvari) + \b_3 C_3(\predvari) + \cdots + \b_{K+1} C_{K+1}(\predvari) + \noise_i$$ {#eq-def-step-function-regression}
 ::::

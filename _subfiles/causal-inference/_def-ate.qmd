@@ -1,9 +1,9 @@
 :::{#def-ate}
 #### Average Treatment Effect (ATE)
 
-The **Average Treatment Effect** $\text{ATE}$ is
+The **Average Treatment Effect** $\ATE$ is
 the [mean](@pds:def-expectation) of the [individual causal effects](#def-individual-causal-effect)
 in the study [population](@sds:def-population) [@wikipedia_average_treatment_effect]:
 
-$$\text{ATE} \eqdef \E{\Outvar(1) - \Outvar(0)}$$ {#eq-ate}
+$$\ATE \eqdef \E{\Outvar(1) - \Outvar(0)}$$ {#eq-ate}
 :::

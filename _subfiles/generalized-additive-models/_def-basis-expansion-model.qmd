@@ -1,0 +1,12 @@
+::::{#def-basis-expansion-model}
+#### Basis-expansion regression model
+
+<!-- wiktionary-link: no-entry: basis-expansion regression model -->
+A **basis-expansion regression model** is a [linear regression model](@sds:def-linear-regression)
+that replaces a [predictor](#def-predictors) $\Predvar$ with the [functions](@mcs:def-function) in a [basis expansion](#def-basis-expansion) of $\Predvar$
+[@james2021islr2e, Section 7.3]:
+
+<!-- def-lhs-ok: a model for the outcome, not an equality that defines a symbol -->
+<!-- check-literal-math-letters: allow: b is this chapter's letter for the basis functions -->
+$$\outvari = \b_0 + \b_1 b_1(\predvari) + \b_2 b_2(\predvari) + \cdots + \b_K b_K(\predvari) + \noise_i$$ {#eq-basis-expansion-model}
+::::

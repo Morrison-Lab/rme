@@ -1,25 +1,21 @@
 :::{#def-noninformative-censoring}
 #### Non-informative censoring
 
-Let $T$ be the event time and $C$ the censoring time for a participant,
-let $\theta_T$ denote the parameters of the distribution of $T$,
-and let $\theta_C$ denote the parameters of the distribution of $C$.
-Censoring is **non-informative** if both of these conditions hold:
+<!-- wiktionary-link: no-entry: non-informative censoring -->
+<!-- def-prose-ok: two conditions, which the list states with their equations -->
+Let $T$ be a participant's event time, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+and let $C$ be their [censoring](#def-right-censor) time.
+Let $\th_T$ be the [parameters](@sds:def-population-parameter) of the [distribution](@pds:def-distribution) of $T$,
+and let $\th_C$ be the parameters of the distribution of $C$.
+**Non-informative censoring** is censoring for which both of these conditions hold
+[@klein2003survival, Chapter 3]:
 
-1. $T$ and $C$ are independent, $T \ind C$,
-so that
-$\p(T > t, C > c) = \surv_T(t)\,\surv_C(c)$ for all $t, c \ge 0$;
-2. $\theta_T$ and $\theta_C$ share no parameters,
-so that the distribution of $C$ carries no information about $\theta_T$.
-
-[@klein2003survival, Chapter 3]
+1. $T$ and $C$ are [independent](@pds:def-indpt), $T \ind C$,
+   so that
+   $\Prf{T > t, C > c} = \surv_T(t)\,\surv_C(c)$ [for all](@mcs:def-universal-quantifier) $t, c \ge 0$,
+   where $\surv_T$ and $\surv_C$ are the [survival functions](#def-surv-fn) of $T$ and $C$.
+2. $\th_T$ and $\th_C$ share no parameters,
+   so that the distribution of $C$ tells us nothing about $\th_T$.
 :::
 
-::: notes
-Terminology varies across textbooks:
-some authors call condition 1 *independent censoring*
-and reserve *non-informative censoring* for condition 2
-[@kleinbaum2012survival, Chapter 1].
-In this chapter, "non-informative censoring" means both conditions together,
-since the likelihood factorization in this section uses both.
-:::
+{{< include _subfiles/intro-to-survival-analysis/_notes-noninformative-censoring-terms.qmd >}}

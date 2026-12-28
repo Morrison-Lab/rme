@@ -1,0 +1,30 @@
+:::{#thm-linear-predictor-product}
+#### The linear predictor is a product of two vectors
+
+Let $\vx \eqdef \tp{(1, \predvar_1, \ldots, \predvar_p)}$ be a [covariate vector](@sds:def-slr-covariate-vector),
+and let $\vb \eqdef \tp{(\b_0, \b_1, \ldots, \b_p)}$
+be the [column vector](@lads:def-column-vector) of [coefficients](#def-linear-predictor).
+Then the [linear predictor](#def-linear-predictor) is the product of the [row](@lads:def-matrix-row) $\tp{\vx}$ and the [column](@lads:def-matrix-column) $\vb$:
+
+$$
+\lincomp(\vx) = \underbrace{\tp{\vx}}_{1 \times (p+1)} \underbrace{\vb}_{(p+1) \times 1}
+$$ {#eq-linear-predictor-product}
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+
+$$
+\ba
+\tprod{\vx}{\vb}
+&= 1 \cdot \b_0 + \predvar_1 \b_1 + \cdots + \predvar_p \b_p
+&& \text{(row times column)}
+\\ &= \b_0 + \b_1 \predvar_1 + \cdots + \b_p \predvar_p
+&& \text{(reorder each product)}
+\\ &= \lincomp(\vx)
+&& \text{(definition of the linear predictor)}
+\ea
+$$ {#eq-linear-predictor-product-proof}
+
+:::

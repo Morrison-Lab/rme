@@ -1,0 +1,27 @@
+:::{#exm-d-logodds-d-x}
+
+#### Evaluating the gradient of the log-odds
+
+<!-- no-figure: the gradient is the same at every predictor value, so a graph would show one constant -->
+
+Consider a [logistic regression model](#def-logistic-regression) with an [intercept term](@mds:def-intercept) and one [predictor](#def-predictors),
+so $\vx = (1, \predvar)'$,
+and coefficients $\vb = (-2, 0.5)'$.
+By @lem-d_logodds-d_x:
+
+$$
+\ba
+\derivf{\logodds}{\vx}
+&= \vb
+&& \text{(gradient of the log-odds w.r.t. the covariates)}
+\\
+&= \ub{\pmat{-2 \\ 0.5}}_{2 \times 1}
+&& \text{(substitute } \vb = (-2, 0.5)' \text{)}
+\ea
+$$ {#eq-d-logodds-d-x-example}
+
+The second entry says that increasing the predictor $\predvar$ by one unit
+changes the [log-odds](#def-logodds) by $0.5$,
+whatever the values of $\predvar$ and the intercept term.
+
+:::

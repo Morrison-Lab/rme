@@ -1,0 +1,11 @@
+:::{#cor-diffloghaz-log-HR}
+
+#### The difference in log-hazard from baseline equals the log of the hazard ratio versus baseline
+
+By @thm-diff-loghaz,
+the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline)
+is the [natural logarithm](@mds:def-natural-log) of the [hazard ratio versus baseline](#def-hr-vs-baseline) $\hazfactor(t|\vx)$:
+
+$$\diffloghaz(t|\vx) = \logf{\hazfactor(t| \vx)}$$ {#eq-diffloghaz-log-hr}
+
+:::

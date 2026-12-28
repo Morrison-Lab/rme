@@ -1,15 +1,15 @@
 :::{#def-inverse-link}
-#### Inverse link
-<!-- check-informal-definitions: allow -->
+#### Inverse link, inverse link function
 
-When $g$ is strictly monotone on the range of possible means,
-it has an inverse,
-the **inverse link** $g^{-1}(\cdot)$,
-which maps the [linear predictor](#def-linear-predictor) back to the mean
+Let $\link$ be a [link function](#def-link-function) that is strictly monotone on the set of possible [means](@pds:def-expectation). <!-- check-term-links: allow: strictly increasing or strictly decreasing, not strictly convex -->
+The **inverse link** (also called the **inverse link function**)
+is the [inverse function](@mcs:def-inverse-function) of $\link$
 [@wiktionary_inverse;
-@wiktionary_link]:
+@wiktionary_link].
+It is denoted $\invlink$,
+and it takes the [linear predictor](#def-linear-predictor) $\lincomp(\vx)$ back to the [conditional mean](@pds:def-cond-expectation) $\mean(\vx)$:
 
 $$
-\mu(\vx) = g^{-1}\paren{\eta(\vx)}
-$$
+\mean(\vx) = \invlinkf{\lincomp(\vx)}
+$$ {#eq-inverse-link}
 :::

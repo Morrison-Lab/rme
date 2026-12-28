@@ -1,0 +1,12 @@
+:::{#thm-haz-from-loghaz}
+#### The hazard is the exponential of the log-hazard
+
+The [conditional hazard function](#def-cond-hazard) is the [exponential function](@mds:def-exponential-function)
+of the [conditional log-hazard function](#def-cond-loghaz):
+
+$$
+\ba
+\haz(t|\vx) &= \expf{\loghaz(t|\vx)}
+\ea
+$$ {#eq-haz-from-loghaz}
+:::

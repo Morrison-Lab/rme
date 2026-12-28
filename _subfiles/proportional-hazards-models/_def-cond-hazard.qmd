@@ -1,0 +1,16 @@
+:::{#def-cond-hazard}
+#### Conditional hazard function, conditional hazard
+
+<!-- wiktionary-link: no-entry: Conditional hazard function -->
+<!-- wiktionary-link: no-entry: conditional hazard -->
+
+The **conditional hazard function**,
+or **conditional hazard**,
+of [outcome](#def-outcome) $T$ at value $t$,
+given [covariate vector](@sds:def-slr-covariate-vector) $\vx$,
+is the [conditional density](@pds:def-cond-pdf) of the [event](@pds:def-event) $T=t$,
+given $T \ge t$ and $\vX = \vx$ [@klein2003survival, p. 49]:
+
+{{< include _subfiles/proportional-hazards-models/_eq-def-cond-haz.qmd >}}
+
+:::
