@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 5:50:25 (UTC)
+Last modified: 2026-12-28: 6:40:22 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1163,7 +1163,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 >
 > **G-computation**, also called the **g-formula**, is a [procedure](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm) that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [causal marginal risk](#def-causal-marginal-risk) $\pi_{a}$ from observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) [\[6, Ch. 13\]](#ref-hernan2020causal), [\[7\]](#ref-robins1986new):
 >
-> 1.  Fit a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the [conditional risk](#def-cond-predicted-risk) $\pi\mathopen{}\left(a, z\right)\mathclose{}$. The [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) gives a [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) ${\hat{\pi}\mathopen{}\left(a, z\right)\mathclose{}}$ at every $a$ and $z$.
+> 1.  Fit a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the [conditional risk](#def-cond-predicted-risk) ${\pi\mathopen{}\left(a, z\right)\mathclose{}}$. The [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) gives a [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) ${\hat{\pi}\mathopen{}\left(a, z\right)\mathclose{}}$ at every $a$ and $z$.
 > 2.  For each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, compute the fitted value at [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a$ and at the observation’s own [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) value $z_i$. This fitted value is denoted $\hat{\pi}_{a, i}$, as a short form of ${\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}$.
 > 3.  Average these fitted values over all $n$ observations:
 >
@@ -1239,7 +1239,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 > **Theorem 7 (G-computation is consistent for the causal marginal risk)** Suppose:
 >
 > - the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $(Y_i, A_i, Z_i)$, $i = 1, \dots, n$, are drawn [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid) from the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population);
-> - the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for the [conditional risk](#def-cond-predicted-risk) $\pi\mathopen{}\left(a, z\right)\mathclose{}$ is correctly specified, with true [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*$;
+> - the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for the [conditional risk](#def-cond-predicted-risk) ${\pi\mathopen{}\left(a, z\right)\mathclose{}}$ is correctly specified, with true [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*$;
 > - the identification assumptions of [Theorem 6](#thm-causal-marginal-risk) hold;
 > - the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of every [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) vector is at most some constant $B$: $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}\right\rVert\mathclose{} \le B$ for every $i$, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}$ is the predictor vector of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ with its [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) set to $a$.
 >
@@ -1250,9 +1250,9 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 
 > **NOTE:**
 >
-> *Proof*. Let $\bar{\pi}_{a}$ denote the average of the true [conditional risks](#def-cond-predicted-risk) in the sample:
+> *Proof*. Let ${{\bar{\pi}}_{a}}$ denote the average of the true [conditional risks](#def-cond-predicted-risk) in the sample:
 >
-> $$\bar{\pi}_{a} = \frac{1}{n} \sum_{i=1}^n{{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}
+> $${{\bar{\pi}}_{a}} = \frac{1}{n} \sum_{i=1}^n{{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
 > \tag{48}$$
 >
 > The proof shows that the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\pi}_{a}$ approaches this average, and that the average approaches the [causal marginal risk](#def-causal-marginal-risk).
@@ -1265,7 +1265,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 > [Theorem 3](#thm-logistic-cond-risk) gives each conditional risk as the [expit](../chapters/binary-outcome-associations.llms.md#def-expit) of a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). [Corollary: Derivative of expit](../chapters/logistic-regression.llms.md#cor-deriv-expit) gives the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit), which is at most $\tfrac{1}{4}$. By the [mean value theorem](https://en.wikipedia.org/wiki/Mean_value_theorem), the expits of two numbers differ by at most a quarter of the [difference](https://morrison-lab.github.io/mds/#def-difference) between the numbers:
 >
 > $$\begin{aligned}
-> \mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right|\mathclose{}
+> \mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
 > &= \mathopen{}\left|{\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}} - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\}\mathclose{}}\right|\mathclose{}
 > && \text{(both as expits)}
 > \\
@@ -1273,7 +1273,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 > && \text{(mean value theorem)}
 > \\
 > &= \tfrac{1}{4} \mathopen{}\left|{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} {\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right)\mathclose{}}\right|\mathclose{}
-> && \text{(factor out the predictors)}
+> && \text{(factor out)}
 > \\
 > &\le \tfrac{1}{4} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}\right\rVert\mathclose{} \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\rVert\mathclose{}
 > && \text{(Cauchy-Schwarz)}
@@ -1288,14 +1288,14 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 > Next, average over all $n$ observations. The last line of [Equation 50](#eq-g-computation-bound) is the same for every $i$. The average is therefore no larger than that line:
 >
 > $$\begin{aligned}
-> \mathopen{}\left|\hat{\pi}_{a} - \bar{\pi}_{a}\right|\mathclose{}
-> &= \mathopen{}\left|\frac{1}{n} \sum_{i=1}^n{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - \frac{1}{n} \sum_{i=1}^n{{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right|\mathclose{}
+> \mathopen{}\left|\hat{\pi}_{a} - {{\bar{\pi}}_{a}}\right|\mathclose{}
+> &= \mathopen{}\left|\frac{1}{n} \sum_{i=1}^n{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - \frac{1}{n} \sum_{i=1}^n{{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
 > && \text{(definitions)}
 > \\
-> &= \mathopen{}\left|\frac{1}{n} \sum_{i=1}^n{\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right)\mathclose{}}\right|\mathclose{}
+> &= \mathopen{}\left|\frac{1}{n} \sum_{i=1}^n{\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}\right|\mathclose{}
 > && \text{(combine the sums)}
 > \\
-> &\le \frac{1}{n} \sum_{i=1}^n\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right|\mathclose{}
+> &\le \frac{1}{n} \sum_{i=1}^n\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
 > && \text{(triangle inequality)}
 > \\
 > &\le \tfrac{B}{4} \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\rVert\mathclose{}
@@ -1308,17 +1308,17 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 >
 > It would not be enough for the terms to [converge](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) one at a time, because the number of terms grows with $n$.
 >
-> Then consider the average of the true risks. The values $z_1, \dots, z_{n}$ are [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid), and each $\pi\mathopen{}\left(a, z_i\right)\mathclose{}$ lies between 0 and 1. So the [weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln) applies:
+> Then consider the average of the true risks. The values $z_1, \dots, z_{n}$ are [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid), and each ${\pi\mathopen{}\left(a, z_i\right)\mathclose{}}$ lies between 0 and 1. So the [weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln) applies:
 >
-> $$\bar{\pi}_{a} \overset{\scriptstyle p}{\longrightarrow}{\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}\right]\mathclose{}}
+> $${{\bar{\pi}}_{a}} \overset{\scriptstyle p}{\longrightarrow}{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}}\right]\mathclose{}}
 > \tag{52}$$
 >
 > The [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is over the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) of $Z$, and [Theorem 6](#thm-causal-marginal-risk) says that it is equal to the causal marginal risk:
 >
-> $${\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}\right]\mathclose{}} = \pi_{a}
+> $${\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}}\right]\mathclose{}} = \pi_{a}
 > \tag{53}$$
 >
-> Finally, $\hat{\pi}_{a}$ and $\bar{\pi}_{a}$ get arbitrarily close by [Equation 51](#eq-g-computation-error), and $\bar{\pi}_{a}$ [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to $\pi_{a}$ by [Equation 52](#eq-g-computation-wlln) and [Equation 53](#eq-g-computation-identify). By [Slutsky’s theorem](https://en.wikipedia.org/wiki/Slutsky%27s_theorem), $\hat{\pi}_{a}$ converges in probability to $\pi_{a}$ too, which is [Equation 47](#eq-g-computation-consistent).
+> Finally, $\hat{\pi}_{a}$ and ${{\bar{\pi}}_{a}}$ get arbitrarily close by [Equation 51](#eq-g-computation-error), and ${{\bar{\pi}}_{a}}$ [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to $\pi_{a}$ by [Equation 52](#eq-g-computation-wlln) and [Equation 53](#eq-g-computation-identify). By [Slutsky’s theorem](https://en.wikipedia.org/wiki/Slutsky%27s_theorem), $\hat{\pi}_{a}$ converges in probability to $\pi_{a}$ too, which is [Equation 47](#eq-g-computation-consistent).
 
 > **NOTE:**
 >

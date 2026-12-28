@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 5:50:25 (UTC)
+Last modified: 2026-12-28: 6:40:22 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -616,11 +616,11 @@ The nature of time-to-event data results in very wide [prediction intervals](htt
 >
 > **Definition 2 (Schoenfeld residual)**
 >
-> Let $t_i$ be the time when subject $i$ fails, and let $x_{jk}$ be the value of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $k$ for subject $j$. The **Schoenfeld residual** of subject $i$ for predictor $k$ is the subject’s own value, $x_{ik}$, minus the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the predictor over the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) ${\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}$. The weights are the [estimated risk scores](#def-estimated-risk-score) [\[3\]](#ref-grambsch1994proportional), [\[4, p. 385\]](#ref-klein2003survival):
+> Let $t_i$ be the time when subject $i$ has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and let $x_{jk}$ be the value of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $k$ for subject $j$. The **Schoenfeld residual** of subject $i$ for predictor $k$ is the subject’s own value, $x_{ik}$, minus the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the predictor over the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) ${\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}$. The weights are the [estimated risk scores](#def-estimated-risk-score) [\[3\]](#ref-grambsch1994proportional), [\[4, p. 385\]](#ref-klein2003survival):
 >
 > $$r^S_{ik} \stackrel{\text{def}}{=}
 > x_{ik}
-> - \frac{\sum_{j\in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} x_{jk}\,{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\sum_{j\in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
+> - \frac{\sum_{j \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} x_{jk}\,{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\sum_{j \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
 > \tag{7}$$
 >
 > A [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) subject has no Schoenfeld residual.
