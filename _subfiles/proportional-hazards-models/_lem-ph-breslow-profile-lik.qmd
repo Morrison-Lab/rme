@@ -1,69 +1,62 @@
 :::{#lem-ph-breslow-profile-lik}
-#### Profile likelihood in terms of point masses
+#### The likelihood of a step function has one factor for each event time
 
-Substituting the point-mass form of $\haz_0(\cdot)$ (@lem-ph-breslow-point-mass)
-into the censored-data likelihood @eq-ph-breslow-full-lik gives the profile likelihood
-as a function of $\vb$ and the point masses $h_{01},\ldots,h_{0K}$:
+Suppose that the [baseline cumulative hazard](#def-base-cuhaz) is a step function
+with jumps $\haz_{01}, \dots, \haz_{0K}$ at the distinct [event](@pds:def-event) times $t_1, \dots, t_K$.
+Suppose also that only one subject, subject $(i)$, fails at each time $t_i$.
+Then the [likelihood](@sds:def-lik) in @eq-ph-breslow-jump-lik is a [product](@mds:def-product) over the event times, <!-- check-prose-symbols: allow: the display equation shows it -->
+where $S_i$ is the [risk-set score total](#def-ph-risk-set-score):
 
 $$
-\Lik\sb{\vb,\,h_{01},\dots,h_{0K}}
-= \prod_{i = 1}^{K}
-    \blue{h_{0i}}\;\red{\hazfactor(\vx_{(i)})}\;
-    \expf{-\blue{h_{0i}}\,\red{S_i}},
+\Likf{\vb, \haz_{01}, \dots, \haz_{0K}}
+= \prodto{i}{K}
+\teal{\haz_{0i}}\;\red{\hazfactorf{\vx_{(i)}}}\;\expf{-\teal{\haz_{0i}}\,\red{S_i}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 $$ {#eq-ph-breslow-profile-lik}
 
-where $\red{S_i} = \sum_{j \in R(t_i)} \red{\hazfactor(\vx_j)}$ is the risk-set score total (@def-ph-risk-set-score).
 :::
 
 {{< slidebreak >}}
 
-::: proof
-By @eq-ph-breslow-point-mass, $\blue{\cuhaz_0(\tilde{T}_j)} = \sum_{i\,:\,t_i \le \tilde{T}_j} \blue{h_{0i}}$.
-Expanding the survival exponent in @eq-ph-breslow-full-lik and swapping the order of summation:
+::: {.proof}
+
+**The jump factors.**
+A [censored](#def-right-censor) subject contributes the factor 1.
+The subject who fails at $t_i$ contributes $\teal{\haz_{0i}}\,\red{\hazfactorf{\vx_{(i)}}}$: <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+
+$$
+\prodto{j}{\nobs} \sb{\teal{\Delta\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}^{D_j}
+= \prodto{i}{K} \teal{\haz_{0i}}\,\red{\hazfactorf{\vx_{(i)}}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+$$ {#eq-ph-breslow-hazard-product}
+
+**The [survival](#def-surv-fn) factors.**
+Their [exponents](@mds:def-power) add up to minus this [sum](@mds:def-summation):
 
 $$
 \ba
-\sumto{j}{\nobs} \blue{\cuhaz_0(\tilde{T}_j)}\,\red{\hazfactor(\vx_j)}
-&= \sumto{j}{\nobs} \red{\hazfactor(\vx_j)} \sum_{i:\ t_i \le \tilde{T}_j} \blue{h_{0i}}
-&& \text{(expand } \blue{\cuhaz_0(\tilde{T}_j)} \text{ as point masses)}
+\sumto{j}{\nobs} \teal{\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}
+&= \sumto{j}{\nobs} \red{\hazfactorf{\vx_j}} \sumover{\set{i:\ t_i \le \Outvar_j}} \teal{\haz_{0i}}
+&& \text{(add the jumps)}
 \\
-&= \sumto{i}{K} \blue{h_{0i}} \sum_{j:\ \tilde{T}_j \ge t_i} \red{\hazfactor(\vx_j)}
-&& \text{(swap the order of summation)}
+&= \sumto{i}{K} \teal{\haz_{0i}} \sumover{\set{j:\ \Outvar_j \ge t_i}} \red{\hazfactorf{\vx_j}}
+&& \text{(swap the order)}
 \\
-&= \sumto{i}{K} \blue{h_{0i}} \sum_{j \in R(t_i)} \red{\hazfactor(\vx_j)}
-&& \text{(}R(t_i) = \{j : \tilde{T}_j \ge t_i\}\text{)}
+&= \sumto{i}{K} \teal{\haz_{0i}} \sumover{j \in \risksetf{t_i}} \red{\hazfactorf{\vx_j}}
+&& \text{(definition of } \risksetf{t_i} \text{)}
 \\
-&= \sumto{i}{K} \blue{h_{0i}}\,\red{S_i} .
+&= \sumto{i}{K} \teal{\haz_{0i}}\,\red{S_i}
 && \text{(definition of } S_i \text{)}
 \ea
 $$ {#eq-ph-breslow-survival-exponent}
 
-Here $R(t_i)$ uses the "at risk *at* $t_i$" convention
-(the [risk set definition](#def-risk-set))
-with the $\ge$ boundary --- a subject censored exactly at $t_i$ is in
-$R(t_i)$ and contributes $\blue{h_{0i}}$ to $\blue{\cuhaz_0(\tilde{T}_j)}$.
-Reindexing the hazard-density product in @eq-ph-breslow-full-lik: subjects with $\delta_j = 0$
-contribute a factor of $\blue{\haz_0(\tilde{T}_j)}^0 = 1$ (no contribution),
-and for each subject with $\delta_j = 1$ their event occurred at some
-$t_i$, so $\blue{\haz_0(\tilde{T}_j)} = \blue{h_{0i}}$:
+A subject who is censored exactly at $t_i$ is in the [risk set](#def-risk-set) $\risksetf{t_i}$.
+
+The [exponential](@mds:def-exponential-function) of a sum is a product of exponentials:
 
 $$
-\ba
-\prodto{j}{\nobs} \sb{\blue{\haz_0(\tilde{T}_j)}\,\red{\hazfactor(\vx_j)}}^{\delta_j}
-&= \prod_{j:\,\delta_j=1} \blue{\haz_0(\tilde{T}_j)}\,\red{\hazfactor(\vx_j)}
-   && \text{(terms with } \delta_j = 0 \text{ equal } 1\text{, dropped)}
-\\
-&= \prod_{i=1}^K \blue{h_{0i}}\,\red{\hazfactor(\vx_{(i)})} .
-   && \text{(}\blue{\haz_0(\tilde{T}_j)} = \blue{h_{0i}} \text{ for event } j \text{ at event time } t_i\text{)}
-\ea
-$$ {#eq-ph-breslow-hazard-product}
-
-The survival factor splits into one factor for each event time:
-
-$$
-\expf{-\sumto{i}{K} \blue{h_{0i}}\,\red{S_i}}
-= \prodto{i}{K} \expf{-\blue{h_{0i}}\,\red{S_i}}
+\expf{-\sumto{i}{K} \teal{\haz_{0i}}\,\red{S_i}}
+= \prodto{i}{K} \expf{-\teal{\haz_{0i}}\,\red{S_i}}
 $$ {#eq-ph-breslow-exp-sum}
 
-Combining @eq-ph-breslow-exp-sum factor by factor with @eq-ph-breslow-hazard-product gives @eq-ph-breslow-profile-lik.
+Multiply @eq-ph-breslow-hazard-product by @eq-ph-breslow-exp-sum to get @eq-ph-breslow-profile-lik.
+
 :::

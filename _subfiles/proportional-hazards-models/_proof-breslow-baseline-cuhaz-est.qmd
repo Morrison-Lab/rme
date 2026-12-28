@@ -1,46 +1,22 @@
-::: proof
+::: {.proof}
 
-Adapted from [@klein2003survival, §8.3, Theoretical Note 2, p. 258];
-the original profile-likelihood argument is due to @johansen1983extension.
-This proof assembles four building-block lemmas:
-@lem-ph-breslow-point-mass, @lem-ph-breslow-profile-lik, @lem-ph-breslow-mle, and @lem-ph-breslow-closes-loop.
-
-Assume, as in the partial-likelihood proof, that there are no tied event times,
-so each ordered event time $t_i$ corresponds to exactly one event,
-and let $K$ denote the number of distinct event times $t_1 < \cdots < t_K$.
-
-Take the coefficient vector $\vb$ as given.
-By @lem-ph-breslow-point-mass, the maximizing $\haz_0(\cdot)$
-places point masses $\blue{h_{0i}} \eqdef \blue{\haz_0(t_i)}$ only at the $K$ event times.
-By @lem-ph-breslow-profile-lik, substituting this form into @eq-ph-breslow-full-lik
-gives the profile likelihood @eq-ph-breslow-profile-lik in terms of the point masses
-and the risk-set score totals $\red{S_i}$ (@def-ph-risk-set-score).
-@lem-ph-breslow-mle gives the maximizing value of each point mass, $\blue{\est{h}_{0i}} = 1/\red{S_i}$.
-[Sum](@mds:def-summation) the [estimated](@sds:def-estimate) point masses over the event times $t_i \le t$:
+@lem-ph-breslow-point-mass says that a step function with jumps only at the event times <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+has the largest [likelihood](@sds:def-lik).
+@lem-ph-breslow-mle gives its jumps.
+Add them up:
 
 $$
 \ba
-\blue{\ecuhaz_0(t)}
-&= \sum_{t_i \le t} \blue{\est{h}_{0i}}
-&& \text{(sum of the point masses)}
+\teal{\ecuhaz_0(t)}
+&= \sumover{\set{i:\ t_i \le t}} \teal{\ehaz_{0i}}
+&& \text{(add the jumps)}
 \\
-&= \sum_{t_i \le t} \frac{1}{\red{S_i}}
-&& \text{(substitute the maximizers)}
+&= \sumover{\set{i:\ t_i \le t}} \frac{1}{\red{S_i}}
+&& \text{(substitute the best jumps)}
 \ea
 $$ {#eq-ph-breslow-sum-masses}
 
-With $\vb$ set to $\evb$,
-the last line is the [Breslow estimator](#def-breslow-baseline-cuhaz-est) without ties,
-where $d_i = 1$ for every $i$.
-With tied event times, the [numerator](@mds:def-numerator) becomes $d_i$, the [number of events](@sds:def-count) at $t_i$
-(see [@klein2003survival, §8.8] for the tie-handling adjustments).
-
-@lem-ph-breslow-closes-loop says that substituting $\blue{\est{h}_{0i}}$ back into the profile likelihood recovers
-the partial likelihood up to a $\vb$-free constant,
-$\Lik\sb{\vb,\,\est{h}_{01},\dots,\est{h}_{0K}} = \ef{-K}\,\Lik^*(\vb)$,
-where $\Lik^*(\vb)$ is the partial likelihood of @def-ph-partial-lik.
-Since $\ef{-K}$ does not depend on $\vb$, the profile likelihood is [proportional](@mds:def-proportional) to $\Lik^*(\vb)$.
-This proportionality justifies treating the partial likelihood as a profile likelihood
-for $\vb$, with $\haz_0(\cdot)$ concentrated out.
+Klein and Moeschberger give this [derivation](@mcs:def-derivation) and cite Johansen for it
+[@klein2003survival, p. 258; @johansen1983extension].
 
 :::

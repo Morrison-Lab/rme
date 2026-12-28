@@ -1,0 +1,23 @@
+:::{#exm-ph-breslow-closes-loop}
+#### Both sides for two event times
+
+<!-- no-figure: the example multiplies fractions -->
+
+Continue @exm-ph-breslow-mle.
+Substitute the best jumps in @eq-exm-ph-breslow-profile-lik:
+
+$$
+\ba
+\Likf{\vb, \ehaz_{01}, \ehaz_{02}}
+&= \sb{\frac{\red{4}}{\red{10}}\,\ef{-1}} \sb{\frac{\red{2}}{\red{6}}\,\ef{-1}}
+&& \text{(substitute the best jumps)}
+\\
+&= \ef{-2} \cd \frac{\red{4}}{\red{10}} \cd \frac{\red{2}}{\red{6}}
+&& \text{(collect the constants)}
+\ea
+$$ {#eq-exm-ph-breslow-closes-loop}
+
+The two [fractions](@mds:def-fraction) are the [partial likelihood contributions](#def-ph-partial-lik-contribution) of years 2 and 4,
+so their [product](@mds:def-product) is the [partial likelihood](#def-ph-partial-lik) $\Lik^*(\vb)$.
+The constant $\ef{-2}$ matches @lem-ph-breslow-closes-loop with $K = 2$.
+:::

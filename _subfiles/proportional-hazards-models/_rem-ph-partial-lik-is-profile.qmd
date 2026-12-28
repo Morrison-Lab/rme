@@ -1,0 +1,9 @@
+:::{#rem-ph-partial-lik-is-profile}
+#### The partial likelihood is a profile likelihood
+
+The constant $\ef{-K}$ in @eq-ph-breslow-closes-loop does not depend on $\vb$.
+The same $\vb$ therefore maximizes both sides.
+In this sense the [partial likelihood](#def-ph-partial-lik) is a [profile likelihood](@sds:def-profile-loglik) for $\vb$:
+for each value of $\vb$,
+the [baseline cumulative hazard](#def-base-cuhaz) takes its best value.
+:::

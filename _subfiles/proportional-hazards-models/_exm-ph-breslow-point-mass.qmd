@@ -1,0 +1,69 @@
+:::{#exm-ph-breslow-point-mass}
+#### Removing a jump at year 3
+
+Subjects 1, 2, 3, and 4 have [risk scores](#def-risk-score) 1, 2, 3, and 4.
+Subject 4 fails at year 2, and subject 2 fails at year 4.
+Subjects 1 and 3 are [censored](#def-right-censor) at year 5.
+
+Suppose that $\cuhaz_0$ jumps by 0.10 at year 2, by 0.05 at year 3, and by 0.15 at year 4.
+No subject fails at year 3,
+so the step function $\tilde{\cuhaz}_0$ leaves out that jump (@fig-ph-breslow-point-mass).
+Subjects 1, 2, and 3 are still followed after year 3.
+Their three [survival](#def-surv-fn) factors change,
+and the [ratio](@mds:def-ratio) of the two [likelihoods](@sds:def-lik) is:
+
+$$
+\ba
+\frac{\Likf{\vb, \tilde{\cuhaz}_0}}{\Likf{\vb, \cuhaz_0}}
+&= \expf{\teal{0.05} \cd \red{1}} \cd \expf{\teal{0.05} \cd \red{2}} \cd \expf{\teal{0.05} \cd \red{3}}
+&& \text{(cancel the equal factors)}
+\\
+&= \expf{0.30}
+&& \text{(add the exponents)}
+\\
+&\approx `r sprintf("%.2f", exp(0.3))`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-ph-breslow-point-mass}
+
+:::{#fig-ph-breslow-point-mass}
+
+```{r}
+#| label: ph-breslow-point-mass-plot
+#| code-fold: true
+#| fig-alt: "Two step functions against years. Both jump to 0.10 at year 2. One also jumps by 0.05 at year 3, and stays 0.05 above the other after that. At year 4 they reach 0.30 and 0.25."
+library(ggplot2)
+with_extra_jump <- "With the jump at year 3"
+event_jumps_only <- "Jumps at the event times only"
+jump_curves <-
+  tibble::tribble(
+    ~curve, ~years, ~jump,
+    with_extra_jump, 0, 0,
+    with_extra_jump, 2, 0.10,
+    with_extra_jump, 3, 0.05,
+    with_extra_jump, 4, 0.15,
+    with_extra_jump, 5, 0,
+    event_jumps_only, 0, 0,
+    event_jumps_only, 2, 0.10,
+    event_jumps_only, 4, 0.15,
+    event_jumps_only, 5, 0
+  ) |>
+  dplyr::mutate(cuhaz = cumsum(jump), .by = curve)
+ggplot(jump_curves) +
+  aes(x = years, y = cuhaz, colour = curve, linetype = curve) +
+  geom_step() +
+  labs(
+    x = "Time (years)",
+    y = "Baseline cumulative hazard",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+Two [baseline cumulative hazards](#def-base-cuhaz) with the same jumps at the two event times. <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+Subjects fail at years 2 and 4.
+
+:::
+
+:::

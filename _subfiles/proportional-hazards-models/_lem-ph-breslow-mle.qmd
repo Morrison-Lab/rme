@@ -1,60 +1,59 @@
 :::{#lem-ph-breslow-mle}
-#### Profile maximum likelihood estimate of each point mass
+#### The best jump is one divided by the risk-set score total
 
-The value of $\blue{h_{0i}}$ that maximizes the profile likelihood
-@eq-ph-breslow-profile-lik (@lem-ph-breslow-profile-lik) is
+Suppose that the conditions of @lem-ph-breslow-profile-lik hold, and that $\vb$ is given.
+Then these jumps maximize the [likelihood](@sds:def-lik) in @eq-ph-breslow-profile-lik, <!-- check-prose-symbols: allow: the display equation shows it -->
+where $S_i$ is the [risk-set score total](#def-ph-risk-set-score):
 
 $$
-\blue{\hat h_{0i}} \eqdef \frac{1}{\red{S_i}} .
+\teal{\ehaz_{0i}} = \frac{1}{\red{S_i}}
 $$ {#eq-ph-breslow-mle}
+
 :::
 
 {{< slidebreak >}}
 
-::: proof
-Taking logs of @eq-ph-breslow-profile-lik,
-the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is separable in the $\blue{h_{0i}}$
---- each summand depends on only one point mass:
+::: {.proof}
+
+Take the [logarithm](@mds:def-natural-log) of @eq-ph-breslow-profile-lik:
 
 $$
-\loglik\sb{\vb,\,h_{01},\dots,h_{0K}}
-= \sum_{i = 1}^{K} \log\red{\hazfactor(\vx_{(i)})}
-  + \sum_{i = 1}^{K}
-    \cb{\log \blue{h_{0i}} - \blue{h_{0i}}\,\red{S_i}} .
-$$
+\llikf{\vb, \haz_{01}, \dots, \haz_{0K}}
+= \sumto{i}{K} \cb{\logf{\red{\hazfactorf{\vx_{(i)}}}} + \logf{\teal{\haz_{0i}}} - \teal{\haz_{0i}}\,\red{S_i}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+$$ {#eq-ph-breslow-loglik}
 
-So each $\blue{h_{0i}}$ can be maximized separately.
-Differentiate the $i$-th summand with respect to $\blue{h_{0i}}$
-and set the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) to zero:
+Each jump appears in only one term,
+so maximize the terms separately.
+The [derivative](@mds:def-derivative) with respect to $\haz_{0i}$ is:
+
+$$
+\deriv{\haz_{0i}} \llikf{\vb, \haz_{01}, \dots, \haz_{0K}} = \frac{1}{\teal{\haz_{0i}}} - \red{S_i}
+$$ {#eq-ph-breslow-loglik-deriv}
+
+Set the derivative to 0:
 
 $$
 \ba
-\frac{1}{\blue{h_{0i}}} - \red{S_i} &= 0
-&& \text{(stationarity condition)}
+\frac{1}{\teal{\ehaz_{0i}}} - \red{S_i}
+&= 0
+&& \text{(derivative at the maximum)}
 \\
-\Longrightarrow\quad \blue{\hat h_{0i}} &= \frac{1}{\red{S_i}} .
-&& \text{(solve for } \blue{\hat h_{0i}} \text{)}
+\frac{1}{\teal{\ehaz_{0i}}}
+&= \red{S_i}
+&& \text{(add } S_i \text{ to both sides)}
+\\
+\teal{\ehaz_{0i}}
+&= \frac{1}{\red{S_i}}
+&& \text{(take reciprocals)}
 \ea
-$$
+$$ {#eq-ph-breslow-mle-solve}
 
-The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $-1/\blue{h_{0i}}^2 < 0$ confirms this critical point is a maximum,
-giving @eq-ph-breslow-mle.
-:::
-
-:::{#exm-ph-breslow-mle}
-#### Maximum likelihood point masses for two event times
-
-Continue the two-event scenario of @exm-ph-breslow-profile-lik,
-with $\red{S_1} = 10$ at $t_1 = 2$ and $\red{S_2} = 6$ at $t_2 = 4$.
-By @eq-ph-breslow-mle,
+The [second derivative](@mds:def-second-derivative) is negative:
 
 $$
-\blue{\hat h_{01}} = \frac{1}{\red{10}} = 0.1 ,
-\qquad
-\blue{\hat h_{02}} = \frac{1}{\red{6}} \approx 0.167 .
-$$
+\deriv{\haz_{0i}} \paren{\frac{1}{\teal{\haz_{0i}}} - \red{S_i}} = -\frac{1}{\teal{\haz_{0i}}^2}
+$$ {#eq-ph-breslow-second-deriv}
 
-Summing gives the Breslow estimator at $t = 4$:
-$\blue{\hat\cuhaz_0(4)} = \blue{\hat h_{01}} + \blue{\hat h_{02}} = 0.1 + 0.167 = 0.267$
-(@def-breslow-baseline-cuhaz-est).
+So the solution is a [maximum](@mds:def-maximum).
+
 :::

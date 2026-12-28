@@ -1,54 +1,58 @@
 :::{#lem-ph-breslow-point-mass}
-#### Point-mass optimality of the profile baseline hazard
+#### A jump between the event times lowers the likelihood or leaves it the same
 
-Take the coefficient vector $\vb$ as given and maximize the [censored-data likelihood](#lem-censored-lik) @eq-ph-breslow-full-lik over the [baseline hazard](#def-base-hazard) $\haz_0(\cdot)$.
-The maximizing $\haz_0(\cdot)$ places mass only at the $K$ distinct event times $t_1 < \cdots < t_K$,
-as a discrete hazard measure with point masses $\blue{h_{0i}} \eqdef \blue{\haz_0(t_i)}$:
+Let $\cuhaz_0$ be a [baseline cumulative hazard](#def-base-cuhaz) that starts at 0, never decreases, and can jump.
+Let $\Delta\cuhaz_0(t)$ be the size of its jump at time $t$.
+In @eq-ph-breslow-full-lik, replace the [baseline hazard](#def-base-hazard) by the jump:
 
 $$
-\blue{\haz_0(t)} = \begin{cases}
-\blue{h_{0i}}, & t = t_i \text{ for some } i \in \set{1, \dots, K},\\
-0,      & \text{otherwise}.
-\end{cases}
+\Likf{\vb, \cuhaz_0}
+= \prodto{j}{\nobs}
+\sb{\teal{\Delta\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}^{D_j}
+\expf{-\teal{\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}
+$$ {#eq-ph-breslow-jump-lik}
+
+Let $t_1, \dots, t_K$ be the distinct [event](@pds:def-event) times.
+Keep only the jumps at these times, $\haz_{0i} = \Delta\cuhaz_0(t_i)$:
+
+$$
+\teal{\tilde{\cuhaz}_0(t)} \eqdef \sumover{\set{i:\ t_i \le t}} \teal{\haz_{0i}}
 $$ {#eq-ph-breslow-point-mass}
+
+Then the [likelihood](@sds:def-lik) of the step function $\tilde{\cuhaz}_0$ is at least as large as that of $\cuhaz_0$: <!-- check-prose-symbols: allow: the display equation shows it -->
+
+$$
+\Likf{\vb, \tilde{\cuhaz}_0} \ge \Likf{\vb, \cuhaz_0}
+$$ {#eq-ph-breslow-jump-ineq}
+
 :::
 
 {{< slidebreak >}}
 
-::: proof
-Subjects with $\delta_j = 0$ contribute only the survival term $\expf{-\blue{\cuhaz_0(\tilde{T}_j)}\,\red{\hazfactor(\vx_j)}}$
-to @eq-ph-breslow-full-lik, since $\blue{\haz_0(\tilde{T}_j)}^{\delta_j} = \blue{\haz_0(\tilde{T}_j)}^0 = 1$ regardless of $\haz_0$.
-Adding mass to $\haz_0$ at any non-event time $t$ increases $\blue{\cuhaz_0(\tilde{T}_j)}$
-for every subject with $\tilde{T}_j \ge t$, penalizing their survival terms in @eq-ph-breslow-full-lik
-without any compensating gain in a hazard-density factor ---
-so no mass should be placed away from the $K$ event times.
+::: {.proof}
 
-For an event subject $j$ with $\delta_j = 1$ whose failure occurs at $t_i$,
-consider any allocation of a fixed total mass $\blue{h_{0i}}$ to a neighborhood of $t_i$.
-The cumulative hazard $\blue{\cuhaz_0(\tilde{T}_j)}$ depends only on that total mass,
-not on how it is distributed within the neighborhood,
-so the survival penalty $\expf{-\blue{\cuhaz_0(\tilde T_j)}\red{\hazfactor(\vx_j)}}$ is unchanged by the allocation.
-But the hazard-density factor $\blue{\haz_0(t_i)}^{\delta_j}$ in @eq-ph-breslow-full-lik
-is maximized when all of that mass is concentrated as a single point at $t_i$
-(so $\blue{\haz_0(t_i)} = \blue{h_{0i}}$):
-spreading the same total mass across a wider neighborhood would leave less of it exactly at $t_i$,
-lowering $\blue{\haz_0(t_i)}$ to less than $\blue{h_{0i}}$, while leaving the survival penalty fixed.
-Since concentrating the mass strictly increases the hazard-density factor
-without changing the survival penalty, @eq-ph-breslow-full-lik is maximized by @eq-ph-breslow-point-mass.
-:::
+Compare the two factors of each subject $j$ in @eq-ph-breslow-jump-lik.
 
-:::{#exm-ph-breslow-point-mass}
-#### Concentrating versus spreading a point mass
+- **The jump factor is the same.**
+  If $D_j = 1$, then $\Outvar_j$ is one of the [event](@pds:def-event) times,
+  and $\tilde{\cuhaz}_0$ keeps the jump of $\cuhaz_0$ there.
+  If $D_j = 0$, both jump factors are 1.
+- **The [survival](#def-surv-fn) factor is at least as large.**
+  A [function](@mcs:def-function) that starts at 0 and never decreases
+  is at least the [sum](@mds:def-summation) of its jumps so far:
 
-Suppose a total mass of $0.1$ is available to place near an event time $t_1$.
-Concentrating it exactly at $t_1$ gives $\blue{\haz_0(t_1)} = \blue{h_{01}} = 0.1$,
-contributing a hazard-density factor of $0.1$ to @eq-ph-breslow-full-lik
-for the subject failing at $t_1$.
-Splitting the same total mass into two halves ---
-$0.05$ exactly at $t_1$ and $0.05$ at a nearby non-event point ---
-leaves only $\blue{\haz_0(t_1)} = 0.05$ at $t_1$ itself, *half* the hazard-density factor,
-while the cumulative hazard $\blue{\cuhaz_0(\tilde T_j)}$ (and hence every survival term)
-is unchanged, since both allocations place the same total mass $0.1$ at or prior to any $\tilde T_j \ge t_1$.
-Splitting the mass therefore strictly decreases the likelihood,
-confirming that concentrating all of it at $t_1$ is optimal.
+$$
+\teal{\tilde{\cuhaz}_0(\Outvar_j)} \le \teal{\cuhaz_0(\Outvar_j)}
+$$ {#eq-ph-breslow-step-below}
+
+The [risk score](#def-risk-score) is positive,
+so @eq-ph-breslow-step-below gives:
+
+$$
+\expf{-\teal{\tilde{\cuhaz}_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}
+\ge \expf{-\teal{\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}
+$$ {#eq-ph-breslow-survival-ineq}
+
+Multiply over the subjects to get @eq-ph-breslow-jump-ineq.
+
 :::

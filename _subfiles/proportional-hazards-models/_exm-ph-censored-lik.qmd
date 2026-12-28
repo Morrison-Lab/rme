@@ -1,0 +1,30 @@
+:::{#exm-ph-censored-lik}
+#### Likelihood of one failure and one censored subject
+
+<!-- no-figure: the example multiplies four numbers -->
+
+Suppose that the [baseline hazard](#def-base-hazard) is constant, $\haz_0(t) = 0.1$ per year,
+so the [baseline cumulative hazard](#def-base-cuhaz) is $\cuhaz_0(t) = 0.1\,t$.
+Two subjects are followed:
+
+- Subject 1 has [hazard ratio versus baseline](#def-hr-vs-baseline) 1 and is [censored](#def-right-censor) at year 5.
+- Subject 2 has hazard ratio versus baseline 2 and fails at year 4.
+
+@lem-ph-censored-lik gives:
+
+$$
+\ba
+\Likf{\vb, \haz_0}
+&= \expf{-\teal{0.5} \cd \red{1}} \cd \paren{\teal{0.1} \cd \red{2}} \expf{-\teal{0.4} \cd \red{2}}
+&& \text{(substitute the values)}
+\\
+&= 0.2\, \expf{-1.3}
+&& \text{(collect the factors)}
+\\
+&\approx `r sprintf("%.4f", 0.2 * exp(-1.3))`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-ph-censored-lik}
+
+Only the subject who fails contributes a [hazard](#def-hazard), $0.1 \cd 2$.
+:::

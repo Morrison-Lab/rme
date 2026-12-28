@@ -313,36 +313,28 @@ the [baseline cumulative hazard](#def-base-cuhaz) is [estimated](@sds:def-estima
 
 ::: notes
 Several other [estimators](@sds:def-estimator) have also been proposed.
-To derive the [Breslow estimator](#def-breslow-baseline-cuhaz-est) as a [profile likelihood](@sds:def-profile-loglik) maximizer,
-substitute the [proportional-hazards](#def-ph-model)
-decomposition into the full censored-data likelihood
-(@lem-censored-lik):
+The rest of this section derives the [Breslow estimator](#def-breslow-baseline-cuhaz-est) by [maximum likelihood](@sds:def-mle).
 :::
 
-$$
-\Lik\sb{\vb,\,\haz_0(\cdot)}
-= \prod_{j = 1}^{n}
-    \sb{\blue{\haz_0(\tilde{T}_j)}\,\red{\hazfactor(\vx_j)}}^{\delta_j}\,
-    \expf{-\blue{\cuhaz_0(\tilde{T}_j)}\,\red{\hazfactor(\vx_j)}},
-$$ {#eq-ph-breslow-full-lik}
+{{< include _subfiles/proportional-hazards-models/_lem-ph-censored-lik.qmd >}}
 
-::: notes
-where $\delta_j$ is the event [indicator](@sds:def-indicator-variable) and $\tilde{T}_j$ the observed time for subject $j$
---- the same quantities denoted $D_j$ and $Y_j$ in the censored-data likelihood lemma,
-so $\tilde{T}_j = Y_j = \min(T_j, C_j)$ and $\delta_j = D_j$ ---
-using $\haz(t \given \vx) = \blue{\haz_0(t)}\,\red{\hazfactor(\vx)}$ (by the [hazard decomposition](#thm-ph-haz-decomp))
-and $\surv(t \given \vx) = \expf{-\blue{\cuhaz_0(t)}\,\red{\hazfactor(\vx)}}$
-(by the [cumulative hazard factorization](#thm-ph-cuhaz), using $\surv(t) = \expf{-\cuhaz(t)}$ from the
-[survival/cumulative hazard relationship](#cor-surv-int-haz)).
-Take the coefficient vector $\vb$ as given and maximize over the [baseline hazard](#def-base-hazard) $\haz_0(\cdot)$.
-We build up to the Breslow estimator's profile-likelihood justification through a chain of lemmas:
-the [point-mass form](#lem-ph-breslow-point-mass) of the maximizing hazard, the [resulting profile likelihood](#lem-ph-breslow-profile-lik),
-the [maximizer of each point mass](#lem-ph-breslow-mle), and the [assembly that recovers the partial likelihood](#lem-ph-breslow-closes-loop).
-:::
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-censored-lik.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-breslow-point-mass.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-breslow-jump-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-breslow-point-mass.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-breslow-profile-lik.qmd >}}
 
@@ -350,16 +342,41 @@ the [maximizer of each point mass](#lem-ph-breslow-mle), and the [assembly that 
 
 {{< include _subfiles/proportional-hazards-models/_exm-ph-breslow-profile-lik.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-ph-breslow-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-breslow-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-breslow-maximizes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_proof-breslow-baseline-cuhaz-est.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-breslow-maximizes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-breslow-maximizes-ties.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-breslow-closes-loop.qmd >}}
 
-::: notes
-With the lemmas in hand, the proof assembles them into the Breslow estimator
-and shows the profile likelihood recovers the partial likelihood:
-:::
+{{< slidebreak >}}
 
-{{< include _subfiles/proportional-hazards-models/_proof-breslow-baseline-cuhaz-est.qmd >}}
+{{< include _subfiles/proportional-hazards-models/_rem-ph-partial-lik-is-profile.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-breslow-closes-loop.qmd >}}
 
 # Maximizing the partial likelihood
 
