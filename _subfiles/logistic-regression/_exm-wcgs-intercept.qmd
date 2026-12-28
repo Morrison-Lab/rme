@@ -36,7 +36,8 @@ and the [predicted](#def-predicted-value) [log-odds](#def-logodds) and [odds](#d
 :::
 
 The [coefficient](#def-linear-predictor) and the [predictions](#def-predicted-value) give the same numbers.
-The [odds](#def-odds) are tiny because age 0 is far outside the ages in the [data](@sds:def-data-set).
+The [odds](#def-odds) are tiny.
+Age 0 is far outside the ages in the WCGS [data](@sds:def-data-set).
 This [intercept term](#def-linear-predictor) is an extrapolation.
 
 :::
