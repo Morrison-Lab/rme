@@ -1,0 +1,49 @@
+:::{#exm-base-cuhaz-us-sex}
+
+#### Baseline cumulative hazard for US females
+
+@exm-cond-hazard-us-sex uses females as the [reference level](@sds:def-reference-level).
+@fig-base-cuhaz-us-sex plots their [cumulative hazard function](#def-cuhaz),
+which is the [baseline cumulative hazard](#def-base-cuhaz),
+if the 2004 [rates](@mds:def-rate) applied at every age.
+
+:::: {#fig-base-cuhaz-us-sex}
+
+```{r}
+#| label: base-cuhaz-us-sex
+#| code-fold: true
+#| fig-alt: >
+#|   A rising curve of the cumulative hazard of death against age.
+#|   It stays below 0.1 until about age 60,
+#|   then climbs more and more steeply,
+#|   and passes 1 between ages 85 and 90.
+# rate_table comes from the figure code in @exm-cond-hazard-us-sex
+female_rates <- rate_table[, "female", "2004"]
+female_cuhaz <-
+  tibble(yearly = female_rates * 365.25) |>
+  mutate(
+    age = row_number(),
+    cumulative = cumsum(yearly)
+  )
+cuhaz_at_80 <- female_cuhaz |>
+  filter(age == 80) |>
+  pull(cumulative)
+
+female_cuhaz |>
+  filter(age <= 100) |>
+  ggplot() +
+  aes(x = age, y = cumulative) +
+  geom_line() +
+  labs(x = "Age (years)", y = "Cumulative hazard of death")
+```
+
+[Baseline cumulative hazard](#def-base-cuhaz) of death for US females,
+at 2004 [rates](@mds:def-rate).
+
+::::
+
+Each yearly rate is constant for one year,
+so the baseline cumulative hazard at age 80 is the [sum](@mds:def-summation) of the first 80 yearly rates:
+$\cuhaz_0(80) = `r round(cuhaz_at_80, 2)`$.
+
+:::
