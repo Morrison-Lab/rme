@@ -2,7 +2,7 @@
 #### Standard extreme value distribution
 
 The **standard extreme value distribution**
-is the [distribution](@pds:def-distribution) of a [continuous random variable](@pds:def-crv) $W$
+is the [distribution](@pds:def-distribution) of a [continuous random variable](@pds:def-continuous-rv) $W$
 that exceeds each [real number](@mcs:def-real-number) $w$ with this [probability](@pds:def-probability)
 [@klein2003survival, p. 396; @wikipedia_gumbel]:
 
