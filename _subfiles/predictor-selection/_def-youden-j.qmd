@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#def-youden-j}
+#### Youden's J statistic
+
+<!-- wiktionary-link: no-entry: Youden's J statistic -->
+**Youden's $J$ statistic**, also called **Youden's index**, is
+the [sensitivity](@sds:def-sensitivity) plus the [specificity](@sds:def-specificity), minus 1 [@wikipedia_youden_j]:
+
+$$
+J \eqdef \sens + \spec - 1
+$$ {#eq-youden-j}
+
+:::

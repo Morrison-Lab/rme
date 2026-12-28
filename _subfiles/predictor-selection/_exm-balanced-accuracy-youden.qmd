@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-balanced-accuracy-youden}
+#### Two age cutoffs for predicting coronary heart disease
+
+<!-- no-figure: a table compares two classification rules -->
+@tbl-balanced-accuracy-youden compares two versions of the rule in @exm-youden-j.
+They [predict](@pds:def-prediction) coronary heart disease (CHD) for men who are at least 45, or at least 50, years old.
+
+::: {#tbl-balanced-accuracy-youden}
+
+```{r}
+#| label: balanced-accuracy-youden
+#| code-fold: true
+chd_rules <- tibble::tibble(cutoff = c(45, 50)) |>
+  tidyr::crossing(rmb::wcgs) |>
+  dplyr::summarize(
+    .by = cutoff,
+    sens = mean(age[chd69 == 1] >= cutoff[chd69 == 1]),
+    spec = mean(age[chd69 == 0] < cutoff[chd69 == 0])
+  ) |>
+  dplyr::mutate(
+    youden = sens + spec - 1,
+    balanced_accuracy = (sens + spec) / 2,
+    rescaled = (youden + 1) / 2
+  )
+rule_columns <- c(
+  "Age cutoff", "Sensitivity", "Specificity",
+  "$J$", "Balanced accuracy", "$(J + 1)/2$"
+)
+knitr::kable(chd_rules, digits = 3, col.names = rule_columns)
+```
+
+[Youden's $J$](#def-youden-j) and [balanced accuracy](@lds:def-balanced-accuracy) of two rules that [predict](@pds:def-prediction) coronary heart disease from age, [estimated](@sds:def-estimate) from the WCGS [data](@sds:def-data-set)
+
+:::
+
+The last two columns agree, <!-- check-term-links: allow: columns of this table, not of a matrix -->
+as @thm-balanced-accuracy-youden says.
+:::

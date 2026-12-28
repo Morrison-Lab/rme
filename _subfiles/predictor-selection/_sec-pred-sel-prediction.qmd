@@ -55,17 +55,46 @@ For **[binary outcomes](@sds:def-binary)**,
 common measures include
 **balanced accuracy** and the **C-statistic**.
 
-**Balanced accuracy**:
-$$\text{BA} = \frac{\text{Sensitivity} + \text{Specificity}}{2}$$
-where
-$$\text{Sensitivity} = \Pr(\hat Y = 1 \mid Y = 1), \quad
-\text{Specificity} = \Pr(\hat Y = 0 \mid Y = 0).$$
-If $J$ is **Youden's $J$ statistic**,
-$$J = \text{Sensitivity} + \text{Specificity} - 1,$$
-then
-$$\text{BA} = \frac{J + 1}{2}.$$
-So BA is a linear transformation of $J$,
-and BA and $J$ are equivalent for comparing models.
+[Balanced accuracy](@lds:def-balanced-accuracy) is the [average](@sds:def-sample-mean) of [sensitivity](@sds:def-sensitivity) and [specificity](@sds:def-specificity):
+
+$$
+\text{BA} = \frac{\sens + \spec}{2}
+$$ {#eq-pred-sel-balanced-accuracy}
+
+For a model that [predicts](@pds:def-prediction) a binary outcome $\Outvar$ by $\est{\Outvar}$,
+the sensitivity and specificity are:
+
+$$
+\ba
+\sens &= \Prf{\est{\Outvar} = 1 \given \Outvar = 1}
+\\
+\spec &= \Prf{\est{\Outvar} = 0 \given \Outvar = 0}
+\ea
+$$ {#eq-pred-sel-sens-spec}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-youden-j.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-youden-j.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-balanced-accuracy-youden.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-balanced-accuracy-youden.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_cor-balanced-accuracy-ranking.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-balanced-accuracy-ranking.qmd >}}
 
 **C-statistic** (area under the ROC curve, AUC):
 $$

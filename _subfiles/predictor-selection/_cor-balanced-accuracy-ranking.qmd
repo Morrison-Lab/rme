@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#cor-balanced-accuracy-ranking}
+#### The model with the larger Youden's J has the larger balanced accuracy
+
+One model has a larger [Youden's $J$](#def-youden-j) than another
+exactly when it has a larger [balanced accuracy](@lds:def-balanced-accuracy):
+
+$$
+\paren{J_1 > J_2} \iff \paren{\text{BA}_1 > \text{BA}_2}
+$$ {#eq-balanced-accuracy-ranking}
+
+:::
+
+::: {.proof}
+@thm-balanced-accuracy-youden gives the [difference](@mds:def-signed-difference) between the two values of [balanced accuracy](@lds:def-balanced-accuracy):
+
+$$
+\ba
+\text{BA}_1 - \text{BA}_2
+&= \frac{J_1 + 1}{2} - \frac{J_2 + 1}{2}
+&& \text{(BA is a rescaled $J$)}
+\\
+&= \frac{\paren{J_1 + 1} - \paren{J_2 + 1}}{2}
+&& \text{(combine the fractions)}
+\\
+&= \frac{J_1 - J_2}{2}
+&& \text{(the 1s cancel)}
+\ea
+$$ {#eq-prf-balanced-accuracy-ranking}
+
+So $\text{BA}_1 - \text{BA}_2$ is positive exactly when $J_1 - J_2$ is positive.
+:::
