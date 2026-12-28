@@ -1,0 +1,11 @@
+:::{#thm-exp-cuhaz}
+#### The cumulative hazard of the exponential distribution is its rate times the time
+
+Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$.
+For $t \ge 0$, its [cumulative hazard](#def-cuhaz) is:
+
+$$
+\cuhaz(t) = \rate t
+$$ {#eq-thm-exp-cuhaz}
+
+:::

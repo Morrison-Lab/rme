@@ -1,0 +1,11 @@
+:::{#thm-exp-mean}
+#### The mean of the exponential distribution is the reciprocal of its rate
+
+Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$.
+Then its [mean](@pds:def-expectation) $\E{T}$ is:
+
+$$
+\E{T} = \frac{1}{\rate}
+$$ {#eq-exp-mean}
+
+:::

@@ -34,29 +34,29 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 It assumes a constant [hazard rate](intro-to-survival-analysis.qmd#def-hazard) $\lambda > 0$ over time.
 This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time (the memoryless property).
 
-$$
-\ba
-\pdf(t) &\eqdef \lambda \ef{-\lambda t} && \text{(probability density function definition for $t \ge 0$)} \\
-\logf{\pdf(t)} &= \logf{\lambda} - \lambda t && \text{(taking natural logarithm of density)} \\
-\cdf(t) &\eqdef \int_{0}^{t} \pdf(u) du && \text{(cumulative distribution function definition)} \\
-&= \int_{0}^{t} \lambda \ef{-\lambda u} du && \text{(substituting probability density function)} \\
-&= \sb{ -\ef{-\lambda u} }_{0}^{t} && \text{(evaluating antiderivative)} \\
-&= 1 - \ef{-\lambda t} && \text{(evaluating limits of integration)} \\
-\surv(t) &\eqdef 1 - \cdf(t) && \text{(survival function definition)} \\
-&= 1 - \paren{1 - \ef{-\lambda t}} && \text{(substituting cumulative distribution function)} \\
-&= \ef{-\lambda t} && \text{(simplifying terms)} \\
-\cuhaz(t) &\eqdef -\logf{\surv(t)} && \text{(cumulative hazard function definition)} \\
-&= -\logf{\ef{-\lambda t}} && \text{(substituting survival function)} \\
-&= \lambda t && \text{(simplifying logarithm of exponential)} \\
-\haz(t) &\eqdef \deriv{t} \cuhaz(t) && \text{(hazard function definition as derivative of cumulative hazard)} \\
-&= \deriv{t} (\lambda t) && \text{(substituting cumulative hazard)} \\
-&= \lambda && \text{(differentiating linear term)} \\
-\E{T} &\eqdef \int_{0}^{\infty} \surv(t) dt && \text{(expectation formula for non-negative continuous random variable)} \\
-&= \int_{0}^{\infty} \ef{-\lambda t} dt && \text{(substituting survival function)} \\
-&= \sb{ -\frac{1}{\lambda} \ef{-\lambda t} }_{0}^{\infty} && \text{(evaluating antiderivative)} \\
-&= \lambda^{-1} && \text{(evaluating limits of integration)}
-\ea
-$$
+@tbl-exp-functions summarizes the exponential distribution.
+
+{{< include _subfiles/parametric-survival-models/_tbl-exp-functions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-exp-cuhaz.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-cuhaz-rate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-exp-mean.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-mean-rate.qmd >}}
 
 {{< slidebreak >}}
 
