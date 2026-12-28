@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 14:44:07 (UTC)
+Last modified: 2026-12-28: 16:05:24 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2891,52 +2891,90 @@ $$\begin{aligned}
 >
 > **Exercise 20 (Score equations for simple linear regression)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
 >
-> Using the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from [Exercise 17](#exr-prac-linreg-lik), derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for $\beta_0$ and $\beta_1$. Specifically, compute $\frac{\partial \ell}{\partial \beta_0} = 0$ and $\frac{\partial \ell}{\partial \beta_1} = 0$, and show they are equivalent to the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
+> Consider the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from [Exercise 17](#exr-prac-linreg-lik).
+>
+> Show that the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\frac{\partial \ell}{\partial \beta_0} = 0$ and $\frac{\partial \ell}{\partial \beta_1} = 0$ are equivalent to the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
 > $$\begin{aligned}
-> \sum_{i=1}^n y_i &= n\hat\beta_0 + \hat\beta_1 \sum_{i=1}^n x_i
+> \sum_{i=1}^ny_i &= n\hat{\beta}_0 + \hat{\beta}_1 \sum_{i=1}^nx_i
 > \\
-> \sum_{i=1}^n x_i y_i &= \hat\beta_0 \sum_{i=1}^n x_i + \hat\beta_1 \sum_{i=1}^n x_i^2
-> \end{aligned}$$
+> \sum_{i=1}^nx_i y_i &= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
+> \end{aligned}
+> \tag{61}$$
 
 > **NOTE:**
 >
-> *Solution*. From [Exercise 17](#exr-prac-linreg-lik):
+> *Solution*. [Exercise 17](#exr-prac-linreg-lik) gives the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
 >
 > $$\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
->        - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2$$
+>        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+> \tag{62}$$
 >
 > **Score with respect to** $\beta_0$:
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \beta_0}\ell
-> &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2
+> \frac{\partial \ell}{\partial \beta_0}
+> &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+> && \text{(first term is free of } \beta_0 \text{)}
 > \\
-> &= -\frac{1}{2\sigma^2}\sum_{i=1}^n 2(y_i - \beta_0 - \beta_1 x_i)(-1)
+> &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-1)
+> && \text{(chain rule)}
 > \\
-> &= \frac{1}{\sigma^2}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)
-> \end{aligned}$$
+> &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(cancel the 2 and the signs)}
+> \end{aligned}
+> \tag{63}$$
 >
-> Setting equal to zero:
+> Setting this score to zero gives the first [normal equation](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
 > $$\begin{aligned}
-> 0 &= \sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)
+> 0 &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(score equation)}
 > \\
-> \sum_{i=1}^n y_i &= n\beta_0 + \beta_1\sum_{i=1}^n x_i
-> \end{aligned}$$
+> 0 &= \sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(multiply by } \sigma^2\text{)}
+> \\
+> 0 &= \sum_{i=1}^ny_i - n\beta_0 - \beta_1\sum_{i=1}^nx_i
+> && \text{(split the sum)}
+> \\
+> \sum_{i=1}^ny_i &= n\beta_0 + \beta_1\sum_{i=1}^nx_i
+> && \text{(rearrange)}
+> \end{aligned}
+> \tag{64}$$
 >
 > **Score with respect to** $\beta_1$:
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \beta_1}\ell
-> &= \frac{1}{\sigma^2}\sum_{i=1}^n x_i(y_i - \beta_0 - \beta_1 x_i)
-> \end{aligned}$$
+> \frac{\partial \ell}{\partial \beta_1}
+> &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_1}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+> && \text{(first term is free of } \beta_1 \text{)}
+> \\
+> &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-x_i)
+> && \text{(chain rule)}
+> \\
+> &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(cancel the 2 and the signs)}
+> \end{aligned}
+> \tag{65}$$
 >
-> Setting equal to zero:
+> Setting this score to zero gives the second normal equation:
 >
-> $$\sum_{i=1}^n x_i y_i = \beta_0\sum_{i=1}^n x_i + \beta_1\sum_{i=1}^n x_i^2$$
+> $$\begin{aligned}
+> 0 &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(score equation)}
+> \\
+> 0 &= \sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(multiply by } \sigma^2\text{)}
+> \\
+> 0 &= \sum_{i=1}^nx_i y_i - \beta_0\sum_{i=1}^nx_i - \beta_1\sum_{i=1}^nx_i^2
+> && \text{(distribute and split the sum)}
+> \\
+> \sum_{i=1}^nx_i y_i &= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
+> && \text{(rearrange)}
+> \end{aligned}
+> \tag{66}$$
 >
-> These score equations are the **normal equations**, whose solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols)/MLE [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat\beta_0$ and $\hat\beta_1$.
+> Each step can be reversed, so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) and the normal equations have the same solution. That solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) and [maximum likelihood estimators](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}_0$ and $\hat{\beta}_1$.
 
 ------------------------------------------------------------------------
 
@@ -2958,7 +2996,7 @@ $$\begin{aligned}
 > $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 > \quad \Rightarrow \quad
 > \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-> \tag{61}$$
+> \tag{67}$$
 >
 > Substituting into the second normal equation:
 >
@@ -2973,14 +3011,14 @@ $$\begin{aligned}
 > \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 > &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 > \end{aligned}
-> \tag{62}$$
+> \tag{68}$$
 >
 > Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
 >
 > $$\hat{\beta}_{1}
 > = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
 >        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-> \tag{63}$$
+> \tag{69}$$
 
 ------------------------------------------------------------------------
 
@@ -2991,7 +3029,7 @@ $$\begin{aligned}
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{64}$$
+> \tag{70}$$
 >
 > where:
 >
@@ -3046,7 +3084,7 @@ $$\begin{aligned}
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{65}$$
+> \tag{71}$$
 
 > **NOTE:**
 >

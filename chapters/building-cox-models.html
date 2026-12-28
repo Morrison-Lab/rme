@@ -291,45 +291,15 @@ window.movedAnchors = {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-proof.callout {
   border-left-color: #37474F;
@@ -341,45 +311,15 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -391,15 +331,35 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
@@ -410,6 +370,46 @@ div.callout-exm.callout-style-default .callout-header {
 div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1318,7 +1318,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-28: 14:44:07 (UTC)</p>
+      <p class="date">Last modified: 2026-12-28: 16:05:24 (UTC)</p>
     </div>
   </div>
   
@@ -6129,9 +6129,8 @@ Note
 <p><span class="theorem-title"><strong>Definition 11 (Cumulative Incidence Function)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-graph: the graph for the MrOS study comes later in this section -->
 <!-- wiktionary-link: no-entry: cumulative incidence function -->
-<p>Let <span class="math inline">\(T\)</span> be the time of a participant’s first event of any type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> The <strong>cumulative incidence function</strong> (CIF) for event type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> denoted <span class="math inline">\(F_k(t)\)</span>, is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that the first event happens by time <span class="math inline">\(t\)</span> <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> <!-- check-prose-symbols: allow: the equation in this definition writes the probability --> and has type <span class="math inline">\(k\)</span> <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, p. 52]</a></span>:</p>
-<!-- check-literal-math-letters: allow: a cumulative incidence function has no macro, and it is not a cumulative distribution function -->
-<p><span id="eq-cumulative-incidence"><span class="math display">\[F_k(t) \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}} \tag{46}\]</span></span></p>
+<p>Let <span class="math inline">\(T\)</span> be the time of a participant’s first event of any type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> The <strong>cumulative incidence function</strong> (CIF) for event type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> denoted <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>, is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that the first event happens by time <span class="math inline">\(t\)</span> <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> <!-- check-prose-symbols: allow: the equation in this definition writes the probability --> and has type <span class="math inline">\(k\)</span> <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, p. 52]</a></span>:</p>
+<p><span id="eq-cumulative-incidence"><span class="math display">\[{{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}} \tag{46}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6152,9 +6151,9 @@ Note
 </ul></section></section><section id="estimation-of-cumulative-incidence" class="level2" data-number="2.4"><h2 data-number="2.4" class="anchored" data-anchor-id="estimation-of-cumulative-incidence">
 <span class="header-section-number">2.4</span> Estimation of Cumulative Incidence</h2>
 <p>The cumulative incidence at time <span class="math inline">\(t\)</span> is calculated as:</p>
-<p><span id="eqn-4653956c" class="equation-anchor-auto"><span class="math display">\[
-\hat{F}_k(t) = \sum_{t_i \le t} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} \times \frac{d_{ki}}{n_i}
-\]</span></span></p>
+<p><span id="eq-cumulative-incidence-est"><span class="math display">\[
+{{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}} = \sum_{t_i \le t} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} \cdot\frac{d_{ki}}{n_i}
+\tag{47}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -6163,7 +6162,7 @@ Note
 <span class="math inline">\(d_{ki}\)</span> is the number of type-<span class="math inline">\(k\)</span> events at time <span class="math inline">\(t_i\)</span>
 </li>
 <li>
-<span class="math inline">\(n_i\)</span> is the <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">number at risk</a> at time <span class="math inline">\(t_i\)</span>
+<span class="math inline">\(n_i\)</span> is the <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">number at risk at time</a> <span class="math inline">\(t_i\)</span>
 </li>
 <li>
 <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}}\)</span> is the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimate</a> of event-free survival just before time <span class="math inline">\(t_i\)</span>
@@ -6325,10 +6324,10 @@ Figure&nbsp;35: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <div id="def-subdist-hazard" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Subdistribution hazard)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-graph: the definition covers every event type, and no one formula fits them all -->
-<p>Let <span class="math inline">\(T\)</span> be the time of a participant’s first event of any type. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Let <span class="math inline">\(T_k^*\)</span> equal <span class="math inline">\(T\)</span> if that event has type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and <span class="math inline">\(\infty\)</span> if it has any other type. The <strong>subdistribution hazard</strong> for event type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> denoted <span class="math inline">\({\mathbb{h}}_k^*(t)\)</span>, is the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of <span class="math inline">\(T_k^*\)</span> <span class="citation" data-cites="fine1999proportional wiktionary_subdistribution wiktionary_hazard"><a href="#ref-fine1999proportional" role="doc-biblioref">[14]</a>, <a href="#ref-wiktionary_subdistribution" role="doc-biblioref">[15]</a>, <a href="#ref-wiktionary_hazard" role="doc-biblioref">[16]</a></span>:</p>
+<p>Let <span class="math inline">\(T\)</span> be the time of a participant’s first event of any type. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Let <span class="math inline">\(T_k^*\)</span> equal <span class="math inline">\(T\)</span> if that event has type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and <span class="math inline">\(\infty\)</span> if it has any other type. The <strong>subdistribution hazard</strong> for event type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> denoted <span class="math inline">\({{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}}\)</span>, is the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of <span class="math inline">\(T_k^*\)</span> <span class="citation" data-cites="fine1999proportional wiktionary_subdistribution wiktionary_hazard"><a href="#ref-fine1999proportional" role="doc-biblioref">[14]</a>, <a href="#ref-wiktionary_subdistribution" role="doc-biblioref">[15]</a>, <a href="#ref-wiktionary_hazard" role="doc-biblioref">[16]</a></span>:</p>
 <p><span id="eq-subdist-hazard"><span class="math display">\[
-{\mathbb{h}}_k^*(t) \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T_k^* = t \mid T_k^* \ge t\right)\mathclose{}}}
-\tag{47}\]</span></span></p>
+{{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T_k^* = t \mid T_k^* \ge t\right)\mathclose{}}}
+\tag{48}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> includes the participants who haven’t had an event before time <span class="math inline">\(t\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and also those who have already had a <a href="#def-competing-risks">competing event</a>.</p>
 </div>
 </div>
@@ -6378,10 +6377,10 @@ Figure&nbsp;35: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <div id="callout-52" class="callout-52-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-subdist-cif" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (The subdistribution hazard determines the cumulative incidence)</strong></span> Let the first event time <span class="math inline">\(T\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> and positive. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then at every time <span class="math inline">\(t\)</span> when some people haven’t had an event of type <span class="math inline">\(k\)</span> (<span class="math inline">\(F_k(t) &lt; 1\)</span>), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> the <a href="#def-cumulative-incidence">cumulative incidence</a> of event type <span class="math inline">\(k\)</span> depends only on the <a href="#def-subdist-hazard">subdistribution hazard</a> for type <span class="math inline">\(k\)</span> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <span class="citation" data-cites="fine1999proportional"><a href="#ref-fine1999proportional" role="doc-biblioref">[14]</a></span>:</p>
+<p><span class="theorem-title"><strong>Theorem 7 (The subdistribution hazard determines the cumulative incidence)</strong></span> Let the first event time <span class="math inline">\(T\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> and positive. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then at every time <span class="math inline">\(t\)</span> when some people haven’t had an event of type <span class="math inline">\(k\)</span> (<span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} &lt; 1\)</span>), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> the <a href="#def-cumulative-incidence">cumulative incidence</a> of event type <span class="math inline">\(k\)</span> depends only on the <a href="#def-subdist-hazard">subdistribution hazard</a> for type <span class="math inline">\(k\)</span> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <span class="citation" data-cites="fine1999proportional"><a href="#ref-fine1999proportional" role="doc-biblioref">[14]</a></span>:</p>
 <p><span id="eq-subdist-cif"><span class="math display">\[
-F_k(t) = 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u) \, du\right\}\mathclose{}}
-\tag{48}\]</span></span></p>
+{{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} = 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}
+\tag{49}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6399,47 +6398,47 @@ F_k(t) = 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u) 
 <div id="callout-53" class="callout-53-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The time <span class="math inline">\(T_k^*\)</span> in <a href="#def-subdist-hazard" class="quarto-xref">Definition&nbsp;12</a> is at most <span class="math inline">\(t\)</span> exactly when an event of type <span class="math inline">\(k\)</span> comes first and happens by time <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> So the <a href="#def-cumulative-incidence">cumulative incidence</a> is <span class="math inline">\(F_k(t) = {\Pr\mathopen{}\left(T_k^* \le t\right)\mathclose{}}\)</span>. The <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(T_k^*\)</span> is therefore <span class="math inline">\(1 - F_k(t)\)</span>. Let <span class="math inline">\(f_k(t)\)</span> be the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(F_k(t)\)</span>. <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The time <span class="math inline">\(T_k^*\)</span> in <a href="#def-subdist-hazard" class="quarto-xref">Definition&nbsp;12</a> is at most <span class="math inline">\(t\)</span> exactly when an event of type <span class="math inline">\(k\)</span> comes first and happens by time <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> So the <a href="#def-cumulative-incidence">cumulative incidence</a> is <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} = {\Pr\mathopen{}\left(T_k^* \le t\right)\mathclose{}}\)</span>. The <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(T_k^*\)</span> is therefore <span class="math inline">\(1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>. Let <span class="math inline">\(\mathbb{f}_k(t)\)</span> be the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>. <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>:</p>
 <p><span id="eq-subdist-log-deriv"><span class="math display">\[
 \begin{aligned}
-{\mathbb{h}}_k^*(u)
-&amp;= \frac{f_k(u)}{1 - F_k(u)}
+{{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}}
+&amp;= \frac{\mathbb{f}_k(u)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(u\right)\mathclose{}}}
 &amp;&amp; \text{(density over survival)}
 \\
-&amp;= -\frac{\partial}{\partial u} {\operatorname{log}\mathopen{}\left\{1 - F_k(u)\right\}\mathclose{}}
+&amp;= -\frac{d }{d u} {\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(u\right)\mathclose{}}\right\}\mathclose{}}
 &amp;&amp; \text{(chain rule)}
 \end{aligned}
-\tag{49}\]</span></span></p>
+\tag{50}\]</span></span></p>
 <p>Now <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integrate</a> from 0 to <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-subdist-integral"><span class="math display">\[
 \begin{aligned}
-\int_0^t {\mathbb{h}}_k^*(u) \, du
-&amp;= -\int_0^t \frac{\partial}{\partial u} {\operatorname{log}\mathopen{}\left\{1 - F_k(u)\right\}\mathclose{}} \, du
+\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du
+&amp;= -\int_0^t \frac{d }{d u} {\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(u\right)\mathclose{}}\right\}\mathclose{}} \, du
 &amp;&amp; \text{(substitute)}
 \\
-&amp;= -\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - F_k(t)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - F_k(0)\right\}\mathclose{}}\right]\mathclose{}
+&amp;= -\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(0\right)\mathclose{}}\right\}\mathclose{}}\right]\mathclose{}
 &amp;&amp; \text{(fundamental theorem)}
 \\
-&amp;= -\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - F_k(t)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}}\right]\mathclose{}
-&amp;&amp; (F_k(0) = 0)
+&amp;= -\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}}\right]\mathclose{}
+&amp;&amp; ({{\mathbb{F}_{k}}\mathopen{}\left(0\right)\mathclose{}} = 0)
 \\
-&amp;= -{\operatorname{log}\mathopen{}\left\{1 - F_k(t)\right\}\mathclose{}}
+&amp;= -{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
 &amp;&amp; ({\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0)
 \end{aligned}
-\tag{50}\]</span></span></p>
-<p>Finally, solve for <span class="math inline">\(F_k(t)\)</span>:</p>
+\tag{51}\]</span></span></p>
+<p>Finally, solve for <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-subdist-solve"><span class="math display">\[
 \begin{aligned}
-{\operatorname{log}\mathopen{}\left\{1 - F_k(t)\right\}\mathclose{}} &amp;= -\int_0^t {\mathbb{h}}_k^*(u) \, du
+{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} &amp;= -\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du
 &amp;&amp; \text{(multiply by } -1)
 \\
-1 - F_k(t) &amp;= {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u) \, du\right\}\mathclose{}}
+1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} &amp;= {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}
 &amp;&amp; \text{(exponentiate)}
 \\
-F_k(t) &amp;= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u) \, du\right\}\mathclose{}}
+{{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} &amp;= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6465,7 +6464,7 @@ F_k(t) &amp;= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^
 </details>
 </div>
 <p>At 5 years, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#def-cumulative-incidence">cumulative incidence</a> of fracture is 8%. By <a href="#thm-subdist-cif" class="quarto-xref">Theorem&nbsp;7</a>, the average <a href="#def-subdist-hazard">subdistribution hazard</a> over those 5 years is <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167\)</span> per year.</p>
-<p>Putting the <a href="#def-cause-specific-hazard">cause-specific hazard</a> in place of the subdistribution hazard in <a href="#eq-subdist-cif" class="quarto-xref">Equation&nbsp;48</a> would give the naive curve in <a href="#fig-mros-cif-vs-naive" class="quarto-xref">Figure&nbsp;35</a>, which is too high.</p>
+<p>Putting the <a href="#def-cause-specific-hazard">cause-specific hazard</a> in place of the subdistribution hazard in <a href="#eq-subdist-cif" class="quarto-xref">Equation&nbsp;49</a> would give the naive curve in <a href="#fig-mros-cif-vs-naive" class="quarto-xref">Figure&nbsp;35</a>, which is too high.</p>
 </div>
 </div>
 </div>
@@ -6485,8 +6484,8 @@ F_k(t) &amp;= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^
 <div id="thm-subdist-cause" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free)</strong></span> Let the first event time <span class="math inline">\(T\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> with <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span>. At every time <span class="math inline">\(t\)</span> when some people are still event-free (<span class="math inline">\(\mathbb{S}(t) &gt; 0\)</span>), the <a href="#def-subdist-hazard">subdistribution hazard</a> and the <a href="#def-cause-specific-hazard">cause-specific hazard</a> for event type <span class="math inline">\(k\)</span> are related by: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-subdist-cause"><span class="math display">\[
-{\mathbb{h}}_k^*(t) = {\mathbb{h}}_k(t) \cdot \frac{\mathbb{S}(t)}{1 - F_k(t)}
-\tag{52}\]</span></span></p>
+{{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}} = {\mathbb{h}}_k(t) \cdot\frac{\mathbb{S}(t)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}}
+\tag{53}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> is the share who are event-free, among everyone who hasn’t had an event of type <span class="math inline">\(k\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> It is at most 1.</p>
 </div>
 </div>
@@ -6505,40 +6504,40 @@ F_k(t) &amp;= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^
 <div id="callout-56" class="callout-56-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>First, express the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(f_k(t)\)</span> of events of type <span class="math inline">\(k\)</span> in terms of the <a href="#def-cause-specific-hazard">cause-specific hazard</a>: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
+<p><span class="proof-title"><em>Proof</em>. </span>First, express the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(\mathbb{f}_k(t)\)</span> of events of type <span class="math inline">\(k\)</span> in terms of the <a href="#def-cause-specific-hazard">cause-specific hazard</a>: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-cause-density"><span class="math display">\[
 \begin{aligned}
-f_k(t)
+\mathbb{f}_k(t)
 &amp;= \mathbb{p}(T = t, \text{ type } k)
 &amp;&amp; \text{(density of type } k)
 \\
 &amp;= \mathbb{p}(T = t, \text{ type } k, T \ge t)
 &amp;&amp; (T = t \text{ gives } T \ge t)
 \\
-&amp;= {{\mathbb{p}\mathopen{}\left(T = t, \text{ type } k \mid T \ge t\right)\mathclose{}}} \cdot {\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}
+&amp;= {{\mathbb{p}\mathopen{}\left(T = t, \text{ type } k \mid T \ge t\right)\mathclose{}}} \cdot{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}
 &amp;&amp; \text{(multiplication rule)}
 \\
-&amp;= {\mathbb{h}}_k(t) \cdot {\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}
+&amp;= {\mathbb{h}}_k(t) \cdot{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}
 &amp;&amp; \text{(cause-specific hazard)}
 \\
-&amp;= {\mathbb{h}}_k(t) \cdot \mathbb{S}(t)
+&amp;= {\mathbb{h}}_k(t) \cdot\mathbb{S}(t)
 &amp;&amp; (T \text{ is continuous})
 \end{aligned}
-\tag{53}\]</span></span></p>
-<p>Then divide by the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(T_k^*\)</span>, as in <a href="#eq-subdist-log-deriv" class="quarto-xref">Equation&nbsp;49</a>:</p>
+\tag{54}\]</span></span></p>
+<p>Then divide by the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(T_k^*\)</span>, as in <a href="#eq-subdist-log-deriv" class="quarto-xref">Equation&nbsp;50</a>:</p>
 <p><span id="eq-subdist-cause-steps"><span class="math display">\[
 \begin{aligned}
-{\mathbb{h}}_k^*(t)
-&amp;= \frac{f_k(t)}{1 - F_k(t)}
+{{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}}
+&amp;= \frac{\mathbb{f}_k(t)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}}
 &amp;&amp; \text{(density over survival)}
 \\
-&amp;= \frac{{\mathbb{h}}_k(t) \cdot \mathbb{S}(t)}{1 - F_k(t)}
+&amp;= \frac{{\mathbb{h}}_k(t) \cdot\mathbb{S}(t)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}}
 &amp;&amp; \text{(substitute)}
 \\
-&amp;= {\mathbb{h}}_k(t) \cdot \frac{\mathbb{S}(t)}{1 - F_k(t)}
+&amp;= {\mathbb{h}}_k(t) \cdot\frac{\mathbb{S}(t)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}}
 &amp;&amp; \text{(regroup)}
 \end{aligned}
-\tag{54}\]</span></span></p>
+\tag{55}\]</span></span></p>
 <p>The people who are event-free are among those who haven’t had an event of type <span class="math inline">\(k\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> So the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> of the last <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> is at most its <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a>, and the fraction is at most 1.</p>
 </div>
 </div>
@@ -6583,9 +6582,9 @@ f_k(t)
 <!-- wiktionary-link: no-entry: Fine-Gray -->
 <p>The <strong>Fine-Gray model</strong>, also called the <strong>proportional subdistribution hazards model</strong>, for event type <span class="math inline">\(k\)</span> is a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> for the <a href="#def-subdist-hazard">subdistribution hazard</a> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <span class="citation" data-cites="fine1999proportional wiktionary_model wiktionary_proportional wiktionary_subdistribution wiktionary_hazards"><a href="#ref-fine1999proportional" role="doc-biblioref">[14]</a>, <a href="#ref-wiktionary_subdistribution" role="doc-biblioref">[15]</a>, <a href="#ref-wiktionary_model" role="doc-biblioref">[17]</a>, <a href="#ref-wiktionary_proportional" role="doc-biblioref">[18]</a>, <a href="#ref-wiktionary_hazards" role="doc-biblioref">[19]</a></span>:</p>
 <p><span id="eq-fine-gray"><span class="math display">\[
-{\mathbb{h}}_k^*(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{h}}_{k,0}^*(t) \cdot {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{55}\]</span></span></p>
-<p>Here <span class="math inline">\({\mathbb{h}}_{k,0}^*(t)\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> subdistribution hazard. As in a Cox model, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of two people’s subdistribution hazards doesn’t change over time.</p>
+{{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(t\right)\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\tag{56}\]</span></span></p>
+<p>Here <span class="math inline">\({{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(t\right)\mathclose{}}\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> subdistribution hazard. As in a Cox model, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of two people’s subdistribution hazards doesn’t change over time.</p>
 </div>
 </div>
 </div>
@@ -6732,11 +6731,11 @@ Figure&nbsp;36: <a href="#def-cumulative-incidence">Cumulative incidences</a> of
 <div id="callout-60" class="callout-60-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-fine-gray-cif" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 1 (A Fine-Gray model’s hazard ratio gives the direction of the change in cumulative incidence)</strong></span> This result follows from <a href="#thm-subdist-cif" class="quarto-xref">Theorem&nbsp;7</a>, and needs the same conditions. In the <a href="#def-fine-gray">Fine-Gray model</a>, let <span class="math inline">\(F_{k,0}(t)\)</span> be the <a href="#def-cumulative-incidence">cumulative incidence</a> for someone with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Then for every <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
+<p><span class="theorem-title"><strong>Corollary 1 (A Fine-Gray model’s hazard ratio gives the direction of the change in cumulative incidence)</strong></span> This result follows from <a href="#thm-subdist-cif" class="quarto-xref">Theorem&nbsp;7</a>, and needs the same conditions. In the <a href="#def-fine-gray">Fine-Gray model</a>, let <span class="math inline">\({{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span> be the <a href="#def-cumulative-incidence">cumulative incidence</a> for someone with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Then for every <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
 <p><span id="eq-fine-gray-cif"><span class="math display">\[
-F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - \mathopen{}\left\{1 - F_{k,0}(t)\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-\tag{56}\]</span></span></p>
-<p>Someone whose <a href="#def-subdist-hazard">subdistribution hazard</a> is above the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> has a cumulative incidence of at least <span class="math inline">\(F_{k,0}(t)\)</span> at every time, and someone whose subdistribution hazard is below it has one of at most <span class="math inline">\(F_{k,0}(t)\)</span>.</p>
+{{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 1 - \mathopen{}\left\{1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+\tag{57}\]</span></span></p>
+<p>Someone whose <a href="#def-subdist-hazard">subdistribution hazard</a> is above the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> has a cumulative incidence of at least <span class="math inline">\({{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span> at every time, and someone whose subdistribution hazard is below it has one of at most <span class="math inline">\({{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -6757,24 +6756,24 @@ F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\
 <p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="#thm-subdist-cif" class="quarto-xref">Theorem&nbsp;7</a> to people with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
 <p><span id="eq-fine-gray-cif-steps"><span class="math display">\[
 \begin{aligned}
-1 - F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-&amp;= {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \, du\right\}\mathclose{}}
+1 - {{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&amp;= {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \, du\right\}\mathclose{}}
 \\ &amp;\quad \text{(cumulative incidence from the subdistribution hazard)}
 \\
-&amp;= {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_{k,0}^*(u) \cdot {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \, du\right\}\mathclose{}}
+&amp;= {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \, du\right\}\mathclose{}}
 \\ &amp;\quad \text{(Fine-Gray model)}
 \\
-&amp;= {\operatorname{exp}\mathopen{}\left\{-{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \cdot \int_0^t {\mathbb{h}}_{k,0}^*(u) \, du\right\}\mathclose{}}
+&amp;= {\operatorname{exp}\mathopen{}\left\{-{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \cdot\int_0^t {{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}
 \\ &amp;\quad \text{(factor out what doesn't depend on } u)
 \\
-&amp;= \mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_{k,0}^*(u) \, du\right\}\mathclose{}}\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+&amp;= \mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 \\ &amp;\quad \text{(power of a power)}
 \\
-&amp;= \mathopen{}\left\{1 - F_{k,0}(t)\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+&amp;= \mathopen{}\left\{1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 \\ &amp;\quad \text{(the same theorem, for } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 \end{aligned}
-\tag{57}\]</span></span></p>
-<p>Subtract both sides from 1 to get <a href="#eq-fine-gray-cif" class="quarto-xref">Equation&nbsp;56</a>. Because <span class="math inline">\(1 - F_{k,0}(t)\)</span> is at most 1, raising it to a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> above 1 makes it no larger, and so makes <span class="math inline">\(F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> no smaller. A power below 1 does the opposite.</p>
+\tag{58}\]</span></span></p>
+<p>Subtract both sides from 1 to get <a href="#eq-fine-gray-cif" class="quarto-xref">Equation&nbsp;57</a>. Because <span class="math inline">\(1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most 1, raising it to a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> above 1 makes it no larger, and so makes <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> no smaller. A power below 1 does the opposite.</p>
 </div>
 </div>
 </div>
@@ -6808,7 +6807,7 @@ F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\
 <p>In <a href="#exm-fine-gray-mros" class="quarto-xref">Example&nbsp;18</a>, the <a href="#def-fine-gray">Fine-Gray model</a> gives the other men a 5-year <a href="#def-cumulative-incidence">cumulative incidence</a> of fracture of 0.055, and the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="#def-subdist-hazard">subdistribution hazards</a> is 2.53. By <a href="#cor-fine-gray-cif" class="quarto-xref">Corollary&nbsp;1</a>, the men with low bone density have <!-- check-term-links: allow: bone density is a mass per area, not a probability density --></p>
 <p><span id="eq-fine-gray-cif-example"><span class="math display">\[
 \begin{aligned}
-F_1(5)
+{{\mathbb{F}_{1}}\mathopen{}\left(5\right)\mathclose{}}
 &amp;= 1 - (1 - 0.055)^{2.53}
 &amp;&amp; \text{(substitute)}
 \\
@@ -6821,7 +6820,7 @@ F_1(5)
 &amp;= 0.133
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{58}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio" class="cross-site-xref">risk ratio</a> at 5 years is then 2.42, which is a little below the ratio of subdistribution hazards.</p>
 </div>
 </div>
