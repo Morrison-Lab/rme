@@ -14,10 +14,8 @@ A man can die before he has a fracture, so there are $K = 2$ types of event. <!-
 three_men <- rmb::mros[c(1, 5, 7), c("months", "status")]
 endings <- c("censored", "fracture", "death without fracture")
 three_men$ending <- endings[three_men$status + 1]
-knitr::kable(
-  three_men,
-  col.names = c("Months of follow-up, $\\Outvar$", "Code, $\\event$", "What happened")
-)
+men_columns <- c("Months of follow-up, $\\Outvar$", "Code, $\\event$", "What happened")
+knitr::kable(three_men, col.names = men_columns)
 ```
 
 [Follow-up](@mds:def-follow-up) time and [event type indicator](#def-event-type-indicator) of three men in the MrOS study

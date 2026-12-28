@@ -22,15 +22,13 @@ mira_intervals <- mira_hsv_example |>
     interval = paste0("(", last_negative, ", ", first_positive, "]")
   )
 
-knitr::kable(
-  mira_intervals,
-  col.names = c(
-    "Subject",
-    "Last negative visit (months)",
-    "First positive visit (months)",
-    "Interval"
-  )
+interval_columns <- c(
+  "Subject",
+  "Last negative visit (months)",
+  "First positive visit (months)",
+  "Interval"
 )
+knitr::kable(mira_intervals, col.names = interval_columns)
 ```
 
 Last negative visit, first positive visit, and infection [interval](@mcs:def-interval) of three participants in the MIRA study
