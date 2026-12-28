@@ -30,14 +30,14 @@ as the age-specific [risk differences](#def-RD) show:
 $$
 \ba
 \RD_{L = 0}
-&= \condPr{\Outvar = 1}{\Trtvar = 1, L = 0} - \condPr{\Outvar = 1}{\Trtvar = 0, L = 0}
+&\eqdef \condPr{\Outvar = 1}{\Trtvar = 1, L = 0} - \condPr{\Outvar = 1}{\Trtvar = 0, L = 0}
 && \text{(define)} \\
 &= 0.05 - 0.10
 && \text{(substitute)} \\
 &= -0.05
 && \text{(subtract)} \\
 \RD_{L = 1}
-&= \condPr{\Outvar = 1}{\Trtvar = 1, L = 1} - \condPr{\Outvar = 1}{\Trtvar = 0, L = 1}
+&\eqdef \condPr{\Outvar = 1}{\Trtvar = 1, L = 1} - \condPr{\Outvar = 1}{\Trtvar = 0, L = 1}
 && \text{(define)} \\
 &= 0.30 - 0.40
 && \text{(substitute)} \\
@@ -71,7 +71,7 @@ $$
 &= 0.15
 && \text{(divide)} \\
 \RD_{\text{crude}}
-&= \condPr{\Outvar = 1}{\Trtvar = 1} - \condPr{\Outvar = 1}{\Trtvar = 0}
+&\eqdef \condPr{\Outvar = 1}{\Trtvar = 1} - \condPr{\Outvar = 1}{\Trtvar = 0}
 && \text{(define)} \\
 &= 0.2375 - 0.15
 && \text{(substitute)} \\
