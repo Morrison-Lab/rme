@@ -15,6 +15,14 @@ This shared structure is the **basis function** framework, and it's the foundati
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generalized-additive-models/_def-basis-expansion-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-basis-expansion-model.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generalized-additive-models/_rem-basis-expansion-estimation.qmd >}}
 
 {{< slidebreak >}}

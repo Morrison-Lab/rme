@@ -57,6 +57,16 @@ The standard replacement is the **effective degrees of freedom**
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generalized-additive-models/_thm-edf-sensitivity.qmd >}}
+
+{{< include _subfiles/generalized-additive-models/_prf-edf-sensitivity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-edf-sensitivity.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/generalized-additive-models/_rem-edf-range.qmd >}}
 
 ## Choosing $\l$ automatically
