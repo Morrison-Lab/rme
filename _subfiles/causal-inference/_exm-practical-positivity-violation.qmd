@@ -3,7 +3,7 @@
 <!-- no-figure: one probability, which the equation computes -->
 
 Suppose a [stratum](@sds:def-stratum) of a [sample](@sds:def-sample) holds 20 people,
-and each of them [independent](@pds:def-indpt)ly receives the treatment
+and each of them [independent](@pds:def-indpt)ly receives the [treatment](@pds:def-exposure)
 with [probability](@pds:def-probability) 0.02.
 Then [positivity](#def-positivity) holds in this stratum,
 because 0.02 is above 0 and below 1.

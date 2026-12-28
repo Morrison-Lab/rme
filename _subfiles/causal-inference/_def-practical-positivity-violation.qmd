@@ -7,7 +7,7 @@ A **practical positivity violation** happens
 <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
 when a small [stratum](@sds:def-stratum) of the [covariates](#def-predictors) $\vec{L}$
 <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
-has a [probability](@pds:def-probability) $\condPr{\Trtvar = 1}{\vec{L} = \vec{l}}$ of treatment
+has a [probability](@pds:def-probability) $\condPr{\Trtvar = 1}{\vec{L} = \vec{l}}$ of [treatment](@pds:def-exposure)
 near 0 or near 1.
 The [sample](@sds:def-sample) can then hold no treated people,
 or no untreated people,

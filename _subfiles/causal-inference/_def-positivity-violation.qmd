@@ -5,7 +5,7 @@
 A **positivity violation** is a failure of [positivity](#def-positivity):
 <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
 at some value $\vec{l}$ in the [support](@mds:def-support) of the [covariates](#def-predictors) $\vec{L}$,
-either nobody or everybody receives the treatment:
+either nobody or everybody receives the [treatment](@pds:def-exposure):
 
 <!-- def-lhs-ok: a condition on a probability -->
 <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->

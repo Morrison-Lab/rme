@@ -4,7 +4,7 @@
 <!-- def-prose-ok: a condition on a diagram, which no equation states -->
 <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates -->
 A set of variables $\vec{L}$ satisfies the **backdoor criterion**
-for the effect of the treatment $\Trtvar$ on the [outcome](#def-outcome) $\Outvar$
+for the effect of the [treatment](@pds:def-exposure) $\Trtvar$ on the [outcome](#def-outcome) $\Outvar$
 if two conditions hold in a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) [@wikipedia_backdoor_criterion]:
 
 1. No variable in the set is a descendant of $\Trtvar$,
