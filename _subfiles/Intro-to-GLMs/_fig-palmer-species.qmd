@@ -1,0 +1,41 @@
+::: {#fig-palmer-4}
+
+```{r}
+#| label: palmer-species
+#| fig-alt: |
+#|   Scatterplot of body mass against bill length for three penguin species,
+#|   each in its own color with its own rising straight line and gray band.
+#|   Adelie penguins have the shortest bills.
+#|   Gentoo penguins are the heaviest,
+#|   and their line is well above the Chinstrap line
+#|   at the same bill lengths.
+
+ggpenguins <-
+  palmerpenguins::penguins |>
+  ggplot(
+    aes(
+      x = bill_length_mm,
+      y = body_mass_g,
+      color = species
+    )
+  ) +
+  geom_point(na.rm = TRUE) +
+  stat_smooth(
+    method = "lm",
+    formula = y ~ x,
+    geom = "smooth",
+    na.rm = TRUE
+  ) +
+  labs(
+    x = "Bill length (mm)",
+    y = "Body mass (g)",
+    color = "Species"
+  )
+ggpenguins |> print()
+```
+
+Body mass and bill length of three penguin species [@palmerpenguins],
+with a [fitted](@sds:def-fitted-model) straight line for each species
+and its pointwise 95% [confidence band](@sds:def-confidence-interval).
+
+:::

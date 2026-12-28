@@ -1,0 +1,29 @@
+::: {#fig-palmer-1}
+
+```{r}
+#| label: palmer-scatter
+#| echo: false
+#| fig-alt: |
+#|   Scatterplot of body mass against bill length for Adelie penguins.
+#|   Bill length runs from about 32 to 46 millimeters,
+#|   and body mass from about 2,850 to 4,775 grams.
+#|   The dots rise from left to right with a wide spread.
+
+library(ggplot2)
+library(plotly)
+library(dplyr)
+ggpenguins <-
+  palmerpenguins::penguins |>
+  dplyr::filter(species == "Adelie") |>
+  ggplot() +
+  aes(x = bill_length_mm, y = body_mass_g) +
+  geom_point(na.rm = TRUE) +
+  xlab("Bill length (mm)") +
+  ylab("Body mass (g)")
+
+print(ggpenguins)
+```
+
+Body mass and bill length of Adelie penguins that were measured in Antarctica [@palmerpenguins].
+
+:::

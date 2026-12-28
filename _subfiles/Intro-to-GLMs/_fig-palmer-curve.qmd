@@ -1,0 +1,25 @@
+::: {#fig-palmer-3}
+
+```{r}
+#| label: palmer-curve
+#| fig-alt: |
+#|   The scatterplot of body mass against bill length for Adelie penguins,
+#|   with a curve that rises from about 3,020 grams
+#|   at a bill length of 32 millimeters
+#|   to about 4,330 grams at 46 millimeters.
+#|   The curve bends down slightly and is close to a straight line.
+ggpenguins2 <- ggpenguins +
+  stat_smooth(
+    method = "lm",
+    formula = y ~ log(x),
+    geom = "smooth",
+    na.rm = TRUE
+  )
+ggpenguins2
+```
+
+Body mass and bill length of Adelie penguins [@palmerpenguins],
+with the [fitted](@sds:def-fitted-model) regression curve that is linear in the [logarithm](@mds:def-natural-log) of bill length
+and its pointwise 95% [confidence band](@sds:def-confidence-interval).
+
+:::
