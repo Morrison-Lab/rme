@@ -1,10 +1,10 @@
 ::: proof
 
-Let $u \eqdef t \cd \hazfactor(\vx)$ be the rescaled time.
+Let $u \eqdef t \cd \accelfactorf{\vx}$ be the rescaled time.
 Its [derivative](@mds:def-derivative) in $t$ is constant:
 
 $$
-\dif{u}{t} = \hazfactor(\vx)
+\dif{u}{t} = \accelfactorf{\vx}
 $$ {#eq-prf-aft-mean-du}
 
 Substitute $u$ in the [integral](@mds:def-riemann-integral).
@@ -17,16 +17,16 @@ $$
 &= \int_{t=0}^{\infty} \survf{t \given \vx} \, dt
 && \text{(mean from survival)}
 \\
-&= \int_{t=0}^{\infty} \surv_0\paren{t \cd \hazfactor(\vx)} \, dt
+&= \int_{t=0}^{\infty} \surv_0\paren{t \cd \accelfactorf{\vx}} \, dt
 && \text{(AFT survival function)}
 \\
-&= \int_{u=0}^{\infty} \surv_0(u) \, \frac{du}{\hazfactor(\vx)}
+&= \int_{u=0}^{\infty} \surv_0(u) \, \frac{du}{\accelfactorf{\vx}}
 && \text{(change of variable)}
 \\
-&= \frac{1}{\hazfactor(\vx)} \int_{u=0}^{\infty} \surv_0(u) \, du
+&= \frac{1}{\accelfactorf{\vx}} \int_{u=0}^{\infty} \surv_0(u) \, du
 && \text{(move the constant out)}
 \\
-&= \frac{\condE{T}{\vX = \vzero}}{\hazfactor(\vx)}
+&= \frac{\condE{T}{\vX = \vzero}}{\accelfactorf{\vx}}
 && \text{(mean from survival)}
 \ea
 $$ {#eq-prf-aft-mean}

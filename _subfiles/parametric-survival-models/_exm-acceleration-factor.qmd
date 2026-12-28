@@ -1,21 +1,67 @@
 :::{#exm-acceleration-factor}
 #### Computing an acceleration factor
 
-Suppose there is one covariate, with coefficient $\beta_1 = \logf{2}$,
-and a subject has $x_1 = 2$.
-Then:
+Suppose there is one [covariate](#def-predictors),
+with [coefficient](#def-linear-predictor) $\b_1 = \logf{2}$.
+A subject has $\predvar_1 = 2$.
+Then the subject's [acceleration factor](#def-acceleration-factor) is:
 
 $$
 \ba
-\hazfactor(\vx)
-&= \expf{\eta(\vx)}
-&& \text{(definition of the acceleration factor)} \\
-&= \expf{\beta_1 x_1}
-&& \text{(one covariate, no intercept)} \\
+\accelfactorf{\vx}
+&= \expf{\lincomp(\vx)}
+&& \text{(definition of the acceleration factor)}
+\\
+&= \expf{\b_1 \predvar_1}
+&& \text{(one covariate, no intercept term)}
+\\
 &= \expf{2 \logf{2}}
-&& \text{(substitute } \beta_1 = \logf{2} \text{ and } x_1 = 2 \text{)} \\
+&& \text{(substitute)}
+\\
+&= \sqf{\expf{\logf{2}}}
+&& \text{(power of an exponential)}
+\\
+&= 2^2
+&& \text{(exponential of a logarithm)}
+\\
 &= 4
-&& \text{(} \expf{\logf{a}} = a \text{, and } 2 \logf{2} = \logf{4} \text{)}
+&& \text{(square)}
 \ea
-$$
+$$ {#eq-exm-acceleration-factor}
+
+@fig-acceleration-factor shows the acceleration factor at other values of $\predvar_1$.
+
+:::: {#fig-acceleration-factor}
+
+```{r}
+#| label: acceleration-factor-curve
+#| code-fold: true
+#| fig-alt: >
+#|   A rising curve of the acceleration factor
+#|   against the covariate from -2 to 3.
+#|   It passes through 1 where the covariate is 0,
+#|   and a dot marks the height 4 where the covariate is 2.
+library(ggplot2)
+accel_coef <- log(2)
+accel_factor <- function(x) exp(accel_coef * x)
+subject_x <- 2
+subject_accel <- accel_factor(subject_x)
+
+ggplot() +
+  geom_function(fun = accel_factor) +
+  annotate("point", x = subject_x, y = subject_accel, size = 3) +
+  xlim(-2, 3) +
+  labs(
+    x = "Covariate",
+    y = "Acceleration factor"
+  ) +
+  theme_bw()
+```
+
+The [acceleration factor](#def-acceleration-factor) for one [covariate](#def-predictors) with [coefficient](#def-linear-predictor) $\logf{2}$.
+It doubles each time the covariate goes up by 1.
+The dot marks a subject whose covariate is 2.
+
+::::
+
 :::

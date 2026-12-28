@@ -6,11 +6,11 @@ Let $\lincomp(\vx)$ be the [linear predictor](#def-linear-predictor) $\b_1 \pred
 for [covariate pattern](@sds:def-covariate-pattern) $\vx$,
 with no [intercept term](@sds:def-slr-intercept).
 The **acceleration factor** for $\vx$,
-denoted $\hazfactor(\vx)$,
+denoted $\accelfactorf{\vx}$,
 is the [exponential](@mds:def-exponential-function) of that linear predictor
 [@klein2003survival, p. 394]:
 
 $$
-\hazfactor(\vx) \eqdef \expf{\lincomp(\vx)}
+\accelfactorf{\vx} \eqdef \expf{\lincomp(\vx)}
 $$ {#eq-acceleration-factor}
 :::

@@ -1,25 +1,30 @@
 ::: proof
-The time $t_q(\vx)$ solves $\surv(t_q(\vx) \mid \vx) = 1 - q$:
+At time $t_q(\vx)$, a [fraction](@mds:def-fraction) $1 - q$ of the subjects with [covariate pattern](@sds:def-covariate-pattern) $\vx$ are still event-free:
 
 $$
 \ba
-1 - q &= \surv(t_q(\vx) \mid \vx)
-&& \text{(definition of } t_q(\vx) \text{)} \\
-&= \surv_0\paren{t_q(\vx) \cdot \hazfactor(\vx)}
+1 - q
+&= \survf{t_q(\vx) \given \vx}
+&& \text{(definition of } t_q(\vx) \text{)}
+\\
+&= \surv_0\paren{t_q(\vx) \cd \accelfactorf{\vx}}
 && \text{(AFT survival function)}
 \ea
-$$
+$$ {#eq-prf-aft-quantiles-surv}
 
-Because $\surv_0$ is strictly decreasing,
-$t_q^0$ is the only time at which $\surv_0$ equals $1 - q$, so:
+The [baseline survival function](#def-baseline-surv) $\surv_0$ is [strictly](@mds:def-strict-inequality) decreasing.
+So $t_q^0$ is the only time at which $\surv_0$ equals $1 - q$:
 
 $$
 \ba
-t_q(\vx) \cdot \hazfactor(\vx) &= t_q^0
-&& \text{(} \surv_0 \text{ is one-to-one)} \\
-t_q(\vx) &= \frac{t_q^0}{\hazfactor(\vx)}
-&& \text{(divide by } \hazfactor(\vx) > 0 \text{)}
+t_q(\vx) \cd \accelfactorf{\vx}
+&= t_q^0
+&& \text{(} \surv_0 \text{ is one-to-one)}
+\\
+t_q(\vx)
+&= \frac{t_q^0}{\accelfactorf{\vx}}
+&& \text{(divide by } \accelfactorf{\vx} > 0 \text{)}
 \ea
-$$
+$$ {#eq-prf-aft-quantiles}
 
 :::

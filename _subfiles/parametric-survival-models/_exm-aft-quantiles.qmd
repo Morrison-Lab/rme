@@ -1,28 +1,92 @@
 :::{#exm-aft-quantiles}
 #### Median event times with an acceleration factor of 4
 
-In @exm-aft, the baseline survival function is $\surv_0(t) = \expf{-t/40}$.
-Its median ($q = 0.5$) solves $\surv_0(t_{0.5}^0) = 0.5$:
+In @exm-aft, the [baseline survival function](#def-baseline-surv) is $\surv_0(t) = \expf{-t/40}$.
+Its [median](#def-median-survival) is the time $t_{0.5}^0$ that solves $\surv_0(t_{0.5}^0) = 0.5$:
 
 $$
 \ba
-\expf{-t_{0.5}^0 / 40} &= 0.5
-&& \text{(definition of the median)} \\
--t_{0.5}^0 / 40 &= \logf{0.5}
-&& \text{(take logs)} \\
-t_{0.5}^0 &= -40 \logf{0.5}
-&& \text{(multiply by } -40 \text{)} \\
+\expf{-t_{0.5}^0 / 40}
+&= 0.5
+&& \text{(definition of the median)}
+\\
+-t_{0.5}^0 / 40
+&= \logf{0.5}
+&& \text{(take logarithms)}
+\\
+t_{0.5}^0
+&= -40 \logf{0.5}
+&& \text{(multiply by } -40 \text{)}
+\\
 &= 40 \logf{2}
-&& \text{(} -\logf{0.5} = \logf{1/0.5} = \logf{2} \text{)} \\
+&& \text{(logarithm of a reciprocal)}
+\\
 &\approx 27.73
 && \text{(evaluate)}
 \ea
-$$
+$$ {#eq-exm-aft-base-median}
 
-By @thm-aft-quantiles, with $\hazfactor(\vx) = 4$,
-the median for covariate pattern $\vx$ is
-$27.73 / 4 \approx 6.93$ weeks.
-To check:
-$\surv(6.93 \mid \vx) = \surv_0(6.93 \cdot 4) = \surv_0(27.73) = 0.5$.
+@thm-aft-quantiles gives the median for [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+whose [acceleration factor](#def-acceleration-factor) is $\accelfactorf{\vx} = 4$:
+
+$$
+\ba
+t_{0.5}(\vx)
+&= \frac{t_{0.5}^0}{\accelfactorf{\vx}}
+&& \text{(AFT quantile)}
+\\
+&= \frac{40 \logf{2}}{4}
+&& \text{(substitute)}
+\\
+&= 10 \logf{2}
+&& \text{(divide)}
+\\
+&\approx 6.93
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-aft-median}
+
+@fig-aft-medians marks the two medians, in weeks.
+
+:::: {#fig-aft-medians}
+
+```{r}
+#| label: aft-median-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Two decreasing survival curves against weeks from 0 to 80.
+#|   A horizontal dotted line at 0.5 meets the curve
+#|   for acceleration factor 4 at 6.9 weeks
+#|   and the baseline curve at 27.7 weeks, both marked with dots.
+library(ggplot2)
+base_surv <- function(t) exp(-t / 40)
+accel_surv <- function(t) base_surv(4 * t)
+base_median <- 40 * log(2)
+medians <-
+  tibble::tribble(
+    ~accel, ~week,
+    "1 (baseline)", base_median,
+    "4", base_median / 4
+  )
+
+ggplot() +
+  geom_function(fun = base_surv, aes(col = "1 (baseline)")) +
+  geom_function(fun = accel_surv, aes(col = "4")) +
+  geom_hline(yintercept = 0.5, linetype = "dotted") +
+  geom_point(data = medians, aes(x = week, y = 0.5, col = accel), size = 3) +
+  xlim(0, 80) +
+  ylim(0, 1) +
+  labs(
+    x = "Time (weeks)",
+    y = "Probability of survival",
+    col = "Acceleration factor"
+  ) +
+  theme_bw()
+```
+
+[Survival functions](#def-surv-fn) with [acceleration factors](#def-acceleration-factor) 1 and 4.
+The dots mark the [median](#def-median-survival) times, where each curve crosses 0.5.
+
+::::
 
 :::

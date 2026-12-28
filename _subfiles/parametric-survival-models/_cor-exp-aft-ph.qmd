@@ -1,0 +1,12 @@
+:::{#cor-exp-aft-ph}
+#### An exponential AFT model is a proportional hazards model
+
+In the setting of @thm-exp-aft-surv,
+the model is a [proportional hazards model](#def-ph-model),
+and the [acceleration factor](#def-acceleration-factor) is also the [hazard ratio versus baseline](#def-hr-vs-baseline):
+
+$$
+\condhaz{t}{\vx} = \accelfactorf{\vx} \cd \haz_0(t)
+$$ {#eq-exp-aft-haz}
+
+:::

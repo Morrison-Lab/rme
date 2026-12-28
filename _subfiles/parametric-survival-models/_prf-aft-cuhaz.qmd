@@ -6,10 +6,10 @@ $$
 &= -\logf{\survf{t \given \vx}}
 && \text{(cumulative hazard from survival)}
 \\
-&= -\logf{\surv_0\paren{t \cd \hazfactor(\vx)}}
+&= -\logf{\surv_0\paren{t \cd \accelfactorf{\vx}}}
 && \text{(AFT survival function)}
 \\
-&= \cuhaz_0\paren{t \cd \hazfactor(\vx)}
+&= \cuhaz_0\paren{t \cd \accelfactorf{\vx}}
 && \text{(cumulative hazard from survival)}
 \ea
 $$ {#eq-prf-aft-cuhaz}
