@@ -1,0 +1,14 @@
+:::{#sol-rescaled-coef-pattern}
+#### Coefficients that rescaling changes
+
+Rescaling $A$ moves the reference age from $A = 0$ weeks to $A = 32$ weeks.
+
+- **[Coefficients](#def-linear-predictor) that change:** $\regcoef_0$ and $\regcoef_M$ describe [conditional means](@pds:def-cond-expectation) at $A = 0$.
+  After rescaling, $\g_0$ and $\g_M$ describe the same quantities at $A = 32$.
+- **Coefficients that stay the same:** $\regcoef_A$ and $\regcoef_{AM}$ describe [slopes](@mds:def-slope) with respect to $A$.
+  Shifting a line sideways does not change its slope.
+
+In general, subtracting a constant from $A$ changes the [intercept term](#def-linear-predictor)
+and the coefficients of the variables that [interact](#def-interaction) with $A$.
+Here the variable that interacts with $A$ is $M$.
+:::

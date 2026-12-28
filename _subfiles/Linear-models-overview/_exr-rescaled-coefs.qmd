@@ -1,0 +1,14 @@
+:::{#exr-rescaling-interaction}
+#### Coefficients after rescaling gestational age
+
+Let $A^* \eqdef A - 32$,
+the gestational age in weeks minus 32.
+Replace $A$ by $A^*$ in the model of @eq-BW-lm-interact,
+and name the new [coefficients](#def-linear-predictor) $\g$ instead of $\regcoef$:
+
+$$
+\condE{\Outvar}{M=m, A^*=a^*} = \g_0 + \g_M m + \g_{A^*} a^* + \g_{A^*M} (m \cdot a^*)
+$$ {#eq-BW-lm-interact-rescaled}
+
+Write each $\g$ in terms of the $\regcoef$s.
+:::
