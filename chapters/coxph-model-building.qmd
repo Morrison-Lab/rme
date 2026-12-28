@@ -921,6 +921,8 @@ print(hodg_cox4_zph)
 
 ### Comparing models
 
+@tbl-model-compare compares the three models.
+
 {{< include _subfiles/cox-diagnostics/_tbl-model-compare.qmd >}}
 
 ::: notes

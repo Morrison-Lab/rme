@@ -1,0 +1,13 @@
+::: {#tbl-drug6mp-dictionary}
+
+| Variable | Meaning |
+|---|---|
+| `pair` | Number of the pair of children |
+| `remstat` | Remission status at randomization (1 = partial, 2 = complete) |
+| `t1` | Time to relapse for the placebo patient, in weeks |
+| `t2` | Time to relapse or [censoring](#def-right-censor) for the 6-MP patient, in weeks |
+| `relapse` | Relapse [indicator](@sds:def-indicator-variable) for the 6-MP patient (0 = censored, 1 = relapse) |
+
+Variables in the `drug6mp` [data](@sds:def-data-set).
+
+:::

@@ -32,13 +32,10 @@ antimetabolite.
 
 ##### Data documentation for `drug6mp`
 
-```{r, printr.help.sections = c("description", "format")}
-#| fig-cap: Data documentation for `drug6mp`
-#| label: fig-drug6mp-helpdoc
-# library(printr) # inserts help-file output into markdown output
-library(KMsurv)
-?drug6mp
-```
+@tbl-drug6mp-dictionary describes the variables,
+following the help page (`?KMsurv::drug6mp`).
+
+{{< include _subfiles/intro-to-survival-analysis/_tbl-drug6mp-dictionary.qmd >}}
 
 The help page gives the times in months,
 but they are in weeks.
