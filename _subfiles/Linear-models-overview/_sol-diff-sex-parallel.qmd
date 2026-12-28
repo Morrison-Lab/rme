@@ -1,0 +1,35 @@
+::: {.solution}
+#### Comparing the mean birthweights of males and females at 36 weeks
+
+Subtract the two [estimated](@sds:def-estimate) [means](@pds:def-expectation):
+
+$$
+\ba
+\estmeanf{1, 36} - \estmeanf{0, 36}
+&= `r pred_male` - `r pred_female`
+\\
+&= `r pred_male - pred_female`
+\ea
+$$ {#eq-pred-parallel-sex-diff-36}
+
+The [coefficients](#def-linear-predictor) give the same answer without the two means:
+
+$$
+\ba
+& \estmeanf{1, 36} - \estmeanf{0, 36}
+\\
+&= \paren{\eb_0 + \eb_M \cdot 1 + \eb_A \cdot 36} - \paren{\eb_0 + \eb_M \cdot 0 + \eb_A \cdot 36}
+&& \text{(substitute)}
+\\
+&= \eb_0 - \eb_0 + \eb_M \cdot 1 - \eb_M \cdot 0 + \eb_A \cdot 36 - \eb_A \cdot 36
+&& \text{(regroup)}
+\\
+&= \eb_M
+&& \text{(cancel)}
+\\
+&= `r coef(bw_lm1)[["sexmale"]]`
+&& \text{(estimate)}
+\ea
+$$ {#eq-pred-parallel-sex-diff-36-short}
+
+:::

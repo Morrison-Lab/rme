@@ -1,15 +1,18 @@
 ::: {.column width=45%}
-```{r}
-#| label: tbl-bw-model-coefs-interact2
-#| tbl-cap: "Birthweight model with interaction term"
 
-bw_lm2 <- lm(weight ~ sex + age + sex:age, data = bw)
+::: {#tbl-bw-model-coefs-interact2}
+
+```{r}
 bw_lm2 |>
-  parameters() |>
-  print_md(
+  parameters::parameters() |>
+  parameters::print_md(
     include_reference = include_reference_lines,
     select = "{estimate}"
   )
 ```
+
+[Coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) of the model with an [interaction](#def-interaction) between sex and gestational age, [fitted](@sds:def-fitted-model) to the `birthweight` [data](@sds:def-data-set)
+
+:::
 
 :::

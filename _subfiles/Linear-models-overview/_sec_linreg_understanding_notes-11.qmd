@@ -1,3 +1,4 @@
 ::: {.notes}
-Now we can see that the lines aren't parallel.
+@tbl-bw-model-coefs-interact shows the [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate).
+The lines in @fig-bw-interaction aren't parallel.
 :::

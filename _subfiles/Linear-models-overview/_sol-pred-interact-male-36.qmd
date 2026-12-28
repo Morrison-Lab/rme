@@ -1,0 +1,33 @@
+::: {.solution}
+#### Estimating the mean birthweight of males from the interaction model
+
+@tbl-bw-model-coefs-interact gives the [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate).
+
+```{r}
+#| label: pred-male-interact
+#| code-fold: true
+pred_male <-
+  coef(bw_lm2)[["(Intercept)"]] +
+  coef(bw_lm2)[["sexmale"]] +
+  coef(bw_lm2)[["age"]] * 36 +
+  coef(bw_lm2)[["sexmale:age"]] * 36
+pred_male
+```
+
+$$
+\ba
+\estmeanf{1, 36}
+&= \eb_0 + \eb_M \cdot 1 + \eb_A \cdot 36 + \eb_{AM} \cdot \paren{36 \cdot 1}
+&& \text{(male)}
+\\
+&= \eb_0 + \eb_M + \eb_A \cdot 36 + \eb_{AM} \cdot 36
+&& \text{(multiply by 1)}
+\\
+&= `r pred_male`
+&& \text{(estimates)}
+\ea
+$$ {#eq-pred-interact-male-36}
+
+The [estimated](@sds:def-estimate) mean birthweight is `r round(pred_male)` grams.
+
+:::

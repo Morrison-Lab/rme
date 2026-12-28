@@ -1,0 +1,30 @@
+::: {#tbl-birthweight-data2}
+
+```{r}
+library(tidyverse)
+bw <-
+  birthweight |>
+  pivot_longer(
+    cols = everything(),
+    names_to = c("sex", ".value"),
+    names_sep = "s "
+  ) |>
+  rename(age = `gestational age`) |>
+  mutate(
+    id = row_number(),
+    sex = sex |>
+      case_match(
+        "boy" ~ "male",
+        "girl" ~ "female"
+      ) |>
+      factor(levels = c("female", "male")),
+    male = sex == "male",
+    female = sex == "female"
+  )
+
+bw
+```
+
+The `birthweight` [data](@sds:def-data-set) [@dobson4e, Section 2.2.2], reshaped
+
+:::

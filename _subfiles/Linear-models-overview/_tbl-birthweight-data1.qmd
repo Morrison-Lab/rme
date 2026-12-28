@@ -1,0 +1,11 @@
+::: {#tbl-birthweight-data1}
+
+```{r}
+library(dobson)
+data("birthweight", package = "dobson")
+birthweight
+```
+
+Gestational ages (weeks) and birthweights (grams) in the `birthweight` [data](@sds:def-data-set) [@dobson4e, Section 2.2.2]
+
+:::

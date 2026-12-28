@@ -21,44 +21,17 @@ and with different chromosomal sexes (*covariate* $S$) (@dobson4e Example 2.2.2)
 
 ### Data as table
 
-```{r}
-#| label: tbl-birthweight-data1
-#| tbl-cap: "`birthweight` data (@dobson4e Example 2.2.2)"
-library(dobson)
-data("birthweight", package = "dobson")
-birthweight
-```
+@tbl-birthweight-data1 has separate [columns](@lads:def-matrix-column) for boys and girls.
+
+{{< include _subfiles/Linear-models-overview/_tbl-birthweight-data1.qmd >}}
 
 {{< slidebreak >}}
 
 ### Reshape data for graphing
 
-```{r}
-#| label: tbl-birthweight-data2
-#| tbl-cap: "`birthweight` data reshaped"
-library(tidyverse)
-bw <-
-  birthweight |>
-  pivot_longer(
-    cols = everything(),
-    names_to = c("sex", ".value"),
-    names_sep = "s "
-  ) |>
-  rename(age = `gestational age`) |>
-  mutate(
-    id = row_number(),
-    sex = sex |>
-      case_match(
-        "boy" ~ "male",
-        "girl" ~ "female"
-      ) |>
-      factor(levels = c("female", "male")),
-    male = sex == "male",
-    female = sex == "female"
-  )
+@tbl-birthweight-data2 has one [row](@lads:def-matrix-row) for each baby.
 
-bw
-```
+{{< include _subfiles/Linear-models-overview/_tbl-birthweight-data2.qmd >}}
 
 {{< slidebreak >}}
 
@@ -120,36 +93,7 @@ $$ {#eq-lm-parallel}
 
 ---
 
-:::{.solution .smaller}
-\ 
-
-```{r}
-#| tbl-cap: "Estimated coefficients for [model @eq-lm-parallel]"
-#| code-fold: false
-#| echo: false
-bw_lm1 |>
-  parameters::parameters() |>
-  parameters::print_md(
-    select = "{estimate}"
-  )
-```
-
-```{r}
-pred_female <- coef(bw_lm1)["(Intercept)"] + coef(bw_lm1)["age"] * 36
-## or using built-in prediction:
-pred_female_alt <- predict(bw_lm1, newdata = tibble(sex = "female", age = 36))
-```
-
-$$
-\ba
-\condE{\Outvar}{M=0, A=36} 
-&= \beta_0 + \paren{\beta_M \cdot 0}+ \paren{\beta_A \cdot 36} \\
-&= `r coef(bw_lm1)["(Intercept)"]` + \paren{`r coef(bw_lm1)["sexmale"]` \cdot 0} 
-+ \paren{`r coef(bw_lm1)["age"]` \cdot 36} \\
-&=  `r pred_female`
-\ea
-$$ {#eq-pred-parallel-female-36}
-:::
+{{< include _subfiles/Linear-models-overview/_sol-pred-fem-parallel.qmd >}}
 
 {{< slidebreak >}}
 
@@ -157,36 +101,7 @@ $$ {#eq-pred-parallel-female-36}
 
 ---
 
-:::{.solution}
-\ 
-
-```{r}
-#| tbl-cap: "Estimated coefficients for [model @eq-lm-parallel]"
-#| code-fold: false
-#| echo: false
-bw_lm1 |>
-  parameters::parameters() |>
-  parameters::print_md(
-    select = "{estimate}"
-  )
-```
-
-```{r}
-pred_male <-
-  coef(bw_lm1)["(Intercept)"] +
-  coef(bw_lm1)["sexmale"] +
-  coef(bw_lm1)["age"] * 36
-```
-
-$$
-\ba
-\condE{\Outvar}{M=1, A=36} 
-&= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 \\
-&=  `r pred_male`
-\ea
-$$ {#eq-pred-parallel-male-36}
-
-:::
+{{< include _subfiles/Linear-models-overview/_sol-pred-male-parallel.qmd >}}
 
 {{< slidebreak >}}
 
@@ -198,31 +113,7 @@ coef(bw_lm1)
 
 ---
 
-:::{.solution}
-
-$$
-\begin{aligned}
-& \condE{\Outvar}{M=1, A=36} - \condE{\Outvar}{M=0, A=36}\\
-&= 
-`r pred_male` - `r pred_female`\\
-&=
-`r pred_male - pred_female`
-\end{aligned}
-$$ {#eq-pred-parallel-sex-diff-36}
-
-Shortcut:
-
-$$
-\begin{aligned}
-& \condE{\Outvar}{M=1, A=36} - \condE{\Outvar}{M=0, A=36}\\
-&= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36) - 
-(\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36) \\
-&= \beta_M \\ 
-&=  `r coef(bw_lm1)["sexmale"]`
-\end{aligned}
-$$ {#eq-pred-parallel-sex-diff-36-short}
-
-:::
+{{< include _subfiles/Linear-models-overview/_sol-diff-sex-parallel.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-8.qmd >}}
 
@@ -268,45 +159,10 @@ $$ {#eq-BW-lm-interact-by-sex}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-fem-interact.qmd >}}
 
-```{r}
-#| code-fold: false
-#| echo: false
-bw_lm2 |>
-  parameters() |>
-  print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
-
 
 ---
 
-::: {.solution}
-\ 
-
-```{r}
-#| code-fold: false
-#| echo: false
-bw_lm2 |>
-  parameters() |>
-  print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
-
-```{r}
-pred_female <- coef(bw_lm2)["(Intercept)"] + coef(bw_lm2)["age"] * 36
-```
-
-$$
-\condE{\Outvar}{M=0, A=36} = 
-\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot (0 * 36) 
-=  `r pred_female`
-$$ {#eq-pred-interact-female-36} 
-
-:::
+{{< include _subfiles/Linear-models-overview/_sol-pred-fem-interact.qmd >}}
 
 {{< slidebreak >}}
 
@@ -314,37 +170,7 @@ $$ {#eq-pred-interact-female-36}
 
 ---
 
-::: solution
-\ 
-
-```{r}
-#| code-fold: false
-#| echo: false
-bw_lm2 |>
-  parameters() |>
-  print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
-
-```{r}
-pred_male <-
-  coef(bw_lm2)["(Intercept)"] +
-  coef(bw_lm2)["sexmale"] +
-  coef(bw_lm2)["age"] * 36 +
-  coef(bw_lm2)["sexmale:age"] * 36
-```
-
-$$
-\ba
-\condE{\Outvar}{M=1, A=36}
-&= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36\\
-&= `r pred_male`
-\ea
-$$ {#eq-pred-interact-male-36}
-
-:::
+{{< include _subfiles/Linear-models-overview/_sol-pred-interact-male-36.qmd >}}
 
 {{< slidebreak >}}
 
@@ -352,18 +178,7 @@ $$ {#eq-pred-interact-male-36}
 
 ---
 
-:::{.solution}
-
-$$
-\begin{aligned}
-& \condE{\Outvar}{M=1, A=36} - \condE{\Outvar}{M=0, A=36}\\ 
-&= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36)\\ 
-&\ \ \ \ \  -(\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot 0 \cdot 36) \\
-&= \beta_M + \beta_{AM}\cdot 36\\
-&=  `r pred_male - pred_female`
-\end{aligned}
-$$ {#eq-pred-interact-sex-diff-36}
-:::
+{{< include _subfiles/Linear-models-overview/_sol-diff-gender-interact.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-14.qmd >}}
 
