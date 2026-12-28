@@ -6,8 +6,8 @@
 rss0 <- deviance(bw_lm1)   # RSS of reduced model
 rss1 <- deviance(bw_lm2)   # RSS of full model
 n    <- nobs(bw_lm2)
-p1   <- length(coef(bw_lm1))
-p2   <- length(coef(bw_lm2))
+p1   <- bw_lm1 |> coef() |> length()
+p2   <- bw_lm2 |> coef() |> length()
 q    <- p2 - p1
 s2   <- rss1 / (n - p2)    # residual variance estimate from full model
 
