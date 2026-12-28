@@ -3,7 +3,9 @@ Adapted from @james2021islr2e [§7.5] and @wood2017generalized [§5--6].
 :::
 
 Regression splines force the modeler to make several choices --- basis type, number of knots, knot locations --- that affect the result.
-**Smoothing splines** sidestep that decision tree by taking a different route: they place a knot at every data point and then **penalize wiggliness** to control overfitting.
+[Smoothing splines](#def-smoothing-spline) sidestep that decision tree by taking a different route: <!-- check-forward-crossrefs: allow: this paragraph introduces the section's topic -->
+they place a [knot](#def-knot) at every distinct value $\predvari$ of the [covariate](@sds:def-covariate),
+and then *penalize wiggliness* to prevent [overfitting](@lds:def-overfitting).
 
 {{< slidebreak >}}
 
@@ -89,14 +91,9 @@ effective smoothness automatically.
 
 ## Smoothing splines vs regression splines
 
-| Aspect | Regression spline | Smoothing spline |
-|:--|:--|:--|
-| Knot count | Modeler picks $K$ (small) | One per data point ($\sim n$) |
-| Knot placement | Modeler or quantile rule | All $x_i$ values |
-| Smoothness control | Number of knots | Penalty parameter $\l$ |
-| Overfitting risk | Choose $K$ too large | Choose $\l$ too small |
-| Inference | Standard linear-model output | Bayesian / EDF-based |
-| Software default | `splines::ns(df = ...)` | `mgcv::s(...)`, `smooth.spline()` |
+@tbl-spline-comparison compares the two kinds of [spline](#def-spline).
+
+{{< include _subfiles/generalized-additive-models/_tbl-spline-comparison.qmd >}}
 
 The "inference" row reflects the typical software pairings shown in the last row, not a fundamental property of the bases.
 Regression splines fit via `splines::ns()` + `lm()` / `glm()` use the usual linear-model machinery;
