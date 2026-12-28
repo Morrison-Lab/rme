@@ -3,7 +3,7 @@
 #### Derivative of log-odds by odds
 
 If an [event](@pds:def-event) has positive [odds](#def-odds) $\odds$ and [log-odds](#def-logodds) $\logodds$,
-then the [derivative](@mds:def-derivative) $\dif{\logodds}{\odds}$ of the log-odds with respect to the odds is the [reciprocal](@mds:def-reciprocal) of the odds:
+then the [derivative](@mds:def-derivative) $\dif{\logodds}{\odds}$ of the log-odds with respect to the odds is the [reciprocal](@mcs:def-reciprocal) of the odds:
 
 $$\dif{\logodds}{\odds} = \frac{1}{\odds}$$ {#eq-d_logodds-d_odds}
 

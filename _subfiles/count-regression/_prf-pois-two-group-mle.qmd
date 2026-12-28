@@ -95,7 +95,7 @@ Because $\predvar_\iobs^2 = \predvar_\iobs$
 for $\predvar_\iobs \in \cb{0, 1}$,
 $\sumin \predvar_\iobs^2 \mean_\iobs = \sumin \predvar_\iobs \mean_\iobs = \mean_{\cdot 1}$
 and $\sumin \mean_\iobs = \mean_{\cdot 0} + \mean_{\cdot 1}$,
-so the [Hessian](@mds:def-hessian) of $\llik$ is
+so the [Hessian](@vcods:def-hessian) of $\llik$ is
 
 $$
 \underbrace{\hessian}_{2 \times 2}

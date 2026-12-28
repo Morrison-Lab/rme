@@ -8,7 +8,7 @@ The approximation is about `r round(0.05 - (1 - exp(-0.05)), 4)` too large,
 which is `r round(100 * (0.05 / (1 - exp(-0.05)) - 1), 1)`% of the exact value.
 
 The [Taylor series](@mds:def-taylor-series) of the [exponential function](@mds:def-exponential-function)
-shows where this [difference](@mds:def-difference) comes from.
+shows where this [difference](@mds:def-signed-difference) comes from.
 The exact value is $1 - \expf{-q^*_j(4.0)}$, whose expansion begins:
 
 $$

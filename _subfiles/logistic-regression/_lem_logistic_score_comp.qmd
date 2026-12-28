@@ -15,7 +15,7 @@ $$ {#eq-logistic-score-comp-chain}
 
 ::: proof
 Start from @lem-logistic-loglik-component,
-and apply the [vector chain rule](@mds:thm-chain-vec):
+and apply the [vector chain rule](@vcods:thm-chain-vec):
 
 $$
 \ba

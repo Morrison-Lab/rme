@@ -4,7 +4,7 @@
 In the [model](#def-logistic-regression) of @eq-wcgs-model-1,
 with the [odds ratio](#def-OR) $\ror(\Delta a = 1 \given P = p)$ of @eq-wcgs-or-age,
 the [exponential](@mds:def-exponential-function) of the age [coefficient](#def-linear-predictor) $\b_A$
-is this odds ratio for a one-year [difference](@mds:def-difference) in age,
+is this odds ratio for a one-year [difference](@mds:def-signed-difference) in age,
 among people with type B personalities ($P = 0$):
 
 $$

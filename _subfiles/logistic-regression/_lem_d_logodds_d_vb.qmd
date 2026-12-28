@@ -22,7 +22,7 @@ $$
 \ea
 $$ {#eq-d_eta_d_vb-proof}
 
-The second step is [the derivative of a linear combination](@mds:thm-deriv-lincom).
+The second step is [the derivative of a linear combination](@vcods:thm-deriv-lincom).
 :::
 
 {{< include _subfiles/logistic-regression/_lem_d_logodds_d_vb_notes-1.qmd >}}

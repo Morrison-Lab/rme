@@ -31,7 +31,7 @@ The [coefficient](#def-linear-predictor) $\b_A$ is the [slope of](@mds:def-slope
 for either sex.
 
 Sex is [discrete](@sds:def-discrete-var),
-so step 2 takes a [difference](@mds:def-difference):
+so step 2 takes a [difference](@mds:def-signed-difference):
 
 $$
 \ba

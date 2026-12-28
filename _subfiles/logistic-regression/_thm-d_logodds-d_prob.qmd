@@ -4,7 +4,7 @@
 
 If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob$, neither 0 nor 1,
 then the [derivative](@mds:def-derivative) of its [log-odds](#def-logodds) $\logodds$ with respect to that probability
-is the [reciprocal](@mds:def-reciprocal) of the probability of the event times the probability of no event:
+is the [reciprocal](@mcs:def-reciprocal) of the probability of the event times the probability of no event:
 
 $$\dif{\logodds}{\prob} = \frac{1}{\prob(1-\prob)}$$ {#eq-d_logodds-d_prob}
 

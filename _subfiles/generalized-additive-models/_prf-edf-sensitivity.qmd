@@ -1,6 +1,6 @@
 ::: proof
 Each [fitted value](#def-fitted-value) is one entry of $\matr{S}_\l \voutvar$,
-so its [partial derivative](@mds:def-partial-derivative) with respect to its own [outcome](#def-outcome) is
+so its [partial derivative](@vcods:def-partial-derivative) with respect to its own [outcome](#def-outcome) is
 
 $$
 \ba

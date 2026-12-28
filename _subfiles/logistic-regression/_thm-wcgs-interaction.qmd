@@ -4,7 +4,7 @@
 <!-- check-example-placement: allow: the example after the corollary checks this result and the corollary together -->
 In the [model](#def-logistic-regression) of @eq-wcgs-model-1,
 with [linear predictor](#def-linear-predictor) $\lincomp(p, a)$,
-the [interaction coefficient](#def-interaction-coefficient) $\b_{PA}$ is the [difference](@mds:def-difference) between two [slopes](@mds:def-slope) $\derivf{\lincomp(p, a)}{a}$ of the [log-odds](#def-logodds) over age,
+the [interaction coefficient](#def-interaction-coefficient) $\b_{PA}$ is the [difference](@mds:def-signed-difference) between two [slopes](@mds:def-slope) $\derivf{\lincomp(p, a)}{a}$ of the [log-odds](#def-logodds) over age,
 type A personalities ($P = 1$) minus type B personalities ($P = 0$):
 
 $$

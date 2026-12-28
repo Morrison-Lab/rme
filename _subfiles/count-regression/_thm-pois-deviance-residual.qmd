@@ -29,7 +29,7 @@ $$
 \ea
 $$ {#eq-pois-llik-one-obs}
 
-For $\outvar_\iobs > 0$, the [difference](@mds:def-difference) between the saturated and [fitted](@sds:def-fitted-model) terms is
+For $\outvar_\iobs > 0$, the [difference](@mds:def-signed-difference) between the saturated and [fitted](@sds:def-fitted-model) terms is
 
 $$
 \ba

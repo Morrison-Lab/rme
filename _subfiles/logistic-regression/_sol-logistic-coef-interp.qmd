@@ -128,7 +128,7 @@ $$
 \ea
 $$ {#eq-wcgs-betaA-difference}
 
-$\b_A$ is the difference in log-odds of CHD per one-year [difference](@mds:def-difference) in age,
+$\b_A$ is the difference in log-odds of CHD per one-year [difference](@mds:def-signed-difference) in age,
 between two people with type B personalities.
 
 {{< slidebreak >}}

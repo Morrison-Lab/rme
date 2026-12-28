@@ -26,7 +26,7 @@ $$
 $$ {#eq-rct-severity-means}
 
 By @eq-rct-ate,
-the [difference](@mds:def-difference) between the two [means](@pds:def-expectation) in @eq-rct-severity-means is the [ATE](#def-ate).
+the [difference](@mds:def-signed-difference) between the two [means](@pds:def-expectation) in @eq-rct-severity-means is the [ATE](#def-ate).
 It is also the treatment's effect in every [stratum](@sds:def-stratum):
 
 $$
