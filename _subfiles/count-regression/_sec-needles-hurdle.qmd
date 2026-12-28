@@ -3,9 +3,9 @@ The first block of the table describes the second part of the model.
 The "Zero-Inflation" block describes the first part.
 `glmmTMB` uses that name for hurdle models too.
 
+::: {#tbl-hurdle-nb}
+
 ```{r}
-#| tbl-cap: "Hurdle negative binomial model for the needle-sharing data"
-#| label: tbl-hurdle-nb
 hurdle_nb <- glmmTMB::glmmTMB(
   hurdle_formula,
   ziformula = ~ homeless,
@@ -18,3 +18,10 @@ hurdle_nb |>
   parameters(exponentiate = TRUE) |>
   print_md()
 ```
+
+[Hurdle negative binomial model](#def-hurdle-nb-reg) of the number of shared syringes in the past 30 days,
+in the needle-sharing study [@vittinghoff2e, Section 8.3.1].
+The first block gives exponentiated [coefficients](#def-linear-predictor) of the model for the positive [counts](@sds:def-count). <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
+The "Zero-Inflation" block gives [odds ratios](#def-OR) for a zero count. <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
+
+:::

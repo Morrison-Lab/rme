@@ -1,0 +1,14 @@
+::: notes
+Both zero-inflated models keep the zero-inflation (structural-zero) submodel
+parsimonious --- just the exposure, `ziformula = ~ homeless` ---
+matching @vittinghoff2e's `inflate(i.homeless)` [§8.3.1].
+
+A richer zero-inflation submodel is poorly identified here.
+With the [negative binomial](@pds:def-nb) in particular,
+the overdispersion parameter and the zero-inflation component
+both compete to explain the excess zeros.
+So adding several [covariates](@sds:def-covariate) to the submodel makes the [logistic](#def-logistic-regression) fit
+*separate*: its [coefficients](#def-linear-predictor) diverge and the exponentiated estimates
+([odds ratios](#def-OR)) run off to $\pm\infty$.
+Keeping the submodel small avoids that.
+:::

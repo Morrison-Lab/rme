@@ -1,0 +1,26 @@
+::: {#tbl-zeroinf-poisson}
+
+```{r}
+library(glmmTMB)
+zinf_pois <- glmmTMB(
+  family = "poisson",
+  data = needles,
+  formula = shared_syr ~ homeless +
+    age + sex + ethn + polydrug + hivstat + sexabuse + hplsns,
+  # the zero-inflation submodel uses the exposure, matching Vittinghoff's
+  # `inflate(i.homeless)` (@vittinghoff2e, §8.3.1)
+  ziformula = ~ homeless
+)
+stopifnot(zinf_pois$fit$convergence == 0, zinf_pois$sdr$pdHess)
+
+zinf_pois |>
+  parameters(exponentiate = TRUE) |>
+  print_md()
+```
+
+[Zero-inflated Poisson model](#def-zip-reg) of the number of shared syringes in the past 30 days,
+in the needle-sharing study [@vittinghoff2e, Section 8.3.1].
+The first block gives exponentiated [coefficients](#def-linear-predictor) of the [count](@sds:def-count) part. <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
+The "Zero-Inflation" block gives [odds ratios](#def-OR) for being a [structural zero](#def-structural-zero). <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
+
+:::

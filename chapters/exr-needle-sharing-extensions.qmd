@@ -37,14 +37,21 @@ matching @eq-nb-reg-var,
 and `sigma(glm1_nb)` returns $\est{\rho}$.
 :::
 
+@tbl-needles-nb gives the [estimates](@sds:def-estimate).
+
+::: {#tbl-needles-nb}
+
 ```{r}
-#| tbl-cap: "Negative binomial model for needle-sharing data"
-#| label: tbl-needles-nb
 # show the log-mean coefficients, on the same scale as the comparison table
 glm1_nb |>
   parameters() |>
   print_md()
 ```
+
+[Negative binomial regression model](#def-nb-reg) of the number of shared syringes in the past 30 days,
+in the needle-sharing study [@vittinghoff2e, Section 8.3.1], with untransformed [coefficients](#def-linear-predictor).
+
+:::
 
 ---
 
@@ -58,9 +65,11 @@ The [negative binomial](@pds:def-nb) standard errors are several times
 the Poisson standard errors,
 reflecting the excess variability of the [outcome](#def-outcome).
 
+@tbl-compare-poisson-nb puts the two sets of [estimates](@sds:def-estimate) side by side.
+
+::: {#tbl-compare-poisson-nb}
+
 ```{r}
-#| tbl-cap: "Poisson vs. Negative Binomial regression estimates"
-#| label: tbl-compare-poisson-nb
 tibble(
   Parameter = names(coef(glm1)),
   `Poisson Coef` = coef(glm1),
@@ -70,6 +79,12 @@ tibble(
 ) |>
   pander::pander()
 ```
+
+[Coefficients](#def-linear-predictor) (Coef) and [standard errors](@sds:def-SE) (SE)
+of the [Poisson regression model](#def-poisson-reg) and the [negative binomial regression model](#def-nb-reg) (NB)
+of the number of shared syringes in the needle-sharing study.
+
+:::
 
 {{< slidebreak >}}
 
