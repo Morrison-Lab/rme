@@ -4,5 +4,5 @@
 Use R to fit the rescaled [interaction](#def-interaction) model, with $A^* = A - 36$ weeks
 in place of $A$ in [Model @eq-BW-lm-interact].
 
-Which [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) differ from those of the original model?
+Compare its [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) with those of the original model.
 :::

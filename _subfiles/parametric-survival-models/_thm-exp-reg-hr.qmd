@@ -1,0 +1,12 @@
+:::{#thm-exp-reg-hr}
+#### The hazard ratio in exponential regression is constant over time
+
+In an [exponential regression model](#def-exp-reg),
+the [hazard ratio](#def-hazard-ratio) between [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+has the same value at every time $t \ge 0$:
+
+$$
+\hr(t \given \vx : \vxs) = \expf{\devof{\vx}{\vxs} \cd \vb}
+$$ {#eq-exp-reg-hr}
+
+:::

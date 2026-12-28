@@ -1,0 +1,20 @@
+:::{#exm-number-at-risk-cartoon}
+#### Number at risk in a study of eight people
+
+The [risk set](#def-risk-set) at time 4 in @exm-risk-set-cartoon has six people in it,
+so the [number at risk at time](#def-number-at-risk) 4 is:
+
+$$
+\ba
+r(4)
+&= \card{\set{3, 4, 5, 6, 7, 8}}
+&& \text{(the risk set at time 4)}
+\\
+&= 6
+&& \text{(count the people)}
+\ea
+$$ {#eq-number-at-risk-cartoon}
+
+@fig-risk-set-dropout-cartoon prints this number above time 4.
+
+:::

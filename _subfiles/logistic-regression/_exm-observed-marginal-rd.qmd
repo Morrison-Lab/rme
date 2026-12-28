@@ -1,0 +1,62 @@
+:::{#exm-observed-marginal-rd}
+#### Estimated observed marginal risk difference in the WCGS
+
+@exm-wcgs-observed-marginal-risks [estimates](@sds:def-estimate) the two [observed marginal risks](#def-observed-marginal-risk) of CHD,
+$\eprobf{1}$ for Type A men and $\eprobf{0}$ for Type B men.
+The [observed marginal risk difference](#def-observed-marginal-rd) is estimated by their difference: <!-- check-term-links: allow: the subtraction of two numbers, which the linked definition states -->
+
+```{r}
+#| label: wcgs-observed-marginal-rd
+rd_obs <- pi1_obs - pi0_obs
+rd_obs
+```
+
+$$
+\ba
+\eOMRD
+&= \eprobf{1} - \eprobf{0}
+&& \text{(definition)}
+\\
+&\approx `r round(pi1_obs, 4)` - `r round(pi0_obs, 4)`
+&& \text{(substitute)}
+\\
+&\approx `r round(rd_obs, 4)`
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-observed-marginal-rd}
+
+@fig-observed-marginal-rd draws the estimate as the length of the line between the two observed marginal risks.
+
+::: {#fig-observed-marginal-rd}
+
+```{r}
+#| label: observed-marginal-rd-plot
+#| code-fold: true
+#| fig-height: 2
+#| fig-alt: >-
+#|   Two dots on a horizontal axis for the estimated risk of CHD,
+#|   joined by a line.
+#|   The dot for Type B men is at about 0.05.
+#|   The dot for Type A men is at about 0.11.
+#|   The line between them is about 0.06 long.
+observed_risks <- tibble::tribble(
+  ~behavior, ~risk,
+  "Type A", pi1_obs,
+  "Type B", pi0_obs
+)
+ggplot2::ggplot(observed_risks) +
+  ggplot2::aes(x = risk, y = "") +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 4) +
+  ggplot2::geom_text(ggplot2::aes(label = behavior), vjust = -1.5) +
+  ggplot2::xlim(0, 0.13) +
+  ggplot2::labs(x = "Estimated risk of CHD by 1969", y = NULL) +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD in the WCGS.
+The line between them shows the [observed marginal risk difference](#def-observed-marginal-rd).
+
+:::
+
+:::

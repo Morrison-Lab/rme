@@ -6,7 +6,7 @@
 Let $\Outvar_1, \ldots, \Outvar_{\nobs} \siid \Pois(\rate)$,
 with the [score function](@sds:def-score) $\score(\rate; \vy)$ of [Exercise @exr-prac-score-zero-score].
 
-Derive the [Hessian](@sds:def-hessian) $\hess(\rate; \vy) = \dderiv{\rate}\llik(\rate; \vy)$.
+Derive the [Hessian](@sds:def-hessian) $\hess(\rate; \vy) \eqdef \dif{\score(\rate; \vy)}{\rate}$.
 :::
 
 {{< slidebreak >}}
@@ -19,9 +19,11 @@ $\score(\rate; \vy) = \frac{\nobs\outbar}{\rate} - \nobs$.
 $$
 \ba
 \hess(\rate; \vy)
-&= \deriv{\rate}\sb{\frac{\nobs\outbar}{\rate} - \nobs}
+&= \dif{}{\rate}\sb{\frac{\nobs\outbar}{\rate} - \nobs}
+&& \text{(substitute the score)}
 \\
 &= -\frac{\nobs\outbar}{\rate^2}
+&& \text{(power rule)}
 \ea
 $$ {#eq-prac-mle-se-hessian}
 

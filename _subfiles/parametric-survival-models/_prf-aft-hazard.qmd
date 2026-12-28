@@ -1,0 +1,35 @@
+::: proof
+
+Let $u \eqdef t \cd \accelfactorf{\vx}$ be the rescaled time.
+
+$$
+\ba
+\condhaz{t}{\vx}
+&= \dif{}{t} \condcuhaz{t}{\vx}
+&& \text{(derivative of cumulative hazard)}
+\\
+&= \dif{}{t} \cuhaz_0\paren{t \cd \accelfactorf{\vx}}
+&& \text{(AFT cumulative hazard)}
+\\
+&= \dif{\cuhaz_0(u)}{u} \cd \dif{u}{t}
+&& \text{(chain rule)}
+\\
+&= \haz_0(u) \cd \dif{u}{t}
+&& \text{(derivative of cumulative hazard)}
+\\
+&= \haz_0(u) \cd \accelfactorf{\vx}
+&& \text{(slope of } u \text{ in } t \text{)}
+\\
+&= \haz_0\paren{t \cd \accelfactorf{\vx}} \cd \accelfactorf{\vx}
+&& \text{(substitute } u \text{)}
+\\
+&= \accelfactorf{\vx} \cd \haz_0\paren{t \cd \accelfactorf{\vx}}
+&& \text{(reorder factors)}
+\ea
+$$ {#eq-prf-aft-hazard}
+
+The first and fourth steps use the
+[hazard written as a derivative](#thm-h-logS).
+Minus the [log](@mds:def-natural-log) of [survival](#def-surv-fn) is the [cumulative hazard](#def-cuhaz).
+
+:::

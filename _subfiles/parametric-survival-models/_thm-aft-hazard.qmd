@@ -1,0 +1,12 @@
+:::{#thm-aft-hazard}
+#### An AFT model rescales both the time and the size of the baseline hazard
+
+Suppose that the conditions of @thm-aft-cuhaz hold,
+and that the [baseline hazard](#def-base-hazard) $\haz_0$ is [continuous at](@mds:def-continuous) time $t \cd \accelfactorf{\vx}$.
+Then the [hazard](#def-hazard) for [covariate pattern](@sds:def-covariate-pattern) $\vx$ is:
+
+$$
+\condhaz{t}{\vx} = \accelfactorf{\vx} \cd \haz_0\paren{t \cd \accelfactorf{\vx}}
+$$ {#eq-aft-hazard}
+
+:::

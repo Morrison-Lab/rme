@@ -6,16 +6,16 @@ Consider a [logistic regression model](#def-logistic-regression) with a single [
 
 $$
 \ba
-\Outvar_\iobs \given \Predvar_\iobs &\simind \Ber(\prob(\Predvar_\iobs))
+\Outvar_\iobs \given \Predvar_\iobs &\simind \Ber(\probf{\Predvar_\iobs})
 \\
-\prob(\predvar) &= \expitf{\logodds(\predvar)}
+\probf{\predvar} &= \expitf{\logoddsf{\predvar}}
 \\
-&= \prob(\odds(\logodds(\predvar)))
+&= \probf{\odds(\logoddsf{\predvar})}
 \\
-\logodds(\predvar) &= \alpha + \regcoef \predvar
+\logoddsf{\predvar} &= \alpha + \regcoef \predvar
 \ea
 $$ {#eq-unipredictor-logreg}
 
-Find the [derivative](@mds:def-derivative) $\dif{\prob}{\predvar}$ of $\prob(\predvar) = \condE{\Outvar}{\Predvar=\predvar}$ with respect to $\predvar$.
+Find $\dif{\prob}{\predvar}$, the [derivative of](@mds:def-derivative) $\probf{\predvar} = \condE{\Outvar}{\Predvar=\predvar}$ with respect to $\predvar$.
 
 :::

@@ -1,0 +1,24 @@
+:::{#exm-causal-marginal-risk-as-mean}
+#### The two values for Type A behavior agree
+
+<!-- no-figure: the example computes one number from another, and a plot of one number shows nothing more -->
+
+@exm-causal-marginal-risk-illustration supposes a [causal marginal risk](#def-causal-marginal-risk)
+of $\potprob{1} = `r round(pi1_direct, 3)`$.
+The [potential mean](#def-potential-mean) computed from it is:
+
+$$
+\ba
+\mean_1
+&= 1 \cdot `r round(pi1_direct, 3)` + 0 \cdot `r round(1 - pi1_direct, 3)`
+&& \text{(expectation of a binary variable)}
+\\
+&= `r round(pi1_direct, 3)`
+&& \text{(simplify)}
+\ea
+$$ {#eq-exm-causal-marginal-risk-as-mean}
+
+The result is equal to $\potprob{1}$,
+as @thm-causal-marginal-risk-equals-mean says.
+
+:::

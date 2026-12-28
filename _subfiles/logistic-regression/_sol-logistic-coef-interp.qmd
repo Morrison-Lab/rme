@@ -1,0 +1,304 @@
+:::{#sol-logistic-coef-interp}
+
+#### Interpretations of the coefficients of the WCGS interaction model
+
+```{r}
+#| include: false
+age_offset <- 0L
+```
+
+The [odds](#def-odds) of CHD at [covariate](#def-predictors) values $(p, a)$ are denoted
+
+$$\odds(p, a) \eqdef \oddst(\Outvar = 1 \given P = p, A = a)$$ {#eq-wcgs-odds-pa}
+
+These odds are the [exponential](@mds:def-exponential-function) of the [log-odds](#def-logodds):
+$\odds(p, a) = \expf{\lincomp(p, a)}$.
+
+**[Intercept term](#def-linear-predictor).**
+At $p = 0$ and $a = 0$, the [linear predictor](#def-linear-predictor) is
+
+$$
+\ba
+\lincomp(0, 0) &= \b_0 + \b_P \cd 0 + \b_A \cd 0 + \b_{PA} \cd 0 \cd 0
+&& \text{(model equation at } p = 0, a = 0 \text{)}
+\\
+&= \b_0 + 0 + 0 + 0
+&& \text{(multiply by zero)}
+\\
+&= \b_0
+&& \text{(add zeros)}
+\ea
+$$ {#eq-wcgs-intxn-beta0}
+
+$\b_0$ is the log-odds of CHD for a `r age_offset`-year-old person with a type B personality.
+
+::: notes
+
+WCGS participants were 39 to 59 years old at enrollment [@rosenman1975coronary, p. 872].
+Age `r age_offset` is far outside the observed [data](@sds:def-data-set).
+This [intercept term](#def-linear-predictor) is therefore an extrapolation.
+Centering age at a representative value
+(replacing $A$ with $A - \bar{A}$)
+is the standard remedy.
+The intercept term is then the [log-odds](#def-logodds) at the mean age.
+There are [observations](@sds:def-observation) near that age.
+
+:::
+
+{{< slidebreak >}}
+
+On the [odds scale](#def-odds),
+
+$$
+\ba
+\expf{\b_0}
+&= \expf{\lincomp(0, 0)}
+&& \text{(} \b_0 \text{ as a log-odds)}
+\\
+&= \odds(0, 0)
+&& \text{(exponential of log-odds)}
+\\
+&= \frac{\condPr{\Outvar = 1}{P = 0, A = 0}}{1 - \condPr{\Outvar = 1}{P = 0, A = 0}}
+&& \text{(definition of odds)}
+\\
+&= \frac{\condPr{\Outvar = 1}{P = 0, A = 0}}{\condPr{\Outvar = 0}{P = 0, A = 0}}
+&& \text{(complement rule)}
+\ea
+$$ {#eq-wcgs-exp-beta0}
+
+$\expf{\b_0}$ is the odds of CHD for a `r age_offset`-year-old person with a type B personality.
+
+::: notes
+
+The [odds](#def-odds) in @eq-wcgs-exp-beta0 are also evaluated at age `r age_offset`,
+outside the cohort's ages of 39 to 59 years.
+Centering age before fitting gives an [intercept term](#def-linear-predictor) whose odds are evaluated at the mean age instead.
+
+:::
+
+{{< slidebreak >}}
+
+**Age [coefficient](#def-linear-predictor).**
+At $p = 0$, the [derivative of](@vcods:def-partial-derivative) the log-odds with respect to age is
+
+$$
+\ba
+\derivf{\lincomp(0, a)}{a}
+&= \deriv{a} \paren{\b_0 + \b_P \cd 0 + \b_A a + \b_{PA} \cd 0 \cd a}
+&& \text{(model equation at } p = 0 \text{)}
+\\
+&= \deriv{a} \paren{\b_0 + 0 + \b_A a + 0}
+&& \text{(multiply by zero)}
+\\
+&= \deriv{a} \paren{\b_0 + \b_A a}
+&& \text{(add zeros)}
+\\
+&= \deriv{a} \b_0 + \deriv{a} \paren{\b_A a}
+&& \text{(derivative of a sum)}
+\\
+&= 0 + \b_A
+&& \text{(differentiate)}
+\\
+&= \b_A
+&& \text{(add zero)}
+\ea
+$$ {#eq-wcgs-intxn-betaA}
+
+$\b_A$ is the [slope of](@mds:def-slope) the log-odds of CHD over age, among people with type B personalities.
+
+{{< slidebreak >}}
+
+The [difference in log-odds](#def-difflogodds) between two ages one year apart is the same number:
+
+$$
+\ba
+&\lincomp(0, a + 1) - \lincomp(0, a)
+\\
+&= \paren{\b_0 + \b_A (a + 1)} - \paren{\b_0 + \b_A a}
+&& \text{(model equation at } p = 0 \text{)}
+\\
+&= \paren{\b_0 + \b_A a + \b_A} - \paren{\b_0 + \b_A a}
+&& \text{(distribute } \b_A \text{)}
+\\
+&= \b_0 + \b_A a + \b_A - \b_0 - \b_A a
+&& \text{(distribute the minus sign)}
+\\
+&= \b_A
+&& \text{(cancel } \b_0 \text{ and } \b_A a \text{)}
+\ea
+$$ {#eq-wcgs-betaA-difference}
+
+$\b_A$ is the difference in log-odds of CHD per one-year [difference](@mds:def-difference) in age,
+between two people with type B personalities.
+
+{{< slidebreak >}}
+
+The [odds ratio](#def-OR) for a one-year difference in age, among people with personality type $p$, is denoted
+
+$$\ror(\Delta a = 1 \given P = p) \eqdef \frac{\odds(p, a + 1)}{\odds(p, a)}$$ {#eq-wcgs-or-age}
+
+At $p = 0$ this odds ratio is $\expf{\b_A}$:
+
+$$
+\ba
+\expf{\b_A}
+&= \expf{\lincomp(0, a + 1) - \lincomp(0, a)}
+&& \text{(} \b_A \text{ as a difference in log-odds)}
+\\
+&= \frac{\expf{\lincomp(0, a + 1)}}{\expf{\lincomp(0, a)}}
+&& \text{(exponential of a difference)}
+\\
+&= \frac{\odds(0, a + 1)}{\odds(0, a)}
+&& \text{(exponential of log-odds)}
+\\
+&= \ror(\Delta a = 1 \given P = 0)
+&& \text{(definition of this odds ratio)}
+\ea
+$$ {#eq-wcgs-exp-betaA}
+
+Among people with type B personalities,
+the odds of CHD are multiplied by $\expf{\b_A}$ per one-year difference in age.
+
+{{< slidebreak >}}
+
+**Personality coefficient.**
+At $a = 0$, the difference in log-odds between the two personality types is
+
+$$
+\ba
+&\lincomp(1, 0) - \lincomp(0, 0)
+\\
+&= \paren{\b_0 + \b_P \cd 1 + \b_A \cd 0 + \b_{PA} \cd 1 \cd 0} - \b_0
+&& \text{(model equation)}
+\\
+&= \paren{\b_0 + \b_P} - \b_0
+&& \text{(simplify the products)}
+\\
+&= \b_P
+&& \text{(cancel } \b_0 \text{)}
+\ea
+$$ {#eq-wcgs-intxn-betaP}
+
+$\b_P$ is the difference in log-odds of CHD
+between a `r age_offset`-year-old person with a type A personality
+and a `r age_offset`-year-old person with a type B personality.
+
+{{< slidebreak >}}
+
+On the odds scale,
+
+$$
+\ba
+\expf{\b_P}
+&= \expf{\lincomp(1, 0) - \lincomp(0, 0)}
+&& \text{(} \b_P \text{ as a difference in log-odds)}
+\\
+&= \frac{\expf{\lincomp(1, 0)}}{\expf{\lincomp(0, 0)}}
+&& \text{(exponential of a difference)}
+\\
+&= \frac{\odds(1, 0)}{\odds(0, 0)}
+&& \text{(exponential of log-odds)}
+\ea
+$$ {#eq-wcgs-exp-betaP}
+
+$\expf{\b_P}$ is the odds ratio of CHD
+for a `r age_offset`-year-old person with a type A personality
+versus a `r age_offset`-year-old person with a type B personality.
+
+{{< slidebreak >}}
+
+**[Interaction coefficient](#def-interaction-coefficient).**
+At $p = 1$, the [slope of](@mds:def-slope) the log-odds over age is
+
+$$
+\ba
+\derivf{\lincomp(1, a)}{a}
+&= \deriv{a} \paren{\b_0 + \b_P \cd 1 + \b_A a + \b_{PA} \cd 1 \cd a}
+&& \text{(model at } p = 1 \text{)}
+\\
+&= \deriv{a} \paren{\b_0 + \b_P + \b_A a + \b_{PA} a}
+&& \text{(multiply by one)}
+\\
+&= \deriv{a} \b_0 + \deriv{a} \b_P + \deriv{a} \paren{\b_A a} + \deriv{a} \paren{\b_{PA} a}
+&& \text{(derivative of a sum)}
+\\
+&= 0 + 0 + \b_A + \b_{PA}
+&& \text{(differentiate)}
+\\
+&= \red{\b_A + \b_{PA}}
+&& \text{(add zeros)}
+\ea
+$$ {#eq-wcgs-slope-type-a}
+
+The [slope](@mds:def-slope) at $p = 0$ is $\teal{\b_A}$, by @eq-wcgs-intxn-betaA.
+The difference between the two slopes is
+
+$$
+\ba
+\derivf{\lincomp(1, a)}{a} - \derivf{\lincomp(0, a)}{a}
+&= \paren{\red{\b_A + \b_{PA}}} - \teal{\b_A}
+&& \text{(substitute the two slopes)}
+\\
+&= \b_{PA}
+&& \text{(cancel } \b_A \text{)}
+\ea
+$$ {#eq-wcgs-intxn-betaPA}
+
+$\b_{PA}$ is the difference in the slopes of log-odds over age
+between people with type A personalities and people with type B personalities.
+
+{{< slidebreak >}}
+
+Among people with type A personalities, the difference in log-odds per one-year difference in age is
+
+$$
+\ba
+&\lincomp(1, a + 1) - \lincomp(1, a)
+\\
+&= \paren{\b_0 + \b_P + (\b_A + \b_{PA}) (a + 1)} - \paren{\b_0 + \b_P + (\b_A + \b_{PA}) a}
+&& \text{(model)}
+\\
+&= (\b_A + \b_{PA}) (a + 1) - (\b_A + \b_{PA}) a
+&& \text{(cancel)}
+\\
+&= \b_A + \b_{PA}
+&& \text{(factor)}
+\ea
+$$ {#eq-wcgs-type-a-difference}
+
+The odds ratio in this group is
+
+$$
+\ba
+&\ror(\Delta a = 1 \given P = 1)
+\\
+&= \frac{\odds(1, a + 1)}{\odds(1, a)}
+&& \text{(definition of this odds ratio)}
+\\
+&= \expf{\lincomp(1, a + 1) - \lincomp(1, a)}
+&& \text{(ratio of exponentials)}
+\\
+&= \expf{\b_A + \b_{PA}}
+&& \text{(substitute the difference)}
+\\
+&= \expf{\b_{PA}} \cd \expf{\b_A}
+&& \text{(exponential of a sum)}
+\\
+&= \expf{\b_{PA}} \cd \ror(\Delta a = 1 \given P = 0)
+&& \text{(} \expf{\b_A} \text{ as an odds ratio)}
+\ea
+$$ {#eq-wcgs-or-type-a}
+
+Dividing both sides by $\ror(\Delta a = 1 \given P = 0)$ gives
+
+$$
+\expf{\b_{PA}} =
+\frac
+{\ror(\Delta a = 1 \given P = 1)}
+{\ror(\Delta a = 1 \given P = 0)}
+$$ {#eq-wcgs-exp-betaPA}
+
+$\expf{\b_{PA}}$ is the [ratio](@mds:def-ratio) of the two odds ratios per one-year difference in age:
+the one for people with type A personalities over the one for people with type B personalities.
+
+:::

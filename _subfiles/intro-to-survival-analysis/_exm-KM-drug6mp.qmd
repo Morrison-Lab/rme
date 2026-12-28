@@ -1,10 +1,32 @@
 
 :::::{#exm-KM-drug6mp}
-#### Kaplan-Meier curve for `drug6mp` data
+#### Kaplan-Meier estimate for the 6-MP patients
 
-@fig-KM-mp6 shows the [Kaplan-Meier estimate](#def-KM-estimator) of the [survival curve](#def-surv-fn)
-for the patients who received 6-MP in the `drug6mp` dataset
-(we will see code to produce figures like this one shortly):
+Of the 21 patients who received 6-MP,
+3 relapsed in week 6.
+In week 7, 17 patients were still [at risk](#def-number-at-risk),
+and 1 relapsed.
+The [Kaplan-Meier estimate](#def-KM-estimator) at week 7 has two factors:
+
+$$
+\ba
+\eskmf{7}
+&= \est{\cs}_1 \cd \est{\cs}_2
+&& \text{(two event times up to week 7)}
+\\
+&= \devof{1}{\frac{3}{21}} \cd \devof{1}{\frac{1}{17}}
+&& \text{(definition of } \est{\cs}_i \text{)}
+\\
+&= \frac{18}{21} \cd \frac{16}{17}
+&& \text{(subtract)}
+\\
+&\approx 0.807
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-km-drug6mp-week-7}
+
+So the [estimated](@sds:def-estimate) [probability](@pds:def-probability) of staying in remission for more than 7 weeks is about 81%.
+@fig-KM-mp6 shows the [estimate](@sds:def-estimate) of the [survival function](#def-surv-fn) at every time.
 
 :::{#fig-KM-mp6}
 ```{r}
@@ -16,23 +38,36 @@ data(drug6mp)
 library(dplyr)
 library(survival)
 
-km_model1 <-
+km_6mp <-
   drug6mp |>
   mutate(surv = Surv(t2, relapse)) |>
   survfit(formula = surv ~ 1, data = _)
 
+km_6mp_steps <-
+  tibble::tibble(
+    week = km_6mp$time,
+    surv = km_6mp$surv,
+    n_censored = km_6mp$n.censor
+  ) |>
+  tibble::add_row(week = 0, surv = 1, n_censored = 0, .before = 1)
+km_6mp_censored <- km_6mp_steps |> filter(n_censored > 0)
+
 library(ggfortify)
-km_model1 |>
-  autoplot(
-    mark.time = TRUE,
-    conf.int = FALSE
-  ) +
-  expand_limits(y = 0) +
-  xlab("Time in remission (weeks)") +
-  ylab("KM Survival Curve")
+km_6mp_steps |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = week, y = surv) +
+  ggplot2::geom_step() +
+  ggplot2::geom_point(data = km_6mp_censored, shape = "cross", size = 2) +
+  ggplot2::ylim(0, 1) +
+  ggplot2::labs(
+    x = "Time in remission (weeks)",
+    y = "Estimated probability of remission"
+  )
 ```
 
-Kaplan-Meier Survival Curve for 6-MP Patients
+[Kaplan-Meier estimate](#def-KM-estimator) of the [survival function](#def-surv-fn) for the 21 patients who received 6-MP.
+Crosses mark the [censored](#def-right-censor) times.
+
 :::
 
 :::::

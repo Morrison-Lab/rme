@@ -1,0 +1,17 @@
+:::{#def-cond-predicted-risk}
+#### Conditional predicted risk, conditional risk
+
+<!-- wiktionary-link: no-entry: Conditional predicted risk, conditional risk -->
+
+The **conditional predicted risk** or **conditional risk** of a [binary outcome](@sds:def-binary-var) $\Outvar$
+at level $\trtvar$ of an [exposure](@pds:def-exposure) $\Trtvar$ and value $z$ of a [covariate](#def-predictors) $Z$
+is the [conditional probability](@pds:def-conditional-prob) in the [population](@sds:def-population)
+that $\Outvar = 1$,
+given that the exposure is $\trtvar$ and the covariate is $z$.
+It is denoted $\probf{\trtvar, z}$:
+
+$$
+\probf{\trtvar, z} \eqdef \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}
+$$ {#eq-def-cond-predicted-risk}
+
+:::

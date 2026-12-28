@@ -1,5 +1,5 @@
 # Keep the files this site shares with the lab's other sites the same as their
-# originals in Morrison-Lab/gha.
+# originals in Morrison-Lab/gha and Morrison-Lab/qwt.
 # The weekly run (or a manual dispatch) copies each file at its upstream commit,
 # records the commits and sha256 hashes in the manifest,
 # and opens a pull request only when something changed.
@@ -28,6 +28,7 @@ jobs:
         dependency-graph
       dest-files: |
         Morrison-Lab/gha:build-dependency-graph/dependency-graph.js=chapters/dependency-graph.js
+        Morrison-Lab/qwt:fit-slide-math.html=fit-slide-math.html
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:

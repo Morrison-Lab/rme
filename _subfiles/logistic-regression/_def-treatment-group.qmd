@@ -1,0 +1,12 @@
+:::{#def-treatment-group}
+
+#### Treatment group
+
+<!-- def-prose-ok: the definition names a set of people, and a formula would add nothing -->
+<!-- check-example-placement: allow: the control group is defined next, and one example then shows both groups -->
+
+In a study that compares [treatments](@pds:def-exposure),
+a **treatment group** is the set of participants who receive the treatment of interest
+[@wikipedia_treatment_control_groups; @me4, Chapter 6].
+
+:::

@@ -1,0 +1,30 @@
+:::{#thm-km-gaps}
+#### Reaching a possible event time is equivalent to surviving past the previous one
+
+Suppose that the event time $T$ is [discrete](@pds:def-discrete-rv). <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+Let $t_1, t_2, \dots$ be its possible values in increasing order, all of them positive.
+Let $t_0 \eqdef 0$.
+Then reaching a possible event time $t_i$ is equivalent to surviving past the previous one, $t_{i-1}$, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+and the two have the same [probability](@pds:def-probability): <!-- check-prose-symbols: allow: the display equation shows it -->
+
+$$
+\Prf{T \ge t_i} = \Prf{T > t_{i-1}}
+$$ {#eq-km-gaps}
+:::
+
+:::{.proof}
+No possible value of $T$ is between $t_{i-1}$ and $t_i$.
+So whenever $T$ is greater than $t_{i-1}$,
+it is at least $t_i$.
+Conversely, $t_i$ is greater than $t_{i-1}$,
+so whenever $T$ is at least $t_i$,
+it is greater than $t_{i-1}$.
+The two [events](@pds:def-event) are therefore the same:
+
+$$
+\set{T \ge t_i} = \set{T > t_{i-1}}
+$$ {#eq-km-gaps-events}
+
+One event has one [probability](@pds:def-probability),
+and @eq-km-gaps follows.
+:::

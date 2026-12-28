@@ -1,0 +1,14 @@
+:::{#thm-aft-cuhaz}
+#### The cumulative hazard in an AFT model is the baseline one at the rescaled time
+
+Suppose that an [event](@pds:def-event) time follows an [AFT model](#def-aft)
+with [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx}$,
+and that $\surv_0(t \cd \accelfactorf{\vx}) > 0$.
+Let $\cuhaz_0$ be the [baseline cumulative hazard](#def-base-cuhaz).
+Then the [cumulative hazard](#def-cuhaz) for [covariate pattern](@sds:def-covariate-pattern) $\vx$ is:
+
+$$
+\condcuhaz{t}{\vx} = \cuhaz_0\paren{t \cd \accelfactorf{\vx}}
+$$ {#eq-aft-cuhaz}
+
+:::

@@ -13,7 +13,7 @@ For each sex, the [observations](@sds:def-observation) scatter on both sides of 
 
 ---
 
-#### Fitted model for `hers` data {.smaller}
+### Fitted model for `hers` data {.smaller}
 
 Consider the `hers` data from @vittinghoff2e.
 

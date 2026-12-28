@@ -1,0 +1,16 @@
+:::{#def-na-surv-est}
+#### Nelson-Aalen estimator of the survival function
+
+<!-- wiktionary-link: no-entry: Nelson-Aalen estimator of the survival function -->
+
+Let $\survf{t}$ be a [survival function](#def-surv-fn),
+and let $\ecuhaz_{NA}(t)$ be the [Nelson-Aalen estimator](#def-na-cuhaz-est) of its [cumulative hazard](#def-cuhaz) $\cuhaz(t)$.
+The **Nelson-Aalen estimator of the survival function** $\survf{t}$ replaces the cumulative hazard with $\ecuhaz_{NA}(t)$
+in the [identity](#cor-surv-int-haz) $\survf{t} = \expf{-\cuhaz(t)}$
+[@klein2003survival, p. 94]:
+
+$$
+\esnaaf{t} \eqdef \expf{-\ecuhaz_{NA}(t)}
+$$ {#eq-na-surv-est}
+
+:::

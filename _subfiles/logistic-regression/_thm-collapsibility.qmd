@@ -1,64 +1,37 @@
 :::{#thm-collapsibility}
 
-#### Which estimands are collapsible?
+#### The causal marginal risk difference is collapsible
 
-For **causal** [estimands](@sds:def-estimand) (@def-causal-marginal-risk),
-and under the identification assumptions of @thm-causal-marginal-risk,
-the collapsibility criterion (@def-collapsibility) is evaluated with respect to the **marginal** distribution $f_Z(z)$.
-Additive (difference) measures are [collapsible](#def-collapsibility);
-ratio and [log-odds](#def-logodds) measures are not collapsible in general.
+<!-- check-example-placement: allow: the example of this result comes right after the definition of collapsibility, which it illustrates too -->
 
-For **observational** estimands (@def-observed-marginal-risk),
-the marginal measure uses the conditional distribution
-$f_{Z \mid A}(z \mid a)$ as weights rather than the marginal $f_Z(z)$.
-Collapsibility with respect to $f_Z$ therefore holds
-in particular when $Z \ind A$ (no [confounding](#def-confounding-obs)). <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+Let $Z$ be a [covariate](#def-predictors),
+and make the assumptions of @thm-causal-marginal-risk.
+Then the [causal marginal risk difference](#def-causal-marginal-rd) $\CMRD$
+is the [expectation of](@pds:def-expectation) the [conditional risk difference](#def-cond-rd) $\RD\paren{Z}$:
+
+$$
+\CMRD = \E{\RD\paren{Z}}
+$$ {#eq-rd-collapsible}
+
+:::
 
 ::: {.proof}
 
-Additive measures are collapsible by linearity of [expectation](@pds:def-expectation),
-applying the causal-marginal-risk identity (@thm-causal-marginal-risk)
-to each potential probability:
-
 $$
 \ba
-\pi_1 - \pi_0
-&= \E{\pi(1,Z)} - \E{\pi(0,Z)}
-&& \text{[causal marginal risk theorem]}
+\CMRD
+&= \potprob{1} - \potprob{0}
+&& \text{(definition of } \CMRD \text{)}
 \\
-&= \E{\pi(1,Z) - \pi(0,Z)}.
-&& \text{[linearity of expectation]}
-\ea
-$$
-
-Ratio and log-odds measures are not collapsible in general:
-@exm-collapsibility gives a counterexample
-in which the marginal risk ratio and [odds ratio](#def-OR)
-differ from the marginal-distribution-weighted average
-of their stratum-specific values,
-and @eq-rr-not-collapsible derives the discrepancy algebraically
-for the risk-ratio case.
-
-For the **observational** case, when $Z \ind A$
-the conditional weights coincide with the marginal ones,
-$f_{Z \mid A}(z \mid a) = f_Z(z)$,
-so by @thm-observed-marginal-risk:
-
-$$
-\ba
-\pi(a)
-&= \E{\pi(a,Z) \mid A = a}
-&& \text{[observed marginal risk theorem: law of total expectation, given $A = a$]}
+&= \E{\probf{1, Z}} - \E{\probf{0, Z}}
+&& \text{(causal marginal risk theorem)}
 \\
-&= \E{\pi(a,Z)},
-&& \text{[$Z \ind A$: conditioning on $A = a$ does not change $Z$'s distribution]}
+&= \E{\probf{1, Z} - \probf{0, Z}}
+&& \text{(linearity of expectation)}
+\\
+&= \E{\RD\paren{Z}}
+&& \text{(definition of } \RD\paren{Z} \text{)}
 \ea
-$$
-
-establishing that $\pi(a)$ equals the $f_Z$-weighted stratum average,
-which is collapsibility with respect to $f_Z$,
-requiring only $Z \ind A$, not the full identification assumptions.
-
-:::
+$$ {#eq-rd-collapsible-proof}
 
 :::

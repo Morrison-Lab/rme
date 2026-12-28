@@ -1,0 +1,34 @@
+:::{#thm-weibull-props}
+#### The Weibull log cumulative hazard is linear in log time
+
+If $T$ has a [Weibull distribution](@pds:def-weibull) with [density function](@pds:def-pdf) as in @eq-weibull-functions,
+then its [log](@mds:def-natural-log) [cumulative hazard](#def-cuhaz) is a [linear function](@mds:def-linear-function) of $\logf{t}$ for $t > 0$,
+with [slope](@mds:def-slope) $p$:
+
+$$
+\logf{\cuhaz(t)} = p \logf{\lambda} + p \logf{t}
+$$ {#eq-weibull-log-cuhaz}
+
+:::
+
+::: proof
+@eq-weibull-functions gives the [cumulative hazard](#def-cuhaz).
+Take its [logarithm](@mds:def-natural-log):
+
+$$
+\ba
+\logf{\cuhaz(t)}
+&= \logf{(\lambda t)^p}
+&& \text{(Weibull cumulative hazard)}
+\\
+&= p \logf{\lambda t}
+&& \text{(logarithm of a power)}
+\\
+&= p \paren{\logf{\lambda} + \logf{t}}
+&& \text{(logarithm of a product)}
+\\
+&= p \logf{\lambda} + p \logf{t}
+&& \text{(distribute)}
+\ea
+$$ {#eq-weibull-log-cuhaz-steps}
+:::

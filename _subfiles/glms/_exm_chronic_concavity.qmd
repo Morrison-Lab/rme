@@ -1,44 +1,63 @@
 ::: {#exm-chronic-concavity}
 #### Checking that the chronic medical conditions estimates are a maximum
 
-To confirm that the estimates in @exm-chronic-mle maximize the log-likelihood,
-differentiate the score components once more,
-using $\partial \mu_i / \partial \beta_0 = \mu_i$
-and $\partial \mu_i / \partial \beta_1 = x_i \mu_i$
-([chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) applied to $\mu_i = e^{\beta_0 + \beta_1 x_i}$):
+<!-- no-figure: a sign argument about a matrix, with nothing to plot -->
+
+To confirm that the estimates in @exm-chronic-mle [maximize](@mds:def-maximum) the [log-likelihood](@sds:def-loglik),
+[differentiate](@vcods:def-partial-derivative) @eq-chronic-score-intercept and @eq-chronic-score-slope once more.
+The [chain rule](@mds:thm-chain-rule) applied to $\mean_i = \expf{\b_0 + \b_1 \predvar_i}$ gives
+$\derivf{\mean_i}{\b_0} = \mean_i$ and $\derivf{\mean_i}{\b_1} = \predvar_i \mean_i$.
+The [second derivatives](@mds:def-second-derivative) are
 
 $$
 \ba
-\frac{\partial^2 \llik}{\partial \beta_0^2}
-&= -\sum_{i=1}^{49} \mu_i
+\dderivf{\llik}{\b_0}
+&= -\sumto{i}{49} \mean_i
+&& \text{(} \derivf{\mean_i}{\b_0} = \mean_i \text{)}
 \\
-\frac{\partial^2 \llik}{\partial \beta_0 \, \partial \beta_1}
-&= -\sum_{i=1}^{49} x_i \mu_i
+\xderivf{\llik}{\b_0}{\b_1}
+&= -\sumto{i}{49} \predvar_i \mean_i
+&& \text{(} \derivf{\mean_i}{\b_1} = \predvar_i \mean_i \text{)}
 \\
-\frac{\partial^2 \llik}{\partial \beta_1^2}
-&= -\sum_{i=1}^{49} x_i^2 \mu_i
+\dderivf{\llik}{\b_1}
+&= -\sumto{i}{49} \predvar_i^2 \mean_i
+&& \text{(} \derivf{\mean_i}{\b_1} = \predvar_i \mean_i \text{)}
 \ea
-$$
+$$ {#eq-chronic-second-derivatives}
 
-Writing $\vx_i \eqdef \tp{(1, x_i)}$ and $\vb \eqdef \tp{(\beta_0, \beta_1)}$,
-these three second derivatives are the entries of the [Hessian matrix](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian)
+Let $\vx_i \eqdef \tp{(1, \predvar_i)}$ and $\vb \eqdef \tp{(\b_0, \b_1)}$.
+The three second derivatives are the entries of the [Hessian matrix](@vcods:def-hessian):
 
 $$
-\underbrace{\hessf{\vb}}_{2 \times 2}
-= -\sum_{i=1}^{49} \mu_i
-\underbrace{\vx_i}_{2 \times 1}
-\underbrace{\tp{\vx_i}}_{1 \times 2},
-\quad \text{since} \quad
-\underbrace{\vx_i}_{2 \times 1}
-\underbrace{\tp{\vx_i}}_{1 \times 2}
-= \underbrace{\pmat{1 & x_i \\ x_i & x_i^2}}_{2 \times 2}.
-$$
+\ba
+\dims{\hessf{\vb}}{2 \times 2}
+&= -\sumto{i}{49} \mean_i \dims{\pmat{1 & \predvar_i \\ \predvar_i & \predvar_i^2}}{2 \times 2}
+&& \text{(collect the second derivatives)}
+\\
+&= -\sumto{i}{49} \mean_i \dims{\vx_i}{2 \times 1} \dims{\tp{\vx_i}}{1 \times 2}
+&& \text{(product of } \vx_i \text{ and } \tp{\vx_i} \text{)}
+\ea
+$$ {#eq-chronic-hessian}
 
-For any nonzero vector $\underbrace{\vec{a}}_{2 \times 1}$,
-$\tp{\vec{a}} \hessf{\vb} \vec{a} = -\sum_{i=1}^{49} \mu_i \paren{\tp{\vec{a}} \vx_i}^2 < 0$,
-because every $\mu_i > 0$
-and both groups contain women
-(so $\tp{\vec{a}} \vx_i \neq 0$ for some $i$).
-The log-likelihood is therefore [strictly concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex),
-and the [stationary point](https://morrison-lab.github.io/mds/optimization.html#def-stationary-point) we found is its unique maximum.
+For any nonzero [vector](@lads:def-column-vector) $\va$ with two entries,
+
+$$
+\ba
+\qform{\hessf{\vb}}{\va}
+&= -\sumto{i}{49} \mean_i \paren{\tprod{\va}{\vx_i}} \paren{\tprod{\vx_i}{\va}}
+&& \text{(substitute the Hessian)}
+\\
+&= -\sumto{i}{49} \mean_i \sqf{\tprod{\va}{\vx_i}}
+&& \text{(} \tprod{\vx_i}{\va} = \tprod{\va}{\vx_i} \text{)}
+\\
+&< 0
+&& \text{(every } \mean_i > 0 \text{, some } \tprod{\va}{\vx_i} \neq 0 \text{)}
+\ea
+$$ {#eq-chronic-negative-definite}
+
+The last step holds because both groups contain women.
+If $\tprod{\va}{\vx_i}$ were 0 for a town woman and for a country woman,
+both entries of $\va$ would be 0.
+The log-likelihood is therefore [strictly concave](@mds:def-strictly-concave).
+The [stationary point](@vcods:def-stationary-point) that solves the two [score equations](@sds:def-score-equation) is its unique [maximum](@mds:def-maximum).
 :::

@@ -1,0 +1,34 @@
+:::{#thm-causal-rr-weighted-average}
+
+#### The causal marginal risk ratio is a weighted average of the conditional risk ratios
+
+Let $Z$ be a [covariate](#def-predictors),
+and make the assumptions of @thm-causal-marginal-risk.
+Suppose that the [conditional risk](#def-cond-predicted-risk) $\probf{0, z}$ is positive for every $z$.
+Then the [causal marginal risk ratio](#def-causal-marginal-rr) $\CMRR$
+is a [weighted average](@lads:def-weighted-average) of the [conditional risk ratios](#def-cond-rrr) $\RR\paren{z}$
+[@hernan2020causal, Section 4.6]:
+
+$$
+\CMRR = \frac{\E{\RR\paren{Z} \cd \probf{0, Z}}}{\E{\probf{0, Z}}}
+$$ {#eq-causal-rr-weighted-average}
+
+:::
+
+::: {.proof}
+
+$$
+\ba
+\CMRR
+&= \frac{\potprob{1}}{\potprob{0}}
+&& \text{(definition of } \CMRR \text{)}
+\\
+&= \frac{\E{\probf{1, Z}}}{\E{\probf{0, Z}}}
+&& \text{(causal marginal risk theorem)}
+\\
+&= \frac{\E{\RR\paren{Z} \cd \probf{0, Z}}}{\E{\probf{0, Z}}}
+&& \text{(definition of } \RR\paren{Z} \text{)}
+\ea
+$$ {#eq-causal-rr-weighted-average-proof}
+
+:::

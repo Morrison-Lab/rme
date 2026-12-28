@@ -1,52 +1,101 @@
 :::{#exm-wcgs-observed-marginal-risks}
 
-#### Estimated observed marginal risks (WCGS)
+#### Estimated observed marginal risks of coronary heart disease
 
-Continuing the WCGS example (@exm-wcgs-causal-marginal-risks),
-the **[observed marginal risks](#def-observed-marginal-risk)**
-$\pi(a) = \Pr(Y=1 \mid A=a)$
-can be estimated in two equivalent ways.
+@exm-wcgs-causal-marginal-risks [estimates](@sds:def-estimate) the two [causal marginal risks](#def-causal-marginal-risk) in the WCGS.
+The [observed marginal risks](#def-observed-marginal-risk) $\obsprob{\trtvar} = \condPr{\Outvar = 1}{\Trtvar = \trtvar}$
+can be [estimated](@sds:def-estimate) in two ways.
 
-Directly, as the [sample proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of events within each exposure group:
+The first way is the [sample proportion](@sds:def-sample-proportion) of men with CHD in each [exposure](@pds:def-exposure) group:
 
 ```{r}
 #| label: wcgs-obs-marginal-risks-direct
-pi1_obs <- mean(wcgs_clean$chd69_binary[wcgs_clean$dibpat == "Type A"])
-pi0_obs <- mean(wcgs_clean$chd69_binary[wcgs_clean$dibpat == "Type B"])
+risks_direct <- wcgs_clean |>
+  dplyr::summarize(risk = mean(chd69_binary), .by = dibpat) |>
+  tibble::deframe()
+pi1_obs <- risks_direct[["Type A"]]
+pi0_obs <- risks_direct[["Type B"]]
+risks_direct
 ```
 
 $$
-\hat\pi(1) = `r round(pi1_obs, 3)`, \quad
-\hat\pi(0) = `r round(pi0_obs, 3)`
-$$
+\ba
+\eprobf{1} &= `r round(pi1_obs, 3)`
+\\
+\eprobf{0} &= `r round(pi0_obs, 3)`
+\ea
+$$ {#eq-exm-wcgs-observed-marginal-risks-direct}
 
-Or via **predictive margins** (@def-predictive-margins):
-average the model's fitted risks over the **subgroup** actually exposed to $A = a$,
-keeping each man's own covariates and observed exposure:
+The second way is the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin):
+the average of the model's [fitted risks](#def-risk-epi) over the men who have $\Trtvar = \trtvar$.
+Each man keeps his own age and his own observed exposure:
 
 ```{r}
 #| label: wcgs-obs-marginal-risks-pm
 fitted_risk <- predict(fit, type = "response")
-pi1_obs_pm <- mean(fitted_risk[wcgs_clean$dibpat == "Type A"])
-pi0_obs_pm <- mean(fitted_risk[wcgs_clean$dibpat == "Type B"])
+risks_margin <- wcgs_clean |>
+  dplyr::mutate(fitted_risk = fitted_risk) |>
+  dplyr::summarize(risk = mean(fitted_risk), .by = dibpat) |>
+  tibble::deframe()
+pi1_obs_pm <- risks_margin[["Type A"]]
+pi0_obs_pm <- risks_margin[["Type B"]]
+risks_margin
 ```
 
 $$
-\hat\pi_1(1) = `r round(pi1_obs_pm, 3)`, \quad
-\hat\pi_0(0) = `r round(pi0_obs_pm, 3)`
-$$
+\ba
+\eprob_1(1) &= `r round(pi1_obs_pm, 3)`
+\\
+\eprob_0(0) &= `r round(pi0_obs_pm, 3)`
+\ea
+$$ {#eq-exm-wcgs-observed-marginal-risks-pm}
 
-The two estimates agree exactly (to displayed precision),
-as @lem-subgroup-pm-proportion guarantees:
-because the model includes `dibpat` as a covariate,
-the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) reproduces
-the raw event proportion in each `dibpat` group.
+The two ways agree,
+as @lem-subgroup-pm-proportion says,
+because the model includes `dibpat` as a [covariate](#def-predictors).
 
-Note that $\hat\pi(1) \neq \hat\pi_1$ and $\hat\pi(0) \neq \hat\pi_0$
-(@exm-wcgs-causal-marginal-risks):
-because age is associated with behavioral pattern (Type A and Type B men
-have different age distributions), the observed marginal and causal marginal
-risks differ.
-Standardization via [g-computation](#def-g-computation) adjusts for this difference.
+The observed marginal risks are not equal to the causal marginal risks,
+because Type A and Type B men have different age [distributions](@pds:def-distribution).
+[G-computation](#def-g-computation) adjusts for age.
+@fig-wcgs-observed-causal-marginal-risks compares the four [estimates](@sds:def-estimate).
+
+::: {#fig-wcgs-observed-causal-marginal-risks}
+
+```{r}
+#| label: wcgs-observed-causal-marginal-risks-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two pairs of points for the estimated risk of CHD.
+#|   For Type A behavior, both risks are close to 0.11,
+#|   and the observed risk is slightly higher than the causal one.
+#|   For Type B behavior, both risks are close to 0.05,
+#|   and the observed risk is slightly lower than the causal one.
+observed_causal <- tibble::tribble(
+  ~behavior, ~kind, ~risk,
+  "Type A", "Observed", pi1_obs,
+  "Type A", "Causal", pi1_hat,
+  "Type B", "Observed", pi0_obs,
+  "Type B", "Causal", pi0_hat
+)
+side_by_side <- ggplot2::position_dodge(width = 0.4)
+
+ggplot2::ggplot(observed_causal) +
+  ggplot2::aes(x = behavior, y = risk, colour = kind, shape = kind) +
+  ggplot2::geom_point(position = side_by_side, size = 3) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Behavior pattern",
+    y = "Estimated risk of CHD",
+    colour = "Marginal risk",
+    shape = "Marginal risk"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Estimated](@sds:def-estimate) [observed marginal risks](#def-observed-marginal-risk) and [causal marginal risks](#def-causal-marginal-risk) of CHD by 1969
+for the two behavior patterns in the WCGS.
+
+:::
 
 :::

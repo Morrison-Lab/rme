@@ -7,7 +7,7 @@ At every time $t$ when some people are still event-free ($\surv(t) > 0$),
 the [subdistribution hazard](#def-subdist-hazard) and the [cause-specific hazard](#def-cause-specific-hazard) for event type $k$ are related by: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 $$
-\haz_k^*(t) = \haz_k(t) \cdot \frac{\surv(t)}{1 - F_k(t)}
+\subdisthazf{k}{t} = \haz_k(t) \cd \frac{\surv(t)}{1 - \cumincf{k}{t}}
 $$ {#eq-subdist-cause}
 
 The [fraction](@mds:def-fraction) is the share who are event-free,

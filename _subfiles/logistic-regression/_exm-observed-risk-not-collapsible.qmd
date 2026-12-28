@@ -1,0 +1,16 @@
+:::{#exm-observed-risk-not-collapsible}
+
+#### The observed marginal risk for Type A men is not collapsible over age
+
+<!-- no-figure: the example compares two numbers -->
+
+Age and behavior pattern are associated in the WCGS,
+so the condition of @thm-observed-risk-collapsible fails.
+The [estimated](@sds:def-estimate) [observed marginal risk](#def-observed-marginal-risk) for Type A men is $\eprobf{1} = `r sprintf("%.4f", pi1_direct)`$.
+The [weighted average](@lads:def-weighted-average) of their [conditional risks](#def-cond-predicted-risk),
+with the shares of the two age groups in the whole cohort as weights,
+is `r sprintf("%.4f", pi1_marg)`.
+These two values are not equal,
+so the observed marginal risk is not [collapsible](#def-collapsibility) over age.
+
+:::

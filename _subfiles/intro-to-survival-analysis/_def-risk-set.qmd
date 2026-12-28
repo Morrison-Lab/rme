@@ -1,44 +1,20 @@
-
 :::{#def-risk-set}
-#### Risk Set
+#### Risk set, at-risk set
 
-For a survival study with $n$ subjects, let $T_i$ denote the true event
-time and $C_i$ the censoring time for subject $i$, and let
-$\tilde{T}_i \eqdef \min(T_i, C_i)$ be the observed follow-up time.
-The **risk set at time $t$** is
+<!-- wiktionary-link: no-entry: Risk set -->
 
-$$\mathcal{R}(t) \;\eqdef\; \cb{i \in \{1, \ldots, n\} : \tilde{T}_i \geq t},$$
+Suppose that a study follows $\nobs$ subjects.
+Let $T_\iobs$ be the [event](@pds:def-event) time of subject $\iobs$,
+and let $C_\iobs$ be the subject's [censoring](#def-right-censor) time.
+[Follow-up](@mds:def-follow-up) ends at the earlier of the two,
+$\tilde{T}_\iobs = \minf{T_\iobs, C_\iobs}$.
 
-the set of subjects still under observation (neither having experienced
-the event nor been censored) immediately before time $t$.
+The **risk set**, also called the **at-risk set**, at time $t$
+is the [set](@mcs:def-set) of subjects whose follow-up has not ended before $t$
+[@klein2003survival, p. 253]:
 
-:::
+$$
+\risksetf{t} \eqdef \setbuild{\iobs}{\tilde{T}_\iobs \ge t}
+$$ {#eq-def-risk-set}
 
-::: {#exm-risk-set-cartoon}
-
-In @fig-risk-set-dropout-cartoon, the 8-person study has
-$\tilde{T}_i \in \{2, 3, 4, 5, 6, 6, 7, 8\}$.
-At time $t = 4$, subjects 3, 4, 5, 6, 7, and 8 still have
-$\tilde{T}_i \geq 4$, so $\mathcal{R}(4) = \{3, 4, 5, 6, 7, 8\}$.
-:::
-
-{{< slidebreak >}}
-
-:::{#def-number-at-risk}
-#### Number at Risk
-
-The **number at risk at time $t$** is
-
-$$r(t) \;\eqdef\; \lvert \mathcal{R}(t) \rvert,$$
-
-the size of the risk set $\mathcal{R}(t)$ (@def-risk-set).
-At each ordered event time $t_i$, this count is written $r_i \eqdef r(t_i)$.
-
-:::
-
-::: {#exm-number-at-risk-cartoon}
-
-Continuing @exm-risk-set-cartoon, at time $t = 4$ the risk set is
-$\mathcal{R}(4) = \{3, 4, 5, 6, 7, 8\}$, so the number at risk is
-$r(4) = \lvert \mathcal{R}(4) \rvert = 6$.
 :::

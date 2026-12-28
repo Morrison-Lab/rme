@@ -1,65 +1,61 @@
 :::{#lem-ph-whether-failure}
-#### The whether-a-failure-occurs factor
+#### The probability of one failure is a shared factor times the risk-set score total
 
-To first order in $\Delta t$, the probability of exactly one failure
-in the interval at $t_i$ is the shared baseline factor times the
-risk-set score total $\red{S_i}$ (@def-ph-risk-set-score):
+Suppose that the conditions of @lem-ph-single-subj-fail hold for each subject in the [risk set](#def-risk-set) $\risksetf{t_i}$.
+Suppose also that, given the risk set,
+the subjects' failures are [conditionally independent](@pds:def-cind).
+Let $N_{t_i}$ be the number of failures in the [interval](@mcs:def-interval) that starts at $t_i$.
+For a small width $\Delta t$,
+the [probability](@pds:def-probability) of exactly one failure is approximately <!-- check-prose-symbols: allow: the display equation shows it -->
+the shared factor times the [risk-set score total](#def-ph-risk-set-score):
 
 $$
-\Pr\sb{1 \text{ failure at } t_i \mid R(t_i)}
-\approx
-\blue{\haz_0(t_i)\,\Delta t}\;\red{S_i}.
+\condPr{N_{t_i} = 1}{\risksetf{t_i}} \approx \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}
 $$ {#eq-ph-one-failure}
+
 :::
 
 {{< slidebreak >}}
 
-::: proof
-Treating subjects' failure events as [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) given $R(t_i)$
-(the Cox-model assumption used throughout; see [@klein2003survival, §8.3]),
-the probability of exactly one failure is, by inclusion-exclusion,
+::: {.proof}
+
+Exactly one subject fails when some member $k$ of the [risk set](#def-risk-set) fails
+and no other member does.
+The [events](@pds:def-event) for different $k$ are [disjoint](@pds:def-disjoint),
+so their [probabilities](@pds:def-probability) add:
 
 $$
-\Pr\sb{1 \text{ failure at } t_i \mid R(t_i)}
-= \sum_{k \in R(t_i)}
-    \Pr\sb{k \text{ fails} \mid R(t_i)}
-    \prod_{m \in R(t_i),\, m \ne k} \Pr\sb{m \text{ survives} \mid R(t_i)}.
-$$
+\condPr{N_{t_i} = 1}{\risksetf{t_i}}
+= \sumover{k \in \risksetf{t_i}} q_k(t_i) \prod_{\substack{m \in \risksetf{t_i}\\ m \ne k}} \devof{1}{q_m(t_i)}
+$$ {#eq-ph-one-failure-sum}
 
-By @lem-ph-single-subj-fail, the failure probability of each subject $m$ is $q_m(t_i)$,
-which is $O(\Delta t)$.
-The probability that nobody else fails is therefore close to 1:
+The products use the [conditional independence](@pds:def-cind).
+In @eq-ph-single-subj, each $q_m(t_i)$ is approximately a multiple of $\Delta t$.
+The probability that no other member fails is therefore close to 1:
 
 $$
-\prod_{m \in R(t_i),\, m \ne k} (1 - O(\Delta t)) = 1 - O(\Delta t).
+\prod_{\substack{m \in \risksetf{t_i}\\ m \ne k}} \devof{1}{q_m(t_i)} = 1 - \bigO{\Delta t}
 $$ {#eq-ph-survivors-product}
 
-By @eq-ph-survivors-product, dropping the $O(\Delta t^2)$ cross-terms (each pair of co-failures has probability $O(\Delta t^2)$)
-leaves the sum of the single-subject pieces.
-Factoring out the shared baseline,
+Replace each of these products by 1:
 
 $$
 \ba
-\Pr\sb{1 \text{ failure at } t_i \mid R(t_i)}
-&\approx
-\sum_{k \in R(t_i)} q_k(t_i)
-&& \text{(drop } O(\Delta t^2) \text{ cross-terms)}
+\condPr{N_{t_i} = 1}{\risksetf{t_i}}
+&\approx \sumover{k \in \risksetf{t_i}} q_k(t_i)
+&& \text{(products close to 1)}
 \\
-&\approx
-\sum_{k \in R(t_i)} q^*_k(t_i)
-&& \text{(first-order hazard approximation)}
+&\approx \sumover{k \in \risksetf{t_i}} \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_k}}
+&& \text{(single-subject failure probability)}
 \\
-&=
-\sum_{k \in R(t_i)} \blue{\haz_0(t_i)\,\Delta t}\;\red{\hazfactor(\vx_k)}
-&& \text{(definition of } q^*_k(t_i) \text{)}
+&= \teal{\haz_0(t_i)\,\Delta t} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}
+&& \text{(factor out the shared factor)}
 \\
-&=
-\blue{\haz_0(t_i)\,\Delta t}\sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
-&& \text{(factor out the shared baseline)}
-\\
-&=
-\blue{\haz_0(t_i)\,\Delta t}\;\red{S_i}.
-&& \text{(definition of } \red{S_i}\text{)}
+&= \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}
+&& \text{(definition of } S_i \text{)}
 \ea
-$$
+$$ {#eq-ph-one-failure-proof}
+
+The first step leaves out terms of size $\bigO{(\Delta t)^2}$.
+
 :::

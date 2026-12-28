@@ -1,0 +1,28 @@
+:::{#exm-exp-aft-surv}
+#### Survival at 10 weeks from the baseline curve
+
+<!-- no-figure: one probability computed from another; no curve or comparison to draw -->
+In @exm-aft, the [baseline survival function](#def-baseline-surv) is $\surv_0(t) = \expf{-t/40}$,
+and [covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 4$.
+@thm-exp-aft-surv gives the [survival function](#def-surv-fn) for $\vx$ at 10 weeks:
+
+$$
+\ba
+\survf{10 \given \vx}
+&= \sb{\surv_0(10)}^{\accelfactorf{\vx}}
+&& \text{(exponential AFT survival function)}
+\\
+&= \sb{\expf{-10/40}}^4
+&& \text{(substitute)}
+\\
+&= \expf{-4 \cd 10/40}
+&& \text{(power of an exponential)}
+\\
+&= \expf{-1}
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-exp-aft-surv}
+
+@eq-aft-surv-at-10 has the same answer.
+
+:::

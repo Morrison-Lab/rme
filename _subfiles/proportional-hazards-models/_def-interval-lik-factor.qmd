@@ -1,35 +1,24 @@
 :::{#def-interval-lik-factor}
 #### Per-interval likelihood factor
 
-For a grid interval with left endpoint $\tau$ and risk set $R(\tau)$,
-the **per-interval likelihood factor** collects one factor from every member of $R(\tau)$ ---
-a failure factor for the subject who fails in the interval (if any)
-and a survival factor for each subject who does not:
+<!-- wiktionary-link: no-entry: per-interval likelihood factor -->
+
+Consider the grid [interval](@mcs:def-interval) that starts at time $\tau$,
+and the [risk set](#def-risk-set) $\risksetf{\tau}$.
+Let $q_m(\tau)$ be the [interval failure probability](#def-interval-fail-prob) of subject $m$.
+The **per-interval likelihood factor** at $\tau$
+is a [product](@mds:def-product) with one factor for each member of the risk set.
+The factor of subject $m$ is $q_m(\tau)$
+if the subject has the [event](@pds:def-event) during the interval,
+and $1 - q_m(\tau)$ if not:
 
 $$
 \Lik_\tau
-\eqdef \prod_{m \in R(\tau)}
+\eqdef \prod_{m \in \risksetf{\tau}}
 \begin{cases}
-q_m(\tau), & m \text{ fails in interval } \tau,\\[2pt]
-1 - q_m(\tau), & \text{otherwise,}
+q_m(\tau), & T_m \in [\tau,\, \tau + \Delta t),\\[2pt]
+1 - q_m(\tau), & \text{otherwise}
 \end{cases}
 $$ {#eq-interval-lik-factor}
 
-where $q_m(\tau)$ is the
-[interval failure probability](#def-interval-fail-prob).
-:::
-
-:::{#exm-interval-lik-factor}
-#### Per-interval factor for a three-subject risk set
-
-Suppose interval $\tau$ has risk set $R(\tau) = \set{1, 2, 3}$,
-with subject $2$ failing in the interval and subjects $1$ and $3$ surviving it.
-Then the per-interval likelihood factor is
-
-$$
-\Lik_\tau
-= \paren{1 - q_1(\tau)}\,q_2(\tau)\,\paren{1 - q_3(\tau)} ,
-$$
-
-a survival factor for each of subjects $1$ and $3$ and a failure factor for subject $2$.
 :::

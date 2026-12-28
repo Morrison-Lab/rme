@@ -2,6 +2,7 @@
 
 #### Survival function, survivor function
 
+<!-- no-graph: @fig-exp-survfuns, after the next example, graphs this function for four exponential distributions -->
 <!-- local-definition-ok: rme states the survival function for a time-to-event variable and reads it as the expected surviving fraction of a trial population; pds's definition is for any random variable -->
 
 :::: notes
@@ -9,7 +10,7 @@ Given a [random time-to-event variable](https://morrison-lab.github.io/pds/rando
 the **[survival function](https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn)** or **survivor function**,
 denoted $\surv(t)$,
 is the probability
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: t is the time at which the survival function is evaluated -->
 that the event time is later than $t$ <!-- check-term-links: allow: "event time" is the time-to-event variable T named on the first line of this div, not a probability event -->
 [@wikipedia_survival_function;
 @wikipedia_survivor_function].

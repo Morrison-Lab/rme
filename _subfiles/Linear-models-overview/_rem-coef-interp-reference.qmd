@@ -1,0 +1,8 @@
+:::{#rem-coef-interp-reference}
+#### The reference level need not be 0
+
+Step 3 of the [general procedure](#def-coef-interp-procedure) substitutes 0 for a [covariate](#def-predictors)
+only if 0 is its [reference level](@sds:def-reference-level) as coded in the model.
+If the reference level is another value,
+substitute that value.
+:::

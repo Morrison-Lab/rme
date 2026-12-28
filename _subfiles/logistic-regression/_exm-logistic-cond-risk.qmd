@@ -1,0 +1,72 @@
+:::{#exm-logistic-cond-risk}
+#### Conditional risks at age 50 from a logistic regression model
+
+In @exm-cond-predicted-risk,
+the [estimated](@sds:def-estimate) [conditional risk](#def-cond-predicted-risk) at each age comes from the men of that age only.
+A [logistic regression model](#def-logistic-regression) for CHD with [covariates](#def-predictors) behavior pattern and age uses all the men at once:
+
+```{r}
+#| label: wcgs-cond-risk-fit
+#| code-fold: true
+fit <- glm(
+  chd69_binary ~ dibpat + age,
+  data = wcgs_clean,
+  family = "binomial"
+)
+b <- coef(fit)
+b
+```
+
+By @thm-logistic-cond-risk,
+the estimated conditional risk for Type A men aged 50 is:
+
+$$
+\ba
+\eprobf{1, 50}
+&= \expitf{\eb_0 + \eb_{\Trtvar} \cd 1 + \eb_Z \cd 50}
+&& \text{(theorem)}
+\\
+&\approx \expitf{`r round(b[1], 4)` + `r round(b[2], 4)` \cd 1 + `r round(b[3], 4)` \cd 50}
+&& \text{(substitute)}
+\\
+&\approx `r round(plogis(sum(b * c(1, 1, 50))), 4)`
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-logistic-cond-risk}
+
+The value for Type B men aged 50 leaves out $\eb_{\Trtvar}$:
+
+$$
+\eprobf{0, 50} \approx `r round(plogis(sum(b * c(1, 0, 50))), 4)`
+$$ {#eq-exm-logistic-cond-risk-b}
+
+@fig-logistic-cond-risk draws the estimated conditional risks at every age.
+
+::: {#fig-logistic-cond-risk}
+
+```{r}
+#| label: logistic-cond-risk
+#| code-fold: true
+#| fig-alt: >-
+#|   The scatter plot of the proportion of men with coronary heart disease
+#|   against age, with one rising curve for each behavior pattern.
+#|   The Type A curve rises from about 0.06 at age 39 to 0.22 at age 59.
+#|   The Type B curve stays below it, rising from about 0.03 to 0.11.
+#|   The points scatter around the curves.
+wcgs_ages <- 39:59
+fitted_risks <- risk_by_age |>
+  distinct(dibpat) |>
+  tidyr::expand_grid(age = wcgs_ages)
+fitted_risks$risk <- predict(fit, newdata = fitted_risks, type = "response")
+
+risk_by_age_plot +
+  ggplot2::geom_line(ggplot2::aes(linetype = dibpat), data = fitted_risks)
+```
+
+[Conditional risks](#def-cond-predicted-risk) of CHD,
+[estimated](@sds:def-estimate) with the [logistic regression model](#def-logistic-regression) (curves).
+Each symbol shows the [proportion](@mds:def-proportion) of men at one age who developed CHD.
+
+:::
+
+:::

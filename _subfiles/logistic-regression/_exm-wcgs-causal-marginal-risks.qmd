@@ -1,18 +1,18 @@
 :::{#exm-wcgs-causal-marginal-risks}
+#### Estimated causal marginal risks of coronary heart disease
 
-#### Estimated causal marginal risks (WCGS)
+This example uses the WCGS [data](@sds:def-data-set) from @exm-cond-predicted-risk
+and the [logistic regression model](#def-logistic-regression) from @exm-logistic-cond-risk.
+The [exposure](@pds:def-exposure) is behavior pattern (`dibpat`),
+and the [outcome](#def-outcome) is coronary heart disease (CHD) by 1969 (`chd69`).
+The model adjusts for `age`.
 
-Continuing with the same WCGS data and fitted model
-(`wcgs_clean` and `fit`) introduced in @exm-cond-rd-rr ---
-`dibpat` (behavior pattern) as the exposure
-and `chd69` (coronary heart disease by 1969) as the outcome,
-adjusted for `age`:
+[G-computation](#def-g-computation) [estimates](@sds:def-estimate) each [causal marginal risk](#def-causal-marginal-risk)
+by averaging the [conditional risks](#def-cond-predicted-risk) $\eprobf{\trtvar, z_i}$ over the ages $z_i$ of all $\nobs$ men:
 
-The **[causal marginal risks](#def-causal-marginal-risk)**
-$\hat\pi_a = \frac{1}{n}\sumin \hat\pi_{a,i}$
-standardize the fitted risks $\hat\pi_{a,i} = \hat\pi(a, z_i)$
-over the full covariate distribution
-(@def-g-computation):
+$$
+\eprob_{\trtvar} = \frac{1}{\nobs} \sumin \eprobf{\trtvar, z_i}
+$$ {#eq-exm-wcgs-causal-marginal-risks}
 
 ```{r}
 #| label: wcgs-causal-marginal-risks
@@ -32,11 +32,47 @@ pi1_hat <- mean(
 pi0_hat <- mean(
   predict(fit, newdata = wcgs_counterfactual_b, type = "response")
 )
+causal_risks <- tibble::tribble(
+  ~behavior, ~risk,
+  "Type A", pi1_hat,
+  "Type B", pi0_hat
+)
+causal_risks
 ```
 
+The estimate for Type A behavior is:
+
 $$
-\hat\pi_1 = `r round(pi1_hat, 3)`, \quad
-\hat\pi_0 = `r round(pi0_hat, 3)`
+\eprob_1 = `r round(pi1_hat, 3)`
+$$ {#eq-exm-wcgs-causal-marginal-risk-a}
+
+The estimate for Type B behavior is:
+
 $$
+\eprob_0 = `r round(pi0_hat, 3)`
+$$ {#eq-exm-wcgs-causal-marginal-risk-b}
+
+@fig-wcgs-causal-marginal-risks compares them.
+
+::: {#fig-wcgs-causal-marginal-risks}
+
+```{r}
+#| label: wcgs-causal-marginal-risks-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two bars of the estimated causal marginal risk of coronary heart disease.
+#|   The bar for Type A behavior is at about 0.11.
+#|   The bar for Type B behavior is about half as high, at about 0.05.
+ggplot2::ggplot(causal_risks) +
+  ggplot2::aes(x = behavior, y = risk) +
+  ggplot2::geom_col(width = 0.5) +
+  ggplot2::labs(x = "Behavior pattern", y = "Estimated risk of CHD") +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [causal marginal risks](#def-causal-marginal-risk) of CHD by 1969
+for the two behavior patterns in the WCGS.
+
+:::
 
 :::

@@ -1,0 +1,13 @@
+:::{#thm-aft-mean}
+#### An AFT model divides the baseline mean by the acceleration factor
+
+Suppose that a nonnegative [event](@pds:def-event) time $T$ follows an [AFT model](#def-aft)
+with [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx}$.
+Suppose also that its [baseline](#def-base-hazard) [mean](@pds:def-expectation) $\condE{T}{\vX = \vzero}$ is finite. <!-- check-term-links: allow: a finite number, not a finite set -->
+Then the mean $\condE{T}{\vX = \vx}$ for [covariate pattern](@sds:def-covariate-pattern) $\vx$ is:
+
+$$
+\condE{T}{\vX = \vx} = \frac{\condE{T}{\vX = \vzero}}{\accelfactorf{\vx}}
+$$ {#eq-aft-mean}
+
+:::

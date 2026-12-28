@@ -1,31 +1,18 @@
 :::{#thm-wcgs-interaction}
+#### The interaction coefficient is a difference between two slopes of the log-odds over age
 
-#### Interpretation of the interaction coefficient in the WCGS interaction model
-
-In the model of @eq-wcgs-model-1,
-write $\odds(p, a) \eqdef \oddst(Y=1|P=p, A=a)$
-and
-$\ror(\Delta a = 1 | P = p) \eqdef \odds(p, a + 1) / \odds(p, a)$.
-Then for every age $a$,
-the interaction coefficient $\beta_{PA}$ is the difference between
-the slopes of the log-odds of CHD over age
-for type A ($P = 1$) and type B ($P = 0$) participants:
-
-$$\beta_{PA} = \deriv{a}\eta(P=1, A = a) - \deriv{a}\eta(P=0, A = a)$$
-
-and $\expf{\beta_{PA}}$ is the ratio of the odds ratios per one-year difference in age:
+<!-- check-example-placement: allow: the example after the corollary checks this result and the corollary together -->
+In the [model](#def-logistic-regression) of @eq-wcgs-model-1,
+with [linear predictor](#def-linear-predictor) $\lincomp(p, a)$,
+the [interaction coefficient](#def-interaction-coefficient) $\b_{PA}$ is the [difference](@mds:def-difference) between two [slopes](@mds:def-slope) $\derivf{\lincomp(p, a)}{a}$ of the [log-odds](#def-logodds) over age,
+type A personalities ($P = 1$) minus type B personalities ($P = 0$):
 
 $$
-\expf{\beta_{PA}} =
-\frac
-{\ror(\Delta a = 1 | P = 1)}
-{\ror(\Delta a = 1 | P = 0)}
-$$
+\b_{PA} = \derivf{\lincomp(1, a)}{a} - \derivf{\lincomp(0, a)}{a}
+$$ {#eq-wcgs-interaction}
 
 :::
 
 ::: proof
-
-This proof is the solution to @exr-logistic-coef-interp, worked in @sol-logistic-coef-interp.
-
+@eq-wcgs-intxn-betaPA, in the solution to @exr-logistic-coef-interp, derives this equation.
 :::

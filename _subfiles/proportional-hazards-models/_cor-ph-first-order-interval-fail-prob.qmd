@@ -1,0 +1,33 @@
+:::{#cor-ph-first-order-interval-fail-prob}
+#### The first-order probability is a shared baseline factor times a hazard ratio
+
+Under the [proportional hazards model](#def-ph-model),
+the [first-order interval failure probability](#def-first-order-interval-fail-prob)
+is the [product](@mds:def-product) of a factor that every subject shares
+and the subject's own [hazard ratio versus baseline](#def-hr-vs-baseline):
+
+$$
+q^*_j(\tau) = \teal{\haz_0(\tau)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+$$ {#eq-ph-first-order-interval-fail-prob}
+
+:::
+
+::: {.proof}
+
+$$
+\ba
+q^*_j(\tau)
+&= \condhaz{\tau}{\vx_j}\,\Delta t
+&& \text{(definition of } q^*_j \text{)}
+\\
+&= \haz_0(\tau)\,\hazfactorf{\vx_j}\,\Delta t
+&& \text{(proportional hazards decomposition)}
+\\
+&= \teal{\haz_0(\tau)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+&& \text{(reorder the factors)}
+\ea
+$$ {#eq-ph-first-order-interval-fail-proof}
+
+The second step uses @thm-ph-haz-decomp.
+
+:::

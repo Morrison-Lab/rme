@@ -1,0 +1,16 @@
+:::{#def-causal-marginal-rr}
+#### Causal marginal risk ratio, CMRR, causal risk ratio
+
+<!-- wiktionary-link: no-entry: Causal marginal risk ratio, CMRR, causal risk ratio -->
+
+The **causal marginal risk ratio**, also called the **CMRR** or the **causal risk ratio**,
+is the [risk ratio](#def-RR) that compares [exposure](@pds:def-exposure) level 1 with level 0,
+computed from the two [causal marginal risks](#def-causal-marginal-risk)
+[@hernan2020causal, Section 1.3].
+It is denoted $\CMRR$:
+
+$$
+\CMRR \eqdef \frac{\potprob{1}}{\potprob{0}}
+$$ {#eq-def-causal-marginal-rr}
+
+:::

@@ -1,0 +1,69 @@
+:::{#exm-exp-mean-rate}
+#### Mean survival at a rate of 0.1 per week
+
+For the [event](@pds:def-event) time in @exm-exp-cuhaz-rate,
+@thm-exp-mean gives a [mean](@pds:def-expectation) of 10 weeks:
+
+$$
+\ba
+\E{T}
+&= \frac{1}{0.1}
+&& \text{(exponential mean)}
+\\
+&= 10
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-exp-mean-rate}
+
+In @fig-exp-mean-rate,
+the area under the [survival function](#def-surv-fn) equals the area of a rectangle.
+The rectangle has height 1,
+so its width is the mean.
+
+:::: {#fig-exp-mean-rate}
+
+```{r}
+#| label: exp-mean-rate-area
+#| code-fold: true
+#| fig-alt: >
+#|   A falling survival curve against weeks from 0 to 50,
+#|   with the area under it shaded.
+#|   A dashed rectangle of height 1 runs from 0 to 10 weeks.
+library(ggplot2)
+event_rate <- 0.1
+mean_weeks <- 1 / event_rate
+weeks <- seq(0, 50, by = 0.1)
+exp_curve <-
+  tibble::tibble(week = weeks) |>
+  dplyr::mutate(survival = exp(-event_rate * week))
+
+ggplot(exp_curve) +
+  aes(x = week, y = survival) +
+  geom_area(fill = "steelblue", alpha = 0.4) +
+  geom_line() +
+  annotate(
+    "rect",
+    xmin = 0,
+    xmax = mean_weeks,
+    ymin = 0,
+    ymax = 1,
+    fill = NA,
+    color = "black",
+    linetype = "dashed"
+  ) +
+  labs(
+    x = "Time (weeks)",
+    y = "Probability of survival"
+  ) +
+  theme_bw()
+```
+
+[Survival function](#def-surv-fn) of an [exponential](@pds:def-exponential) time
+with [rate](@mds:def-rate) 0.1 per week.
+The dashed rectangle has area 10.
+The whole area under the curve is also 10,
+and the plot shows the part up to 50 weeks.
+
+::::
+
+:::

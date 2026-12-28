@@ -1,0 +1,16 @@
+:::{#def-observed-marginal-rd}
+#### Observed marginal risk difference, OMRD, associational risk difference
+
+<!-- wiktionary-link: no-entry: Observed marginal risk difference, OMRD, associational risk difference -->
+
+The **observed marginal risk difference**, also called the **OMRD** or the **associational risk difference**,
+is the [risk difference](#def-RD) between [exposure](@pds:def-exposure) levels 1 and 0,
+computed from the two [observed marginal risks](#def-observed-marginal-risk)
+[@hernan2020causal, Section 1.5].
+It is denoted $\OMRD$:
+
+$$
+\OMRD \eqdef \obsprob{1} - \obsprob{0}
+$$ {#eq-def-observed-marginal-rd}
+
+:::

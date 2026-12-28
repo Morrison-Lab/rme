@@ -6,7 +6,7 @@ Let $\llik_{\text{sat}}$ be the maximized log-likelihood
 of the saturated model (@def-saturated-model),
 and let $\llik(\evb)$ be the maximized log-likelihood of a model $M$
 with the same outcome distribution family.
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: M names the model and D its deviance, as in the textbook -->
 The **[deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance)** of model $M$, also called the **residual deviance**, is:
 
 $$

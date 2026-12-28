@@ -1,0 +1,58 @@
+:::{#exm-observed-marginal-rr}
+#### Estimated observed marginal risk ratio in the WCGS
+
+@exm-wcgs-observed-marginal-risks [estimates](@sds:def-estimate) the two [observed marginal risks](#def-observed-marginal-risk) of CHD,
+$\eprobf{1}$ for Type A men and $\eprobf{0}$ for Type B men.
+The [observed marginal risk ratio](#def-observed-marginal-rr) is [estimated](@sds:def-estimate) by dividing them:
+
+```{r}
+#| label: wcgs-observed-marginal-rr
+rr_obs <- pi1_obs / pi0_obs
+rr_obs
+```
+
+$$
+\ba
+\eOMRR
+&= \frac{\eprobf{1}}{\eprobf{0}}
+&& \text{(definition)}
+\\
+&\approx \frac{`r round(pi1_obs, 4)`}{`r round(pi0_obs, 4)`}
+&& \text{(substitute)}
+\\
+&\approx `r round(rr_obs, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-observed-marginal-rr}
+
+@fig-observed-marginal-rr draws each observed marginal risk as a multiple of the one for Type B men,
+so the height of the Type A bar is the estimated ratio. <!-- check-term-links: allow: the observed marginal risk ratio, linked in this example -->
+
+::: {#fig-observed-marginal-rr}
+
+```{r}
+#| label: observed-marginal-rr-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two bars of estimated risk of CHD, relative to Type B men.
+#|   The bar for Type A men is at about 2.2.
+#|   The bar for Type B men is at 1, where a dashed line crosses the plot.
+relative_risks <- tibble::tribble(
+  ~behavior, ~relative_risk,
+  "Type A", rr_obs,
+  "Type B", 1
+)
+ggplot2::ggplot(relative_risks) +
+  ggplot2::aes(x = behavior, y = relative_risk) +
+  ggplot2::geom_col(width = 0.5) +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::labs(x = "Behavior pattern", y = "Risk of CHD relative to Type B") +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD in the WCGS,
+each divided by the one for Type B men.
+
+:::
+
+:::

@@ -1,74 +1,68 @@
 :::{#lem-surv-discretized}
-#### Exact discretization of the survival factor
+#### The survival function at a grid time is a product over the grid intervals
 
-Partition $[0, \max_j Y_j]$ into intervals of width $\Delta t$ with left endpoints $\tau$,
-and assume each observed time $Y_j$ falls on an interval boundary
-(for an interior $Y_j$ the identity instead holds in the $\Delta t \to 0$ limit).
-Then each subject's survival factor is the *exact* product
-of its per-interval conditional survival probabilities:
+Suppose that $T_j$ is a [continuous random variable](@pds:def-crv),
+and that [censoring is non-informative](#def-noninformative-censoring).
+Divide time into [intervals](@mcs:def-interval) of width $\Delta t$, starting at time 0.
+Let $q_j(\tau)$ be the [interval failure probability](#def-interval-fail-prob) of subject $j$
+for the interval that starts at $\tau$.
+Then the [survival function](#def-surv-fn) at a start time $t$
+is the [product](@mds:def-product) of the [probabilities](@pds:def-probability) of surviving each earlier interval:
 
 $$
-\surv(Y_j \mid \vx_j) = \prod_{\tau < Y_j} \paren{1 - q_j(\tau)},
+\survf{t \given \vx_j} = \prod_{\set{\tau:\ \tau < t}} \devof{1}{q_j(\tau)}
 $$ {#eq-surv-discretized}
 
-where $q_j(\tau)$ is the
-[interval failure probability](#def-interval-fail-prob).
 :::
 
 {{< slidebreak >}}
 
-::: proof
-Surviving to $Y_j$ is the intersection of the [events](@pds:def-event) "survive interval $\tau$",
-over all grid intervals $\tau < Y_j$,
-which tile $[0, Y_j)$ exactly because $Y_j$ is a grid boundary.
-By the chain rule for survival over a partition,
-the probability of this intersection factors into the product,
-over those intervals, of the [conditional probability](@pds:def-conditional-prob) of surviving each interval
-given survival to its left endpoint.
-That conditional survival probability is, by definition, $1 - q_j(\tau)$.
-The factorization is *exact*: each factor is the exact conditional survival probability
-$1 - q_j(\tau)$, not its first-order hazard approximation,
-so no error is incurred at this step.
-:::
+::: {.proof}
 
-:::{#exm-surv-discretized}
-#### Discretizing a constant hazard
-
-Suppose subject $j$ has constant hazard $\haz(t \mid \vx_j) = 0.1$/yr
-and is observed to $Y_j = 1.5$ yr,
-discretized with $\Delta t = 0.5$ yr (three intervals, $\tau = 0,\, 0.5,\, 1.0$).
-Each exact per-interval survival factor is
+Let $m$ be the number of [intervals](@mcs:def-interval) before $t$.
+Their start times are $\tau_l \eqdef l\,\Delta t$, for $l$ from 0 to $m - 1$.
+Let $\tau_m \eqdef t$, the end of the last one.
+Condition every [probability](@pds:def-probability) on the subject's [covariate vector](@sds:def-slr-covariate-vector) $\vx_j$.
+The probability of surviving interval $l$ is:
 
 $$
 \ba
-1 - q_j(\tau)
-&= \expf{-\textstyle\int_{\tau}^{\tau + 0.5} 0.1 \, du}
-&& \text{(exact conditional survival over the interval)}
+1 - q_j(\tau_l)
+&= 1 - \condPr{T_j \in [\tau_l,\, \tau_{l+1})}{j \in \risksetf{\tau_l}}
+&& \text{(definition of } q_j \text{)}
 \\
-&= \expf{-0.05}
-&& \text{(evaluate the integral: } 0.1 \times 0.5\text{)}
+&= 1 - \condPr{T_j \in [\tau_l,\, \tau_{l+1})}{T_j \ge \tau_l}
+&& \text{(non-informative censoring)}
 \\
-&\approx 0.9512 ,
-&& \text{(arithmetic)}
+&= \condPr{T_j \ge \tau_{l+1}}{T_j \ge \tau_l}
+&& \text{(complement rule)}
+\\
+&= \condPr{T_j > \tau_{l+1}}{T_j > \tau_l}
+&& \text{(} T_j \text{ is continuous)}
+\\
+&= \frac{\survf{\tau_{l+1} \given \vx_j}}{\survf{\tau_l \given \vx_j}}
+&& \text{(conditional survival)}
 \ea
-$$
+$$ {#eq-surv-discretized-factor}
 
-so @eq-surv-discretized gives
+The last step uses the [ratio formula for conditional survival](#lem-cond-surv-ratio).
+Multiply these factors over all $m$ intervals:
 
 $$
 \ba
-\surv(1.5 \mid \vx_j)
-&= \prod_{\tau \in \set{0,\, 0.5,\, 1.0}} \paren{1 - q_j(\tau)}
-&& \text{(three intervals)}
+\prod_{l=0}^{m-1} \devof{1}{q_j(\tau_l)}
+&= \prod_{l=0}^{m-1} \frac{\survf{\tau_{l+1} \given \vx_j}}{\survf{\tau_l \given \vx_j}}
+&& \text{(each factor is a ratio)}
 \\
-&\approx 0.9512^3
-&& \text{(substitute the common per-interval factor)}
+&= \frac{\survf{\tau_m \given \vx_j}}{\survf{\tau_0 \given \vx_j}}
+&& \text{(cancel the terms in between)}
 \\
-&\approx 0.8607 ,
-&& \text{(arithmetic)}
+&= \frac{\survf{t \given \vx_j}}{\survf{0 \given \vx_j}}
+&& \text{(} \tau_m = t \text{ and } \tau_0 = 0 \text{)}
+\\
+&= \survf{t \given \vx_j}
+&& \text{(survival past time 0 is certain)}
 \ea
-$$
+$$ {#eq-surv-discretized-telescope}
 
-which matches the closed form $\surv(1.5 \mid \vx_j) = \expf{-0.1 \times 1.5} = \expf{-0.15} \approx 0.8607$ exactly,
-confirming that the discretization introduces no error.
 :::

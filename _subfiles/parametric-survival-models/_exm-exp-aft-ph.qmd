@@ -1,0 +1,62 @@
+:::{#exm-exp-aft-ph}
+#### An acceleration factor of 4 is a hazard ratio of 4 here
+
+In @exm-aft, the [baseline](#def-base-hazard) is [exponential](@pds:def-exponential) with [mean](@pds:def-expectation) 40 weeks,
+so its [hazard](#def-hazard) is $\haz_0(t) = 1/40$ per week.
+[Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 4$.
+@cor-exp-aft-ph gives the hazard for $\vx$:
+
+$$
+\ba
+\condhaz{t}{\vx}
+&= \accelfactorf{\vx} \cd \haz_0(t)
+&& \text{(exponential AFT hazard)}
+\\
+&= 4 \cd \frac{1}{40}
+&& \text{(substitute)}
+\\
+&= 0.1
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-exp-aft-ph}
+
+The [hazard ratio versus baseline](#def-hr-vs-baseline) is 4, the same as the acceleration factor.
+In @exm-aft-hazard the baseline is [Weibull](@pds:def-weibull) with shape 2,
+and the same acceleration factor gives a [hazard ratio](#def-hazard-ratio) of 16.
+@fig-exp-aft-hazard shows the two hazards.
+
+:::: {#fig-exp-aft-hazard}
+
+```{r}
+#| label: exp-aft-hazards
+#| code-fold: true
+#| fig-alt: >
+#|   Two flat lines of hazard per week against weeks from 0 to 20.
+#|   The line for acceleration factor 4 is at 0.1,
+#|   and the baseline line is at 0.025.
+library(ggplot2)
+exp_hazards <-
+  tibble::tribble(
+    ~accel, ~hazard,
+    "1 (baseline)", 0.025,
+    "4", 4 * 0.025
+  )
+
+ggplot(exp_hazards) +
+  geom_hline(aes(yintercept = hazard, col = accel)) +
+  xlim(0, 20) +
+  ylim(0, 0.12) +
+  labs(
+    x = "Time (weeks)",
+    y = "Hazard (per week)",
+    col = "Acceleration factor"
+  ) +
+  theme_bw()
+```
+
+[Hazard functions](#def-hazard) with [acceleration factors](#def-acceleration-factor) 1 and 4,
+for an [exponential](@pds:def-exponential) [baseline](#def-base-hazard) with [mean](@pds:def-expectation) 40 weeks.
+
+::::
+
+:::

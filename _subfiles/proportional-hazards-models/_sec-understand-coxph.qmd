@@ -188,7 +188,3 @@ $$
 $$ {#eq-proportional-hazards-decomposition-of-the-1}
 
 :::
-
-{{< slidebreak >}}
-
-{{< include _subfiles/proportional-hazards-models/_def-risk-score.qmd >}}

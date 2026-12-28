@@ -1,0 +1,12 @@
+:::{#exr-weibull-log-cuhaz}
+#### Weibull parameters from a line
+
+Suppose $T$ has a [Weibull distribution](@pds:def-weibull),
+and the [graph](@mcs:def-graph) of its [log](@mds:def-natural-log) [cumulative hazard](#def-cuhaz) against $\logf{t}$ is the line
+
+$$
+\logf{\cuhaz(t)} = -3 + 1.5 \logf{t}.
+$$ {#eq-weibull-line-example}
+
+Find $p$ and $\lambda$.
+:::

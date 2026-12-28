@@ -1,26 +1,27 @@
 :::{#def-breslow-baseline-cuhaz-est}
-#### Breslow estimator of the baseline cumulative hazard
+#### Breslow estimator of the baseline cumulative hazard, Breslow's estimator
 
-$$\hat \cuhaz_0(t) \eqdef
-\sum_{t_i \le t} \frac{d_i}{\sum_{k\in R(t_i)} \hazfactor(\vx_k)}$$
+<!-- wiktionary-link: no-entry: Breslow estimator -->
 
-where, for the distinct event times $t_1 < \cdots < t_K$ of the data set:
+<!-- check-example-placement: allow: exm-breslow-baseline-cuhaz-est follows it in the chapter; the exam formula sheet lists formulas only -->
 
-- $d_i$ is the number of events at $t_i$;
-- $R(t_i) \eqdef \set{j : Y_j \ge t_i}$ is the [risk set](#def-risk-set) at $t_i$ (where $Y_j = \min(T_j, C_j)$ is subject $j$'s observed follow-up time) --- the subjects still under observation just before $t_i$;
-- $\hazfactor(\vx) \eqdef \expf{\tp{\vx}\vb}$ is the hazard ratio ([risk score](#def-risk-score)) for covariate pattern $\vx$.
+Let $\evb$ be the [estimate](@sds:def-estimate) of the [coefficient](@lads:def-linear-combination) [vector](@lads:def-column-vector) $\vb$ of a [proportional hazards model](#def-ph-model).
+For each distinct [event](@pds:def-event) time $t_i$ in the [data](@sds:def-data-set):
 
-:::
+- $d_i$ is the [number of events](@sds:def-count) at $t_i$; <!-- check-macro-expansions: allow: d_i counts events here, not a gene -->
+- $\risksetf{t_i}$ is the [risk set](#def-risk-set) at $t_i$,
+  the subjects still [under observation](#def-delayed-entry-risk-set) just before $t_i$;
+- $\ehazfactorf{\vx_k} = \expf{\dprod{\vx_k}{\evb}}$ is the [risk score](#def-risk-score) of subject $k$ at $\evb$.
 
-:::{#exm-breslow-baseline-cuhaz-est}
-#### Breslow estimator with two event times
-
-Suppose there are two distinct event times $t_1 = 2$ and $t_2 = 4$ (no ties, $d_1 = d_2 = 1$),
-with risk-set-weighted totals $\sum_{k \in R(2)} \hazfactor(\vx_k) = 10$
-and $\sum_{k \in R(4)} \hazfactor(\vx_k) = 6$.
-Then
+The **Breslow estimator**, also called **Breslow's estimator**,
+is the [estimator](@sds:def-estimator) of the [baseline cumulative hazard](#def-base-cuhaz) $\cuhaz_0(t)$
+that adds up, over the event times up to and including $t$,
+the number of events divided by the [total](@mds:def-summation) risk score of the risk set
+[@klein2003survival, p. 283]:
 
 $$
-\hat\cuhaz_0(4) = \frac{1}{10} + \frac{1}{6} \approx 0.267 .
-$$
+\blue{\ecuhaz_0(t)} \eqdef
+\sum_{t_i \le t} \frac{d_i}{\sum_{k \in \risksetf{t_i}} \red{\ehazfactorf{\vx_k}}}
+$$ {#eq-breslow-baseline-cuhaz-est}
+
 :::

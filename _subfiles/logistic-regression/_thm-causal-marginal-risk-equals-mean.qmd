@@ -1,0 +1,38 @@
+:::{#thm-causal-marginal-risk-equals-mean}
+#### The causal marginal risk equals the potential mean
+
+If the [outcome](#def-outcome) is a [binary variable](@sds:def-binary-var) with the values 0 and 1,
+then the [causal marginal risk](#def-causal-marginal-risk) $\potprob{\trtvar}$
+is equal to the [potential mean](#def-potential-mean) $\potmean{\trtvar}$:
+
+$$
+\potprob{\trtvar} = \potmean{\trtvar}
+$$ {#eq-causal-marginal-risk-equals-mean}
+
+:::
+
+::: {.proof}
+
+The [potential outcome](#def-potential-outcomes) $\Outvar^{\trtvar}$ <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+takes only the values 0 and 1:
+
+$$
+\ba
+\potmean{\trtvar}
+&= \E{\Outvar^{\trtvar}}
+&& \text{(definition of the potential mean)}
+\\
+&= 1 \cdot \Pr(\Outvar^{\trtvar} = 1) + 0 \cdot \Pr(\Outvar^{\trtvar} = 0)
+&& \text{(expectation of a binary variable)}
+\\
+&= \Pr(\Outvar^{\trtvar} = 1)
+&& \text{(simplify)}
+\\
+&= \potprob{\trtvar}
+&& \text{(definition of the causal marginal risk)}
+\ea
+$$ {#eq-causal-marginal-risk-equals-mean-proof}
+
+The two ends of @eq-causal-marginal-risk-equals-mean-proof are the two sides of @eq-causal-marginal-risk-equals-mean.
+
+:::

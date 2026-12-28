@@ -5,7 +5,7 @@ Let the exposure $\Predvar$, the [outcome](#def-outcome) $\Outvar$, and a third 
 be [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
 Then $\Predvar$ has no effect on $\Outvar$.
 Their [sum](@mds:def-summation),
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: L and eps are this example's own collider and third variable -->
 $L \eqdef \Predvar + \Outvar + \eps$,
 is a [collider](#def-collider),
 because $\Predvar$ and $\Outvar$ both affect it.
@@ -14,11 +14,11 @@ A regression of $\Outvar$ on $\Predvar$ alone has [slope](@mds:def-slope) 0,
 because the mean of $\Outvar$ is 0 at every value of $\Predvar$.
 
 Now adjust for the collider.
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: L and eps are this example's own collider and third variable -->
 Given $\Predvar = \predvar$ and $L = l$,
 $\Outvar + \eps$ equals $l - \predvar$:
 
-<!-- check-literal-math-letters: allow -->
+<!-- check-literal-math-letters: allow: L and eps are this example's own collider and third variable -->
 $$ \ba \condE{\Outvar}{\Predvar = \predvar, L = l}
 &= \condE{\Outvar}{\Predvar = \predvar, \Outvar + \eps = l - \predvar}
 && \text{(subtract } \predvar \text{)}

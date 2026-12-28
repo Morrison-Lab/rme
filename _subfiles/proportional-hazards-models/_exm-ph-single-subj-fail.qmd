@@ -1,0 +1,41 @@
+:::{#exm-ph-single-subj-fail}
+#### Failure probabilities in a three-subject risk set
+
+<!-- no-figure: the example multiplies one number by three hazard ratios, and the table shows the results -->
+
+Suppose that a [proportional hazards model](#def-ph-model) holds.
+At year 4:
+
+- the [risk set](#def-risk-set) is $\risksetf{4} = \set{1, 2, 3}$;
+- subject 2 fails;
+- the [baseline hazard](#def-base-hazard) is $\haz_0(4) = 0.1$ per year.
+
+The grid [intervals](@mcs:def-interval) are half a year wide, $\Delta t = 0.5$.
+The shared factor in @eq-ph-single-subj is then:
+
+$$
+\ba
+\teal{\haz_0(4)\,\Delta t}
+&= 0.1 \cd 0.5
+&& \text{(substitute the values)}
+\\
+&= 0.05
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-ph-shared-factor}
+
+@tbl-ph-single-subj-fail multiplies this factor by each subject's [hazard ratio versus baseline](#def-hr-vs-baseline).
+
+::: {#tbl-ph-single-subj-fail}
+
+| Subject $j$ | [Hazard ratio versus baseline](#def-hr-vs-baseline), $\red{\hazfactorf{\vx_j}}$ | [Interval failure probability](#def-interval-fail-prob), $q_j(4)$ |
+|:-:|:-:|:-:|
+| 1 | 1 | about 0.05 |
+| 2 | 2 | about 0.10 |
+| 3 | 3 | about 0.15 |
+
+Approximate [interval failure probabilities](#def-interval-fail-prob) at year 4 for three subjects.
+
+:::
+
+:::

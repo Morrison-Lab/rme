@@ -4,52 +4,47 @@
 
 <!-- one-point-remark-ok: every paragraph compares the same two averages -->
 
-The two risks differ in what they define ---
-one conditions on the **observed** exposure $A = a$,
-the other on a **[potential outcome](#def-potential-outcomes)** $\Outvar^a$ --- <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
-and, once unpacked through
-$\teal{\pi(a, z)} = \condPr{\Outvar = 1}{A = a, Z = z}$,
-in the distribution of $Z$ they average over:
+The [observed marginal risk](#def-observed-marginal-risk) conditions on the observed [exposure](@pds:def-exposure) $\Trtvar = \trtvar$.
+The [causal marginal risk](#def-causal-marginal-risk) is about a [potential outcome](#def-potential-outcomes) $\Outvar^{\trtvar}$ instead. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+Both are [averages](@lads:def-weighted-average) of the [conditional risk](#def-cond-predicted-risk) $\teal{\probf{\trtvar, z}}$,
+over two [distributions](@pds:def-distribution) of $Z$:
 
 $$
 \ba
-\text{observed: } \quad \pi(a)
-&= \condPr{\Outvar = 1}{\red{A = a}}
+\text{observed: } \quad \obsprob{\trtvar}
+&= \condPr{\Outvar = 1}{\red{\Trtvar = \trtvar}}
 && \text{(definition)}
 \\
-&= \condE{\teal{\pi(a, Z)}}{\red{A = a}}
+&= \condE{\teal{\probf{\trtvar, Z}}}{\red{\Trtvar = \trtvar}}
 && \text{(observed marginal risk theorem)}
 \\
-&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\condp{z}{a}}\, dz
-&& \text{(definition of expectation)}
+&= \int_{z \in \rangef{Z}} \teal{\probf{\trtvar, z}}\, \red{\condp{z}{\trtvar}}\, dz
+&& \text{(expectation of a function of } Z \text{)}
 \\
-\text{causal: } \quad \pi_a
-&= \Prf{\red{\Outvar^a} = 1}
+\text{causal: } \quad \potprob{\trtvar}
+&= \Prf{\red{\Outvar^{\trtvar}} = 1}
 && \text{(definition)}
 \\
-&= \E{\teal{\pi(a, Z)}}
+&= \E{\teal{\probf{\trtvar, Z}}}
 && \text{(causal marginal risk theorem)}
 \\
-&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\pf{z}}\, dz
-&& \text{(definition of expectation)}
+&= \int_{z \in \rangef{Z}} \teal{\probf{\trtvar, z}}\, \red{\pf{z}}\, dz
+&& \text{(expectation of a function of } Z \text{)}
 \ea
 $$ {#eq-observed-vs-causal-marginal-risk}
 
-The [observed marginal risk](#def-observed-marginal-risk) $\pi(a)$ (@thm-observed-marginal-risk)
-weights $\teal{\pi(a, z)}$ by the covariate distribution
-$\red{\condp{z}{a}}$ among those actually exposed to $A = a$,
-so it inherits any association between $A$ and $Z$
-(that is, any [confounding](causal-inference.qmd#def-confounding-obs)).
+- The observed marginal risk weights the conditional risks
+  by the [covariate](#def-predictors) distribution $\red{\condp{z}{\trtvar}}$ among the people whose exposure is $\trtvar$.
+  It therefore includes any [confounding](#def-confounding-obs) by $Z$. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+- The causal marginal risk weights them
+  by the covariate distribution $\red{\pf{z}}$ of the whole [population](@sds:def-population).
+  These weights are the same at every exposure level,
+  so the [causal marginal risk difference](#def-causal-marginal-rd) $\potprob{1} - \potprob{0}$ compares two exposures in the same people.
 
-The [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ (@thm-causal-marginal-risk)
-weights $\teal{\pi(a, z)}$ by the **whole population's** covariate distribution
-$\red{\pf{z}}$,
-which does not depend on the exposure level $a$.
-That common weighting is what makes the causal contrast
-$\pi_1 - \pi_0$ an apples-to-apples comparison.
-
-When $A$ and $Z$ are associated,
-the two risks diverge;
-they coincide in the absence of such association.
+@thm-observed-marginal-risk and @thm-causal-marginal-risk give the second step of each part.
+The two averages can differ
+if $\Trtvar$ and $Z$ are associated.
+They agree
+if $\Trtvar$ and $Z$ are [independent](@pds:def-indpt).
 
 :::

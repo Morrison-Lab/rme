@@ -1,0 +1,35 @@
+:::{#exm-risk-score}
+#### Risk score of an exposed 70-year-old
+
+<!-- no-figure: the example multiplies three numbers -->
+
+Suppose that a [proportional hazards model](#def-ph-model) has two [covariates](@sds:def-covariate):
+
+- $\predvar_1$ is 1 for exposed subjects and 0 for unexposed subjects;
+- $\predvar_2$ is age in decades above 50.
+
+Suppose that $\ef{\regcoef_1} = 2$ and $\ef{\regcoef_2} = 1.5$.
+An exposed subject aged 70 has $\predvar_1 = 1$ and $\predvar_2 = 2$.
+The [risk score](#def-risk-score) of this subject is:
+
+$$
+\ba
+\hazfactorf{\vx}
+&= \expf{\regcoef_1 \cd 1 + \regcoef_2 \cd 2}
+&& \text{(definition of the risk score)}
+\\
+&= \ef{\regcoef_1} \cd \paren{\ef{\regcoef_2}}^2
+&& \text{(exponential of a sum)}
+\\
+&= 2 \cd 1.5^2
+&& \text{(substitute the two values)}
+\\
+&= 4.5
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-risk-score-example}
+
+At every time, this subject's [hazard](#def-hazard) is 4.5 times the [baseline hazard](#def-base-hazard),
+which is the hazard of an unexposed subject aged 50.
+
+:::

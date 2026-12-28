@@ -1,0 +1,7 @@
+:::{#rem-causal-marginal-risk-name}
+#### Name used in these notes
+
+These notes use the name [causal marginal risk](#def-causal-marginal-risk) throughout,
+since it matches the name [observed marginal risk](#def-observed-marginal-risk).
+
+:::

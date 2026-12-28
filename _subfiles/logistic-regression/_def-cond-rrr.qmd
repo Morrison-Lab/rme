@@ -1,0 +1,15 @@
+:::{#def-cond-rrr}
+#### Conditional risk ratio
+
+<!-- wiktionary-link: no-entry: Conditional risk ratio -->
+
+The **conditional risk ratio** at value $z$ of a [covariate](#def-predictors)
+is the [risk ratio](#def-RR) that compares [exposure](@pds:def-exposure) level 1 with level 0,
+computed from the two [conditional risks](#def-cond-predicted-risk) at $z$.
+It is denoted $\RR\paren{z}$:
+
+$$
+\RR\paren{z} \eqdef \frac{\probf{1, z}}{\probf{0, z}}
+$$ {#eq-def-cond-rrr}
+
+:::

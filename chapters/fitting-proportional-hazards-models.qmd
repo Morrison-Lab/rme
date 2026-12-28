@@ -47,7 +47,7 @@ From the [Introduction to Survival Analysis](intro-to-survival-analysis.qmd) cha
 David Rocke's Epi 204 lecture
 [*Survival Regression with the Cox Model II*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-06.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture11SurvivalRegression.pdf))
-covers partial likelihood estimation,
+covers [partial likelihood](#def-ph-partial-lik) [estimation](@sds:def-estimator), <!-- check-forward-crossrefs: allow: the note lists what the video covers -->
 adjustment for ties,
 the `coxph()` function,
 inference for hazard ratios,
@@ -111,12 +111,25 @@ $$
 
 ::: notes
 Because the baseline factor cancels, this conditional probability depends only on $\vb$.
-Multiplying these probabilities across the $K$ event times gives the **partial likelihood**:
+It is the [contribution](#def-ph-partial-lik-contribution) of the time $t_i$ to the [partial likelihood](#def-ph-partial-lik),
+which multiplies these [probabilities](@pds:def-probability) across the $K$ [event](@pds:def-event) times.
 :::
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_def-ph-partial-lik-contribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-partial-lik-contribution.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_def-ph-partial-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-partial-lik.qmd >}}
 
 ::: notes
 To prove that this partial likelihood is free of the baseline hazard,
@@ -125,9 +138,7 @@ used only by this proof, so we develop them here rather than in the
 [Intro to Survival Analysis](intro-to-survival-analysis.qmd) chapter.
 One piece carries over from the
 [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
-the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$
-(introduced there ahead of the [Kaplan-Meier](#def-KM-estimator) section, since the
-Kaplan-Meier derivation also relies on it).
+the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$.
 From it we build its [first-order approximation](#def-first-order-interval-fail-prob),
 the [censored-data likelihood](#lem-censored-lik),
 the [exact discretized survival factor](#lem-surv-discretized),
@@ -143,7 +154,23 @@ and the [likelihood regrouped by interval](#lem-lik-by-interval):
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_lem-first-order-interval-fail-approx.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-first-order-interval-fail-approx.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-surv-discretized.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-surv-discretized.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-surv-discretized-off-grid.qmd >}}
 
 {{< slidebreak >}}
 
@@ -151,11 +178,27 @@ and the [likelihood regrouped by interval](#lem-lik-by-interval):
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_exm-censored-lik.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_def-interval-lik-factor.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_exm-interval-lik-factor.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-lik-by-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-lik-by-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-one-failure-per-interval.qmd >}}
 
 {{< slidebreak >}}
 
@@ -164,7 +207,7 @@ Under the proportional-hazards model, the first-order interval failure probabili
 splits into a shared baseline factor and a subject-specific [hazard ratio](#def-hr-vs-baseline):
 :::
 
-{{< include _subfiles/proportional-hazards-models/_def-ph-first-order-interval-fail-prob.qmd >}}
+{{< include _subfiles/proportional-hazards-models/_cor-ph-first-order-interval-fail-prob.qmd >}}
 
 {{< slidebreak >}}
 
@@ -179,7 +222,19 @@ and finally the assembly that cancels the baseline hazard.
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-single-subj-fail.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-single-subj-fail.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_def-ph-risk-set-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-risk-set-score.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-whether-failure.qmd >}}
 
@@ -187,16 +242,53 @@ and finally the assembly that cancels the baseline hazard.
 
 {{< include _subfiles/proportional-hazards-models/_exm-ph-whether-failure.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-ph-event-chain-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-event-no-ties.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-event-chain-rule.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-which-subject.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-which-subject-cancels.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-which-subject.qmd >}}
+
 ::: notes
-With the lemmas in hand, the proof assembles them and shows the baseline cancels ---
-confirming that the product is free of $\haz_0$:
+@thm-ph-factored-lik combines the pieces.
 :::
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-factored-lik.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_proof-ph-partial-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-factored-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-dropped-factor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-partial-lik-as-lik.qmd >}}
 
 ::: notes
 We maximize this partial likelihood numerically with respect to $\vb$
@@ -217,9 +309,14 @@ the [baseline cumulative hazard](#def-base-cuhaz) is [estimated](@sds:def-estima
 
 {{< include _subfiles/proportional-hazards-models/_def-breslow-baseline-cuhaz-est.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-breslow-baseline-cuhaz-est.qmd >}}
+
 ::: notes
 Several other [estimators](@sds:def-estimator) have also been proposed.
-To derive it as a [profile likelihood](@sds:def-profile-loglik), substitute the proportional-hazards
+To derive the [Breslow estimator](#def-breslow-baseline-cuhaz-est) as a [profile likelihood](@sds:def-profile-loglik) maximizer,
+substitute the [proportional-hazards](#def-ph-model)
 decomposition into the full censored-data likelihood
 (@lem-censored-lik):
 :::

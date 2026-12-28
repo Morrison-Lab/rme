@@ -1,0 +1,8 @@
+:::{#rem-ph-which-subject-cancels}
+#### The baseline hazard and the interval width cancel
+
+The [baseline hazard](#def-base-hazard) $\haz_0(t_i)$ and the width $\Delta t$
+appear in the [numerator](@mds:def-numerator) and in the [denominator](@mds:def-denominator),
+and they cancel algebraically.
+The [partial likelihood contribution](#def-ph-partial-lik-contribution) therefore depends on neither one.
+:::

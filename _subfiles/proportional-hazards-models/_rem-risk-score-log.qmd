@@ -1,0 +1,10 @@
+:::{#rem-risk-score-log}
+#### Some sources give the name "risk score" to the linear predictor <!-- check-avoided-words: allow: reports the name that a cited source uses -->
+
+Some sources use the name [risk score](#def-risk-score) for $\dprod{\vx}{\vb}$,
+the [logarithm](@mds:def-natural-log) of the quantity defined here
+[@klein2003survival, pp. 381-382].
+A negative "risk score" in a published table or figure is a value of $\dprod{\vx}{\vb}$,
+since $\hazfactorf{\vx}$ is always positive.
+
+:::

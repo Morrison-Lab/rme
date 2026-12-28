@@ -17,8 +17,8 @@ For example:
 
 - The true relationship may be nonlinear,
   and a high $R^2$ can still be achieved with a linear model over a limited range.
-- Important [confounders](#def-confounder) or [interaction terms](#def-interaction-term) may be omitted. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-- The [residuals](#def-resid-fitted) may violate the model assumptions <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+- Important [confounders](#def-confounder) or [interaction terms](#def-interaction-term) may be omitted. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+- The [residuals](#def-resid-fitted) may violate the model assumptions <!-- check-forward-crossrefs: allow: the Diagnostics for Linear Models chapter defines this term -->
   (non-normality, [heteroscedasticity](@pds:def-heterosked), dependence),
   which would invalidate inference even with high $R^2$.
 

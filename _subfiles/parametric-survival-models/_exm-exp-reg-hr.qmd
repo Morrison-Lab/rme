@@ -1,0 +1,64 @@
+:::{#exm-exp-reg-hr}
+#### Hazard ratio in the two-treatment model
+
+The model in @exm-exp-reg has $\regcoef_1 = \logf{4}$.
+@thm-exp-reg-hr gives the [hazard ratio](#def-hazard-ratio) for the standard [treatment](@pds:def-exposure)
+compared with the new one:
+
+$$
+\ba
+\hr(t \given 1 : 0)
+&= \expf{\devof{1}{0} \cd \logf{4}}
+&& \text{(exponential regression hazard ratio)}
+\\
+&= \expf{\logf{4}}
+&& \text{(subtract, then multiply by 1)}
+\\
+&= 4
+&& \text{(the exponential undoes the log)}
+\ea
+$$ {#eq-exm-exp-reg-hr}
+
+In @fig-exp-reg-hr,
+the two [hazards](#def-hazard) are horizontal lines.
+The one for the standard treatment is 4 times as high at every time.
+
+:::: {#fig-exp-reg-hr}
+
+```{r}
+#| label: exp-reg-flat-hazards
+#| code-fold: true
+#| fig-alt: >
+#|   Two horizontal lines, hazard per week against weeks from 0 to 40.
+#|   The line for the standard treatment is at 0.1.
+#|   The line for the new treatment is at 0.025.
+library(ggplot2)
+base_hazard <- 0.025
+hazard_ratio <- 4
+treatment_hazards <-
+  tibble::tribble(
+    ~treatment, ~hazard,
+    "New", base_hazard,
+    "Standard", base_hazard * hazard_ratio
+  )
+
+ggplot(treatment_hazards) +
+  geom_hline(aes(yintercept = hazard, color = treatment, linetype = treatment)) +
+  xlim(0, 40) +
+  ylim(0, 0.12) +
+  labs(
+    x = "Time (weeks)",
+    y = "Hazard (per week)",
+    color = "Treatment",
+    linetype = "Treatment"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Hazards](#def-hazard) of patients on two [treatments](@pds:def-exposure) in an [exponential regression model](#def-exp-reg).
+The model is the one in @exm-exp-reg.
+
+::::
+
+:::

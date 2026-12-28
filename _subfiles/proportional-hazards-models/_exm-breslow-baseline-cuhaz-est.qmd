@@ -1,0 +1,67 @@
+:::{#exm-breslow-baseline-cuhaz-est}
+#### Breslow estimator with two event times
+
+At the [estimate](@sds:def-estimate) $\evb$ of the [coefficient](@lads:def-linear-combination) [vector](@lads:def-column-vector),
+four subjects have the [risk scores](#def-risk-score) 1, 2, 3, and 4.
+Subject 4 has the [event](@pds:def-event) in year 2,
+and subject 2 has it in year 4.
+Subjects 1 and 3 are [censored](#def-right-censor) in year 5.
+
+All four subjects are in the [risk set](#def-risk-set) in year 2,
+and subject 4 has left it by year 4.
+The [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](#def-base-cuhaz) in year 4 is:
+
+$$
+\ba
+\blue{\ecuhaz_0(4)}
+&= \frac{1}{\red{1} + \red{2} + \red{3} + \red{4}} + \frac{1}{\red{1} + \red{2} + \red{3}}
+&& \text{(one event at each time)}
+\\
+&= \frac{1}{\red{10}} + \frac{1}{\red{6}}
+&& \text{(add the risk scores)}
+\\
+&\approx `r sprintf("%.3f", 1 / 10 + 1 / 6)`
+&& \text{(add the fractions)}
+\ea
+$$ {#eq-exm-breslow-baseline-cuhaz-est}
+
+@fig-breslow-baseline-cuhaz-est shows the estimate at every time.
+It jumps at the two event times
+and stays the same between them.
+
+::::{#fig-breslow-baseline-cuhaz-est}
+
+```{r}
+#| label: breslow-two-events-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: "A step function of the estimated baseline cumulative hazard against years.
+#|   It is 0 until year 2, 0.100 from year 2, and 0.267 from year 4 to year 5."
+breslow_two_events <- tibble::tribble(
+  ~year, ~events, ~total_score,
+  0, 0, 10,
+  2, 1, 10,
+  4, 1, 6,
+  5, 0, 4
+) |>
+  dplyr::mutate(
+    jump = events / total_score,
+    cuhaz = cumsum(jump)
+  )
+ggplot2::ggplot(breslow_two_events) +
+  ggplot2::aes(x = year, y = cuhaz) +
+  ggplot2::geom_step() +
+  ggplot2::labs(
+    x = "Years",
+    y = "Estimated baseline\ncumulative hazard"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](#def-base-cuhaz)
+from four subjects,
+two of whom have [events](@pds:def-event), in years 2 and 4
+
+::::
+
+:::

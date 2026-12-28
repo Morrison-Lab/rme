@@ -79,7 +79,7 @@ Differentiating again:
 
 $$
 \ba
-\frac{\partial^2 \llik}{\partial \b_j \, \partial \b_k}
+\xderivf{\llik}{\b_j}{\b_k}
 &= \deriv{\b_k} \sumin \predvar_{\iobs j} \paren{\outvar_\iobs - \mean_\iobs}
 && \text{(differentiate the score)} \\
 &= -\sumin \predvar_{\iobs j} \deriv{\b_k} \mean_\iobs

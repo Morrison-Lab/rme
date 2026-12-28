@@ -1,18 +1,18 @@
 ::: proof
 The time $T_k^*$ in @def-subdist-hazard is at most $t$
 exactly when an event of type $k$ comes first and happens by time $t$. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-So the [cumulative incidence](#def-cumulative-incidence) is $F_k(t) = \Prf{T_k^* \le t}$.
-The [survival function](#def-surv-fn) of $T_k^*$ is therefore $1 - F_k(t)$.
-Let $f_k(t)$ be the [derivative](@mds:def-derivative) of $F_k(t)$.
+So the [cumulative incidence](#def-cumulative-incidence) is $\cumincf{k}{t} = \Prf{T_k^* \le t}$.
+The [survival function](#def-surv-fn) of $T_k^*$ is therefore $1 - \cumincf{k}{t}$.
+Let $\f_k(t)$ be the [derivative of](@mds:def-derivative) $\cumincf{k}{t}$.
 [The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
 
 $$
 \ba
-\haz_k^*(u)
-&= \frac{f_k(u)}{1 - F_k(u)}
+\subdisthazf{k}{u}
+&= \frac{\f_k(u)}{1 - \cumincf{k}{u}}
 && \text{(density over survival)}
 \\
-&= -\deriv{u} \logf{1 - F_k(u)}
+&= -\dif{}{u} \logf{1 - \cumincf{k}{u}}
 && \text{(chain rule)}
 \ea
 $$ {#eq-subdist-log-deriv}
@@ -21,32 +21,32 @@ Now [integrate](@mds:def-riemann-integral) from 0 to $t$:
 
 $$
 \ba
-\int_0^t \haz_k^*(u) \, du
-&= -\int_0^t \deriv{u} \logf{1 - F_k(u)} \, du
+\int_0^t \subdisthazf{k}{u} \, du
+&= -\int_0^t \dif{}{u} \logf{1 - \cumincf{k}{u}} \, du
 && \text{(substitute)}
 \\
-&= -\sb{\logf{1 - F_k(t)} - \logf{1 - F_k(0)}}
+&= -\sb{\logf{1 - \cumincf{k}{t}} - \logf{1 - \cumincf{k}{0}}}
 && \text{(fundamental theorem)}
 \\
-&= -\sb{\logf{1 - F_k(t)} - \logf{1}}
-&& (F_k(0) = 0)
+&= -\sb{\logf{1 - \cumincf{k}{t}} - \logf{1}}
+&& (\cumincf{k}{0} = 0)
 \\
-&= -\logf{1 - F_k(t)}
+&= -\logf{1 - \cumincf{k}{t}}
 && (\logf{1} = 0)
 \ea
 $$ {#eq-subdist-integral}
 
-Finally, solve for $F_k(t)$:
+Finally, solve for $\cumincf{k}{t}$:
 
 $$
 \ba
-\logf{1 - F_k(t)} &= -\int_0^t \haz_k^*(u) \, du
+\logf{1 - \cumincf{k}{t}} &= -\int_0^t \subdisthazf{k}{u} \, du
 && \text{(multiply by } -1)
 \\
-1 - F_k(t) &= \expf{-\int_0^t \haz_k^*(u) \, du}
+1 - \cumincf{k}{t} &= \expf{-\int_0^t \subdisthazf{k}{u} \, du}
 && \text{(exponentiate)}
 \\
-F_k(t) &= 1 - \expf{-\int_0^t \haz_k^*(u) \, du}
+\cumincf{k}{t} &= 1 - \expf{-\int_0^t \subdisthazf{k}{u} \, du}
 && \text{(rearrange)}
 \ea
 $$ {#eq-subdist-solve}

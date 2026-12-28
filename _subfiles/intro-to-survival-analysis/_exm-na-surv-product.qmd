@@ -1,0 +1,29 @@
+:::{#exm-na-surv-product}
+#### Two factors for the first 7 weeks
+
+<!-- no-figure: the example multiplies two numbers -->
+
+For the 6-MP patients, two [event](@pds:def-event) times are at most 7 weeks:
+
+- in week 6, 3 of 21 patients relapsed;
+- in week 7, 1 of 17 patients relapsed.
+
+@thm-na-surv-product gives:
+
+$$
+\ba
+\esnaaf{7}
+&= \expf{-\frac{3}{21}} \cd \expf{-\frac{1}{17}}
+&& \text{(one factor for each event time)}
+\\
+&\approx 0.867 \cd 0.943
+&& \text{(evaluate the exponentials)}
+\\
+&\approx 0.817
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-na-surv-product-example}
+
+This value agrees with @exm-na-surv-est.
+
+:::

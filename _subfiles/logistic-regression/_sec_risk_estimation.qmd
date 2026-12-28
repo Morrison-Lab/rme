@@ -10,6 +10,22 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_def-treatment-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_def-control-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm_cases_controls.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-oc-mi-case-control.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_exr_def_controls.qmd >}}
 
 {{< slidebreak >}}
@@ -18,24 +34,8 @@
 
 {{< slidebreak >}}
 
-{{< include _subfiles/logistic-regression/_def_controls.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/logistic-regression/_exr_controls_use_cases.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_sol_controls_use_cases.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_def_cases_retrospective.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_def_cases_prospective.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm_cases_controls.qmd >}}

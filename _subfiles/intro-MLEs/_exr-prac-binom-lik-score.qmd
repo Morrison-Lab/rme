@@ -3,7 +3,7 @@
 
 Consider the [log-likelihood](@sds:def-loglik) $\llik(\prob; \outvar)$ of [Exercise @exr-prac-binom-lik].
 
-Derive the [score function](@sds:def-score) $\score(\prob; \outvar) \eqdef \deriv{\prob}\llik(\prob; \outvar)$.
+Derive the [score function](@sds:def-score) $\score(\prob; \outvar) \eqdef \dif{\llik(\prob; \outvar)}{\prob}$.
 :::
 
 {{< slidebreak >}}
@@ -13,13 +13,20 @@ Derive the [score function](@sds:def-score) $\score(\prob; \outvar) \eqdef \deri
 $$
 \ba
 \score(\prob; \outvar)
-&= \deriv{\prob}\sb{\outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}}
+&= \dif{}{\prob}\sb{\outvar\logf{\prob} + (\nobs-\outvar)\logf{1-\prob}}
+&& \text{(substitute the log-likelihood)}
 \\
 &= \frac{\outvar}{\prob} - \frac{\nobs-\outvar}{1-\prob}
+&& \text{(differentiate each log)}
 \\
 &= \frac{\outvar(1-\prob) - (\nobs-\outvar)\prob}{\prob(1-\prob)}
+&& \text{(common denominator)}
+\\
+&= \frac{\outvar - \outvar\prob - \nobs\prob + \outvar\prob}{\prob(1-\prob)}
+&& \text{(distribute)}
 \\
 &= \frac{\outvar - \nobs\prob}{\prob(1-\prob)}
+&& \text{(cancel } \outvar\prob \text{)}
 \ea
 $$ {#eq-prac-binom-lik-score}
 

@@ -1,0 +1,53 @@
+:::{#exm-observed-marginal-risk-direct}
+#### Observed marginal risks of coronary heart disease
+
+@exm-cond-rd-rr uses the WCGS [data](@sds:def-data-set).
+Let $\Trtvar = 1$ for men with Type A behavior and $\Trtvar = 0$ for men with Type B behavior.
+Let $\Outvar = 1$ for men who developed coronary heart disease (CHD) by 1969.
+
+```{r}
+#| label: wcgs-obs-marginal-risk-direct-illustration
+#| code-fold: true
+
+pi1_direct <- mean(wcgs_clean$chd69_binary[wcgs_clean$dibpat == "Type A"])
+pi0_direct <- mean(wcgs_clean$chd69_binary[wcgs_clean$dibpat == "Type B"])
+round(pi1_direct, 3)
+```
+
+The [observed marginal risk](#def-observed-marginal-risk) for Type A men is $\obsprob{1} = \condPr{\Outvar = 1}{\Trtvar = 1}$.
+Its [estimate](@sds:def-estimate) is the [proportion](@mds:def-proportion) of the Type A men who developed CHD:
+
+$$
+\eprobf{1} = `r round(pi1_direct, 3)`
+$$ {#eq-exm-observed-marginal-risk-direct}
+
+@fig-observed-marginal-risk-direct compares it with the estimate for the Type B men.
+
+::: {#fig-observed-marginal-risk-direct}
+
+```{r}
+#| label: observed-marginal-risk-direct
+#| code-fold: true
+#| fig-alt: >-
+#|   Two bars of the estimated risk of coronary heart disease by 1969.
+#|   The bar for Type A men is at about 0.11.
+#|   The bar for Type B men is about half as high, at about 0.05.
+direct_risks <- tibble::tribble(
+  ~behavior, ~risk,
+  "Type A", pi1_direct,
+  "Type B", pi0_direct
+)
+
+ggplot2::ggplot(direct_risks) +
+  ggplot2::aes(x = behavior, y = risk) +
+  ggplot2::geom_col(width = 0.5) +
+  ggplot2::labs(x = "Behavior pattern", y = "Estimated risk of CHD") +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD by 1969
+for the two behavior patterns in the WCGS.
+
+:::
+
+:::

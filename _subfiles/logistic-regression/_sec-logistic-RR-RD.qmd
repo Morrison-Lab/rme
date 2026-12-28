@@ -20,132 +20,37 @@ To compute [risk ratios](#def-RR) or [risk differences](#def-RD) from [logistic 
   to compute the (estimated) risks,
 - Then take the differences or ratios of the risks, as needed.
 
-For example,
-suppose we have a logistic regression model
-with a binary exposure $A$ and a covariate $Z$:
+{{< slidebreak >}}
 
-$$
-\logitf{\Pr(Y = 1 | A, Z)} = \b_0 + \b_A A + \b_Z Z
-$$ {#eq-logistic-rr-rd-model}
+{{< include _subfiles/logistic-regression/_def-cond-predicted-risk.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-cond-predicted-risk}
-
-#### Conditional predicted risk (conditional risk)
-
-The **conditional predicted risk** (or **conditional risk**)
-for an individual with exposure $A = a$ and covariate $Z = z$
-is the population probability
-
-$$
-\pi(a, z) \eqdef \Pr(Y = 1 \mid A = a, Z = z).
-$$
-
-:::
-
-Under the logistic model in @eq-logistic-rr-rd-model, this population risk equals
-
-$$
-\pi(a, z) = \expitf{\b_0 + \b_A a + \b_Z z}.
-$$
+{{< include _subfiles/logistic-regression/_exm-cond-predicted-risk.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-cond-rd}
-
-#### Conditional risk difference
-
-The **conditional risk difference** comparing exposure levels $a = 1$ vs. $a = 0$
-at a fixed covariate value $z$ is, using the [conditional predicted risk](#def-cond-predicted-risk)
-(@def-cond-predicted-risk):
-
-$$
-\text{RD}(z) \eqdef \pi(1, z) - \pi(0, z)
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_thm-logistic-cond-risk.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-cond-rrr}
-
-#### Conditional risk ratio
-
-The **conditional risk ratio** comparing exposure levels $a = 1$ vs. $a = 0$
-at a fixed covariate value $z$ is, using the [conditional predicted risk](#def-cond-predicted-risk)
-(@def-cond-predicted-risk):
-
-$$
-\text{RR}(z) \eqdef \frac{\pi(1, z)}{\pi(0, z)}
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_exm-logistic-cond-risk.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-cond-rd-rr}
+{{< include _subfiles/logistic-regression/_def-cond-rd.qmd >}}
 
-#### Numerical example: conditional RD and RR at a fixed covariate value
+{{< slidebreak >}}
 
-Using the WCGS data with `dibpat` (behavior pattern) as the exposure
-and `chd69` (coronary heart disease by 1969) as the outcome,
-adjusted for `age`:
+{{< include _subfiles/logistic-regression/_exm-cond-rd.qmd >}}
 
-```{r}
-#| label: wcgs-marginal-setup
-#| code-fold: true
-#| message: false
-#| warning: false
-library(dplyr)
-library(haven)
+{{< slidebreak >}}
 
-wcgs_clean <- rmb::wcgs |>
-  mutate(
-    across(where(is.labelled), haven::as_factor),
-    dibpat = dibpat |> relevel(ref = "Type B"),
-    chd69_binary = as.numeric(chd69 == "Yes")
-  ) |>
-  filter(!is.na(chd69_binary), !is.na(dibpat), !is.na(age))
+{{< include _subfiles/logistic-regression/_def-cond-rrr.qmd >}}
 
-fit <- glm(
-  chd69_binary ~ dibpat + age,
-  data = wcgs_clean,
-  family = binomial(link = "logit")
-)
-```
+{{< slidebreak >}}
 
-At age $z = 50$ (within the WCGS sample's observed age range):
-
-```{r}
-#| label: cond-rd-rr-example
-#| code-fold: true
-
-z <- 50
-dibpat_levels <- levels(wcgs_clean$dibpat)
-wcgs_cf_a <- data.frame(dibpat = factor("Type A", levels = dibpat_levels), age = z)
-wcgs_cf_b <- data.frame(dibpat = factor("Type B", levels = dibpat_levels), age = z)
-
-pi_hat_1 <- predict(fit, newdata = wcgs_cf_a, type = "response")
-pi_hat_0 <- predict(fit, newdata = wcgs_cf_b, type = "response")
-
-rd_hat_z <- pi_hat_1 - pi_hat_0
-rr_hat_z <- pi_hat_1 / pi_hat_0
-
-tibble::tibble(
-  quantity = c(
-    "$\\hat\\pi(1, 50)$", "$\\hat\\pi(0, 50)$",
-    "$\\widehat{\\text{RD}}(50)$", "$\\widehat{\\text{RR}}(50)$"
-  ),
-  value = c(pi_hat_1, pi_hat_0, rd_hat_z, rr_hat_z)
-) |>
-  knitr::kable(digits = 3)
-```
-
-These values are *conditional* estimates: both hold age fixed at 50
-and compare only the two exposure levels at that one age.
-
-:::
+{{< include _subfiles/logistic-regression/_exm-cond-rd-rr.qmd >}}
 
 #### Marginal vs. conditional effects
 

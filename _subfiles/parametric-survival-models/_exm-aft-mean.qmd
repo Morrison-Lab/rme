@@ -1,0 +1,77 @@
+:::{#exm-aft-mean}
+#### Mean survival with an acceleration factor of 4
+
+In @exm-aft, the [baseline survival function](#def-baseline-surv) is [exponential](@pds:def-exponential) with [mean](@pds:def-expectation) 40 weeks,
+and [covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 4$.
+@thm-aft-mean gives the mean for $\vx$:
+
+$$
+\ba
+\condE{T}{\vX = \vx}
+&= \frac{\condE{T}{\vX = \vzero}}{\accelfactorf{\vx}}
+&& \text{(AFT mean)}
+\\
+&= \frac{40}{4}
+&& \text{(substitute)}
+\\
+&= 10
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-aft-mean}
+
+Each mean is the area under a [survival function](#def-surv-fn).
+@fig-aft-mean shows the two areas.
+
+:::: {#fig-aft-mean}
+
+```{r}
+#| label: aft-mean-areas
+#| code-fold: true
+#| fig-alt: >
+#|   Two panels, each with a survival curve against weeks from 0 to 160
+#|   and the area under it shaded.
+#|   The baseline curve falls slowly and has a large area, labelled 40 weeks.
+#|   The curve with acceleration factor 4 falls to near 0 by week 40
+#|   and has a small area, labelled 10 weeks.
+library(ggplot2)
+baseline_mean <- 40
+factors <- c(1, 4)
+weeks <- seq(0, 160, by = 0.5)
+panel_levels <- c("Baseline", "Acceleration factor 4")
+aft_curves <-
+  tidyr::expand_grid(accel = factors, week = weeks) |>
+  dplyr::mutate(
+    survival = exp(-accel * week / baseline_mean),
+    panel = ifelse(accel == 1, panel_levels[1], panel_levels[2]),
+    panel = factor(panel, levels = panel_levels)
+  )
+aft_areas <-
+  aft_curves |>
+  dplyr::distinct(accel, panel) |>
+  dplyr::mutate(
+    mean_weeks = baseline_mean / accel,
+    area_label = paste("Area =", mean_weeks, "weeks")
+  )
+
+ggplot(aft_curves) +
+  aes(x = week, y = survival) +
+  geom_area(fill = "steelblue", alpha = 0.4) +
+  geom_line() +
+  geom_text(
+    data = aft_areas,
+    aes(x = 100, y = 0.75, label = area_label)
+  ) +
+  facet_wrap(vars(panel)) +
+  labs(
+    x = "Time (weeks)",
+    y = "Probability of survival"
+  ) +
+  theme_bw()
+```
+
+The area under each [survival function](#def-surv-fn) is the [mean](@pds:def-expectation) [survival](#def-surv-fn) time.
+An [acceleration factor](#def-acceleration-factor) of 4 divides the area by 4.
+
+::::
+
+:::

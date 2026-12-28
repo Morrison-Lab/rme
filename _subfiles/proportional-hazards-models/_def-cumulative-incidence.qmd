@@ -7,11 +7,10 @@
 
 Let $T$ be the time of a participant's first event of any type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes -->
 The **cumulative incidence function** (CIF) for event type $k$, <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes -->
-denoted $F_k(t)$,
+denoted $\cumincf{k}{t}$,
 is the [probability](@pds:def-probability) that the first event happens by time $t$ <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> <!-- check-prose-symbols: allow: the equation in this definition writes the probability -->
 and has type $k$ [@klein2003survival, p. 52]:
 
-<!-- check-literal-math-letters: allow: a cumulative incidence function has no macro, and it is not a cumulative distribution function -->
-$$F_k(t) \eqdef \Prf{T \le t, \text{ the event has type } k}$$ {#eq-cumulative-incidence}
+$$\cumincf{k}{t} \eqdef \Prf{T \le t, \text{ the event has type } k}$$ {#eq-cumulative-incidence}
 
 :::

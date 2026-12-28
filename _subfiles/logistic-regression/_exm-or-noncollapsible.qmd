@@ -1,0 +1,54 @@
+:::{#exm-or-noncollapsible}
+
+#### Equal odds ratios in two strata, and a smaller one in the population
+
+<!-- no-figure: the table lists every number that the example uses -->
+
+Hernán and Robins describe a [population](@sds:def-population) in which the [exposure](@pds:def-exposure) is randomized
+and half of the people are women
+[@hernan2020causal, Section 4.6].
+The [odds ratio](#def-OR) is 6 among men and 6 among women.
+The [risk ratio](#def-RR) is 2 among men and 3 among women.
+Those four values fix the [risks](#def-risk-epi) in @tbl-or-noncollapsible.
+
+::: {#tbl-or-noncollapsible}
+
+```{r}
+#| label: or-noncollapsible
+#| code-fold: true
+sex_strata <- tibble::tribble(
+  ~Group, ~unexposed, ~exposed,
+  "Men", 0.4, 0.8,
+  "Women", 0.2, 0.6
+)
+population <- sex_strata |>
+  dplyr::summarize(
+    Group = "Population",
+    dplyr::across(c(unexposed, exposed), mean)
+  )
+or_table <- sex_strata |>
+  dplyr::bind_rows(population) |>
+  dplyr::mutate(
+    RR = exposed / unexposed,
+    OR = (exposed / (1 - exposed)) / (unexposed / (1 - unexposed))
+  )
+or_table |>
+  dplyr::rename(
+    `Risk, unexposed` = unexposed,
+    `Risk, exposed` = exposed,
+    `Risk ratio` = RR,
+    `Odds ratio` = OR
+  ) |>
+  knitr::kable(digits = 2)
+```
+
+[Risks](#def-risk-epi), [risk ratios](#def-RR), and [odds ratios](#def-OR) in a [population](@sds:def-population) with equal numbers of men and women.
+:::
+
+The odds ratio in the population is `r sprintf("%.2f", or_table$OR[3])`.
+It is closer to 1 than the odds ratio in either [stratum](@sds:def-stratum),
+even though the exposure was randomized.
+So a constant [conditional odds ratio](#def-OR) does not make the odds ratio [collapsible](#def-collapsibility),
+in contrast to the risk ratio in @cor-constant-rr-collapsible.
+
+:::

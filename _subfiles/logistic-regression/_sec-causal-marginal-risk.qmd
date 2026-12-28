@@ -10,12 +10,12 @@ which we give its own name:
 
 {{< slidebreak >}}
 
-Under causal identification assumptions
-(see [Consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-[Conditional Exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-and [Positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
-the causal marginal risk $\pi_a$ (@def-causal-marginal-risk)
-can be expressed in terms of observed data:
+Under three assumptions
+([consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[conditional exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+and [positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+the [causal marginal risk](#def-causal-marginal-risk) $\potprob{\trtvar}$
+can be expressed in terms of observed [data](@sds:def-data-set):
 
 {{< slidebreak >}}
 
@@ -23,50 +23,7 @@ can be expressed in terms of observed data:
 
 {{< slidebreak >}}
 
-:::{#exm-causal-marginal-risk}
-
-#### Causal marginal risk by standardization
-
-Continuing @exm-observed-marginal-risk
-with the same age-specific risks
-$\pi(1, 0) = `r round(pi1_z0, 3)`$ and $\pi(1, 1) = `r round(pi1_z1, 3)`$,
-now weight by the age distribution of the **whole** WCGS population
-rather than just the Type A men:
-
-```{r}
-#| label: wcgs-causal-marginal-risk-strata
-#| code-fold: true
-
-p_z1_pop <- mean(wcgs_clean$age_ge50)
-```
-
-$\Pr(Z = 1) = `r round(p_z1_pop, 3)`$ of the whole population is 50 or older ---
-a smaller share than among the Type A men
-($\Pr(Z = 1 \mid A = 1) = `r round(p_z1_a1, 3)`$),
-since behavior pattern and age are associated in this cohort.
-Then @thm-causal-marginal-risk gives:
-
-$$
-\ba
-\pi_1
-&= \E{\pi(1, Z)}
-&& \text{[causal marginal risk theorem]}
-\\
-&= (1 - `r round(p_z1_pop, 3)`)(`r round(pi1_z0, 3)`)
-+ (`r round(p_z1_pop, 3)`)(`r round(pi1_z1, 3)`)
-&& \text{[substitute stratum risks and weights]}
-\\
-&= `r round((1 - p_z1_pop) * pi1_z0 + p_z1_pop * pi1_z1, 3)`
-&& \text{[arithmetic]}
-\ea
-$$
-
-This [causal marginal risk](#def-causal-marginal-risk) differs (slightly) from the [observed marginal risk](#def-observed-marginal-risk)
-$\eprob(1) = `r round(pi1_direct, 3)`$
-because the Type A men skew somewhat older
-than the WCGS population as a whole.
-
-:::
+{{< include _subfiles/logistic-regression/_exm-causal-marginal-risk.qmd >}}
 
 We can now place the observed and causal marginal risks side by side:
 

@@ -1,0 +1,14 @@
+:::{#exr-logistic-coef-interp}
+
+#### Interpret the coefficients of the WCGS interaction model
+
+The [model](#def-logistic-regression) of @eq-wcgs-model-1 has the [linear predictor](#def-linear-predictor)
+$\lincomp(p, a) = \b_0 + \b_P p + \b_A a + \b_{PA} p a$
+on the [log-odds scale](#def-logodds).
+Its [interaction](#def-interaction) variable is the [product](@mds:def-product) $p a$.
+The [general procedure for interpreting a regression coefficient](#def-coef-interp-procedure) applies to this function.
+
+Interpret each of the [coefficients](#def-linear-predictor) $\b_0$, $\b_P$, $\b_A$, and $\b_{PA}$ on the log-odds scale and on the [odds scale](#def-odds),
+in math and in words.
+
+:::

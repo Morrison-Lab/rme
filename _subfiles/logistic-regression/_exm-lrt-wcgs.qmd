@@ -2,7 +2,7 @@
 
 #### Testing the WCGS interaction term with a likelihood ratio test
 
-Our CHD model `chd_glm_contrasts` includes a `dibpat:age` [interaction term](Intro-to-GLMs.qmd#def-interaction-term).
+Our CHD model `chd_glm_contrasts` includes a `dibpat:age` [interaction term](#def-interaction-term).
 Does that interaction term improve the fit
 enough to justify its extra parameter?
 Let's fit the nested model without the interaction term
@@ -82,7 +82,7 @@ ggplot(risk_both) +
 In @fig-lrt-wcgs,
 the two models give nearly the same curve for each personality type.
 
-Here the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) is:
+Here the [test statistic](@sds:def-test-statistic) is:
 
 $$
 \ba
@@ -102,7 +102,7 @@ The [full model](#def-full-model) has $p_{\text{full}} = `r length(coef(chd_glm_
 and the [reduced model](#def-reduced-model) has $p_{\text{red}} = `r length(coef(chd_glm_additive))`$,
 so the null distribution is
 $\chi^2(p_{\text{full}} - p_{\text{red}}) = \chi^2(`r df_chd`)$,
-and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is
+and the [p-value](@sds:def-p-value) is
 $p(\chi^2(`r df_chd`) > `r round(lambda_chd, 2)`) = `r round(pval_lrt_chd, 3)`$.
 The LRT finds no significant evidence
 that the interaction term improves the fit.
@@ -117,7 +117,7 @@ performs the same test:
 lmtest::lrtest(chd_glm_contrasts, chd_glm_additive)
 ```
 
-[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) can also compare these two models:
+[AIC](@sds:def-aic) and [BIC](@sds:def-bic) can also compare these two models:
 
 ```{r}
 #| label: aic-bic-wcgs

@@ -1,0 +1,41 @@
+:::{#exm-causal-rr-weighted-average}
+
+#### Weights of the two age groups in the risk ratio
+
+<!-- no-figure: the table lists every number that the example uses -->
+
+@thm-causal-rr-weighted-average weights each age group in @exm-collapsible-rd
+by its share of the cohort times its [risk](#def-risk-epi) with Type B behavior.
+Each weight in @tbl-wcgs-rr-weights is divided by the [total](@mds:def-summation) of the weights:
+
+::: {#tbl-wcgs-rr-weights}
+
+```{r}
+#| label: wcgs-rr-weights
+#| code-fold: true
+rr_weights <- strata |>
+  dplyr::mutate(
+    rr_weight = weight * pi_0,
+    rr_weight = rr_weight / sum(rr_weight)
+  )
+
+rr_weights |>
+  dplyr::select(
+    Age = stratum,
+    `Share of the cohort` = weight,
+    `Weight in the risk ratio` = rr_weight,
+    `Risk ratio` = RR
+  ) |>
+  knitr::kable(digits = 4)
+```
+
+Weights of the two age groups in the [estimated](@sds:def-estimate) [causal marginal risk ratio](#def-causal-marginal-rr)
+for behavior pattern and CHD in the WCGS.
+:::
+
+The older men have the higher risk.
+Their weight in the [risk ratio](#def-RR) is therefore more than their share of the cohort.
+The [weighted average](@lads:def-weighted-average) of the two risk ratios is `r sprintf("%.4f", sum(rr_weights$rr_weight * rr_weights$RR))`,
+which is the [estimated](@sds:def-estimate) [causal marginal risk ratio](#def-causal-marginal-rr) in @eq-exm-collapsibility-bias-marginal.
+
+:::

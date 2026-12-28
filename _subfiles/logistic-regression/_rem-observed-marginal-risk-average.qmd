@@ -1,0 +1,8 @@
+:::{#rem-observed-marginal-risk-average}
+#### An average over the covariates
+
+@def-observed-marginal-risk [averages](@lads:def-weighted-average) over every [covariate](#def-predictors) in one step.
+When a model also conditions on covariates $Z$,
+the [observed marginal risk](#def-observed-marginal-risk) $\obsprob{\trtvar}$ is an average of the [conditional risks](#def-cond-predicted-risk) $\probf{\trtvar, z}$.
+That average uses the [distribution](@pds:def-distribution) of $Z$ among the people with $\Trtvar = \trtvar$.
+:::

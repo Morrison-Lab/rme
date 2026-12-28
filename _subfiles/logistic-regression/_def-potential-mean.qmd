@@ -1,0 +1,15 @@
+:::{#def-potential-mean}
+#### Potential mean, mean potential outcome
+
+<!-- wiktionary-link: no-entry: Potential mean, mean potential outcome -->
+
+The **potential mean** or **mean potential outcome** at level $\trtvar$ of an [exposure](@pds:def-exposure) $\Trtvar$
+is the [expectation of](@pds:def-expectation) the [potential outcome](#def-potential-outcomes) $\Outvar^{\trtvar}$ <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+[@hernan2020causal, Section 1.2].
+It is denoted $\mean_{\trtvar}$:
+
+$$
+\mean_{\trtvar} \eqdef \E{\Outvar^{\trtvar}}
+$$ {#eq-def-potential-mean}
+
+:::

@@ -1,0 +1,61 @@
+:::{#exm-causal-marginal-rr}
+#### Estimated causal marginal risk ratio in the WCGS
+
+@exm-wcgs-causal-marginal-risks [estimates](@sds:def-estimate) the two [causal marginal risks](#def-causal-marginal-risk) of CHD,
+$\eprob_1$ for Type A behavior and $\eprob_0$ for Type B behavior.
+The [causal marginal risk ratio](#def-causal-marginal-rr) is [estimated](@sds:def-estimate) by dividing them:
+
+```{r}
+#| label: wcgs-causal-marginal-rr
+rr_hat <- pi1_hat / pi0_hat
+rr_hat
+```
+
+$$
+\ba
+\eCMRR
+&= \frac{\eprob_1}{\eprob_0}
+&& \text{(definition)}
+\\
+&\approx \frac{`r round(pi1_hat, 4)`}{`r round(pi0_hat, 4)`}
+&& \text{(substitute)}
+\\
+&\approx `r round(rr_hat, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-causal-marginal-rr}
+
+@fig-causal-marginal-rr compares this estimate with the [observed marginal risk ratio](#def-observed-marginal-rr) from @exm-observed-marginal-rr.
+Adjusting for age by [g-computation](#def-g-computation) moves the estimate closer to 1.
+
+::: {#fig-causal-marginal-rr}
+
+```{r}
+#| label: causal-marginal-rr-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two bars of estimated risk ratios of Type A to Type B behavior.
+#|   The bar for the observed marginal risk ratio is at about 2.2.
+#|   The bar for the causal marginal risk ratio is lower, at about 2.1.
+#|   A dashed line marks the ratio 1.
+marginal_ratios <- tibble::tribble(
+  ~type, ~ratio,
+  "Causal", rr_hat,
+  "Observed", rr_obs
+)
+ggplot2::ggplot(marginal_ratios) +
+  ggplot2::aes(x = type, y = ratio) +
+  ggplot2::geom_col(width = 0.5) +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::scale_x_discrete(limits = rev) +
+  ggplot2::labs(x = "Marginal risk ratio", y = "Estimate") +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [observed marginal risk ratio](#def-observed-marginal-rr)
+and [causal marginal risk ratio](#def-causal-marginal-rr) of CHD,
+Type A over Type B.
+
+:::
+
+:::

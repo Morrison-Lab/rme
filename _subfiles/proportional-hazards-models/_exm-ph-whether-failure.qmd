@@ -1,13 +1,80 @@
 :::{#exm-ph-whether-failure}
-#### One-failure probability in the three-subject risk set
+#### One failure in the three-subject risk set
 
-Continue the running scenario of @exm-ph-single-subj-fail,
-with $\blue{\haz_0(4)\,\Delta t} = 0.05$ and risk-set score total
-$\red{S_i} = 6$ (@exm-ph-risk-set-score).
-By @eq-ph-one-failure, the probability that *some* one subject fails at $t_i = 4$ is
+Continue @exm-ph-single-subj-fail,
+with shared factor 0.05 and [risk-set score total](#def-ph-risk-set-score) $\red{S_i} = 6$ (from @exm-ph-risk-set-score).
+@lem-ph-whether-failure gives:
 
 $$
-\Pr\sb{1 \text{ failure at } 4 \mid R(4)}
-\approx \blue{0.05} \times \red{6} = 0.30 .
-$$
+\ba
+\condPr{N_4 = 1}{\risksetf{4}}
+&\approx \teal{\haz_0(4)\,\Delta t}\;\red{S_i}
+&& \text{(shared factor times score total)}
+\\
+&= \teal{0.05} \cd \red{6}
+&& \text{(substitute the values)}
+\\
+&= 0.30
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-ph-one-failure}
+
+```{r}
+#| label: ph-whether-failure-values
+#| include: false
+one_failure_prob <- function(width) {
+  fail_1 <- 0.1 * width
+  fail_2 <- 0.2 * width
+  fail_3 <- 0.3 * width
+  fail_1 * (1 - fail_2) * (1 - fail_3) +
+    (1 - fail_1) * fail_2 * (1 - fail_3) +
+    (1 - fail_1) * (1 - fail_2) * fail_3
+}
+one_failure_half_year <- one_failure_prob(0.5)
+one_failure_month <- one_failure_prob(1 / 12)
+```
+
+The [sum](@mds:def-summation) in @eq-ph-one-failure-sum,
+with the [interval failure probabilities](#def-interval-fail-prob) from @tbl-ph-single-subj-fail,
+is `r round(one_failure_half_year, 3)`.
+@fig-ph-whether-failure shows that the two numbers get closer
+as the [interval](@mcs:def-interval) gets shorter.
+For an interval of one month,
+the sum is `r round(one_failure_month, 4)`
+and the approximation is `r round(0.6 / 12, 4)`.
+
+:::{#fig-ph-whether-failure}
+
+```{r}
+#| label: ph-whether-failure-plot
+#| code-fold: true
+#| fig-alt: "Two curves against interval width from 0 to 0.5 years. Both start at 0. The approximation is a straight line that reaches 0.30. The full sum bends below it and reaches about 0.25."
+library(ggplot2)
+approximation <- "Shared factor times score total"
+full_sum <- "Sum over the three subjects"
+ggplot() +
+  geom_function(
+    aes(colour = approximation, linetype = approximation),
+    fun = \(width) 0.6 * width
+  ) +
+  geom_function(
+    aes(colour = full_sum, linetype = full_sum),
+    fun = one_failure_prob
+  ) +
+  xlim(0, 0.5) +
+  labs(
+    x = "Interval width (years)",
+    y = "Probability of exactly one failure",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+[Probability](@pds:def-probability) that exactly one of three subjects fails in an [interval](@mcs:def-interval),
+by the width of the interval.
+The [hazards](#def-hazard) are 0.1, 0.2, and 0.3 per year.
+
+:::
+
 :::

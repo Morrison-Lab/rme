@@ -1,11 +1,16 @@
 :::{#def-na-cuhaz-est}
-#### Nelson-Aalen Cumulative Hazard Estimator
-:::: notes
-The [discrete-time hazard](#def-discrete-haz-risk) at [event](@pds:def-event) time $t_i$
-can be [estimated](@sds:def-estimate) by $\ehaz_i \eqdef d_i/r_i$,
-the number of events at $t_i$ divided by the [number at risk](#def-number-at-risk) at $t_i$.
-This [estimate](@sds:def-estimate) leads to the **Nelson-Aalen estimator of the [cumulative hazard](#def-cuhaz)**:
-::::
+#### Nelson-Aalen estimator
+
+Let $t_1, t_2, \dots$ be the times of the [events](@pds:def-event) in the [data](@sds:def-data-set), in increasing order.
+For each time $t_i$:
+
+- $d_i$ is the [number of events](@sds:def-count) at $t_i$;
+- $r_i$ is the [number at risk](#def-number-at-risk) at $t_i$;
+- $\ehaz_i \eqdef d_i/r_i$ is the [estimate](@sds:def-estimate) of the [discrete-time hazard](#def-discrete-haz-risk) at $t_i$.
+
+The **Nelson-Aalen estimator** of the [cumulative hazard](#def-cuhaz)
+is the [sum](@mds:def-summation) of the estimates $\ehaz_i$ over the event times up to $t$
+[@klein2003survival, p. 94; @wikipedia_nelson_aalen]:
 
 {{< include _subfiles/intro-to-survival-analysis/_eq-NA-cuhaz-est.qmd >}}
 

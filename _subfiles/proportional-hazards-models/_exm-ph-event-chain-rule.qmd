@@ -1,0 +1,28 @@
+:::{#exm-ph-event-chain-rule}
+#### Splitting the probability that subject 2 fails
+
+<!-- no-figure: the example divides one probability by another -->
+
+Continue @exm-ph-single-subj-fail,
+in which subject 2 fails at year 4.
+@tbl-ph-single-subj-fail gives the [interval failure probability](#def-interval-fail-prob) of subject 2, about 0.10.
+The other two subjects probably survive the [interval](@mcs:def-interval),
+so the left side of @eq-ph-chain-rule is also about 0.10.
+The "whether" factor is about 0.30 (from @exm-ph-whether-failure).
+Solve @eq-ph-chain-rule for the "which subject" factor:
+
+$$
+\ba
+\condPr{A_i}{N_4 = 1,\, \risksetf{4}}
+&= \frac{\condPr{A_i \cap \set{N_4 = 1}}{\risksetf{4}}}{\condPr{N_4 = 1}{\risksetf{4}}}
+&& \text{(divide by the "whether" factor)}
+\\
+&\approx \frac{0.10}{0.30}
+&& \text{(substitute the values)}
+\\
+&= \frac{1}{3}
+&& \text{(simplify)}
+\ea
+$$ {#eq-exm-ph-chain-rule}
+
+:::

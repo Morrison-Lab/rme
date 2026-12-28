@@ -1,0 +1,7 @@
+:::{#rem-risk-score-unknown}
+#### The risk score is a theoretical quantity
+
+The [risk score](#def-risk-score) $\hazfactorf{\vx}$ is a theoretical quantity
+depending on the true (unknown) parameter $\vb$.
+
+:::

@@ -1,7 +1,14 @@
 :::{#def-collider}
 #### Collider
 
-A **collider** is a variable $L$ that is caused by two or more
-variables on a path:
-$$X \to L \leftarrow Y$$
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the collider -->
+A **collider** $L$ on a [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) is a variable
+that two arrows of the path lead into,
+so two variables on the path cause it [@wiktionary_collider].
+On the shortest such path from the [exposure](@pds:def-exposure) $\Predvar$ to the [outcome](#def-outcome) $\Outvar$,
+it is the only variable between them:
+
+<!-- def-lhs-ok: a diagram of arrows, not an equation -->
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the collider -->
+$$\Predvar \to L \leftarrow \Outvar$$ {#eq-collider}
 :::

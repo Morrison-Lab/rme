@@ -1,0 +1,6 @@
+:::{#exr-rescaled-coef-interp}
+#### Interpretations after rescaling gestational age
+
+Interpret each [coefficient](#def-linear-predictor) of the rescaled model in @eq-BW-lm-interact-rescaled,
+where $A^*$ is the gestational age in weeks minus 32.
+:::

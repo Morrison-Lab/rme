@@ -1,0 +1,69 @@
+:::{#exm-cond-rd-rr}
+#### Conditional risk ratio at age 50, beside the risk difference
+
+The two [estimated](@sds:def-estimate) [conditional risks](#def-cond-predicted-risk) in @exm-cond-rd
+also give the estimated [conditional risk ratio](#def-cond-rrr) at age 50:
+
+$$
+\ba
+\eRR\paren{50}
+&= \frac{\eprobf{1, 50}}{\eprobf{0, 50}}
+&& \text{(definition)}
+\\
+&\approx \frac{`r round(contrasts_at_50[["Type A"]], 4)`}{`r round(contrasts_at_50[["Type B"]], 4)`}
+&& \text{(substitute the estimates)}
+\\
+&\approx `r round(contrasts_at_50$rr, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-cond-rr}
+
+@tbl-cond-rd-rr lists the two conditional risks and the two comparisons.
+All four values are conditional on age, <!-- check-term-links: allow: the conditional risk definition linked in this example covers this word -->
+since they compare men of the same age, 50 years.
+
+::: {#tbl-cond-rd-rr}
+
+```{r}
+#| label: cond-rd-rr-example
+#| code-fold: true
+cond_values <- tibble::tribble(
+  ~Quantity, ~Estimate,
+  "$\\eprobf{1, 50}$", contrasts_at_50[["Type A"]],
+  "$\\eprobf{0, 50}$", contrasts_at_50[["Type B"]],
+  "$\\eRD\\paren{50}$", contrasts_at_50$rd,
+  "$\\eRR\\paren{50}$", contrasts_at_50$rr
+)
+knitr::kable(cond_values, digits = 3)
+```
+
+[Estimated](@sds:def-estimate) [conditional risks](#def-cond-predicted-risk), [conditional risk difference](#def-cond-rd), and [conditional risk ratio](#def-cond-rrr) of CHD at age 50.
+
+:::
+
+@fig-cond-rr shows that the estimated conditional risk ratio falls with age,
+while the [conditional risk difference](#def-cond-rd) in @fig-cond-rd rises.
+
+::: {#fig-cond-rr}
+
+```{r}
+#| label: cond-rr-by-age
+#| code-fold: true
+#| fig-alt: >-
+#|   Curve of the estimated conditional risk ratio against age.
+#|   It falls slowly from about 2.14 at age 39 to about 1.96 at age 59.
+#|   A dot marks the value at age 50, about 2.07.
+ggplot2::ggplot(cond_contrasts) +
+  ggplot2::aes(x = age, y = rr) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = contrasts_at_50, size = 3) +
+  ggplot2::labs(x = "Age (years)", y = "Risk ratio, Type A over Type B") +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [conditional risk ratio](#def-cond-rrr) of Type A to Type B men, by age.
+The dot marks age 50.
+
+:::
+
+:::
