@@ -27,8 +27,16 @@ $$ {#eq-exm-causal-marginal-rd}
 
 @fig-causal-marginal-rd compares this estimate with the [observed marginal risk difference](#def-observed-marginal-rd) from @exm-observed-marginal-rd.
 The [estimated](@sds:def-estimate) causal marginal risk difference is smaller,
-since [g-computation](#def-g-computation) adjusts for age
-and the Type A men in the WCGS are older on average.
+since [g-computation](#def-g-computation) adjusts for age,
+and Type A men are older on average:
+
+```{r}
+#| label: wcgs-mean-age-by-behavior
+#| code-fold: true
+mean_ages <- wcgs_clean |>
+  summarize(mean_age = mean(age), .by = dibpat)
+mean_ages
+```
 
 ::: {#fig-causal-marginal-rd}
 
