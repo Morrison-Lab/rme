@@ -1,0 +1,83 @@
+/* Zoomable display equations (Morrison-Lab/rme#745). */
+main mjx-container[display="true"] {
+  cursor: zoom-in;
+}
+
+.qwx-zoom-host {
+  position: relative;
+}
+
+/* The keyboard's way in. Out of sight until it takes focus, so it covers
+ * nothing; a mouse or finger uses the equation itself. */
+.qwx-zoom-open {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.qwx-zoom-open:focus-visible {
+  width: auto;
+  height: auto;
+  padding: 0.1rem 0.5rem;
+  clip-path: none;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  z-index: 2;
+}
+
+dialog.qwx-zoom {
+  width: 96vw;
+  max-width: 96vw;
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 0.5rem;
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #1a1a1a);
+}
+
+dialog.qwx-zoom[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.qwx-zoom::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.qwx-zoom-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.qwx-zoom-bar .btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: 1.25rem;
+}
+
+.qwx-zoom-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem 1rem;
+}
+
+/* Centered while it fits, and scrollable from its left edge once it does not. */
+.qwx-zoom-stage {
+  margin: 0 auto;
+}
+
+@media print {
+  .qwx-zoom,
+  .qwx-zoom-open {
+    display: none;
+  }
+}
