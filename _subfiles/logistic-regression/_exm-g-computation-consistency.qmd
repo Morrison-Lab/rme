@@ -17,7 +17,7 @@ because halving the spread takes about four times as many men.
 The [points](@lads:def-real-coordinate-space) close in on the dashed line,
 as @thm-g-computation-consistency says.
 The figure illustrates only this narrowing.
-It can't show whether the identification assumptions hold for the WCGS.
+It cannot show whether the identification assumptions hold for the WCGS.
 
 ::: {#fig-g-computation-consistency}
 
@@ -37,6 +37,7 @@ estimate_type_a_risk <- function(n_men) {
     data = men,
     family = "binomial"
   )
+  stopifnot(sample_fit$converged)
   all_type_a <- mutate(men, dibpat = "Type A")
   risks <- predict(sample_fit, newdata = all_type_a, type = "response")
   mean(risks)

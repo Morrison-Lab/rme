@@ -56,7 +56,7 @@ $$
 && \text{(mean value theorem)}
 \\
 &= \tfrac{1}{4} \abs{\tprod{\vx_{\trtvar, i}}{\devof{\evb}{\vb^*}}}
-&& \text{(factor)}
+&& \text{(factor out the predictors)}
 \\
 &\le \tfrac{1}{4} \norm{\vx_{\trtvar, i}} \norm{\evb - \vb^*}
 && \text{(Cauchy-Schwarz)}
@@ -69,7 +69,8 @@ $$ {#eq-g-computation-bound}
 The fourth line uses the [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz).
 
 Next, average over all $\nobs$ observations.
-The last line of @eq-g-computation-bound is the same for every $i$, so:
+The last line of @eq-g-computation-bound is the same for every $i$.
+The average is therefore no larger than that line:
 
 $$
 \ba
@@ -93,7 +94,6 @@ $$ {#eq-g-computation-error}
 
 It would not be enough for the terms to [converge](@pds:def-convergence-in-probability) one at a time,
 because the number of terms grows with $\nobs$.
-The last line of @eq-g-computation-bound has the same value in every term.
 
 Then consider the average of the true risks. <!-- check-term-links: allow: the conditional risks, linked at the start of the proof -->
 The values $z_1, \dots, z_{\nobs}$ are [i.i.d.](@pds:def-iid),
