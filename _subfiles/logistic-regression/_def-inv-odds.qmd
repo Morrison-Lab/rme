@@ -2,10 +2,13 @@
 
 ##### inverse odds function
 
+<!-- no-graph: @fig-inv-odds graphs it later in this section -->
+<!-- wiktionary-link: no-entry: inverse odds function, inverse-odds function -->
+The **inverse-odds function**, denoted $\invoddsf{\odds}$,
+divides the [odds](#def-odds) $\odds$ by 1 plus the odds:
+
 $$
 \invoddsf{\odds} \eqdef \frac{\odds}{1 + \odds}
-$${#eq-invodds-fn}
-
-can be called the **inverse-odds function**.
+$$ {#eq-invodds-fn}
 
 :::
