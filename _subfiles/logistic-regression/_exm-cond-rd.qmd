@@ -1,0 +1,57 @@
+:::{#exm-cond-rd}
+#### Conditional risk difference at age 50
+
+@exm-logistic-cond-risk computes the two [conditional risks](#def-cond-predicted-risk) of CHD at age 50.
+They give the [estimated](@sds:def-estimate) [conditional risk difference](#def-cond-rd) between Type A and Type B men of that age:
+
+```{r}
+#| label: cond-rd-example
+#| code-fold: true
+cond_contrasts <- fitted_risks |>
+  tidyr::pivot_wider(names_from = dibpat, values_from = risk) |>
+  mutate(rd = `Type A` - `Type B`, rr = `Type A` / `Type B`)
+contrasts_at_50 <- cond_contrasts |>
+  filter(age == 50)
+contrasts_at_50
+```
+
+$$
+\ba
+\eRD\paren{50}
+&= \eprobf{1, 50} - \eprobf{0, 50}
+&& \text{(definition)}
+\\
+&\approx `r round(contrasts_at_50[["Type A"]], 4)` - `r round(contrasts_at_50[["Type B"]], 4)`
+&& \text{(substitute the estimates)}
+\\
+&\approx `r round(contrasts_at_50$rd, 4)`
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-cond-rd}
+
+@fig-cond-rd shows that the estimated conditional risk difference depends on age.
+
+::: {#fig-cond-rd}
+
+```{r}
+#| label: cond-rd-by-age
+#| code-fold: true
+#| fig-alt: >-
+#|   Curve of the estimated conditional risk difference against age.
+#|   It rises from about 0.03 at age 39 to about 0.11 at age 59.
+#|   A dot marks the value at age 50, about 0.07.
+ggplot2::ggplot(cond_contrasts) +
+  ggplot2::aes(x = age, y = rd) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = contrasts_at_50, size = 3) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "Age (years)", y = "Risk difference, Type A minus Type B") +
+  ggplot2::theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [conditional risk difference](#def-cond-rd) between Type A and Type B men, by age.
+The dot marks age 50.
+
+:::
+
+:::

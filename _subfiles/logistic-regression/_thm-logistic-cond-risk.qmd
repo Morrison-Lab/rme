@@ -1,0 +1,36 @@
+:::{#thm-logistic-cond-risk}
+#### Under logistic regression, the conditional risk is the expit of the linear predictor
+
+If a [logistic regression model](#def-logistic-regression) has a [binary](@sds:def-binary-var) [exposure](@pds:def-exposure) $\Trtvar$
+and a [covariate](#def-predictors) $Z$,
+
+$$
+\logitf{\prob\paren{\trtvar, z}} = \b_0 + \b_{\Trtvar} \trtvar + \b_Z z
+$$ {#eq-logistic-rr-rd-model}
+
+then the [conditional risk](#def-cond-predicted-risk) $\prob\paren{\trtvar, z}$ is the [expit](#def-expit) of the [linear predictor](#def-linear-predictor):
+
+$$
+\prob\paren{\trtvar, z} = \expitf{\b_0 + \b_{\Trtvar} \trtvar + \b_Z z}
+$$ {#eq-logistic-cond-risk}
+
+:::
+
+::: {.proof}
+
+The [expit function](#def-expit) is the [inverse](#thm-logit-expit) of the [logit function](#def-logit-fn), so:
+
+$$
+\ba
+\prob\paren{\trtvar, z}
+&= \expitf{\logitf{\prob\paren{\trtvar, z}}}
+&& \text{(expit undoes logit)}
+\\
+&= \expitf{\b_0 + \b_{\Trtvar} \trtvar + \b_Z z}
+&& \text{(substitute the model)}
+\ea
+$$ {#eq-logistic-cond-risk-proof}
+
+The last line of @eq-logistic-cond-risk-proof is the right side of @eq-logistic-cond-risk.
+
+:::
