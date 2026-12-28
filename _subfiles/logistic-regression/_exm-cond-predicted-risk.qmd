@@ -1,0 +1,87 @@
+:::{#exm-cond-predicted-risk}
+#### Conditional risks of coronary heart disease at age 50
+
+This example uses the WCGS [data](@sds:def-data-set).
+Let $\Trtvar = 1$ for men with Type A behavior and $\Trtvar = 0$ for men with Type B behavior (variable `dibpat`).
+Let $Z$ be a man's age in years (variable `age`).
+Let $\Outvar = 1$ for men who developed coronary heart disease (CHD) by 1969 (variable `chd69`).
+
+```{r}
+#| label: wcgs-marginal-setup
+#| code-fold: true
+#| message: false
+#| warning: false
+library(dplyr)
+library(haven)
+
+wcgs_clean <- rmb::wcgs |>
+  haven::as_factor() |>
+  mutate(
+    dibpat = dibpat |> relevel(ref = "Type B"),
+    chd69_binary = as.numeric(chd69 == "Yes")
+  ) |>
+  filter(!is.na(chd69_binary), !is.na(dibpat), !is.na(age))
+
+risk_by_age <- wcgs_clean |>
+  summarize(
+    men = n(),
+    cases = sum(chd69_binary),
+    risk = cases / men,
+    .by = c(dibpat, age)
+  )
+risks_at_50 <- risk_by_age |>
+  filter(age == 50) |>
+  arrange(desc(dibpat))
+risks_at_50
+```
+
+The [conditional risk](#def-cond-predicted-risk) for Type A men aged 50 is $\prob\paren{1, 50}$.
+One [estimate](@sds:def-estimate) of it is the [proportion](@mds:def-proportion) of those men who developed CHD:
+
+$$
+\ba
+\eprobf{1, 50}
+&= \frac{`r risks_at_50$cases[1]`}{`r risks_at_50$men[1]`}
+&& \text{(CHD cases divided by men)}
+\\
+&\approx `r round(risks_at_50$risk[1], 3)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-cond-predicted-risk}
+
+@fig-cond-risk-by-age shows the same proportion at every age.
+Each one comes from a small group of men,
+so the [points](@lads:def-real-coordinate-space) scatter widely.
+
+::: {#fig-cond-risk-by-age}
+
+```{r}
+#| label: cond-risk-by-age
+#| code-fold: true
+#| fig-alt: >-
+#|   Scatter plot of the proportion of men with coronary heart disease
+#|   against age, from 39 to 59 years, for Type A and Type B men.
+#|   Both sets of points scatter widely and tend to rise with age.
+#|   At most ages the Type A point is above the Type B point.
+#|   Points at younger ages are larger, since they stand for more men.
+risk_by_age_plot <- ggplot2::ggplot(risk_by_age) +
+  ggplot2::aes(x = age, y = risk, color = dibpat) +
+  ggplot2::geom_point(ggplot2::aes(size = men, shape = dibpat), alpha = 0.7) +
+  ggplot2::labs(
+    x = "Age (years)",
+    y = "Risk of CHD by 1969",
+    color = "Behavior",
+    shape = "Behavior",
+    linetype = "Behavior",
+    size = "Number of men"
+  ) +
+  ggplot2::theme_bw()
+risk_by_age_plot
+```
+
+[Proportion](@mds:def-proportion) of men in the WCGS who developed CHD by 1969,
+by age and behavior pattern.
+
+:::
+
+:::

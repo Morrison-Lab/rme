@@ -1,0 +1,15 @@
+:::{#def-cond-rd}
+#### Conditional risk difference
+
+<!-- wiktionary-link: no-entry: Conditional risk difference -->
+
+The **conditional risk difference** at value $z$ of a [covariate](#def-predictors)
+is the [risk difference](#def-RD) between [exposure](@pds:def-exposure) levels 1 and 0,
+computed from the two [conditional risks](#def-cond-predicted-risk) at $z$.
+It is denoted $\RD\paren{z}$:
+
+$$
+\RD\paren{z} \eqdef \prob\paren{1, z} - \prob\paren{0, z}
+$$ {#eq-def-cond-rd}
+
+:::
