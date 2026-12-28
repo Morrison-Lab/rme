@@ -1,38 +1,33 @@
 :::{#lem-ph-single-subj-fail}
-#### Single-subject failure probability in a risk set
+#### The failure probability of one subject is a shared factor times a hazard ratio
 
-For any subject $j \in R(t_i)$, under [noninformative censoring](#def-noninformative-censoring),
-the probability that $j$ fails in the interval at $t_i$ given that $j$ is at risk
-is the interval failure probability, and to first order in $\Delta t$,
+Suppose that a [proportional hazards model](#def-ph-model) holds,
+and that the conditions of @lem-first-order-interval-fail-approx hold for subject $j$.
+For a small [interval](@mcs:def-interval) width $\Delta t$,
+the [interval failure probability](#def-interval-fail-prob) of subject $j$ at time $t_i$
+is approximately the [product](@mds:def-product) of a factor that every subject shares
+and the subject's [hazard ratio versus baseline](#def-hr-vs-baseline):
+
+$$
+q_j(t_i) \approx \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+$$ {#eq-ph-single-subj}
+
+:::
+
+::: {.proof}
 
 $$
 \ba
-\Pr\sb{j \text{ fails at } t_i \mid j \in R(t_i)}
-&= q_j(t_i)
-&& \text{(definition of } q_j(t_i) \text{)}
-\\
+q_j(t_i)
 &\approx q^*_j(t_i)
-&& \text{(first-order hazard approximation)}
+&& \text{(first-order approximation)}
 \\
-&= \blue{\haz_0(t_i)\,\Delta t}\;\red{\hazfactor(\vx_j)} .
-&& \text{(definition of } q^*_j(t_i)\text{)}
+&= \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+&& \text{(shared factor times hazard ratio)}
 \ea
-$$ {#eq-ph-single-subj}
-:::
+$$ {#eq-ph-single-subj-proof}
 
-{{< slidebreak >}}
+The first step uses @lem-first-order-interval-fail-approx,
+and the second uses @cor-ph-first-order-interval-fail-prob.
 
-::: proof
-Since $j \in R(t_i)$ means $Y_j = \min(T_j, C_j) \ge t_i$,
-we have both $T_j \ge t_i$ and $C_j \ge t_i$.
-Under noninformative censoring, the event $C_j \ge t_i$
-carries no information about $T_j$ given $\vx_j$,
-so conditioning on $j \in R(t_i)$ is equivalent to conditioning on $T_j \ge t_i$ alone.
-This conditional failure probability is exactly the
-[interval failure probability](#def-interval-fail-prob)
-$q_j(t_i)$.
-@lem-first-order-interval-fail-approx then replaces $q_j(t_i)$ with its approximation $q^*_j(t_i)$,
-and @cor-ph-first-order-interval-fail-prob splits the approximation
-into the shared [baseline](#def-base-hazard) factor $\blue{\haz_0(t_i)\,\Delta t}$
-and the subject's own [hazard ratio](#def-hr-vs-baseline) $\red{\hazfactorf{\vx_j}}$.
 :::

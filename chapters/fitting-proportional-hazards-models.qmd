@@ -226,11 +226,15 @@ and finally the assembly that cancels the baseline hazard.
 
 {{< include _subfiles/proportional-hazards-models/_exm-ph-single-subj-fail.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_def-ph-risk-set-score.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_exm-ph-risk-set-score.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-whether-failure.qmd >}}
 
@@ -238,16 +242,53 @@ and finally the assembly that cancels the baseline hazard.
 
 {{< include _subfiles/proportional-hazards-models/_exm-ph-whether-failure.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-ph-event-chain-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-event-no-ties.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-event-chain-rule.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-ph-which-subject.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-which-subject-cancels.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-which-subject.qmd >}}
+
 ::: notes
-With the lemmas in hand, the proof assembles them and shows the baseline cancels ---
-confirming that the product is free of $\haz_0$:
+@thm-ph-factored-lik combines the pieces.
 :::
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-factored-lik.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_proof-ph-partial-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-factored-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-dropped-factor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-ph-partial-lik-as-lik.qmd >}}
 
 ::: notes
 We maximize this partial likelihood numerically with respect to $\vb$

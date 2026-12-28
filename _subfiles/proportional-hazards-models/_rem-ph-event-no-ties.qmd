@@ -1,0 +1,8 @@
+:::{#rem-ph-event-no-ties}
+#### The left side is simpler without ties
+
+The left side of @eq-ph-chain-rule requires every other subject to survive the [interval](@mcs:def-interval).
+In a model where two subjects never fail in the same interval,
+the [event](@pds:def-event) $A_i$ already includes that requirement,
+and the left side is the [probability](@pds:def-probability) of $A_i$ alone.
+:::

@@ -1,0 +1,27 @@
+:::{#exm-ph-which-subject}
+#### The partial likelihood contribution of year 4
+
+<!-- no-figure: the example divides one number by another -->
+
+Continue @exm-ph-single-subj-fail,
+in which subject 2 fails at year 4.
+The [risk-set score total](#def-ph-risk-set-score) is $\red{S_i} = 6$ (from @exm-ph-risk-set-score).
+The [partial likelihood contribution](#def-ph-partial-lik-contribution) of year 4 is:
+
+$$
+\ba
+\Lik^*_i(\vb)
+&= \frac{\red{\hazfactorf{\vx_2}}}{\red{S_i}}
+&& \text{(subject 2 fails)}
+\\
+&= \frac{2}{6}
+&& \text{(substitute the values)}
+\\
+&= \frac{1}{3}
+&& \text{(simplify)}
+\ea
+$$ {#eq-exm-ph-which-subject}
+
+This value matches @eq-exm-ph-chain-rule,
+but the calculation uses neither the [baseline hazard](#def-base-hazard) nor the [interval](@mcs:def-interval) width.
+:::
