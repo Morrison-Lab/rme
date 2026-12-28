@@ -1,0 +1,24 @@
+::: {#exr-prac-variance-function-normal}
+#### Variance function of the Gaussian distribution
+
+Consider $\Outvar \sim \ndist{\mean, \ss}$.
+
+Find the [variance function](#def-variance-function),
+as in [Exercise @exr-prac-variance-function-poisson].
+:::
+
+{{< slidebreak >}}
+
+::: {.solution}
+
+The [variance](@pds:def-variance) of this [Gaussian distribution](@pds:def-normal) is $\ss$,
+and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \ss$.
+Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+
+$$
+V(\mean) = 1
+$$ {#eq-prac-variance-function-normal}
+
+The variance does not depend on the mean.
+
+:::

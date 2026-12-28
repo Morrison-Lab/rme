@@ -2,7 +2,15 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-variance-function-poisson.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link-bernoulli.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-variance-function-bernoulli.qmd >}}
 
 {{< slidebreak >}}
 
@@ -10,4 +18,12 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-variance-function-normal.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link-gamma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exr-prac-variance-function-gamma.qmd >}}

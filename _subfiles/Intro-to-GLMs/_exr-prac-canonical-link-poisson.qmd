@@ -1,5 +1,5 @@
 ::: {#exr-prac-canonical-link}
-#### Canonical link functions
+#### Canonical link of the Poisson distribution
 (adapted from @dobson4e, Chapter 3, and @dunn2018generalized, Chapter 5)
 
 The *canonical link* for a distribution in the exponential family
@@ -8,27 +8,15 @@ $\linkf{\mean} = \param$,
 where $\param$ is the [natural parameter](@sds:def-natural-parameter)
 (see [Canonical links](canonical-links.qmd#sec-canonical-link)).
 
-The [variance](@pds:def-variance) of the distribution has the form $\Varf{\Outvar} = \phi\, V(\mean)$,
-where $V$ is the [variance function](#def-variance-function)
-and $\phi$ is the [dispersion parameter](#def-dispersion-parameter).
-
 Consider $\Outvar \sim \Pois(\mean)$.
 
-State the [canonical link function](#def-canonical-link)
-and the corresponding variance function.
+State the [canonical link function](#def-canonical-link).
 :::
 
 {{< slidebreak >}}
 
 ::: {.solution}
 
-The [canonical link](#def-canonical-link) is $\linkf{\mean} = \logf{\mean}$,
-and the [variance function](#def-variance-function) is $V(\mean) = \mean$.
-
-The [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$ (fixed). <!-- check-term-links: allow: "fixed" here means a known constant, not a fixed effect -->
-
-For the [Poisson distribution](@pds:def-poisson),
-the variance equals the mean.
-Overdispersion occurs when the empirical variance exceeds the mean.
+The [canonical link](#def-canonical-link) is $\linkf{\mean} = \logf{\mean}$.
 
 :::
