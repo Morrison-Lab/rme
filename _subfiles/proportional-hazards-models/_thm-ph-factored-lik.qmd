@@ -1,0 +1,19 @@
+:::{#thm-ph-factored-lik}
+#### The likelihood is approximately the partial likelihood times a factor that contains the baseline hazard
+
+Suppose that the conditions of @lem-lik-by-interval and @lem-ph-whether-failure hold,
+and that each grid [interval](@mcs:def-interval) contains at most one failure.
+Let $t_1, \dots, t_K$ be the failure times,
+and let $N_\tau$ be the number of failures in the interval that starts at $\tau$.
+Then the [likelihood](@sds:def-lik) is approximately <!-- check-prose-symbols: allow: the display equation shows it -->
+the [product](@mds:def-product) of the [partial likelihood](#def-ph-partial-lik)
+and a factor that contains the [baseline hazard](#def-base-hazard):
+
+$$
+\Lik \approx \underbrace{\Lik^*(\vb)}_{\text{kept}}
+\cd
+\underbrace{\sb{\prodto{i}{K} \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}}
+\sb{\prod_{\set{\tau:\ N_\tau = 0}} \prod_{m \in \risksetf{\tau}} \devof{1}{q_m(\tau)}}}_{\text{dropped}}
+$$ {#eq-ph-factored-lik}
+
+:::

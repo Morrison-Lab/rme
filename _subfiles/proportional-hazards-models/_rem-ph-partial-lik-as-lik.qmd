@@ -1,0 +1,9 @@
+:::{#rem-ph-partial-lik-as-lik}
+#### The partial likelihood is not an ordinary likelihood
+
+The [partial likelihood](#def-ph-partial-lik) is not the [probability](@pds:def-probability) of the whole [data set](@sds:def-data-set).
+The [risk set](#def-risk-set) at one failure time depends on who failed or was [censored](#def-right-censor) earlier.
+Inference still treats the partial likelihood "as a usual [likelihood](@sds:def-lik)" [@klein2003survival, p. 253].
+With many subjects, the [estimates](@sds:def-estimate) that maximize it
+have an approximate [Gaussian distribution](@pds:def-normal) [@klein2003survival, p. 254].
+:::

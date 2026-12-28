@@ -1,21 +1,41 @@
 :::{#exm-ph-single-subj-fail}
 #### Failure probabilities in a three-subject risk set
 
-This example introduces a running scenario reused later in this section:
-the risk set $R(t_i) = \set{1, 2, 3}$ at $t_i = 4$ yr,
-with hazard ratios $\red{\hazfactor(\vx_1)} = 1$, $\red{\hazfactor(\vx_2)} = 2$, $\red{\hazfactor(\vx_3)} = 3$,
-baseline $\blue{\haz_0(4)} = 0.1$/yr, and grid width $\Delta t = 0.5$ yr,
-so the shared factor is $\blue{\haz_0(4)\,\Delta t} = 0.05$.
-Subject $2$ is the one who fails at $t_i$.
-By @eq-ph-single-subj,
+<!-- no-figure: the example multiplies one number by three hazard ratios, and the table shows the results -->
+
+Suppose that a [proportional hazards model](#def-ph-model) holds.
+At year 4:
+
+- the [risk set](#def-risk-set) is $\risksetf{4} = \set{1, 2, 3}$;
+- subject 2 fails;
+- the [baseline hazard](#def-base-hazard) is $\haz_0(4) = 0.1$ per year.
+
+The grid [intervals](@mcs:def-interval) are half a year wide, $\Delta t = 0.5$.
+The shared factor in @eq-ph-single-subj is then:
 
 $$
-q^*_1(4) = 0.05,
-\qquad
-q^*_2(4) = 0.10,
-\qquad
-q^*_3(4) = 0.15 ,
-$$
+\ba
+\teal{\haz_0(4)\,\Delta t}
+&= 0.1 \cd 0.5
+&& \text{(substitute the values)}
+\\
+&= 0.05
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-ph-shared-factor}
 
-each the shared $0.05$ scaled by that subject's hazard ratio $\red{\hazfactor(\vx_j)}$.
+@tbl-ph-single-subj-fail multiplies this factor by each subject's [hazard ratio versus baseline](#def-hr-vs-baseline).
+
+::: {#tbl-ph-single-subj-fail}
+
+| Subject $j$ | [Hazard ratio versus baseline](#def-hr-vs-baseline), $\red{\hazfactorf{\vx_j}}$ | [Interval failure probability](#def-interval-fail-prob), $q_j(4)$ |
+|:-:|:-:|:-:|
+| 1 | 1 | about 0.05 |
+| 2 | 2 | about 0.10 |
+| 3 | 3 | about 0.15 |
+
+Approximate [interval failure probabilities](#def-interval-fail-prob) at year 4 for three subjects.
+
+:::
+
 :::

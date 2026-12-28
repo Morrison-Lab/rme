@@ -1,76 +1,61 @@
 :::{#lem-ph-which-subject}
-#### The which-subject-fails factor
+#### The partial likelihood contribution approximates the "which subject" factor
 
-The which-subject-fails factor of @eq-ph-chain-rule equals the
-partial-likelihood contribution $\Lik^*_i(\vb)$ of @def-ph-partial-lik:
-the shared baseline factor cancels, leaving
+Suppose that the conditions of @lem-ph-whether-failure hold.
+Let $A_i$ and $N_{t_i}$ be as in @lem-ph-event-chain-rule.
+For a small width $\Delta t$,
+the "which subject" factor is approximately
+the [partial likelihood contribution](#def-ph-partial-lik-contribution) of time $t_i$:
 
 $$
-\Pr\sb{(i) \text{ fails} \mid 1 \text{ failure at } t_i,\ R(t_i)}
-\approx
-\frac{\red{\hazfactor(\vx_{(i)})}}{\red{S_i}}
-= \Lik^*_i(\vb).
+\condPr{A_i}{N_{t_i} = 1,\, \risksetf{t_i}} \approx \Lik^*_i(\vb)
 $$ {#eq-ph-which-subject}
+
 :::
 
 {{< slidebreak >}}
 
-::: proof
-Solve @eq-ph-chain-rule for the which-subject factor and substitute
-the numerator $q_{(i)}(t_i)$ from @lem-ph-single-subj-fail
-and the denominator $\blue{\haz_0(t_i)\,\Delta t}\,\red{S_i}$ from @lem-ph-whether-failure;
-the shared $\blue{\haz_0(t_i)\,\Delta t}$ cancels between numerator and denominator:
+::: {.proof}
+
+First find the [probability](@pds:def-probability) that subject $(i)$ is the only one who fails:
 
 $$
 \ba
-\Pr\sb{(i) \text{ fails} \mid 1 \text{ failure at } t_i,\ R(t_i)}
-&= \frac{\Pr\sb{(i) \text{ fails at } t_i \mid R(t_i)}}
-         {\Pr\sb{1 \text{ failure at } t_i \mid R(t_i)}}
-&& \text{(rearrange)}
+\condPr{A_i \cap \set{N_{t_i} = 1}}{\risksetf{t_i}}
+&= q_{(i)}(t_i) \prod_{\substack{m \in \risksetf{t_i}\\ m \ne (i)}} \devof{1}{q_m(t_i)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&& \text{(independence)}
 \\
-&\approx \frac{q^*_{(i)}(t_i)}{\blue{\haz_0(t_i)\,\Delta t}\;\red{S_i}}
-&& \text{(numerator and denominator from the previous two lemmas)}
+&\approx q_{(i)}(t_i) % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&& \text{(close to 1)}
 \\
-&= \frac{\blue{\haz_0(t_i)\,\Delta t}\;\red{\hazfactor(\vx_{(i)})}}
-         {\blue{\haz_0(t_i)\,\Delta t}\;\red{S_i}}
-&& \text{(definition of } q^*_{(i)}(t_i) \text{)}
-\\
-&= \frac{\red{\hazfactor(\vx_{(i)})}}{\red{S_i}}
-&& \text{(cancel the shared } \blue{\haz_0(t_i)\,\Delta t} \text{)}
-\\
-&= \Lik^*_i(\vb).
-&& \text{(definition of } \Lik^*_i(\vb)\text{)}
+&\approx \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&& \text{(one subject)}
 \ea
-$$
+$$ {#eq-ph-only-failure}
 
-The final $=$ is *exact*: the $\blue{\haz_0(t_i)\,\Delta t}$ factors cancel algebraically,
-leaving a ratio independent of $\Delta t$,
-so the which-subject factor equals the partial-likelihood contribution $\Lik^*_i(\vb)$
-free of both the baseline hazard and the grid width.
-:::
+The second step uses @eq-ph-survivors-product,
+and the third uses @lem-ph-single-subj-fail.
 
-:::{#exm-ph-which-subject}
-#### The which-subject factor in the three-subject risk set
-
-Continue the running scenario of @exm-ph-single-subj-fail,
-with subject $2$ failing at $t_i = 4$ and $\red{S_i} = 6$ (@exm-ph-whether-failure).
-By @eq-ph-which-subject,
+Now solve @eq-ph-chain-rule for the "which subject" factor:
 
 $$
 \ba
-\Lik^*_i(\vb)
-&= \frac{\red{\hazfactor(\vx_2)}}{\red{S_i}}
-&& \text{(which-subject formula, } (i) = 2\text{)}
+\condPr{A_i}{N_{t_i} = 1,\, \risksetf{t_i}}
+&= \frac{\condPr{A_i \cap \set{N_{t_i} = 1}}{\risksetf{t_i}}}{\condPr{N_{t_i} = 1}{\risksetf{t_i}}}
+&& \text{(divide by "whether")}
 \\
-&= \frac{2}{6}
-&& \text{(substitute } \hazfactor(\vx_2) = 2,\ S_i = 6\text{)}
+&\approx \frac{\teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}}}{\teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&& \text{(substitute both factors)}
 \\
-&= \frac{1}{3} ,
-&& \text{(arithmetic)}
+&= \frac{\red{\hazfactorf{\vx_{(i)}}}}{\red{S_i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&& \text{(cancel the shared factor)}
+\\
+&= \Lik^*_i(\vb)
+&& \text{(definition of } \Lik^*_i(\vb) \text{)}
 \ea
-$$
+$$ {#eq-ph-which-subject-proof}
 
-independent of the baseline $\blue{\haz_0(4)}$ and the grid width $\Delta t$ ---
-the cancellation that the partial likelihood relies on.
-This value $\tfrac{1}{3}$ matches the one pinned by the chain rule in @exm-ph-event-chain-rule.
+The [numerator](@mds:def-numerator) comes from @eq-ph-only-failure,
+and the [denominator](@mds:def-denominator) comes from @lem-ph-whether-failure.
+
 :::

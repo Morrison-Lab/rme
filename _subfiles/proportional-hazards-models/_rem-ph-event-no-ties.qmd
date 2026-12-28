@@ -1,0 +1,7 @@
+:::{#rem-ph-event-no-ties}
+#### The left side is simpler without ties
+
+The left side of @eq-ph-chain-rule requires every other subject to survive the [interval](@mcs:def-interval).
+A model with no ties already includes that requirement in $A_i$.
+In such a model, $A_i \cap \set{N_{t_i} = 1}$ is the same [event](@pds:def-event) as $A_i$.
+:::

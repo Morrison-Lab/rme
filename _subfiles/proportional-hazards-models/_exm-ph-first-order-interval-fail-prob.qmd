@@ -11,13 +11,13 @@ Then @cor-ph-first-order-interval-fail-prob gives:
 $$
 \ba
 q^*_j(4.0)
-&= \blue{\haz_0(4.0)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+&= \teal{\haz_0(4.0)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
 && \text{(baseline factor times hazard ratio)}
 \\
-&= \blue{\paren{0.1 \cd 0.5}} \cd \red{2}
+&= \teal{\paren{0.1 \cd 0.5}} \cd \red{2}
 && \text{(substitute the values)}
 \\
-&= \blue{0.05} \cd \red{2}
+&= \teal{0.05} \cd \red{2}
 && \text{(multiply)}
 \\
 &= 0.10

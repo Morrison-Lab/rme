@@ -1,0 +1,9 @@
+:::{#rem-ph-dropped-factor}
+#### The dropped factor also depends on the coefficients
+
+The dropped factor in @eq-ph-factored-lik contains every appearance of the [baseline hazard](#def-base-hazard).
+It also depends on the [coefficients](@lads:def-linear-combination) $\vb$,
+through the [risk-set score totals](#def-ph-risk-set-score) and the survivors' factors.
+Dropping it loses the information about $\vb$ in *when* the subjects fail.
+The [partial likelihood](#def-ph-partial-lik) keeps the information in *which* subject fails each time.
+:::
