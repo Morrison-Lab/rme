@@ -8,7 +8,7 @@ for a chosen set $S$ of [observations](@sds:def-observation)
 [@graubard1999predictive]:
 
 $$
-\Est{\text{PM}}(a \given S) \eqdef \avgon{S} \eprob_{a,i}
+\epredmarginf{a \given S} \eqdef \avgon{S} \eprob_{a,i}
 $$ {#eq-predictive-margin}
 
 Here $\eprob_{a,i}$ is $\eprobf{a, z_i}$,

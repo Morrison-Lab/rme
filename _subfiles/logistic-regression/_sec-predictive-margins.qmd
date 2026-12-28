@@ -25,7 +25,7 @@ it inherits the same consistency guarantee:
 {{< include _subfiles/logistic-regression/_cor-full-sample-pm.qmd >}}
 
 The WCGS [predictive margin](#def-predictive-margins) computed in @exm-full-sample-pm
-is therefore consistent for the [causal marginal risk](#def-causal-marginal-risk) $\pi_1$
+is therefore [consistent](@sds:def-consistent) for the [causal marginal risk](#def-causal-marginal-risk) $\potprob{1}$
 by @cor-full-sample-pm.
 
 {{< slidebreak >}}
