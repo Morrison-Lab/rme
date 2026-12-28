@@ -1,7 +1,10 @@
 :::{#def-confounder}
 #### Confounder
 
-A **confounder** of the relationship between an exposure $X$ and
-[outcome](#def-outcome) $Y$ is a variable $C$
-that is a common cause of both $X$ and $Y$.
+<!-- def-prose-ok: a role that a variable has in a causal diagram -->
+A **confounder** of the relationship between a [treatment or other exposure](@pds:def-exposure) $\Trtvar$
+and an [outcome](#def-outcome) $\Outvar$
+is a variable
+that is a common cause of both $\Trtvar$ and $\Outvar$
+[@hernan2020causal, Section 7.1; @wiktionary_confounder].
 :::
