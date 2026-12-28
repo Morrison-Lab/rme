@@ -1,0 +1,23 @@
+:::{#exm-ols-cov-inverse-info}
+#### Covariance matrix for three observations
+
+<!-- no-figure: the example inverts one two-by-two matrix. -->
+
+The [inverse](@lads:def-matrix-inverse) of the [Fisher information matrix](@sds:def-einf) in @exm-lm-fisher-info is:
+
+$$
+\ba
+\Cov{\evb \given \mX}
+&= \inv{\begin{matrix} 0.75 & 0.75 \\ 0.75 & 1.25 \end{matrix}}
+&& \text{(inverse of the Fisher information)}
+\\
+&= \begin{pmatrix} 10/3 & -2 \\ -2 & 2 \end{pmatrix}
+&& \text{(invert the matrix)}
+\ea
+$$ {#eq-exm-ols-cov-inverse-info}
+
+The [estimator](@sds:def-estimator) $\ecoef{1}$ of the [slope](@mds:def-slope) has [variance](@pds:def-variance) 2.
+Its [covariance](@pds:def-cov) with the estimator $\ecoef{0}$ of the [intercept term](@mds:def-intercept) is negative:
+in [samples](@sds:def-sample) where $\ecoef{1}$ is too large,
+$\ecoef{0}$ is usually too small.
+:::

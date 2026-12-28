@@ -1,0 +1,21 @@
+:::{#cor-ols-gaussian}
+#### The estimator $\evb$ is Gaussian
+
+Under the assumptions of @thm-ols-mean-cov,
+$\evb$ is [Gaussian](@pds:def-mvn) for every [sample size](@sds:def-sample):
+
+$$
+\evb \given \mX \sim \Normal_p\paren{\vb, \ss\inv{\tprod{\mX}{\mX}}}
+$$ {#eq-ols-gaussian}
+
+[@dobson4e, p. 86]
+:::
+
+::: proof
+Each entry of $\evb = \inv{\tprod{\mX}{\mX}}\tprod{\mX}{\vY}$ is a [linear combination](@lads:def-linear-combination) of $\Outvar_1, \ldots, \Outvar_{\nobs}$,
+which are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal).
+Every linear combination of the entries of $\evb$ is therefore also a linear combination of $\Outvar_1, \ldots, \Outvar_{\nobs}$,
+so it is Gaussian.
+So $\evb$ has a [multivariate Gaussian distribution](@pds:def-mvn).
+@thm-ols-mean-cov gives its [mean](@pds:def-expectation) and [covariance matrix](@pds:def-cov-vec-x).
+:::

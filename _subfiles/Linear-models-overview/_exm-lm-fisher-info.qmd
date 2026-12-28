@@ -1,0 +1,35 @@
+:::{#exm-lm-fisher-info}
+#### Fisher information for three observations
+
+<!-- no-figure: the example computes one matrix from three numbers. -->
+
+Suppose that a [simple linear regression model](@sds:def-slr) has a [residual variance](@lds:def-residual-variance) of 4,
+and that the [covariate](@sds:def-covariate) equals 0, 1, and 2 in the three [observations](@sds:def-observation).
+The first [column of](@lads:def-matrix-column) $\mX$ belongs to the [intercept term](@mds:def-intercept),
+so every entry in it is 1:
+
+$$
+\ba
+\tprod{\mX}{\mX}
+&= \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{pmatrix}
+\begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}
+&& \text{(substitute } \mX \text{)}
+\\
+&= \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}
+&& \text{(multiply the matrices)}
+\ea
+$$ {#eq-exm-lm-fisher-info-xtx}
+
+@eq-lm-fisher-info divides each entry by 4:
+
+$$
+\ba
+\einff{\vb}
+&= \frac{1}{4} \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}
+&& \text{(theorem on the Fisher information)}
+\\
+&= \begin{pmatrix} 0.75 & 0.75 \\ 0.75 & 1.25 \end{pmatrix}
+&& \text{(divide each entry by 4)}
+\ea
+$$ {#eq-exm-lm-fisher-info}
+:::

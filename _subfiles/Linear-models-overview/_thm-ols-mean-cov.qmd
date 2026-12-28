@@ -1,21 +1,22 @@
 :::{#thm-ols-mean-cov}
-#### Exact mean and covariance of $\evb$
+#### The estimator $\evb$ is unbiased, with covariance matrix $\ss \inv{\tprod{\mX}{\mX}}$
 
 Under the [Gaussian linear regression model](#def-lm-general-form),
-let $\mX$ be the $n \times (p+1)$ design matrix whose rows are $\tp{\vx_i}$,
+let $\mX$ be the $\nobs \times p$ [design matrix](@sds:def-design-matrix) whose [rows](@lads:def-matrix-row) are $\tp{\vx_i}$,
 and suppose $\mX$ has [full column rank](@lads:def-full-column-rank).
-Then, conditional on $\mX$,
-the maximum likelihood estimator
-$\evb = \inv{\tp{\mX}\mX}\tp{\mX}\vY$
-is unbiased for $\vb$
-and has covariance matrix $\ss \inv{\tp{\mX}\mX}$:
+Then, [conditional on](@pds:def-cond-expectation) $\mX$,
+the [maximum likelihood estimator](@sds:def-mle)
+$\evb = \inv{\tprod{\mX}{\mX}}\tprod{\mX}{\vY}$
+is [unbiased](@sds:def-unbiased) for $\vb$
+and has [covariance matrix](@pds:def-cov-vec-x) $\ss \inv{\tprod{\mX}{\mX}}$:
 
 $$
-\E{\evb \mid \mX} = \vb,
+\condE{\evb}{\mX} = \vb,
 \qquad
-\Cov{\evb \mid \mX} = \ss \underbrace{\inv{\tp{\mX}\mX}}_{(p+1) \times (p+1)}
+\Cov{\evb \given \mX} = \ss \underbrace{\inv{\tprod{\mX}{\mX}}}_{p \times p}
 $$ {#eq-ols-mean-cov}
 
-These results are exact for every sample size,
-not large-sample approximations.
+These results are exact for every [sample size](@sds:def-sample), <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test or an exact sequence -->
+not large-sample approximations
+[@dobson4e, pp. 85-86].
 :::
