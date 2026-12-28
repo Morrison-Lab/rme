@@ -1,0 +1,68 @@
+:::{#exm-g-computation-consistency}
+#### G-computation estimates settle down as the sample grows
+
+Treat the men in the WCGS as a whole [population](@sds:def-population),
+and draw [random samples](@sds:def-random-sample) from it with replacement.
+From each of them, compute the [g-computation](#def-g-computation) [estimate](@sds:def-estimate) $\eprob_1$ for Type A behavior.
+As the number of men drawn grows,
+the estimates approach the value that all the men in the WCGS give (@exm-wcgs-causal-marginal-risks):
+
+$$
+\eprob_1 = `r round(pi1_hat, 3)`
+$$ {#eq-exm-g-computation-consistency}
+
+@fig-g-computation-consistency shows 20 [samples](@sds:def-sample) of each size.
+The sizes start at 400 and double each time,
+because halving the spread takes about four times as many men.
+The [points](@lads:def-real-coordinate-space) close in on the dashed line,
+as @thm-g-computation-consistency says.
+The figure illustrates only this narrowing.
+It can't show whether the identification assumptions hold for the WCGS.
+
+::: {#fig-g-computation-consistency}
+
+```{r}
+#| label: g-computation-consistency
+#| code-fold: true
+#| fig-alt: >-
+#|   Scatter plot of g-computation estimates against sample size,
+#|   from 400 to 12,800 men on a log scale, with 20 dots at each size.
+#|   A dashed line marks the value from the whole WCGS, about 0.11.
+#|   At 400 men the dots spread from about 0.07 to 0.15.
+#|   At 12,800 men they all lie within about 0.01 of the line.
+estimate_type_a_risk <- function(n_men) {
+  men <- slice_sample(wcgs_clean, n = n_men, replace = TRUE)
+  sample_fit <- glm(
+    chd69_binary ~ dibpat + age,
+    data = men,
+    family = "binomial"
+  )
+  all_type_a <- mutate(men, dibpat = "Type A")
+  risks <- predict(sample_fit, newdata = all_type_a, type = "response")
+  mean(risks)
+}
+
+set.seed(20261228)
+sample_sizes <- 400 * 2^(0:5)
+sampled_estimates <- tidyr::expand_grid(n_men = sample_sizes, draw = 1:20)
+sampled_estimates$estimate <- purrr::map_dbl(
+  sampled_estimates$n_men,
+  estimate_type_a_risk
+)
+
+ggplot2::ggplot(sampled_estimates) +
+  ggplot2::aes(x = n_men, y = estimate) +
+  ggplot2::geom_hline(yintercept = pi1_hat, linetype = "dashed") +
+  ggplot2::geom_point(alpha = 0.5) +
+  ggplot2::scale_x_log10(breaks = sample_sizes) + # because sizes double
+  ggplot2::labs(x = "Number of men in the sample", y = "Estimate for Type A") +
+  ggplot2::theme_bw()
+```
+
+[G-computation](#def-g-computation) [estimates](@sds:def-estimate) of the [causal marginal risk](#def-causal-marginal-risk) of CHD for Type A behavior,
+from [random samples](@sds:def-random-sample) of the men in the WCGS.
+The dashed line marks the estimate from all of them.
+
+:::
+
+:::

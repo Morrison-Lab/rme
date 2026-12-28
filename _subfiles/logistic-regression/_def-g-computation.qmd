@@ -1,0 +1,25 @@
+:::{#def-g-computation}
+#### G-computation, g-formula
+
+<!-- wiktionary-link: no-entry: G-computation, g-formula -->
+
+**G-computation**, also called the **g-formula**,
+is a [procedure](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm)
+that [estimates](@sds:def-estimate) the [causal marginal risk](#def-causal-marginal-risk) $\prob_{\trtvar}$ from observed [data](@sds:def-data-set)
+by [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization)
+[@robins1986new; @hernan2020causal, Chapter 13]:
+
+1. Fit a [regression model](#def-regression-model) for the [conditional risk](#def-cond-predicted-risk) $\prob\paren{\trtvar, z}$.
+   The [fitted model](@sds:def-fitted-model) gives a [fitted value](#def-fitted-value) $\eprobf{\trtvar, z}$
+   at every $\trtvar$ and $z$.
+2. For each [observation](@sds:def-observation) $i$,
+   compute the fitted value at [exposure](@pds:def-exposure) level $\trtvar$
+   and at the observation's own [covariate](#def-predictors) value $z_i$.
+   This fitted value is denoted $\eprob_{\trtvar, i}$, as a short form of $\eprobf{\trtvar, z_i}$.
+3. Average these fitted values over all $\nobs$ observations:
+
+$$
+\eprob_{\trtvar} \eqdef \frac{1}{\nobs} \sumin \eprob_{\trtvar, i}
+$$ {#eq-def-g-computation}
+
+:::

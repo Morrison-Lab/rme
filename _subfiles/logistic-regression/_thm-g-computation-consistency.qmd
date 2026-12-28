@@ -1,118 +1,121 @@
 :::{#thm-g-computation-consistency}
-
-#### Consistency of g-computation
+#### G-computation is consistent for the causal marginal risk
 
 Suppose:
 
-- the data $(Y_i, A_i, Z_i)$, $i = 1, \dots, n$, are [i.i.d.](@pds:def-iid) draws from the population;
-- the outcome regression is correctly specified,
-  so the fitted coefficients are consistent,
-  $\hat\beta \overset{p}{\to} \beta^*$
-  (standard [MLE](@sds:def-mle) consistency for a correctly specified GLM;
-  see @agresti2015foundations, Chapter 4);
+- the [data](@sds:def-data-set) $(\Outvar_i, \Trtvar_i, Z_i)$, $i = 1, \dots, \nobs$,
+  are drawn [i.i.d.](@pds:def-iid) from the [population](@sds:def-population);
+- the [logistic regression model](#def-logistic-regression) for the [conditional risk](#def-cond-predicted-risk) $\prob\paren{\trtvar, z}$ is correctly specified,
+  with true [coefficient](#def-linear-predictor) [vector](@lads:def-column-vector) $\vb^*$;
 - the identification assumptions of @thm-causal-marginal-risk hold;
-- the predictor vectors are uniformly bounded,
-  $\|x_{a,i}\| \le B < \infty$ (as holds when covariates are bounded).
+- the [norm](@lads:def-norm) of every [predictor](#def-predictors) vector is at most some constant $B$:
+  $\norm{\vx_{\trtvar, i}} \le B$ for every $i$,
+  where $\vx_{\trtvar, i}$ is the predictor vector of [observation](@sds:def-observation) $i$ with its [exposure](@pds:def-exposure) set to $\trtvar$.
 
-Then the g-computation [estimator](@sds:def-estimator) (@def-g-computation)
-is consistent for the causal marginal risk $\pi_a$ (@def-causal-marginal-risk):
+Then the [g-computation](#def-g-computation) [estimator](@sds:def-estimator) $\eprob_{\trtvar}$ is [consistent](@sds:def-consistent)
+for the [causal marginal risk](#def-causal-marginal-risk) $\prob_{\trtvar}$:
 
-$$\hat\pi_a \overset{p}{\to} \pi_a$$
+$$
+\eprob_{\trtvar} \inprob \prob_{\trtvar}
+$$ {#eq-g-computation-consistent}
+
+:::
 
 ::: {.proof}
 
-Split the estimator into the average of the **true** conditional risks
-plus an estimation-error term:
+Let $\bar{\prob}_{\trtvar}$ denote the average of the true [conditional risks](#def-cond-predicted-risk) in the sample: <!-- check-term-links: allow: the observed data, not a defined kind of sample -->
+
+$$
+\bar{\prob}_{\trtvar} = \frac{1}{\nobs} \sumin \teal{\prob\paren{\trtvar, z_i}}
+$$ {#eq-g-computation-true-average}
+
+The proof shows that the [estimator](@sds:def-estimator) $\eprob_{\trtvar}$ approaches this average,
+and that the average approaches the [causal marginal risk](#def-causal-marginal-risk).
+
+First, consider one [observation](@sds:def-observation).
+The [maximum likelihood estimator](@sds:def-mle) $\evb$ of a correctly specified [generalized linear model](#def-glm) is [consistent](@sds:def-consistent)
+[@agresti2015foundations, Chapter 4]:
+
+$$
+\evb \inprob \vb^*
+$$ {#eq-g-computation-mle}
+
+By @thm-logistic-cond-risk,
+each conditional risk is the [expit](#def-expit) of a [linear predictor](#def-linear-predictor).
+@cor-deriv-expit gives the [derivative of](@mds:def-derivative) the [expit function](#def-expit),
+which is at most $\tfrac{1}{4}$.
+By the [mean value theorem](https://en.wikipedia.org/wiki/Mean_value_theorem),
+the expits of two numbers differ by at most a quarter of the [difference](@mds:def-difference) between the numbers:
 
 $$
 \ba
-\hat\pi_a
-&= \frac{1}{n}\sumin \hat\pi(a, z_i)
-&& \text{[definition of the estimator]}
+\abs{\eprobf{\trtvar, z_i} - \teal{\prob\paren{\trtvar, z_i}}}
+&= \abs{\expitf{\tprod{\vx_{\trtvar, i}}{\evb}} - \expitf{\tprod{\vx_{\trtvar, i}}{\vb^*}}}
+&& \text{(both as expits)}
 \\
-&= \frac{1}{n}\sumin \teal{\pi(a, z_i)}
-+ \frac{1}{n}\sumin \paren{\hat\pi(a, z_i) - \teal{\pi(a, z_i)}}
-&& \text{[add and subtract the true risks]}
+&\le \tfrac{1}{4} \abs{\tprod{\vx_{\trtvar, i}}{\evb} - \tprod{\vx_{\trtvar, i}}{\vb^*}}
+&& \text{(mean value theorem)}
+\\
+&= \tfrac{1}{4} \abs{\tprod{\vx_{\trtvar, i}}{\devof{\evb}{\vb^*}}}
+&& \text{(factor)}
+\\
+&\le \tfrac{1}{4} \norm{\vx_{\trtvar, i}} \norm{\evb - \vb^*}
+&& \text{(Cauchy-Schwarz)}
+\\
+&\le \tfrac{B}{4} \norm{\evb - \vb^*}
+&& \text{(bounded predictors)}
 \ea
-$$
+$$ {#eq-g-computation-bound}
 
-The estimation-error term converges to zero in probability.
-By assumption, the fitted coefficients are consistent,
-$\hat\beta \overset{p}{\to} \beta^*$.
-Express the fitted and true [risks](#def-risk-epi) as the [logistic](#def-expit) link of the [linear predictor](#def-linear-predictor),
-$\hat\pi(a, z_i) \eqdef \expitf{x_{a,i}'\hat\beta}$
-and $\teal{\pi(a, z_i)} \eqdef \expitf{x_{a,i}'\beta^*}$,
-and recall that $\expit$ is Lipschitz with constant $\tfrac{1}{4}$
-(its [derivative](@mds:def-derivative) $\expitf{u}\,(1 - \expitf{u})$ is at most $\tfrac{1}{4}$).
-Then
+The fourth line uses the [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz).
+
+Next, average over all $\nobs$ observations.
+The last line of @eq-g-computation-bound is the same for every $i$, so:
 
 $$
 \ba
-\abs{\hat\pi(a, z_i) - \teal{\pi(a, z_i)}}
-&= \abs{\expitf{x_{a,i}'\hat\beta} - \expitf{x_{a,i}'\beta^*}}
-&& \text{[risk as logistic link of the linear predictor]}
+\abs{\eprob_{\trtvar} - \bar{\prob}_{\trtvar}}
+&= \abs{\frac{1}{\nobs} \sumin \eprobf{\trtvar, z_i} - \frac{1}{\nobs} \sumin \teal{\prob\paren{\trtvar, z_i}}}
+&& \text{(definitions)}
 \\
-&\le \tfrac{1}{4}\abs{x_{a,i}'\hat\beta - x_{a,i}'\beta^*}
-&& \text{[$\expit$ is $\tfrac{1}{4}$-Lipschitz, by the mean value theorem]}
+&= \abs{\frac{1}{\nobs} \sumin \devof{\eprobf{\trtvar, z_i}}{\teal{\prob\paren{\trtvar, z_i}}}}
+&& \text{(combine the sums)}
 \\
-&= \tfrac{1}{4}\abs{x_{a,i}'(\hat\beta - \beta^*)}
-&& \text{[factor out $x_{a,i}'$]}
+&\le \frac{1}{\nobs} \sumin \abs{\eprobf{\trtvar, z_i} - \teal{\prob\paren{\trtvar, z_i}}}
+&& \text{(triangle inequality)}
 \\
-&\le \tfrac{1}{4}\,\|x_{a,i}\|\,\|\hat\beta - \beta^*\|
-&& \text{[Cauchy-Schwarz]}
+&\le \tfrac{B}{4} \norm{\evb - \vb^*}
+&& \text{(same for every } i \text{)}
 \\
-&\le \tfrac{B}{4}\,\|\hat\beta - \beta^*\|
-&& \text{[boundedness condition $\|x_{a,i}\| \le B$]}
+&\inprob 0
+&& \text{(consistency of } \evb \text{)}
 \ea
-$$
+$$ {#eq-g-computation-error}
 
-uniformly in $i$, giving
+It would not be enough for the terms to [converge](@pds:def-convergence-in-probability) one at a time,
+because the number of terms grows with $\nobs$.
+The last line of @eq-g-computation-bound has the same value in every term.
 
-$$
-\frac{1}{n}\sumin \abs{\hat\pi(a, z_i) - \teal{\pi(a, z_i)}}
-\le \tfrac{B}{4}\,\|\hat\beta - \beta^*\| \overset{p}{\to} 0
-$$
-
-(a uniform bound that pointwise convergence of the individual terms,
-correlated through the shared $\hat\beta$, would not provide on its own).
-The remaining term averages the true risks over an i.i.d. sample
-$z_1, \dots, z_n$ from the [marginal distribution](@pds:def-marginal) $f_Z$,
-so the weak law of large numbers gives
+Then consider the average of the true risks. <!-- check-term-links: allow: the conditional risks, linked at the start of the proof -->
+The values $z_1, \dots, z_{\nobs}$ are [i.i.d.](@pds:def-iid),
+and each $\prob\paren{\trtvar, z_i}$ lies between 0 and 1.
+So the [weak law of large numbers](@pds:thm-wlln) applies: <!-- check-title-references: allow -->
 
 $$
-\frac{1}{n}\sumin \teal{\pi(a, z_i)}
-\overset{p}{\to} \E{\teal{\pi(a, Z)}}.
-\qquad \text{[weak law of large numbers]}
-$$
+\bar{\prob}_{\trtvar} \inprob \E{\teal{\prob\paren{\trtvar, Z}}}
+$$ {#eq-g-computation-wlln}
 
-Finally, @thm-causal-marginal-risk identifies this [expectation](@pds:def-expectation)
-with the [causal marginal risk](#def-causal-marginal-risk):
+The [expectation](@pds:def-expectation) is over the [marginal distribution](@pds:def-marginal) of $Z$,
+and @thm-causal-marginal-risk says that it is equal to the causal marginal risk:
 
 $$
-\E{\teal{\pi(a, Z)}} = \pi_a.
-\qquad \text{[causal marginal risk identification]}
-$$
+\E{\teal{\prob\paren{\trtvar, Z}}} = \prob_{\trtvar}
+$$ {#eq-g-computation-identify}
 
-Combining the three steps:
-
-$$
-\ba
-\hat\pi_a
-&= \frac{1}{n}\sumin \teal{\pi(a, z_i)}
-+ \frac{1}{n}\sumin \paren{\hat\pi(a, z_i) - \teal{\pi(a, z_i)}}
-&& \text{[add-and-subtract decomposition]}
-\\
-&\overset{p}{\to} \E{\teal{\pi(a, Z)}} + 0
-&& \text{[Slutsky's theorem]}
-\\
-&= \E{\teal{\pi(a, Z)}}
-&& \text{[additive identity]}
-\\
-&= \pi_a.
-&& \text{[causal marginal risk identification]}
-\ea
-$$
-
-:::
+Finally, $\eprob_{\trtvar}$ and $\bar{\prob}_{\trtvar}$ get arbitrarily close by @eq-g-computation-error,
+and $\bar{\prob}_{\trtvar}$ [converges in probability](@pds:def-convergence-in-probability) to $\prob_{\trtvar}$ by @eq-g-computation-wlln and @eq-g-computation-identify.
+By [Slutsky's theorem](https://en.wikipedia.org/wiki/Slutsky%27s_theorem),
+$\eprob_{\trtvar}$ converges in probability to $\prob_{\trtvar}$ too,
+which is @eq-g-computation-consistent.
 
 :::
