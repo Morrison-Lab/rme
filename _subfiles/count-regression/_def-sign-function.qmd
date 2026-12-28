@@ -1,14 +1,14 @@
 :::{#def-sign-function}
 #### Sign function
 
-The **sign function** $\signt$ is the [function](@mcs:def-function) of a [real number](@mcs:def-real-number) $\predvar$
+The **sign function** $\signt$ is the [function](@mcs:def-function) of a [real number](@mcs:def-real-number) $\setelem$
 whose value is $1$, $0$, or $-1$ [@wiktionary_sign_function; @wikipedia_sign_function]:
 
 $$
-\signt(\predvar) \eqdef
+\signt(\setelem) \eqdef
 \begin{cases}
-\dfrac{\predvar}{\abs{\predvar}} & \text{if } \predvar \neq 0 \\
-0 & \text{if } \predvar = 0
+\dfrac{\setelem}{\abs{\setelem}} & \text{if } \setelem \neq 0 \\
+0 & \text{if } \setelem = 0
 \end{cases}
 $$ {#eq-sign-function}
 
