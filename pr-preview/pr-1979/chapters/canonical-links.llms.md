@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-28: 15:25:08 (UTC)
+Last modified: 2026-12-28: 16:55:55 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -390,7 +390,9 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 >
 > **Definition 5 (Canonical link)**
 >
-> In an exponential dispersion family ([Definition 1](#def-exponential-dispersion-family)), the **[canonical link](https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link)** is the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g(\cdot)$ that sets the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) equal to the natural parameter: $g(\mu) \stackrel{\text{def}}{=}\theta$ [\[1, Ch. 3\]](#ref-dobson4e), [\[2, Ch. 5\]](#ref-dunn2018generalized), [\[4\]](#ref-wiktionary_canonical), [\[5\]](#ref-wiktionary_link).
+> In an exponential dispersion family ([Definition 1](#def-exponential-dispersion-family)), the **[canonical link](https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link)** is the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g(\cdot)$ that sets the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) equal to the [natural parameter](#def-natural-parameter) [\[1, Ch. 3\]](#ref-dobson4e), [\[2, Ch. 5\]](#ref-dunn2018generalized), [\[4\]](#ref-wiktionary_canonical), [\[5\]](#ref-wiktionary_link):
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}\theta \tag{12}$$
 
 > **NOTE:**
 >
@@ -454,7 +456,7 @@ The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > = \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \mu_i)}_{1 \times 1}
-> \tag{12}$$
+> \tag{13}$$
 >
 > [\[1, Ch. 4\]](#ref-dobson4e), [\[2, Ch. 6\]](#ref-dunn2018generalized).
 
@@ -510,7 +512,7 @@ The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\
 
 > **NOTE:**
 >
-> **Example 7 (Score of a logistic model)** Logistic regression uses the canonical link for a Bernoulli outcome ([Example 5](#exm-canonical-links)), with $\phi = 1$, so [Equation 12](#eq-canonical-score) applies. Take $n = 3$ observations with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_i)}^{\top}$, $x = (0, 1, 2)$ and $y = (0, 1, 1)$, and evaluate the score at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$. The fitted means are $\mu_i = \operatorname{expit}(\beta_0 + \beta_1 x_i) = \operatorname{expit}(x_i)$:
+> **Example 7 (Score of a logistic model)** Logistic regression uses the canonical link for a Bernoulli outcome ([Example 5](#exm-canonical-links)), with $\phi = 1$, so [Equation 13](#eq-canonical-score) applies. Take $n = 3$ observations with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_i)}^{\top}$, $x = (0, 1, 2)$ and $y = (0, 1, 1)$, and evaluate the score at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$. The fitted means are $\mu_i = \operatorname{expit}(\beta_0 + \beta_1 x_i) = \operatorname{expit}(x_i)$:
 >
 > | $i$ | $x_i$ | $y_i$ | $\mu_i$ | $y_i - \mu_i$ |
 > |-----|-------|-------|---------|---------------|
@@ -536,7 +538,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> **Example 8 (Score of a Poisson model with the identity link (counterexample))** With a non-canonical link, [Equation 12](#eq-canonical-score) need not hold. Take a Poisson outcome with the identity link, so $\mu_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The log-likelihood contribution is $\ell_i = y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}$, so:
+> **Example 8 (Score of a Poisson model with the identity link (counterexample))** With a non-canonical link, [Equation 13](#eq-canonical-score) need not hold. Take a Poisson outcome with the identity link, so $\mu_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The log-likelihood contribution is $\ell_i = y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}$, so:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
@@ -548,7 +550,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > && \text{(common denominator)}
 > \end{aligned}$$
 >
-> Each residual is divided by $\mu_i$. For instance, take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}$, $x = (0, 1)$, and $y = (2, 1)$, so $\mu = (1, 2)$. The correct score is ${(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}$, whereas [Equation 12](#eq-canonical-score) would give ${(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}$.
+> Each residual is divided by $\mu_i$. For instance, take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}$, $x = (0, 1)$, and $y = (2, 1)$, so $\mu = (1, 2)$. The correct score is ${(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}$, whereas [Equation 13](#eq-canonical-score) would give ${(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}$.
 
 # 4 Residuals under a canonical link
 
@@ -557,16 +559,16 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > **Corollary 1 (With a canonical link and an intercept term, the residuals add up to zero)** Fit a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) that satisfies the conditions of [Theorem 3](#thm-canonical-score), and suppose that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation). Let $\hat{\mu}_i$ be the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) of $Y_i$, and let $x_{ij}$ be entry $j$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$. Then every [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors) to the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_i - \hat{\mu}_i$:
 >
 > $$\sum_{i=1}^nx_{ij} (y_i - \hat{\mu}_i) = 0
-> \tag{13}$$
+> \tag{14}$$
 >
 > If the model also has an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), then the residuals add up to zero: the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) equals the sum of the fitted means.
 >
 > $$\sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
-> *Proof*. Set the score in [Equation 12](#eq-canonical-score) to zero at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+> *Proof*. Set the score in [Equation 13](#eq-canonical-score) to zero at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 >
 > $$\begin{aligned}
 > \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \hat{\mu}_i)}_{1 \times 1}
@@ -576,9 +578,9 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 > && \text{(multiply by } \phi\text{)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 >
-> Entry $j$ of [Equation 15](#eq-canonical-score-zero) is [Equation 13](#eq-canonical-resid-orthogonal). An [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) has $x_{i0} = 1$ for every $i$, so entry $j = 0$ gives:
+> Entry $j$ of [Equation 16](#eq-canonical-score-zero) is [Equation 14](#eq-canonical-resid-orthogonal). An [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) has $x_{i0} = 1$ for every $i$, so entry $j = 0$ gives:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^n1 \cdot (y_i - \hat{\mu}_i) &= 0
@@ -590,7 +592,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > \\ \sum_{i=1}^ny_i &= \sum_{i=1}^n\hat{\mu}_i
 > && \text{(add } \textstyle\sum_{i=1}^n\hat{\mu}_i\text{)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -640,69 +642,115 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> **Exercise 1 (Canonical link functions)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 3, and Dunn and Smyth [\[2\]](#ref-dunn2018generalized), Chapter 5)
+> **Exercise 1 (Canonical link of the Poisson distribution)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 3, and Dunn and Smyth [\[2\]](#ref-dunn2018generalized), Chapter 5)
 >
 > The *canonical link* for a distribution in the exponential family is the [link](../chapters/Intro-to-GLMs.llms.md#def-link-function) ${g\mathopen{}\left(\cdot\right)\mathclose{}}$ such that ${g\mathopen{}\left(\mu\right)\mathclose{}} = \theta$, where $\theta$ is the [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) (see [Canonical links](../chapters/canonical-links.llms.md#sec-canonical-link)).
 >
-> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the distribution has the form ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, V(\mu)$, where $V$ is the [variance function](#def-variance-function) and $\phi$ is the [dispersion parameter](#def-dispersion-parameter).
+> Consider $Y\sim \operatorname{Pois}(\mu)$.
+>
+> State the [canonical link function](#def-canonical-link).
+
+> **NOTE:**
+>
+> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Variance function of the Poisson distribution)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 3, and Dunn and Smyth [\[2\]](#ref-dunn2018generalized), Chapter 5)
+>
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family) has the form ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, V(\mu)$. In this product, $V$ is the [variance function](#def-variance-function) and $\phi$ is the [dispersion parameter](#def-dispersion-parameter).
 >
 > Consider $Y\sim \operatorname{Pois}(\mu)$.
 >
-> State the [canonical link function](#def-canonical-link) and the corresponding variance function.
+> Find the variance function.
 
 > **NOTE:**
 >
-> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$, and the [variance function](#def-variance-function) is $V(\mu) = \mu$.
+> *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) equals its mean, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
-> The [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$ (fixed).
+> $$V(\mu) = \mu
+> \tag{18}$$
 >
-> For the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), the variance equals the mean. Overdispersion occurs when the empirical variance exceeds the mean.
+> Overdispersion occurs when the empirical variance exceeds the mean.
 
 > **NOTE:**
 >
-> **Exercise 2 (Canonical link of the Bernoulli distribution)** Consider $Y\sim \operatorname{Bernoulli}(\pi)$.
+> **Exercise 3 (Canonical link of the Bernoulli distribution)** Consider $Y\sim \operatorname{Bernoulli}(\pi)$.
 >
-> State the [canonical link function](#def-canonical-link) and the corresponding [variance function](#def-variance-function), as in [Exercise 1](#exr-prac-canonical-link).
+> State the [canonical link function](#def-canonical-link), as in [Exercise 1](#exr-prac-canonical-link).
 
 > **NOTE:**
 >
-> *Solution*. The [canonical link](#def-canonical-link) is the logit function, ${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}$, and the [variance function](#def-variance-function) is $V(\pi) = \pi(1-\pi)$.
->
-> The [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$ (fixed).
->
-> For the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is maximized at $\pi= 0.5$.
+> *Solution*. The [canonical link](#def-canonical-link) is the logit function, ${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Exercise 3 (Canonical link of the Gaussian distribution)** Consider $Y\sim \operatorname{N}(\mu, \sigma^2)$.
+> **Exercise 4 (Variance function of the Bernoulli distribution)** Consider $Y\sim \operatorname{Bernoulli}(\pi)$.
 >
-> State the [canonical link function](#def-canonical-link) and the corresponding [variance function](#def-variance-function), as in [Exercise 1](#exr-prac-canonical-link).
+> Find the [variance function](#def-variance-function), as in [Exercise 2](#exr-prac-variance-function-poisson).
 
 > **NOTE:**
 >
-> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu$ (identity), and the [variance function](#def-variance-function) is $V(\mu) = 1$.
+> *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) is $\pi(1-\pi)$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
-> The [dispersion parameter](#def-dispersion-parameter) is $\phi = \sigma^2$, so ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \sigma^2$.
+> $$V(\pi) = \pi(1-\pi)
+> \tag{19}$$
 >
-> For the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) does not depend on the mean.
+> The variance is largest at $\pi= 0.5$.
 
 > **NOTE:**
 >
-> **Exercise 4 (Canonical link of the gamma distribution)** Consider $Y\sim \text{Gamma}(\mu, \phi)$ with mean $\mu$ and shape $1/\phi$.
+> **Exercise 5 (Canonical link of the Gaussian distribution)** Consider $Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$.
 >
-> State the [canonical link function](#def-canonical-link) and the corresponding [variance function](#def-variance-function), as in [Exercise 1](#exr-prac-canonical-link).
+> State the [canonical link function](#def-canonical-link), as in [Exercise 1](#exr-prac-canonical-link).
 
 > **NOTE:**
 >
-> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = -1/\mu$ (inverse), and the [variance function](#def-variance-function) is $V(\mu) = \mu^2$.
+> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu$ (identity).
+
+> **NOTE:**
 >
-> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2$.
+> **Exercise 6 (Variance function of the Gaussian distribution)** Consider $Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$.
 >
-> For the [Gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma), the coefficient of variation ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is constant.
+> Find the [variance function](#def-variance-function), as in [Exercise 2](#exr-prac-variance-function-poisson).
+
+> **NOTE:**
+>
+> *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) is $\sigma^2$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \sigma^2$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+>
+> $$V(\mu) = 1
+> \tag{20}$$
+>
+> The variance does not depend on the mean.
+
+> **NOTE:**
+>
+> **Exercise 7 (Canonical link of the gamma distribution)** Consider $Y\sim \text{Gamma}(\mu, \phi)$ with mean $\mu$ and shape $1/\phi$.
+>
+> State the [canonical link function](#def-canonical-link), as in [Exercise 1](#exr-prac-canonical-link).
+
+> **NOTE:**
+>
+> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = -1/\mu$ (inverse).
 >
 > The sign of the [Gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) [canonical link](#def-canonical-link) is a convention: $\theta= -1/\mu$ in the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)’s natural parameterization, while R’s [`Gamma()`](https://rdrr.io/r/stats/family.html) family uses $1/\mu$ as its default [inverse link](../chapters/Intro-to-GLMs.llms.md#def-inverse-link). Either way, the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) can produce a negative $\mu$.
 >
 > The log link (not the canonical inverse link) is often used for Gamma regression in practice, because it ensures a positive mean and gives interpretable multiplicative effects.
+
+> **NOTE:**
+>
+> **Exercise 8 (Variance function of the gamma distribution)** Consider $Y\sim \text{Gamma}(\mu, \phi)$ with mean $\mu$ and shape $1/\phi$.
+>
+> Find the [variance function](#def-variance-function), as in [Exercise 2](#exr-prac-variance-function-poisson).
+
+> **NOTE:**
+>
+> *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is its squared mean divided by its shape, so here ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2$. The [dispersion parameter](#def-dispersion-parameter) is $\phi$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+>
+> $$V(\mu) = \mu^2
+> \tag{21}$$
+>
+> The coefficient of variation ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \sqrt{\phi}$ does not depend on the mean.
 
 # References
 

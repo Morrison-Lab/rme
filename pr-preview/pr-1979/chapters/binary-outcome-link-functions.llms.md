@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 15:25:08 (UTC)
+Last modified: 2026-12-28: 16:55:55 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -560,7 +560,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 
 # 4 Quasibinomial
 
-See [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to)
+A quasibinomial model multiplies the [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) by a dispersion factor, and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that factor from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The model has a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and a variance but no [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik). To see how the estimates are found, read [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to).
 
 # References
 
