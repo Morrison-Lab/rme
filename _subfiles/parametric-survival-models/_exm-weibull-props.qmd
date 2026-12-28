@@ -1,0 +1,79 @@
+:::{#exm-weibull-props}
+#### Evaluating Weibull hazards under three shape parameters
+
+Consider a clinical trial that follows patients from the end of cancer [treatment](@pds:def-exposure) to relapse,
+with time $t$ in months.
+Suppose the time to relapse has a [Weibull distribution](@pds:def-weibull) with $\lambda = 0.1$.
+@eq-weibull-functions gives the [hazard function](#def-hazard) for each of three shapes $p$:
+
+$$
+\haz(t) =
+\begin{cases}
+0.05 (0.1 t)^{-0.5} & \text{if } p = 0.5 \\
+0.1 & \text{if } p = 1 \\
+0.02 t & \text{if } p = 2
+\end{cases}
+$$ {#eq-weibull-haz-three-shapes}
+
+@fig-weibull-haz-relapse plots the three [hazards](#def-hazard),
+and @tbl-weibull-haz-relapse lists their values at three times.
+
+::: {#fig-weibull-haz-relapse}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Three curves of the relapse hazard against months since treatment,
+#|   from 0 to 12.
+#|   The curve for shape 0.5 falls steeply and then levels off.
+#|   The curve for shape 1 is flat at 0.1.
+#|   The curve for shape 2 is a straight line that rises from 0.
+library(ggplot2)
+relapse_months <- seq(0.1, 12, by = 0.1)
+relapse_shapes <- c(0.5, 1, 2)
+tidyr::expand_grid(shape = relapse_shapes, time = relapse_months) |>
+  dplyr::mutate(
+    hazard = eha::hweibull(time, shape = shape, scale = 10),
+    shape = factor(shape)
+  ) |>
+  ggplot() +
+  aes(x = time, y = hazard, color = shape, linetype = shape) +
+  geom_line() +
+  labs(
+    x = "Time since treatment (months)",
+    y = "Hazard of relapse, h(t)\n(events per month)",
+    color = "p",
+    linetype = "p"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Hazards](#def-hazard) of relapse for three [Weibull distributions](@pds:def-weibull) with different shapes $p$,
+all with $\lambda = 0.1$ per month.
+
+:::
+
+::: {#tbl-weibull-haz-relapse}
+
+```{r}
+#| code-fold: true
+relapse_times <- c(1, 6, 12)
+tidyr::expand_grid(shape = relapse_shapes, time = relapse_times) |>
+  dplyr::mutate(
+    hazard = eha::hweibull(time, shape = shape, scale = 10),
+    time = paste("Month", time)
+  ) |>
+  tidyr::pivot_wider(names_from = time, values_from = hazard) |>
+  dplyr::rename(`Shape p` = shape) |>
+  knitr::kable(digits = 4)
+```
+
+[Hazard](#def-hazard) of relapse, in [events](@pds:def-event) per month, at three times.
+
+:::
+
+- **$p = 0.5$:** the hazard is highest right after treatment and declines over time.
+- **$p = 1$:** the hazard is the same at every time.
+- **$p = 2$:** the hazard rises in a straight line.
+:::

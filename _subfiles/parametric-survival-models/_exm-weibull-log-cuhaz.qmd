@@ -1,0 +1,50 @@
+:::{#exm-weibull-log-cuhaz}
+#### Log cumulative hazards of relapse
+
+@fig-weibull-log-cuhaz plots the [log](@mds:def-natural-log) [cumulative hazards](#def-cuhaz) of the three relapse models in @exm-weibull-props.
+Each [graph](@mcs:def-graph) is a straight line,
+as @thm-weibull-props says,
+and its [slope](@mds:def-slope) is the shape parameter $p$.
+The three lines cross at $t = 10$ months.
+There $\lambda t = 1$,
+so the cumulative hazard is 1 for every $p$.
+
+::: {#fig-weibull-log-cuhaz}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >
+#|   Three rising straight lines of the log cumulative hazard
+#|   against log time.
+#|   The line for shape 0.5 is the least steep,
+#|   and the line for shape 2 is the steepest.
+#|   All three cross where the log cumulative hazard is 0.
+library(ggplot2)
+log_months <- seq(-1, 4, by = 0.5)
+log_cuhaz_shapes <- c(0.5, 1, 2)
+tidyr::expand_grid(shape = log_cuhaz_shapes, log_time = log_months) |>
+  dplyr::mutate(
+    time = exp(log_time),
+    cuhaz = eha::Hweibull(time, shape = shape, scale = 10),
+    log_cuhaz = log(cuhaz),
+    shape = factor(shape)
+  ) |>
+  ggplot() +
+  aes(x = log_time, y = log_cuhaz, color = shape, linetype = shape) +
+  geom_line() +
+  labs(
+    x = "Log time, log(t)",
+    y = "Log cumulative hazard, log H(t)",
+    color = "p",
+    linetype = "p"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Log](@mds:def-natural-log) [cumulative hazards](#def-cuhaz) of relapse against log time in months,
+for three [Weibull distributions](@pds:def-weibull) with different shapes $p$,
+all with $\lambda = 0.1$ per month.
+
+:::
+:::
