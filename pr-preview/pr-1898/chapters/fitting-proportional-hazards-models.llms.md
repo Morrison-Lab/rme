@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 21:44:49 (UTC)
+Last modified: 2026-12-28: 0:36:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -107,7 +107,7 @@ legend_text_size <- 9
 run_graphs <- TRUE
 ```
 
-This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) and the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) of the [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model).
+This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) and the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) of the [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model).
 
 Like the [Proportional Hazards Models](../chapters/proportional-hazards-models.llms.md) chapter, it colors the ${{\color{blue}{\text{baseline hazard}}}}$ and the ${{\color{red}{\text{covariate hazard ratio}}}}$.
 
