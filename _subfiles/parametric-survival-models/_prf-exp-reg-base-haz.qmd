@@ -1,0 +1,20 @@
+::: proof
+
+$$
+\ba
+\haz_0(t)
+&= \condhaz{t}{\vzero}
+&& \text{(definition of the baseline hazard)}
+\\
+&= \expf{\eta(\vzero)}
+&& \text{(exponential regression model)}
+\\
+&= \expf{\regcoef_0 + \regcoef_1 \cd 0 + \dots + \regcoef_p \cd 0}
+&& \text{(linear predictor at } \vx = \vzero \text{)}
+\\
+&= \expf{\regcoef_0}
+&& \text{(terms with a factor of 0 vanish)}
+\ea
+$$ {#eq-prf-exp-reg-base-haz}
+
+:::

@@ -1,0 +1,26 @@
+::: proof
+
+$$
+\ba
+\hr(t \given \vx : \vxs)
+&= \frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}
+&& \text{(definition of the hazard ratio)}
+\\
+&= \frac{\expf{\eta(\vx)}}{\expf{\eta(\vxs)}}
+&& \text{(exponential regression model)}
+\\
+&= \expf{\eta(\vx) - \eta(\vxs)}
+&& \text{(quotient rule for exponentials)}
+\\
+&= \expf{\vx \cd \vb - \vxs \cd \vb}
+&& \text{(linear predictors)}
+\\
+&= \expf{\devof{\vx}{\vxs} \cd \vb}
+&& \text{(collect the common factor } \vb \text{)}
+\ea
+$$ {#eq-prf-exp-reg-hr}
+
+The last line does not contain $t$.
+So the model has [proportional hazards](#def-pha).
+
+:::

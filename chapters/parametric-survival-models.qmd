@@ -287,48 +287,43 @@ with $\lambda = 1$ and $p$ varying:
 {{< slidebreak >}}
 
 Exponential regression models the hazard rate using a log [link function](Intro-to-GLMs.qmd#def-link-function).
-At $\vx = \vzero$, @eq-exp-reg-haz gives the baseline hazard rate:
-
-$$
-\ba
-\haz_0(t) &\eqdef \haz(t \mid \vzero) && \text{(baseline hazard rate definition at $\vx = \vzero$)} \\
-&= \expf{\eta(\vzero)} && \text{(substituting $\vx = \vzero$ into hazard function)} \\
-&= \expf{\beta_0 + (\beta_1 \cdot 0 + \dots + \beta_p \cdot 0)} && \text{(evaluating linear predictor at zero vector)} \\
-&= \expf{\beta_0} && \text{(simplifying exponent)}
-\ea
-$$
-
-When there are no additional [predictors](Intro-to-GLMs.qmd#def-predictors) ($\vx = \vzero$), the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) is constant: $\haz_0(t) = \expf{\regcoef_0}$.
 This model uses a log link as in a [generalized linear model](Intro-to-GLMs.qmd#def-glm) for [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) or rate outcomes.
-Because the hazard rate does not depend on time $t$, the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) comparing two covariate vectors $\vx$ and $\vxs$ is constant over time:
 
-$$
-\ba
-\hr(t \mid \vx : \vxs) &\eqdef \frac{\haz(t \mid \vx)}{\haz(t \mid \vxs)} && \text{(hazard ratio definition)} \\
-&= \frac{\expf{\eta(\vx)}}{\expf{\eta(\vxs)}} && \text{(substituting exponential regression hazard rates)} \\
-&= \expf{\eta(\vx) - \eta(\vxs)} && \text{(applying quotient rule for exponentials)} \\
-&= \expf{(\vx - \vxs) \cdot \vb} && \text{(expressing difference in linear predictors)}
-\ea
-$$
+{{< slidebreak >}}
 
-Thus, exponential regression models possess [proportional hazards](proportional-hazards-models.qmd#def-pha) trivially.
+{{< include _subfiles/parametric-survival-models/_thm-exp-reg-base-haz.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-reg-base-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-reg-base-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-exp-reg-hr.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-reg-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-reg-hr.qmd >}}
 
 ## Accelerated Failure Time
 
-In a [proportional hazards (PH) model](proportional-hazards-models.qmd#def-ph-model), covariates act multiplicatively on the [baseline hazard function](proportional-hazards-models.qmd#def-base-hazard):
+In a [proportional hazards (PH) model](#def-ph-model),
+the [covariates](#def-predictors) multiply the [baseline hazard](#def-base-hazard) by the [risk score](#def-risk-score) $\hazfactor(\vx)$.
+That one assumption also fixes the [cumulative hazard](#thm-ph-cuhaz) and the [survival function](#thm-ph-surv):
 
 $$
 \ba
-\haz(t \mid \vx) &\eqdef \haz_0(t) \cdot \hazfactor(\vx) && \text{(proportional hazards hazard rate definition)} \\
-\cuhaz(t \mid \vx) &\eqdef \int_{0}^{t} \haz(u \mid \vx) du && \text{(cumulative hazard function definition)} \\
-&= \int_{0}^{t} \haz_0(u) \cdot \hazfactor(\vx) du && \text{(substituting proportional hazard rate)} \\
-&= \hazfactor(\vx) \cdot \cuhaz_0(t) && \text{(factoring constant hazard multiplier out of integral)} \\
-\surv(t \mid \vx) &\eqdef \expf{-\cuhaz(t \mid \vx)} && \text{(survival function in terms of cumulative hazard)} \\
-&= \expf{-\hazfactor(\vx) \cdot \cuhaz_0(t)} && \text{(substituting cumulative hazard)} \\
-&= \sb{ \expf{-\cuhaz_0(t)} }^{\hazfactor(\vx)} && \text{(applying exponent laws)} \\
-&= \sb{ \surv_0(t) }^{\hazfactor(\vx)} && \text{(substituting baseline survival function $\surv_0(t)$)}
+\condhaz{t}{\vx} &= \haz_0(t) \cd \hazfactor(\vx)
+\\
+\condcuhaz{t}{\vx} &= \hazfactor(\vx) \cd \cuhaz_0(t)
+\\
+\survf{t \given \vx} &= \sb{\surv_0(t)}^{\hazfactor(\vx)}
 \ea
-$$
+$$ {#eq-ph-recap}
 
 An alternative modeling framework is the **Accelerated Failure Time (AFT)** model.
 Rather than multiplying the hazard rate, covariates accelerate or decelerate the progression of time itself.
