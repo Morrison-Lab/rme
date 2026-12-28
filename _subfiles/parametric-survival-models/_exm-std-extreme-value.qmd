@@ -1,0 +1,59 @@
+:::{#exm-std-extreme-value}
+#### The median of the standard extreme value distribution
+
+Let $W$ have the [standard extreme value distribution](#def-std-extreme-value).
+Its [median](@pds:def-quantile-function) is the number $w$ for which $\Prf{W > w} = 0.5$:
+
+$$
+\ba
+\expf{-\ef{w}}
+&= 0.5
+&& \text{(definition of the median)}
+\\
+-\ef{w}
+&= \logf{0.5}
+&& \text{(take logarithms)}
+\\
+\ef{w}
+&= \logf{2}
+&& \text{(multiply by } -1 \text{)}
+\\
+w
+&= \logf{\logf{2}}
+&& \text{(take logarithms)}
+\\
+&\approx -0.3665
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-std-extreme-value}
+
+@fig-std-extreme-value marks this median.
+
+:::: {#fig-std-extreme-value}
+
+```{r}
+#| label: std-extreme-value-curve
+#| code-fold: true
+#| fig-alt: >
+#|   A curve that falls from near 1 at w = -6 to near 0 at w = 2.
+#|   It passes through height 0.5 at w = -0.37, marked with a dot.
+library(ggplot2)
+extreme_tail <- function(w) exp(-exp(w))
+log_two <- log(2)
+extreme_median <- log(log_two)
+
+ggplot() +
+  geom_function(fun = extreme_tail) +
+  annotate("point", x = extreme_median, y = 0.5, size = 3) +
+  xlim(-6, 2) +
+  ylim(0, 1) +
+  labs(x = "Value w", y = "Probability that W exceeds w") +
+  theme_bw()
+```
+
+[Probability](@pds:def-probability) that a [standard extreme value](#def-std-extreme-value) variable $W$ exceeds $w$.
+The dot marks the [median](@pds:def-quantile-function).
+
+::::
+
+:::

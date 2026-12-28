@@ -1,0 +1,12 @@
+:::{#cor-weibull-accel-factor}
+#### A Weibull proportional hazards model is an AFT model
+
+In the setting of @thm-weibull-ph-aft,
+the model is also an [AFT model](#def-aft).
+Its [acceleration factor](#def-acceleration-factor) is the [risk score](#def-risk-score) raised to the [power](@mds:def-power) $1/p$:
+
+$$
+\accelfactorf{\vx} = \hazfactorf{\vx}^{1/p}
+$$ {#eq-weibull-accel-factor}
+
+:::

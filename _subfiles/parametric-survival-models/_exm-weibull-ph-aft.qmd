@@ -1,40 +1,94 @@
 :::{#exm-weibull-ph-aft}
-#### A hazard ratio of 4 with Weibull shape 2
+#### Survival at 10 weeks, computed in two ways
 
-Take $\lambda = 0.05$, $p = 2$, and $\theta_i = 4$,
-with time in weeks.
-By @thm-weibull-ph-aft, the acceleration factor is
+Suppose that time is in weeks,
+and the [baseline survival function](#def-baseline-surv) is [Weibull](@pds:def-weibull) with $\lambda = 0.05$ and $p = 2$.
+[Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [risk score](#def-risk-score) $\hazfactorf{\vx} = 4$.
+The [proportional hazards](#def-ph-model) form gives the [survival](#def-surv-fn) at 10 weeks as a [power](@mds:def-power) of the [baseline](#def-base-hazard) survival:
 
 $$
 \ba
-\theta_i^{1/p}
-&= 4^{1/2}
-&& \text{(substitute } \theta_i = 4,\ p = 2 \text{)} \\
-&= 2
+\survf{10 \given \vx}
+&= \sb{\surv_0(10)}^{4}
+&& \text{(PH survival function)}
+\\
+&= \sb{\expf{-(0.05 \cd 10)^2}}^{4}
+&& \text{(Weibull baseline)}
+\\
+&= \sb{\expf{-0.25}}^{4}
+&& \text{(square)}
+\\
+&= \expf{-1}
+&& \text{(power of an exponential)}
+\ea
+$$ {#eq-exm-weibull-ph-form}
+
+@thm-weibull-ph-aft gives it as the baseline survival at a later time:
+
+$$
+\ba
+\survf{10 \given \vx}
+&= \surv_0\paren{10 \cd 4^{1/2}}
+&& \text{(rescaled time)}
+\\
+&= \surv_0(20)
 && \text{(square root)}
-\ea
-$$
-
-To check, compute subject $i$'s survival at 10 weeks both ways:
-
-$$
-\ba
-\sb{\surv_0(10)}^{\theta_i}
-&= \sb{\expf{-(0.05 \cdot 10)^2}}^{4}
-&& \text{(proportional hazards form)} \\
-&= \expf{-4 \cdot 0.25}
-&& \text{(} (0.5)^2 = 0.25 \text{; exponent laws)} \\
+\\
+&= \expf{-(0.05 \cd 20)^2}
+&& \text{(Weibull baseline)}
+\\
 &= \expf{-1}
-&& \text{(multiply)} \\
-\surv_0(10 \cdot 2)
-&= \expf{-(0.05 \cdot 20)^2}
-&& \text{(AFT form with acceleration factor 2)} \\
-&= \expf{-1}
-&& \text{(} (1)^2 = 1 \text{)}
+&& \text{(multiply, then square)}
 \ea
-$$
+$$ {#eq-exm-weibull-aft-form}
 
-Both forms give $\expf{-1} \approx 0.368$:
-a four-fold hazard means that subject $i$ ages twice as fast as baseline.
+Both forms give $\expf{-1} \approx 0.368$.
+@fig-weibull-ph-aft marks this height on both curves.
+
+:::: {#fig-weibull-ph-aft}
+
+```{r}
+#| label: weibull-ph-aft-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Two decreasing survival curves against weeks from 0 to 50.
+#|   A horizontal dotted line at 0.368 meets the curve
+#|   for risk score 4 at 10 weeks
+#|   and the baseline curve at 20 weeks, both marked with dots.
+library(ggplot2)
+weibull_base_surv <- function(t) exp(-(0.05 * t)^2)
+weibull_x_surv <- function(t) weibull_base_surv(t)^4
+same_height <- exp(-1)
+same_height_points <-
+  tibble::tribble(
+    ~score, ~week,
+    "1 (baseline)", 20,
+    "4", 10
+  )
+
+ggplot() +
+  geom_function(fun = weibull_base_surv, aes(col = "1 (baseline)")) +
+  geom_function(fun = weibull_x_surv, aes(col = "4")) +
+  geom_hline(yintercept = same_height, linetype = "dotted") +
+  geom_point(
+    data = same_height_points,
+    aes(x = week, y = same_height, col = score),
+    size = 3
+  ) +
+  xlim(0, 50) +
+  ylim(0, 1) +
+  labs(
+    x = "Time (weeks)",
+    y = "Probability of survival",
+    col = "Risk score"
+  ) +
+  theme_bw()
+```
+
+[Weibull](@pds:def-weibull) [survival functions](#def-surv-fn) with [risk scores](#def-risk-score) 1 and 4.
+The dots mark where each curve reaches $\expf{-1}$.
+The [baseline](#def-base-hazard) curve takes twice as long to reach it.
+
+::::
 
 :::

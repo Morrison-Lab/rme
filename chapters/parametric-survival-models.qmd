@@ -330,31 +330,33 @@ The second kind has a [Weibull](@pds:def-weibull) baseline.
 
 {{< include _subfiles/parametric-survival-models/_thm-weibull-ph-aft.qmd >}}
 
-::: proof
-
-$$
-\ba
-\surv_i(t)
-&\eqdef \expf{-\int_0^t \haz_0(u) \cdot \theta_i \, du}
-&& \text{(survival function in terms of the hazard)} \\
-&= \expf{-\theta_i \cdot \cuhaz_0(t)}
-&& \text{(factor the constant $\theta_i$ out of the integral)} \\
-&= \expf{-\theta_i (\lambda t)^p}
-&& \text{(Weibull cumulative hazard $\cuhaz_0(t) = (\lambda t)^p$)} \\
-&= \expf{-\paren{\theta_i^{1/p}}^p (\lambda t)^p}
-&& \text{(write $\theta_i = \paren{\theta_i^{1/p}}^p$)} \\
-&= \expf{-\paren{\lambda \cdot t \cdot \theta_i^{1/p}}^p}
-&& \text{(combine the $p$-th powers)} \\
-&= \surv_0\paren{ t \cdot \theta_i^{1/p} }
-&& \text{(Weibull baseline survival function at $t \cdot \theta_i^{1/p}$)}
-\ea
-$$
-
-:::
+{{< include _subfiles/parametric-survival-models/_prf-weibull-ph-aft.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/parametric-survival-models/_exm-weibull-ph-aft.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_cor-weibull-accel-factor.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-weibull-accel-factor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-weibull-accel-factor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_def-std-extreme-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-std-extreme-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_rem-std-extreme-value.qmd >}}
 
 {{< slidebreak >}}
 
@@ -368,7 +370,7 @@ $$
 
 {{< slidebreak >}}
 
-Let $\vb_{\text{PH}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in $\eta_i$.
+Let $\vb_{\text{PH}}$ [denote](@mcs:def-denotes) the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in $\lincomp(\vx)$.
 By @eq-weibull-log-linear,
 the coefficients in the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) time are:
 
@@ -383,11 +385,14 @@ which does not assume a Weibull [baseline hazard](proportional-hazards-models.qm
 so its estimates do not satisfy @eq-weibull-aft-ph-coef exactly.
 @exm-aft-ph-hr compares the estimates in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-The exponential and Weibull distributions are the only continuous distributions that are simultaneously proportional hazards models and accelerated failure time models.
+The [Weibull distribution](@pds:def-weibull) is the only [continuous distribution](@pds:def-crv)
+that is both a [proportional hazards model](#def-ph-model) and an [accelerated failure time model](#def-aft)
+[@klein2003survival, p. 49].
+The [exponential distribution](@pds:def-exponential) is the Weibull distribution with $p = 1$.
 Other parametric families commonly used for survival data
 (log-logistic, log-normal, and generalized gamma)
-are AFT families rather than PH families;
-the log-logistic distribution is additionally a proportional-odds model.
+are [AFT](#def-aft) families rather than PH families.
+The [log-logistic distribution](#def-loglogistic) is additionally a proportional-odds model.
 
 ## Dataset: Leukemia treatments
 

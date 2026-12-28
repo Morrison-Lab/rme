@@ -1,0 +1,59 @@
+:::{#exm-weibull-accel-factor}
+#### A risk score of 4 is an acceleration factor of 2 when the shape is 2
+
+In @exm-weibull-ph-aft, [covariate pattern](@sds:def-covariate-pattern) $\vx$ has [risk score](#def-risk-score) 4,
+and the [Weibull](@pds:def-weibull) shape is $p = 2$.
+@cor-weibull-accel-factor gives the [acceleration factor](#def-acceleration-factor):
+
+$$
+\ba
+\accelfactorf{\vx}
+&= \hazfactorf{\vx}^{1/p}
+&& \text{(Weibull acceleration factor)}
+\\
+&= 4^{1/2}
+&& \text{(substitute)}
+\\
+&= 2
+&& \text{(square root)}
+\ea
+$$ {#eq-exm-weibull-accel-factor}
+
+A subject whose [hazard](#def-hazard) is four times the [baseline hazard](#def-base-hazard) reaches each level of [survival](#def-surv-fn) in half the time.
+@fig-weibull-accel-factor shows the acceleration factor at other risk scores.
+
+:::: {#fig-weibull-accel-factor}
+
+```{r}
+#| label: weibull-accel-factor-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Acceleration factor against risk score from 0 to 6.
+#|   For shape 1 it is a straight line of slope 1.
+#|   For shape 2 it is a square root curve,
+#|   with a dot at risk score 4 and acceleration factor 2.
+#|   The two cross at risk score 1.
+library(ggplot2)
+accel_shape_1 <- function(score) score
+accel_shape_2 <- function(score) sqrt(score)
+
+ggplot() +
+  geom_function(fun = accel_shape_1, aes(col = "1 (exponential)")) +
+  geom_function(fun = accel_shape_2, aes(col = "2")) +
+  annotate("point", x = 4, y = 2, size = 3) +
+  xlim(0, 6) +
+  labs(
+    x = "Risk score",
+    y = "Acceleration factor",
+    col = "Weibull shape p"
+  ) +
+  theme_bw()
+```
+
+[Acceleration factor](#def-acceleration-factor) of a [Weibull](@pds:def-weibull) model against its [risk score](#def-risk-score).
+With shape 1, the two are equal.
+The dot marks a risk score of 4 with shape 2.
+
+::::
+
+:::

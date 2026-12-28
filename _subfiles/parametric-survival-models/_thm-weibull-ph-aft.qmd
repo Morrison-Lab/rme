@@ -1,17 +1,15 @@
 :::{#thm-weibull-ph-aft}
-#### A Weibull proportional hazards model is an AFT model
+#### A Weibull proportional hazards model rescales the time in the baseline survival function
 
-Let $\surv_0(t) = \expf{-(\lambda t)^p}$ be a Weibull baseline survival function
-with scale $\lambda > 0$ and shape $p > 0$.
-If subject $i$ has hazard $\haz_0(t) \cdot \theta_i$
-for a constant $\theta_i > 0$,
-then subject $i$'s survival function is
+Suppose that an [event](@pds:def-event) time $T$ follows a [proportional hazards model](#def-ph-model)
+with [risk score](#def-risk-score) $\hazfactorf{\vx}$.
+Suppose also that its [baseline survival function](#def-baseline-surv) is [Weibull](@pds:def-weibull) with shape $p > 0$,
+$\surv_0(t) = \expf{-(\lambda t)^p}$.
+Then the [survival function](#def-surv-fn) for [covariate pattern](@sds:def-covariate-pattern) $\vx$
+is the baseline survival function at a multiple of the time:
 
 $$
-\surv_i(t) = \surv_0\paren{ t \cdot \theta_i^{1/p} },
-$$
-
-so the model is also an accelerated failure time model,
-with acceleration factor $\theta_i^{1/p}$.
+\survf{t \given \vx} = \surv_0\paren{t \cd \hazfactorf{\vx}^{1/p}}
+$$ {#eq-weibull-ph-aft}
 
 :::

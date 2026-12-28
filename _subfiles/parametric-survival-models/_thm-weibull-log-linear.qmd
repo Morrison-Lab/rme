@@ -1,16 +1,16 @@
 :::{#thm-weibull-log-linear}
-#### The Weibull model is a log-linear model for event times
+#### The log of a Weibull event time is a linear predictor plus a scaled extreme value variable
 
-Suppose subject $i$ has the Weibull proportional hazards survival function
-$\surv_i(t) = \expf{-\theta_i (\lambda t)^p}$ of @thm-weibull-ph-aft,
-with $\theta_i \eqdef \expf{\eta_i}$ for a linear predictor $\eta_i$.
-Define $\alpha \eqdef -\logf{\lambda}$ and $\sigma \eqdef 1/p$,
-and let $W$ have the standard (minimum) Gumbel distribution,
-$\P(W > w) = \expf{-\ef{w}}$.
-Then the log event time $Y_i \eqdef \logf{T_i}$ has the same distribution as
+Suppose that an [event](@pds:def-event) time $T$ follows the [Weibull](@pds:def-weibull) [proportional hazards model](#def-ph-model) of @thm-weibull-ph-aft,
+with [risk score](#def-risk-score) $\hazfactorf{\vx} = \expf{\lincomp(\vx)}$ for a [linear predictor](#def-linear-predictor) $\lincomp(\vx)$.
+Let $\alpha \eqdef -\logf{\lambda}$ and $\sigma \eqdef 1/p$.
+Let $W$ have the [standard extreme value distribution](#def-std-extreme-value).
+Then for [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+the [log](@mds:def-natural-log) of the event time has the same [distribution](@pds:def-distribution) as
+[@klein2003survival, p. 398]:
 
 $$
-\alpha - \sigma \eta_i + \sigma W.
+\alpha - \sigma \lincomp(\vx) + \sigma W
 $$ {#eq-weibull-log-linear}
 
 :::
