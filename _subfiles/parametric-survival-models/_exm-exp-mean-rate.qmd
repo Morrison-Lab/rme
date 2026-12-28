@@ -32,8 +32,9 @@ so its width is the mean.
 library(ggplot2)
 event_rate <- 0.1
 mean_weeks <- 1 / event_rate
+weeks <- seq(0, 50, by = 0.1)
 exp_curve <-
-  tibble::tibble(week = seq(0, 50, by = 0.1)) |>
+  tibble::tibble(week = weeks) |>
   dplyr::mutate(survival = exp(-event_rate * week))
 
 ggplot(exp_curve) +
