@@ -3,7 +3,8 @@
 
 Of the 21 patients who received 6-MP,
 3 relapsed in week 6.
-In week 7, 17 patients were still [at risk](#def-number-at-risk), and 1 relapsed.
+In week 7, 17 patients were still [at risk](#def-number-at-risk),
+and 1 relapsed.
 The [Nelson-Aalen estimate](#def-na-cuhaz-est) at week 7 adds the two [hazard](#def-discrete-haz-risk) [estimates](@sds:def-estimate):
 
 $$
