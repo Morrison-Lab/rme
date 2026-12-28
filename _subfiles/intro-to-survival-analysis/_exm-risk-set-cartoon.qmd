@@ -1,0 +1,21 @@
+:::{#exm-risk-set-cartoon}
+#### Risk set in a study of eight people
+
+In @fig-risk-set-dropout-cartoon, [follow-up](@mds:def-follow-up) ends at these times:
+
+| Person, $\iobs$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|
+| End of follow-up, $\tilde{T}_\iobs$ | 2 | 3 | 4 | 5 | 6 | 6 | 7 | 8 |
+
+: End of [follow-up](@mds:def-follow-up) for the eight people in @fig-risk-set-dropout-cartoon {#tbl-risk-set-cartoon}
+
+By time 4, persons 1 and 2 have left the study.
+Person 3 has the [event](@pds:def-event) at time 4,
+so person 3 was still in the study just before then.
+The [risk set](#def-risk-set) at time 4 is:
+
+$$
+\risksetf{4} = \set{3, 4, 5, 6, 7, 8}
+$$ {#eq-risk-set-cartoon}
+
+:::
