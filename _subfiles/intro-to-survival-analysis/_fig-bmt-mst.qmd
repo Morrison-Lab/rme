@@ -1,0 +1,7 @@
+:::{#fig-bmt-mst}
+
+![](<../images/bone marrow multi-stage model.png>){fig-alt="Diagram with arrows from transplant to platelet recovery, acute GVHD, relapse, and death, where platelet recovery and acute GVHD can follow each other in either order and each can lead to relapse or death"} <!-- check-bitmap-figures: allow: a figure from the textbook -->
+
+Recovery process from a bone marrow transplant (Figure 1.1 of @klein2003survival).
+
+:::

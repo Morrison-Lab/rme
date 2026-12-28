@@ -1,10 +1,3 @@
-Name | Symbols | Definition
-:-------------- | ------ | ----------
-[Probability density function (PDF)](@pds:def-pdf) | $\f(t), \p(t)$ | $\p(T=t)$
-[Cumulative distribution function (CDF)](@pds:def-cdf) |$\cdf(t), \P(t)$ | $\P(T\leq t)$
-[Survival function](#def-surv-fn) | $\surv(t), \bar{\cdf}(t)$ | $\P(T > t)$
-[Hazard function](#def-hazard) | $\haz(t), \lambda(t)$ | $\condp{T=t}{T\ge t}$
-[Cumulative hazard function](#def-cuhaz) | $\cuhaz(t), \Lambda(t)$ | $\int_{u=-\infty}^t \haz(u)du$
-[Log-hazard function](#def-loghaz) | $\loghaz(t)$ | $\logf{\haz(t)}$
+@tbl-surv-dist-fns lists the [functions](@mcs:def-function) and their symbols.
 
-: Probability distribution functions {#tbl-prob-dist-fns}
+{{< include _subfiles/probability/_tbl-surv-dist-fns.qmd >}}

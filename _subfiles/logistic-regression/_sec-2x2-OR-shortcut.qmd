@@ -1,17 +1,7 @@
 
-::: notes
 The general form of a two-by-two table is shown in @tbl-2x2-generic.
 
-
-|               | Event | Non-Event | Total
-|-------------- | ------ | ---------- | -----
-|Exposed        | a      | b | a+b
-|Non-exposed    | c      | d | c+d
-|Total         | a+c   | b+d | a+b+c+d
-
-: A generic 2x2 table {#tbl-2x2-generic}
-
-:::
+{{< include _subfiles/logistic-regression/_tbl-2x2-generic.qmd >}}
 
 ::: notes
 From this table, we have:
@@ -31,6 +21,4 @@ From this table, we have:
 
 {{< slidebreak >}}
 
-:::{#exr-odds-generic}
-Given @tbl-2x2-generic, show that $\eodds(Event|\neg Exposed) = \frac{c}{d}$.
-:::
+{{< include _subfiles/logistic-regression/_exr-odds-generic.qmd >}}

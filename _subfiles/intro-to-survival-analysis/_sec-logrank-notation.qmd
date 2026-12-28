@@ -5,18 +5,13 @@ Pool the failure times across all groups and let
 - $t_1 < t_2 < \cdots < t_k$ be the **distinct ordered failure times**
 in the pooled data ($i = 1, \ldots, k$ indexes these times).
 
-For each ordered failure time $t_i$ and each group $g$, define:
+@tbl-logrank-notation defines four [counts](@sds:def-count) for each ordered failure time $t_i$ and each group $g$.
 
-| Symbol | Meaning |
-|---|---|
-| $d_{gi}$ | number of failures in group $g$ at time $t_i$ |
-| $r_{gi}$ | [number at risk](#def-number-at-risk) in group $g$ just before time $t_i$ |
-| $d_i = \sum_{g=1}^{G} d_{gi}$ | total failures at $t_i$ (pooled across groups) |
-| $r_i = \sum_{g=1}^{G} r_{gi}$ | total at risk at $t_i$ (pooled across groups) |
+{{< include _subfiles/intro-to-survival-analysis/_tbl-logrank-notation.qmd >}}
 
-This notation matches the $(d_i, r_i)$ notation used for the [Kaplan-Meier estimator](#def-KM-estimator)
-elsewhere in this chapter;
-here we additionally split each count by group.
+The notation of @tbl-logrank-notation matches the $(d_i, r_i)$ notation used for the [Kaplan-Meier estimator](#def-KM-estimator)
+elsewhere in this chapter.
+Here we additionally split each count by group.
 
 Kleinbaum [-@kleinbaum2012survival, pp. 67--69] uses $m_{if}$ and
 $n_{if}$ in place of $d_{gi}$ and $r_{gi}$; we changed letters here

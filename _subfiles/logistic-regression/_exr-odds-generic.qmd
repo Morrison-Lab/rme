@@ -1,0 +1,3 @@
+:::{#exr-odds-generic}
+Given @tbl-2x2-generic, show that $\eodds(Event|\neg Exposed) = \frac{c}{d}$.
+:::
