@@ -23,7 +23,8 @@ $$
 \red{\condp{z}{\trtvar}} = \red{\pf{z}}
 $$ {#eq-covariate-distribution-independent}
 
-Start from @thm-observed-marginal-risk, use @eq-covariate-distribution-independent in the second step,
+Start from @thm-observed-marginal-risk,
+use @eq-covariate-distribution-independent in the second step,
 and finish with @thm-causal-marginal-risk:
 
 $$
