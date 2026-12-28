@@ -1,0 +1,30 @@
+:::{#sol-logistic-slope}
+
+The [probability](@pds:def-probability) $\prob$ depends on $\predvar$ alone,
+so its [derivative](@mds:def-derivative) is ordinary.
+Use the [chain rule](@mds:thm-chain-rule), @thm-d_prob-d_logodds, and @cor-d_pi-d_eta-var:
+
+$$
+\ba
+\dif{\prob}{\predvar}
+&=\red{\dif{\prob}{\logodds}} \cd \teal{\dif{\logodds}{\predvar}}
+\\ &\quad \text{(chain rule)}
+\\ &= \red{\prob (1-\prob)} \cd \teal{\dif{\logodds}{\predvar}}
+\\ &\quad \text{(derivative of probability w.r.t. log-odds)}
+\\ &= \red{\prob (1-\prob)} \cd \teal{\regcoef}
+\\ &\quad \text{(differentiate } \logodds = \alpha + \regcoef\predvar \text{)}
+\\ &= \red{\condVar{\Outvar}{\Predvar=\predvar}} \cd \teal{\regcoef}
+\\ &\quad \text{(conditional variance of a Bernoulli outcome)}
+\ea
+$$ {#eq-sol-logistic-slope}
+
+::: notes
+When $\regcoef \neq 0$,
+the [slope](@mds:def-slope) is steepest at $\prob = 0.5$,
+where $\logodds = 0$.
+In this model, that happens at $\predvar = -\alpha/\regcoef$.
+The slope goes to 0 as $\predvar$ goes to $-\infty$ or $+\infty$
+(compare with [the graph of the expit function](#fig-expit-plot)).
+:::
+
+:::

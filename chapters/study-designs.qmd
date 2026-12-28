@@ -28,15 +28,15 @@ Before those two, we look at studies that follow people forward in time.
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Measures of Association for Binary Outcomes](binary-outcome-associations.qmd) chapter:
 
-- [risks](binary-outcome-associations.qmd#def-risk-epi)
-  and [risk ratios](binary-outcome-associations.qmd#def-RR)
-- [odds](binary-outcome-associations.qmd#def-odds)
-  and [odds ratios](binary-outcome-associations.qmd#def-OR)
+- [risks](#def-risk-epi)
+  and [risk ratios](#def-RR)
+- [odds](#def-odds)
+  and [odds ratios](#def-OR)
 :::
 
 # Studies that follow people over time {#sec-follow-up-studies}
 
-Some studies follow people forward from an exposure to an [outcome](Intro-to-GLMs.qmd#def-outcome).
+Some studies follow people forward from an exposure to an [outcome](#def-outcome).
 In a [randomized trial](causal-inference.qmd#sec-causal-rct), <!-- check-forward-crossrefs: allow: plain words here; the link leads to a fuller account -->
 the investigators assign the exposure by [random choice](@pds:def-random-choice).
 In a prospective cohort study,

@@ -1,6 +1,12 @@
 :::{#def-null-model}
 #### Null model
 
-The **null model** is the model with a single mean parameter shared by all observations
-($\E{Y \mid \vX = \vx} = \b_0$, an intercept only).
+<!-- wiktionary-link: wrong-sense: null model -->
+<!-- wiktionary-link: no-entry: null model -->
+The **null model** is the [regression model](#def-regression-model)
+in which every [observation](@sds:def-observation) has the same [mean](@pds:def-expectation) $\b_0$,
+the model's [intercept term](@sds:def-slr-intercept) [@dobson4e, p. 126]:
+
+<!-- def-lhs-ok: what the null model says about the mean -->
+$$\condE{\Outvar}{\vPredvar = \vpredvar} = \b_0$$ {#eq-null-model}
 :::

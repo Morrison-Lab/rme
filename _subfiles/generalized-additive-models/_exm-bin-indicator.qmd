@@ -1,0 +1,42 @@
+::::{#exm-bin-indicator}
+#### Bin indicators for BMI
+
+The [cutpoints](#def-cutpoint) 25 and 30 of @exm-cutpoint produce three [bins](@sds:def-bin) of BMI,
+so there are three [bin indicators](#def-bin-indicator).
+@fig-bin-indicator [graphs](@mcs:def-graph) each one as a [function](@mcs:def-function) of BMI.
+At a BMI of 27,
+the second [indicator](@sds:def-indicator-variable) is 1 and the other two are 0.
+The vertical axis has breaks only at 0 and 1,
+because an indicator takes no other value.
+
+:::{#fig-bin-indicator}
+
+```{r}
+#| label: bin-indicator-plot
+#| code-fold: true
+#| fig-alt: |
+#|   Three stacked panels graph the three bin indicators against BMI from 15
+#|   to 40. The first is 1 up to a BMI of 25 and 0 after it. The second is 1
+#|   between 25 and 30 and 0 elsewhere. The third is 0 up to 30 and 1 after
+#|   it. At every BMI, one of the three is 1.
+bmi_bins <- tibble::tribble(
+  ~bin, ~lower, ~upper,
+  1, 15, 25,
+  2, 25, 30,
+  3, 30, 40
+)
+bmi_indicators <- data.frame(indicator = 1:3)
+bmi_segments <- dplyr::cross_join(bmi_bins, bmi_indicators)
+bmi_segments$value <- as.integer(bmi_segments$bin == bmi_segments$indicator)
+bmi_segments$panel <- paste("Bin", bmi_segments$indicator)
+ggplot(bmi_segments) +
+  aes(x = lower, xend = upper, y = value, yend = value) +
+  geom_segment(linewidth = 1.2) +
+  facet_wrap(vars(panel), ncol = 1) +
+  scale_y_continuous(breaks = 0:1) +
+  labs(x = "BMI (kg/m²)", y = "Bin indicator")
+```
+
+The three [bin indicators](#def-bin-indicator) for the BMI [cutpoints](#def-cutpoint) 25 and 30
+:::
+::::

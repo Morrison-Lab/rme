@@ -1,5 +1,5 @@
 
-Since $\haz(t) = \deriv{t}\cb{-\log{\surv(t)}}$ (see @thm-h-logS), we also have:
+Since $\haz(t) = \dif{}{t}\cb{-\log{\surv(t)}}$ (see @thm-h-logS), we also have:
 
 {{< slidebreak >}}
 

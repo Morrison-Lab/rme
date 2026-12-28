@@ -1,11 +1,11 @@
 To evaluate whether [overdispersion](#def-overdispersion) distorts inference
 in the needle-sharing dataset,
 we fit a [negative binomial regression model](#def-nb-reg)
-with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate)
-as the baseline [Poisson regression model](count-regression.qmd#def-poisson-reg),
-and compare its coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate)
-and [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE)
-against that [Poisson model](count-regression.qmd#def-poisson-reg).
+with the same [covariates](@sds:def-covariate)
+as the baseline [Poisson regression model](#def-poisson-reg),
+and compare its coefficient [estimates](@sds:def-estimate)
+and [standard errors](@sds:def-SE)
+against that [Poisson model](#def-poisson-reg).
 
 ```{r}
 #| label: fit-nb-model
@@ -21,18 +21,18 @@ glm1_nb <- glmmTMB::glmmTMB(
 
 ::: notes
 We fit this model with `glmmTMB::glmmTMB()` [@brooks2017glmmTMB],
-which maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)
-over the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination)
-of the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor)
+which maximizes the [likelihood](@sds:def-lik)
+over the [coefficients](@lads:def-linear-combination)
+of the [linear predictor](#def-linear-predictor)
 and $\rho$ jointly.
 `MASS::glm.nb()` [@venables2002modern] instead alternates between
-[iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients
+[iteratively reweighted least squares](@sds:def-irls) for the coefficients
 and a separate fit of $\rho$.
-On these data the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of alternating fits does not
-[converge](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-convergent-sequence).
+On these data the [sequence](@mcs:def-sequence) of alternating fits does not
+[converge](@mds:def-convergent-sequence).
 `glm.nb()` warns "alternation limit reached", <!-- check-term-links: allow: "limit" here is part of a quoted R warning, not a mathematical limit -->
 and on some platforms it stops with an R error instead. <!-- check-term-links: allow: an R error message, not a statistical error -->
-The `nbinom2` family in `glmmTMB` has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu + \mu^2 / \rho$,
+The `nbinom2` family in `glmmTMB` has [variance](@pds:def-variance) $\mu + \mu^2 / \rho$,
 matching @eq-nb-reg-var,
 and `sigma(glm1_nb)` returns $\est{\rho}$.
 :::
@@ -51,12 +51,12 @@ glm1_nb |>
 Evaluating the estimated parameters across models reveals
 how accounting for overdispersion affects inference.
 The coefficient for homelessness, the exposure of interest,
-changes little between the [Poisson](count-regression.qmd#def-poisson-reg) and [negative binomial models](#def-nb-reg),
-while several adjustment [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) shift substantially,
+changes little between the [Poisson](#def-poisson-reg) and [negative binomial models](#def-nb-reg),
+while several adjustment [coefficients](@lads:def-linear-combination) shift substantially,
 and some change sign.
-The [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) standard errors are several times
+The [negative binomial](@pds:def-nb) standard errors are several times
 the Poisson standard errors,
-reflecting the excess variability of the [outcome](Intro-to-GLMs.qmd#def-outcome).
+reflecting the excess variability of the [outcome](#def-outcome).
 
 ```{r}
 #| tbl-cap: "Poisson vs. Negative Binomial regression estimates"

@@ -6,7 +6,7 @@
 
 In @exm-logistic-or-beetles,
 $\vxs$ is the lowest dose level and $\vx$ is the next one.
-The code computes the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](binary-outcome-associations.qmd#def-odds) of death at both dose levels
+The code computes the [estimated](@sds:def-estimate) [odds](#def-odds) of death at both dose levels
 from the `beetles` model (@tbl-beetles-model-grouped).
 It then multiplies the odds at $\vxs$ by $\expf{\diffvx \cdot \evb}$.
 

@@ -1,4 +1,4 @@
-- @dobson4e is a classic textbook on [GLMs](Intro-to-GLMs.qmd#def-glm). 
+- @dobson4e is a classic textbook on [GLMs](#def-glm). 
 It was used in UCLA Biostatistics's MS-level GLMs course (Biostat 200C) 
 when I took it, and it helped me a lot. 
 It is fairly mathematically rigorous and concise, bordering on terse.
@@ -119,7 +119,7 @@ summary of GLMs.
 
 - @r4epi is another open-source, online textbook like this one.
 That textbook is primarily about statistical programming,
-but it includes chapters on [linear regression](@sds:def-linear-regression), [logistic regression](logistic-regression.qmd#def-logistic-regression), and Poisson regression.
+but it includes chapters on [linear regression](@sds:def-linear-regression), [logistic regression](#def-logistic-regression), and Poisson regression.
 
 - @gelman2006data covers GLMs as well as hierarchical extensions of GLMs. 
 No survival models?

@@ -1,7 +1,9 @@
 :::{#def-confounding-obs}
 #### Confounding
 
-**Confounding** occurs when there is a common cause
-of both the treatment $A$ and the outcome $Y$.
-This common cause is called a **[confounder](#def-confounder)**.
+<!-- def-prose-ok: a feature of a causal diagram -->
+**Confounding** happens
+when the [treatment](@pds:def-exposure) $\Trtvar$ and the [outcome](#def-outcome) $\Outvar$ have a common cause
+[@hernan2020causal, Section 7.1; @wiktionary_confounding].
+This common cause is called a [confounder](#def-confounder).
 :::

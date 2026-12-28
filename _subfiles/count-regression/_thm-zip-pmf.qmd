@@ -20,6 +20,8 @@ $$ {#eq-zip-pmf}
 
 ::: proof
 
-This proof is the solution to @exr-zinf-pmf, worked in @sol-zinf-pmf.
+The first line is the solution to @exr-zinf-pmf, worked in @sol-zinf-pmf.
+The second line is the solution to @exr-zinf-pmf-positive, worked in @sol-zinf-pmf-positive.
+The special case $\outvar = 1$ is the solution to @exr-zinf-pmf-one, worked in @sol-zinf-pmf-one.
 
 :::

@@ -3,11 +3,11 @@
 
 A clinical trial in primary biliary cholangitis, a liver disease,
 measured each patient's urinary copper in micrograms per day.
-The `survival` package has these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in `pbc`.
+The `survival` package has these [data](@sds:def-data-set) in `pbc`.
 We fit a [gamma regression model](#def-gamma-regression)
-with a [log link](Intro-to-GLMs.qmd#def-link-function).
-The [outcome](Intro-to-GLMs.qmd#def-outcome) is urinary copper,
-and the [covariate](Intro-to-GLMs.qmd#def-predictors) is the stage of the disease, from 1 to 4:
+with a [log link](#def-link-function).
+The [outcome](#def-outcome) is urinary copper,
+and the [covariate](#def-predictors) is the stage of the disease, from 1 to 4:
 
 ```{r}
 #| label: gamma-copper-fit
@@ -23,10 +23,10 @@ copper_gamma <- glm(
 stopifnot(copper_gamma$converged)
 ```
 
-The model describes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the mean,
-and stage 1 is the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
-So if $\eb_j$ is the [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) of the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for stage $j$,
-then $\expf{\eb_j}$ is an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
+The model describes the [logarithm](@mds:def-natural-log) of the mean,
+and stage 1 is the [reference level](@sds:def-reference-level).
+So if $\eb_j$ is the [coefficient](#def-linear-predictor) of the [indicator](@sds:def-indicator-variable) for stage $j$,
+then $\expf{\eb_j}$ is an [estimated](@sds:def-estimate) [ratio](@mds:def-ratio) of [means](@pds:def-expectation),
 stage $j$ divided by stage 1
 [@vittinghoff2e, Section 8.2.3, p. 316].
 
@@ -38,7 +38,7 @@ copper_ratio_4 <- sprintf("%.2f", copper_ratios["stage4", ])
 
 In @fig-gamma-copper-fit, the estimated mean increases with stage.
 The estimated mean in stage 4 is `r copper_ratio_4[1]` times the mean in stage 1
-(95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval): `r copper_ratio_4[2]`, `r copper_ratio_4[3]`).
+(95% [confidence interval](@sds:def-confidence-interval): `r copper_ratio_4[2]`, `r copper_ratio_4[3]`).
 
 :::: {#fig-gamma-copper-fit}
 
@@ -64,7 +64,7 @@ ggplot2::ggplot(copper_data) +
 ```
 
 Urinary copper is positive and skewed to the right in every disease stage.
-Orange dots are the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the [gamma regression model](#def-gamma-regression).
+Orange dots are the [means](@pds:def-expectation) [fitted](@sds:def-fitted-model) by the [gamma regression model](#def-gamma-regression).
 
 ::::
 

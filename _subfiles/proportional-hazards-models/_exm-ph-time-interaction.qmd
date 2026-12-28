@@ -7,12 +7,12 @@
 zph_before <- survival::cox.zph(anderson_cox1)$table
 ```
 
-For the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+For the leukemia [data](@sds:def-data-set),
 `cox.zph(anderson_cox1)` flagged sex ($p = `r sprintf("%.2f", zph_before["sex", "p"])`$).
-The remedy tried here is an [interaction](#def-ph-time-interaction) between male sex and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of time.
+The remedy tried here is an [interaction](#def-ph-time-interaction) between male sex and the [logarithm](@mds:def-natural-log) of time.
 In @eq-ph-time-interaction, this choice is $g(t) = \logf{t}$.
 
-The logarithm of time changes during [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up),
+The logarithm of time changes during [follow-up](@mds:def-follow-up),
 so we first split each patient's follow-up at every relapse time.
 In the split data,
 `survt` is the end of a follow-up period,
@@ -47,15 +47,15 @@ time_lrt_p <- pchisq(time_lrt, df = 1, lower.tail = FALSE)
 ```
 
 By @thm-ph-time-interaction-hr,
-the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for male versus female patients at week $t$ is <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
+the [estimated](@sds:def-estimate) [hazard ratio](#def-hazard-ratio) for male versus female patients at week $t$ is <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one -->
 
 $$
 \ehazratio(t) = \expf{`r sprintf("%.2f", sex_coef[1])` - `r sprintf("%.2f", -sex_coef[2])` \cdot \logf{t}}
 $$ {#eq-anderson-sex-hr}
 
-The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is about `r sprintf("%.0f", exp(sex_coef[1] + sex_coef[2] * log(2)))` at week 2 and `r sprintf("%.2f", exp(sex_coef[1] + sex_coef[2] * log(16)))` at week 16.
+The [hazard ratio](#def-hazard-ratio) is about `r sprintf("%.0f", exp(sex_coef[1] + sex_coef[2] * log(2)))` at week 2 and `r sprintf("%.2f", exp(sex_coef[1] + sex_coef[2] * log(16)))` at week 16.
 It crosses 1 between weeks 8 and 9 (@fig-anderson-sex-hr).
-The [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is wide,
+The [confidence band](@sds:def-confidence-interval) is wide,
 because only `r sum(anderson$status == "relapse")` patients relapsed.
 
 ```{r}
@@ -100,16 +100,16 @@ ggplot2::ggplot(sex_hr) +
   ggplot2::theme_bw()
 ```
 
-[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for male versus female leukemia patients by week since remission.
-The band shows pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
-The model adjusts for treatment and for `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement.
+[Estimated](@sds:def-estimate) relapse [hazard ratio](#def-hazard-ratio) for male versus female leukemia patients by week since remission.
+The band shows pointwise 95% [confidence intervals](@sds:def-confidence-interval).
+The model adjusts for treatment and for `logwbc`, the [logarithm](@mds:def-natural-log) of the white blood cell measurement.
 
 :::
 
 @tbl-anderson-zph repeats the `cox.zph()` check for both models.
-After the change, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for sex is `r sprintf("%.2f", zph_after["sex", "p"])`.
+After the change, the [p-value](@sds:def-p-value) for sex is `r sprintf("%.2f", zph_after["sex", "p"])`.
 The new model also fits better:
-the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) for the added term is `r sprintf("%.1f", time_lrt)` ($p = `r sprintf("%.2f", time_lrt_p)`$).
+the [likelihood ratio statistic](@sds:def-lrt-stat) for the added term is `r sprintf("%.1f", time_lrt)` ($p = `r sprintf("%.2f", time_lrt_p)`$).
 
 :::{#tbl-anderson-zph}
 
@@ -125,9 +125,9 @@ data.frame(
   knitr::kable(digits = 2, row.names = FALSE)
 ```
 
-[P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from `cox.zph()` for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+[P-values](@sds:def-p-value) from `cox.zph()` for the leukemia [data](@sds:def-data-set),
 before and after adding the [interaction](#def-ph-time-interaction) between sex and time.
-Small p-values suggest nonproportional [hazards](intro-to-survival-analysis.qmd#def-hazard).
+Small p-values suggest nonproportional [hazards](#def-hazard).
 
 :::
 

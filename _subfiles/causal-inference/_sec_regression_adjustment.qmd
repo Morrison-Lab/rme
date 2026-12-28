@@ -30,7 +30,7 @@ estimates the [ATE](#def-ate) by:
    $$\Est{\E{Y(a)}} \eqdef \frac{1}{n} \sum_{i=1}^n \hat{Y}_i(a)$$
 
 4. Estimating the ATE as the contrast:
-   $$\Est{\text{ATE}} \eqdef \Est{\E{Y(1)}} - \Est{\E{Y(0)}}$$
+   $$\eATE \eqdef \Est{\E{\Outvar(1)}} - \Est{\E{\Outvar(0)}}$$ {#eq-g-computation-ate} <!-- check-informal-definitions: allow: the G-computation steps build one estimator -->
 
 ::: notes
 

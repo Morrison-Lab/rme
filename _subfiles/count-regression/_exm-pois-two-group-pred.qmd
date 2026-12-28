@@ -1,0 +1,35 @@
+:::{#exm-pois-two-group-pred}
+#### Predicted count for a new exposed cohort
+
+<!-- no-figure: the example is a short calculation from two fitted coefficients -->
+
+Using the two-cohort fit from @exm-pois-two-group-mle,
+the predicted number of events
+for a new exposed cohort ($\predvar = 1$)
+followed for $t = 1000$ person-years is:
+
+$$
+\ba
+\ey
+&= \expf{\eb_0 + \eb_1} \cdot t
+&& \text{(fitted mean function)} \\
+&= \el(1) \cdot 1000
+&& \text{(fitted rate for } \predvar = 1 \text{)} \\
+&= 0.006 \cdot 1000
+&& \text{(substitute the fitted rate)} \\
+&= 6
+&& \text{(multiply)}
+\ea
+$$ {#eq-pois-two-group-pred}
+
+```{r}
+#| code-fold: show
+new_cohort <- data.frame(exposed = 1, person_years = 1000)
+predict(
+  fit_two_cohorts,
+  newdata = new_cohort,
+  type = "response"
+)
+```
+
+:::

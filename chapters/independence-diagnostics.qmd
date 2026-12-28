@@ -16,9 +16,9 @@ format:
 
 <!-- check-sources-record: allow: this page holds the independence section of the linear model diagnostics chapter and adds no topic -->
 
-The [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) assumption means that the model errors are independent,
-or at least [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated),
-across observations after conditioning on the [predictors](Intro-to-GLMs.qmd#def-predictors) in the model.
+The [independence](@pds:def-indpt) assumption means that the model errors are independent,
+or at least [uncorrelated](@pds:def-uncorrelated),
+across observations after conditioning on the [predictors](#def-predictors) in the model.
 Because those errors are unobserved,
 we usually assess this assumption using residual-based plots and formal tests.
 
@@ -30,7 +30,7 @@ we usually assess independence with both plots and formal tests
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Diagnostics for Linear Models](linear-model-diagnostics.qmd) chapter:
 
-- the [residuals](linear-model-diagnostics.qmd#def-resid-fitted) of a [linear regression model](Linear-models-overview.qmd#def-lm-general-form)
+- the [residuals](#def-resid-fitted) of a [linear regression model](#def-lm-general-form)
 :::
 
 # Correlated errors {#sec-correlated-errors}
@@ -63,13 +63,13 @@ and values well over 2 suggest negative autocorrelation.
 
 The [Durbin-Watson test](#def-durbin-watson-diagnostic) assumes [AR(1) errors](#def-autoregressive-errors),
 with [coefficient](#def-autoregressive-errors) $\rho_1$.
-Its [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that $\rho_1$ is zero,
+Its [null hypothesis](@sds:def-null-hypothesis) is that $\rho_1$ is zero,
 and the alternative can be one-sided or two-sided,
 depending on whether we suspect positive,
 negative,
 or any serial correlation
 [@kutner2005applied, Chapter 12].
-It is less straightforward in models with lagged [outcomes](Intro-to-GLMs.qmd#def-outcome)
+It is less straightforward in models with lagged [outcomes](#def-outcome)
 [@kutner2005applied, Chapter 12].
 
 {{< slidebreak >}}

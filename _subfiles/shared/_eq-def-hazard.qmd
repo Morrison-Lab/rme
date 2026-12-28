@@ -1,1 +1,0 @@
-$$\haz(t) \eqdef \p(T=t|T\ge t)$$

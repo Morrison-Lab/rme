@@ -13,8 +13,8 @@ whi_average <- 1.24
 
 The Women's Health Initiative randomized more than 16,000 women
 to hormone therapy (estrogen plus progestin) or placebo,
-and compared their [risks](binary-outcome-associations.qmd#def-risk-epi) of coronary heart disease.
-The abstract reported one [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio), `r whi_average`.
+and compared their [risks](#def-risk-epi) of coronary heart disease.
+The abstract reported one [hazard ratio](#def-hazard-ratio), `r whi_average`.
 The paper also reported a hazard ratio for each year,
 from `r max(whi$hr)` in year 1 to `r format(min(whi$hr), nsmall = 2)` after year 5
 (@fig-whi-period-hr) [@hernan2010hazards].
@@ -40,7 +40,7 @@ ggplot(whi) +
   theme_bw()
 ```
 
-[Hazard ratios](intro-to-survival-analysis.qmd#def-hazard-ratio) for coronary heart disease by year of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), hormone therapy versus placebo, as quoted by @hernan2010hazards.
+[Hazard ratios](#def-hazard-ratio) for coronary heart disease by year of [follow-up](@mds:def-follow-up), hormone therapy versus placebo, as quoted by @hernan2010hazards.
 The dashed line marks the average hazard ratio.
 
 ::::

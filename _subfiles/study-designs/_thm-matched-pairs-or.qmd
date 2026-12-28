@@ -2,11 +2,11 @@
 #### The conditional odds ratio for matched pairs is a ratio of discordant pairs
 
 Suppose that every [matched set](#def-matched-set) has one case and one [control](@sds:def-control),
-and that the only [covariate](Intro-to-GLMs.qmd#def-predictors) is a binary exposure.
+and that the only [covariate](#def-predictors) is a binary exposure.
 Let $a$ be the number of pairs in which only the case is exposed, <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
 and let $b$ be the number in which only the control is exposed.
 If both numbers are positive,
-the [conditional logistic regression](#def-conditional-logistic) [estimate](@sds:def-estimate) of the [odds ratio](binary-outcome-associations.qmd#def-OR) is their [ratio](@mds:def-ratio):
+the [conditional logistic regression](#def-conditional-logistic) [estimate](@sds:def-estimate) of the [odds ratio](#def-OR) is their [ratio](@mds:def-ratio):
 
 $$
 \expf{\eb} = \frac{a}{b}

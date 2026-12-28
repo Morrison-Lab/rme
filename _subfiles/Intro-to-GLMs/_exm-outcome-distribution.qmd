@@ -1,0 +1,42 @@
+:::{#exm-outcome-distribution}
+#### Binomial outcome distribution for a group of beetles
+
+Ten beetles are exposed to the same dose, $\predvar = 1.8$.
+Let the [outcome](#def-outcome) $\Outvar$ be the number that die.
+A model with a [binomial](@pds:def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](@pds:def-probability) of death, $\prob(\predvar)$:
+
+$$
+\Outvar \given \Predvar = \predvar \dist \dBinf{10, \prob(\predvar)}
+$$ {#eq-exm-outcome-distribution}
+
+By @exm-link-function, $\prob(1.8) \approx 0.7685$.
+@fig-outcome-distribution-beetles shows the [binomial distribution](@pds:def-binomial) with this probability.
+
+::: {#fig-outcome-distribution-beetles}
+
+```{r}
+#| code-fold: true
+#| fig-alt: >-
+#|   Bars for 0 to 10 deaths.
+#|   The bars are close to zero up to 4 deaths,
+#|   rise to a peak at 8 deaths,
+#|   and fall again at 9 and 10 deaths.
+prob_death <- plogis(1.2)
+
+tibble::tibble(deaths = 0:10) |>
+  dplyr::mutate(probability = dbinom(deaths, size = 10, prob = prob_death)) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = deaths, y = probability) +
+  ggplot2::geom_col() +
+  ggplot2::scale_x_continuous(breaks = 0:10) +
+  ggplot2::labs(x = "Deaths", y = "Probability") +
+  ggplot2::theme_bw()
+```
+
+The [binomial](@pds:def-binomial) [outcome distribution](#def-outcome-distribution) for the number of deaths among ten beetles at dose 1.8.
+The axis has a tick at every whole number
+because the [outcome](#def-outcome) is a [count](@sds:def-count).
+
+:::
+
+:::

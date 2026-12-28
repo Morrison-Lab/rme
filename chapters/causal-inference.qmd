@@ -24,7 +24,7 @@ of causal inference from observational data.
 
 # Introduction {#sec-causal-intro}
 
-[Regression models](Intro-to-GLMs.qmd#def-regression-model) describe statistical associations between variables.
+[Regression models](#def-regression-model) describe statistical associations between variables.
 But in many research settings,
 the goal is not merely to describe associations
 but to estimate **causal effects**:
@@ -78,8 +78,8 @@ A treatment can have a larger effect in some groups of people than in others.
 Whether it does depends on how we compare the groups.
 
 ::: notes
-The examples in this section compare observed [risks](binary-outcome-associations.qmd#def-risk-epi).
-Such comparisons [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) causal effects only
+The examples in this section compare observed [risks](#def-risk-epi).
+Such comparisons [estimate](@sds:def-estimate) causal effects only
 under the [assumptions](#sec-causal-assumptions) that this chapter covers next.
 :::
 
@@ -193,7 +193,7 @@ Richard McElreath's
 [*Good and Bad Controls*](https://www.youtube.com/watch?v=sTieMzOcreQ)
 (Statistical Rethinking 2026, Lecture A07)
 also accompanies Chapter 6 of @statrethink2e,
-and discusses which [covariates](Intro-to-GLMs.qmd#def-predictors) a [regression model](Intro-to-GLMs.qmd#def-regression-model) should
+and discusses which [covariates](#def-predictors) a [regression model](#def-regression-model) should
 and should not adjust for
 [@mcelreath2026rethinking].
 :::
@@ -206,7 +206,7 @@ and should not adjust for
 
 ## Measurement error {#sec-causal-measurement-error}
 
-Regression adjustment treats the recorded values of the exposure, the [outcome](Intro-to-GLMs.qmd#def-outcome), and the [confounders](#def-confounder) as the true values.
+Regression adjustment treats the recorded values of the exposure, the [outcome](#def-outcome), and the [confounders](#def-confounder) as the true values.
 Many epidemiologic variables are recorded with error,
 such as a person's usual blood pressure, cholesterol, or diet.
 
@@ -317,7 +317,7 @@ to identify causal effects from observed data:
 
 1. **[Consistency](#def-consistency)**: The [observed outcome](#def-observed-outcome) equals the potential outcome
    under the received treatment.
-2. **[Exchangeability](#def-exchangeability)**: Treatment assignment is [independent](https://morrison-lab.github.io/pds/independence.html#def-cind)
+2. **[Exchangeability](#def-exchangeability)**: Treatment assignment is [independent](@pds:def-cind)
    of potential outcomes, given measured [confounders](#def-confounder).
 3. **[Positivity](#def-positivity)**: Every individual has a positive probability
    of receiving each treatment level.
@@ -338,9 +338,9 @@ sufficient adjustment sets.
 and [propensity score](#def-propensity-score) methods (matching, stratification, [IPW](#def-ipw)) ---
 can recover causal estimates under these three core identification assumptions.
 
-**[Classical measurement error](#def-classical-error)** in a single [predictor](Intro-to-GLMs.qmd#def-predictors)
+**[Classical measurement error](#def-classical-error)** in a single [predictor](#def-predictors)
 moves its [slope](#def-population-slope) toward 0
-when the error is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [outcome](Intro-to-GLMs.qmd#def-outcome).
+when the error is [independent](@pds:def-indpt) of the [outcome](#def-outcome).
 The same kind of error in the outcome does not change the slope.
 Repeated measurements can estimate the [reliability ratio](#def-reliability-ratio),
 which corrects the slope.

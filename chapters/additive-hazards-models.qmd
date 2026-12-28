@@ -16,7 +16,7 @@ format:
 
 <!-- check-sources-record: allow: this page holds the additive hazards section of the Building Cox Models page and adds no topic; that page's sources cover it -->
 
-A [Cox model](proportional-hazards-models.qmd#def-ph-model) compares [hazards](intro-to-survival-analysis.qmd#def-hazard) by their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio),
+A [Cox model](#def-ph-model) compares [hazards](#def-hazard) by their [ratio](@mds:def-ratio),
 and it assumes that the ratio is constant over time.
 An [additive hazards model](#def-additive-haz) compares hazards by their difference, <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
 and it lets the difference change over time. <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference -->
@@ -24,17 +24,17 @@ and it lets the difference change over time. <!-- check-term-links: allow: "diff
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
 
-- the [Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model)
-  and the [proportional hazards assumption](proportional-hazards-models.qmd#def-pha)
+- the [Cox proportional hazards model](#def-ph-model)
+  and the [proportional hazards assumption](#def-pha)
 
 From the [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter:
 
-- the [Nelson-Aalen estimator](nonparametric-survival-analysis.qmd#def-na-cuhaz-est)
+- the [Nelson-Aalen estimator](#def-na-cuhaz-est)
 :::
 
 {{< include _subfiles/additive-hazards/_setup-anderson.qmd >}}
 
-The examples with [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) use the [`anderson` leukemia study](building-cox-models.qmd#revisiting-the-leukemia-dataset-anderson),
+The examples with [data](@sds:def-data-set) use the [`anderson` leukemia study](building-cox-models.qmd#revisiting-the-leukemia-dataset-anderson),
 which follows 42 patients,
 half on a new treatment and half on the standard treatment,
 until relapse.

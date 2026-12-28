@@ -16,20 +16,20 @@ format:
 
 {{< include shared-config.qmd >}}
 
-A [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) after baseline compares two groups of survivors,
+A [hazard ratio](#def-hazard-ratio) after baseline compares two groups of survivors,
 and [those groups can differ](proportional-hazards-models.qmd#sec-hr-selection).
 So can a hazard ratio from a [randomized experiment](causal-inference.qmd#sec-causal-rct) describe the effect of treatment at all?
 @martinussen2020subtleties give two answers:
 
 - A constant hazard ratio does describe a causal effect,
-  but the effect is on the [log](@mds:def-natural-log) of the [survival probability](intro-to-survival-analysis.qmd#def-surv-fn).
+  but the effect is on the [log](@mds:def-natural-log) of the [survival probability](#def-surv-fn).
 - A hazard ratio at one time doesn't show the effect of treatment at that time,
   unless we make assumptions that the trial's [data](@sds:def-data-set) can't check.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Proportional Hazards Models](proportional-hazards-models.qmd) chapter:
 
-- the [Cox proportional hazards model](proportional-hazards-models.qmd#def-ph-model)
+- the [Cox proportional hazards model](#def-ph-model)
 - [hazard ratios and the people still at risk](proportional-hazards-models.qmd#sec-hr-selection)
 
 From the [Additive Hazards Models](additive-hazards-models.qmd) chapter:
@@ -38,9 +38,9 @@ From the [Additive Hazards Models](additive-hazards-models.qmd) chapter:
 
 From the [Causal Inference](causal-inference.qmd) chapter:
 
-- [potential outcomes](causal-inference.qmd#def-potential-outcomes)
-- [consistency](causal-inference.qmd#def-consistency)
-  and [unconditional exchangeability](causal-inference.qmd#def-unconditional-exchangeability)
+- [potential outcomes](#def-potential-outcomes)
+- [consistency](#def-consistency)
+  and [unconditional exchangeability](#def-unconditional-exchangeability)
 :::
 
 # A constant hazard ratio describes survival {#sec-causal-log-surv}
@@ -130,7 +130,7 @@ From the [Causal Inference](causal-inference.qmd) chapter:
 # Further reading
 
 - @martinussen2020subtleties is the main source of this chapter.
-- @post2024builtin show how the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) of two randomized groups drifts over time,
+- @post2024builtin show how the [hazard ratio](#def-hazard-ratio) of two randomized groups drifts over time,
   for several [frailty](#def-frailty) [distributions](@pds:def-distribution).
   They use the name [causal hazard ratio](#def-causal-hazard-ratio) for a different quantity,
   which describes everyone and not only the [always-survivors](#def-always-survivors).

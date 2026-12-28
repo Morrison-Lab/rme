@@ -1,5 +1,7 @@
 {{< include _subfiles/shared/_def-hazard-fn.qmd >}}
 
+{{< include _subfiles/shared/_notes-hazard-notation.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/shared/_rem-hazard-interpretation.qmd >}}

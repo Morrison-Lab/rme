@@ -24,7 +24,7 @@ $$ {#eq-linear-adjustment-interaction}
 Then the [ATE](#def-ate) is the treatment effect at the covariates' [mean](@pds:def-expectation) $\E{\vec{L}}$:
 
 $$
-\text{ATE}
+\ATE
 = \regcoef_A + \underbrace{\tp{\vbeta_{AL}}}_{1 \times p} \underbrace{\E{\vec{L}}}_{p \times 1}
 $$ {#eq-linear-adjustment-interaction-ate}
 

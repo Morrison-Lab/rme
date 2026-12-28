@@ -16,16 +16,16 @@ format:
 
 <!-- check-sources-record: allow: this page holds the canonical links section of the introduction to GLMs and adds no topic; the introduction records the sources -->
 
-The [link functions](Intro-to-GLMs.qmd#def-link-function) listed in the structure of a [GLM](Intro-to-GLMs.qmd#def-glm) are not all on the same footing.
+The [link functions](#def-link-function) listed in the structure of a [GLM](#def-glm) are not all on the same footing.
 For each outcome distribution, the form of its density singles out one link.
 To say which, we need the density's *natural parameter*.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Introduction to GLMs](Intro-to-GLMs.qmd) chapter:
 
-- the parts of a [generalized linear model](Intro-to-GLMs.qmd#def-glm):
-  the [outcome distribution](Intro-to-GLMs.qmd#def-outcome-distribution), the [linear predictor](Intro-to-GLMs.qmd#def-linear-predictor),
-  and the [link function](Intro-to-GLMs.qmd#def-link-function)
+- the parts of a [generalized linear model](#def-glm):
+  the [outcome distribution](#def-outcome-distribution), the [linear predictor](#def-linear-predictor),
+  and the [link function](#def-link-function)
 :::
 
 {{< include _subfiles/logistic-regression/_setup-beetles-data.qmd >}}

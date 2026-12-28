@@ -1,6 +1,6 @@
 ::: proof
 
-First find the [survival function](intro-to-survival-analysis.qmd#def-surv-fn) of $U$:
+First find the [survival function](#def-surv-fn) of $U$:
 
 $$
 \ba
@@ -16,7 +16,7 @@ $$
 \ea
 $$ {#eq-time-unit-surv}
 
-Next find the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz):
+Next find the [cumulative hazard](#def-cuhaz):
 
 $$
 \ba
@@ -30,16 +30,16 @@ $$
 \ea
 $$ {#eq-time-unit-cuhaz}
 
-Then [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) to find the [hazard](intro-to-survival-analysis.qmd#def-hazard):
+Then [differentiate](@mds:def-derivative) to find the [hazard](#def-hazard):
 
 $$
 \ba
 \haz_U(u)
-&= \deriv{u} \cuhaz_U(u)
+&= \dif{}{u} \cuhaz_U(u)
 && \text{(hazard)} \\
-&= \deriv{u} \cuhaz_T(cu)
+&= \dif{}{u} \cuhaz_T(cu)
 && \text{(substitute)} \\
-&= \haz_T(cu) \cdot \deriv{u} (cu)
+&= \haz_T(cu) \cdot \dif{}{u} (cu)
 && \text{(chain rule)} \\
 &= \haz_T(cu) \cdot c
 && \text{(differentiate)} \\

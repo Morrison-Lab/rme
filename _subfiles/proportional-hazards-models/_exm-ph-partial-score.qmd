@@ -19,7 +19,7 @@ $$
 \ea
 $$ {#eq-cox-four-score}
 
-Set this score to 0 and clear the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) to get a [quadratic equation](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-equation) in $\ef{\regcoef}$:
+Set this score to 0 and clear the [denominators](@mds:def-denominator) to get a [quadratic equation](@mds:def-quadratic-equation) in $\ef{\regcoef}$:
 
 $$
 \ba
@@ -28,14 +28,14 @@ $$
 \ea
 $$ {#eq-cox-four-quadratic}
 
-The [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the positive [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of this equation:
+The [hazard ratio](#def-hazard-ratio) [estimate](@sds:def-estimate) is the positive [root](@mds:def-polynomial-root) of this equation:
 
 $$
 \ef{\eb} = \frac{1 + \sqrt{17}}{2} \approx `r sprintf("%.2f", cox_four_hr)`
 $$ {#eq-cox-four-root}
 
-So the estimate of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is `r sprintf("%.3f", log(cox_four_hr))`.
-@fig-cox-four shows that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) peaks there.
+So the estimate of the [log hazard](#def-loghaz) [ratio](@mds:def-ratio) is `r sprintf("%.3f", log(cox_four_hr))`.
+@fig-cox-four shows that the [log](@mds:def-natural-log) [partial likelihood](#def-ph-partial-lik) peaks there.
 
 ::::{#fig-cox-four}
 
@@ -60,8 +60,8 @@ ggplot2::ggplot() +
   ggplot2::theme_bw()
 ```
 
-[Log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) of the [log hazard](proportional-hazards-models.qmd#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for the four subjects in @tbl-cox-four.
-The dotted line is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), `r sprintf("%.3f", log(cox_four_hr))`.
+[Log](@mds:def-natural-log) [partial likelihood](#def-ph-partial-lik) of the [log hazard](#def-loghaz) [ratio](@mds:def-ratio) for the four subjects in @tbl-cox-four.
+The dotted line is the [estimate](@sds:def-estimate), `r sprintf("%.3f", log(cox_four_hr))`.
 
 ::::
 

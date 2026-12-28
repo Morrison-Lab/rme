@@ -1,0 +1,8 @@
+:::{#rem-linear-predictor-linear-in-coefficients}
+#### Linear in the coefficients, not in the covariates
+
+The [linear predictor](#def-linear-predictor) must be linear in the [**coefficients**](#def-linear-predictor) $\vb$.
+It need not be linear in the original [covariates](#def-predictors),
+because each $\predvar_j$ can itself be a transformation of the [data](@sds:def-data-set),
+such as $\logf{\text{dose}}$, $\text{age}^2$, or a product of two covariates.
+:::

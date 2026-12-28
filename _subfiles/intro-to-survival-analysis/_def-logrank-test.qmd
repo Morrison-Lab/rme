@@ -1,23 +1,17 @@
 :::{#def-logrank-test}
-#### Log-rank test (Mantel-Cox test)
+#### Log-rank test, Mantel-Cox test
 
-The **log-rank test** (also called the **Mantel-Cox test**) for two groups
-is the hypothesis test of
+The **log-rank test**, also called the **Mantel-Cox test**,
+compares the [survival functions](#def-surv-fn) $\surv_1(t)$ and $\surv_2(t)$ of two groups
+[@wikipedia_log_rank_test; @wikipedia_mantel_cox_test].
+Its [null hypothesis](@sds:def-null-hypothesis) is
+$H_0:\; \surv_1(t) = \surv_2(t)$ [for all](@mcs:def-universal-quantifier) $t \ge 0$.
+Its [test statistic](@sds:def-test-statistic) is the log-rank [statistic](@sds:def-statistic) $\chi^2_{\text{LR}}$.
+@thm-logrank-two-group states its equation and its approximate [distribution](@pds:def-distribution) under $H_0$,
+the [chi-squared distribution](@sds:def-chi-square-dist) $\chi^2_1$.
+If $\Rvar \sim \chi^2_1$,
+then the [p-value](@sds:def-p-value) $p$ of the log-rank test is
+[@kleinbaum2012survival, Chapter 2; @klein2003survival, Chapter 7]:
 
-$$H_0:\; \surv_1(t) = \surv_2(t) \text{ for all } t \ge 0,$$
-
-where $\surv_g(t)$ is the survival function of group $g$
-(the $G = 2$ case of the null hypothesis in @sec-logrank-notation),
-that uses the log-rank statistic $\chi^2_{\text{LR}}$ (@eq-logrank-stat-2grp)
-as its test statistic
-and the $\chi^2_1$ distribution (@thm-logrank-two-group)
-as its large-sample reference distribution.
-Its p-value is
-
-$$p \eqdef \Prf{X \ge \chi^2_{\text{LR}}}, \quad X \sim \chi^2_1,$$
-
-and at significance level $\alpha$ the test rejects $H_0$
-when $\chi^2_{\text{LR}}$ exceeds the $(1 - \alpha)$ quantile of $\chi^2_1$.
-
-[@kleinbaum2012survival, Chapter 2; @klein2003survival, Chapter 7]
+$$p \eqdef \Prf{\Rvar \ge \chi^2_{\text{LR}}}$$ {#eq-logrank-p-value}
 :::

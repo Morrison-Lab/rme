@@ -6,6 +6,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Intro-to-GLMs/_exm-regression-model.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Intro-to-GLMs/_exr-name-regression-model-variables.qmd >}}
 
 {{< slidebreak >}}
@@ -31,6 +35,10 @@
 {{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_def-predictors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-predictors.qmd >}}
 
 ---
 
