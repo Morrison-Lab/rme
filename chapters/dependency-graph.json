@@ -202,6 +202,46 @@
  ],
  "nodes": [
   {
+   "id": "cie/causal-diagrams#def-blocked-path",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-blocked-path",
+   "kind": "def",
+   "title": "blocked path",
+   "external": true,
+   "url": "https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path"
+  },
+  {
+   "id": "cie/causal-diagrams#def-causal-path",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-causal-path",
+   "kind": "def",
+   "title": "causal path",
+   "external": true,
+   "url": "https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path"
+  },
+  {
+   "id": "cie/causal-diagrams#def-dag",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-dag",
+   "kind": "def",
+   "title": "dag",
+   "external": true,
+   "url": "https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag"
+  },
+  {
+   "id": "cie/causal-diagrams#def-path",
+   "site": "cie",
+   "page": "causal-diagrams",
+   "div": "def-path",
+   "kind": "def",
+   "title": "path",
+   "external": true,
+   "url": "https://morrison-lab.github.io/cie/causal-diagrams.html#def-path"
+  },
+  {
    "id": "cie/competing-events#def-standardization",
    "site": "cie",
    "page": "competing-events",
@@ -210,6 +250,16 @@
    "title": "standardization",
    "external": true,
    "url": "https://morrison-lab.github.io/cie/competing-events.html#def-standardization"
+  },
+  {
+   "id": "cie/confounding#def-backdoor-path",
+   "site": "cie",
+   "page": "confounding",
+   "div": "def-backdoor-path",
+   "kind": "def",
+   "title": "backdoor path",
+   "external": true,
+   "url": "https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path"
   },
   {
    "id": "lads/linear-algebra-vectors#def-linear-combination",
@@ -422,16 +472,6 @@
    "url": "https://morrison-lab.github.io/pds/distributions.html#def-gamma"
   },
   {
-   "id": "pds/expectation#def-cond-expectation",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cond-expectation",
-   "kind": "def",
-   "title": "cond expectation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation"
-  },
-  {
    "id": "pds/expectation#def-expectation",
    "site": "pds",
    "page": "expectation",
@@ -440,16 +480,6 @@
    "title": "expectation",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
-  },
-  {
-   "id": "pds/independence#def-iid",
-   "site": "pds",
-   "page": "independence",
-   "div": "def-iid",
-   "kind": "def",
-   "title": "iid",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/independence.html#def-iid"
   },
   {
    "id": "pds/independence#def-indpt",
@@ -560,16 +590,6 @@
    "title": "distribution",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
-  },
-  {
-   "id": "pds/random-variables#def-exponential",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-exponential",
-   "kind": "def",
-   "title": "exponential",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-exponential"
   },
   {
    "id": "pds/random-variables#def-marginal",
@@ -1929,7 +1949,7 @@
    "kind": "def",
    "title": "Backdoor criterion",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/causal-inference#def-balancing-score",
@@ -1939,7 +1959,7 @@
    "kind": "def",
    "title": "Balancing score",
    "external": false,
-   "position": 37
+   "position": 38
   },
   {
    "id": "rme/causal-inference#def-classical-error",
@@ -1949,7 +1969,7 @@
    "kind": "def",
    "title": "Classical measurement error",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/causal-inference#def-collider",
@@ -1959,7 +1979,7 @@
    "kind": "def",
    "title": "Collider",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/causal-inference#def-collider-bias",
@@ -1969,7 +1989,7 @@
    "kind": "def",
    "title": "Collider bias",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/causal-inference#def-confounder",
@@ -2039,7 +2059,7 @@
    "kind": "def",
    "title": "Interference",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/causal-inference#def-ipw",
@@ -2049,7 +2069,7 @@
    "kind": "def",
    "title": "Inverse probability weighting (IPW)",
    "external": false,
-   "position": 40
+   "position": 41
   },
   {
    "id": "rme/causal-inference#def-mediator",
@@ -2059,7 +2079,7 @@
    "kind": "def",
    "title": "Mediator",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/causal-inference#def-observed-outcome",
@@ -2079,7 +2099,7 @@
    "kind": "def",
    "title": "Population least squares slope",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/causal-inference#def-positivity",
@@ -2112,6 +2132,16 @@
    "position": 0
   },
   {
+   "id": "rme/causal-inference#def-practical-positivity-violation",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "def-practical-positivity-violation",
+   "kind": "def",
+   "title": "Practical positivity violation",
+   "external": false,
+   "position": 19
+  },
+  {
    "id": "rme/causal-inference#def-propensity-score",
    "site": "rme",
    "page": "causal-inference",
@@ -2119,7 +2149,7 @@
    "kind": "def",
    "title": "Propensity score",
    "external": false,
-   "position": 36
+   "position": 37
   },
   {
    "id": "rme/causal-inference#def-pseudo-population",
@@ -2129,7 +2159,7 @@
    "kind": "def",
    "title": "Pseudo-population",
    "external": false,
-   "position": 41
+   "position": 42
   },
   {
    "id": "rme/causal-inference#def-regression-dilution",
@@ -2139,7 +2169,7 @@
    "kind": "def",
    "title": "Regression dilution bias",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/causal-inference#def-reliability-ratio",
@@ -2149,7 +2179,7 @@
    "kind": "def",
    "title": "Reliability ratio",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/causal-inference#def-unconditional-exchangeability",
@@ -2169,7 +2199,7 @@
    "kind": "lem",
    "title": "The reliability ratio is at most 1",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/causal-inference#thm-ate-weighted",
@@ -2229,7 +2259,7 @@
    "kind": "thm",
    "title": "Identification by inverse probability weighting",
    "external": false,
-   "position": 42
+   "position": 43
   },
   {
    "id": "rme/causal-inference#thm-linear-adjustment",
@@ -2239,7 +2269,7 @@
    "kind": "thm",
    "title": "Without interactions, the treatment coefficient is the average treatment effect",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/causal-inference#thm-linear-adjustment-interaction",
@@ -2249,7 +2279,7 @@
    "kind": "thm",
    "title": "With interactions, the average treatment effect also depends on the covariate means",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/causal-inference#thm-outcome-error",
@@ -2259,7 +2289,7 @@
    "kind": "thm",
    "title": "The slope does not change when the outcome has classical error",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/causal-inference#thm-ps-balances",
@@ -2269,7 +2299,7 @@
    "kind": "thm",
    "title": "The propensity score is a balancing score",
    "external": false,
-   "position": 38
+   "position": 39
   },
   {
    "id": "rme/causal-inference#thm-ps-exchangeability",
@@ -2279,7 +2309,7 @@
    "kind": "thm",
    "title": "Exchangeability holds given the propensity score",
    "external": false,
-   "position": 39
+   "position": 40
   },
   {
    "id": "rme/causal-inference#thm-rct-identification",
@@ -2289,7 +2319,7 @@
    "kind": "thm",
    "title": "Identification of the ATE under randomization",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/causal-inference#thm-regression-dilution",
@@ -2299,7 +2329,7 @@
    "kind": "thm",
    "title": "Classical error multiplies the slope by the reliability ratio",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/causal-inference#thm-reliability-correlation",
@@ -2309,7 +2339,7 @@
    "kind": "thm",
    "title": "The correlation between repeated measurements equals the reliability ratio",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "rme/causal-inference#thm-standardization",
@@ -2319,7 +2349,7 @@
    "kind": "thm",
    "title": "Identification by standardization",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/common-mistakes#def-equation-cascade",
@@ -4897,7 +4927,7 @@
    "page": "logistic-regression",
    "div": "thm-d_logodds-d_odds",
    "kind": "thm",
-   "title": "Derivative of log-odds by odds",
+   "title": "The derivative of log-odds by odds is the probability of no event over the probability of the event",
    "external": false,
    "position": 7
   },
@@ -4917,7 +4947,7 @@
    "page": "logistic-regression",
    "div": "thm-d_odds-d_logodds",
    "kind": "thm",
-   "title": "Derivative of odds in terms of probability",
+   "title": "The derivative of odds w.r.t. log-odds is the probability of the event over the probability of no event",
    "external": false,
    "position": 11
   },
@@ -4937,7 +4967,7 @@
    "page": "logistic-regression",
    "div": "thm-deriv-invodds",
    "kind": "thm",
-   "title": "Derivative of inverse odds function",
+   "title": "The derivative of probability by odds is the square of the probability of no event",
    "external": false,
    "position": 5
   },
@@ -6077,7 +6107,7 @@
    "page": "parametric-survival-models",
    "div": "def-aft",
    "kind": "def",
-   "title": "Accelerated failure time model",
+   "title": "Accelerated failure time model, AFT model",
    "external": false,
    "position": 5
   },
@@ -7000,16 +7030,6 @@
    "title": "estimate",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimate"
-  },
-  {
-   "id": "sds/estimation#def-estimator",
-   "site": "sds",
-   "page": "estimation",
-   "div": "def-estimator",
-   "kind": "def",
-   "title": "estimator",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimator"
   },
   {
    "id": "sds/estimation#def-unbiased",
@@ -8308,6 +8328,26 @@
    "rme/causal-inference#def-individual-causal-effect"
   ],
   [
+   "rme/causal-inference#def-backdoor-criterion",
+   "cie/causal-diagrams#def-blocked-path"
+  ],
+  [
+   "rme/causal-inference#def-backdoor-criterion",
+   "cie/causal-diagrams#def-dag"
+  ],
+  [
+   "rme/causal-inference#def-backdoor-criterion",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "rme/causal-inference#def-backdoor-criterion",
+   "cie/confounding#def-backdoor-path"
+  ],
+  [
+   "rme/causal-inference#def-backdoor-criterion",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
    "rme/causal-inference#def-balancing-score",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -8318,6 +8358,22 @@
   [
    "rme/causal-inference#def-classical-error",
    "pds/random-variables#def-random-variable"
+  ],
+  [
+   "rme/causal-inference#def-collider",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "rme/causal-inference#def-collider",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#def-collider-bias",
+   "cie/causal-diagrams#def-path"
+  ],
+  [
+   "rme/causal-inference#def-collider-bias",
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/causal-inference#def-collider-bias",
@@ -8384,6 +8440,14 @@
    "rme/causal-inference#def-ate"
   ],
   [
+   "rme/causal-inference#def-mediator",
+   "cie/causal-diagrams#def-causal-path"
+  ],
+  [
+   "rme/causal-inference#def-mediator",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
    "rme/causal-inference#def-observed-outcome",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -8400,8 +8464,24 @@
    "rme/Intro-to-GLMs#def-predictors"
   ],
   [
+   "rme/causal-inference#def-positivity-violation",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/causal-inference#def-positivity-violation",
+   "rme/causal-inference#def-positivity"
+  ],
+  [
    "rme/causal-inference#def-potential-outcomes",
    "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#def-practical-positivity-violation",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/causal-inference#def-practical-positivity-violation",
+   "rme/causal-inference#def-positivity"
   ],
   [
    "rme/causal-inference#def-propensity-score",
@@ -10108,6 +10188,10 @@
    "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
+   "rme/linear-model-diagnostics#def-lm-outlier",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
    "rme/linear-model-diagnostics#def-resid-fitted",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -10492,6 +10576,54 @@
    "rme/linear-models-inference#thm-ols-mean-cov"
   ],
   [
+   "rme/logistic-regression#cor-d_pi-d_eta-var",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/logistic-regression#cor-d_pi-d_eta-var",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/logistic-regression#cor-d_pi-d_eta-var",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/logistic-regression#cor-d_pi-d_eta-var",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#cor-d_pi-d_eta-var",
+   "rme/logistic-regression#thm-d_prob-d_logodds"
+  ],
+  [
+   "rme/logistic-regression#cor-deriv-expit",
+   "rme/binary-outcome-associations#def-expit"
+  ],
+  [
+   "rme/logistic-regression#cor-deriv-expit",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#cor-deriv-expit",
+   "rme/logistic-regression#thm-d_prob-d_logodds"
+  ],
+  [
+   "rme/logistic-regression#cor-deriv-logit",
+   "rme/binary-outcome-associations#def-logit-fn"
+  ],
+  [
+   "rme/logistic-regression#cor-deriv-logit",
+   "rme/logistic-regression#thm-d_logodds-d_prob"
+  ],
+  [
+   "rme/logistic-regression#cor-deriv-odds",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/logistic-regression#cor-deriv-odds",
+   "rme/logistic-regression#thm-deriv-odds"
+  ],
+  [
    "rme/logistic-regression#cor-diff-logodds",
    "rme/logistic-regression#def-diff-covs"
   ],
@@ -10548,6 +10680,14 @@
    "rme/Intro-to-GLMs#def-predictors"
   ],
   [
+   "rme/logistic-regression#lem-d_logodds-d_odds",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#lem-d_logodds-d_odds",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
    "rme/logistic-regression#lem-d_logodds-d_x",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -10562,6 +10702,14 @@
   [
    "rme/logistic-regression#lem-d_logodds-d_x",
    "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/logistic-regression#lem-deriv-invodds",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#lem-deriv-invodds",
+   "rme/binary-outcome-associations#def-odds"
   ],
   [
    "rme/logistic-regression#thm-bernoulli-lik-general",
@@ -10582,6 +10730,38 @@
   [
    "rme/logistic-regression#thm-bernoulli-loglik-general",
    "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "rme/logistic-regression#thm-d_logodds-d_odds",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#thm-d_logodds-d_odds",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/logistic-regression#thm-d_logodds-d_prob",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#thm-d_odds-d_logodds",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#thm-d_odds-d_logodds",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/logistic-regression#thm-d_prob-d_logodds",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#thm-deriv-invodds",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/logistic-regression#thm-deriv-odds",
+   "rme/binary-outcome-associations#def-odds"
   ],
   [
    "rme/logistic-regression#thm-logistic-OR",
@@ -10904,10 +11084,6 @@
    "rme/odds-ratio-alternatives#thm-g-computation-consistency"
   ],
   [
-   "rme/odds-ratio-alternatives#cor-full-sample-pm",
-   "sds/estimation#def-estimator"
-  ],
-  [
    "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep",
    "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep"
   ],
@@ -10988,6 +11164,14 @@
    "rme/odds-ratio-alternatives#def-cond-predicted-risk"
   ],
   [
+   "rme/odds-ratio-alternatives#def-full-sample-predictive-margin",
+   "rme/odds-ratio-alternatives#def-g-computation"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-full-sample-predictive-margin",
+   "rme/odds-ratio-alternatives#def-predictive-margins"
+  ],
+  [
    "rme/odds-ratio-alternatives#def-g-computation",
    "cie/competing-events#def-standardization"
   ],
@@ -11025,11 +11209,39 @@
   ],
   [
    "rme/odds-ratio-alternatives#def-predictive-margins",
-   "rme/odds-ratio-alternatives#def-g-computation"
+   "cie/competing-events#def-standardization"
   ],
   [
    "rme/odds-ratio-alternatives#def-predictive-margins",
-   "sds/estimation#def-estimand"
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-predictive-margins",
+   "rme/Linear-models-overview#def-predicted-value"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-predictive-margins",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-predictive-margins",
+   "rme/odds-ratio-alternatives#def-g-computation"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-subgroup-predictive-margin",
+   "rme/Linear-models-overview#def-predicted-value"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-subgroup-predictive-margin",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-subgroup-predictive-margin",
+   "rme/odds-ratio-alternatives#def-full-sample-predictive-margin"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-subgroup-predictive-margin",
+   "rme/odds-ratio-alternatives#def-predictive-margins"
   ],
   [
    "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
@@ -11193,11 +11405,7 @@
   ],
   [
    "rme/odds-ratio-alternatives#thm-subgroup-pm",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-subgroup-pm",
-   "pds/independence#def-iid"
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/odds-ratio-alternatives#thm-subgroup-pm",
@@ -11214,10 +11422,6 @@
   [
    "rme/odds-ratio-alternatives#thm-subgroup-pm",
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-subgroup-pm",
-   "sds/estimation#def-estimator"
   ],
   [
    "rme/overdispersion-excess-zeros#cor-hurdle-dispersion",
@@ -11442,6 +11646,14 @@
   [
    "rme/parametric-survival-models#def-acceleration-factor",
    "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/parametric-survival-models#def-aft",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/parametric-survival-models#def-aft",
+   "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
    "rme/parametric-survival-models#def-aft",
@@ -11741,11 +11953,11 @@
   ],
   [
    "rme/proportional-hazards-models#thm-exp-hazard",
-   "pds/random-variables#def-exponential"
+   "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
    "rme/proportional-hazards-models#thm-exp-surv",
-   "pds/random-variables#def-exponential"
+   "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
    "rme/proportional-hazards-models#thm-haz-from-loghaz",

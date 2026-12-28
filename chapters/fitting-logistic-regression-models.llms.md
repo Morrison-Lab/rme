@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 0:49:19 (UTC)
+Last modified: 2026-12-28: 2:21:15 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -546,10 +546,10 @@ With centered doses, [Figure 3](#fig-beetles-lik-centered) covers the 95% [conf
 > && \text{(linearity of differentiation)}
 > \\ &= {{\color{red}{\frac{\partial \eta_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}y_i - \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}{\operatorname{log}\mathopen{}\left\{1+\omega_i\right\}\mathclose{}}
 > && \text{(constant-factor rule: } y_i \text{ does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
-> \\ &= {{\color{red}{\frac{\partial \eta_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}y_i - \frac{\partial u_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left(\frac{\partial}{\partial u_i}{\operatorname{log}\mathopen{}\left\{u_i\right\}\mathclose{}}\right)\mathclose{}
+> \\ &= {{\color{red}{\frac{\partial \eta_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}y_i - \frac{\partial u_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left(\frac{d }{d u_i}{\operatorname{log}\mathopen{}\left\{u_i\right\}\mathclose{}}\right)\mathclose{}
 > && \text{(vector chain rule, with } u_i \stackrel{\text{def}}{=}1+\omega_i \text{)}
 > \\ &= {{\color{red}{\frac{\partial \eta_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}y_i - \frac{\partial u_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \frac{1}{u_i}
-> && \text{(derivative of the natural log: } \frac{\partial}{\partial u}{\operatorname{log}\mathopen{}\left\{u\right\}\mathclose{}} = 1/u \text{)}
+> && \text{(derivative of the natural log: } \frac{d }{d u}{\operatorname{log}\mathopen{}\left\{u\right\}\mathclose{}} = 1/u \text{)}
 > \\ &= {{\color{red}{\frac{\partial \eta_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}y_i - {{\color{purple}{\frac{\partial \omega_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}} \frac{1}{u_i}
 > && \text{(} \frac{\partial u_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} = \frac{\partial \omega_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \text{: the constant 1 has derivative } \mathbf{0}_{(p+1) \times 1} \text{)}
 > \\ &= {{\color{red}{\frac{\partial \eta_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}y_i - {{\color{purple}{\frac{\partial \omega_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}\frac{1}{1+\omega_i}
@@ -591,14 +591,14 @@ With centered doses, [Figure 3](#fig-beetles-lik-centered) covers the 95% [conf
 >
 > $$\begin{aligned}
 > \frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-> &= {{\color{red}{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}} {{\color{teal}{\frac{\partial \omega}{\partial \eta}}}}
+> &= {{\color{red}{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}} {{\color{teal}{\frac{d \omega}{d \eta}}}}
 > && \text{(vector chain rule, through } \eta= \eta \text{)}
 > \\
-> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\frac{\partial \omega}{\partial \eta}}}}
+> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\frac{d \omega}{d \eta}}}}
 > && \text{(gradient of log-odds w.r.t. coefficients: } \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
 > \\
 > &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\omega}}}
-> && \text{(derivative of odds w.r.t. log-odds: } \frac{\partial \omega}{\partial \eta} = \omega\text{)}
+> && \text{(derivative of odds w.r.t. log-odds: } \frac{d \omega}{d \eta} = \omega\text{)}
 > \end{aligned}
 > \tag{12}$$
 
@@ -1014,18 +1014,18 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Proof*. By [Lemma 4](#lem-d_logodds-d_vb) and [the derivative](../chapters/logistic-regression.llms.md#thm-d_prob-d_logodds) $\frac{\partial \pi}{\partial \eta}$ of the probability $\pi$ with respect to the log-odds $\eta$:
+> *Proof*. By [Lemma 4](#lem-d_logodds-d_vb) and [the derivative](../chapters/logistic-regression.llms.md#thm-d_prob-d_logodds) $\frac{d \pi}{d \eta}$ of the probability $\pi$ with respect to the log-odds $\eta$:
 >
 > $$\begin{aligned}
 > \frac{\partial \pi}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-> &= {{\color{red}{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}} {{\color{teal}{\frac{\partial \pi}{\partial \eta}}}}
+> &= {{\color{red}{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}} {{\color{teal}{\frac{d \pi}{d \eta}}}}
 > && \text{(vector chain rule, through } \eta\text{)}
 > \\
-> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\frac{\partial \pi}{\partial \eta}}}}
+> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\frac{d \pi}{d \eta}}}}
 > && \text{(gradient of log-odds w.r.t. coefficients: } \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
 > \\
 > &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\pi(1-\pi)}}}
-> && \text{(derivative of probability w.r.t. log-odds: } \frac{\partial \pi}{\partial \eta} = \pi(1-\pi) \text{)}
+> && \text{(derivative of probability w.r.t. log-odds: } \frac{d \pi}{d \eta} = \pi(1-\pi) \text{)}
 > \end{aligned}
 > \tag{27}$$
 

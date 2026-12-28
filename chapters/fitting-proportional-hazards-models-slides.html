@@ -1494,7 +1494,7 @@ V_i &amp;= {{\bar{x}}_{i}} {\mathopen{}\left(1 - {{\bar{x}}_{i}}\right)\mathclos
 <span id="cb5-2"><a aria-label="2"></a>cox_four_info <span class="ot">&lt;-</span> <span class="fu">sum</span>(cox_four_means <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> cox_four_means))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>At the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> of the <a href="../chapters/proportional-hazards-models.html#def-loghaz">log hazard</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> in <a href="#/exm-ph-partial-score" class="quarto-xref">Example&nbsp;19</a>, the <a href="#/def-ph-risk-set-mean">risk-set covariate means</a> are 0.719, 0.562, and 0.719. By <a href="#/thm-ph-partial-hessian" class="quarto-xref">Theorem&nbsp;3</a> and <a href="#/exm-ph-risk-set-cov" class="quarto-xref">Example&nbsp;20</a>:</p>
+<p>At the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="../chapters/proportional-hazards-models.html#def-loghaz">log hazard</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> in <a href="#/exm-ph-partial-score" class="quarto-xref">Example&nbsp;19</a>, the <a href="#/def-ph-risk-set-mean">risk-set covariate means</a> are 0.719, 0.562, and 0.719. By <a href="#/thm-ph-partial-hessian" class="quarto-xref">Theorem&nbsp;3</a> and <a href="#/exm-ph-risk-set-cov" class="quarto-xref">Example&nbsp;20</a>:</p>
 <p><span id="eq-cox-four-hessian"><span class="math display">\[
 \begin{aligned}
 -\ell''^*(\hat{\beta})
@@ -1503,7 +1503,7 @@ V_i &amp;= {{\bar{x}}_{i}} {\mathopen{}\left(1 - {{\bar{x}}_{i}}\right)\mathclos
 \\ &amp;\approx 0.650
 \end{aligned}
 \tag{39}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error">estimated standard error</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal">inverse</a> of this number: <span class="math inline">\(1/\sqrt{0.650} \approx 1.24\)</span>. The <code>coxph()</code> function finds the same estimate and <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a>:</p>
+<p>The <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">inverse</a> of this number: <span class="math inline">\(1/\sqrt{0.650} \approx 1.24\)</span>. The <code>coxph()</code> function finds the same estimate and <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a>:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>cox_four <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb6-2"><a aria-label="2"></a>  <span class="at">years =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">7</span>),</span>
@@ -3072,6 +3072,51 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
+    </script><script>
+    // Shrink a displayed formula that is wider than its slide.
+    // A slide cuts off whatever runs past its right edge.
+    // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+    // so its own setting for wide formulas (displayOverflow) has no effect here.
+    // This waits until a slide is shown, and then measures its formulas.
+    (function () {
+      function edges(elements) {
+        const boxes = elements.map((element) => element.getBoundingClientRect());
+        return {
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+        };
+      }
+
+      // The width of the symbols alone: a formula's own box can be as wide as its list.
+      function symbolWidth(formula) {
+        const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+        return right - left;
+      }
+
+      function fitFormula(formula, slideRight) {
+        const { left } = formula.getBoundingClientRect();
+        const room = slideRight - left;
+        const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+        if (room <= 0 || needed <= room) return;
+        const size = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+      }
+
+      function fitSlide(slide) {
+        if (!slide) return;
+        const slideRight = slide.getBoundingClientRect().right;
+        // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+        [...slide.querySelectorAll('mjx-container[display="true"]')]
+          .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+          .forEach((formula) => fitFormula(formula, slideRight));
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.Reveal) return;
+        Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+        window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+      });
+    })();
     </script><script>
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current

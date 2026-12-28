@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-28: 0:49:19 (UTC)
+Last modified: 2026-12-28: 2:21:15 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -142,7 +142,7 @@ n_early <- sum(never$event == 1 & never$stop <= early_days)
 >
 > **Definition 1 (Swimmer plot, swimmer chart)**
 >
-> A **swimmer plot**, also called a **swimmer chart**, has one horizontal bar for each person. The bar’s length is the time that the person was followed. Colors and symbols on the bar show what happened to the person, and when [\[1\]](#ref-swimplot).
+> A **swimmer plot** (also called a **swimmer chart**) is a [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) with one horizontal bar for each person in a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). The length of the bar is the person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time. Colors and symbols on the bar show what happened to the person, and when [\[1\]](#ref-swimplot).
 
 > **NOTE:**
 >

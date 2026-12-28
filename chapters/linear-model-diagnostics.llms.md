@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 0:49:19 (UTC)
+Last modified: 2026-12-28: 2:21:15 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -506,13 +506,13 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 > crossprod(model.matrix(bw_lm2), bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     8.52651e-14
-> #> age         1.45519e-11
-> #> sexmale:age 3.63798e-12
+> #> sexmale     1.13687e-13
+> #> age         1.81899e-11
+> #> sexmale:age 6.36646e-12
 > sum(bw_resid)
-> #> [1] 2.61124e-13
+> #> [1] 2.45137e-13
 > sum(fitted(bw_lm2) * bw_resid)
-> #> [1] -5.02041e-10
+> #> [1] -5.09317e-10
 > ```
 >
 > All three are zero up to floating-point rounding error, as [Theorem 2](#thm-ols-resid-orthogonal) guarantees. Because the model includes an indicator for male babies, the entry of ${\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ for that indicator is zero too: the residuals for the male babies add up to zero, and so, subtracting from the overall sum, do the residuals for the female babies.
@@ -528,7 +528,7 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 > sum(resid(bw_lm0))
 > #> [1] -75.7726
 > sum(bw$age * resid(bw_lm0))
-> #> [1] -6.96332e-12
+> #> [1] -1.03171e-11
 > ```
 >
 > The age-weighted sum of the residuals is zero up to rounding error, but the residuals themselves do not add up to zero.
@@ -2981,7 +2981,7 @@ A single unusual [observation](https://morrison-lab.github.io/sds/exploratory-de
 >
 > **Definition 20 (Outlier in a regression model)**
 >
-> An **outlier** in a regression model is “a point that does not fit the current model” [\[23, Sec. 7.3\]](#ref-faraway2002practical).
+> An **outlier** in a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) is an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) “that does not fit the current model” [\[23, Sec. 7.3\]](#ref-faraway2002practical).
 
 A large [residual](#def-resid-fitted) can show that an observation is an [outlier](#def-lm-outlier). To say how large is unusual, we compare the residual with its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd). The [standardized residual](#def-stred) does so, but an extreme observation also makes $\hat{\sigma}$ larger, which makes its own standardized residual smaller. The next definition avoids this problem.
 

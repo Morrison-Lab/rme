@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-28: 0:49:19 (UTC)
+Last modified: 2026-12-28: 2:21:15 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -526,7 +526,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 
 > **NOTE:**
 >
-> *Remark 1* (PRESS is leave-one-out cross-validation). Dividing [PRESS](#def-press) by $n$ gives the [leave-one-out cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-loocv) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [mean squared error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-mse): $k$-fold cross-validation with $k = n$, so that each [fold](https://morrison-lab.github.io/sds/model-validation.html#def-folds) holds one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Models [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the same $n$ observations therefore have the same ranking by PRESS and by leave-one-out cross-validation.
+> *Remark 1* (PRESS is leave-one-out cross-validation). Dividing [PRESS](#def-press) by $n$ gives the [leave-one-out cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-loocv) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [mean squared error](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse): $k$-fold cross-validation with $k = n$, so that each [fold](https://morrison-lab.github.io/sds/model-validation.html#def-folds) holds one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Models [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the same $n$ observations therefore have the same ranking by PRESS and by leave-one-out cross-validation.
 
 > **NOTE:**
 >

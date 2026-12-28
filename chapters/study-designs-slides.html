@@ -440,7 +440,7 @@ text-align: center;
 <p><span class="theorem-title"><strong>Definition 1 (Swimmer plot, swimmer chart)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a kind of graph; the examples that follow show it -->
 <!-- wiktionary-link: allow: the phrases have no entry of their own, and the everyday words do not explain the graph -->
-<p>A <strong>swimmer plot</strong>, also called a <strong>swimmer chart</strong>, has one horizontal bar for each person. The bar’s length is the time that the person was followed. Colors and symbols on the bar show what happened to the person, and when <span class="citation" data-cites="swimplot"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
+<p>A <strong>swimmer plot</strong> (also called a <strong>swimmer chart</strong>) is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graph</a> with one horizontal bar for each person in a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>. The length of the bar is the person’s <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time. Colors and symbols on the bar show what happened to the person, and when <span class="citation" data-cites="swimplot"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-swimmer-trial" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Time in remission in the 6-MP trial)</strong></span> <span class="citation" data-cites="freireich1963effect"><span class="nocase">Freireich et al.</span> <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> studied children whose acute leukemia was in remission. In each of 21 pairs of children, <!-- check-term-links: allow: a pair here is two matched children, not an ordered pair of a Cartesian product --> a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice" class="cross-site-xref">random choice</a> assigned one child to the drug 6-mercaptopurine (6-MP), and the other to a placebo. Each child was followed until the leukemia came back (a relapse) or the study ended.</p>
@@ -1993,6 +1993,51 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
+    </script><script>
+    // Shrink a displayed formula that is wider than its slide.
+    // A slide cuts off whatever runs past its right edge.
+    // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+    // so its own setting for wide formulas (displayOverflow) has no effect here.
+    // This waits until a slide is shown, and then measures its formulas.
+    (function () {
+      function edges(elements) {
+        const boxes = elements.map((element) => element.getBoundingClientRect());
+        return {
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+        };
+      }
+
+      // The width of the symbols alone: a formula's own box can be as wide as its list.
+      function symbolWidth(formula) {
+        const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+        return right - left;
+      }
+
+      function fitFormula(formula, slideRight) {
+        const { left } = formula.getBoundingClientRect();
+        const room = slideRight - left;
+        const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+        if (room <= 0 || needed <= room) return;
+        const size = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+      }
+
+      function fitSlide(slide) {
+        if (!slide) return;
+        const slideRight = slide.getBoundingClientRect().right;
+        // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+        [...slide.querySelectorAll('mjx-container[display="true"]')]
+          .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+          .forEach((formula) => fitFormula(formula, slideRight));
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.Reveal) return;
+        Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+        window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+      });
+    })();
     </script><script>
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current

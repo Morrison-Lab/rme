@@ -406,43 +406,36 @@ text-align: center;
 <p>A <a href="#/def-ph-model">proportional hazards model</a> fills the gap. <!-- check-forward-crossrefs: allow: says why the chapter needs the model that it goes on to define --> It lets the hazard rise and fall over time in any way, and it assumes that each covariate multiplies the hazard by a factor that stays the same over time.</p>
 <p>This chapter defines the model, derives its properties, and checks its main assumption with <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graphs</a>. It then shows what can go wrong when we read a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, and how to compare groups by their mean time without the event instead. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> We begin with a review of the exponential distribution.</p>
 </section><section class="slide level2"><div id="exr-review-exp-dist" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1</strong></span> Recall the key characteristics of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a>:</p>
-<ul>
-<li>
-<a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> <span class="math inline">\(\mathbb{f}(t)\)</span>
-</li>
-<li>
-<a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span>
-</li>
-<li>
-<a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard function</a> <span class="math inline">\({\mathbb{h}}(t)\)</span>
-</li>
-</ul>
+<p><span class="theorem-title"><strong>Exercise 1 (Survival function of an exponential time)</strong></span> Suppose <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>. For <span class="math inline">\(t \ge 0\)</span>, its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> is:</p>
+<p><span id="eq-review-exp-density"><span class="math display">\[\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t} \tag{1}\]</span></span></p>
+<p>Derive the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span> for <span class="math inline">\(t \ge 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-review-exp-dist" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span><span id="eqn-33ba6464" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 1</em> (Survival function of an exponential time). </span><a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">Integrate</a> the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> over the times after <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-sol-exp-surv"><span class="math display">\[
 \begin{aligned}
-\mathbb{p}(t) &amp;= \lambda e^{-\lambda t}\\
-\mathbb{S}(t) &amp;= e^{-\lambda t}\\
-{\mathbb{h}}(t) &amp;= \lambda
+\mathbb{S}(t)
+&amp;= \int_{u=t}^{\infty} \mathbb{f}(u) \, du
+\\ &amp;\quad \text{(survival is the integral of the density function after } t \text{)}
+\\ &amp;= \int_{u=t}^{\infty} {\lambda}\text{e}^{-{\lambda}u} \, du
+\\ &amp;\quad \text{(substitute the exponential density function)}
+\\ &amp;= \lim_{b \to \infty} \int_{u=t}^{b} {\lambda}\text{e}^{-{\lambda}u} \, du
+\\ &amp;\quad \text{(definition of an improper integral)}
+\\ &amp;= \lim_{b \to \infty} \mathopen{}\left[-\text{e}^{-{\lambda}u}\right]\mathclose{}_{u=t}^{b}
+\\ &amp;\quad \text{(} -\text{e}^{-{\lambda}u} \text{ has derivative } {\lambda}\text{e}^{-{\lambda}u} \text{)}
+\\ &amp;= \text{e}^{-{\lambda}t} - \lim_{b \to \infty} \text{e}^{-{\lambda}b}
+\\ &amp;\quad \text{(evaluate at both ends; only one term depends on } b \text{)}
+\\ &amp;= \text{e}^{-{\lambda}t} - 0
+\\ &amp;\quad \text{(} \text{e}^{-{\lambda}b} \to 0 \text{, because } {\lambda}&gt; 0 \text{)}
+\\ &amp;= \text{e}^{-{\lambda}t}
+\\ &amp;\quad \text{(subtract 0)}
 \end{aligned}
-\]</span></span></p>
-<aside class="notes"><p>Note that the exponential distribution has <strong>constant hazard</strong>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+\tag{2}\]</span></span></p>
+<p>The first step uses <a href="../chapters/intro-to-survival-analysis.html#thm-survival-expressions-1">Theorem: Equivalent expressions for the survival function</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-exp-surv" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Survival function of the exponential distribution)</strong></span> If <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with rate <span class="math inline">\(\lambda &gt; 0\)</span>, then for <span class="math inline">\(t \ge 0\)</span>:</p>
-<p><span id="eqn-dd13f80e" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t) = e^{-\lambda t}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 1 (Survival function of the exponential distribution)</strong></span> If <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, then for <span class="math inline">\(t \ge 0\)</span>, its <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> is:</p>
+<p><span id="eq-exp-surv"><span class="math display">\[\mathbb{S}(t) = \text{e}^{-{\lambda}t} \tag{3}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-review-exp-dist" class="quarto-xref">Exercise&nbsp;1</a>, worked in <a href="#/sol-review-exp-dist" class="quarto-xref">Solution&nbsp;1</a>.</p>
@@ -458,13 +451,44 @@ text-align: center;
 </div>
 <p>The formula gives <span class="math inline">\(\mathbb{S}(5) =\)</span> 0.6065, and <code><a href="https://rdrr.io/r/stats/Exponential.html">pexp()</a></code> gives 0.6065, so the two agree.</p>
 </div>
+</section><section class="slide level2"><div id="exr-exp-hazard" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Hazard function of an exponential time)</strong></span> Suppose <span class="math inline">\(T\)</span> has the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> of <a href="#/exr-review-exp-dist" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+<p>Derive the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard function</a> <span class="math inline">\({\mathbb{h}}(t)\)</span> for <span class="math inline">\(t \ge 0\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-exp-hazard" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em> (Hazard function of an exponential time). </span>Divide the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density function</a> by the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>:</p>
+<p><span id="eq-sol-exp-hazard"><span class="math display">\[
+\begin{aligned}
+{\mathbb{h}}(t)
+&amp;= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
+\\ &amp;\quad \text{(hazard equals density over survival)}
+\\ &amp;= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
+\\ &amp;\quad \text{(substitute the exponential density and survival function)}
+\\ &amp;= {\lambda}
+\\ &amp;\quad \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p>The first step uses <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">Theorem: Hazard equals density over survival</a>, and the survival function comes from <a href="#/thm-exp-surv" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<aside class="notes"><p>The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> has <strong>constant <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a></strong>: <span class="math inline">\({\mathbb{h}}(t)\)</span> does not depend on <span class="math inline">\(t\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
 </section><section class="slide level2"><div id="thm-exp-hazard" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Constant hazard of the exponential distribution)</strong></span> If <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with rate <span class="math inline">\(\lambda &gt; 0\)</span>, then for <span class="math inline">\(t \ge 0\)</span>:</p>
-<p><span id="eqn-c85850e8" class="equation-anchor-auto"><span class="math display">\[{\mathbb{h}}(t) = \lambda\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 2 (Constant hazard of the exponential distribution)</strong></span> If <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, then for <span class="math inline">\(t \ge 0\)</span>, its <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard function</a> is:</p>
+<p><span id="eq-exp-hazard"><span class="math display">\[{\mathbb{h}}(t) = {\lambda} \tag{5}\]</span></span></p>
 <p>In other words, the exponential distribution has <strong>constant hazard</strong>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-review-exp-dist" class="quarto-xref">Exercise&nbsp;1</a>, worked in <a href="#/sol-review-exp-dist" class="quarto-xref">Solution&nbsp;1</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-exp-hazard" class="quarto-xref">Exercise&nbsp;2</a>, worked in <a href="#/sol-exp-hazard" class="quarto-xref">Solution&nbsp;2</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-hazard" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Hazard of an exponential time at several times)</strong></span> Suppose an event time <span class="math inline">\(T\)</span> is exponential with rate <span class="math inline">\(\lambda = 0.1\)</span> events per year. The hazard is the density divided by the survival function. The code below computes it at three times:</p>
@@ -510,7 +534,7 @@ text-align: center;
 <!-- wiktionary-link: no-entry: Conditional hazard function -->
 <!-- wiktionary-link: no-entry: conditional hazard -->
 <p>The <strong>conditional hazard function</strong>, or <strong>conditional hazard</strong>, of <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(T\)</span> at value <span class="math inline">\(t\)</span>, given <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, is the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf" class="cross-site-xref">conditional density</a> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> <span class="math inline">\(T=t\)</span>, given <span class="math inline">\(T \ge t\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 49]</a></span>:</p>
-<p><span id="eq-def-cond-haz"><span class="math display">\[{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{1}\]</span></span></p>
+<p><span id="eq-def-cond-haz"><span class="math display">\[{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{6}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-base-hazard" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Baseline hazard, base hazard, reference hazard)</strong></span> &nbsp;</p>
@@ -518,7 +542,7 @@ text-align: center;
 <!-- wiktionary-link: no-entry: base hazard -->
 <!-- wiktionary-link: no-entry: reference hazard -->
 <p>The <strong>baseline hazard</strong> (also called the <strong>base hazard</strong> or <strong>reference hazard</strong>) is the <a href="#/def-cond-hazard">conditional hazard function</a> for the subpopulation of individuals whose <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are all equal to their <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference levels</a> <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[3, p. 228]</a></span>. It is denoted <span class="math inline">\({\mathbb{h}}_0(t)\)</span> or <span class="math inline">\(\lambda_0(t)\)</span>:</p>
-<p><span id="eq-def-baseline-haz"><span class="math display">\[{\mathbb{h}}_0(t) \stackrel{\text{def}}{=}{\mathbb{h}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{2}\]</span></span></p>
+<p><span id="eq-def-baseline-haz"><span class="math display">\[{\mathbb{h}}_0(t) \stackrel{\text{def}}{=}{\mathbb{h}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{7}\]</span></span></p>
 </div>
 <aside class="notes"><p>The baseline hazard is <em>somewhat</em> analogous to the intercept term in <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression</a>, but it is <strong>not</strong> a <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a>.</p>
 <style type="text/css">
@@ -591,13 +615,13 @@ Figure&nbsp;1: <a href="#/def-cond-hazard">Conditional hazard functions</a> of d
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span id="eq-def-baseline-cuhaz"><span class="math display">\[{\mathbb{H}}_0(t) \stackrel{\text{def}}{=}{\mathbb{H}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{3}\]</span></span></p>
+      }</style></aside><p><span id="eq-def-baseline-cuhaz"><span class="math display">\[{\mathbb{H}}_0(t) \stackrel{\text{def}}{=}{\mathbb{H}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-baseline-surv" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Baseline survival function)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Baseline survival function -->
 <p>The <strong>baseline survival function</strong> is the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for the subpopulation of individuals whose <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are all equal to their <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference levels</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 283]</a></span>:</p>
-<p><span id="eq-def-baseline-surv"><span class="math display">\[\mathbb{S}_0(t) \stackrel{\text{def}}{=}\mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{4}\]</span></span></p>
+<p><span id="eq-def-baseline-surv"><span class="math display">\[\mathbb{S}_0(t) \stackrel{\text{def}}{=}\mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{9}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-baseline-surv-us-sex" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Baseline survival for US females)</strong></span> <a href="#/exm-cond-hazard-us-sex" class="quarto-xref">Example&nbsp;3</a> uses females as the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a>. <a href="#/fig-baseline-surv-us-sex" class="quarto-xref">Figure&nbsp;2</a> plots their <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>, which is the <a href="#/def-baseline-surv">baseline survival function</a>, if the 2004 <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a> applied at every age.</p>
@@ -654,14 +678,14 @@ Figure&nbsp;2: <a href="#/def-baseline-surv">Baseline survival function</a> for 
 <!-- wiktionary-link: no-entry: log-hazard -->
 <!-- no-graph: exm-loghaz-us-sex graphs it, after the conditional and baseline versions -->
 <p>The <strong>log-hazard function</strong>, or <strong>log-hazard</strong>, is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard function</a>. It is denoted <span class="math inline">\(\eta(t)\)</span>:</p>
-<p><span id="eq-def-loghaz"><span class="math display">\[\eta(t) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}} \tag{5}\]</span></span></p>
+<p><span id="eq-def-loghaz"><span class="math display">\[\eta(t) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}} \tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-cond-loghaz" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Conditional log-hazard function, conditional log-hazard)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Conditional log-hazard function -->
 <!-- wiktionary-link: no-entry: conditional log-hazard -->
 <p>The <strong>conditional log-hazard function</strong>, or <strong>conditional log-hazard</strong>, is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a> of the <a href="#/def-cond-hazard">conditional hazard function</a>. It is denoted <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>:</p>
-<p><span id="eq-def-cond-loghaz"><span class="math display">\[\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \tag{6}\]</span></span></p>
+<p><span id="eq-def-cond-loghaz"><span class="math display">\[\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \tag{11}\]</span></span></p>
 </div>
 <aside class="notes"><p>In contrast with Poisson regression, here <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> depends on <strong>both</strong> <span class="math inline">\(t\)</span> <strong>and</strong> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 <style type="text/css">
@@ -678,7 +702,7 @@ Figure&nbsp;2: <a href="#/def-baseline-surv">Baseline survival function</a> for 
 <p><span class="theorem-title"><strong>Definition 7 (Baseline log-hazard)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Baseline log-hazard -->
 <p>The <strong>baseline log-hazard</strong> is the <a href="#/def-cond-loghaz">conditional log-hazard function</a> for the subpopulation of individuals whose <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are all equal to their <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference levels</a>. It is denoted <span class="math inline">\(\eta_0(t)\)</span>:</p>
-<p><span id="eq-def-base-loghaz"><span class="math display">\[\eta_0(t) \stackrel{\text{def}}{=}\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{7}\]</span></span></p>
+<p><span id="eq-def-base-loghaz"><span class="math display">\[\eta_0(t) \stackrel{\text{def}}{=}\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-loghaz-us-sex" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Log-hazards of death for US males and females)</strong></span> <a href="#/fig-loghaz-us-sex" class="quarto-xref">Figure&nbsp;3</a> plots the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithms</a> of the two <a href="#/def-cond-hazard">hazards</a> in <a href="#/fig-cond-hazard-us-sex" class="quarto-xref">Figure&nbsp;1</a>.</p>
@@ -718,7 +742,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= -7.66
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>For males, the log-hazard at age 22 is:</p>
 <p><span id="eq-loghaz-us-male"><span class="math display">\[
 \begin{aligned}
@@ -728,7 +752,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= -6.56
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-haz-from-loghaz" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The hazard is the exponential of the log-hazard)</strong></span> The <a href="#/def-cond-hazard">conditional hazard function</a> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential function</a> of the <a href="#/def-cond-loghaz">conditional log-hazard function</a>:</p>
@@ -736,7 +760,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \begin{aligned}
 {\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {\operatorname{exp}\mathopen{}\left\{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The first step uses <a href="#/def-cond-loghaz" class="quarto-xref">Definition&nbsp;6</a>:</p>
@@ -746,13 +770,13 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} &amp;&amp; \text{(definition of conditional log-hazard)} \\
 &amp;= {\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;&amp; \text{(the exponential function inverts the logarithm)}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-diffloghaz" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (difference in log-hazards)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: difference in log-hazards -->
 <p>The <strong>difference in log-hazards</strong> at time <span class="math inline">\(t\)</span> between <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>, denoted <span class="math inline">\(\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span>, is the <a href="#/def-cond-loghaz">conditional log-hazard</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> minus the conditional log-hazard for <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
-<p><span id="eq-def-diffloghaz"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{12}\]</span></span></p>
+<p><span id="eq-def-diffloghaz"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-diff-loghaz" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Difference of log-hazards vs hazard ratio)</strong></span> If <span class="math inline">\(\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> is the <a href="#/def-diffloghaz">difference in log-hazard</a> between covariate patterns <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> at time <span class="math inline">\(t\)</span>, and <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> is corresponding hazard ratio, then:</p>
@@ -771,7 +795,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \\
 &amp;\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} &amp;&amp; \text{(definition of hazard ratio)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-hazard-ratio-diffloghaz" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Hazard ratio vs difference of log-hazards)</strong></span> <span id="eqn-dd5ff8d1" class="equation-anchor-auto"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}\]</span></span></p>
@@ -784,13 +808,13 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= {\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}\right\}\mathclose{}} &amp;&amp; \text{(inverse relationship between exponential and logarithm)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} &amp;&amp; \text{(applying the log-hazard-difference theorem)}
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-difflog-hazard-from-baseline" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (difference in log-hazard from baseline)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: difference in log-hazard from baseline -->
 <p>The <strong>difference in log-hazard from baseline</strong> at time <span class="math inline">\(t\)</span> <!-- check-term-links: allow: the bold name is the term this div defines --> for <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, denoted <span class="math inline">\(\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, is the <a href="#/def-diffloghaz">difference in log-hazards</a> between <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and the covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> of the <a href="#/def-base-hazard">baseline hazard</a>:</p>
-<p><span id="eq-def-diffloghaz-from-baseline"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\Delta\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{15}\]</span></span></p>
+<p><span id="eq-def-diffloghaz-from-baseline"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\Delta\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-loghaz-decomp" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (Decomposition of log-hazard)</strong></span> <span id="eqn-e1dfb99e" class="equation-anchor-auto"><span class="math display">\[
@@ -808,13 +832,13 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;\stackrel{\text{def}}{=}\eta_0(t) + \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) &amp;&amp; \text{(definition of difference in log-hazards)} \\
 &amp;\stackrel{\text{def}}{=}\eta_0(t) + \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;&amp; \text{(definition of difference in log-hazard from baseline)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-hr-vs-baseline" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Hazard ratio versus baseline)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: hazard ratio versus baseline, hazard factor -->
 <p>The <strong>hazard ratio versus baseline</strong>, or <strong>hazard factor</strong>, for <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> at time <span class="math inline">\(t\)</span>, denoted <span class="math inline">\(\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, is the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> comparing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to the covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> of the <a href="#/def-base-hazard">baseline hazard</a>:</p>
-<p><span id="eq-def-hr-vs-0"><span class="math display">\[\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{17}\]</span></span></p>
+<p><span id="eq-def-hr-vs-0"><span class="math display">\[\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{22}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-hazard-ratio-vs-baseline" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (Hazard factor from difference of log-hazard from baseline)</strong></span> <span id="eqn-6490943b" class="equation-anchor-auto"><span class="math display">\[\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= {\operatorname{exp}\mathopen{}\left\{\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\]</span></span></p>
@@ -830,11 +854,11 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \\
 &amp;\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &amp;&amp; \text{(shorthand notation for log-hazard difference from baseline)}
 \end{aligned}
-\tag{18}\]</span></span></p>
+\tag{23}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-diffloghaz-log-HR" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 3 (The difference in log-hazard from baseline equals the log of the hazard ratio versus baseline)</strong></span> By <a href="#/thm-diff-loghaz" class="quarto-xref">Theorem&nbsp;4</a>, the <a href="#/def-difflog-hazard-from-baseline">difference in log-hazard from baseline</a> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a> of the <a href="#/def-hr-vs-baseline">hazard ratio versus baseline</a> <span class="math inline">\(\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>:</p>
-<p><span id="eq-diffloghaz-log-hr"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{\theta_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \tag{19}\]</span></span></p>
+<p><span id="eq-diffloghaz-log-hr"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{\theta_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The three steps use <a href="#/def-difflog-hazard-from-baseline" class="quarto-xref">Definition&nbsp;9</a>, <a href="#/thm-diff-loghaz" class="quarto-xref">Theorem&nbsp;4</a>, and <a href="#/def-hr-vs-baseline" class="quarto-xref">Definition&nbsp;10</a>, in that order:</p>
@@ -845,7 +869,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= {\operatorname{log}\mathopen{}\left\{\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\right\}\mathclose{}} &amp;&amp; \text{(applying the log-hazard-difference theorem with } \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)} \\
 &amp;\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &amp;&amp; \text{(definition of the hazard ratio versus baseline)}
 \end{aligned}
-\tag{20}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><aside class="notes"><p>As the second generalization, we let the base hazard, cumulative hazard, and survival functions depend on <span class="math inline">\(t\)</span>, but not on any covariates (for now). We can do this using either parametric or semi-parametric approaches.</p>
 <style type="text/css">
@@ -860,15 +884,15 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
           display:block!important;
       }</style></aside><div id="def-ph-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Cox proportional hazards model)</strong></span> The <strong>Cox proportional hazards</strong> model <span class="citation" data-cites="cox1972regression"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> for a time-to-event outcome <span class="math inline">\(T\)</span> is a model where the <a href="#/def-difflog-hazard-from-baseline">difference in log-hazard from the baseline</a> log-hazard is equal to a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>:</p>
-<p><span id="eq-ph-diffloghaz"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{21}\]</span></span></p>
+<p><span id="eq-ph-diffloghaz"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{26}\]</span></span></p>
 </div>
 </section><section class="slide level2"><p>Equivalently:</p>
 <div id="lem-ph-lincomp" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1 (Log-hazard as baseline plus a linear combination)</strong></span> In a proportional hazards model (that is, if <a href="#/eq-ph-diffloghaz" class="quarto-xref">Equation&nbsp;21</a> holds):</p>
-<p><span id="eq-ph-lincomp"><span class="math display">\[\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{22}\]</span></span></p>
+<p><span class="theorem-title"><strong>Lemma 1 (Log-hazard as baseline plus a linear combination)</strong></span> In a proportional hazards model (that is, if <a href="#/eq-ph-diffloghaz" class="quarto-xref">Equation&nbsp;26</a> holds):</p>
+<p><span id="eq-ph-lincomp"><span class="math display">\[\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{27}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/thm-loghaz-decomp" class="quarto-xref">Theorem&nbsp;5</a> and <a href="#/eq-ph-diffloghaz" class="quarto-xref">Equation&nbsp;21</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/thm-loghaz-decomp" class="quarto-xref">Theorem&nbsp;5</a> and <a href="#/eq-ph-diffloghaz" class="quarto-xref">Equation&nbsp;26</a>.</p>
 <p><span id="eq-log-hazard-as-baseline-plus-1"><span class="math display">\[
 \begin{aligned}
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -876,7 +900,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(substituting the PH model's log-hazard difference)} \\
 &amp;= \eta_0(t) + \beta_1 x_1+ \dots + \beta_p x_p&amp;&amp; \text{(expanding dot product into summation)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 <aside class="notes"><p>In a proportional hazards model, the <a href="#/def-base-loghaz">baseline log-hazard</a> is analogous to the intercept term in a <a href="../chapters/Intro-to-GLMs.html#def-glm">generalized linear model</a>, except that the baseline log-hazard depends on time, <span class="math inline">\(t\)</span>.</p>
 <style type="text/css">
@@ -896,7 +920,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-difference-of-log-hazards-between-2"><span class="math display">\[
@@ -908,7 +932,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} &amp;&amp; \text{(canceling shared baseline log-hazard } \eta_0(t)\text{)} \\
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(factoring out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-hazard-ratio-ph" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Hazard ratio under proportional hazards)</strong></span> If <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, then:</p>
@@ -921,7 +945,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 \end{aligned}
-\tag{26}\]</span></span></p>
+\tag{31}\]</span></span></p>
 <p>where <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the difference in covariate vectors.</p>
 </div>
 </section><section class="slide level2"><div class="proof">
@@ -938,13 +962,13 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>Expanding the definition of <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}\)</span>, the first equality writes the ratio as the exponential of a difference of logarithms; the second applies the <a href="#/def-diffloghaz">definition</a> of <span class="math inline">\(\Delta\eta\)</span> as that difference; the third is <a href="#/lem-diffloghaz-ph" class="quarto-xref">Lemma&nbsp;2</a>; and the last substitutes <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><p>So for <a href="#/def-ph-model">proportional hazards models</a>, we can write the hazard ratio using a shorthand notation:</p>
 <p><span id="eqn-1023d1a5" class="equation-anchor-auto"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})  = \text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\]</span></span></p>
 </section><section class="slide level2"><div id="lem-ph-diffloghaz-0" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 3 (Difference of log-hazard from baseline)</strong></span> <span id="eq-diffloghaz-0-ph"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{28}\]</span></span></p>
+<p><span class="theorem-title"><strong>Lemma 3 (Difference of log-hazard from baseline)</strong></span> <span id="eq-diffloghaz-0-ph"><span class="math display">\[\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{33}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#/lem-diffloghaz-ph" class="quarto-xref">Lemma&nbsp;2</a>.</p>
@@ -955,7 +979,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(applying the PH log-hazard-difference lemma with } \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)} \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(evaluating vector difference)}
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-hazard-ratio-vs-baseline-ph" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Hazard ratio versus baseline under proportional hazards)</strong></span> If <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, then:</p>
@@ -972,7 +996,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} &amp;&amp; \text{(substituting the log-hazard difference from baseline)}
 \end{aligned}
-\tag{30}\]</span></span></p>
+\tag{35}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-ph-haz-decomp" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Proportional-hazards decomposition of the hazard)</strong></span> <span id="eqn-44ba142e" class="equation-anchor-auto"><span class="math display">\[{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\]</span></span></p>
@@ -988,7 +1012,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= {\mathbb{h}}_0(t) \cdot {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} &amp;&amp; \text{(exponentiating the baseline log-hazard gives the baseline hazard)} \\
 &amp;= {\mathbb{h}}_0(t) \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;&amp; \text{(hazard factor under proportional hazards)}
 \end{aligned}
-\tag{31}\]</span></span></p>
+\tag{36}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-risk-score" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Risk Score (hazard multiplier, partial hazard))</strong></span> In a Cox proportional hazards model (see <a href="#/def-ph-model" class="quarto-xref">Definition&nbsp;11</a>) with coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <strong>risk score</strong> (also called the <strong>hazard multiplier</strong> or <strong>partial hazard</strong>) for a subject with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is:</p>
@@ -1009,7 +1033,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 <p><span class="theorem-title"><strong>Theorem 9 (The log-hazard is the baseline log-hazard plus a linear combination of the covariates)</strong></span> If <span class="math inline">\({\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> and <span class="math inline">\(\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span>, then the <a href="#/def-loghaz">log-hazard</a> is the <a href="#/def-base-loghaz">baseline log-hazard</a> plus a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>:</p>
 <p><span id="eq-ph-also"><span class="math display">\[
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \beta_1x_1+\cdots+\beta_px_p
-\tag{32}\]</span></span></p>
+\tag{37}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-ph-also"><span class="math display">\[
@@ -1023,7 +1047,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(log inverts exp)} \\
 &amp;= \eta_0(t) + \beta_1x_1+\cdots+\beta_px_p &amp;&amp; \text{(definition of dot product)}
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{38}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-ph-also" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Log-hazards of relapse with and without 6-MP)</strong></span> In the <a href="../chapters/nonparametric-survival-analysis.html#exm-6mp-leukemia">6-MP leukemia trial</a>, suppose that the time to relapse has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> in each arm. Let <span class="math inline">\(x= 1\)</span> for 6-MP and <span class="math inline">\(x= 0\)</span> for placebo. Each arm’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> by its number of relapses divided by its person-weeks of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>:</p>
@@ -1059,7 +1083,7 @@ Figure&nbsp;3: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-semi-parametric-cox" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (The Cox model is semi-parametric)</strong></span> In a clinical trial, 42 children with leukemia received either 6-MP or a placebo <span class="citation" data-cites="freireich1963effect"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is the time to relapse. Let <span class="math inline">\(x= 1\)</span> for the 6-MP group and <span class="math inline">\(x= 0\)</span> for the placebo group. The <a href="#/def-ph-model">Cox proportional hazards model</a> for these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> is:</p>
-<p><span id="eq-semi-parametric-cox"><span class="math display">\[{\mathbb{h}}(t|x) = {\mathbb{h}}_0(t) {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{34}\]</span></span></p>
+<p><span id="eq-semi-parametric-cox"><span class="math display">\[{\mathbb{h}}(t|x) = {\mathbb{h}}_0(t) {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{39}\]</span></span></p>
 <p>It has one parameter, <span class="math inline">\(\beta\)</span>. Its unspecified function is the <a href="#/def-base-hazard">baseline hazard</a> <span class="math inline">\({\mathbb{h}}_0(t)\)</span>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">library</span>(survival)</span>
@@ -1103,8 +1127,8 @@ Figure&nbsp;4: The <a href="#/def-base-cuhaz">baseline cumulative hazard</a> <a 
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-semi-parametric-counterexample" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (An exponential model is not semi-parametric (counterexample))</strong></span> Suppose that the <a href="#/def-base-hazard">baseline hazard</a> in <a href="#/eq-semi-parametric-cox" class="quarto-xref">Equation&nbsp;34</a> is a constant, <span class="math inline">\({\lambda}_0\)</span>:</p>
-<p><span id="eq-exponential-ph-relapse"><span class="math display">\[{\mathbb{h}}(t|x) = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{35}\]</span></span></p>
+<p><span class="theorem-title"><strong>Example 8 (An exponential model is not semi-parametric (counterexample))</strong></span> Suppose that the <a href="#/def-base-hazard">baseline hazard</a> in <a href="#/eq-semi-parametric-cox" class="quarto-xref">Equation&nbsp;39</a> is a constant, <span class="math inline">\({\lambda}_0\)</span>:</p>
+<p><span id="eq-exponential-ph-relapse"><span class="math display">\[{\mathbb{h}}(t|x) = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{40}\]</span></span></p>
 <p>The two parameters of this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential model</a> are <span class="math inline">\({\lambda}_0\)</span> and <span class="math inline">\(\beta\)</span>. The model leaves no function unspecified, so it is a <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model" class="cross-site-xref">parametric model</a>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>relapse_exp <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
@@ -1145,7 +1169,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </section><section class="slide level2"><p>Alternatively, we could define <span class="math inline">\(\beta_0(t) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_0(t)\right\}\mathclose{}}\)</span>, and then: <!-- check-informal-definitions: allow: local notation for one equation --></p>
 <p><span id="eq-ph-time-varying-intercept"><span class="math display">\[
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0(t) + \beta_1x_1+\cdots+\beta_px_p
-\tag{36}\]</span></span></p>
+\tag{41}\]</span></span></p>
 </section><section class="slide level2"><p>For two different individuals with <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span>, the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is:</p>
 <p><span id="eq-ph-hazard-ratio-two-patterns"><span class="math display">\[
 \begin{aligned}
@@ -1154,7 +1178,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;=\frac{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} &amp;&amp; \text{(hazard decomposition)} \\
 &amp;=\frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} &amp;&amp; \text{(cancel } {\mathbb{h}}_0(t)\text{)}
 \end{aligned}
-\tag{37}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <aside class="notes"><p>Under the proportional hazards model, this ratio (a.k.a. proportion) does not depend on <span class="math inline">\(t\)</span>. This property is a structural limitation of the model; it is called the <a href="#/def-pha"><strong>proportional hazards assumption</strong></a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1168,7 +1192,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-pha" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Proportional hazards)</strong></span> The <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> of an event time <span class="math inline">\(T\)</span> given covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <!-- check-term-links: allow: a happening such as a death, not a probability event --> has <strong>proportional hazards</strong> if the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span> between any two <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span> has the same value at every time <span class="math inline">\(t\)</span> <span class="citation" data-cites="wikipedia_proportional_hazards"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. That shared value is denoted <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span>:</p>
-<p><span id="eq-proportional-hazards-1"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \tag{38}\]</span></span></p>
+<p><span id="eq-proportional-hazards-1"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \tag{43}\]</span></span></p>
 </div>
 <aside class="notes"><p>Cox’s proportional hazards model has this property, with <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) = \frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}\)</span>.</p>
 <style type="text/css">
@@ -1206,7 +1230,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= \frac{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} &amp;&amp; \text{(applying the PH hazard decomposition)} \\
 &amp;= \frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\theta_{{\mathbb{h}}}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} &amp;&amp; \text{(canceling baseline hazard } {\mathbb{h}}_0(t)\text{)}
 \end{aligned}
-\tag{39}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p>Setting <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> in <a href="#/thm-hazard-ratio-vs-baseline-ph" class="quarto-xref">Theorem&nbsp;7</a> yields:</p>
 <p><span id="eq-relating-the-hazard-ratio-and-2"><span class="math display">\[
 \begin{aligned}
@@ -1215,7 +1239,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= {\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} &amp;&amp; \text{(dot product with the zero vector)} \\
 &amp;= 1 &amp;&amp; \text{(exponential of zero)}
 \end{aligned}
-\tag{40}\]</span></span></p>
+\tag{45}\]</span></span></p>
 </div>
 </section><section class="slide level2"><p>The proportional hazards model also has additional notable properties, which follow from <a href="#/thm-ph-haz-decomp" class="quarto-xref">Theorem&nbsp;8</a> and <a href="#/thm-hazard-ratio-vs-baseline-ph" class="quarto-xref">Theorem&nbsp;7</a>:</p>
 <p><span id="eq-relating-the-hazard-ratio-and-3"><span class="math display">\[
@@ -1228,13 +1252,13 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;={\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} &amp;&amp; \text{(substituting linear predictors)} \\
 &amp;={\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} &amp;&amp; \text{(factoring out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{41}\]</span></span></p>
+\tag{46}\]</span></span></p>
 </section><section class="slide level2"><p>Hence on the log scale, we have:</p>
 <div id="thm-diff-loghaz-lincom" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (The log hazard ratio is a linear combination of the covariate differences)</strong></span> If <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the elements of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
 <p><span id="eq-log-hazard-ratio-lincom"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\right\}\mathclose{}} = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\tag{42}\]</span></span></p>
+\tag{47}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof uses <a href="#/lem-diffloghaz-ph" class="quarto-xref">Lemma&nbsp;2</a>.</p>
@@ -1249,7 +1273,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
 \\
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} &amp;&amp; \text{(log-hazard difference lemma)}
 \end{aligned}
-\tag{43}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-diff-loghaz-lincom" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Log hazard ratios for 6-MP and placebo)</strong></span> In <a href="#/exm-ph-also" class="quarto-xref">Example&nbsp;6</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> for 6-MP is <span class="math inline">\(\hat{\beta}= -1.53\)</span>. By <a href="#/thm-diff-loghaz-lincom" class="quarto-xref">Theorem&nbsp;11</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratios</a> are:</p>
@@ -1299,7 +1323,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
 <p><span class="theorem-title"><strong>Theorem 12 (Cumulative hazards are also proportional to <span class="math inline">\({\mathbb{H}}_0(t)\)</span>)</strong></span> If <span class="math inline">\({\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= {\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, then:</p>
 <p><span id="eq-ph-cuhaz"><span class="math display">\[
 {\mathbb{H}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}){\mathbb{H}}_0(t)
-\tag{44}\]</span></span></p>
+\tag{49}\]</span></span></p>
 <p>where <span class="math inline">\({\mathbb{H}}_0(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}_0(u)du\)</span> is the <a href="#/def-base-cuhaz">baseline cumulative hazard</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof">
@@ -1311,7 +1335,7 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\int_{u=0}^t {\mathbb{h}}_0(u)du &amp;&amp; \text{(} \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{ does not depend on } u\text{)} \\
 &amp;= \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}){\mathbb{H}}_0(t) &amp;&amp; \text{(definition of } {\mathbb{H}}_0(t)\text{)}
 \end{aligned}
-\tag{45}\]</span></span></p>
+\tag{50}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-ph-cuhaz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Cumulative hazards of relapse with and without 6-MP)</strong></span> In <a href="#/exm-ph-also" class="quarto-xref">Example&nbsp;6</a>, the baseline (placebo) <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is constant, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-base-cuhaz">baseline cumulative hazard</a> at 10 weeks is <span class="math inline">\(10 \cdot 0.115 = 1.15\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> factor for 6-MP is <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217\)</span>. By <a href="#/thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at 10 weeks on 6-MP is <span class="math inline">\(0.217 \cdot 1.15 = 0.25\)</span>. In <a href="#/fig-ph-cuhaz" class="quarto-xref">Figure&nbsp;6</a>, the height of the 6-MP line is the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> of the placebo line at every time.</p>
@@ -1377,7 +1401,7 @@ Figure&nbsp;6: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right\}\mathclose{}} &amp;&amp; \text{(hazard factor under proportional hazards)} \\
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(simplifying } \log({\operatorname{exp}\mathopen{}\left\{(\right\}\mathclose{}}\cdot))\text{)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{51}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-log-nlog-surv" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 4 (Linear model for log-negative-log survival)</strong></span> <span id="eqn-ccda701b" class="equation-anchor-auto"><span class="math display">\[
@@ -1396,7 +1420,7 @@ Figure&nbsp;6: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(applying the parallel log-cumulative-hazard theorem)} \\
 &amp;= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}_0(t)\right\}\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(substituting baseline cumulative hazard } {\mathbb{H}}_0(t) = -\log \mathbb{S}_0(t)\text{)}
 \end{aligned}
-\tag{47}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-ph-surv" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 14 (Survival functions are exponential multiples of <span class="math inline">\(\mathbb{S}_0(t)\)</span>)</strong></span> <span id="eqn-a23e0f96" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\]</span></span></p>
@@ -1411,7 +1435,7 @@ Figure&nbsp;6: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{- {\mathbb{H}}_0(t)\right\}\mathclose{}}\right)\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(power rule for exponents } e^{ab} = (e^a)^b\text{)} \\
 &amp;= \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(survival in terms of cumulative hazard at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{: } \mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_0(t)\right\}\mathclose{}}\text{)}
 \end{aligned}
-\tag{48}\]</span></span></p>
+\tag{53}\]</span></span></p>
 </div>
 </section><section id="summary-of-proportional-hazards-model-structure-and-assumptions" class="slide level2" data-number="2.2"><h2>
 <span class="header-section-number">2.2</span> Summary of proportional hazards model structure and assumptions</h2>
@@ -1696,7 +1720,7 @@ Figure&nbsp;12: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 <p><span id="eq-population-hazard"><span class="math display">\[
 {\mathbb{h}}(t \mid a)
 = \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, A = a) \, {\mathbb{h}}(t \mid g, a)
-\tag{49}\]</span></span></p>
+\tag{54}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-population-hazard-proof"><span class="math display">\[
@@ -1720,7 +1744,7 @@ Figure&nbsp;12: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 &amp;= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, a) \, {\mathbb{h}}(t \mid g, a)
 &amp;&amp; \text{(Bayes)}
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{55}\]</span></span></p>
 <p>The first and third lines use the relation between <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">the hazard, the density, and the survival function</a>. The second line uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob" class="cross-site-xref">law of total probability</a>, and the last line uses <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes" class="cross-site-xref">Bayes’ theorem</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-depletion-susceptibles" class="theorem definition">
@@ -1729,7 +1753,7 @@ Figure&nbsp;12: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 <p>In the setting of <a href="#/thm-population-hazard" class="quarto-xref">Theorem&nbsp;15</a>, suppose that the two arms of a study have the same mix of <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> groups at baseline. <strong>Depletion of susceptibles</strong> has occurred by time <span class="math inline">\(t\)</span> if the arms no longer have the same mix among the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> <span class="citation" data-cites="wiktionary_depletion wiktionary_susceptibles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
 <p><span id="eq-depletion-susceptibles"><span class="math display">\[
 \mathbb{P}(G = g \mid T \ge t, A = 1) \ne \mathbb{P}(G = g \mid T \ge t, A = 0)
-\tag{51}\]</span></span></p>
+\tag{56}\]</span></span></p>
 <p>for at least one risk group <span class="math inline">\(g\)</span>.</p>
 </div>
 <p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> calls the result a “built-in selection bias” <!-- check-term-links: allow: a quoted name, not the bias of an estimator --> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>: a hazard ratio at time <span class="math inline">\(t\)</span> selects the people who survived to time <span class="math inline">\(t\)</span>, and the treatment affects that selection.</p>
@@ -1822,11 +1846,11 @@ Figure&nbsp;13: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 <p>If we could observe the risk group and adjust for it, the hazard ratio would be 2 at every time. In practice, we rarely know every cause of the event.</p>
 </div>
 </section><section class="slide level2"><div id="exr-hr-at-baseline" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (The hazard ratio at baseline)</strong></span> In a <a href="../chapters/causal-inference.html#sec-causal-rct">randomized experiment</a>, treatment multiplies the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> in every <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> group by <span class="math inline">\(\theta\)</span> at every time: <span class="math inline">\({\mathbb{h}}(t \mid g, 1) = \theta\, {\mathbb{h}}(t \mid g, 0)\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (The hazard ratio at baseline)</strong></span> In a <a href="../chapters/causal-inference.html#sec-causal-rct">randomized experiment</a>, treatment multiplies the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> in every <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> group by <span class="math inline">\(\theta\)</span> at every time: <span class="math inline">\({\mathbb{h}}(t \mid g, 1) = \theta\, {\mathbb{h}}(t \mid g, 0)\)</span>.</p>
 <p>Show that the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> at time 0 is <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-hr-at-baseline" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em> (The hazard ratio at baseline). </span></p>
+<p><span class="proof-title"><em>Solution 3</em> (The hazard ratio at baseline). </span></p>
 <!-- restated-ok: an answer for the setting of this exercise only -->
 <p>Everyone is still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at time 0, so conditioning on <span class="math inline">\(T \ge 0\)</span> changes nothing. Randomization gives both arms the same mix of the <span class="math inline">\(K\)</span> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> groups, so <span class="math inline">\(\mathbb{P}(G = g \mid T \ge 0, A = a) = \mathbb{P}(G = g)\)</span>. Then:</p>
 <p><span id="eq-hr-at-baseline"><span class="math display">\[
@@ -1850,7 +1874,7 @@ Figure&nbsp;13: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 &amp;= \theta\, {\mathbb{h}}(0 \mid 0)
 &amp;&amp; \text{(theorem)}
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>Dividing both sides by <span class="math inline">\({\mathbb{h}}(0 \mid 0)\)</span> gives a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> of <span class="math inline">\(\theta\)</span>. The first and last lines use <a href="#/thm-population-hazard" class="quarto-xref">Theorem&nbsp;15</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-hr-reporting" class="proof remark">
@@ -1871,7 +1895,7 @@ Figure&nbsp;13: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 <p><span class="theorem-title"><strong>Definition 16 (Restricted mean survival time)</strong></span> Let <span class="math inline">\(T\)</span> be a time-to-event variable, and let <span class="math inline">\(\tau &gt; 0\)</span> be a time horizon. The <strong>restricted mean survival time</strong> up to <span class="math inline">\(\tau\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> of the event-free time up to <span class="math inline">\(\tau\)</span> <span class="citation" data-cites="wiktionary_restricted wiktionary_mean_survival_time"><a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>:</p>
 <p><span id="eq-def-rmst"><span class="math display">\[
 \mu(\tau) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\min\mathopen{}\left(T, \tau\right)\mathclose{}}\right]\mathclose{}}
-\tag{53}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <p><span class="citation" data-cites="royston2013restricted"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-rmst-five" class="theorem example">
@@ -1887,7 +1911,7 @@ Figure&nbsp;13: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 \mu(10)
 = \frac{2 + 4 + 7 + 10 + 10}{5}
 = 6.6 \text{ years}
-\tag{54}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p><a href="#/fig-rmst-five" class="quarto-xref">Figure&nbsp;14</a> draws each person as a bar. Each bar is one fifth of a unit high, so the shaded area is also 6.6. The outline of the bars is the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>: at time <span class="math inline">\(t\)</span>, its height is the share of people who have no event by time <span class="math inline">\(t\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>bars <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb27-2"><a aria-label="2"></a>  <span class="at">end =</span> restricted,</span>
@@ -1926,7 +1950,7 @@ Figure&nbsp;14: Event-free time before 10 years for five hypothetical people, on
 <p><span class="theorem-title"><strong>Theorem 16 (The restricted mean is an area under the survival curve)</strong></span> If <span class="math inline">\(T\)</span> is a nonnegative time-to-event variable with <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span>, then its <a href="#/def-rmst">restricted mean survival time</a> up to a horizon <span class="math inline">\(\tau &gt; 0\)</span> is the area under <span class="math inline">\(\mathbb{S}(t)\)</span> from 0 to <span class="math inline">\(\tau\)</span>:</p>
 <p><span id="eq-rmst-area"><span class="math display">\[
 \mu(\tau) = \int_{t=0}^{\tau} \mathbb{S}(t) \, dt
-\tag{55}\]</span></span></p>
+\tag{60}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(T_\tau \stackrel{\text{def}}{=}{\min\mathopen{}\left(T, \tau\right)\mathclose{}}\)</span>, with <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}_{T_\tau}(t)\)</span>. If <span class="math inline">\(t &lt; \tau\)</span>, then <span class="math inline">\(T_\tau &gt; t\)</span> exactly when <span class="math inline">\(T &gt; t\)</span>. If <span class="math inline">\(t \ge \tau\)</span>, then <span class="math inline">\(T_\tau\)</span> can’t exceed <span class="math inline">\(t\)</span>, because <span class="math inline">\(T_\tau\)</span> is at most the horizon. So the survival function of <span class="math inline">\(T_\tau\)</span> matches that of <span class="math inline">\(T\)</span> until the horizon, and then it is 0:</p>
@@ -1936,7 +1960,7 @@ Figure&nbsp;14: Event-free time before 10 years for five hypothetical people, on
 \mathbb{S}(t), &amp; t &lt; \tau \\
 0, &amp; t \ge \tau
 \end{cases}
-\tag{56}\]</span></span></p>
+\tag{61}\]</span></span></p>
 <p>Therefore:</p>
 <p><span id="eq-rmst-area-proof"><span class="math display">\[
 \begin{aligned}
@@ -1956,7 +1980,7 @@ Figure&nbsp;14: Event-free time before 10 years for five hypothetical people, on
 &amp;= \int_{t=0}^{\tau} \mathbb{S}(t) \, dt
 &amp;&amp; \text{(drop zero)}
 \end{aligned}
-\tag{57}\]</span></span></p>
+\tag{62}\]</span></span></p>
 <p>The second line applies the result that the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean is the integral of the survival function</a> to <span class="math inline">\(T_\tau\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-rmst-bmt" class="theorem example">
@@ -2034,11 +2058,11 @@ Figure&nbsp;15: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-rmst-exponential" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Restricted mean of an exponential survival time)</strong></span> Let <span class="math inline">\(T\)</span> have an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> <span class="math inline">\({\mathbb{h}}&gt; 0\)</span>, so that <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-{\mathbb{h}}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and let <span class="math inline">\(\tau &gt; 0\)</span> be a time horizon.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Restricted mean of an exponential survival time)</strong></span> Let <span class="math inline">\(T\)</span> have an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> <span class="math inline">\({\mathbb{h}}&gt; 0\)</span>, so that <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-{\mathbb{h}}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and let <span class="math inline">\(\tau &gt; 0\)</span> be a time horizon.</p>
 <p>Derive the <a href="#/def-rmst">restricted mean survival time</a> of <span class="math inline">\(T\)</span> up to <span class="math inline">\(\tau\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-rmst-exponential" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em> (Restricted mean of an exponential survival time). </span></p>
+<p><span class="proof-title"><em>Solution 4</em> (Restricted mean of an exponential survival time). </span></p>
 <!-- restated-ok: a calculation for one distribution, not a general result -->
 <p><span id="eq-rmst-exponential"><span class="math display">\[
 \begin{aligned}
@@ -2061,7 +2085,7 @@ Figure&nbsp;15: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 &amp;= \frac{1 - \text{e}^{-{\mathbb{h}}\tau}}{{\mathbb{h}}}
 &amp;&amp; \text{(combine)}
 \end{aligned}
-\tag{58}\]</span></span></p>
+\tag{63}\]</span></span></p>
 <p>The first line is <a href="#/thm-rmst-area" class="quarto-xref">Theorem&nbsp;16</a>. As the horizon <span class="math inline">\(\tau\)</span> grows, <span class="math inline">\(\text{e}^{-{\mathbb{h}}\tau}\)</span> approaches 0, and <span class="math inline">\(\mu(\tau)\)</span> approaches the unrestricted mean, <span class="math inline">\(1/{\mathbb{h}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-rmst-horizon" class="proof remark">
@@ -2740,6 +2764,51 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
+    </script><script>
+    // Shrink a displayed formula that is wider than its slide.
+    // A slide cuts off whatever runs past its right edge.
+    // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+    // so its own setting for wide formulas (displayOverflow) has no effect here.
+    // This waits until a slide is shown, and then measures its formulas.
+    (function () {
+      function edges(elements) {
+        const boxes = elements.map((element) => element.getBoundingClientRect());
+        return {
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+        };
+      }
+
+      // The width of the symbols alone: a formula's own box can be as wide as its list.
+      function symbolWidth(formula) {
+        const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+        return right - left;
+      }
+
+      function fitFormula(formula, slideRight) {
+        const { left } = formula.getBoundingClientRect();
+        const room = slideRight - left;
+        const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+        if (room <= 0 || needed <= room) return;
+        const size = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+      }
+
+      function fitSlide(slide) {
+        if (!slide) return;
+        const slideRight = slide.getBoundingClientRect().right;
+        // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+        [...slide.querySelectorAll('mjx-container[display="true"]')]
+          .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+          .forEach((formula) => fitFormula(formula, slideRight));
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.Reveal) return;
+        Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+        window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+      });
+    })();
     </script><script>
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
