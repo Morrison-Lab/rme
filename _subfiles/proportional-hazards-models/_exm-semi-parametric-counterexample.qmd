@@ -8,7 +8,7 @@ $$\haz(t|\predvar) = \rate_0 \expf{\regcoef \predvar}$$ {#eq-exponential-ph-rela
 
 The two parameters of this [exponential model](@pds:def-exponential) are $\rate_0$ and $\regcoef$.
 The model leaves no function unspecified,
-so it is a [parametric model](@lds:def-non-parametric-model).
+so it is a [parametric model](@lds:def-parametric-model).
 
 ```{r}
 #| label: exponential-ph-fit

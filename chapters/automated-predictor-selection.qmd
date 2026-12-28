@@ -181,7 +181,7 @@ only if they were [fitted](@sds:def-fitted-model) to the same [rows](@lads:def-m
 
 [Mallows's $C_p$](@sds:def-mallows-cp) is the [residual sum of squares](@sds:def-rss) divided by $n$,
 plus a penalty of $2 \est{\sigma}^2 / n$ for each [predictor](#def-predictors).
-Here $\est{\sigma}^2$ is the [residual variance](@sds:def-irreducible-error) of the largest model under consideration.
+Here $\est{\sigma}^2$ is the [residual variance](@lds:def-residual-variance) of the largest model under consideration.
 A smaller value is better.
 If the residual variance is treated as known,
 it [ranks linear models in the same order as AIC](@sds:rem-criteria-training-error).
