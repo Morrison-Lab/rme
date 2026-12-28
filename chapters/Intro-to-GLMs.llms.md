@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 13:34:23 (UTC)
+Last modified: 2026-12-28: 14:44:07 (UTC)
 
 # 1 Introduction
 
@@ -1035,12 +1035,12 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 
 > **NOTE:**
 >
-> **Example 14 (Binomial outcome distribution for a group of beetles)** Ten beetles are exposed to the same dose, $x= 1.8$. Let the [outcome](#def-outcome) $Y$ be the number that die. A model with a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, $\pi(x)$:
+> **Example 14 (Binomial outcome distribution for a group of beetles)** Ten beetles are exposed to the same dose, $x= 1.8$. Let the [outcome](#def-outcome) $Y$ be the number that die. A model with a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, ${\pi\mathopen{}\left(x\right)\mathclose{}}$:
 >
-> $$Y\mid X= x\ \sim \ {\operatorname{Bin}\mathopen{}\left(10, \pi(x)\right)\mathclose{}}
+> $$Y\mid X= x\ \sim \ {\operatorname{Bin}\mathopen{}\left(10, {\pi\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > \tag{15}$$
 >
-> By [Example 12](#exm-link-function), $\pi(1.8) \approx 0.7685$. [Figure 13](#fig-outcome-distribution-beetles) shows the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with this probability.
+> [Example 12](#exm-link-function) gives ${\pi\mathopen{}\left(1.8\right)\mathclose{}} \approx 0.7685$. [Figure 13](#fig-outcome-distribution-beetles) shows the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with this probability.
 >
 > > **NOTE:**
 > >

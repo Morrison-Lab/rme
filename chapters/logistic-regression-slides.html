@@ -642,16 +642,20 @@ y_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)
 </div>
 </section><section class="slide level2"><h3 id="modeling-pi_i-as-a-function-of-x_i">Modeling <span class="math inline">\(\pi_i\)</span> as a function of <span class="math inline">\(X_i\)</span>
 </h3>
-<p>If there are only a few distinct <span class="math inline">\(X_i\)</span> values, we can model <span class="math inline">\(\pi_i\)</span> separately for each value of <span class="math inline">\(X_i\)</span>.</p>
-<p>Otherwise, we need regression.</p>
+<p>Let <span class="math inline">\(\pi_i\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that <span class="math inline">\(Y_i= 1\)</span>. If the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> <span class="math inline">\(X_i\)</span> has only a few distinct values, we can <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> one probability for each value.</p>
+<p>Otherwise, we need a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a>. It gives the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> as a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a>:</p>
 <p><span id="eq-prob-fn-general"><span class="math display">\[
 \begin{aligned}
-\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &amp;= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\\
-&amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&amp;= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+\\
+&amp;= {{g^{-1}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
 \end{aligned}
 \tag{1}\]</span></span></p>
-<p>Typically, we use the <span class="math inline">\(\operatorname{expit}\)</span> inverse-link:</p>
-<p><span id="eq-logistic-link"><span class="math display">\[\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \tag{2}\]</span></span></p>
+<p>Here <span class="math inline">\({g^{-1}}\)</span> is the <a href="../chapters/Intro-to-GLMs.html#def-inverse-link">inverse link function</a>. <a href="#/def-logistic-regression">Logistic regression</a> uses the <a href="../chapters/binary-outcome-associations.html#def-expit">expit function</a>:</p>
+<p><span id="eq-logistic-link"><span class="math display">\[
+{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\tag{2}\]</span></span></p>
 <h3 id="meet-the-beetles">Meet the beetles</h3>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a></span>
 <span id="cb6-2"><a aria-label="2"></a><span class="fu">library</span>(glmx)</span>
@@ -1601,16 +1605,16 @@ Table&nbsp;6: Matrix of <a href="#/def-logistic-regression">logistic regression<
 <p><span class="theorem-title"><strong>Exercise 8 (Slope of the probability in a one-predictor logistic model)</strong></span> Consider a <a href="#/def-logistic-regression">logistic regression model</a> with a single <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>, <span class="math inline">\(X\)</span>:</p>
 <p><span id="eq-unipredictor-logreg"><span class="math display">\[
 \begin{aligned}
-Y_i\mid X_i&amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
+Y_i\mid X_i&amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}({\pi\mathopen{}\left(X_i\right)\mathclose{}})
 \\
-\pi(x) &amp;= {\operatorname{expit}\mathopen{}\left\{\eta(x)\right\}\mathclose{}}
+{\pi\mathopen{}\left(x\right)\mathclose{}} &amp;= {\operatorname{expit}\mathopen{}\left\{{\eta\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}
 \\
-&amp;= \pi(\omega(\eta(x)))
+&amp;= {\pi\mathopen{}\left(\omega({\eta\mathopen{}\left(x\right)\mathclose{}})\right)\mathclose{}}
 \\
-\eta(x) &amp;= \alpha + \beta x
+{\eta\mathopen{}\left(x\right)\mathclose{}} &amp;= \alpha + \beta x
 \end{aligned}
 \tag{34}\]</span></span></p>
-<p>Find the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{d \pi}{d x}\)</span> of <span class="math inline">\(\pi(x) = {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}\)</span> with respect to <span class="math inline">\(x\)</span>.</p>
+<p>Find <span class="math inline">\(\frac{d \pi}{d x}\)</span>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> <span class="math inline">\({\pi\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}\)</span> with respect to <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-logistic-slope" class="proof solution">
 <p><span class="proof-title"><em>Solution 8</em>. </span>The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span> depends on <span class="math inline">\(x\)</span> alone, so its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> is ordinary. Use the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a>, <a href="#/thm-d_prob-d_logodds" class="quarto-xref">Theorem&nbsp;8</a>, and <a href="#/cor-d_pi-d_eta-var" class="quarto-xref">Corollary&nbsp;3</a>:</p>

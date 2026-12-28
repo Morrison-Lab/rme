@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 13:34:23 (UTC)
+Last modified: 2026-12-28: 14:44:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -149,6 +149,8 @@ The model assumes that the observations are statistically [independent](https://
 
 ## 1.2 Direct visualization
 
+### 1.2.1 Fitted model for `birthweight` data
+
 The most direct way to examine the fit of a model is to compare it to the raw observed data.
 
 [Figure 1](#fig-bw-interaction2) draws the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model over the observed birthweights. For each sex, the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) scatter on both sides of the line.
@@ -180,7 +182,7 @@ It’s not easy to assess these assumptions from this model. If there are multip
 
 ------------------------------------------------------------------------
 
-#### Fitted model for `hers` data
+### 1.2.2 Fitted model for `hers` data
 
 Consider the `hers` data from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e).
 
@@ -1818,7 +1820,7 @@ For linear regression [residuals](#def-resid-fitted), five common tests are:
 >
 > The conclusion is the same as in [Example 15](#exm-levene-test-bw): $F = 0.33$ and $p = 0.57$, so the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are compatible with equal [residual variances](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error).
 >
-> Two packages have this test ready-made: [`car::leveneTest()`](https://rdrr.io/cran/car/man/leveneTest.html) and [`rstatix::levene_test()`](https://rpkgs.datanovia.com/rstatix/reference/levene_test.html). Both use the median unless you ask for the mean.
+> Two packages have this test ready-made: [`car::leveneTest()`](https://cran.r-project.org/web/packages/car/refman/car.html#leveneTest) and [`rstatix::levene_test()`](https://rpkgs.datanovia.com/rstatix/reference/levene_test.html). Both use the median unless you ask for the mean.
 
 > **NOTE:**
 >

@@ -2050,73 +2050,62 @@ Figure&nbsp;7: HDL cholesterol against triglycerides in HERS, with the <a href="
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exr-rescaling-interaction" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 12</strong></span> Let <span class="math inline">\(A^* = A - 32\)</span> weeks.</p>
-<p>Consider a new version of <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>, with <span class="math inline">\(A^*\)</span> in place of <span class="math inline">\(A\)</span>:</p>
+<p><span class="theorem-title"><strong>Exercise 12 (Coefficients after rescaling gestational age)</strong></span> Let <span class="math inline">\(A^* \stackrel{\text{def}}{=}A - 32\)</span>, the gestational age in weeks minus 32. Replace <span class="math inline">\(A\)</span> by <span class="math inline">\(A^*\)</span> in the model of <a href="#/eq-BW-lm-interact" class="quarto-xref">Equation&nbsp;19</a>, and name the new <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\gamma\)</span> instead of <span class="math inline">\(\beta\)</span>:</p>
 <p><span id="eq-BW-lm-interact-rescaled"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[Y|M=m, A^*=a^*\right]\mathclose{}} = \gamma_0 + \gamma_M m + \gamma_{A^*} a^* + \gamma_{A^*M} (m \cdot a^*)
+{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A^*=a^*\right]\mathclose{}}} = \gamma_0 + \gamma_M m + \gamma_{A^*} a^* + \gamma_{A^*M} (m \cdot a^*)
 \tag{40}\]</span></span></p>
-<p>Let the coefficients of this model be <span class="math inline">\(\gamma\)</span>s instead of <span class="math inline">\(\beta\)</span>s.</p>
-<p>What are the interpretations of the <span class="math inline">\(\gamma\)</span>s? How do they relate to the <span class="math inline">\(\beta\)</span>s in <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>? Which have the same interpretation? Which are different, and how do they differ? What is the pattern?</p>
+<p>Write each <span class="math inline">\(\gamma\)</span> in terms of the <span class="math inline">\(\beta\)</span>s.</p>
 </div>
-</section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><strong>Interpretation of <span class="math inline">\(\gamma_0\)</span>:</strong></p>
-<p>From <a href="#/eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;40</a>, <span class="math inline">\(\gamma_0\)</span> is the mean birthweight among females (<span class="math inline">\(M = 0\)</span>) with <span class="math inline">\(A^* = 0\)</span> (i.e., <span class="math inline">\(A = 32\)</span> weeks):</p>
-<p><span id="eqn-1e8d64cb" class="equation-anchor-auto"><span class="math display">\[
-\gamma_0 = {\mathbb{E}\mathopen{}\left[Y|M=0, A^*=0\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y|M=0, A=32\right]\mathclose{}}
-\]</span></span></p>
-<p>Substituting into <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>:</p>
-<p><span id="eqn-71d4aaeb" class="equation-anchor-auto"><span class="math display">\[
+</section><section class="slide level2"><div id="sol-rescaling-interaction" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em> (Coefficients after rescaling gestational age). </span>Substitute <span class="math inline">\(a = a^* + 32\)</span> in <a href="#/eq-BW-lm-interact" class="quarto-xref">Equation&nbsp;19</a>:</p>
+<p><span id="eq-lm-rescaled-expand"><span class="math display">\[
 \begin{aligned}
-\gamma_0
-&amp;= \beta_0 + \beta_M \cdot 0 + \beta_A \cdot 32 + \beta_{AM} \cdot 0 \cdot 32\\
-&amp;= \beta_0 + 32\beta_A
+&amp;{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A^*=a^*\right]\mathclose{}}}
+\\ &amp;= {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a^*+32\right]\mathclose{}}}
+\\ &amp;\quad \text{(definition of } A^* \text{)}
+\\ &amp;= \beta_0 + \beta_A (a^* + 32) + \beta_M m + \beta_{AM} \mathopen{}\left((a^* + 32) \cdot m\right)\mathclose{}
+\\ &amp;\quad \text{(the original model)}
+\\ &amp;= \beta_0 + \beta_A a^* + 32\beta_A + \beta_M m + \beta_{AM} (m \cdot a^*) + 32\beta_{AM} m
+\\ &amp;\quad \text{(expand the products)}
+\\ &amp;= \mathopen{}\left(\beta_0 + 32\beta_A\right)\mathclose{} + \mathopen{}\left(\beta_M + 32\beta_{AM}\right)\mathclose{} m + \beta_A a^* + \beta_{AM} (m \cdot a^*)
+\\ &amp;\quad \text{(collect the terms)}
 \end{aligned}
-\]</span></span></p>
-<p>This centered intercept parameter differs from <span class="math inline">\(\beta_0 = {\mathbb{E}\mathopen{}\left[Y|M=0, A=0\right]\mathclose{}}\)</span>, which is the mean birthweight among females at <span class="math inline">\(A = 0\)</span> weeks.</p>
-<p><strong>Interpretation of <span class="math inline">\(\gamma_M\)</span>:</strong></p>
-<p>From <a href="#/eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;40</a>, <span class="math inline">\(\gamma_M\)</span> is the sex difference in mean birthweight at <span class="math inline">\(A^* = 0\)</span> (i.e., <span class="math inline">\(A = 32\)</span> weeks):</p>
-<p><span id="eqn-5510dac8" class="equation-anchor-auto"><span class="math display">\[
+\tag{41}\]</span></span></p>
+<p>Now match the terms with <a href="#/eq-BW-lm-interact-rescaled" class="quarto-xref">Equation&nbsp;40</a>:</p>
+<p><span id="eq-lm-rescaled-coefs"><span class="math display">\[
 \begin{aligned}
-\gamma_M
-&amp;= {\mathbb{E}\mathopen{}\left[Y|M=1, A^*=0\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y|M=0, A^*=0\right]\mathclose{}}\\
-&amp;= {\mathbb{E}\mathopen{}\left[Y|M=1, A=32\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y|M=0, A=32\right]\mathclose{}}
+\gamma_0 &amp;= \beta_0 + 32\beta_A
+&amp;&amp; \text{(constant terms)}
+\\
+\gamma_M &amp;= \beta_M + 32\beta_{AM}
+&amp;&amp; \text{(terms in } m \text{)}
+\\
+\gamma_{A^*} &amp;= \beta_A
+&amp;&amp; \text{(terms in } a^* \text{)}
+\\
+\gamma_{A^*M} &amp;= \beta_{AM}
+&amp;&amp; \text{(terms in } m \cdot a^* \text{)}
 \end{aligned}
-\]</span></span></p>
-<p>Substituting into <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>:</p>
-<p><span id="eqn-c26bd053" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\gamma_M
-&amp;= (\beta_0 + \beta_M + \beta_A \cdot 32 + \beta_{AM} \cdot 32) - (\beta_0 + \beta_A \cdot 32)\\
-&amp;= \beta_M + 32\beta_{AM}
-\end{aligned}
-\]</span></span></p>
-<p>This male main-effect parameter differs from <span class="math inline">\(\beta_M\)</span>, which is the sex difference at <span class="math inline">\(A = 0\)</span> weeks.</p>
-<p><strong>Interpretation of <span class="math inline">\(\gamma_{A^*}\)</span>:</strong></p>
-<p>From <a href="#/eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;40</a>, <span class="math inline">\(\gamma_{A^*}\)</span> is the slope of mean birthweight with respect to <span class="math inline">\(A^*\)</span> among females (<span class="math inline">\(M = 0\)</span>):</p>
+\tag{42}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-rescaled-coef-interp" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 13 (Interpretations after rescaling gestational age)</strong></span> Interpret each <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of the rescaled model in <a href="#/eq-BW-lm-interact-rescaled" class="quarto-xref">Equation&nbsp;40</a>, where <span class="math inline">\(A^*\)</span> is the gestational age in weeks minus 32.</p>
+</div>
+</section><section class="slide level2"><div id="sol-rescaled-coef-interp" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em> (Interpretations after rescaling gestational age). </span><a href="#/tbl-compare-coef-interps" class="quarto-xref">Table&nbsp;5</a> interprets the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the original model. The rescaled model has the same form, so the same interpretations hold with <span class="math inline">\(A^*\)</span> in place of <span class="math inline">\(A\)</span>. Setting <span class="math inline">\(A^* = 0\)</span> is the same as setting <span class="math inline">\(A = 32\)</span> weeks.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> with respect to <span class="math inline">\(A^*\)</span> is also the slope with respect to <span class="math inline">\(A\)</span>. For females:</p>
 <p><span id="eq-lm-rescaled-age-slope"><span class="math display">\[
 \begin{aligned}
 \gamma_{A^*}
 &amp;= \frac{\partial}{\partial a^*}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A^*=a^*\right]\mathclose{}}}
-\\ &amp;\quad \text{(slope in the rescaled model)}
+\\ &amp;\quad \text{(slope for females in the rescaled model)}
 \\ &amp;= \frac{\partial}{\partial a^*}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a^*+32\right]\mathclose{}}}
-\\ &amp;\quad \text{(} A = A^* + 32 \text{)}
+\\ &amp;\quad \text{(definition of } A^* \text{)}
 \\ &amp;= \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
 \\ &amp;\quad \text{(chain rule, with } a = a^* + 32 \text{)}
 \end{aligned}
-\tag{41}\]</span></span></p>
-<p>Substituting into <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>:</p>
-<p><span id="eq-lm-rescaled-age-slope-value"><span class="math display">\[
-\begin{aligned}
-\gamma_{A^*}
-&amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_A \cdot a\right)\mathclose{}
-\\ &amp;\quad \text{(the model, for females)}
-\\ &amp;= \beta_A
-\\ &amp;\quad \text{(differentiate each term)}
-\end{aligned}
-\tag{42}\]</span></span></p>
-<p>Since shifting <span class="math inline">\(A\)</span> by a constant does not change the slope, <span class="math inline">\(\gamma_{A^*} = \beta_A\)</span>: these two coefficients have the same value and interpretation.</p>
-<p><strong>Interpretation of <span class="math inline">\(\gamma_{A^*M}\)</span>:</strong></p>
-<p>From <a href="#/eq-BW-lm-interact-rescaled" class="quarto-xref">Model&nbsp;40</a>, <span class="math inline">\(\gamma_{A^*M}\)</span> is the difference in slope with respect to <span class="math inline">\(A^*\)</span> between males and females:</p>
+\tag{43}\]</span></span></p>
+<p>The same steps for each sex give the <a href="https://morrison-lab.github.io/mds/#def-difference" class="cross-site-xref">difference</a> between the two slopes:</p>
 <p><span id="eq-lm-rescaled-age-slope-diff"><span class="math display">\[
 \begin{aligned}
 \gamma_{A^*M}
@@ -2127,23 +2116,63 @@ Figure&nbsp;7: HDL cholesterol against triglycerides in HERS, with the <a href="
 \\ &amp;\quad - \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
 \\ &amp;\quad \text{(chain rule, with } a = a^* + 32 \text{)}
 \end{aligned}
-\tag{43}\]</span></span></p>
-<p>Substituting into <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>:</p>
-<p><span id="eqn-dd9ce111" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\gamma_{A^*M}
-&amp;= (\beta_A + \beta_{AM}) - \beta_A\\
-&amp;= \beta_{AM}
-\end{aligned}
-\]</span></span></p>
-<p>Since shifting <span class="math inline">\(A\)</span> by a constant does not change slopes, <span class="math inline">\(\gamma_{A^*M} = \beta_{AM}\)</span>: these two coefficients have the same value and interpretation.</p>
-<p><strong>The pattern:</strong></p>
-<p>Slope coefficients (<span class="math inline">\(\gamma_{A^*}\)</span> and <span class="math inline">\(\gamma_{A^*M}\)</span>) are unchanged by rescaling: they have the same values and interpretations as the corresponding <span class="math inline">\(\beta\)</span>s.</p>
-<p>Coefficients change only for variables that have interactions with the rescaled variable <span class="math inline">\(A\)</span>. This set of modified coefficients includes the intercept (which can be viewed as the main effect of a variable that interacts with <span class="math inline">\(A\)</span> via <span class="math inline">\(\beta_A\)</span>), and the main effect of <span class="math inline">\(M\)</span> (which interacts with <span class="math inline">\(A\)</span> via <span class="math inline">\(\beta_{AM}\)</span>). Shifting <span class="math inline">\(A\)</span> by 32 weeks changes the reference point from <span class="math inline">\(A = 0\)</span> to <span class="math inline">\(A = 32\)</span>, so these coefficients now represent quantities evaluated at <span class="math inline">\(A = 32\)</span> weeks rather than at <span class="math inline">\(A = 0\)</span> weeks.</p>
+\tag{44}\]</span></span></p>
+<p><a href="#/tbl-rescaled-coef-interp" class="quarto-xref">Table&nbsp;8</a> lists the four interpretations. <a href="#/eq-lm-rescaled-coefs" class="quarto-xref">Equation&nbsp;42</a> gives the values.</p>
+<div id="tbl-rescaled-coef-interp" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rescaled-coef-interp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: Interpretations of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> in the rescaled model.
+</figcaption><div aria-describedby="tbl-rescaled-coef-interp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning in symbols</th>
+<th style="text-align: left;">Meaning in words</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\gamma_0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=32\right]\mathclose{}}}\)</span></td>
+<td style="text-align: left;">Mean birthweight of females born at 32 weeks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\gamma_M\)</span></td>
+<td style="text-align: left;"><span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=32\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=32\right]\mathclose{}}}\)</span></td>
+<td style="text-align: left;">
+<a href="https://morrison-lab.github.io/mds/#def-difference" class="cross-site-xref">Difference</a> in mean birthweight at 32 weeks, males minus females</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\gamma_{A^*}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\)</span></td>
+<td style="text-align: left;">Change in mean birthweight per week of age, for females</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\gamma_{A^*M}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} - \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\)</span></td>
+<td style="text-align: left;">Difference between the two <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a> with respect to age, males minus females</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-rescaled-coef-pattern" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 14 (Coefficients that rescaling changes)</strong></span> <a href="#/eq-lm-rescaled-coefs" class="quarto-xref">Equation&nbsp;42</a> shows that rescaling <span class="math inline">\(A\)</span> changes only some of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>.</p>
+<p>Explain which coefficients change, and why the others stay the same.</p>
+</div>
+</section><section class="slide level2"><div id="sol-rescaled-coef-pattern" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em> (Coefficients that rescaling changes). </span>Rescaling <span class="math inline">\(A\)</span> moves the reference age from <span class="math inline">\(A = 0\)</span> weeks to <span class="math inline">\(A = 32\)</span> weeks.</p>
+<ul>
+<li>
+<strong><a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficients</a> that change:</strong> <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_M\)</span> describe <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional means</a> at <span class="math inline">\(A = 0\)</span>. After rescaling, <span class="math inline">\(\gamma_0\)</span> and <span class="math inline">\(\gamma_M\)</span> describe the same quantities at <span class="math inline">\(A = 32\)</span>.</li>
+<li>
+<strong>Coefficients that stay the same:</strong> <span class="math inline">\(\beta_A\)</span> and <span class="math inline">\(\beta_{AM}\)</span> describe <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a> with respect to <span class="math inline">\(A\)</span>. Shifting a line sideways does not change its slope.</li>
+</ul>
+<p>In general, subtracting a constant from <span class="math inline">\(A\)</span> changes the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> and the coefficients of the variables that <a href="../chapters/Intro-to-GLMs.html#def-interaction">interact</a> with <span class="math inline">\(A\)</span>. Here the variable that interacts with <span class="math inline">\(A\)</span> is <span class="math inline">\(M\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-rescaling-in-r" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 13 (Rescaled interaction model in R)</strong></span> Use R to fit the rescaled <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model, with <span class="math inline">\(A^* = A - 36\)</span> weeks in place of <span class="math inline">\(A\)</span> in <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>.</p>
-<p>Which <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> differ from those of the original model?</p>
+<p><span class="theorem-title"><strong>Exercise 15 (Rescaled interaction model in R)</strong></span> Use R to fit the rescaled <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model, with <span class="math inline">\(A^* = A - 36\)</span> weeks in place of <span class="math inline">\(A\)</span> in <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>.</p>
+<p>Compare its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> with those of the original model.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span></p>
@@ -2500,7 +2529,7 @@ Figure&nbsp;8: Two-panel comparison of the fitted <code>birthweight</code> model
 <li>“pills”: pills but no insulin</li>
 <li>“insulin”: insulin, with or without pills</li>
 </ul>
-<p><a href="#/tbl-hers-dm-data" class="quarto-xref">Table&nbsp;8</a> shows the first few women, and <a href="#/tbl-hers-dm-summary" class="quarto-xref">Table&nbsp;9</a> provides summary <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic" class="cross-site-xref">statistics</a> for each group.</p>
+<p><a href="#/tbl-hers-dm-data" class="quarto-xref">Table&nbsp;9</a> shows the first few women, and <a href="#/tbl-hers-dm-summary" class="quarto-xref">Table&nbsp;10</a> provides summary <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic" class="cross-site-xref">statistics</a> for each group.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2515,7 +2544,7 @@ Figure&nbsp;8: Two-panel comparison of the fitted <code>birthweight</code> model
 <span id="cb29-2"><a aria-label="2"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-dm-data" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-dm-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8: Diabetes treatment, fasting glucose (mg/dL), body mass index (kg/m<sup>2</sup>), and age (years) of the first six HERS participants with diabetes
+Table&nbsp;9: Diabetes treatment, fasting glucose (mg/dL), body mass index (kg/m<sup>2</sup>), and age (years) of the first six HERS participants with diabetes
 </figcaption><div aria-describedby="tbl-hers-dm-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2537,7 +2566,7 @@ Table&nbsp;8: Diabetes treatment, fasting glucose (mg/dL), body mass index (kg/m
 <span id="cb30-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-dm-summary" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-dm-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9: Summary <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic" class="cross-site-xref">statistics</a> for the HERS participants with diabetes, by diabetes treatment
+Table&nbsp;10: Summary <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic" class="cross-site-xref">statistics</a> for the HERS participants with diabetes, by diabetes treatment
 </figcaption><div aria-describedby="tbl-hers-dm-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2639,7 +2668,7 @@ Table&nbsp;9: Summary <a href="https://morrison-lab.github.io/sds/sufficiency.ht
 <span id="cb31-12"><a aria-label="12"></a>  <span class="fu">distinct</span>(treatment, X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-numeric-coding" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-numeric-coding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;10: Numeric coding of diabetes treatment
+Table&nbsp;11: Numeric coding of diabetes treatment
 </figcaption><div aria-describedby="tbl-numeric-coding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2660,7 +2689,7 @@ Table&nbsp;10: Numeric coding of diabetes treatment
 <span id="cb32-4"><a aria-label="4"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-dm-numeric" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-dm-numeric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11: Model of fasting glucose (mg/dL) with numeric coding of diabetes treatment
+Table&nbsp;12: Model of fasting glucose (mg/dL) with numeric coding of diabetes treatment
 </figcaption><div aria-describedby="tbl-hers-dm-numeric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2740,7 +2769,7 @@ Figure&nbsp;9: Fasting glucose by numeric coding of diabetes treatment: women (g
 <span id="cb34-4"><a aria-label="4"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-dm-factor" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-dm-factor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;12: Model of fasting glucose (mg/dL) with diabetes treatment as a <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">categorical variable</a>
+Table&nbsp;13: Model of fasting glucose (mg/dL) with diabetes treatment as a <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">categorical variable</a>
 </figcaption><div aria-describedby="tbl-hers-dm-factor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2793,7 +2822,7 @@ Table&nbsp;12: Model of fasting glucose (mg/dL) with diabetes treatment as a <a 
 </div>
 </figure>
 </div>
-<aside class="notes"><p>In <a href="#/tbl-hers-dm-factor" class="quarto-xref">Table&nbsp;12</a>, the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean glucose of the women with no treatment, 139 mg/dL. The other two <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> are <a href="#/def-coef-interp-procedure">differences</a> from that group: estimated mean glucose is 18 mg/dL higher in the women taking pills and 29 mg/dL higher in the women taking insulin. These differences do not show that the medicines raise glucose. Diabetes treatment was not randomized in HERS, and women with more severe diabetes may have been more likely to receive medicines.</p>
+<aside class="notes"><p>In <a href="#/tbl-hers-dm-factor" class="quarto-xref">Table&nbsp;13</a>, the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean glucose of the women with no treatment, 139 mg/dL. The other two <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> are <a href="#/def-coef-interp-procedure">differences</a> from that group: estimated mean glucose is 18 mg/dL higher in the women taking pills and 29 mg/dL higher in the women taking insulin. These differences do not show that the medicines raise glucose. Diabetes treatment was not randomized in HERS, and women with more severe diabetes may have been more likely to receive medicines.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2812,7 +2841,7 @@ Table&nbsp;12: Model of fasting glucose (mg/dL) with diabetes treatment as a <a 
 <span id="cb35-4"><a aria-label="4"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-dm-no-intcpt" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-dm-no-intcpt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;13: Model of fasting glucose (mg/dL) with one mean for each diabetes treatment
+Table&nbsp;14: Model of fasting glucose (mg/dL) with one mean for each diabetes treatment
 </figcaption><div aria-describedby="tbl-hers-dm-no-intcpt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2909,7 +2938,7 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb37-5"><a aria-label="5"></a>  <span class="fu">unique</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-dm-model-matrix" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-dm-model-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;14: Distinct <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> with an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>
+Table&nbsp;15: Distinct <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> with an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>
 </figcaption><div aria-describedby="tbl-hers-dm-model-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2940,7 +2969,7 @@ Table&nbsp;14: Distinct <a href="https://morrison-lab.github.io/lads/linear-alge
 <span id="cb39-5"><a aria-label="5"></a>  <span class="fu">unique</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-dm-group-point" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-dm-group-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;15: Distinct <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> without an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>
+Table&nbsp;16: Distinct <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> without an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>
 </figcaption><div aria-describedby="tbl-hers-dm-group-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2979,7 +3008,7 @@ Table&nbsp;15: Distinct <a href="https://morrison-lab.github.io/lads/linear-alge
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>hers <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ordinal" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ordinal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;16: HERS data
+Table&nbsp;17: HERS data
 </figcaption><div aria-describedby="tbl-hers-ordinal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3006,7 +3035,7 @@ Table&nbsp;16: HERS data
 <span id="cb43-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ordinal-fit" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ordinal-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
+Table&nbsp;18: Mean LDL by physical-activity level, using polynomial contrasts
 </figcaption><div aria-describedby="tbl-hers-ordinal-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3118,10 +3147,10 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 \frac{d }{d a}\delta(a)
 = \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 = \beta_{AM}
-\tag{44}\]</span></span></p>
+\tag{45}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of a <a href="#/def-coef-interp-procedure">difference</a> is the <a href="#/def-coef-interp-procedure">difference of</a> the derivatives, which gives the first equality in <a href="#/eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;44</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of a <a href="#/def-coef-interp-procedure">difference</a> is the <a href="#/def-coef-interp-procedure">difference of</a> the derivatives, which gives the first equality in <a href="#/eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;45</a>:</p>
 <p><span id="eq-intxn-swap"><span class="math display">\[
 \begin{aligned}
 \frac{d }{d a}\delta(a)
@@ -3131,7 +3160,7 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 &amp;= \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 &amp;&amp; \text{(linearity)}
 \end{aligned}
-\tag{45}\]</span></span></p>
+\tag{46}\]</span></span></p>
 <p>To show the second equality, we first simplify <span class="math inline">\(\delta(a)\)</span>:</p>
 <p><span id="eq-intxn-gap"><span class="math display">\[
 \begin{aligned}
@@ -3150,7 +3179,7 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 &amp;= \beta_M + \beta_{AM} a
 &amp;&amp; \text{(cancel)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{47}\]</span></span></p>
 <p>Then we <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">differentiate</a>:</p>
 <p><span id="eq-intxn-gap-slope"><span class="math display">\[
 \begin{aligned}
@@ -3166,7 +3195,7 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 \\
 &amp;= \beta_{AM}
 \end{aligned}
-\tag{47}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-intxn-two-readings" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Two readings of the birthweight interaction)</strong></span> &nbsp;</p>
@@ -3185,12 +3214,12 @@ Table&nbsp;17: Mean LDL by physical-activity level, using polynomial contrasts
 <p><span id="eq-bw-diff-of-slopes"><span class="math display">\[
 \hat{\beta}_{AM} = 112 - 130.4 = -18.4
 \text{ grams per week.}
-\tag{48}\]</span></span></p>
+\tag{49}\]</span></span></p>
 <p><em><a href="#/def-coef-interp-procedure">Slope of differences</a></em> (right panel): the gap between the lines is 210 grams at 36 weeks and 136.3 grams at 40 weeks. The gap changes at a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> of</p>
 <p><span id="eq-bw-slope-of-diffs"><span class="math display">\[
 \hat{\beta}_{AM} = \frac{136.3 - 210}{40 - 36} = -18.4
 \text{ grams per week.}
-\tag{49}\]</span></span></p>
+\tag{50}\]</span></span></p>
 <p>In this model, males are heavier than females on average at both ages, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> gap narrows by about 18 grams with each extra week. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> don’t settle the direction of this change: the 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for <span class="math inline">\(\beta_{AM}\)</span> runs from -106 to 69 grams per week, which includes 0 (parallel lines).</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mean birthweight"</span>, <span class="st">"Gap: male minus female"</span>)</span>
 <span id="cb45-2"><a aria-label="2"></a>ages <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(bw<span class="sc">$</span>age), <span class="fu">max</span>(bw<span class="sc">$</span>age), <span class="at">by =</span> <span class="fl">0.1</span>)</span>
@@ -3257,19 +3286,19 @@ Figure&nbsp;11: Mean birthweight by sex, and the gap between the sexes, in the <
 </div>
 </section><section class="slide level2"><div id="rem-intxn-two-readings" class="proof remark">
 <p><span class="proof-title"><em>Remark 7</em> (Choosing a reading). </span><a href="#/thm-intxn-two-readings" class="quarto-xref">Theorem&nbsp;1</a> gives two readings of one <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>, and they answer different questions. The <a href="#/def-coef-interp-procedure">difference of</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a> compares the association between age and birthweight across the sexes. The <a href="#/def-coef-interp-procedure">slope of differences</a> describes how the <a href="#/def-coef-interp-procedure">difference</a> between the sexes depends on age. Choose the reading that matches the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> you are studying.</p>
-<p>The first equality in <a href="#/eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;44</a> doesn’t use the straight lines in the model, as <a href="#/eq-intxn-swap" class="quarto-xref">Equation&nbsp;45</a> shows. It holds for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function" class="cross-site-xref">mean function</a> <span class="math inline">\(\mu(m,a)\)</span> that has a slope with respect to <span class="math inline">\(a\)</span>. The straight lines are what make the common value a single number, <span class="math inline">\(\beta_{AM}\)</span>, instead of a function of <span class="math inline">\(a\)</span>.</p>
+<p>The first equality in <a href="#/eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;45</a> doesn’t use the straight lines in the model, as <a href="#/eq-intxn-swap" class="quarto-xref">Equation&nbsp;46</a> shows. It holds for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function" class="cross-site-xref">mean function</a> <span class="math inline">\(\mu(m,a)\)</span> that has a slope with respect to <span class="math inline">\(a\)</span>. The straight lines are what make the common value a single number, <span class="math inline">\(\beta_{AM}\)</span>, instead of a function of <span class="math inline">\(a\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-intxn-zero-gap" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 14 (Finding the age with no estimated gap)</strong></span> <a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a> shows the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimates</a> from the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 16 (Finding the age with no estimated gap)</strong></span> <a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a> shows the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimates</a> from the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a>.</p>
 <p>At what gestational age does the fitted model give males and females the same mean birthweight?</p>
 </div>
 </section><section class="slide level2"><div id="sol-intxn-zero-gap" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em> (Finding the age with no estimated gap). </span></p>
+<p><span class="proof-title"><em>Solution 4</em> (Finding the age with no estimated gap). </span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>zero_age <span class="ot">&lt;-</span> <span class="sc">-</span>b2[[<span class="st">"sexmale"</span>]] <span class="sc">/</span> b2[[<span class="st">"sexmale:age"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>By <a href="#/eq-intxn-gap" class="quarto-xref">Equation&nbsp;46</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> gap is <span class="math inline">\(\hat{\beta}_M + \hat{\beta}_{AM} a\)</span>. We set it to 0 and solve for <span class="math inline">\(a\)</span>:</p>
+<p>By <a href="#/eq-intxn-gap" class="quarto-xref">Equation&nbsp;47</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> gap is <span class="math inline">\(\hat{\beta}_M + \hat{\beta}_{AM} a\)</span>. We set it to 0 and solve for <span class="math inline">\(a\)</span>:</p>
 <p><span id="eq-intxn-zero-gap"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}_M + \hat{\beta}_{AM} a &amp;= 0
@@ -3285,7 +3314,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\
 &amp;= 47.4
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted lines</a> cross at 47.4 weeks. This age is an extrapolation: the gestational ages in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> run from 35 to 42 weeks.</p>
 </div>
 </section></section><section><section id="sec-est-LMs" class="title-slide slide level1 center" data-number="4"><h1>
@@ -3351,7 +3380,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \prod_{i=1}^n\mathcal{L}_i
 &amp;&amp; \text{(product over independent observations)}
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </section><section id="log-likelihood" class="slide level2" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> Log-likelihood</h2>
 <p><span id="eqn-a902631c" class="equation-anchor-auto"><span class="math display">\[
@@ -3403,7 +3432,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2
 &amp;&amp; \text{(return to scalar summation form)}
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{53}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-loglik" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Log-likelihood of the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one number from the data. -->
@@ -3648,7 +3677,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \end{aligned}
 \]</span></span></p>
 <p>Expressed as a summation, the <a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian">Hessian matrix</a> is given by:</p>
-<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{53}\]</span></span></p>
+<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{54}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-hessian" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Hessian of the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one matrix from the data. -->
@@ -3684,7 +3713,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2\right)\mathclose{}
 &amp;&amp; \text{(substitute scalar sum of squares)}
 \end{aligned}
-\tag{54}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>Let’s switch to matrix-vector notation:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3747,7 +3776,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 &amp;&amp; \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{55}\]</span></span></p>
+\tag{56}\]</span></span></p>
 <p>Multiplying the sum-of-squared-deviations gradient by the scalar factor <span class="math inline">\(-\frac{1}{2\sigma^2}\)</span> yields the full log-likelihood score vector <span class="math inline">\(\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
 <p><span id="eqn-e380c724" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -3905,7 +3934,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= 3225.7
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{56}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>Without rounding the coefficients, the answer is 3225.5 grams.</p>
 <p><code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> does the same calculation:</p>
 <div class="cell">
@@ -3979,7 +4008,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </section></section><section><section id="exercises" class="title-slide slide level1 unnumbered center"><h1>Exercises</h1>
 
 </section><section class="slide level2"><div id="exr-prac-linreg-lik" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 15 (Likelihood for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapter 6, and <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 6)</p>
+<p><span class="theorem-title"><strong>Exercise 17 (Likelihood for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapter 6, and <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 6)</p>
 <p>Suppose <span class="math inline">\(y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)\)</span>, where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 <p>State the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> <span class="math inline">\(\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for observed data <span class="math inline">\((y_i, x_i)\)</span>, <span class="math inline">\(i = 1, \ldots, n\)</span>. <!-- check-term-links: allow: "data" is ordinary English here --></p>
 </div>
@@ -3988,17 +4017,17 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-\tag{57}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <p>where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-log" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 16 (Log-likelihood for simple linear regression)</strong></span> Consider the model and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of <a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;15</a>, and let <span class="math inline">\(\operatorname{RSS}= \sum_{i=1}^{n} (y_i - \mu_i)^2\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of this model simplifies to</p>
+<p><span class="theorem-title"><strong>Exercise 18 (Log-likelihood for simple linear regression)</strong></span> Consider the model and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of <a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a>, and let <span class="math inline">\(\operatorname{RSS}= \sum_{i=1}^{n} (y_i - \mu_i)^2\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of this model simplifies to</p>
 <p><span id="eq-prac-linreg-lik-simplified"><span class="math display">\[
 \ell
 = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-\tag{58}\]</span></span></p>
-<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;58</a>.</p>
+\tag{59}\]</span></span></p>
+<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;59</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-log-solution"><span class="math display">\[
@@ -4012,10 +4041,10 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{\operatorname{RSS}}{2\sigma^2}
 \end{aligned}
-\tag{59}\]</span></span></p>
+\tag{60}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-ols" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 17 (Maximizing the log-likelihood over the coefficients)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell\)</span> of <a href="#/exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;16</a>, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 19 (Maximizing the log-likelihood over the coefficients)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell\)</span> of <a href="#/exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;18</a>, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
 <p>Explain why maximizing <span class="math inline">\(\ell\)</span> over the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\((\beta_0, \beta_1)\)</span> is equivalent to minimizing <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
@@ -4023,8 +4052,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p>This equivalence shows that for Gaussian errors, the <strong><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimator</a></strong> equals the <strong><a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares</a> estimator</strong>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-score" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 18 (Score equations for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 6)</p>
-<p>Using the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> from <a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;15</a>, derive the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation">score equations</a> for <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>. Specifically, compute <span class="math inline">\(\frac{\partial \ell}{\partial \beta_0} = 0\)</span> and <span class="math inline">\(\frac{\partial \ell}{\partial \beta_1} = 0\)</span>, and show they are equivalent to the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations">normal equations</a>:</p>
+<p><span class="theorem-title"><strong>Exercise 20 (Score equations for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 6)</p>
+<p>Using the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> from <a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a>, derive the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation">score equations</a> for <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>. Specifically, compute <span class="math inline">\(\frac{\partial \ell}{\partial \beta_0} = 0\)</span> and <span class="math inline">\(\frac{\partial \ell}{\partial \beta_1} = 0\)</span>, and show they are equivalent to the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations">normal equations</a>:</p>
 <p><span id="eqn-1ac65a84" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^n y_i &amp;= n\hat\beta_0 + \hat\beta_1 \sum_{i=1}^n x_i
@@ -4034,7 +4063,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \]</span></span></p>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>From <a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;15</a>:</p>
+<p><span class="proof-title"><em>Solution</em>. </span>From <a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a>:</p>
 <p><span id="eqn-de9fc33e" class="equation-anchor-auto"><span class="math display">\[
 \ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
        - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2
@@ -4072,7 +4101,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p>These score equations are the <strong>normal equations</strong>, whose solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">OLS</a>/MLE <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimators</a> <span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat\beta_1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-slr-closed-form" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 19 (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4))</strong></span> Using the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations">normal equations</a> from <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;18</a>, show that the closed-form solutions are:</p>
+<p><span class="theorem-title"><strong>Exercise 21 (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4))</strong></span> Using the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations">normal equations</a> from <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a>, show that the closed-form solutions are:</p>
 <p><span id="eqn-626322b0" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \hat\beta_1 &amp;= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
@@ -4083,12 +4112,12 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \]</span></span></p>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>Start from the two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> in <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;18</a>. Divide both sides of the first one by <span class="math inline">\(n\)</span>:</p>
+<p><span class="proof-title"><em>Solution</em>. </span>Start from the two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> in <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a>. Divide both sides of the first one by <span class="math inline">\(n\)</span>:</p>
 <p><span id="eq-slr-intercept-from-normal-eq"><span class="math display">\[
 {\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
 \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-\tag{60}\]</span></span></p>
+\tag{61}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
 <p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
@@ -4102,20 +4131,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 &amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\tag{61}\]</span></span></p>
+\tag{62}\]</span></span></p>
 <p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
 <p><span id="eq-slr-slope-closed-form"><span class="math display">\[
 \hat{\beta}_{1}
 = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-\tag{62}\]</span></span></p>
+\tag{63}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 20 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
+<p><span class="theorem-title"><strong>Exercise 22 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
 <p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="#/def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
 \mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-\tag{63}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -4137,21 +4166,21 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{0} = 55\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean diastolic blood pressure among non-smokers (<span class="math inline">\(C = 0\)</span>) aged zero (<span class="math inline">\(A = 0\)</span>). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-age" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 21 (Interpreting the age coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 23 (Interpreting the age coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>
 <p>Interpret <span class="math inline">\(\hat{\beta}_{A}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{A} = 0.4\)</span> mmHg/year is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-smoking" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 22 (Interpreting the smoking coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 24 (Interpreting the smoking coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>
 <p>Interpret <span class="math inline">\(\hat{\beta}_{C}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{C} = 6\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean <a href="#/def-coef-interp-procedure">difference</a> in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-predict" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 23 (Predicting mean blood pressure)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 25 (Predicting mean blood pressure)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>
 <p><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">Predict</a> mean diastolic blood pressure for a 50-year-old smoker.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
@@ -4163,10 +4192,10 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
 \\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{64}\]</span></span></p>
+\tag{65}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-assumption" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 24 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;20</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 26 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>
 <p>What does the model assume about how the relationship between age and blood pressure differs between smokers and non-smokers?</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">

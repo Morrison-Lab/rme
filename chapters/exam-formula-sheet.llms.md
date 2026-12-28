@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 13:34:23 (UTC)
+Last modified: 2026-12-28: 14:44:07 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -428,7 +428,7 @@ $$\begin{aligned}
 \end{aligned}
 \tag{4}$$
 
-**[Observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-risk)** (the second form is [Theorem: Marginal risk as a conditional expectation](../chapters/odds-ratio-alternatives.llms.md#thm-observed-marginal-risk))
+**[Observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-risk)** (the second form is [Theorem: The observed marginal risk is a conditional expectation](../chapters/odds-ratio-alternatives.llms.md#thm-observed-marginal-risk))
 
 $$\begin{aligned}
 {\pi\mathopen{}\left(a\right)\mathclose{}}
@@ -443,7 +443,7 @@ $$\begin{aligned}
 $$\mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
 \tag{6}$$
 
-**[Causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-risk)** (the second form is [Theorem: Causal marginal risk under identification assumptions](../chapters/odds-ratio-alternatives.llms.md#thm-causal-marginal-risk))
+**[Causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-risk)** (the second form is [Theorem: The causal marginal risk is an expectation over the whole population](../chapters/odds-ratio-alternatives.llms.md#thm-causal-marginal-risk))
 
 $$\begin{aligned}
 \pi_{a}
@@ -482,7 +482,7 @@ $$\begin{aligned}
 \end{aligned}
 \tag{11}$$
 
-**[Exposed-subgroup predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#thm-subgroup-pm); exactly $\bar{Y}_{a}$ by [Lemma: Exposed-subgroup predictive margin reproduces the observed proportion](../chapters/odds-ratio-alternatives.llms.md#lem-subgroup-pm-proportion))
+**[Exposed-subgroup predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#thm-subgroup-pm); exactly $\bar{Y}_{a}$ by [Lemma: The exposed-subgroup predictive margin is the observed proportion of events](../chapters/odds-ratio-alternatives.llms.md#lem-subgroup-pm-proportion))
 
 $$\begin{aligned}
 \hat{\pi}_{a}(a)
@@ -512,7 +512,10 @@ $$\begin{aligned}
 
 **Bootstrap SE and CI for marginal contrasts** ([def](../chapters/odds-ratio-alternatives.llms.md#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](../chapters/odds-ratio-alternatives.llms.md#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 
-**Collapsibility** ([def](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility)): an estimand $\theta$ is collapsible with respect to $Z$ if $$\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}$$ [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](../chapters/odds-ratio-alternatives.llms.md#thm-collapsibility); counterexample in [exm](../chapters/odds-ratio-alternatives.llms.md#exm-collapsibility)).
+**Collapsibility** ([def](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility)): an [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is [collapsible](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility) over $Z$ if $$\theta= {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}
+\tag{15}$$
+
+[Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](../chapters/odds-ratio-alternatives.llms.md#thm-collapsibility); counterexample in [exm](../chapters/odds-ratio-alternatives.llms.md#exm-collapsibility)).
 
 ## 4.2 Survival analysis
 
@@ -570,7 +573,7 @@ $$\hat{\kappa}_i = 1 - \hat{{\mathbb{h}}}_i = \frac{r_i - d_i}{r_i}$$
 
 $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i$$
 
-$$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{15}$$
+$$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{16}$$
 
 ### 4.2.5 Proportional hazards model structure
 
@@ -600,7 +603,7 @@ $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:
 >
 > $$\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}
 > \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> \tag{16}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -609,7 +612,7 @@ $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:
 > Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, and that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. The **partial likelihood**, also called the **Cox partial likelihood**, is the [product](https://morrison-lab.github.io/mds/#def-product) of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of the $K$ times [\[3, p. 253\]](#ref-klein2003survival):
 >
 > $$\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> \tag{17}$$
+> \tag{18}$$
 
 ### 4.2.7 Proportional hazards model baseline cumulative hazard estimator:
 
@@ -627,7 +630,7 @@ $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:
 >
 > $${{\color{blue}{\hat{{\mathbb{H}}}_0(t)}}} \stackrel{\text{def}}{=}
 > \sum_{t_i \le t} \frac{d_i}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}}
-> \tag{18}$$
+> \tag{19}$$
 
 Back to top
 

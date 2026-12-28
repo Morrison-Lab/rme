@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-28: 13:34:23 (UTC)
+Last modified: 2026-12-28: 14:44:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -328,19 +328,22 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 ### 2.2.2 Modeling $\pi_i$ as a function of $X_i$
 
-If there are only a few distinct $X_i$ values, we can model $\pi_i$ separately for each value of $X_i$.
+Let $\pi_i$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $Y_i= 1$. If the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X_i$ has only a few distinct values, we can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) one probability for each value.
 
-Otherwise, we need regression.
+Otherwise, we need a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model). It gives the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 
 $$\begin{aligned}
-\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\\
-&= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+\\
+&= {{g^{-1}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
 \end{aligned}
 \tag{1}$$
 
-Typically, we use the $\operatorname{expit}$ inverse-link:
+Here ${g^{-1}}$ is the [inverse link function](../chapters/Intro-to-GLMs.llms.md#def-inverse-link). [Logistic regression](#def-logistic-regression) uses the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit):
 
-$$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \tag{2}$$
+$${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\tag{2}$$
 
 ### 2.2.3 Meet the beetles
 
@@ -1207,17 +1210,17 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > **Exercise 8 (Slope of the probability in a one-predictor logistic model)** Consider a [logistic regression model](#def-logistic-regression) with a single [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), $X$:
 >
 > $$\begin{aligned}
-> Y_i\mid X_i&\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(X_i))
+> Y_i\mid X_i&\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}({\pi\mathopen{}\left(X_i\right)\mathclose{}})
 > \\
-> \pi(x) &= {\operatorname{expit}\mathopen{}\left\{\eta(x)\right\}\mathclose{}}
+> {\pi\mathopen{}\left(x\right)\mathclose{}} &= {\operatorname{expit}\mathopen{}\left\{{\eta\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}
 > \\
-> &= \pi(\omega(\eta(x)))
+> &= {\pi\mathopen{}\left(\omega({\eta\mathopen{}\left(x\right)\mathclose{}})\right)\mathclose{}}
 > \\
-> \eta(x) &= \alpha + \beta x
+> {\eta\mathopen{}\left(x\right)\mathclose{}} &= \alpha + \beta x
 > \end{aligned}
 > \tag{34}$$
 >
-> Find the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d x}$ of $\pi(x) = {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ with respect to $x$.
+> Find $\frac{d \pi}{d x}$, the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) ${\pi\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ with respect to $x$.
 
 > **NOTE:**
 >

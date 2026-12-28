@@ -615,7 +615,7 @@ Figure&nbsp;1: Diagram of <a href="../chapters/logistic-regression.html#def-logi
 \operatorname{RR}\mathopen{}\left(z\right)\mathclose{} &amp;= \frac{{\pi\mathopen{}\left(1, z\right)\mathclose{}}}{{\pi\mathopen{}\left(0, z\right)\mathclose{}}}
 \end{aligned}
 \tag{4}\]</span></span></p>
-<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-risk">Observed marginal risk</a></strong> (the second form is <a href="../chapters/odds-ratio-alternatives.html#thm-observed-marginal-risk">Theorem: Marginal risk as a conditional expectation</a>)</p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-risk">Observed marginal risk</a></strong> (the second form is <a href="../chapters/odds-ratio-alternatives.html#thm-observed-marginal-risk">Theorem: The observed marginal risk is a conditional expectation</a>)</p>
 <p><span id="eq-summary-observed-risk"><span class="math display">\[
 \begin{aligned}
 {\pi\mathopen{}\left(a\right)\mathclose{}}
@@ -628,7 +628,7 @@ Figure&nbsp;1: Diagram of <a href="../chapters/logistic-regression.html#def-logi
 <p><span id="eq-summary-potential-mean"><span class="math display">\[
 \mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
 \tag{6}\]</span></span></p>
-<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-causal-marginal-risk">Causal marginal risk</a></strong> (the second form is <a href="../chapters/odds-ratio-alternatives.html#thm-causal-marginal-risk">Theorem: Causal marginal risk under identification assumptions</a>)</p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-causal-marginal-risk">Causal marginal risk</a></strong> (the second form is <a href="../chapters/odds-ratio-alternatives.html#thm-causal-marginal-risk">Theorem: The causal marginal risk is an expectation over the whole population</a>)</p>
 <p><span id="eq-summary-causal-risk"><span class="math display">\[
 \begin{aligned}
 \pi_{a}
@@ -662,7 +662,7 @@ Figure&nbsp;1: Diagram of <a href="../chapters/logistic-regression.html#def-logi
 &amp;= \hat{\pi}_{a}
 \end{aligned}
 \tag{11}\]</span></span></p>
-<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\({\pi\mathopen{}\left(a\right)\mathclose{}}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#thm-subgroup-pm">Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk</a>; exactly <span class="math inline">\(\bar{Y}_{a}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#lem-subgroup-pm-proportion">Lemma: Exposed-subgroup predictive margin reproduces the observed proportion</a>)</p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\({\pi\mathopen{}\left(a\right)\mathclose{}}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#thm-subgroup-pm">Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk</a>; exactly <span class="math inline">\(\bar{Y}_{a}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#lem-subgroup-pm-proportion">Lemma: The exposed-subgroup predictive margin is the observed proportion of events</a>)</p>
 <p><span id="eq-summary-subgroup-margin"><span class="math display">\[
 \begin{aligned}
 \hat{\pi}_{a}(a)
@@ -689,7 +689,10 @@ Figure&nbsp;1: Diagram of <a href="../chapters/logistic-regression.html#def-logi
 \tag{14}\]</span></span></p>
 </div>
 <p><strong>Bootstrap SE and CI for marginal contrasts</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-bootstrap-marginal-rd">def</a>; see <a href="https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci" class="cross-site-xref">Bootstrap Confidence Intervals</a> and <a href="../chapters/odds-ratio-alternatives.html#exm-wcgs-marginal-rd">exm</a>): resample the data with replacement <span class="math inline">\(B\)</span> times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of the <span class="math inline">\(B\)</span> estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.</p>
-<p><strong>Collapsibility</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-collapsibility">def</a>): an estimand <span class="math inline">\(\theta\)</span> is collapsible with respect to <span class="math inline">\(Z\)</span> if <span id="eqn-b79ab0d1" class="equation-anchor-auto"><span class="math display">\[\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}\]</span></span> <a href="../chapters/binary-outcome-associations.html#def-RD">Risk differences</a> are collapsible; <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a> and <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> are not collapsible in general (<a href="../chapters/odds-ratio-alternatives.html#thm-collapsibility">thm</a>; counterexample in <a href="../chapters/odds-ratio-alternatives.html#exm-collapsibility">exm</a>).</p>
+<p><strong>Collapsibility</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-collapsibility">def</a>): an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimand</a> <span class="math inline">\(\theta\)</span> is <a href="../chapters/odds-ratio-alternatives.html#def-collapsibility">collapsible</a> over <span class="math inline">\(Z\)</span> if <span id="eq-summary-collapsibility"><span class="math display">\[
+\theta= {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}
+\tag{15}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#def-RD">Risk differences</a> are collapsible; <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a> and <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> are not collapsible in general (<a href="../chapters/odds-ratio-alternatives.html#thm-collapsibility">thm</a>; counterexample in <a href="../chapters/odds-ratio-alternatives.html#exm-collapsibility">exm</a>).</p>
 </section><section id="survival-analysis" class="slide level2 smaller scrollable" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> Survival analysis</h2>
 <h3 id="probability-distribution-functions">Probability distribution functions</h3>
@@ -775,7 +778,7 @@ Table&nbsp;1: Probability distribution functions
 <p><span id="eqn-e56cc617" class="equation-anchor-auto"><span class="math display">\[\hat{{\mathbb{h}}}_i = \frac{d_i}{r_i}\]</span></span></p>
 <p><span id="eqn-9c46464b" class="equation-anchor-auto"><span class="math display">\[\hat{\kappa}_i = 1 - \hat{{\mathbb{h}}}_i = \frac{r_i - d_i}{r_i}\]</span></span></p>
 <p><span id="eqn-aa706302" class="equation-anchor-auto"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i\]</span></span></p>
-<p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{15}\]</span></span></p>
+<p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{16}\]</span></span></p>
 <h3 id="proportional-hazards-model-structure">Proportional hazards model structure</h3>
 <table class="caption-top">
 <thead><tr class="header">
@@ -831,7 +834,7 @@ Table&nbsp;1: Probability distribution functions
 <p><span id="eq-ph-partial-lik-contribution"><span class="math display">\[
 \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}
 \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-\tag{16}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 <div id="def-ph-partial-lik" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Partial likelihood, Cox partial likelihood)</strong></span> &nbsp;</p>
@@ -840,7 +843,7 @@ Table&nbsp;1: Probability distribution functions
 <p>Suppose that a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> holds, and that <span class="math inline">\(K\)</span> subjects have the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>, all at different times. The <strong>partial likelihood</strong>, also called the <strong>Cox partial likelihood</strong>, is the <a href="https://morrison-lab.github.io/mds/#def-product" class="cross-site-xref">product</a> of the <a href="#/def-ph-partial-lik-contribution">partial likelihood contributions</a> <span class="math inline">\(\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span> of the <span class="math inline">\(K\)</span> times <span class="citation" data-cites="klein2003survival"><a href="#/survival-analysis" role="doc-biblioref" onclick="">[3, p. 253]</a></span>:</p>
 <p><span id="eq-ph-partial-lik"><span class="math display">\[
 \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-\tag{17}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 <h3 id="proportional-hazards-model-baseline-cumulative-hazard-estimator">Proportional hazards model baseline cumulative hazard estimator:</h3>
 <div id="def-breslow-baseline-cuhaz-est" class="theorem definition">
@@ -861,7 +864,7 @@ Table&nbsp;1: Probability distribution functions
 <p><span id="eq-breslow-baseline-cuhaz-est"><span class="math display">\[
 {{\color{blue}{\hat{{\mathbb{H}}}_0(t)}}} \stackrel{\text{def}}{=}
 \sum_{t_i \le t} \frac{d_i}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}}
-\tag{18}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 
 
