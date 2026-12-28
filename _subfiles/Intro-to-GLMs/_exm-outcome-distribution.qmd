@@ -3,13 +3,13 @@
 
 Ten beetles are exposed to the same dose, $\predvar = 1.8$.
 Let the [outcome](#def-outcome) $\Outvar$ be the number that die.
-A model with a [binomial](@pds:def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](@pds:def-probability) of death, $\prob(\predvar)$:
+A model with a [binomial](@pds:def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](@pds:def-probability) of death, $\probf{\predvar}$:
 
 $$
-\Outvar \given \Predvar = \predvar \dist \dBinf{10, \prob(\predvar)}
+\Outvar \given \Predvar = \predvar \dist \dBinf{10, \probf{\predvar}}
 $$ {#eq-exm-outcome-distribution}
 
-By @exm-link-function, $\prob(1.8) \approx 0.7685$.
+@exm-link-function gives $\probf{1.8} \approx 0.7685$.
 @fig-outcome-distribution-beetles shows the [binomial distribution](@pds:def-binomial) with this probability.
 
 ::: {#fig-outcome-distribution-beetles}

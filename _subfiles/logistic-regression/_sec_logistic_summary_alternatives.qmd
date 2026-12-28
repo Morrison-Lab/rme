@@ -14,8 +14,11 @@ the bootstrap SE is the [standard deviation](@pds:def-sd) of the $B$ estimates,
 and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 
 **Collapsibility** ([def](#def-collapsibility)):
-an estimand $\theta$ is collapsible with respect to $Z$ if
-$$\theta \eqdef \E{\theta(Z)}$$
+an [estimand](@sds:def-estimand) $\param$ is [collapsible](#def-collapsibility) over $Z$ if
+$$
+\param = \E{\param(Z)}
+$$ {#eq-summary-collapsibility}
+
 [Risk differences](#def-RD) are collapsible;
 [risk ratios](#def-RR) and [odds ratios](#def-OR) are not collapsible in general
 ([thm](#thm-collapsibility); counterexample in [exm](#exm-collapsibility)).

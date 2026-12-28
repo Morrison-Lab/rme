@@ -1,0 +1,23 @@
+:::{#exm-collapsibility-bias}
+#### Collapsibility bias of the risk ratio for coronary heart disease
+
+<!-- no-figure: the example subtracts one number from another -->
+
+The two standardized [risks](#def-risk-epi) in @exm-collapsible-rd give this [estimate](@sds:def-estimate) of the [causal marginal risk ratio](#def-causal-marginal-rr):
+
+$$
+\ba
+\eCMRR
+&= \frac{`r sprintf("%.4f", pi1_marg)`}{`r sprintf("%.4f", pi0_marg)`}
+&& \text{(divide the standardized risks)}
+\\
+&= `r sprintf("%.4f", pi1_marg / pi0_marg)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-collapsibility-bias-marginal}
+
+The [weighted average](@lads:def-weighted-average) of the two [estimated](@sds:def-estimate) [conditional risk ratios](#def-cond-rrr) is `r sprintf("%.4f", sum(strata$weight * strata$RR))`.
+The estimated [collapsibility bias](#def-collapsibility-bias) is therefore `r sprintf("%.4f", pi1_marg / pi0_marg - sum(strata$weight * strata$RR))`.
+It is very small,
+but it is not zero.
+:::

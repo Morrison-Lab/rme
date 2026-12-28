@@ -1,0 +1,9 @@
+:::{#rem-subgroup-pm-agreement}
+
+#### The agreement in the example is not a coincidence
+
+In @exm-subgroup-pm,
+the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) equals the [estimated](@sds:def-estimate) [observed marginal risk](#def-observed-marginal-risk) $\eprobf{1}$.
+@thm-subgroup-pm says that the margin is [consistent](@sds:def-consistent) for $\obsprob{1}$.
+
+:::

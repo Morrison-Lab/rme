@@ -1,0 +1,74 @@
+:::{#exm-causal-marginal-risk}
+
+#### Causal marginal risk by standardization
+
+@exm-observed-marginal-risk [estimates](@sds:def-estimate) the [conditional risks](#def-cond-predicted-risk) for Type A men
+as $\eprobf{1, 0} = `r round(pi1_z0, 3)`$ under age 50
+and $\eprobf{1, 1} = `r round(pi1_z1, 3)`$ at age 50 or older.
+Assume [consistency](#def-consistency), [conditional exchangeability](#def-exchangeability) given $Z$, and [positivity](#def-positivity). <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+Weight the two conditional risks by the ages of the whole WCGS cohort,
+not only the Type A men:
+
+```{r}
+#| label: wcgs-causal-marginal-risk-strata
+#| code-fold: true
+
+p_z1_pop <- mean(wcgs_clean$age_ge50)
+round(p_z1_pop, 3)
+```
+
+The [estimated](@sds:def-estimate) [probability](@pds:def-probability) $\Prf{Z = 1}$ of being 50 or older is `r round(p_z1_pop, 3)` in the whole cohort.
+Among the Type A men, $\condPr{Z = 1}{\Trtvar = 1}$ is larger (`r round(p_z1_a1, 3)`),
+because behavior pattern and age are associated in this cohort.
+@thm-causal-marginal-risk gives the estimate:
+
+$$
+\ba
+\eprob_1
+&= (1 - `r round(p_z1_pop, 3)`)(`r round(pi1_z0, 3)`)
++ (`r round(p_z1_pop, 3)`)(`r round(pi1_z1, 3)`)
+&& \text{(average over the age groups)}
+\\
+&= `r round((1 - p_z1_pop) * pi1_z0 + p_z1_pop * pi1_z1, 3)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-causal-marginal-risk}
+
+This estimated [causal marginal risk](#def-causal-marginal-risk) is slightly less than the estimated [observed marginal risk](#def-observed-marginal-risk),
+$\eprobf{1} = `r round(pi1_direct, 3)`$,
+because the Type A men are somewhat older than the whole cohort.
+@fig-causal-marginal-risk-weights compares the weights behind the two [averages](@lads:def-weighted-average).
+
+::: {#fig-causal-marginal-risk-weights}
+
+```{r}
+#| label: causal-marginal-risk-weights
+#| code-fold: true
+#| fig-alt: >-
+#|   Pairs of bars for the share of men in each age group.
+#|   Under age 50, the bar for the whole cohort
+#|   is slightly taller than the bar for the Type A men.
+#|   At age 50 or older, the bar for the Type A men is slightly taller.
+age_group_shares <- tibble::tribble(
+  ~age_group, ~men, ~share,
+  "Under 50", "Type A men", 1 - p_z1_a1,
+  "50 or older", "Type A men", p_z1_a1,
+  "Under 50", "Whole cohort", 1 - p_z1_pop,
+  "50 or older", "Whole cohort", p_z1_pop
+) |>
+  dplyr::mutate(age_group = forcats::fct_inorder(age_group))
+
+ggplot2::ggplot(age_group_shares) +
+  ggplot2::aes(x = age_group, y = share, fill = men) +
+  ggplot2::geom_col(position = "dodge", width = 0.6) +
+  ggplot2::labs(x = "Age (years)", y = "Share of the men", fill = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Weights of the two age groups in the [estimated](@sds:def-estimate) [observed marginal risk](#def-observed-marginal-risk) (Type A men)
+and [causal marginal risk](#def-causal-marginal-risk) (whole cohort) of Type A behavior.
+
+:::
+
+:::

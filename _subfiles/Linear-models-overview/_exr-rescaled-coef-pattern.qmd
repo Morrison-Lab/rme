@@ -1,0 +1,8 @@
+:::{#exr-rescaled-coef-pattern}
+#### Coefficients that rescaling changes
+
+@eq-lm-rescaled-coefs shows that rescaling $A$ changes only some of the [coefficients](#def-linear-predictor).
+
+Explain which coefficients change,
+and why the others stay the same.
+:::

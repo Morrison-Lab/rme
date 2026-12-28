@@ -175,34 +175,48 @@ In @fig-bmt-cumhaz, the two curves are closest in the non-Hodgkins autologous gr
 
 ### Review: Predictions in Linear Regression
 
--   In [linear regression](Linear-models-overview.qmd#def-lm-general-form), we have a linear predictor for each data point
-    $i$
+In [linear regression](#def-lm-general-form),
+each [observation](@sds:def-observation) $i$ has a [linear predictor](#def-linear-predictor):
 
 $$
-\begin{aligned}
-\eta_i &= \beta_0+\beta_1x_{1i}+\cdots+\beta_px_{pi}\\
-\hat y_i &=\hat\eta_i = \hat\beta_0+\hat\beta_1x_{1i}+\cdots+\hat\beta_px_{pi}\\
-y_i &\sim N(\eta_i,\sigma^2)
-\end{aligned}
-$$
+\lincomp_i = \regcoef_0 + \regcoef_1 \predvar_{i1} + \cdots + \regcoef_p \predvar_{ip}
+$$ {#eq-lm-review-lincomp}
 
--   $\hat y_i$ estimates the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of $y_i$ given the
-    covariate values $\vx_i$.
-    This together with the [prediction
-    error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error) says that we are predicting the distribution of values of $y$.
+The [outcome](#def-outcome) has a [Gaussian distribution](@pds:def-normal) centered at the linear predictor:
+
+$$
+\Outvar_i \sim \ndist{\lincomp_i, \ss}
+$$ {#eq-lm-review-outcome}
+
+The [fitted value](#def-fitted-value) has an [estimate](@sds:def-estimate) in place of each unknown [coefficient](@lads:def-linear-combination):
+
+$$
+\eoutvar_i = \eregcoef_0 + \eregcoef_1 \predvar_{i1} + \cdots + \eregcoef_p \predvar_{ip}
+$$ {#eq-lm-review-fitted}
+
+The fitted value estimates the [conditional mean](@pds:def-cond-expectation) of the outcome,
+given the [covariate vector](@sds:def-slr-covariate-vector) $\vx_i$.
+Together with the [prediction error](@sds:def-prediction-error),
+it describes the [distribution](@pds:def-distribution) that we [predict](@pds:def-prediction) for the outcome.
 
 ### Review: Residuals in Linear Regression
 
--   The usual [residual](linear-model-diagnostics.qmd#def-resid-fitted) is $r_i=y_i-\hat y_i$, the difference between the
-    actual value of $y$ and a prediction of its mean.
--   The residuals are also the quantities the sum of whose squares is
-    being minimized by the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols)/[MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) estimation.
+The [residual](#def-resid-fitted) of [observation](@sds:def-observation) $i$ is its [outcome](#def-outcome) minus its [fitted value](#def-fitted-value):
+
+$$
+\resid_i = \outvari - \eoutvar_i
+$$ {#eq-lm-review-resid}
+
+[Least squares](@sds:def-ols) minimizes the [sum](@mds:def-summation) of the squared residuals.
+In the [linear regression model](#def-lm-general-form) of @eq-lm-review-outcome,
+[maximum likelihood](@sds:def-mle) gives the same [estimates](@sds:def-estimate) of the [coefficients](@lads:def-linear-combination).
 
 ### Predictions and Residuals in survival models
 
--   In survival analysis, the equivalent of $y_i$ is the event time
-    $t_i$, which is unknown for the [censored](intro-to-survival-analysis.qmd#def-right-censor) observations.
--   The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) event time can be tricky to calculate:
+In survival analysis, the outcome is the event time $T_i$, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+and we don't observe it for the [censored](#def-right-censor) subjects.
+The [estimated](@sds:def-estimate) [expected](@pds:def-expectation) event time depends on the whole [survival function](#def-surv-fn), <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+including the part after the last observed time:
 
 $$
 \eE{T \given \vX = \vx} = \int_{t=0}^{\infty} \esurv(t \given \vx) \, dt
@@ -249,24 +263,7 @@ intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-int
 
 ### Schoenfeld residuals
 
-:::{#def-schoenfeld-residual}
-
-#### Schoenfeld Residual
-
-For each subject $i$ who experienced an event (not censored)
-and for each [predictor](Intro-to-GLMs.qmd#def-predictors) $k$,
-the **Schoenfeld residual** is defined as [@grambsch1994proportional]:
-
-$$
-r^S_{ik} =
-x_{ik}-\frac{\sum_{j\in \risksetf{t_i}} x_{jk}\,\ehazfactorf{\vx_j}}{\sum_{j\in \risksetf{t_i}} \ehazfactorf{\vx_j}}
-$$
-
-where $\risksetf{t_i}$ is the [risk set](nonparametric-survival-analysis.qmd#def-risk-set) at event time $t_i$ of subject $i$,
-$x_{jk}$ is the value of predictor $k$ for subject $j$,
-and $\ehazfactorf{\vx_j}$ is the estimated risk score (@def-estimated-risk-score) for subject $j$.
-
-:::
+{{< include _subfiles/cox-diagnostics/_def-schoenfeld-residual.qmd >}}
 
 ::: notes
 Intuitively,

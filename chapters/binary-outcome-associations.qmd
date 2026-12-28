@@ -2,7 +2,10 @@
 title: "Measures of Association for Binary Outcomes"
 subtitle: "Risks, odds, odds ratios, and the logit and expit functions"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-binary-outcome-associations.html
+      - ../moved-anchors.html
   revealjs:
     output-file: binary-outcome-associations-slides.html
   pdf:

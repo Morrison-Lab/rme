@@ -1,0 +1,21 @@
+::: proof
+
+$$
+\ba
+\condcuhaz{t}{\vx}
+&= -\logf{\survf{t \given \vx}}
+&& \text{(cumulative hazard from survival)}
+\\
+&= -\logf{\surv_0\paren{t \cd \hazfactor(\vx)}}
+&& \text{(AFT survival function)}
+\\
+&= \cuhaz_0\paren{t \cd \hazfactor(\vx)}
+&& \text{(cumulative hazard from survival)}
+\ea
+$$ {#eq-prf-aft-cuhaz}
+
+The first and last steps use the
+[survival function written with the cumulative hazard](#cor-surv-int-haz),
+solved for the [cumulative hazard](#def-cuhaz).
+
+:::

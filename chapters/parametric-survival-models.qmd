@@ -34,29 +34,29 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 It assumes a constant [hazard rate](intro-to-survival-analysis.qmd#def-hazard) $\lambda > 0$ over time.
 This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time (the memoryless property).
 
-$$
-\ba
-\pdf(t) &\eqdef \lambda \ef{-\lambda t} && \text{(probability density function definition for $t \ge 0$)} \\
-\logf{\pdf(t)} &= \logf{\lambda} - \lambda t && \text{(taking natural logarithm of density)} \\
-\cdf(t) &\eqdef \int_{0}^{t} \pdf(u) du && \text{(cumulative distribution function definition)} \\
-&= \int_{0}^{t} \lambda \ef{-\lambda u} du && \text{(substituting probability density function)} \\
-&= \sb{ -\ef{-\lambda u} }_{0}^{t} && \text{(evaluating antiderivative)} \\
-&= 1 - \ef{-\lambda t} && \text{(evaluating limits of integration)} \\
-\surv(t) &\eqdef 1 - \cdf(t) && \text{(survival function definition)} \\
-&= 1 - \paren{1 - \ef{-\lambda t}} && \text{(substituting cumulative distribution function)} \\
-&= \ef{-\lambda t} && \text{(simplifying terms)} \\
-\cuhaz(t) &\eqdef -\logf{\surv(t)} && \text{(cumulative hazard function definition)} \\
-&= -\logf{\ef{-\lambda t}} && \text{(substituting survival function)} \\
-&= \lambda t && \text{(simplifying logarithm of exponential)} \\
-\haz(t) &\eqdef \deriv{t} \cuhaz(t) && \text{(hazard function definition as derivative of cumulative hazard)} \\
-&= \deriv{t} (\lambda t) && \text{(substituting cumulative hazard)} \\
-&= \lambda && \text{(differentiating linear term)} \\
-\E{T} &\eqdef \int_{0}^{\infty} \surv(t) dt && \text{(expectation formula for non-negative continuous random variable)} \\
-&= \int_{0}^{\infty} \ef{-\lambda t} dt && \text{(substituting survival function)} \\
-&= \sb{ -\frac{1}{\lambda} \ef{-\lambda t} }_{0}^{\infty} && \text{(evaluating antiderivative)} \\
-&= \lambda^{-1} && \text{(evaluating limits of integration)}
-\ea
-$$
+@tbl-exp-functions summarizes the exponential distribution.
+
+{{< include _subfiles/parametric-survival-models/_tbl-exp-functions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-exp-cuhaz.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-cuhaz-rate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-exp-mean.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-mean-rate.qmd >}}
 
 {{< slidebreak >}}
 
@@ -98,9 +98,6 @@ $$
 \cuhaz(t) &\eqdef -\logf{\surv(t)} && \text{(cumulative hazard function definition)} \\
 &= -\logf{\ef{-(\lambda t)^p}} && \text{(substituting survival function)} \\
 &= (\lambda t)^p && \text{(simplifying logarithm of exponential)} \\
-\logf{\cuhaz(t)} &= \logf{(\lambda t)^p} && \text{(taking natural logarithm of cumulative hazard)} \\
-&= p \logf{\lambda t} && \text{(applying exponent rule for logarithms)} \\
-&= p \logf{\lambda} + p \logf{t} && \text{(applying product rule for logarithms)} \\
 \haz(t) &\eqdef \deriv{t} \cuhaz(t) && \text{(hazard function definition)} \\
 &= \deriv{t} \paren{ (\lambda t)^p } && \text{(substituting cumulative hazard)} \\
 &= p (\lambda t)^{p-1} \cdot \lambda && \text{(applying power and chain rules of differentiation)} \\
@@ -110,7 +107,7 @@ $$
 &= \frac{1}{\lambda p} \int_{0}^{\infty} u^{\frac{1}{p}-1} \ef{-u} du && \text{(substituting $u = (\lambda t)^p \implies t = \lambda^{-1} u^{1/p}$)} \\
 &= \lambda^{-1} \cdot \Gamma\paren{1 + \frac{1}{p}} && \text{(applying definition of Gamma function $\Gamma(z)$)}
 \ea
-$$
+$$ {#eq-weibull-functions}
 
 ::: callout-note
 Recall from calculus:
@@ -136,115 +133,15 @@ For $p \leq 1$, it falls from the start.
 
 <!-- No slidebreak here: the heading shares its slide with the exr-weibull-props div. -->
 
-:::{#exr-weibull-props}
-#### Shape of the Weibull hazard
-
-Suppose $T$ has a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape parameter $p$.
-
-For which values of $p$ is the [hazard](intro-to-survival-analysis.qmd#def-hazard) increasing, constant, or decreasing over time?
-What shape does the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of $\logf{\cuhaz(t)}$ against $\logf{t}$ have?
-
-:::
+{{< include _subfiles/parametric-survival-models/_exr-weibull-props.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-weibull-props}
-
-- The [hazard](intro-to-survival-analysis.qmd#def-hazard) is increasing when $p > 1$, constant when $p = 1$, and decreasing when $p < 1$.
-- The [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) is a straight line with [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $p$.
-
-@thm-weibull-props states these properties, and its proof derives them.
-
-:::
+{{< include _subfiles/parametric-survival-models/_sol-weibull-props.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-weibull-props}
-#### Properties of Weibull hazard functions
-
-If $T$ has a Weibull distribution, then:
-
--   When $p=1$, the Weibull distribution simplifies to the exponential distribution.
--   When $p > 1$, the hazard is strictly increasing: $\haz'(t) > 0$.
--   When $p < 1$, the hazard is strictly decreasing: $\haz'(t) < 0$.
--   $\log{\cuhaz(t)}$ is a straight line relative to $\log{t}$: 
-$\log{\cuhaz(t)} = p \log{\lambda} + p \log{t}$.
-
-:::
-
-::: proof
-We prove each property of the Weibull hazard function $\haz(t) = \lambda p (\lambda t)^{p-1}$:
-
-1. **Simplification to Exponential distribution when $p=1$**:
-   Setting $p=1$ in the Weibull hazard function yields:
-   $$
-   \ba
-   \haz(t) &= \lambda (1) (\lambda t)^{1-1} && \text{(substituting $p=1$ into Weibull hazard formula)} \\
-   &= \lambda \cdot 1 \cdot (\lambda t)^0 && \text{(simplifying exponent $1-1 = 0$)} \\
-   &= \lambda && \text{(since $(\lambda t)^0 = 1$ for $t > 0$)}
-   \ea
-   $$
-   This constant value is the [hazard function](intro-to-survival-analysis.qmd#def-hazard) of the exponential distribution with parameter $\lambda$.
-
-2. **Increasing hazard when $p > 1$**:
-   Differentiating $\haz(t) = \lambda^p p t^{p-1}$ with respect to $t$ gives:
-   $$
-   \ba
-   \haz'(t) &\eqdef \deriv{t} \paren{ \lambda^p p t^{p-1} } && \text{(definition of hazard derivative)} \\
-   &= \lambda^p p (p-1) t^{p-2} && \text{(applying power rule of differentiation)}
-   \ea
-   $$
-   Since $\lambda > 0$, $p > 0$, and $t > 0$, the sign of $\haz'(t)$ depends entirely on the factor $(p-1)$.
-   When $p > 1$, $(p-1) > 0$, so $\haz'(t) > 0$ for all $t > 0$, meaning the hazard function is strictly increasing over time.
-
-3. **Decreasing hazard when $p < 1$**:
-   Using the derivative $\haz'(t) = \lambda^p p (p-1) t^{p-2}$:
-   When $p < 1$, $(p-1) < 0$, so $\haz'(t) < 0$ for all $t > 0$, meaning the hazard function is strictly decreasing over time.
-
-4. **Linear relationship between $\log \cuhaz(t)$ and $\log t$**:
-   Taking the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [cumulative hazard function](intro-to-survival-analysis.qmd#def-cuhaz) $\cuhaz(t) = (\lambda t)^p$:
-   $$
-   \ba
-   \logf{\cuhaz(t)} &\eqdef \logf{(\lambda t)^p} && \text{(substituting Weibull cumulative hazard)} \\
-   &= p \logf{\lambda t} && \text{(applying logarithm exponent rule $\log(a^b) = b \log a$)} \\
-   &= p \logf{\lambda} + p \logf{t} && \text{(applying logarithm product rule $\log(ab) = \log a + \log b$)}
-   \ea
-   $$
-   Defining $y \eqdef \logf{\cuhaz(t)}$ and $x \eqdef \logf{t}$, this equation takes the linear form $y = a + b x$ with intercept $a = p \logf{\lambda}$ and slope $b = p$.
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-weibull-props}
-#### Evaluating Weibull hazard shapes under different shape parameters
-
-Consider a clinical trial evaluating time to relapse in months following cancer treatment, modeled using a Weibull distribution with scale parameter $\lambda = 0.1$.
-We evaluate the hazard rate $\haz(t)$ at months $t = 1, 6, 12$ under three distinct shape parameters:
-
-1. **Decreasing hazard ($p = 0.5$)**:
-   The hazard rate formula gives:
-   $$
-   \haz(t) = (0.1)(0.5)(0.1 t)^{-0.5} = \frac{0.05}{\sqrt{0.1 t}}
-   $$
-   - At $t = 1$ month: $\haz(1) = \frac{0.05}{\sqrt{0.1}} \approx 0.1581$ events per month.
-   - At $t = 6$ months: $\haz(6) = \frac{0.05}{\sqrt{0.6}} \approx 0.0645$ events per month.
-   - At $t = 12$ months: $\haz(12) = \frac{0.05}{\sqrt{1.2}} \approx 0.0456$ events per month.
-   The risk of relapse is highest immediately following treatment and declines over time.
-
-2. **Constant hazard ($p = 1.0$)**:
-   The hazard rate formula reduces to $\haz(t) = \lambda = 0.1000$ events per month for all $t$.
-   The risk of relapse remains constant regardless of time elapsed.
-
-3. **Increasing hazard ($p = 2.0$)**:
-   The hazard rate formula gives:
-   $$
-   \haz(t) = (0.1)(2.0)(0.1 t)^{1.0} = 0.02 t
-   $$
-   - At $t = 1$ month: $\haz(1) = 0.02(1) = 0.0200$ events per month.
-   - At $t = 6$ months: $\haz(6) = 0.02(6) = 0.1200$ events per month.
-   - At $t = 12$ months: $\haz(12) = 0.02(12) = 0.2400$ events per month.
-   The risk of relapse increases linearly over time.
-:::
+{{< include _subfiles/parametric-survival-models/_exm-weibull-props.qmd >}}
 
 {{< slidebreak >}}
 
@@ -258,6 +155,22 @@ Verify the calculations in @exm-weibull-props.
 In the setting of @exm-weibull-props,
 explain how the shape parameter $p$ affects [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) curves.
 :::
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-weibull-props.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-weibull-log-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exr-weibull-log-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_sol-weibull-log-cuhaz.qmd >}}
 
 {{< slidebreak >}}
 
@@ -287,48 +200,43 @@ with $\lambda = 1$ and $p$ varying:
 {{< slidebreak >}}
 
 Exponential regression models the hazard rate using a log [link function](Intro-to-GLMs.qmd#def-link-function).
-At $\vx = \vzero$, @eq-exp-reg-haz gives the baseline hazard rate:
-
-$$
-\ba
-\haz_0(t) &\eqdef \haz(t \mid \vzero) && \text{(baseline hazard rate definition at $\vx = \vzero$)} \\
-&= \expf{\eta(\vzero)} && \text{(substituting $\vx = \vzero$ into hazard function)} \\
-&= \expf{\beta_0 + (\beta_1 \cdot 0 + \dots + \beta_p \cdot 0)} && \text{(evaluating linear predictor at zero vector)} \\
-&= \expf{\beta_0} && \text{(simplifying exponent)}
-\ea
-$$
-
-When there are no additional [predictors](Intro-to-GLMs.qmd#def-predictors) ($\vx = \vzero$), the [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) is constant: $\haz_0(t) = \expf{\regcoef_0}$.
 This model uses a log link as in a [generalized linear model](Intro-to-GLMs.qmd#def-glm) for [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) or rate outcomes.
-Because the hazard rate does not depend on time $t$, the [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) comparing two covariate vectors $\vx$ and $\vxs$ is constant over time:
 
-$$
-\ba
-\hr(t \mid \vx : \vxs) &\eqdef \frac{\haz(t \mid \vx)}{\haz(t \mid \vxs)} && \text{(hazard ratio definition)} \\
-&= \frac{\expf{\eta(\vx)}}{\expf{\eta(\vxs)}} && \text{(substituting exponential regression hazard rates)} \\
-&= \expf{\eta(\vx) - \eta(\vxs)} && \text{(applying quotient rule for exponentials)} \\
-&= \expf{(\vx - \vxs) \cdot \vb} && \text{(expressing difference in linear predictors)}
-\ea
-$$
+{{< slidebreak >}}
 
-Thus, exponential regression models possess [proportional hazards](proportional-hazards-models.qmd#def-pha) trivially.
+{{< include _subfiles/parametric-survival-models/_thm-exp-reg-base-haz.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-reg-base-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-reg-base-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-exp-reg-hr.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-exp-reg-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-exp-reg-hr.qmd >}}
 
 ## Accelerated Failure Time
 
-In a [proportional hazards (PH) model](proportional-hazards-models.qmd#def-ph-model), covariates act multiplicatively on the [baseline hazard function](proportional-hazards-models.qmd#def-base-hazard):
+In a [proportional hazards (PH) model](#def-ph-model),
+the [covariates](#def-predictors) multiply the [baseline hazard](#def-base-hazard) by the [risk score](#def-risk-score) $\hazfactor(\vx)$.
+That one assumption also fixes the [cumulative hazard](#thm-ph-cuhaz) and the [survival function](#thm-ph-surv):
 
 $$
 \ba
-\haz(t \mid \vx) &\eqdef \haz_0(t) \cdot \hazfactor(\vx) && \text{(proportional hazards hazard rate definition)} \\
-\cuhaz(t \mid \vx) &\eqdef \int_{0}^{t} \haz(u \mid \vx) du && \text{(cumulative hazard function definition)} \\
-&= \int_{0}^{t} \haz_0(u) \cdot \hazfactor(\vx) du && \text{(substituting proportional hazard rate)} \\
-&= \hazfactor(\vx) \cdot \cuhaz_0(t) && \text{(factoring constant hazard multiplier out of integral)} \\
-\surv(t \mid \vx) &\eqdef \expf{-\cuhaz(t \mid \vx)} && \text{(survival function in terms of cumulative hazard)} \\
-&= \expf{-\hazfactor(\vx) \cdot \cuhaz_0(t)} && \text{(substituting cumulative hazard)} \\
-&= \sb{ \expf{-\cuhaz_0(t)} }^{\hazfactor(\vx)} && \text{(applying exponent laws)} \\
-&= \sb{ \surv_0(t) }^{\hazfactor(\vx)} && \text{(substituting baseline survival function $\surv_0(t)$)}
+\condhaz{t}{\vx} &= \haz_0(t) \cd \hazfactor(\vx)
+\\
+\condcuhaz{t}{\vx} &= \hazfactor(\vx) \cd \cuhaz_0(t)
+\\
+\survf{t \given \vx} &= \sb{\surv_0(t)}^{\hazfactor(\vx)}
 \ea
-$$
+$$ {#eq-ph-recap}
 
 An alternative modeling framework is the **Accelerated Failure Time (AFT)** model.
 Rather than multiplying the hazard rate, covariates accelerate or decelerate the progression of time itself.
@@ -363,34 +271,33 @@ Rather than multiplying the hazard rate, covariates accelerate or decelerate the
 
 {{< slidebreak >}}
 
-We derive the expected survival time under the AFT model using change-of-variables integration:
+{{< include _subfiles/parametric-survival-models/_thm-aft-mean.qmd >}}
 
-$$
-\ba
-\E{T \mid \vx} &\eqdef \int_{0}^{\infty} \surv(t \mid \vx) dt && \text{(expectation formula for non-negative random variable)} \\
-&= \int_{0}^{\infty} \surv_0\paren{ t \cdot \hazfactor(\vx) } dt && \text{(substituting AFT survival function)} \\
-&= \int_{0}^{\infty} \surv_0(u) \cdot \frac{du}{\hazfactor(\vx)} && \text{(substituting $u = t \cdot \hazfactor(\vx) \implies dt = \frac{du}{\hazfactor(\vx)}$)} \\
-&= \hazfactor(\vx)^{-1} \cdot \int_{0}^{\infty} \surv_0(u) du && \text{(factoring constant $\hazfactor(\vx)^{-1}$ out of integral)} \\
-&= \hazfactor(\vx)^{-1} \cdot \E{T \mid \vx = \vzero} && \text{(substituting baseline expectation formula)}
-\ea
-$$
+{{< include _subfiles/parametric-survival-models/_prf-aft-mean.qmd >}}
 
-Thus, the mean survival time for a subject with covariates $\vx$ equals the baseline mean survival time divided by the acceleration factor $\hazfactor(\vx) = \expf{\eta(\vx)}$.
+{{< slidebreak >}}
 
-We also derive the cumulative hazard and hazard rate functions under the AFT formulation:
+{{< include _subfiles/parametric-survival-models/_exm-aft-mean.qmd >}}
 
-$$
-\ba
-\cuhaz(t \mid \vx) &\eqdef -\logf{\surv(t \mid \vx)} && \text{(cumulative hazard function definition)} \\
-&= -\logf{\surv_0\paren{ t \cdot \hazfactor(\vx) }} && \text{(substituting AFT survival function)} \\
-&= \cuhaz_0\paren{ t \cdot \hazfactor(\vx) } && \text{(substituting baseline cumulative hazard)} \\
-\haz(t \mid \vx) &\eqdef \deriv{t} \cuhaz(t \mid \vx) && \text{(hazard function definition)} \\
-&= \deriv{t} \paren{ \cuhaz_0\paren{ t \cdot \hazfactor(\vx) } } && \text{(substituting AFT cumulative hazard)} \\
-&= \cuhaz_0'\paren{ t \cdot \hazfactor(\vx) } \cdot \deriv{t} \paren{ t \cdot \hazfactor(\vx) } && \text{(applying chain rule of differentiation)} \\
-&= \haz_0\paren{ t \cdot \hazfactor(\vx) } \cdot \hazfactor(\vx) && \text{(since $\cuhaz_0'(u) = \haz_0(u)$)} \\
-&= \hazfactor(\vx) \cdot \haz_0\paren{ t \cdot \hazfactor(\vx) } && \text{(rearranging factors)}
-\ea
-$$
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-aft-cuhaz.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-aft-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-aft-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-aft-hazard.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-aft-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-aft-hazard.qmd >}}
 
 ### Relationship between PH and AFT models
 

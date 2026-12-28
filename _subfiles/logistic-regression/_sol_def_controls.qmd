@@ -1,3 +1,10 @@
 :::{#sol-def-controls}
-See @def-controls.
+
+"Controls" can mean either: <!-- check-term-links: allow: this exercise is about the two meanings of the word -->
+
+- the members of a [control group](#def-control-group),
+  who do not have the [exposure](@pds:def-exposure) of interest
+- the [controls](@sds:def-control) of a [case-control study](@sds:def-case-control-study),
+  who do not have the [outcome](#def-outcome) of interest
+
 :::

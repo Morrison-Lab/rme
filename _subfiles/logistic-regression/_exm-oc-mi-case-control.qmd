@@ -1,0 +1,14 @@
+:::{#exm-oc-mi-case-control}
+
+#### Cases and controls in another design of the OC-MI study
+
+<!-- no-figure: the example sorts participants into groups, and has no quantity to draw -->
+
+The study in @exm-oc-mi could have enrolled women by their [outcome](#def-outcome) instead.
+It would enroll the 20 women who had an MI and a [sample](@sds:def-sample) of the women who did not.
+That study would be a [case-control study](@sds:def-case-control-study):
+
+- The 20 women who had an MI would be the [cases](@sds:def-case).
+- The sampled women who had no MI would be the [controls](@sds:def-control).
+
+:::

@@ -1,0 +1,23 @@
+:::{#exm-exp-reg-base-haz}
+#### Baseline hazard in the two-treatment model
+
+<!-- no-figure: the baseline hazard is the single number 0.025 -->
+
+The model in @exm-exp-reg has $\regcoef_0 = \logf{0.025}$.
+@thm-exp-reg-base-haz gives its [baseline hazard](#def-base-hazard) per week:
+
+$$
+\ba
+\haz_0(t)
+&= \expf{\logf{0.025}}
+&& \text{(exponential regression baseline hazard)}
+\\
+&= 0.025
+&& \text{(the exponential undoes the log)}
+\ea
+$$ {#eq-exm-exp-reg-base-haz}
+
+This value is the [hazard](#def-hazard) of the patients on the new [treatment](@pds:def-exposure),
+who have $\predvar_1 = 0$.
+
+:::

@@ -1,4 +1,9 @@
 :::{#sol-controls-use-cases}
-[Controls](#def-controls) lack the [outcome](#def-outcome) in retrospective [case-control studies](study-designs.qmd#sec-control-sampling) (@def-cases-retrospective), <!-- check-forward-crossrefs: allow: points ahead to the definitions of the two designs --> <!-- check-avoided-words: allow: existing wording, whose only change is one link -->
-and lack the exposure or treatment in prospective studies (@def-cases-prospective).
+
+- A *prospective* study compares participants who have an [exposure](@pds:def-exposure) with participants who do not.
+  It uses the first meaning, the [control group](#def-control-group).
+- A *retrospective* [case-control study](@sds:def-case-control-study) compares participants who have an [outcome](#def-outcome)
+  with participants who do not.
+  It uses the second meaning, the [controls](@sds:def-control) of that design.
+
 :::

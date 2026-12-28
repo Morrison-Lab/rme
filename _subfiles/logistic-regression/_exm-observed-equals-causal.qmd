@@ -1,0 +1,77 @@
+:::{#exm-observed-equals-causal}
+
+#### Randomization would remove the gap between the two risks
+
+@exm-observed-marginal-risk [estimates](@sds:def-estimate) the [conditional risks](#def-cond-predicted-risk) for Type A men
+as $\eprobf{1, 0} = `r round(pi1_z0, 3)`$ and $\eprobf{1, 1} = `r round(pi1_z1, 3)`$.
+Suppose that behavior pattern had been randomized.
+Then the Type A men would have the age [distribution](@pds:def-distribution) of the whole cohort,
+not their older one:
+
+$$
+\condPr{Z = 1}{\Trtvar = 1} = \Prf{Z = 1}
+$$ {#eq-exm-randomized-age}
+
+The estimate of this [probability](@pds:def-probability) in @exm-causal-marginal-risk is `r round(p_z1_pop, 3)`.
+The [estimated](@sds:def-estimate) [observed marginal risk](#def-observed-marginal-risk) would then be:
+
+$$
+\ba
+\eprobf{1}
+&= (1 - `r round(p_z1_pop, 3)`)(`r round(pi1_z0, 3)`)
++ (`r round(p_z1_pop, 3)`)(`r round(pi1_z1, 3)`)
+&& \text{(average over the age groups)}
+\\
+&= `r round((1 - p_z1_pop) * pi1_z0 + p_z1_pop * pi1_z1, 3)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-observed-equals-causal}
+
+This value is the estimated [causal marginal risk](#def-causal-marginal-risk) in @eq-exm-causal-marginal-risk,
+as @cor-observed-equals-causal says.
+@fig-observed-equals-causal shows how the average depends on the share of older men.
+
+::: {#fig-observed-equals-causal}
+
+```{r}
+#| label: observed-equals-causal-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   A rising straight line for the average risk of CHD
+#|   against the share of men who are 50 or older, from 0 to 1.
+#|   The line goes from about 0.09 to about 0.16.
+#|   Two points lie close together on the line, below a share of 0.4.
+#|   The point for the whole cohort is slightly lower and to the left
+#|   of the point for the Type A men.
+average_risk <- function(older_share) {
+  (1 - older_share) * pi1_z0 + older_share * pi1_z1
+}
+older_shares <- tibble::tribble(
+  ~men, ~older_share,
+  "Type A men", p_z1_a1,
+  "Whole cohort (randomized)", p_z1_pop
+) |>
+  dplyr::mutate(risk = average_risk(older_share))
+
+ggplot2::ggplot(older_shares) +
+  ggplot2::aes(x = older_share, y = risk) +
+  ggplot2::geom_function(fun = average_risk, colour = "gray50") +
+  ggplot2::geom_point(ggplot2::aes(colour = men, shape = men), size = 3) +
+  ggplot2::expand_limits(x = 0:1, y = 0) +
+  ggplot2::labs(
+    x = "Share of men who are 50 or older",
+    y = "Average risk of CHD",
+    colour = "Age distribution of",
+    shape = "Age distribution of"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Estimated](@sds:def-estimate) average [risk](#def-risk-epi) of CHD with Type A behavior, by the share of older men.
+The two marks show the [observed marginal risk](#def-observed-marginal-risk) with the actual ages of the Type A men,
+and with the ages that they would have under randomization.
+
+:::
+
+:::

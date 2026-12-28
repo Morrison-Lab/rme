@@ -1,0 +1,72 @@
+:::{#exm-aft-cuhaz}
+#### Cumulative hazard with a Weibull baseline
+
+Suppose the [baseline](#def-base-hazard) [event](@pds:def-event) time
+has a [Weibull distribution](@pds:def-weibull) with shape 2 and [cumulative hazard](#def-cuhaz) $\cuhaz_0(t) = \sqf{t/40}$.
+[Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\hazfactor(\vx) = 4$.
+@thm-aft-cuhaz gives the cumulative hazard for $\vx$ at week $t$:
+
+$$
+\ba
+\condcuhaz{t}{\vx}
+&= \cuhaz_0(4t)
+&& \text{(AFT cumulative hazard)}
+\\
+&= \sqf{\frac{4t}{40}}
+&& \text{(substitute)}
+\\
+&= \sqf{\frac{t}{10}}
+&& \text{(cancel 4)}
+\ea
+$$ {#eq-exm-aft-cuhaz}
+
+At 10 weeks, the cumulative hazard for $\vx$ is 1.
+The [baseline cumulative hazard](#def-base-cuhaz) takes 40 weeks to reach 1,
+as @fig-aft-cuhaz shows.
+
+:::: {#fig-aft-cuhaz}
+
+```{r}
+#| label: aft-cuhaz-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Two rising curves of cumulative hazard against weeks from 0 to 45.
+#|   A horizontal dotted line at 1
+#|   meets the curve for acceleration factor 4 at 10 weeks
+#|   and the baseline curve at 40 weeks.
+library(ggplot2)
+baseline_cuhaz <- function(t) (t / 40)^2
+aft_cuhaz <- function(t) baseline_cuhaz(4 * t)
+weeks <- seq(0, 45, by = 0.1)
+cuhaz_curves <-
+  tibble::tibble(week = weeks) |>
+  dplyr::mutate(
+    `1 (baseline)` = baseline_cuhaz(week),
+    `4` = aft_cuhaz(week)
+  ) |>
+  tidyr::pivot_longer(
+    cols = -week,
+    names_to = "accel",
+    values_to = "cuhaz"
+  ) |>
+  dplyr::filter(cuhaz <= 1.5)
+
+ggplot(cuhaz_curves) +
+  aes(x = week, y = cuhaz, col = accel) +
+  geom_line() +
+  geom_hline(yintercept = 1, linetype = "dotted") +
+  labs(
+    x = "Time (weeks)",
+    y = "Cumulative hazard",
+    col = "Acceleration factor"
+  ) +
+  theme_bw()
+```
+
+[Cumulative hazards](#def-cuhaz) with [acceleration factors](#def-acceleration-factor) 1 and 4,
+for a [Weibull](@pds:def-weibull) [baseline](#def-base-hazard) with shape 2.
+The dotted line is at 1.
+
+::::
+
+:::

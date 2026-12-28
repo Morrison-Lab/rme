@@ -1,0 +1,16 @@
+:::{#rem-collapsibility-average}
+#### The expectation in the definition is a weighted average
+
+@eq-def-collapsibility takes a [weighted average](@lads:def-weighted-average) of $\param(Z)$ over the [marginal distribution](@pds:def-marginal) of $Z$.
+The [law of the unconscious statistician](@pds:thm-lotus) writes that average out
+for a [discrete](@pds:def-discrete-rv) and for a [continuous](@pds:def-crv) $Z$:
+
+$$
+\E{\param(Z)} =
+\begin{cases}
+\sum_{z \in \rangef{Z}} \param(z)\, \Prf{Z = z}, & Z \text{ discrete}
+\\
+\int_{z \in \rangef{Z}} \param(z)\, \pf{z}\, dz, & Z \text{ continuous}
+\end{cases}
+$$ {#eq-collapsibility-lotus}
+:::

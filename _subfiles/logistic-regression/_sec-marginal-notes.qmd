@@ -2,20 +2,19 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_exm-collapsible-rd.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_def-collapsibility-bias.qmd >}}
 
-By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus)),
-@eq-def-collapsibility expands into a weighted sum or integral over $Z$'s distribution,
-depending on whether $Z$ is discrete or continuous:
+{{< slidebreak >}}
 
-$$
-\E{\param(Z)} =
-\begin{cases}
-\sum_{z \in \rangef{Z}} \param(z)\, \P(Z=z), & Z \text{ discrete},
-\\
-\int_{z \in \rangef{Z}} \param(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
-\end{cases}
-$$ {#eq-collapsibility-lotus}
+{{< include _subfiles/logistic-regression/_exm-collapsibility-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-collapsibility-average.qmd >}}
 
 {{< slidebreak >}}
 
@@ -23,7 +22,39 @@ $$ {#eq-collapsibility-lotus}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_thm-observed-risk-collapsible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-observed-risk-not-collapsible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-causal-rr-weighted-average.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-causal-rr-weighted-average.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-constant-rr-collapsible.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_exm-collapsibility.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-rr-not-collapsible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-or-noncollapsible.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-collapsibility-weights.qmd >}}
 
 {{< slidebreak >}}
 

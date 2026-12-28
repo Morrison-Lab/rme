@@ -1,46 +1,4 @@
-:::{#lem-subgroup-pm-proportion}
-
-#### Exposed-subgroup predictive margin reproduces the observed proportion
-
-If the fitted model includes the exposure $A$ as a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var),
-the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) equals
-the observed event proportion in that subgroup **exactly**,
-in any finite sample:
-
-$$
-\hat\pi_a(a) = \bar Y_a
-\eqdef \frac{1}{n_a} \sum_{i : A_i = a} Y_i
-$$
-
-::: {.proof}
-
-Let $\emean_i \eqdef \eprobf{A_i, z_i}$ be the [fitted](#def-fitted-value) [risk](#def-risk-epi) of [observation](@sds:def-observation) $i$.
-The maximum-likelihood [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for a logistic GLM
-set $\sumto{i}{\nobs} \predvar_{ij} (\Outvar_i - \emean_i) = 0$ for the [column](@lads:def-matrix-column) $\predvar_{\cdot j}$ that holds each [covariate](#def-predictors).
-Because $A$ enters as a categorical covariate,
-the indicator column for level $a$ contributes the score equation
-
-$$
-\sum_{i : A_i = a} (\Outvar_i - \emean_i) = 0,
-\quad\text{i.e.}\quad
-\sum_{i : A_i = a} \emean_i = \sum_{i : A_i = a} \Outvar_i.
-$$ {#eq-subgroup-score-equation}
-
-(For the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), which has no indicator column of its own,
-the same identity follows by subtracting the non-reference indicator
-score equations from the intercept score equation
-$\sumto{i}{\nobs} (\Outvar_i - \emean_i) = 0$.)
-
-For an observation with $A_i = a$ we have $\emean_i = \eprobf{a, z_i}$,
-so dividing by $n_a$ gives
-$\eprob_a(a) = \frac{1}{\nobs_a}\sum_{i : A_i = a} \eprobf{a, z_i}
-= \frac{1}{\nobs_a}\sum_{i : A_i = a} \Outvar_i = \bar{\Outvar}_a$.
-
-:::
-
-:::
-
-The following example applies these [predictive margins](#def-predictive-margins) to the same WCGS data.
+{{< include _subfiles/logistic-regression/_lem-subgroup-pm-proportion.qmd >}}
 
 {{< slidebreak >}}
 

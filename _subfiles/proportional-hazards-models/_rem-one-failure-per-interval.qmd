@@ -1,0 +1,8 @@
+:::{#rem-one-failure-per-interval}
+#### Each interval has at most one failure
+
+If no two subjects fail at the same time
+and the width $\Delta t$ is less than the smallest gap between two failure times,
+then each grid [interval](@mcs:def-interval) contains at most one failure.
+Each [per-interval likelihood factor](#def-interval-lik-factor) then has at most one factor of the form $q_j(\tau)$.
+:::

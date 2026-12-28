@@ -1,0 +1,76 @@
+:::{#exm-aft-hazard}
+#### An acceleration factor of 4 can give a hazard ratio of 16
+
+Continue @exm-aft-cuhaz.
+The [baseline hazard](#def-base-hazard) is the [derivative of](@mds:def-derivative) $\sqf{t/40}$:
+
+$$
+\ba
+\haz_0(t)
+&= \dif{}{t} \sqf{\frac{t}{40}}
+&& \text{(derivative of cumulative hazard)}
+\\
+&= 2 \cd \frac{t}{40} \cd \frac{1}{40}
+&& \text{(power and chain rules)}
+\\
+&= \frac{t}{800}
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-aft-base-hazard}
+
+@thm-aft-hazard gives the [hazard](#def-hazard) for $\vx$:
+
+$$
+\ba
+\condhaz{t}{\vx}
+&= 4 \cd \haz_0(4t)
+&& \text{(AFT hazard)}
+\\
+&= 4 \cd \frac{4t}{800}
+&& \text{(substitute)}
+\\
+&= \frac{16t}{800}
+&& \text{(multiply)}
+\\
+&= 16 \cd \haz_0(t)
+&& \text{(baseline hazard)}
+\ea
+$$ {#eq-exm-aft-hazard}
+
+The [hazard ratio versus baseline](#def-hr-vs-baseline) is 16, not 4.
+The rescaled time contributes one factor of 4,
+and the size of the hazard contributes the other.
+@fig-aft-hazard shows the two hazards.
+
+:::: {#fig-aft-hazard}
+
+```{r}
+#| label: aft-hazards
+#| code-fold: true
+#| fig-alt: >
+#|   Two straight lines from 0, hazard per week against weeks from 0 to 20.
+#|   The line for acceleration factor 4 is 16 times as steep.
+#|   It reaches 0.4 at week 20,
+#|   while the baseline line reaches 0.025.
+library(ggplot2)
+baseline_hazard <- function(t) t / 800
+aft_hazard <- function(t) 4 * baseline_hazard(4 * t)
+
+ggplot() +
+  geom_function(fun = baseline_hazard, aes(col = "1 (baseline)")) +
+  geom_function(fun = aft_hazard, aes(col = "4")) +
+  xlim(0, 20) +
+  labs(
+    x = "Time (weeks)",
+    y = "Hazard (per week)",
+    col = "Acceleration factor"
+  ) +
+  theme_bw()
+```
+
+[Hazard functions](#def-hazard) with [acceleration factors](#def-acceleration-factor) 1 and 4,
+for a [Weibull](@pds:def-weibull) [baseline](#def-base-hazard) with shape 2.
+
+::::
+
+:::

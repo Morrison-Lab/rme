@@ -1,3 +1,5 @@
 :::{#exr-controls-use-cases}
-What types of studies do the two definitions of controls correspond to?
+
+State which kind of study uses each meaning of "controls" in @sol-def-controls. <!-- check-term-links: allow: this exercise is about the two meanings of the word -->
+
 :::

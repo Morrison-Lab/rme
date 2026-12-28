@@ -1,0 +1,86 @@
+:::{#lem-subgroup-pm-proportion}
+
+#### The exposed-subgroup predictive margin is the observed proportion of events
+
+Fit a [logistic regression model](#def-logistic-regression) by [maximum likelihood](@sds:def-mle),
+with an [intercept term](#def-linear-predictor)
+and with the [exposure](@pds:def-exposure) $\Trtvar$ as a [categorical covariate](@sds:def-categorical-var).
+Let $\samplemean{\Outvar}{\trtvar}$ be the [sample proportion](@sds:def-sample-proportion) of [outcomes](#def-outcome) with $\Outvar_i = 1$
+among the $\groupsize{\trtvar}$ [observations](@sds:def-observation) with $\Trtvar_i = \trtvar$:
+
+$$
+\samplemean{\Outvar}{\trtvar} \eqdef \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \Outvar_i
+$$ {#eq-subgroup-proportion}
+
+Then the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) equals $\samplemean{\Outvar}{\trtvar}$ in every [sample](@sds:def-sample):
+
+$$
+\eprob_{\trtvar}(\trtvar) = \samplemean{\Outvar}{\trtvar}
+$$ {#eq-subgroup-pm-proportion}
+
+:::
+
+::: {.proof}
+
+Let $\emean_i \eqdef \eprobf{\Trtvar_i, z_i}$ be the [fitted](#def-fitted-value) [risk](#def-risk-epi) of [observation](@sds:def-observation) $i$.
+The [logit function](#def-logit-fn) is the [canonical link](#def-canonical-link) for a [binary outcome](@sds:def-binary-var).
+So the [canonical link result](#cor-canonical-resid-sum) gives one equation for each [covariate](#def-predictors) $j$ in the model:
+
+$$
+\sumto{i}{\nobs} \predvar_{ij} (\Outvar_i - \emean_i) = 0
+$$ {#eq-subgroup-covariate-score}
+
+Suppose first that level $\trtvar$ is not the [reference level](@sds:def-reference-level).
+Then one of the covariates is the [indicator](@sds:def-indicator-variable) $\indicp{\Trtvar_i = \trtvar}$:
+
+$$
+\ba
+0
+&= \sumto{i}{\nobs} \indicp{\Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
+&& \text{(the equation for this indicator)}
+\\
+&= \sum_{i : \Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
+&& \text{(the other terms are 0)}
+\ea
+$$ {#eq-subgroup-score-equation}
+
+The reference level $\trtvar_0$ has no indicator of its own.
+Its equation comes from the [intercept term](#def-linear-predictor),
+by subtracting @eq-subgroup-score-equation for every other level:
+
+$$
+\ba
+\sum_{i : \Trtvar_i = \trtvar_0} (\Outvar_i - \emean_i)
+&= \sumto{i}{\nobs} (\Outvar_i - \emean_i)
+- \sum_{\trtvar \neq \trtvar_0} \sum_{i : \Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
+&& \text{(split by level)}
+\\
+&= 0 - \sum_{\trtvar \neq \trtvar_0} 0
+&& \text{(every sum is 0)}
+\\
+&= 0
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-subgroup-score-reference}
+
+So the [residuals](#def-resid-fitted) $\Outvar_i - \emean_i$ add up to zero within every [exposure](@pds:def-exposure) level.
+Then:
+
+$$
+\ba
+\eprob_{\trtvar}(\trtvar)
+&= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \eprobf{\trtvar, z_i}
+&& \text{(definition of the margin)}
+\\
+&= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \emean_i
+&& (\Trtvar_i = \trtvar \text{ in this sum})
+\\
+&= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \Outvar_i
+&& \text{(the residuals add up to zero)}
+\\
+&= \samplemean{\Outvar}{\trtvar}
+&& \text{(definition of } \samplemean{\Outvar}{\trtvar} \text{)}
+\ea
+$$ {#eq-subgroup-pm-proportion-proof}
+
+:::

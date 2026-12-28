@@ -11,6 +11,8 @@ Diagnostics for [linear regression models](#def-lm-general-form) are adapted fro
 
 ## Direct visualization
 
+### Fitted model for `birthweight` data
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_direct_viz.qmd >}}
 
 # Checking the residuals

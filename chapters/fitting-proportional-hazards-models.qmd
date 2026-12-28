@@ -166,7 +166,19 @@ and the [likelihood regrouped by interval](#lem-lik-by-interval):
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_exm-surv-discretized.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-surv-discretized-off-grid.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_lem-censored-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-censored-lik.qmd >}}
 
 {{< slidebreak >}}
 
@@ -179,6 +191,14 @@ and the [likelihood regrouped by interval](#lem-lik-by-interval):
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_lem-lik-by-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-lik-by-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_rem-one-failure-per-interval.qmd >}}
 
 {{< slidebreak >}}
 

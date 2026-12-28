@@ -1,48 +1,56 @@
 :::{#lem-censored-lik}
-#### Censored-data likelihood
+#### The likelihood of censored data is a product of survival and hazard values
 
-Under [noninformative censoring](#def-noninformative-censoring)
-(conditional on $\vx$, censoring times are [independent](@pds:def-cind) of event times),
-the [likelihood](@sds:def-lik) of the observed data $\set{(Y_j, D_j, \vx_j)}_{j=1}^n$ is
+For each of $\nobs$ [independent](@pds:def-indpt) subjects,
+let $\Outvar_j \eqdef \minf{T_j, C_j}$ be the [follow-up](@mds:def-follow-up) time,
+and let $D_j \eqdef \indicp{T_j \le C_j}$ be the [indicator](@sds:def-indicator-variable) of an observed failure.
+Suppose that [censoring is non-informative](#def-noninformative-censoring),
+given the [covariate vectors](@sds:def-slr-covariate-vector) $\vx_j$.
+Leave out the factors that depend only on the times $C_j$.
+Then the [likelihood](@sds:def-lik) is a [product](@mds:def-product) <!-- check-prose-symbols: allow: the display equation shows it -->
+with one value of the [survival function](#def-surv-fn) for each subject
+and one value of the [conditional hazard](#def-cond-hazard) for each observed failure
+[@klein2003survival, p. 77]:
 
 $$
-\Lik
-= \prod_{j=1}^{n}
-\surv(Y_j \mid \vx_j)\,
-\haz(Y_j \mid \vx_j)^{D_j},
+\Lik = \prodto{j}{\nobs} \survf{\Outvar_j \given \vx_j}\, \condhaz{\Outvar_j}{\vx_j}^{D_j}
 $$ {#eq-obs-lik}
 
-where $Y_j = \min(T_j, C_j)$ is the observed follow-up time
-and $D_j = \1{T_j \le C_j}$ the event indicator.
 :::
 
 {{< slidebreak >}}
 
-::: proof
-A subject observed to fail ($D_j = 1$) contributes the event-time [density](@pds:def-pdf)
-$\haz(Y_j \mid \vx_j)\,\surv(Y_j \mid \vx_j)$,
-while a subject still [censored](#def-right-censor) ($D_j = 0$) contributes the survival probability
-$\surv(Y_j \mid \vx_j)$.
-Under noninformative censoring the two cases combine into the single contribution
-$\surv(Y_j \mid \vx_j)\,\haz(Y_j \mid \vx_j)^{D_j}$
-(the [likelihood with censoring](intro-to-survival-analysis.qmd#sec-likelihood-with-censoring) section).
-Subjects are independent, so the full likelihood is the product of these contributions over $j$.
-:::
+::: {.proof}
 
-:::{#exm-censored-lik}
-#### A two-subject likelihood
-
-Suppose subject $1$ fails at $Y_1 = 3$ ($D_1 = 1$)
-and subject $2$ is still censored at $Y_2 = 5$ ($D_2 = 0$).
-Then @eq-obs-lik gives
+The section on [likelihood with censoring](intro-to-survival-analysis.qmd#sec-likelihood-with-censoring) gives the factor for subject $j$.
+A subject who fails contributes the [density](@pds:def-pdf),
+and a [censored](#def-right-censor) subject contributes the [survival function](#def-surv-fn):
 
 $$
-\Lik
-= \underbrace{\surv(3 \mid \vx_1)\,\haz(3 \mid \vx_1)}_{\text{subject 1 fails}}
-\;\times\;
-\underbrace{\surv(5 \mid \vx_2)}_{\text{subject 2 censored}} .
-$$
+\ba
+\Lik_j
+&= \condpdf{\Outvar_j}{\vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}^{1 - D_j}
+&& \text{(likelihood with censoring)}
+\\
+&= \sb{\condhaz{\Outvar_j}{\vx_j}\, \survf{\Outvar_j \given \vx_j}}^{D_j}\, \survf{\Outvar_j \given \vx_j}^{1 - D_j}
+&& \text{(density as hazard times survival)}
+\\
+&= \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}^{1 - D_j}
+&& \text{(power of a product)}
+\\
+&= \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}
+&& \text{(add the exponents)}
+\ea
+$$ {#eq-obs-lik-contribution}
 
-The failing subject contributes both a survival factor and a hazard factor;
-the censored subject contributes only a survival factor.
+The second step uses the [relationship between hazard, density, and survival](#thm-hazard-dens-surv).
+The subjects are [independent](@pds:def-indpt),
+so the [likelihood](@sds:def-lik) is the [product](@mds:def-product) of these factors:
+
+$$
+\Lik = \prodto{j}{\nobs} \Lik_j
+$$ {#eq-obs-lik-independent}
+
+Substitute @eq-obs-lik-contribution into @eq-obs-lik-independent to get @eq-obs-lik.
+
 :::

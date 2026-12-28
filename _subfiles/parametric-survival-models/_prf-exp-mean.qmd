@@ -1,0 +1,31 @@
+::: proof
+
+$$
+\ba
+\E{T}
+&= \int_{t=0}^{\infty} \surv(t) \, dt
+&& \text{(mean from survival)}
+\\
+&= \int_{t=0}^{\infty} \ef{-\rate t} \, dt
+&& \text{(exponential survival function)}
+\\
+&= \lim_{b \to \infty} \int_{t=0}^{b} \ef{-\rate t} \, dt
+&& \text{(improper integral)}
+\\
+&= \lim_{b \to \infty} \sb{-\frac{1}{\rate} \ef{-\rate t}}_{t=0}^{b}
+&& \text{(antiderivative)}
+\\
+&= \lim_{b \to \infty} \paren{\frac{1}{\rate} - \frac{1}{\rate} \ef{-\rate b}}
+&& \text{(evaluate at both ends)}
+\\
+&= \frac{1}{\rate} - \frac{1}{\rate} \cd 0
+&& \text{(} \ef{-\rate b} \to 0 \text{ as } \rate > 0 \text{)}
+\\
+&= \frac{1}{\rate}
+&& \text{(subtract 0)}
+\ea
+$$ {#eq-prf-exp-mean}
+
+The first step uses the [mean as an integral of the survival function](#thm-surv-and-mean).
+
+:::
