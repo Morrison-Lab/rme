@@ -73,8 +73,4 @@ exclude = [
   # so the check failed every pull request on 2026-12-27 (rme#1882).
   # The existing /stat504/book/ exclusion above covers a different path.
   "^https://online\\.stat\\.psu\\.edu/stat504/index\\.html$",
-  # rdrr.io refused connections from CI runners on 2026-12-27 (rme#1882), although the page loads;
-  # this one address is linked from _exm-brown-forsythe-bw.qmd.
-  # Excluding it hides a dead link there, so repoint the link and delete this line.
-  "^https://rdrr\\.io/cran/car/man/leveneTest\\.html$",
 ]
