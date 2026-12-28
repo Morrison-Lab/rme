@@ -6,6 +6,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_rem-predictive-margin-sets.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_def-full-sample-predictive-margin.qmd >}}
 
 {{< slidebreak >}}

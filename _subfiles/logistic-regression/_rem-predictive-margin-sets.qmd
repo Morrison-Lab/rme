@@ -1,0 +1,9 @@
+:::{#rem-predictive-margin-sets}
+#### Two standard sets to average over
+
+Two standard choices of the set $S$ in @eq-predictive-margin have names of their own,
+defined next with one example each:
+
+- the [full-sample predictive margin](#def-full-sample-predictive-margin) [averages](@sds:def-sample-mean) over the whole [sample](@sds:def-sample) <!-- check-forward-crossrefs: allow: names the two special cases, which come next on the page -->
+- the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) averages over the [observations](@sds:def-observation) with [exposure](@pds:def-exposure) level $a$ <!-- check-forward-crossrefs: allow: names the two special cases, which come next on the page -->
+:::
