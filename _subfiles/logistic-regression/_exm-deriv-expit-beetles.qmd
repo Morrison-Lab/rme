@@ -35,7 +35,7 @@ $$
 $$ {#eq-expit-slope-beetles}
 
 @fig-expit-slope-beetles draws the [tangent line](@mds:def-tangent-line),
-which has this slope and touches the [expit](#def-expit) curve at the fitted log-odds.
+which has this [slope](@mds:def-slope) and touches the [expit](#def-expit) curve at the fitted log-odds.
 
 :::{#fig-expit-slope-beetles}
 
