@@ -34,14 +34,14 @@ $\b_0$ is the log-odds of CHD for a `r age_offset`-year-old person with a type B
 
 ::: notes
 
-WCGS participants were 39 to 59 years old at enrollment [@rosenman1975coronary].
+WCGS participants were 39 to 59 years old at enrollment [@rosenman1975coronary, p. 872].
 Age `r age_offset` is far outside the observed [data](@sds:def-data-set).
 This [intercept term](#def-linear-predictor) is therefore an extrapolation.
 Centering age at a representative value
 (replacing $A$ with $A - \bar{A}$)
 is the standard remedy.
-The intercept term is then the [log-odds](#def-logodds) at the mean age,
-and there are [observations](@sds:def-observation) near that age.
+The intercept term is then the [log-odds](#def-logodds) at the mean age.
+There are [observations](@sds:def-observation) near that age.
 
 :::
 
