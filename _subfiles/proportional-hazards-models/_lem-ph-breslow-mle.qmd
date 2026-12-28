@@ -2,7 +2,7 @@
 #### The best jump is one divided by the risk-set score total
 
 Suppose that the conditions of @lem-ph-breslow-profile-lik hold, and that $\vb$ is given.
-Then these jumps maximize the [likelihood](@sds:def-lik) in @eq-ph-breslow-profile-lik, <!-- check-prose-symbols: allow: the display equation shows it -->
+Then these jumps [maximize](@mds:def-maximum) the [likelihood](@sds:def-lik) in @eq-ph-breslow-profile-lik, <!-- check-prose-symbols: allow: the display equation shows it -->
 where $S_i$ is the [risk-set score total](#def-ph-risk-set-score):
 
 $$
@@ -23,7 +23,7 @@ $$
 $$ {#eq-ph-breslow-loglik}
 
 Each jump appears in only one term,
-so maximize the terms separately.
+so [maximize](@mds:def-maximum) the terms separately.
 The [derivative](@mds:def-derivative) with respect to $\haz_{0i}$ is:
 
 $$

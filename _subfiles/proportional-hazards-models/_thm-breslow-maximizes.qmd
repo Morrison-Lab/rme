@@ -2,7 +2,7 @@
 #### The Breslow estimator maximizes the likelihood when the coefficients are given
 
 Suppose that the conditions of @lem-ph-breslow-profile-lik hold, and that $\vb$ is given.
-Then the [baseline cumulative hazard](#def-base-cuhaz) that maximizes the [likelihood](@sds:def-lik) in @eq-ph-breslow-jump-lik <!-- check-prose-symbols: allow: the display equation shows it -->
+Then the [baseline cumulative hazard](#def-base-cuhaz) that [maximizes](@mds:def-maximum) the [likelihood](@sds:def-lik) in @eq-ph-breslow-jump-lik <!-- check-prose-symbols: allow: the display equation shows it -->
 is the step function whose jumps are one divided by the [risk-set score totals](#def-ph-risk-set-score):
 
 $$
