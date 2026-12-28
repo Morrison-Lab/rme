@@ -10,10 +10,16 @@ Now that we have defined [odds](#def-odds), we can introduce another way of comp
 
 {{< slidebreak >}}
 
-There's a 1:1 mapping between probability and odds,
-and according to that mapping,
-the odds are equal between two covariate patterns
-IF and ONLY IF the probabilities are also equal between those patterns.
+Two [covariate patterns](@sds:def-covariate-pattern) have the same [odds](#def-odds) of an [event](@pds:def-event) exactly when they have the same [probability](@pds:def-probability) of that event.
+The reason is that no two probabilities share the same odds:
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-equal-odds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-equal-odds.qmd >}}
 
 {{< slidebreak >}}
 
