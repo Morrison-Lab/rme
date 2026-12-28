@@ -5,7 +5,7 @@ Suppose:
 
 - the [data](@sds:def-data-set) $(\Outvar_i, \Trtvar_i, Z_i)$, $i = 1, \dots, \nobs$,
   are drawn [i.i.d.](@pds:def-iid) from the [population](@sds:def-population);
-- the [logistic regression model](#def-logistic-regression) for the [conditional risk](#def-cond-predicted-risk) $\prob\paren{\trtvar, z}$ is correctly specified,
+- the [logistic regression model](#def-logistic-regression) for the [conditional risk](#def-cond-predicted-risk) $\probf{\trtvar, z}$ is correctly specified,
   with true [coefficient](#def-linear-predictor) [vector](@lads:def-column-vector) $\vb^*$;
 - the identification assumptions of @thm-causal-marginal-risk hold;
 - the [norm](@lads:def-norm) of every [predictor](#def-predictors) vector is at most some constant $B$:
@@ -13,20 +13,20 @@ Suppose:
   where $\vx_{\trtvar, i}$ is the predictor vector of [observation](@sds:def-observation) $i$ with its [exposure](@pds:def-exposure) set to $\trtvar$.
 
 Then the [g-computation](#def-g-computation) [estimator](@sds:def-estimator) $\eprob_{\trtvar}$ is [consistent](@sds:def-consistent)
-for the [causal marginal risk](#def-causal-marginal-risk) $\prob_{\trtvar}$:
+for the [causal marginal risk](#def-causal-marginal-risk) $\potprob{\trtvar}$:
 
 $$
-\eprob_{\trtvar} \inprob \prob_{\trtvar}
+\eprob_{\trtvar} \inprob \potprob{\trtvar}
 $$ {#eq-g-computation-consistent}
 
 :::
 
 ::: {.proof}
 
-Let $\bar{\prob}_{\trtvar}$ denote the average of the true [conditional risks](#def-cond-predicted-risk) in the sample: <!-- check-term-links: allow: the observed data, not a defined kind of sample -->
+Let $\samplemean{\prob}{\trtvar}$ denote the average of the true [conditional risks](#def-cond-predicted-risk) in the sample: <!-- check-term-links: allow: the observed data, not a defined kind of sample -->
 
 $$
-\bar{\prob}_{\trtvar} = \frac{1}{\nobs} \sumin \teal{\prob\paren{\trtvar, z_i}}
+\samplemean{\prob}{\trtvar} = \frac{1}{\nobs} \sumin \teal{\probf{\trtvar, z_i}}
 $$ {#eq-g-computation-true-average}
 
 The proof shows that the [estimator](@sds:def-estimator) $\eprob_{\trtvar}$ approaches this average,
@@ -48,7 +48,7 @@ the expits of two numbers differ by at most a quarter of the [difference](@mds:d
 
 $$
 \ba
-\abs{\eprobf{\trtvar, z_i} - \teal{\prob\paren{\trtvar, z_i}}}
+\abs{\eprobf{\trtvar, z_i} - \teal{\probf{\trtvar, z_i}}}
 &= \abs{\expitf{\tprod{\vx_{\trtvar, i}}{\evb}} - \expitf{\tprod{\vx_{\trtvar, i}}{\vb^*}}}
 && \text{(both as expits)}
 \\
@@ -56,7 +56,7 @@ $$
 && \text{(mean value theorem)}
 \\
 &= \tfrac{1}{4} \abs{\tprod{\vx_{\trtvar, i}}{\devof{\evb}{\vb^*}}}
-&& \text{(factor out the predictors)}
+&& \text{(factor out)}
 \\
 &\le \tfrac{1}{4} \norm{\vx_{\trtvar, i}} \norm{\evb - \vb^*}
 && \text{(Cauchy-Schwarz)}
@@ -74,14 +74,14 @@ The average is therefore no larger than that line:
 
 $$
 \ba
-\abs{\eprob_{\trtvar} - \bar{\prob}_{\trtvar}}
-&= \abs{\frac{1}{\nobs} \sumin \eprobf{\trtvar, z_i} - \frac{1}{\nobs} \sumin \teal{\prob\paren{\trtvar, z_i}}}
+\abs{\eprob_{\trtvar} - \samplemean{\prob}{\trtvar}}
+&= \abs{\frac{1}{\nobs} \sumin \eprobf{\trtvar, z_i} - \frac{1}{\nobs} \sumin \teal{\probf{\trtvar, z_i}}}
 && \text{(definitions)}
 \\
-&= \abs{\frac{1}{\nobs} \sumin \devof{\eprobf{\trtvar, z_i}}{\teal{\prob\paren{\trtvar, z_i}}}}
+&= \abs{\frac{1}{\nobs} \sumin \devof{\eprobf{\trtvar, z_i}}{\teal{\probf{\trtvar, z_i}}}}
 && \text{(combine the sums)}
 \\
-&\le \frac{1}{\nobs} \sumin \abs{\eprobf{\trtvar, z_i} - \teal{\prob\paren{\trtvar, z_i}}}
+&\le \frac{1}{\nobs} \sumin \abs{\eprobf{\trtvar, z_i} - \teal{\probf{\trtvar, z_i}}}
 && \text{(triangle inequality)}
 \\
 &\le \tfrac{B}{4} \norm{\evb - \vb^*}
@@ -97,24 +97,24 @@ because the number of terms grows with $\nobs$.
 
 Then consider the average of the true risks. <!-- check-term-links: allow: the conditional risks, linked at the start of the proof -->
 The values $z_1, \dots, z_{\nobs}$ are [i.i.d.](@pds:def-iid),
-and each $\prob\paren{\trtvar, z_i}$ lies between 0 and 1.
+and each $\probf{\trtvar, z_i}$ lies between 0 and 1.
 So the [weak law of large numbers](@pds:thm-wlln) applies: <!-- check-title-references: allow -->
 
 $$
-\bar{\prob}_{\trtvar} \inprob \E{\teal{\prob\paren{\trtvar, Z}}}
+\samplemean{\prob}{\trtvar} \inprob \E{\teal{\probf{\trtvar, Z}}}
 $$ {#eq-g-computation-wlln}
 
 The [expectation](@pds:def-expectation) is over the [marginal distribution](@pds:def-marginal) of $Z$,
 and @thm-causal-marginal-risk says that it is equal to the causal marginal risk:
 
 $$
-\E{\teal{\prob\paren{\trtvar, Z}}} = \prob_{\trtvar}
+\E{\teal{\probf{\trtvar, Z}}} = \potprob{\trtvar}
 $$ {#eq-g-computation-identify}
 
-Finally, $\eprob_{\trtvar}$ and $\bar{\prob}_{\trtvar}$ get arbitrarily close by @eq-g-computation-error,
-and $\bar{\prob}_{\trtvar}$ [converges in probability](@pds:def-convergence-in-probability) to $\prob_{\trtvar}$ by @eq-g-computation-wlln and @eq-g-computation-identify.
+Finally, $\eprob_{\trtvar}$ and $\samplemean{\prob}{\trtvar}$ get arbitrarily close by @eq-g-computation-error,
+and $\samplemean{\prob}{\trtvar}$ [converges in probability](@pds:def-convergence-in-probability) to $\potprob{\trtvar}$ by @eq-g-computation-wlln and @eq-g-computation-identify.
 By [Slutsky's theorem](https://en.wikipedia.org/wiki/Slutsky%27s_theorem),
-$\eprob_{\trtvar}$ converges in probability to $\prob_{\trtvar}$ too,
+$\eprob_{\trtvar}$ converges in probability to $\potprob{\trtvar}$ too,
 which is @eq-g-computation-consistent.
 
 :::
