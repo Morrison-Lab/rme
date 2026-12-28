@@ -1,5 +1,5 @@
 :::{#exr-def-controls}
 
-What does the term "controls" mean in the context of study design?
+Give the two meanings that the word "controls" can have in study design. <!-- check-term-links: allow: this exercise is about the two meanings of the word -->
 
 :::

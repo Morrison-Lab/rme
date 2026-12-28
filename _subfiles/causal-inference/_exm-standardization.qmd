@@ -82,7 +82,7 @@ group_means |>
   ggplot2::theme_bw()
 ```
 
-Mean [outcome](#def-outcome) of the [treatment group](#def-cases-prospective) and the [control group](#def-cases-prospective)
+Mean [outcome](#def-outcome) of the [treatment group](#def-treatment-group) and the [control group](#def-control-group)
 in @exm-standardization,
 weighted by each group's own severity mix
 and by the whole [population](@sds:def-population)'s.

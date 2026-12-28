@@ -1,0 +1,12 @@
+:::{#def-control-group}
+
+#### Control group
+
+<!-- def-prose-ok: the definition names a set of people, and a formula would add nothing -->
+
+In a study that compares [treatments](@pds:def-exposure),
+a **control group** is the set of participants who receive a comparison treatment instead of the treatment of interest
+[@wiktionary_control_group; @me4, Chapter 6].
+The comparison treatment can be a placebo, a standard treatment, or no treatment.
+
+:::
