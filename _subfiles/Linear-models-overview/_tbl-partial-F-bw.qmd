@@ -1,0 +1,15 @@
+:::: {#tbl-partial-F-bw}
+
+```{r}
+#| label: partial-F-bw
+#| code-fold: show
+anova(bw_lm1, bw_lm2) |>
+  knitr::kable(digits = 3)
+```
+
+[Partial F-test](#sec-partial-F-test) of the parallel-slopes model (row 1) <!-- check-term-links: allow: a row of this table, not of a matrix -->
+against the model with a sex-by-age [interaction](#def-interaction),
+for the birth weights of 24 babies.
+The first model has no [test](@sds:sec-hypothesis-tests), so its last four cells are `NA`.
+
+::::

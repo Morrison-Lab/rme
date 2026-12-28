@@ -1,0 +1,32 @@
+:::: {#tbl-F-manual}
+
+```{r}
+#| label: F-manual
+#| code-fold: show
+rss0 <- deviance(bw_lm1)   # RSS of reduced model
+rss1 <- deviance(bw_lm2)   # RSS of full model
+n    <- nobs(bw_lm2)
+p1   <- bw_lm1 |> coef() |> length()
+p2   <- bw_lm2 |> coef() |> length()
+q    <- p2 - p1
+s2   <- rss1 / (n - p2)    # residual variance estimate from full model
+
+F_stat <- ((rss0 - rss1) / q) / s2
+p_val  <- pf(F_stat, df1 = q, df2 = n - p2, lower.tail = FALSE)
+
+tibble::tribble(
+  ~Quantity, ~Value,
+  "$\\text{RSS}_0$", rss0,
+  "$\\text{RSS}_1$", rss1,
+  "$q$", q,
+  "$s^2$", s2,
+  "$F$", F_stat,
+  "p-value", p_val
+) |>
+  knitr::kable(digits = 3)
+```
+
+Parts of the [partial F-statistic](#def-partial-F-statistic), computed by hand,
+for the sex-by-age [interaction](#def-interaction) in the birth weights of 24 babies.
+
+::::

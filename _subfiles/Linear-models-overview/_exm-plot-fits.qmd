@@ -78,18 +78,13 @@ lm_PLOS_log = lm(nchar ~ log(authors), data = PLOS)
 
 ##### Model selection {.smaller}
 
-```{r}
-#| tbl-cap: "linear vs quadratic"
-#| label: tbl-plos-lin-quad-anova
-anova(lm_PLOS_linear, lm_PLOS_quad)
-```
+@tbl-plos-lin-quad-anova compares the linear and [quadratic](@mds:def-quadratic-polynomial) fits.
 
+{{< include _subfiles/Linear-models-overview/_tbl-plos-lin-quad-anova.qmd >}}
 
-```{r}
-#| tbl-cap: "quadratic vs cubic"
-#| label: tbl-plos-quad-cub-anova
-anova(lm_PLOS_quad, lm_PLOS_cub)
-```
+@tbl-plos-quad-cub-anova compares the quadratic and [cubic](@mds:def-cubic-polynomial) fits.
+
+{{< include _subfiles/Linear-models-overview/_tbl-plos-quad-cub-anova.qmd >}}
 
 ---
 
