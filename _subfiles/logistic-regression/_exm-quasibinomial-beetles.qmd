@@ -21,13 +21,14 @@ quasi_theta
 
 ```{r}
 #| include: false
-quasi_x2 <- sum(residuals(beetles_binomial, type = "pearson")^2)
+quasi_pearson <- residuals(beetles_binomial, type = "pearson")
+quasi_x2 <- sum(quasi_pearson^2)
 quasi_df <- df.residual(beetles_binomial)
-quasi_se <- sqrt(diag(vcov(beetles_binomial)))[["dose"]]
-stopifnot(
-  all.equal(quasi_theta, quasi_x2 / quasi_df, tolerance = 1e-4),
-  all.equal(coef(beetles_quasi), coef(beetles_binomial))
-)
+binomial_table <- summary(beetles_binomial)$coefficients
+quasi_se <- binomial_table["dose", "Std. Error"]
+theta_gap <- abs(quasi_theta - quasi_x2 / quasi_df)
+coef_gaps <- beetles_quasi$coefficients - beetles_binomial$coefficients
+stopifnot(theta_gap < 1e-4, coef_gaps^2 < 1e-12)
 ```
 
 The [Pearson chi-squared statistic](#def-pearson-chisq-glm) gives the same dispersion [estimate](@sds:def-estimate):
