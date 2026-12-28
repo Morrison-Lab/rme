@@ -23,7 +23,7 @@ print this vector:
 -   observations where the event was observed are printed as the event
 time (for example, `surv2 = 10` on line 1)
 
--   observations where the event was [right-censored](intro-to-survival-analysis.qmd#def-right-censor) are printed as the
+-   observations where the event was [right-censored](#def-right-censor) are printed as the
 censoring time with a plus sign (`+`; for example, `surv2 = 32+` on
 line 3).
 

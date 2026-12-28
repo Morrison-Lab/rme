@@ -2,7 +2,7 @@ Under the causal assumptions
 ([consistency](#def-consistency), conditional [exchangeability](#def-exchangeability), and [positivity](#def-positivity)),
 the causal effect can be estimated
 by adjusting for the [confounders](#def-confounder) $\vec{L}$
-in a [regression model](Intro-to-GLMs.qmd#def-regression-model).
+in a [regression model](#def-regression-model).
 The identification result behind that adjustment is standardization:
 
 {{< slidebreak >}}
@@ -19,14 +19,14 @@ The **G-computation** estimator
 (also called **direct standardization** or **standardization**)
 estimates the [ATE](#def-ate) by:
 
-1. Fitting a [regression model](Intro-to-GLMs.qmd#def-regression-model):
+1. Fitting a [regression model](#def-regression-model):
    $\emu(a, \vec{l}) \eqdef \Est{\E{Y \mid A = a, \vec{L} = \vec{l}}}$
 
 2. Predicting the [potential outcome](#def-potential-outcomes) mean for each individual
    under both treatment levels $a = 1$ and $a = 0$:
    $$\hat{Y}_i(a) \eqdef \emu(a, \vec{L}_i)$$
 
-3. Averaging over the study [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+3. Averaging over the study [population](@sds:def-population):
    $$\Est{\E{Y(a)}} \eqdef \frac{1}{n} \sum_{i=1}^n \hat{Y}_i(a)$$
 
 4. Estimating the ATE as the contrast:
@@ -36,24 +36,24 @@ estimates the [ATE](#def-ate) by:
 
 G-computation is model-based:
 it relies on the regression model being correctly specified.
-A misspecified model will produce [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) causal estimates
+A misspecified model will produce [biased](@sds:def-bias) causal estimates
 even if [confounders](#def-confounder) are included.
 
 G-computation is easily generalized to:
 
-- Binary outcomes (using [logistic regression](logistic-regression.qmd#def-logistic-regression))
-- Survival outcomes (using [Cox](proportional-hazards-models.qmd#def-ph-model) or [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) models)
+- Binary outcomes (using [logistic regression](#def-logistic-regression))
+- Survival outcomes (using [Cox](#def-ph-model) or [Weibull](@pds:def-weibull) models)
 - Multiple treatments or treatment levels
 
 :::
 
 ## Regression adjustment in linear models {#sec-causal-linear-adjustment}
 
-When the [outcome](Intro-to-GLMs.qmd#def-outcome) is [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var)
+When the [outcome](#def-outcome) is [continuous](@sds:def-continuous-var)
 and the [regression model](#def-regression-model) is linear
 with no treatment-covariate [interactions](#def-interaction),
 G-computation simplifies to the
-**adjusted treatment coefficient** from a [linear regression](Linear-models-overview.qmd#def-lm-general-form):
+**adjusted treatment coefficient** from a [linear regression](#def-lm-general-form):
 
 {{< slidebreak >}}
 

@@ -39,7 +39,7 @@ The [observed marginal risk](#def-observed-marginal-risk) $\pi(a)$ (@thm-observe
 weights $\teal{\pi(a, z)}$ by the covariate distribution
 $\red{\condp{z}{a}}$ among those actually exposed to $A = a$,
 so it inherits any association between $A$ and $Z$
-(that is, any [confounding](causal-inference.qmd#def-confounding-obs)).
+(that is, any [confounding](#def-confounding-obs)).
 
 The [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ (@thm-causal-marginal-risk)
 weights $\teal{\pi(a, z)}$ by the **whole population's** covariate distribution
