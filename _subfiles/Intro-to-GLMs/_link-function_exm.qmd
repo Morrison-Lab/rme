@@ -1,46 +1,115 @@
 :::{#exm-link-function}
 #### Logit and log links
 
-Take $\eta = 1.2$ from @exm-linear-predictor.
-With the logit link $g(\mu) = \logit(\mu) = \logf{\frac{\mu}{1-\mu}}$,
-the inverse link is $g^{-1}(\eta) = \expit(\eta) = \frac{1}{1 + e^{-\eta}}$, so:
+Take the [linear predictor](#def-linear-predictor) value $\lincomp = 1.2$ from @exm-linear-predictor.
+
+The [logit function](#def-logit-fn) <!-- check-forward-crossrefs: allow: this example writes the function out in the next equation; a later chapter defines it -->
+is a [link function](#def-link-function) for a [mean](@pds:def-cond-expectation) $\mean$ between 0 and 1:
 
 $$
 \ba
-\mu
-&= \expit(1.2)
-&& \text{(apply the inverse link)}
-\\ &= \frac{1}{1 + e^{-1.2}}
-&& \text{(definition of } \expit\text{)}
+\linkf{\mean} &= \logitf{\mean}
+\\ &= \logf{\frac{\mean}{1-\mean}}
+\ea
+$$ {#eq-exm-logit-link}
+
+Its [inverse link](#def-inverse-link) is the [expit function](#def-expit): <!-- check-forward-crossrefs: allow: this example writes the function out in the next equation; a later chapter defines it -->
+
+$$
+\ba
+\invlinkf{\lincomp} &= \expitf{\lincomp}
+\\ &= \frac{1}{1 + \ef{-\lincomp}}
+\ea
+$$ {#eq-exm-inverse-logit-link}
+
+With this link function, the mean is:
+
+$$
+\ba
+\mean
+&= \invlinkf{1.2}
+&& \text{(apply the inverse link function)}
+\\ &= \frac{1}{1 + \ef{-1.2}}
+&& \text{(substitute 1.2 for } \lincomp\text{)}
 \\ &\approx \frac{1}{1 + 0.3012}
-&& \text{(evaluate } e^{-1.2}\text{)}
+&& \text{(evaluate } \ef{-1.2}\text{)}
 \\ &= \frac{1}{1.3012}
 && \text{(add)}
 \\ &\approx 0.7685
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-exm-logit-link-mean}
 
-Applying the link to this mean recovers the linear predictor:
+Applying the link function to the mean in @eq-exm-logit-link-mean recovers the linear predictor.
+First find the mean divided by one minus the mean:
 
 $$
 \ba
-\frac{\mu}{1-\mu}
-&= \frac{1/(1 + e^{-1.2})}{e^{-1.2}/(1 + e^{-1.2})}
-&& \text{(since } 1 - \mu = e^{-1.2}/(1 + e^{-1.2})\text{)}
-\\ &= \frac{1}{e^{-1.2}}
-&& \text{(cancel } 1 + e^{-1.2}\text{)}
-\\ &= e^{1.2}
+\frac{\mean}{1-\mean}
+&= \frac{1/(1 + \ef{-1.2})}{\ef{-1.2}/(1 + \ef{-1.2})}
+&& \text{(since } 1 - \mean = \ef{-1.2}/(1 + \ef{-1.2})\text{)}
+\\ &= \frac{1}{\ef{-1.2}}
+&& \text{(cancel } 1 + \ef{-1.2}\text{)}
+\\ &= \ef{1.2}
 && \text{(reciprocal of an exponential)}
-\\ \logit(\mu)
-&= \logf{e^{1.2}}
-&& \text{(take logs)}
-\\ &= 1.2
-&& \text{(log inverts exp)}
 \ea
-$$
+$$ {#eq-exm-logit-link-ratio}
 
-With the log link $g(\mu) = \logf{\mu}$ instead,
-the inverse link is $g^{-1}(\eta) = \expf{\eta}$,
-so the same linear predictor gives $\mu = e^{1.2} \approx 3.320$.
+Then take the [logarithm](@mds:def-natural-log):
+
+$$
+\ba
+\linkf{\mean}
+&= \logf{\ef{1.2}}
+&& \text{(take the logarithm of the ratio)}
+\\ &= 1.2
+&& \text{(the logarithm inverts the exponential function)}
+\ea
+$$ {#eq-exm-logit-link-recover}
+
+With the [log link](#def-link-function) $\linkf{\mean} = \logf{\mean}$ instead,
+the inverse link is $\invlinkf{\lincomp} = \expf{\lincomp}$.
+The same linear predictor then gives the mean $\ef{1.2} \approx 3.320$.
+
+@fig-exm-inverse-links draws both inverse links.
+
+::: {#fig-exm-inverse-links}
+
+```{r}
+#| label: exm-inverse-links
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels of the mean against the linear predictor from -3 to 3.
+#|   With the logit link, an S-shaped curve stays between 0 and 1,
+#|   with a point at linear predictor 1.2 and mean 0.77.
+#|   With the log link, an exponential curve rises to about 20,
+#|   with a point at linear predictor 1.2 and mean 3.32.
+link_eta <- seq(-3, 3, by = 0.1)
+link_means <- dplyr::bind_rows(
+  Logit = tibble::tibble(eta = link_eta) |>
+    dplyr::mutate(mean = plogis(eta)),
+  Log = tibble::tibble(eta = link_eta) |>
+    dplyr::mutate(mean = exp(eta)),
+  .id = "link"
+)
+link_points <- tibble::tribble(
+  ~link, ~eta, ~mean,
+  "Logit", 1.2, 0.7685,
+  "Log", 1.2, 3.320
+)
+
+ggplot2::ggplot(link_means) +
+  ggplot2::aes(x = eta, y = mean) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = link_points, size = 3) +
+  ggplot2::facet_wrap("link", scales = "free_y") +
+  ggplot2::labs(x = "Linear predictor", y = "Mean of the outcome") +
+  ggplot2::theme_bw()
+```
+
+[Inverse links](#def-inverse-link) of the [log link](#def-link-function) (left) and the [logit link](#def-link-function) (right).
+The [points](@lads:def-real-coordinate-space) mark the [linear predictor](#def-linear-predictor) value 1.2.
+
+:::
+
 :::
