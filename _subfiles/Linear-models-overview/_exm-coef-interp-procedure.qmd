@@ -2,7 +2,8 @@
 #### Interpreting the coefficients of the parallel-lines model
 
 The [linear predictor](#def-linear-predictor) of [Model @eq-lm-parallel] is the [mean](@pds:def-cond-expectation) birthweight
-at sex [indicator](@sds:def-indicator-variable) $m$ ($1$ for males and $0$ for females) and gestational age $a$ in weeks:
+at sex [indicator](@sds:def-indicator-variable) $m$ and gestational age $a$ in weeks.
+The indicator is 1 for males and 0 for females:
 
 $$
 \lincomp(m,a) = \b_0 + \b_M m + \b_A a

@@ -5,8 +5,9 @@
 <!-- def-prose-ok: the definition is a list of steps, not one equation -->
 
 The **general procedure for interpreting a regression coefficient** <!-- check-term-links: allow: the bold name is the term this div defines -->
-finds a comparison that the [coefficient](#def-linear-predictor) $\b_j$ of a [covariate](#def-predictors) $\predvar_j$ equals.
-In a [regression model](#def-regression-model) with [linear predictor](#def-linear-predictor) $\lincomp(\vx)$,
+expresses the [coefficient](#def-linear-predictor) $\b_j$ of a [covariate](#def-predictors) $\predvar_j$
+as a comparison between values of the [linear predictor](#def-linear-predictor) $\lincomp(\vx)$.
+For a [regression model](#def-regression-model) with that linear predictor,
 its steps are:
 
 1. State the linear predictor $\lincomp(\vx)$.
