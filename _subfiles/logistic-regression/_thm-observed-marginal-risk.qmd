@@ -1,30 +1,38 @@
 :::{#thm-observed-marginal-risk}
 
-#### Marginal risk as a conditional expectation
+#### The observed marginal risk is a conditional expectation
 
-$$\pi(a) = \condE{\teal{\pi(a, Z)}}{\red{A = a}}$$ {#eq-observed-marginal-risk-expectation}
+Let $Z$ be a [covariate](#def-predictors).
+The [observed marginal risk](#def-observed-marginal-risk) at level $\trtvar$ of an [exposure](@pds:def-exposure) $\Trtvar$
+is the [conditional expectation](@pds:def-cond-expectation) of the [conditional risk](#def-cond-predicted-risk) $\teal{\probf{\trtvar, Z}}$
+among the people whose exposure is $\trtvar$:
 
-where $\teal{\pi(a, z)}$ is the conditional predicted risk (@def-cond-predicted-risk).
+$$
+\obsprob{\trtvar} = \condE{\teal{\probf{\trtvar, Z}}}{\red{\Trtvar = \trtvar}}
+$$ {#eq-observed-marginal-risk-expectation}
+
+:::
 
 ::: {.proof}
 
+Suppose that $Z$ is a [continuous random variable](@pds:def-crv).
+(For a [discrete](@pds:def-discrete-rv) $Z$, a [sum](@mds:def-summation) replaces each [integral](@mds:def-riemann-integral).)
+
 $$
 \ba
-\pi(a)
-&= \condPr{\Outvar = 1}{A = a}
-&& \text{[definition of observed marginal risk]}
+\obsprob{\trtvar}
+&= \condPr{\Outvar = 1}{\Trtvar = \trtvar}
+&& \text{(definition of observed marginal risk)}
 \\
-&= \int_{z \in \rangef{Z}} \condPr{\Outvar = 1}{Z = z, A = a}\, \red{\condp{z}{a}}\, dz
-&& \text{[law of total probability]}
+&= \int_{z \in \rangef{Z}} \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}\, \red{\condp{z}{\trtvar}}\, dz
+&& \text{(law of total probability)}
 \\
-&= \int_{z \in \rangef{Z}} \teal{\pi(a, z)}\, \red{\condp{z}{a}}\, dz
-&& \text{[definition of conditional risk]}
+&= \int_{z \in \rangef{Z}} \teal{\probf{\trtvar, z}}\, \red{\condp{z}{\trtvar}}\, dz
+&& \text{(definition of conditional risk)}
 \\
-&= \condE{\teal{\pi(a, Z)}}{\red{A = a}}
-&& \text{[definition of conditional expectation]}
+&= \condE{\teal{\probf{\trtvar, Z}}}{\red{\Trtvar = \trtvar}}
+&& \text{(expectation of a function of } Z \text{)}
 \ea
 $$ {#eq-observed-marginal-risk-proof}
-
-:::
 
 :::
