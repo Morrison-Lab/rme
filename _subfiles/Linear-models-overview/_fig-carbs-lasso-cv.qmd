@@ -1,0 +1,20 @@
+::: {#fig-carbs-lasso-cv}
+
+```{r}
+#| label: carbs-lasso-cv
+#| code-fold: true
+#| fig-alt: |
+#|   Dots with error bars for the cross-validated mean squared error
+#|   of the lasso, plotted against minus the log of lambda.
+#|   The dots fall steeply at the left and are nearly flat after that.
+#|   Dotted vertical lines mark two choices of lambda.
+plot(cvfit)
+```
+
+[Cross-validated](@sds:def-kfold) [mean squared error](@sds:def-mse) of the [lasso](@lds:def-lasso) for the `carbohydrate` [data](@sds:def-data-set) [@dobson4e].
+Each bar is two [standard errors](@sds:def-SE) long, with its dot in the middle.
+The right dotted line marks the $\lambda$ with the smallest mean squared error.
+The left dotted line marks the $\lambda$ that the [one-standard-error rule](@sds:def-one-se-rule) chooses.
+The numbers along the top say how many [coefficients](#def-linear-predictor) are not zero.
+
+:::

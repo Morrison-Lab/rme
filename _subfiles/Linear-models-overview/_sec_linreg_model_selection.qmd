@@ -134,6 +134,7 @@ using the same cross-validation metric.
 ```{r}
 data("carbohydrate", package = "dobson")
 library(cvTools)
+set.seed(1)
 full_model <- lm(carbohydrate ~ ., data = carbohydrate)
 cv_full <-
   full_model |> cvFit(
@@ -148,11 +149,7 @@ cv_reduced <-
     data = carbohydrate, K = 5, R = 10,
     y = carbohydrate$carbohydrate
   )
-```
 
----
-
-```{r}
 results_reduced <-
   tibble(
     model = "wgt+protein",
@@ -168,9 +165,14 @@ cv_results <-
   bind_rows(results_reduced, results_full)
 
 cv_results |>
-  ggplot(aes(y = model, x = errs)) +
-  geom_boxplot()
+  summarize(.by = model, mean_error = mean(errs))
 ```
+
+@fig-cv-carbohydrate compares the two models.
+Each of the 10 repeats divides the [data](@sds:def-data-set) into five folds again,
+and gives one [root mean squared error](@sds:def-prediction-rmse) for each model.
+
+{{< include _subfiles/Linear-models-overview/_fig-cv-carbohydrate.qmd >}}
 
 ---
 
@@ -345,18 +347,23 @@ All three coefficients shrink to zero:
 `age` gets there first, then `weight`, and finally `protein`.
 :::
 
-```{r}
-#| fig-cap: "Lasso selection"
-#| label: fig-carbs-lasso
-autoplot(fit, xvar = "lambda")
-```
+{{< include _subfiles/Linear-models-overview/_fig-carbs-lasso.qmd >}}
 
 ---
 
 ```{r}
+#| label: carbs-lasso-cv-fit
+#| warning: false
+set.seed(1)
 cvfit <- cv.glmnet(x, y)
-plot(cvfit)
+cvfit
 ```
+
+@fig-carbs-lasso-cv shows the [cross-validated](@sds:def-kfold) [mean squared error](@sds:def-mse) at each value of $\lambda$.
+Its horizontal axis is $-\logf{\lambda}$,
+so $\lambda$ decreases from left to right.
+
+{{< include _subfiles/Linear-models-overview/_fig-carbs-lasso-cv.qmd >}}
 
 ---
 
@@ -397,37 +404,7 @@ x_max <- 1
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_notes-fig-chisq-plot.qmd >}}
 
-```{r}
-#| label: fig-chisq-plot
-#| fig-cap: "Chi-square distribution"
-
-d_log_LR <- function(x, df = delta_df) dchisq(x, df = df)
-
-chisq_plot <-
-  ggplot() +
-  geom_function(fun = d_log_LR) +
-  stat_function(
-    fun = d_log_LR,
-    xlim = c(2 * log_LR, x_max),
-    geom = "area",
-    fill = "gray"
-  ) +
-  geom_segment(
-    aes(
-      x = 2 * log_LR,
-      xend = 2 * log_LR,
-      y = 0,
-      yend = d_log_LR(2 * log_LR)
-    ),
-    col = "red"
-  ) +
-  xlim(0.0001, x_max) +
-  ylim(0, 4) +
-  ylab("Density, p(X=x)") +
-  xlab("Likelihood-ratio test statistic [x] = 2 * log(likelihood ratio)") +
-  theme_classic()
-chisq_plot |> print()
-```
+{{< include _subfiles/Linear-models-overview/_fig-chisq-plot.qmd >}}
 
 ---
 
