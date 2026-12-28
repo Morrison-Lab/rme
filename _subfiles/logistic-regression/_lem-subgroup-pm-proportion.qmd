@@ -52,10 +52,10 @@ $$
 \ba
 \sum_{i : \Trtvar_i = \trtvar_0} (\Outvar_i - \emean_i)
 &= \sumto{i}{\nobs} (\Outvar_i - \emean_i)
-- \sum_{\trtvar \in \rangef{\Trtvar} \setminus \set{\trtvar_0}} \sum_{i : \Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
+- \sum_{\trtvar \in \setdiff{\rangef{\Trtvar}}{\set{\trtvar_0}}} \sum_{i : \Trtvar_i = \trtvar} (\Outvar_i - \emean_i)
 && \text{(split by level)}
 \\
-&= 0 - \sum_{\trtvar \in \rangef{\Trtvar} \setminus \set{\trtvar_0}} 0
+&= 0 - \sum_{\trtvar \in \setdiff{\rangef{\Trtvar}}{\set{\trtvar_0}}} 0
 && \text{(every sum is 0)}
 \\
 &= 0
