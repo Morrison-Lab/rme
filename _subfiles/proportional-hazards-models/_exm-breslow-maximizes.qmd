@@ -1,0 +1,22 @@
+:::{#exm-breslow-maximizes}
+#### The estimate at year 4
+
+<!-- no-figure: the example adds two fractions -->
+
+Continue @exm-ph-breslow-mle.
+Both event times are at or before year 4, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+so @thm-breslow-maximizes adds both jumps:
+
+$$
+\ba
+\teal{\ecuhaz_0(4)}
+&= \frac{1}{\red{10}} + \frac{1}{\red{6}}
+&& \text{(add the jumps)}
+\\
+&\approx `r sprintf("%.3f", 1 / 10 + 1 / 6)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-breslow-maximizes}
+
+This number is the value of the [Breslow estimate](#def-breslow-baseline-cuhaz-est) in @exm-breslow-baseline-cuhaz-est.
+:::

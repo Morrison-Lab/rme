@@ -1,0 +1,9 @@
+:::{#rem-ph-breslow-jump-lik}
+#### The likelihood has no maximum without the jumps
+
+Without the jumps $\Delta\cuhaz_0$, the [likelihood](@sds:def-lik) in @eq-ph-breslow-full-lik has no [maximum](@mds:def-maximum).
+A tall, narrow spike in $\haz_0$ at an event time <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+makes $\haz_0(t_i)$ as large as we like,
+while the area under the spike, and so $\cuhaz_0$, stays small.
+The jump $\Delta\cuhaz_0(t_i)$ cannot grow without also raising $\cuhaz_0$.
+:::

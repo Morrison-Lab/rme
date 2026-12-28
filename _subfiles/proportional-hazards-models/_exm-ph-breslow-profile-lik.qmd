@@ -1,18 +1,24 @@
 :::{#exm-ph-breslow-profile-lik}
-#### Profile likelihood for two event times
+#### Likelihood of two jumps
 
-Extend the running scenario of @exm-ph-single-subj-fail with an earlier event time $t_1 = 2$
-at which subject $4$ fails, with risk set $R(2) = \set{1,2,3,4}$
-and hazard ratios $\red{\hazfactor(\vx_1)} = 1$, $\red{\hazfactor(\vx_2)} = 2$,
-$\red{\hazfactor(\vx_3)} = 3$, $\red{\hazfactor(\vx_4)} = 4$, so $\red{S_1} = 10$ (@def-ph-risk-set-score).
-Subject $4$ then leaves the risk set, so at $t_2 = 4$ the risk set is
-$R(4) = \set{1,2,3}$ as before, with $\red{S_2} = 6$ (@exm-ph-risk-set-score).
-By @eq-ph-breslow-profile-lik, with $K = 2$,
+<!-- no-figure: the example writes out one product of two factors -->
+
+Continue @exm-ph-breslow-point-mass.
+The [event](@pds:def-event) times are $t_1 = 2$ and $t_2 = 4$.
+
+- At year 2, all four subjects are in the [risk set](#def-risk-set),
+  and the [risk-set score total](#def-ph-risk-set-score) is $S_1 = 1 + 2 + 3 + 4$, or 10.
+  Subject 4, with [risk score](#def-risk-score) 4, fails.
+- At year 4, subjects 1, 2, and 3 are in the risk set,
+  and the risk-set score total is $S_2 = 1 + 2 + 3$, or 6.
+  Subject 2, with risk score 2, fails.
+
+@lem-ph-breslow-profile-lik gives the [likelihood](@sds:def-lik): <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
-\Lik\sb{\vb,\,h_{01},\,h_{02}}
-= \sb{\blue{h_{01}} \times \red{4} \times \expf{-\blue{h_{01}} \times \red{10}}}
-  \times
-  \sb{\blue{h_{02}} \times \red{2} \times \expf{-\blue{h_{02}} \times \red{6}}} .
-$$
+\Likf{\vb, \haz_{01}, \haz_{02}}
+= \sb{\teal{\haz_{01}} \cd \red{4} \cd \expf{-\red{10}\,\teal{\haz_{01}}}}
+\sb{\teal{\haz_{02}} \cd \red{2} \cd \expf{-\red{6}\,\teal{\haz_{02}}}}
+$$ {#eq-exm-ph-breslow-profile-lik}
+
 :::

@@ -1,0 +1,7 @@
+:::{#rem-breslow-maximizes-ties}
+#### Connection to the definition
+
+At $\vb = \evb$, @eq-breslow-maximizes is the [Breslow estimator](#def-breslow-baseline-cuhaz-est) with one [event](@pds:def-event) at each time, $d_i = 1$.
+With tied event times, the definition has the [number of events](@sds:def-count) $d_i$ in the [numerator](@mds:def-numerator) instead of 1
+[@klein2003survival, p. 283].
+:::

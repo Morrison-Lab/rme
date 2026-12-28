@@ -1,0 +1,76 @@
+:::{#exm-ph-breslow-mle}
+#### The best jumps for two event times
+
+Continue @exm-ph-breslow-profile-lik,
+with [risk-set score totals](#def-ph-risk-set-score) $S_1 = 10$ and $S_2 = 6$.
+@lem-ph-breslow-mle gives the jump at year 2:
+
+$$
+\ba
+\teal{\ehaz_{01}}
+&= \frac{1}{\red{10}}
+&& \text{(substitute } S_1 \text{)}
+\\
+&= 0.1
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-ph-breslow-first-jump}
+
+The jump at year 4 is:
+
+$$
+\ba
+\teal{\ehaz_{02}}
+&= \frac{1}{\red{6}}
+&& \text{(substitute } S_2 \text{)}
+\\
+&\approx `r sprintf("%.3f", 1 / 6)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-ph-breslow-second-jump}
+
+@fig-ph-breslow-mle shows the two factors of @eq-exm-ph-breslow-profile-lik.
+
+:::{#fig-ph-breslow-mle}
+
+```{r}
+#| label: ph-breslow-mle-plot
+#| code-fold: true
+#| fig-alt: "Two curves against jump size from 0 to 0.6. Each rises from 0 to a single peak and falls again. The curve for year 2 peaks at 0.1. The curve for year 4 peaks at about 0.167. A vertical line marks each peak."
+library(ggplot2)
+year_2 <- "Year 2"
+year_4 <- "Year 4"
+best_jumps <- tibble::tribble(
+  ~event_year, ~jump,
+  year_2, 1 / 10,
+  year_4, 1 / 6
+)
+ggplot() +
+  geom_function(
+    aes(colour = year_2, linetype = year_2),
+    fun = \(jump) jump * 4 * exp(-10 * jump)
+  ) +
+  geom_function(
+    aes(colour = year_4, linetype = year_4),
+    fun = \(jump) jump * 2 * exp(-6 * jump)
+  ) +
+  geom_vline(
+    aes(xintercept = jump, colour = event_year, linetype = event_year),
+    data = best_jumps
+  ) +
+  xlim(0, 0.6) +
+  labs(
+    x = "Jump of the baseline cumulative hazard",
+    y = "Likelihood factor",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+[Likelihood](@sds:def-lik) factor of each event time, by the size of the jump. <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+The vertical lines mark the best jumps.
+
+:::
+
+:::
