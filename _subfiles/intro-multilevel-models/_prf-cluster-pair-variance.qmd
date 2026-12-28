@@ -1,0 +1,51 @@
+::: proof
+
+The [correlation](@pds:def-correlation) is the [covariance](@pds:def-cov) divided by both [standard deviations](@pds:def-sd).
+Those standard deviations are both $\sdpar$, which gives the covariance:
+
+$$
+\Covs{\Outvar_1}{\Outvar_2} = \rho \cdot \varpar
+$$ {#eq-cluster-pair-covariance}
+
+For the mean:
+
+$$
+\ba
+&\Var{\frac{\Outvar_1 + \Outvar_2}{2}}
+\\
+&\quad= \frac{1}{4} \Var{\Outvar_1} + \frac{1}{4} \Var{\Outvar_2} + \frac{2}{4} \Covs{\Outvar_1}{\Outvar_2}
+&& \text{(variance of a sum)}
+\\
+&\quad= \frac{1}{4} \varpar + \frac{1}{4} \varpar + \frac{2}{4} \cdot \rho \cdot \varpar
+&& \text{(substitute)}
+\\
+&\quad= \frac{\varpar}{2} + \frac{\varpar}{2} \cdot \rho
+&& \text{(add)}
+\\
+&\quad= \frac{\varpar}{2} \cdot \paren{1 + \rho}
+&& \text{(factor)}
+\ea
+$$ {#eq-cluster-pair-mean-steps}
+
+For the [difference](@mds:def-signed-difference):
+
+$$
+\ba
+\Var{\Outvar_2 - \Outvar_1}
+&= \Var{\Outvar_2} + \Var{\Outvar_1} - 2 \Covs{\Outvar_1}{\Outvar_2}
+&& \text{(variance of a sum)}
+\\
+&= \varpar + \varpar - 2 \cdot \rho \cdot \varpar
+&& \text{(substitute)}
+\\
+&= 2 \varpar - 2 \varpar \cdot \rho
+&& \text{(add)}
+\\
+&= 2 \varpar \cdot \devof{1}{\rho}
+&& \text{(factor)}
+\ea
+$$ {#eq-cluster-pair-difference-steps}
+
+Both first steps use [the variance of a sum of two random variables](@pds:cor-var-lincom2).
+
+:::

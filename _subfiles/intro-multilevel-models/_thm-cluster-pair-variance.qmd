@@ -1,0 +1,17 @@
+::: {#thm-cluster-pair-variance}
+
+#### Correlation raises the variance of a mean and lowers the variance of a difference
+
+Suppose two [observations](@sds:def-observation) $\Outvar_1$ and $\Outvar_2$ in one cluster have the same [variance](@pds:def-variance) $\varpar$
+and [correlation](@pds:def-correlation) $\rho$.
+Then their [mean](@sds:def-sample-mean) $\paren{\Outvar_1 + \Outvar_2} / 2$ and their [difference](@mds:def-signed-difference) $\Outvar_2 - \Outvar_1$ have these variances:
+
+$$
+\ba
+\Var{\frac{\Outvar_1 + \Outvar_2}{2}} &= \frac{\varpar}{2} \cdot \paren{1 + \rho}
+\\
+\Var{\Outvar_2 - \Outvar_1} &= 2 \varpar \cdot \devof{1}{\rho}
+\ea
+$$ {#eq-cluster-pair-variance}
+
+:::

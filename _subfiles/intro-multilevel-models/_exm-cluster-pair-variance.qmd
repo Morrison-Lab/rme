@@ -1,0 +1,81 @@
+::: {#exm-cluster-pair-variance}
+
+#### Two drugs in the same ten patients
+
+R's `sleep` [data](@sds:def-data-set) give the extra hours of sleep of 10 patients on each of two drugs [@cushny1905action].
+Each patient is a cluster of two [observations](@sds:def-observation).
+
+```{r}
+#| code-fold: show
+sleep_wide <- sleep |>
+  tidyr::pivot_wider(
+    names_from = group,
+    values_from = extra,
+    names_prefix = "drug"
+  ) |>
+  dplyr::mutate(average = (drug1 + drug2) / 2, difference = drug2 - drug1)
+sleep_cor <- cor(sleep_wide$drug1, sleep_wide$drug2)
+sleep_cor
+```
+
+```{r}
+#| include: false
+n_patients <- nrow(sleep_wide)
+var_drug1 <- var(sleep_wide$drug1)
+var_drug2 <- var(sleep_wide$drug2)
+naive_diff <- sqrt((var_drug1 + var_drug2) / n_patients)
+naive_mean <- naive_diff / 2
+sd_mean <- sd(sleep_wide$average)
+sd_diff <- sd(sleep_wide$difference)
+se_mean <- sd_mean / sqrt(n_patients)
+se_diff <- sd_diff / sqrt(n_patients)
+```
+
+The [correlation](@pds:def-correlation) between a patient's two values is `r sprintf("%.2f", sleep_cor)`.
+We [estimate](@sds:def-estimate) two quantities, each with a [standard error](@sds:def-SE) that uses the correlation and one that assumes [independence](@pds:def-indpt).
+@thm-cluster-pair-variance says which one is larger:
+
+- **Average of the two drugs:** the standard error is `r sprintf("%.2f", se_mean)` hours, and assuming independence gives `r sprintf("%.2f", naive_mean)`, which is too small.
+- **[Difference](@mds:def-signed-difference) between the drugs:** the standard error is `r sprintf("%.2f", se_diff)` hours, and assuming independence gives `r sprintf("%.2f", naive_diff)`, which is too large.
+
+@fig-cluster-pair-variance shows the two [confidence intervals](@sds:def-confidence-interval) for each quantity.
+The one for the difference contains 0 only if we assume independence.
+
+::: {#fig-cluster-pair-variance}
+
+```{r}
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Two estimates in hours, each with two 95% confidence intervals.
+#|   For the average of the drugs, assuming independence narrows the interval.
+#|   For the difference, assuming independence widens it until it includes zero.
+pair_estimates <- c(mean(sleep_wide$average), mean(sleep_wide$difference))
+pair_labels <- c("Average of the drugs", "Difference between the drugs")
+t_paired <- qt(0.975, df = n_patients - 1)
+t_independent <- qt(0.975, df = 2 * n_patients - 2)
+tibble::tribble(
+  ~quantity, ~method, ~estimate, ~half_width,
+  pair_labels[1], "Uses the correlation", pair_estimates[1], t_paired * se_mean,
+  pair_labels[1], "Assumes independence", pair_estimates[1], t_independent * naive_mean,
+  pair_labels[2], "Uses the correlation", pair_estimates[2], t_paired * se_diff,
+  pair_labels[2], "Assumes independence", pair_estimates[2], t_independent * naive_diff
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = estimate, y = quantity, colour = method, shape = method) +
+  ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+  ggplot2::geom_pointrange(
+    ggplot2::aes(xmin = estimate - half_width, xmax = estimate + half_width),
+    position = ggplot2::position_dodge(width = 0.5)
+  ) +
+  ggplot2::labs(x = "Extra sleep (hours)", y = "", colour = "", shape = "") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Estimates](@sds:def-estimate) from the sleep [data](@sds:def-data-set) with 95% [confidence intervals](@sds:def-confidence-interval),
+with and without the [correlation](@pds:def-correlation) between the two values of each patient.
+
+:::
+
+:::

@@ -8,10 +8,29 @@ or houses in the same county
 Observations in the same cluster
 tend to resemble one another more than observations in different clusters,
 so the independence assumption fails.
-Ignoring that correlation usually makes standard errors too small,
-because the data carry less information
-than the same number of independent observations would
-[@dobson4e, Chapter 11].
+Ignoring that [correlation](@pds:def-correlation) makes some [standard errors](@sds:def-SE) too small [@dobson4e, p. 245],
+and it makes others too large.
+The direction depends on what we compare.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-cluster-pair-variance.qmd >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-cluster-pair-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-cluster-pair-variance.qmd >}}
+
+The same two directions hold in larger clusters,
+if $\rho$ is positive [@vittinghoff2e, pp. 301-304]:
+
+- **A [covariate](@sds:def-covariate) that is the same for a whole cluster**, such as the hospital's size:
+  the standard error of its [coefficient](#def-linear-predictor) is too small if we ignore the correlation,
+  because the data carry less information than the same number of [independent](@pds:def-indpt) observations would.
+- **A covariate that varies within clusters and has the same average in each one**, such as the drug in @exm-cluster-pair-variance:
+  its standard error is too large if we ignore the correlation,
+  because each cluster is compared with itself.
 
 Two kinds of model term describe clusters.
 
