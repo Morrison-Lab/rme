@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 23:32:35 (UTC)
+Last modified: 2026-12-28: 0:49:19 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -449,7 +449,7 @@ Residuals are computed per covariate pattern $k$ (grouped data); $h_k$ denotes t
 > | Name | Symbols | Definition |
 > |:---|----|----|
 > | [Probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | $\mathbb{f}(t), \mathbb{p}(t)$ | $\mathbb{p}(T=t)$ |
-> | [Cumulative distribution function (CDF)](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) | $\mathbb{F}(t), \mathbb{P}(t)$ | $\mathbb{P}(T\leq t)$ |
+> | [Cumulative distribution function (CDF)](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) | $\mathbb{F}(t), \mathbb{P}(t)$ | $\mathbb{P}(T\leq t)$ |
 > | [Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | $\mathbb{S}(t), \bar{\mathbb{F}}(t)$ | $\mathbb{P}(T > t)$ |
 > | [Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | ${{\mathbb{p}\mathopen{}\left(T=t \mid T\ge t\right)\mathclose{}}}$ |
 > | [Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | ${\mathbb{H}}(t), \Lambda(t)$ | $\int_{u=-\infty}^t {\mathbb{h}}(u)du$ |

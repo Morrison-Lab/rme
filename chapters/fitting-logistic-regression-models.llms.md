@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 23:32:35 (UTC)
+Last modified: 2026-12-28: 0:49:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -587,7 +587,7 @@ With centered doses, [Figure 3](#fig-beetles-lik-centered) covers the 95% [conf
 
 > **NOTE:**
 >
-> *Proof*. Applying the [vector chain rule](https://morrison-lab.github.io/mds/vector-calculus.html#thm-chain-vec) along with [the derivative of the odds with respect to the log-odds](../chapters/logistic-regression.llms.md#lem-deriv-invodds) and [Lemma 4](#lem-d_logodds-d_vb):
+> *Proof*. Applying the [vector chain rule](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-chain-vec) along with [the derivative of the odds with respect to the log-odds](../chapters/logistic-regression.llms.md#lem-deriv-invodds) and [Lemma 4](#lem-d_logodds-d_vb):
 >
 > $$\begin{aligned}
 > \frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}

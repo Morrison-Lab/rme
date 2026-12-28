@@ -394,17 +394,17 @@ text-align: center;
 <span class="header-section-number">1</span> We use different probability models for different data types</h1>
 
 </section><section class="slide level2"><ul>
-<li>Binary outcomes: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> models</li>
+<li>Binary outcomes: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> models</li>
 <li>
-<a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate">Event rate</a> outcomes: <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a>/<a href="https://morrison-lab.github.io/pds/distributions.html#def-nb">Negative binomial</a> models</li>
+<a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">Event rate</a> outcomes: <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a>/<a href="https://morrison-lab.github.io/pds/distributions.html#def-nb" class="cross-site-xref">Negative binomial</a> models</li>
 <li>Time-to-event outcomes: Survival models</li>
-<li>Catch-all: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> models</li>
+<li>Catch-all: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> models</li>
 </ul></section></section><section><section id="we-use-different-link-functions-to-connect-these-models-with-covariates" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> We use different link functions to connect these models with covariates</h1>
 
 </section><section class="slide level2"><ul>
 <li>Bernoulli models: <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit</a> link</li>
-<li>Count models: log link + <a href="https://morrison-lab.github.io/pds/distributions.html#def-offset">offset</a>
+<li>Count models: log link + <a href="https://morrison-lab.github.io/pds/distributions.html#def-offset" class="cross-site-xref">offset</a>
 </li>
 <li>Survival models: log link</li>
 <li>Gaussian models: identity link</li>
@@ -441,7 +441,7 @@ Figure&nbsp;1: Parallel structures of <a href="../chapters/Intro-to-GLMs.html#de
 }
 \underbrace{\eta}_{\text{log-odds}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta(0)
 \]</span></span></p>
-<p>Count (<a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a>):</p>
+<p>Count (<a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a>):</p>
 <p><span id="eqn-b08b50cc" class="equation-anchor-auto"><span class="math display">\[\underbrace{\mu}_{\text{mean}}
 \underset{
   \xleftarrow[{\lambda}\cdot t]{}
@@ -488,23 +488,23 @@ Figure&nbsp;1: Parallel structures of <a href="../chapters/Intro-to-GLMs.html#de
 <span class="header-section-number">3</span> We use maximum likelihood estimation to fit models to data</h1>
 
 </section><section class="slide level2"><ul>
-<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a></li>
-<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a></li>
-<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score">score function</a></li>
-<li><a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian">hessian</a></li>
+<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a></li>
+<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></li>
+<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a></li>
+<li><a href="https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian" class="cross-site-xref">hessian</a></li>
 </ul></section></section><section><section id="we-use-asymptotic-normality-of-mles-to-quantify-uncertainty-about-models" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> We use asymptotic normality of MLEs to quantify uncertainty about models</h1>
 
 </section><section class="slide level2"><ul>
-<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information matrix</a></li>
-<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information matrix</a></li>
-<li><a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a></li>
-<li><a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a></li>
-<li><a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-values</a></li>
+<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf" class="cross-site-xref">observed information matrix</a></li>
+<li><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf" class="cross-site-xref">expected information matrix</a></li>
+<li><a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a></li>
+<li><a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a></li>
+<li><a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a></li>
 </ul></section></section><section><section id="we-use-log-likelihood-ratios-to-compare-models" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> We use (log) likelihood ratios to compare models</h1>
 
-</section><section class="slide level2"><p>Sometimes we adjust these comparisons for model size (<a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic">BIC</a>)</p>
+</section><section class="slide level2"><p>Sometimes we adjust these comparisons for model size (<a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>)</p>
 </section></section><section><section id="the-right-analysis-depends-on-the-context" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> The right analysis depends on the context</h1>
 

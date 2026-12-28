@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-27: 23:32:35 (UTC)
+Last modified: 2026-12-28: 0:49:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -238,7 +238,9 @@ The [negative binomial](https://morrison-lab.github.io/pds/distributions.html#de
 
 > **NOTE:**
 >
-> **Example 2 (Simulating a Poisson mixture)** In [Example 1](#exm-nb-reg), $\mu = 4$ and $\rho = 2$. By [Theorem 1](#thm-nb-mixture-moments), any positive $\Lambda$ with mean $4$ and variance $4^2 / 2 = 8$ mixes Poisson counts into counts with mean $4$ and variance $4 + 8 = 12$, matching [Example 1](#exm-nb-reg). The first term, $4$, is the Poisson variation around each $\Lambda$; the second term, $8$, is the variation of $\Lambda$ itself.
+> **Example 2 (Simulating a Poisson mixture)**
+>
+> In [Example 1](#exm-nb-reg), $\mu= 4$ and $\rho = 2$. By [Theorem 1](#thm-nb-mixture-moments), any positive $\Lambda$ with mean $4$ and variance $4^2 / 2 = 8$ mixes Poisson counts into counts with mean $4$ and variance $4 + 8 = 12$, matching [Example 1](#exm-nb-reg). The first term, $4$, is the Poisson variation around each $\Lambda$. The second term, $8$, is the variation of $\Lambda$ itself.
 >
 > We can check this result by simulation, drawing $\Lambda$ from a distribution with mean $4$ and variance $8$ and then drawing $Y$ given $\Lambda$:
 >
@@ -374,7 +376,7 @@ glm1_nb <- glmmTMB::glmmTMB(
 )
 ```
 
-We fit this model with [`glmmTMB::glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html) [\[5\]](#ref-brooks2017glmmTMB), which maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) over the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\rho$ jointly. [`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html) [\[6\]](#ref-venables2002modern) instead alternates between [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients and a separate fit of $\rho$. On these data the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of alternating fits does not [converge](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-convergent-sequence). `glm.nb()` warns “alternation limit reached”, and on some platforms it stops with an R error instead. The `nbinom2` family in `glmmTMB` has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu + \mu^2 / \rho$, matching [Equation 5](#eq-nb-reg-var), and `sigma(glm1_nb)` returns $\hat{\rho}$.
+We fit this model with [`glmmTMB::glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html) [\[5\]](#ref-brooks2017glmmTMB), which maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) over the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\rho$ jointly. [`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html) [\[6\]](#ref-venables2002modern) instead alternates between [iteratively reweighted least squares](https://morrison-lab.github.io/sds/logistic-inference.html#def-irls) for the coefficients and a separate fit of $\rho$. On these data the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of alternating fits does not [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence). `glm.nb()` warns “alternation limit reached”, and on some platforms it stops with an R error instead. The `nbinom2` family in `glmmTMB` has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu + \mu^2 / \rho$, matching [Equation 5](#eq-nb-reg-var), and `sigma(glm1_nb)` returns $\hat{\rho}$.
 
 Show R code
 
@@ -413,7 +415,7 @@ glm1_nb |>
 
 ------------------------------------------------------------------------
 
-Evaluating the estimated parameters across models reveals how accounting for overdispersion affects inference. The coefficient for homelessness, the exposure of interest, changes little between the [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) and [negative binomial models](#def-nb-reg), while several adjustment [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) shift substantially, and some change sign. The [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) standard errors are several times the Poisson standard errors, reflecting the excess variability of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
+Evaluating the estimated parameters across models reveals how accounting for overdispersion affects inference. The coefficient for homelessness, the exposure of interest, changes little between the [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) and [negative binomial models](#def-nb-reg), while several adjustment [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) shift substantially, and some change sign. The [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) standard errors are several times the Poisson standard errors, reflecting the excess variability of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
 
 Show R code
 
@@ -506,20 +508,28 @@ bands_pois_nb <- dplyr::bind_rows(
 
 > **NOTE:**
 >
-> **Definition 3 (Quasipoisson regression)** **Quasipoisson regression** assumes the Poisson regression mean function ${\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}} = \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ and the variance function
+> **Definition 3 (Pearson dispersion estimate)**
 >
-> $${\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}} = \theta \, \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$$
+> The **Pearson dispersion estimate** of a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) with an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $p$ [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), is its [Pearson](../chapters/Intro-to-GLMs.llms.md#def-pearson-chisq-glm) $\chi^2$ statistic divided by the number of observations minus $p + 1$, the number of coefficients that it [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
 >
-> for a dispersion parameter $\theta > 0$, without assuming a full distribution for $Y$. It estimates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with the Poisson regression estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and estimates $\theta$ by the [Pearson](../chapters/Intro-to-GLMs.llms.md#def-pearson-chisq-glm) $\chi^2$ statistic divided by its residual degrees of freedom:
->
-> $$\hat{\theta}\stackrel{\text{def}}{=}\frac{1}{n - (p + 1)} \sum_{i=1}^n\frac{(y_i - \hat{\mu}_i)^2}{\hat{\mu}_i}
+> $$\hat{\theta}\stackrel{\text{def}}{=}\frac{1}{n- (p + 1)} \sum_{i=1}^n\frac{{\mathopen{}\left(y_i - \hat{\mu}_i\right)\mathclose{}}^2}{\hat{\mu}_i}
 > \tag{10}$$
->
-> where $n$ is the number of observations and $p + 1$ is the number of estimated coefficients (an intercept and $p$ covariate coefficients). The quasipoisson standard error of each $\hat{\beta}_j$ is the Poisson regression standard error multiplied by $\sqrt{\hat{\theta}}$.
 
 > **NOTE:**
 >
-> **Example 3 (Quasipoisson standard errors)** Suppose a Poisson regression model with an intercept and $p = 2$ covariates is fit to $n = 50$ observations, the Pearson $\chi^2$ statistic is $94$, and the Poisson regression standard error of $\hat{\beta}_1$ is $0.10$. By [Equation 10](#eq-quasipoisson-theta):
+> **Definition 4 (Quasipoisson regression)**
+>
+> **Quasipoisson regression** uses the [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) = t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ of a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg), and assumes that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$:
+>
+> $${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}} = \theta\, \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \tag{11}$$
+>
+> It does not assume a complete [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for $Y$. It [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with the Poisson regression estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and $\theta$ with the [Pearson dispersion estimate](#def-pearson-dispersion) $\hat{\theta}$. The quasipoisson [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of each $\hat{\beta}_j$ is the Poisson regression standard error multiplied by $\sqrt{\hat{\theta}}$.
+
+> **NOTE:**
+>
+> **Example 3 (Quasipoisson standard errors)**
+>
+> Suppose a Poisson regression model with an intercept and $p = 2$ covariates is fit to $n= 50$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), the Pearson $\chi^2$ statistic is $94$, and the Poisson regression standard error of $\hat{\beta}_1$ is $0.10$. By [Equation 10](#eq-quasipoisson-theta):
 >
 > $$\begin{aligned}
 > \hat{\theta}
@@ -529,7 +539,8 @@ bands_pois_nb <- dplyr::bind_rows(
 > && \text{(subtract)} \\
 > &= 2
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{12}$$
 >
 > so the quasipoisson standard error of $\hat{\beta}_1$ is
 >
@@ -539,13 +550,14 @@ bands_pois_nb <- dplyr::bind_rows(
 > && \text{(scale the Poisson standard error)} \\
 > &\approx 0.141
 > && \text{(evaluate)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{13}$$
 >
 > The point estimate $\hat{\beta}_1$ does not change, but its 95% confidence interval becomes $\sqrt{2} \approx 1.41$ times as wide. If $\hat{\theta}$ had been close to $1$, the quasipoisson and Poisson standard errors would nearly agree.
 
-Another way to handle overdispersion — rather than switching to the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) distributional family — is the quasipoisson approach. It assumes less *model structure* than the negative binomial does: rather than committing to a complete probability distribution and estimating by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), it assumes only the mean-variance relationship ${\operatorname{Var}\mathopen{}\left(Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}} = \theta \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$, for a dispersion parameter $\theta$. It pairs that single assumption with a moment-based *inference method*, estimating $\theta$ from the [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm).
+Another way to handle overdispersion — rather than switching to the [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) distributional family — is the quasipoisson approach. It assumes less *model structure* than the negative binomial does: rather than committing to a complete probability distribution and estimating by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), it assumes only the mean-variance relationship ${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}} = \theta\, \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$, for a [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) $\theta$. It pairs that single assumption with a moment-based *inference method*, estimating $\theta$ from the [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm).
 
-While point estimates for regression coefficients $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ remain identical to standard Poisson regression, their estimated [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are scaled by $\sqrt{\hat{\theta}}$. This approach provides valid standard errors and $p$-values when overdispersion is multiplicative. That validity comes from the assumed mean-variance relationship itself: if the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is not [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the mean, the scaled standard errors are simply wrong.
+While point estimates for regression coefficients $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ remain identical to standard Poisson regression, their [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) are scaled by $\sqrt{\hat{\theta}}$. This approach provides valid standard errors and $p$-values when overdispersion is multiplicative. That validity comes from the assumed mean-variance relationship itself: if the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is not [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the mean, the scaled standard errors are simply wrong.
 
 The quasipoisson approach is simpler to implement than the negative binomial model, but provides less information than a full negative binomial [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik): it does not specify a full parametric distribution for [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) or model likelihood comparisons.
 
@@ -555,7 +567,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Definition 4 (Sandwich variance estimator, robust variance estimator)**
+> **Definition 5 (Sandwich variance estimator, robust variance estimator)**
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ be the $(p + 1) \times 1$ [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg), with first element 1 for the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\hat{\mu}_i$ be its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value), and let $\mathbf{A}$ be the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $\sum_{i=1}^{n} \hat{\mu}_i\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$ at the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. The **sandwich variance estimator**, or **robust variance estimator**, of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is [\[7, Sec. 4\]](#ref-zeileis2006sandwich), [\[8\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors), for linear regression:
 >
@@ -564,16 +576,16 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > \underbrace{{\mathopen{}\left(\mathbf{A}\right)\mathclose{}}^{-1}}_{(p + 1) \times (p + 1)}
 > \underbrace{{\sum_{i=1}^{n} \mathopen{}\left(\mathopen{}\left(y_i- \hat{\mu}_i\right)\mathclose{}^2 \, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}}}_{(p + 1) \times (p + 1)}
 > \underbrace{{\mathopen{}\left(\mathbf{A}\right)\mathclose{}}^{-1}}_{(p + 1) \times (p + 1)}
-> \tag{11}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
-> **Definition 5 (Robust standard error)**
+> **Definition 6 (Robust standard error)**
 >
 > The **robust standard error** of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its diagonal element in the [sandwich variance estimate](#def-sandwich-variance) $\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}$ [\[7, Sec. 5.1\]](#ref-zeileis2006sandwich), [\[8\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors), for linear regression:
 >
 > $$\mathop{\widehat{\operatorname{SE}}}\nolimits_R\mathopen{}\left(\hat{\beta}_j\right)\mathclose{} \stackrel{\text{def}}{=}\sqrt{\mathopen{}\left[\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}\right]\mathclose{}_{jj}}
-> \tag{12}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -595,7 +607,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > D_1 & -D_1 \\
 > -D_1 & D_0 + D_1
 > \end{bmatrix}}_{2 \times 2}
-> \tag{13}$$
+> \tag{16}$$
 >
 > The middle of the sandwich has the same pattern as $\mathbf{A}$, with $S_k$ in place of $D_k$:
 >
@@ -604,7 +616,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > S_0 + S_1 & S_1 \\
 > S_1 & S_1
 > \end{bmatrix}}_{2 \times 2}
-> \tag{14}$$
+> \tag{17}$$
 >
 > The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\beta}_1$ is the lower-right element of the [product](https://morrison-lab.github.io/mds/#def-product). It uses the second [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathopen{}\left(\mathbf{A}\right)\mathclose{}}^{-1}$ on both sides:
 >
@@ -652,14 +664,14 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > \\ &= \frac{S_0}{D_0^2} + \frac{S_1}{D_1^2}
 > \\ &\quad \text{(cancel the common factor in each fraction)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
 > **Theorem 2 (The robust variance of a two-group log rate ratio is a sum of one term per group)** A [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) has one [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) $x$. Its value is $k = 0$ in one group, and $k = 1$ in the other. Let $\hat{\beta}_1$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_1$, which is the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns) of group 1 to group 0. In the group with $x= k$, let $D_k$ be the positive [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count), and let $S_k$ be the sum of the squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $\mathopen{}\left(y_i- \hat{\mu}_i\right)\mathclose{}^2$. The [robust variance estimate](#def-sandwich-variance) of the log rate ratio $\hat{\beta}_1$ is a sum of one term per group, $S_k$ divided by the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $D_k$:
 >
 > $$\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\beta}_1\right)\mathclose{} = \frac{S_0}{D_0^2} + \frac{S_1}{D_1^2}
-> \tag{16}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -694,7 +706,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > The [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the counts are $D_0 = 4$ and $D_1 = 12$, and the sums of squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) are $S_0 = 6$ and $S_1 = 50$. Both $S_k$ are larger than $D_k$, so these counts vary more than a [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) expects. By [Theorem 2](#thm-robust-two-group), the [robust standard error](#def-robust-se) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns) is
 >
 > $$\sqrt{\frac{6}{4^2} + \frac{50}{12^2}} \approx 0.85
-> \tag{17}$$
+> \tag{20}$$
 >
 > The `sandwich` package gives the same value. The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is $\sqrt{1 / 4 + 1 / 12} \approx 0.58$, which is smaller. [Figure 2](#fig-robust-two-group) shows the counts and the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of each group. The larger dot is two people with the same count.
 >
@@ -832,14 +844,14 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > \\ &= \sqrt{\frac{2 \theta}{n} \mathopen{}\left(\frac{1}{\mu_0} + \frac{1}{\mu_1}\right)\mathclose{}}
 > \\ &\quad \text{(combine the square roots)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
 > **Theorem 3 (The planned standard error of a log rate ratio is smaller in a larger trial)** A trial assigns half of its $n$ people to group 0 and the other half to group 1. Every person is followed for the same length of time. Each person’s [count](https://morrison-lab.github.io/sds/data.html#def-count) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others. In group $k$, the count has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_k$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the count is $\theta\mu_k$. A [quasipoisson regression](#def-quasipoisson) gives the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_1$ of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns) $\beta_1 = {\operatorname{log}\mathopen{}\left\{\mu_1 / \mu_0\right\}\mathclose{}}$. If $n$ is large, the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\beta}_1$ is approximately this [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root):
 >
 > $${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{\frac{2 \theta}{n} \mathopen{}\left(\frac{1}{\mu_0} + \frac{1}{\mu_1}\right)\mathclose{}}
-> \tag{19}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -872,7 +884,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> *Solution 3*. In the trial of [Exercise 3](#exr-count-sample-size), exchanging the names of the two groups changes the sign of $\beta_1$ and nothing else. So we suppose that $\beta_1 > 0$. Let $s$ be the planned [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) in [Equation 19](#eq-thm-count-design-se). In a large trial, the standard error in the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) is close to $s$. Then $\hat{\beta}_1 / s$ is approximately [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\beta_1 / s$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1. This [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) rejects the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) if $\hat{\beta}_1 / s$ is above $z_{1 - \alpha/2}$ or below $-z_{1 - \alpha/2}$. If the [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) is well above $\alpha$, the second case is rare compared with the first, and we ignore it:
+> *Solution 3*. In the trial of [Exercise 3](#exr-count-sample-size), exchanging the names of the two groups changes the sign of $\beta_1$ and nothing else. So we suppose that $\beta_1 > 0$. Let $s$ be the planned [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) in [Equation 22](#eq-thm-count-design-se). In a large trial, the standard error in the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) is close to $s$. Then $\hat{\beta}_1 / s$ is approximately [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\beta_1 / s$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1. This [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) rejects the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) if $\hat{\beta}_1 / s$ is above $z_{1 - \alpha/2}$ or below $-z_{1 - \alpha/2}$. If the [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) is well above $\alpha$, the second case is rare compared with the first, and we ignore it:
 >
 > $$\begin{aligned}
 > \gamma
@@ -885,7 +897,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > \\ &= \Phi\mathopen{}\left(\frac{\beta_1}{s} - z_{1 - \alpha/2}\right)\mathclose{}
 > \\ &\quad \text{(symmetry of the Gaussian distribution)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{23}$$
 >
 > So $\beta_1 / s - z_{1 - \alpha/2}$ is approximately the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) $z_\gamma$, because $\Phi\mathopen{}\left(z_\gamma\right)\mathclose{} = \gamma$. We solve for $n$:
 >
@@ -901,14 +913,14 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > \\ n&\approx \frac{2 \theta\mathopen{}\left(1/\mu_0 + 1/\mu_1\right)\mathclose{} \mathopen{}\left(z_{1 - \alpha/2} + z_\gamma\right)\mathclose{}^2}{\beta_1^2}
 > \\ &\quad \text{(multiply by } 2 \theta\mathopen{}\left(1/\mu_0 + 1/\mu_1\right)\mathclose{} / \beta_1^2 \text{)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
 > **Theorem 4 (The required sample size is larger if the counts are more dispersed)** A trial assigns half of its $n$ people to group 0 and the other half to group 1. Every person is followed for the same length of time. Each person’s [count](https://morrison-lab.github.io/sds/data.html#def-count) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others. In group $k$, the count has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_k$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the count is $\theta\mu_k$. The [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns) is $\beta_1 = {\operatorname{log}\mathopen{}\left\{\mu_1 / \mu_0\right\}\mathclose{}}$, and $\beta_1 \neq 0$. Let $z_q$ be the $q$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). Let $\alpha$ be the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) of a [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) of $\beta_1 = 0$ in a [quasipoisson regression](#def-quasipoisson), and let $\gamma$ be its [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power), which is larger than the significance level. In a large trial, the number of people is approximately this [product](https://morrison-lab.github.io/mds/#def-product):
 >
 > $$n\approx 2 \theta\mathopen{}\left(\frac{1}{\mu_0} + \frac{1}{\mu_1}\right)\mathclose{} \frac{\mathopen{}\left(z_{1 - \alpha/2} + z_\gamma\right)\mathclose{}^2}{\beta_1^2}
-> \tag{22}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
@@ -998,15 +1010,15 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > >   theme_bw()
 > > ```
 > >
-> > [![Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or close to the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-10-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 4: Power of the trial by sample size, from Equation 20 (line) and from simulated trials (dots)")
+> > [![Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or close to the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-10-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 4: Power of the trial by sample size, from Equation 23 (line) and from simulated trials (dots)")
 > >
-> > Figure 4: [Power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) of the trial by [sample size](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), from [Equation 20](#eq-sol-count-sample-size-power) (line) and from simulated trials (dots)
+> > Figure 4: [Power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) of the trial by [sample size](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), from [Equation 23](#eq-sol-count-sample-size-power) (line) and from simulated trials (dots)
 >
 > In [Figure 4](#fig-count-sample-size), the simulated power with 394 people is 0.91, close to the planned 90%.
 
 > **NOTE:**
 >
-> *Remark 5* (A shorter formula uses the overall mean count). Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) put the overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [count](https://morrison-lab.github.io/sds/data.html#def-count), $(\mu_0 + \mu_1) / 2$, in place of both $\mu_0$ and $\mu_1$ in [Equation 22](#eq-thm-count-sample-size).
+> *Remark 5* (A shorter formula uses the overall mean count). Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) put the overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [count](https://morrison-lab.github.io/sds/data.html#def-count), $(\mu_0 + \mu_1) / 2$, in place of both $\mu_0$ and $\mu_1$ in [Equation 25](#eq-thm-count-sample-size).
 >
 > Show R code
 >
@@ -1018,7 +1030,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > #> [1] 350
 > ```
 >
-> For the trial in [Example 7](#exm-count-sample-size), the shorter version gives 350 people instead of 394. By [Equation 20](#eq-sol-count-sample-size-power), 350 people give a [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) of only 86%. The group with the smaller mean adds the most to the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns), and the overall mean hides that group’s extra share. The two versions are close if $\mu_0$ and $\mu_1$ are close.
+> For the trial in [Example 7](#exm-count-sample-size), the shorter version gives 350 people instead of 394. By [Equation 23](#eq-sol-count-sample-size-power), 350 people give a [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) of only 86%. The group with the smaller mean adds the most to the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns), and the overall mean hides that group’s extra share. The two versions are close if $\mu_0$ and $\mu_1$ are close.
 
 > **NOTE:**
 >
@@ -1052,7 +1064,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Definition 6 (Zero-inflated Poisson regression model)**
+> **Definition 7 (Zero-inflated Poisson regression model)**
 >
 > A **zero-inflated Poisson regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and exposure magnitude $T$ assumes a latent [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Z$ such that [\[4\]](#ref-wiktionary_model), [\[9\]](#ref-wikipedia_poisson_regression):
 >
@@ -1064,7 +1076,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Definition 7 (Structural zero)**
+> **Definition 8 (Structural zero)**
 >
 > In a [zero-inflated Poisson regression model](#def-zip-reg), an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is a **structural zero** if its latent [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var) equals 1: $Z = 1$ [\[10\]](#ref-wiktionary_structural), [\[11\]](#ref-wiktionary_zero).
 
@@ -1072,18 +1084,18 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > **Example 9 (Structural zeros among 1000 observations)**
 >
-> Suppose that 1000 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) share a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and exposure at which a [zero-inflated Poisson regression model](#def-zip-reg) has $\pi = 0.3$ and $\mu_0 = 2$. About $0.3 \cdot 1000 = 300$ of the observations have $Z = 1$, so they are [structural zeros](#def-structural-zero). The other $0.7 \cdot 1000 = 700$ observations follow the [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) with mean $2$, and about $700 \cdot {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 700 \cdot 0.135 \approx 95$ of them are zero by chance. So about $300 + 95 = 395$ of the 1000 observations are zero, and only the first 300 are structural zeros.
+> Suppose that 1000 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) share a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and exposure at which a [zero-inflated Poisson regression model](#def-zip-reg) has $\pi= 0.3$ and $\mu_0 = 2$. About $0.3 \cdot 1000 = 300$ of the observations have $Z = 1$, so they are [structural zeros](#def-structural-zero). The other $0.7 \cdot 1000 = 700$ observations follow the [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) with mean $2$, and about $700 \cdot {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 700 \cdot 0.135 \approx 95$ of them are zero by chance. So about $300 + 95 = 395$ of the 1000 observations are zero, and only the first 300 are structural zeros.
 
-[Definition 6](#def-zip-reg) assumes a latent (unobserved) [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var), $Z$. Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Z=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ be its success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), which we model using [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression):
+[Definition 7](#def-zip-reg) assumes a latent (unobserved) [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var), $Z$. Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Z=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ be its success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), which we model using [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression):
 
 $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p)
-\tag{23}$$
+\tag{26}$$
 
 The model makes $Z$ depend on the covariates alone, not on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$, so ${{\Pr\mathopen{}\left(Z=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} = \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for every $t$ — that is, $Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$.
 
 According to this model, if $Z=1$, then $Y$ will always be zero, regardless of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $T$:
 
-$${{\Pr\mathopen{}\left(Y=0 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} = 1 \tag{24}$$
+$${{\Pr\mathopen{}\left(Y=0 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} = 1 \tag{27}$$
 
 Otherwise (if $Z=0$), $Y$ follows a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), conditional on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $T$, as in a standard Poisson regression model.
 
@@ -1097,30 +1109,27 @@ $$\begin{aligned}
 &\phantom{={}} + {{\Pr\mathopen{}\left(Y=y, Z=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
 &\quad \text{(by Law of Total Probability)}
 \end{aligned}
-\tag{25}$$
+\tag{28}$$
 
 where $$\begin{aligned}
 {{\Pr\mathopen{}\left(Y=y, Z=z \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
 &= {{\Pr\mathopen{}\left(Y=y \mid Z=z, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} {{\Pr\mathopen{}\left(Z=z \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \\
 &\quad \text{(with } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)}
 \end{aligned}
-\tag{26}$$
+\tag{29}$$
 
 > **NOTE:**
 >
-> **Exercise 4** In a [zero-inflated Poisson regression model](#def-zip-reg), let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-structural-zero), and let $\mu_0$ be the mean [count](https://morrison-lab.github.io/sds/data.html#def-count) in the $Z=0$ arm.
+> **Exercise 4 (Probability of a zero count in a zero-inflated Poisson model)** In a [zero-inflated Poisson regression model](#def-zip-reg), let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-structural-zero), and let $\mu_0$ be the mean [count](https://morrison-lab.github.io/sds/data.html#def-count) in the $Z=0$ arm.
 >
-> Derive each of the following probabilities as expressions involving $\pi$ and $\mu_0$:
->
-> - ${{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$;
-> - ${{\Pr\mathopen{}\left(Y=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$;
-> - ${{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$ for $y\geq 1$.
+> Derive the probability ${{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$ in terms of $\pi$ and $\mu_0$.
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 4* (Probability of a zero count in a zero-inflated Poisson model). A [count](https://morrison-lab.github.io/sds/data.html#def-count) of zero has two possible causes:
 >
-> ${{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$: $Y=0$ occurs either because $Z=1$ (always zero) or because $Z=0$ and the Poisson draw equals 0:
+> - It can be a [structural zero](#def-structural-zero).
+> - It can be a zero drawn from the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson).
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
@@ -1132,9 +1141,19 @@ where $$\begin{aligned}
 > &= \pi+ (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
 > &\quad \text{(simplifying arithmetic)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{30}$$
+
+> **NOTE:**
 >
-> ${{\Pr\mathopen{}\left(Y=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$: $Z=1$ can never produce $Y=1$, so:
+> **Exercise 5 (Probability of a count of one in a zero-inflated Poisson model)** Consider the model of [Exercise 4](#exr-zinf-pmf).
+>
+> Derive the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${{\Pr\mathopen{}\left(Y=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$ in terms of $\pi$ and $\mu_0$.
+
+> **NOTE:**
+>
+> *Solution 5* (Probability of a count of one in a zero-inflated Poisson model).
+>
+> When $Z=1$, the [count](https://morrison-lab.github.io/sds/data.html#def-count) is always zero, so $Y=1$ can come only from the $Z=0$ arm:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
@@ -1146,9 +1165,17 @@ where $$\begin{aligned}
 > &= (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
 > &\quad \text{(simplifying arithmetic)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{31}$$
+
+> **NOTE:**
 >
-> ${{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$ for $y\geq 1$: Identical reasoning gives:
+> **Exercise 6 (Probability of any positive count in a zero-inflated Poisson model)** Consider the model of [Exercise 4](#exr-zinf-pmf).
+>
+> Derive the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}$ for $y\geq 1$, in terms of $\pi$ and $\mu_0$.
+
+> **NOTE:**
+>
+> *Solution 6* (Probability of any positive count in a zero-inflated Poisson model). The reasoning of [Solution 5](#sol-zinf-pmf-one) applies to every positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $y$:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
@@ -1160,11 +1187,11 @@ where $$\begin{aligned}
 > &= (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!} \\
 > &\quad \text{(simplifying arithmetic)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{32}$$
 
 > **NOTE:**
 >
-> **Theorem 5 (Probability mass function of the zero-inflated Poisson model)** In a zero-inflated Poisson regression model ([Definition 6](#def-zip-reg)), let $\pi\stackrel{\text{def}}{=}\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{\Pr\mathopen{}\left(Z=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-structural-zero), and let $\mu_0 \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}}$ be the mean [count](https://morrison-lab.github.io/sds/data.html#def-count) in the $Z=0$ arm. Then:
+> **Theorem 5 (Probability mass function of the zero-inflated Poisson model)** In a zero-inflated Poisson regression model ([Definition 7](#def-zip-reg)), let $\pi\stackrel{\text{def}}{=}\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{\Pr\mathopen{}\left(Z=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-structural-zero), and let $\mu_0 \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}}$ be the mean [count](https://morrison-lab.github.io/sds/data.html#def-count) in the $Z=0$ arm. Then:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} &= \pi+ (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
@@ -1172,15 +1199,17 @@ where $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} &= (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!}
 > \quad \text{for } y\geq 1
 > \end{aligned}
-> \tag{30}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 4](#exr-zinf-pmf), worked in [Solution 4](#sol-zinf-pmf).
+> *Proof*. The first line is the solution to [Exercise 4](#exr-zinf-pmf), worked in [Solution 4](#sol-zinf-pmf). The second line is the solution to [Exercise 6](#exr-zinf-pmf-positive), worked in [Solution 6](#sol-zinf-pmf-positive). The special case $y= 1$ is the solution to [Exercise 5](#exr-zinf-pmf-one), worked in [Solution 5](#sol-zinf-pmf-one).
 
 > **NOTE:**
 >
-> **Example 10 (Zero-inflated Poisson probabilities for the first few counts)** Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 6](#def-zip-reg)) has $\pi = 0.3$ and $\mu_0 = 2$. The code below applies [Theorem 5](#thm-zip-pmf) to the counts 0 through 3, and compares the result with a direct mixture of the two arms:
+> **Example 10 (Zero-inflated Poisson probabilities for the first few counts)**
+>
+> Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 7](#def-zip-reg)) has $\pi= 0.3$ and $\mu_0 = 2$. The code below applies [Theorem 5](#thm-zip-pmf) to the counts 0 through 3, and compares the result with a direct mixture of the two arms:
 >
 > Show R code
 >
@@ -1200,13 +1229,13 @@ where $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Exercise 5** In a [zero-inflated Poisson regression model](#def-zip-reg), let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-structural-zero), and let $\mu_0$ be the mean [count](https://morrison-lab.github.io/sds/data.html#def-count) in the $Z=0$ arm.
+> **Exercise 7** In a [zero-inflated Poisson regression model](#def-zip-reg), let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-structural-zero), and let $\mu_0$ be the mean [count](https://morrison-lab.github.io/sds/data.html#def-count) in the $Z=0$ arm.
 >
 > Derive the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$, conditional on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T=t$, as functions of $\pi$ and $\mu_0$.
 
 > **NOTE:**
 >
-> *Solution 5*. **Expected value.** By the [Law of Total Expectation](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-conditional-lie) (conditioning on $Z$, within the subpopulation $\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\}$):
+> *Solution 7*. **Expected value.** By the [Law of Total Expectation](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-conditional-lie) (conditioning on $Z$, within the subpopulation $\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\}$):
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}}
@@ -1218,7 +1247,7 @@ where $$\begin{aligned}
 > &= (1-\pi) \mu_0 \\
 > &\quad \text{(simplifying arithmetic)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{34}$$
 >
 > The substitution ${{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}} = \mu_0$ holds immediately because $\mu_0$ is defined as that [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation).
 >
@@ -1230,11 +1259,11 @@ where $$\begin{aligned}
 > &\phantom{={}} + {{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
 > &\quad \text{(by Law of Total Variance)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{35}$$
 >
 > For the expected conditional variance term, note that
 >
-> $${{\operatorname{Var}\mathopen{}\left(Y \mid Z=1\right)\mathclose{}}} = 0 \quad\text{and}\quad {{\operatorname{Var}\mathopen{}\left(Y \mid Z=0\right)\mathclose{}}} = \mu_0 \tag{33}$$
+> $${{\operatorname{Var}\mathopen{}\left(Y \mid Z=1\right)\mathclose{}}} = 0 \quad\text{and}\quad {{\operatorname{Var}\mathopen{}\left(Y \mid Z=0\right)\mathclose{}}} = \mu_0 \tag{36}$$
 >
 > since the $Z=0$ arm is Poisson, so:
 >
@@ -1247,7 +1276,7 @@ where $$\begin{aligned}
 > &= (1-\pi)\mu_0 \\
 > &\quad \text{(simplifying arithmetic)}
 > \end{aligned}
-> \tag{34}$$
+> \tag{37}$$
 >
 > For the variance of conditional expectation term, ${{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}}$ takes value 0 (with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$) or $\mu_0$ (with probability $1-\pi$), so:
 >
@@ -1262,7 +1291,7 @@ where $$\begin{aligned}
 > &= \pi(1-\pi)\mu_0^2 \\
 > &\quad \text{(since } (1-\pi) + \pi= 1\text{)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{38}$$
 >
 > Combining both terms gives:
 >
@@ -1273,34 +1302,34 @@ where $$\begin{aligned}
 > &= (1-\pi)\mu_0 \mathopen{}\left(1 + \pi\mu_0\right)\mathclose{} \\
 > &\quad \text{(factoring out } (1-\pi)\mu_0\text{)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{39}$$
 >
 > The [logistic model](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) puts $\pi$ strictly between 0 and 1, since $\operatorname{expit}$ never attains its limits, and $\mu_0 = t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} > 0$ whenever $t > 0$. Then $1 + \pi\mu_0 > 1$, so
 >
-> $$(1-\pi)\mu_0 (1+\pi\mu_0) > (1-\pi)\mu_0 = {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}} \tag{37}$$
+> $$(1-\pi)\mu_0 (1+\pi\mu_0) > (1-\pi)\mu_0 = {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}} \tag{40}$$
 >
 > and a zero-inflated count model is [overdispersed](#def-overdispersion) relative to a Poisson model with the same mean, at every covariate pattern with positive exposure.
 
 > **NOTE:**
 >
-> **Theorem 6 (Mean and variance of the zero-inflated Poisson model)** In a zero-inflated Poisson regression model ([Definition 6](#def-zip-reg)), let $\pi\stackrel{\text{def}}{=}\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{\Pr\mathopen{}\left(Z=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-structural-zero), and let $\mu_0 \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}}$ be the mean [count](https://morrison-lab.github.io/sds/data.html#def-count) in the $Z=0$ arm. Then:
+> **Theorem 6 (Mean and variance of the zero-inflated Poisson model)** In a zero-inflated Poisson regression model ([Definition 7](#def-zip-reg)), let $\pi\stackrel{\text{def}}{=}\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{\Pr\mathopen{}\left(Z=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-structural-zero), and let $\mu_0 \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}}$ be the mean [count](https://morrison-lab.github.io/sds/data.html#def-count) in the $Z=0$ arm. Then:
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right]\mathclose{}}} &= (1-\pi)\mu_0
 > \\
 > {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} &= (1-\pi)\mu_0(1+\pi\mu_0)
 > \end{aligned}
-> \tag{38}$$
+> \tag{41}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 5](#exr-zinf-moments), worked in [Solution 5](#sol-zinf-moments).
+> *Proof*. This proof is the solution to [Exercise 7](#exr-zinf-moments), worked in [Solution 7](#sol-zinf-moments).
 
 > **NOTE:**
 >
 > **Example 11 (Zero-inflated Poisson probabilities and moments)**
 >
-> Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 6](#def-zip-reg)) has $\pi= 0.3$ and $\mu_0 = 2$. By [Theorem 5](#thm-zip-pmf),
+> Suppose that at some covariate pattern and exposure, a zero-inflated Poisson regression model ([Definition 7](#def-zip-reg)) has $\pi= 0.3$ and $\mu_0 = 2$. By [Theorem 5](#thm-zip-pmf),
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
@@ -1313,7 +1342,7 @@ where $$\begin{aligned}
 > &\approx 0.395
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{39}$$
+> \tag{42}$$
 >
 > and by [Theorem 6](#thm-zip-moments),
 >
@@ -1335,7 +1364,7 @@ where $$\begin{aligned}
 > &= 2.24
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{40}$$
+> \tag{43}$$
 >
 > A Poisson distribution with the same mean, $1.4$, has variance $1.4$ and $\Pr(Y= 0) = {\operatorname{exp}\mathopen{}\left\{-1.4\right\}\mathclose{}} \approx 0.247$. The zero-inflated model has both more zeros ($0.395$ versus $0.247$) and a larger variance ($2.24$ versus $1.4$), so it is [overdispersed](#def-overdispersion) relative to that Poisson model.
 
@@ -1460,10 +1489,10 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 
 > **NOTE:**
 >
-> **Definition 8 (Zero-truncated Poisson distribution)** Let $W$ be a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0 > 0$: $W \sim \operatorname{Pois}(\mu_0)$. The **zero-truncated Poisson distribution** with parameter $\mu_0$ is the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$ [\[14\]](#ref-wikipedia_zero-truncated_poisson_distribution). If $Y$ has this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), then for every $y$:
+> **Definition 9 (Zero-truncated Poisson distribution)** Let $W$ be a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0 > 0$: $W \sim \operatorname{Pois}(\mu_0)$. The **zero-truncated Poisson distribution** with parameter $\mu_0$ is the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$ [\[14\]](#ref-wikipedia_zero-truncated_poisson_distribution). If $Y$ has this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), then for every $y$:
 >
 > $${\Pr\mathopen{}\left(Y= y\right)\mathclose{}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
-> \tag{41}$$
+> \tag{44}$$
 
 > **NOTE:**
 >
@@ -1513,11 +1542,11 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 >
 > $${\Pr\mathopen{}\left(Y= y\right)\mathclose{}}
 > = \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
-> \tag{42}$$
+> \tag{45}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $W \sim \operatorname{Pois}(\mu_0)$ and let $y\geq 1$. Starting from the definition, [Equation 41](#eq-def-ztp):
+> *Proof*. Let $W \sim \operatorname{Pois}(\mu_0)$ and let $y\geq 1$. Starting from the definition, [Equation 44](#eq-def-ztp):
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(Y= y\right)\mathclose{}}
@@ -1534,7 +1563,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > &= \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
 > && \text{(Poisson, at } y\text{)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{46}$$
 
 > **NOTE:**
 >
@@ -1553,7 +1582,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > &\approx 0.313
 > && \text{(divide)}
 > \end{aligned}
-> \tag{44}$$
+> \tag{47}$$
 >
 > Among all people, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of sharing exactly one syringe is only 0.271.
 
@@ -1562,7 +1591,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > **Theorem 7 (The mean of a zero-truncated Poisson distribution is larger than its parameter)** Let $Y$ have the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0$. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$ is $\mu_0$ divided by the $\operatorname{Pois}(\mu_0)$ [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), and it is larger than $\mu_0$:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}} > \mu_0
-> \tag{45}$$
+> \tag{48}$$
 
 > **NOTE:**
 >
@@ -1577,9 +1606,9 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > &= {{\mathbb{E}\mathopen{}\left[W \mid W > 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W > 0\right)\mathclose{}}
 > && \text{(drop the zero)}
 > \end{aligned}
-> \tag{46}$$
+> \tag{49}$$
 >
-> The [zero-truncated Poisson distribution](#def-zero-truncated-poisson) is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $W$ given $W > 0$, so we divide [Equation 46](#eq-ztp-mean-proof-total) by ${\Pr\mathopen{}\left(W > 0\right)\mathclose{}}$:
+> The [zero-truncated Poisson distribution](#def-zero-truncated-poisson) is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $W$ given $W > 0$, so we divide [Equation 49](#eq-ztp-mean-proof-total) by ${\Pr\mathopen{}\left(W > 0\right)\mathclose{}}$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
@@ -1594,7 +1623,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > &= \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
 > && \text{(Poisson, at 0)}
 > \end{aligned}
-> \tag{47}$$
+> \tag{50}$$
 >
 > Since $\mu_0 > 0$, $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}$ is between 0 and 1, so dividing $\mu_0$ by $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}$ gives a larger value.
 
@@ -1615,7 +1644,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > &\approx 2.31
 > && \text{(divide)}
 > \end{aligned}
-> \tag{48}$$
+> \tag{51}$$
 >
 > People who shared at least one syringe shared about 2.31 on average, compared with 2 among everyone.
 
@@ -1623,13 +1652,13 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 
 > **NOTE:**
 >
-> **Definition 9 (Hurdle Poisson regression model)** A **hurdle Poisson regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$ assumes that:
+> **Definition 10 (Hurdle Poisson regression model)** A **hurdle Poisson regression model** for a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ with [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $T$ assumes that:
 >
-> - the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive count ([Equation 49](#eq-def-hurdle-reg)) is the same for every $t$, and follows a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression): $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{expit}\mathopen{}\left\{\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p\right\}\mathclose{}}$;
+> - the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive count ([Equation 52](#eq-def-hurdle-reg)) is the same for every $t$, and follows a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression): $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{expit}\mathopen{}\left\{\gamma_0 + \gamma_1 x_1 + \dots + \gamma_p x_p\right\}\mathclose{}}$;
 > - given that $Y> 0$, the count has the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t) \stackrel{\text{def}}{=}t {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ [\[4\]](#ref-wiktionary_model), [\[9\]](#ref-wikipedia_poisson_regression), [\[15\]](#ref-wiktionary_hurdle).
 >
 > $$\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y> 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
-> \tag{49}$$
+> \tag{52}$$
 
 > **NOTE:**
 >
@@ -1646,7 +1675,7 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 
 > **NOTE:**
 >
-> *Remark 7* (Exposure magnitude in the first part of a hurdle model). In [Definition 9](#def-hurdle-reg), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) does not depend on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. The [zero-inflated Poisson model](#def-zip-reg) makes the same assumption about its [structural zeros](#def-zip-reg), but there a longer exposure still makes a zero less probable, because the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part can produce a zero too. In the hurdle model, the probability of a zero, $1 - \pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, stays the same however long the exposure is. When exposure magnitudes differ between people, we can extend the hurdle model by adding ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in its first part, so that the probability of a positive count depends on $t$ too.
+> *Remark 7* (Exposure magnitude in the first part of a hurdle model). In [Definition 10](#def-hurdle-reg), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) does not depend on the [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $t$. The [zero-inflated Poisson model](#def-zip-reg) makes the same assumption about its [structural zeros](#def-zip-reg), but there a longer exposure still makes a zero less probable, because the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part can produce a zero too. In the hurdle model, the probability of a zero, $1 - \pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, stays the same however long the exposure is. When exposure magnitudes differ between people, we can extend the hurdle model by adding ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in its first part, so that the probability of a positive count depends on $t$ too.
 
 The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describes only the positive [counts](https://morrison-lab.github.io/sds/data.html#def-count), so any count [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) can take the place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) once its zeros are removed [\[12, Sec. 2.2\]](#ref-pscl08).
 
@@ -1659,7 +1688,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > 1 - \pi_+ & \text{if } y= 0 \\
 > \pi_+ \dfrac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \dfrac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}} & \text{if } y\geq 1
 > \end{cases}
-> \tag{50}$$
+> \tag{53}$$
 
 > **NOTE:**
 >
@@ -1672,7 +1701,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > &= 1 - \pi_+
 > && \text{(first part)}
 > \end{aligned}
-> \tag{51}$$
+> \tag{54}$$
 >
 > For $y\geq 1$:
 >
@@ -1687,9 +1716,9 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > &= \pi_+ \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
 > && \text{(second part)}
 > \end{aligned}
-> \tag{52}$$
+> \tag{55}$$
 >
-> The last step uses the probability of $y$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson), [Equation 42](#eq-ztp-pmf).
+> The last step uses the probability of $y$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson), [Equation 45](#eq-ztp-pmf).
 
 > **NOTE:**
 >
@@ -1744,7 +1773,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}
 > = \pi_+ \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
-> \tag{53}$$
+> \tag{56}$$
 
 > **NOTE:**
 >
@@ -1765,9 +1794,9 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > &= \pi_+ \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
 > && \text{(second part, } \mu_+ \text{ is the truncated Poisson mean)}
 > \end{aligned}
-> \tag{54}$$
+> \tag{57}$$
 >
-> The last step uses the mean of the [zero-truncated Poisson distribution](#def-zero-truncated-poisson), [Equation 45](#eq-ztp-mean).
+> The last step uses the mean of the [zero-truncated Poisson distribution](#def-zero-truncated-poisson), [Equation 48](#eq-ztp-mean).
 
 > **NOTE:**
 >
@@ -1786,19 +1815,19 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > &\approx 0.81
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{55}$$
+> \tag{58}$$
 >
 > People with this [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) shared about 0.81 syringes on average.
 
 > **NOTE:**
 >
-> **Exercise 6 (Variance of a hurdle Poisson model)** In a [hurdle Poisson regression model](#def-hurdle-reg), let $\pi_+ \stackrel{\text{def}}{=}\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\mu_0 \stackrel{\text{def}}{=}\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$, and let $\mu\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$.
+> **Exercise 8 (Variance of a hurdle Poisson model)** In a [hurdle Poisson regression model](#def-hurdle-reg), let $\pi_+ \stackrel{\text{def}}{=}\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\mu_0 \stackrel{\text{def}}{=}\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$, and let $\mu\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$.
 >
 > Derive the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}$ in terms of $\mu$ and $\mu_0$.
 
 > **NOTE:**
 >
-> *Solution 6*. Every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in this solution is [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, which we leave out of the notation. Let $W \sim \operatorname{Pois}(\mu_0)$. Since $W^2 = 0$ exactly when $W = 0$, the steps of [Equation 47](#eq-ztp-mean-proof) hold for $W^2$ too:
+> *Solution 8*. Every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in this solution is [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, which we leave out of the notation. Let $W \sim \operatorname{Pois}(\mu_0)$. Since $W^2 = 0$ exactly when $W = 0$, the steps of [Equation 50](#eq-ztp-mean-proof) hold for $W^2$ too:
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y^2 \mid Y> 0\right]\mathclose{}}}
@@ -1815,9 +1844,9 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > &= \frac{\mu_0 + \mu_0^2}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
 > && \text{(Poisson moments)}
 > \end{aligned}
-> \tag{56}$$
+> \tag{59}$$
 >
-> Denote the left side of [Equation 56](#eq-sol-hurdle-truncated-second-moment) by $\mu_{2+} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y^2 \mid Y> 0\right]\mathclose{}}}$.
+> Denote the left side of [Equation 59](#eq-sol-hurdle-truncated-second-moment) by $\mu_{2+} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y^2 \mid Y> 0\right]\mathclose{}}}$.
 >
 > By the [law of total expectation](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie), the mean of $Y^2$ is:
 >
@@ -1838,7 +1867,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > &= \mu\mathopen{}\left(1 + \mu_0\right)\mathclose{}
 > && \text{(hurdle mean)}
 > \end{aligned}
-> \tag{57}$$
+> \tag{60}$$
 >
 > The variance is then:
 >
@@ -1851,18 +1880,18 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > &= \mu\mathopen{}\left(1 + \mu_0 - \mu\right)\mathclose{}
 > && \text{(factor out } \mu\text{)}
 > \end{aligned}
-> \tag{58}$$
+> \tag{61}$$
 
 > **NOTE:**
 >
 > **Theorem 10 (The variance of a hurdle Poisson model depends on its mean and its untruncated Poisson mean)** In a [hurdle Poisson regression model](#def-hurdle-reg), let $\mu_0 \stackrel{\text{def}}{=}\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$, and let $\mu\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$. Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$ is $\mu$ times $1 + \mu_0 - \mu$:
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}} = \mu\mathopen{}\left(1 + \mu_0 - \mu\right)\mathclose{}
-> \tag{59}$$
+> \tag{62}$$
 
 > **NOTE:**
 >
-> *Proof*. [Solution 6](#sol-hurdle-variance) derives this result.
+> *Proof*. [Solution 8](#sol-hurdle-variance) derives this result.
 
 > **NOTE:**
 >
@@ -1881,19 +1910,19 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > &\approx 1.77
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{60}$$
+> \tag{63}$$
 >
 > A [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 0.81, so the [counts](https://morrison-lab.github.io/sds/data.html#def-count) in this example are [overdispersed](#def-overdispersion).
 
 > **NOTE:**
 >
-> **Exercise 7 (Overdispersion of a hurdle Poisson model)** In a [hurdle Poisson regression model](#def-hurdle-reg), let $\pi_+ \stackrel{\text{def}}{=}\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\mu_0 \stackrel{\text{def}}{=}\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$.
+> **Exercise 9 (Overdispersion of a hurdle Poisson model)** In a [hurdle Poisson regression model](#def-hurdle-reg), let $\pi_+ \stackrel{\text{def}}{=}\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\mu_0 \stackrel{\text{def}}{=}\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$.
 >
 > Find the values of $\pi_+$ for which $Y$ is [overdispersed](#def-overdispersion), meaning that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$ is larger than the variance of a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) that has the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
 > **NOTE:**
 >
-> *Solution 7*. Let $\mu\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}$. A [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu$. Each line here is equivalent to the line before it:
+> *Solution 9*. Let $\mu\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right]\mathclose{}}}$. A [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\mu$. Each line here is equivalent to the line before it:
 >
 > $$\begin{aligned}
 > \mu\mathopen{}\left(1 + \mu_0 - \mu\right)\mathclose{} &> \mu
@@ -1913,7 +1942,7 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > 1 - \pi_+ &> {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
 > && \text{(add } {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} - \pi_+ \text{)}
 > \end{aligned}
-> \tag{61}$$
+> \tag{64}$$
 >
 > So the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $Y$ is the larger one exactly when $\pi_+ < 1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}$. The last line states that condition for zeros: a zero [count](https://morrison-lab.github.io/sds/data.html#def-count) is more probable than it is under $\operatorname{Pois}(\mu_0)$.
 
@@ -1924,11 +1953,11 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}} > \mu
 > \iff
 > 1 - \pi_+ > {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
-> \tag{62}$$
+> \tag{65}$$
 
 > **NOTE:**
 >
-> *Proof*. [Solution 7](#sol-hurdle-dispersion) derives this result.
+> *Proof*. [Solution 9](#sol-hurdle-dispersion) derives this result.
 
 > **NOTE:**
 >
@@ -1986,13 +2015,13 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 
 > **NOTE:**
 >
-> **Exercise 8 (A zero-inflated Poisson distribution, written as a hurdle model)** Consider a [zero-inflated Poisson regression model](#def-zip-reg) at one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure). Let $\pi$ be its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-zip-reg), and let $\mu_0$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part.
+> **Exercise 10 (A zero-inflated Poisson distribution, written as a hurdle model)** Consider a [zero-inflated Poisson regression model](#def-zip-reg) at one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure). Let $\pi$ be its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [structural zero](#def-zip-reg), and let $\mu_0$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) part.
 >
 > Find a [hurdle Poisson regression model](#def-hurdle-reg) that gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same probability.
 
 > **NOTE:**
 >
-> *Solution 8*. Every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in this solution is [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, which we leave out of the notation. The hurdle model’s $\pi_+$ has to equal the probability of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) in the zero-inflated model:
+> *Solution 10*. Every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in this solution is [conditional on](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $T = t$, which we leave out of the notation. The hurdle model’s $\pi_+$ has to equal the probability of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) in the zero-inflated model:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}}
@@ -2005,7 +2034,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > &= (1 - \pi) \cdot \mathopen{}\left[1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}\right]\mathclose{}
 > && \text{(factor out } 1 - \pi\text{)}
 > \end{aligned}
-> \tag{63}$$
+> \tag{66}$$
 >
 > Set $\pi_+$ to this value and keep the same $\mu_0$. Then the hurdle model gives each $y\geq 1$ the same probability as the zero-inflated model:
 >
@@ -2016,7 +2045,7 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > &= (1 - \pi) \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{64}$$
+> \tag{67}$$
 >
 > which is the zero-inflated [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) in [Theorem 5](#thm-zip-pmf).
 
@@ -2025,11 +2054,11 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > **Theorem 11 (At one covariate pattern, a zero-inflated Poisson model is a hurdle Poisson model with extra zeros)** At one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), consider a [zero-inflated Poisson regression model](#def-zip-reg) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ of a [structural zero](#def-zip-reg) and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0$. The [hurdle Poisson regression model](#def-hurdle-reg) with the same $\mu_0$ gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same probability if its probability $\pi_+$ of a positive count is $1 - \pi$ times the $\operatorname{Pois}(\mu_0)$ probability of a positive count:
 >
 > $$\pi_+ = (1 - \pi) \cdot \mathopen{}\left[1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}\right]\mathclose{}
-> \tag{65}$$
+> \tag{68}$$
 
 > **NOTE:**
 >
-> *Proof*. [Solution 8](#sol-zip-as-hurdle) derives this result.
+> *Proof*. [Solution 10](#sol-zip-as-hurdle) derives this result.
 
 > **NOTE:**
 >
@@ -2104,13 +2133,13 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > **Theorem 12 (A hurdle Poisson model matches a zero-inflated Poisson model if and only if it has more zeros than its Poisson part)** At one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), consider a [hurdle Poisson regression model](#def-hurdle-reg) with parameters $\pi_+$ and $\mu_0$. Some [zero-inflated Poisson regression model](#def-zip-reg) gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the probability $\pi_+$ of a positive count is smaller than it is under $\operatorname{Pois}(\mu_0)$:
 >
 > $$\pi_+ < 1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
-> \tag{66}$$
+> \tag{69}$$
 
 > **NOTE:**
 >
 > *Proof*. Suppose that a [zero-inflated Poisson regression model](#def-zip-reg) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ of a [structural zero](#def-zip-reg) and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_0'$ gives every [count](https://morrison-lab.github.io/sds/data.html#def-count) the same probability. In a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), the probability of 2 is half the mean times the probability of 1. Both models multiply the Poisson probabilities of positive counts by a constant, so the probability of 2 is $\mu_0 / 2$ times the probability of 1 in the hurdle model, and $\mu_0' / 2$ times it in the zero-inflated model. The two models give 1 and 2 the same probabilities, so $\mu_0'$ equals $\mu_0$.
 >
-> The probabilities of a positive count are equal too. [Equation 63](#eq-sol-zip-as-hurdle-zero) gives that probability in the zero-inflated model, so:
+> The probabilities of a positive count are equal too. [Equation 66](#eq-sol-zip-as-hurdle-zero) gives that probability in the zero-inflated model, so:
 >
 > $$\begin{aligned}
 > \pi_+ &= (1 - \pi) \cdot \mathopen{}\left[1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}\right]\mathclose{}
@@ -2120,9 +2149,9 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > \pi&= 1 - \frac{\pi_+}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
 > && \text{(solve for } \pi\text{)}
 > \end{aligned}
-> \tag{67}$$
+> \tag{70}$$
 >
-> In a zero-inflated model, $\pi$ is strictly between 0 and 1. Since $\pi_+ > 0$, the value in [Equation 67](#eq-prf-hurdle-as-zip) is always less than 1. It is positive [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $\pi_+$ is less than $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}$, which is the condition in [Equation 66](#eq-hurdle-as-zip). When that condition holds, [Theorem 11](#thm-zip-as-hurdle) shows that the zero-inflated model with this $\pi$ and the same $\mu_0$ does match.
+> In a zero-inflated model, $\pi$ is strictly between 0 and 1. Since $\pi_+ > 0$, the value in [Equation 70](#eq-prf-hurdle-as-zip) is always less than 1. It is positive [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) $\pi_+$ is less than $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}$, which is the condition in [Equation 69](#eq-hurdle-as-zip). When that condition holds, [Theorem 11](#thm-zip-as-hurdle) shows that the zero-inflated model with this $\pi$ and the same $\mu_0$ does match.
 
 > **NOTE:**
 >
@@ -2135,11 +2164,11 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > few_mean0 <- 2
 > ```
 >
-> In [Example 19](#exm-hurdle-dispersion), $\pi_+ = 0.95$ and $\mu_0 = 2$. There, $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \approx 0.865$ is smaller than $\pi_+$, so by [Theorem 12](#thm-hurdle-as-zip) no [zero-inflated Poisson regression model](#def-zip-reg) matches this hurdle model. [Equation 67](#eq-prf-hurdle-as-zip) would give the negative value $\pi\approx -0.099$, which is not a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+> In [Example 19](#exm-hurdle-dispersion), $\pi_+ = 0.95$ and $\mu_0 = 2$. There, $1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \approx 0.865$ is smaller than $\pi_+$, so by [Theorem 12](#thm-hurdle-as-zip) no [zero-inflated Poisson regression model](#def-zip-reg) matches this hurdle model. [Equation 70](#eq-prf-hurdle-as-zip) would give the negative value $\pi\approx -0.099$, which is not a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 
 > **NOTE:**
 >
-> *Remark 8* (The two regression models differ once covariates enter). With [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), a [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) are different models, even when they agree at some [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The first puts a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) on the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a [structural zero](#def-zip-reg). The second puts one on the probability $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count). When $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ follows a logistic regression model, [Equation 65](#eq-zip-as-hurdle) makes the matching $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ depend on $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$ too, so it does not usually follow one. An exception is a single binary covariate in both parts, with everyone’s exposure equal: a logistic regression model can fit any two probabilities, so the two models then describe the same counts whenever there is a match.
+> *Remark 8* (The two regression models differ once covariates enter). With [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), a [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) are different models, even when they agree at some [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The first puts a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) on the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a [structural zero](#def-zip-reg). The second puts one on the probability $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count). When $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ follows a logistic regression model, [Equation 68](#eq-zip-as-hurdle) makes the matching $\pi_+(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ depend on $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)$ too, so it does not usually follow one. An exception is a single binary covariate in both parts, with everyone’s exposure equal: a logistic regression model can fit any two probabilities, so the two models then describe the same counts whenever there is a match.
 
 Choosing between a [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson regression model](#def-hurdle-reg) depends on what a zero stands for.
 
@@ -2154,13 +2183,13 @@ The two parts of a [hurdle Poisson regression model](#def-hurdle-reg) have separ
 
 > **NOTE:**
 >
-> **Exercise 9 (Log-likelihood of a hurdle Poisson model)** Suppose that $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [counts](https://morrison-lab.github.io/sds/data.html#def-count) $y_1, \ldots, y_{n}$ follow a [hurdle Poisson regression model](#def-hurdle-reg). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ be the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the first part and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ the coefficients of the second part. For each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, let $\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive count, and let $\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ be the probability of $y_{i}$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i) = t_i{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$.
+> **Exercise 11 (Log-likelihood of a hurdle Poisson model)** Suppose that $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [counts](https://morrison-lab.github.io/sds/data.html#def-count) $y_1, \ldots, y_{n}$ follow a [hurdle Poisson regression model](#def-hurdle-reg). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ be the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the first part and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ the coefficients of the second part. For each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, let $\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive count, and let $\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ be the probability of $y_{i}$ under the [zero-truncated Poisson distribution](#def-zero-truncated-poisson) with parameter $\mu_0(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i) = t_i{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$.
 >
 > Express the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) as a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of one term that depends only on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ and one that depends only on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 
 > **NOTE:**
 >
-> *Solution 9*. By [Theorem 8](#thm-hurdle-pmf), a zero contributes $1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})$ to the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), and a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) contributes $\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}) \, \mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$. The [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the likelihood is the [product](https://morrison-lab.github.io/mds/#def-product) of these contributions:
+> *Solution 11*. By [Theorem 8](#thm-hurdle-pmf), a zero contributes $1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})$ to the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), and a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) contributes $\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}) \, \mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$. The [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the likelihood is the [product](https://morrison-lab.github.io/mds/#def-product) of these contributions:
 >
 > $$\begin{aligned}
 > {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
@@ -2170,7 +2199,7 @@ The two parts of a [hurdle Poisson regression model](#def-hurdle-reg) have separ
 > \cdot \mathopen{}\left[\prod_{i: y_{i}> 0} \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}) \, \mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right]\mathclose{}
 > \\ &\quad \text{(zeros, then positive counts)}
 > \end{aligned}
-> \tag{68}$$
+> \tag{71}$$
 >
 > Its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
 >
@@ -2189,7 +2218,7 @@ The two parts of a [hurdle Poisson regression model](#def-hurdle-reg) have separ
 > \\ &\quad + \sum_{i: y_{i}> 0} {\operatorname{log}\mathopen{}\left\{\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}
 > \\ &\quad \text{(split the sum)}
 > \end{aligned}
-> \tag{69}$$
+> \tag{72}$$
 >
 > The first two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) depend only on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$, and the third depends only on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 
@@ -2202,17 +2231,17 @@ The two parts of a [hurdle Poisson regression model](#def-hurdle-reg) have separ
 > &= \mathopen{}\left[\sum_{i: y_{i}= 0} {\operatorname{log}\mathopen{}\left\{1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}} + \sum_{i: y_{i}> 0} {\operatorname{log}\mathopen{}\left\{\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\right\}\mathclose{}}\right]\mathclose{}
 > \\ &\quad + \sum_{i: y_{i}> 0} {\operatorname{log}\mathopen{}\left\{\mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}
 > \end{aligned}
-> \tag{70}$$
+> \tag{73}$$
 
 > **NOTE:**
 >
-> *Proof*. [Solution 9](#sol-hurdle-loglik) derives this result.
+> *Proof*. [Solution 11](#sol-hurdle-loglik) derives this result.
 
 > **NOTE:**
 >
 > **Example 22 (Fitting the two parts for the needle-sharing data)**
 >
-> For the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing), the code fits a [hurdle Poisson regression model](#def-hurdle-reg) in one call, and then fits its two parts separately. In [`glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html), `ziformula` describes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero, not of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), so the signs of its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are the reverse of the signs in [Definition 9](#def-hurdle-reg).
+> For the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing), the code fits a [hurdle Poisson regression model](#def-hurdle-reg) in one call, and then fits its two parts separately. In [`glmmTMB()`](https://rdrr.io/pkg/glmmTMB/man/glmmTMB.html), `ziformula` describes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a zero, not of a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), so the signs of its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are the reverse of the signs in [Definition 10](#def-hurdle-reg).
 >
 > Show R code
 >
@@ -2250,10 +2279,10 @@ The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count)
 
 > **NOTE:**
 >
-> **Definition 10 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[3\]](#ref-wikipedia_negative_binomial_regression), [\[4\]](#ref-wiktionary_model), [\[15\]](#ref-wiktionary_hurdle), [\[16\]](#ref-wikipedia_negative_binomial_distribution). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
+> **Definition 11 (Hurdle negative binomial regression model)** A **hurdle negative binomial regression model** has the same first part as a [hurdle Poisson regression model](#def-hurdle-reg), and its second part uses a [negative binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-nb) in place of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [\[3\]](#ref-wikipedia_negative_binomial_regression), [\[4\]](#ref-wiktionary_model), [\[15\]](#ref-wiktionary_hurdle), [\[16\]](#ref-wikipedia_negative_binomial_distribution). Let $W$ follow a [negative binomial regression model](#def-nb-reg). At each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and [exposure magnitude](https://morrison-lab.github.io/pds/distributions.html#def-exposure), a positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $Y$ has the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $W$ given that $W > 0$:
 >
 > $${{\Pr\mathopen{}\left(Y= y \mid Y> 0\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(W = y \mid W > 0\right)\mathclose{}}}
-> \tag{71}$$
+> \tag{74}$$
 
 > **NOTE:**
 >

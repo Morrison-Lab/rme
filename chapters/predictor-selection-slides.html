@@ -409,11 +409,11 @@ text-align: center;
 <p>In regression modeling, we often have many potential predictors available, but including too many predictors can cause problems:</p>
 <ul>
 <li>
-<strong><a href="#/def-overfitting">Overfitting</a></strong>: the model fits noise in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set">training data</a> and predicts poorly for new data.</li>
+<strong><a href="#/def-overfitting">Overfitting</a></strong>: the model fits noise in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a> and predicts poorly for new data.</li>
 <li>
-<strong><a href="#/def-collinearity">Multicollinearity</a></strong>: highly <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlated</a> predictors make coefficients unstable and hard to interpret.</li>
+<strong><a href="#/def-collinearity">Multicollinearity</a></strong>: highly <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlated</a> predictors make coefficients unstable and hard to interpret.</li>
 <li>
-<strong>Loss of precision</strong>: including unnecessary predictors increases <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard errors</a>.</li>
+<strong>Loss of precision</strong>: including unnecessary predictors increases <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>.</li>
 </ul>
 <p>On the other hand, excluding important predictors can lead to:</p>
 <ul>
@@ -427,7 +427,7 @@ text-align: center;
 <ol type="1">
 <li><p><strong>Science-driven (purposeful) selection</strong>: Use subject-matter knowledge and a <a href="../chapters/causal-inference.html#sec-pred-sel-dag">causal diagram (DAG)</a> to identify which variables to include. Science-driven selection is the preferred approach when the goal is causal inference.</p></li>
 <li><p><strong>Testing-based selection</strong>: Use statistical tests to decide which predictors to include. Examples include forward selection, backward elimination, and stepwise selection. These methods have well-known problems and should be used with caution (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-stepwise">stepwise selection</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
-<li><p><strong>Criterion-based selection</strong>: Compare models using information criteria such as <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a> or <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic">BIC</a>. These criteria balance model fit against complexity (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-aic-bic">AIC and BIC</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
+<li><p><strong>Criterion-based selection</strong>: Compare models using information criteria such as <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> or <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>. These criteria balance model fit against complexity (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-aic-bic">AIC and BIC</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
 <li><p><strong>Penalized regression</strong>: Use regularization methods (such as the LASSO) that shrink coefficients toward zero, effectively performing selection and estimation simultaneously (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">the LASSO</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
 </ol></section><section id="sec-pred-sel-subject-matter" class="slide level2 scrollable" data-number="1.3"><h2>
 <span class="header-section-number">1.3</span> The role of subject-matter knowledge</h2>
@@ -455,7 +455,7 @@ text-align: center;
 
 </section><section id="sec-explain-predict" class="slide level2" data-number="2.1"><h2>
 <span class="header-section-number">2.1</span> Explaining, predicting, and describing</h2>
-<p>A <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> can be built to explain, to <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predict</a>, or to describe, and the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> can need a different model for each purpose <span class="citation" data-cites="shmueli2010explain"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <a href="../chapters/Intro-to-GLMs.html#sec-pred-inf-causal">An earlier chapter</a> introduces <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a>, <a href="https://morrison-lab.github.io/sds/inference.html#def-inference">statistical inference</a>, and causal inference. Here we look at what the purpose changes when we choose <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariates</a>.</p>
+<p>A <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> can be built to explain, to <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a>, or to describe, and the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can need a different model for each purpose <span class="citation" data-cites="shmueli2010explain"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <a href="../chapters/Intro-to-GLMs.html#sec-pred-inf-causal">An earlier chapter</a> introduces <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a>, <a href="https://morrison-lab.github.io/sds/inference.html#def-inference" class="cross-site-xref">statistical inference</a>, and causal inference. Here we look at what the purpose changes when we choose <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>.</p>
 </section><section class="slide level2"><div id="def-explanatory-modeling" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Explanatory modeling)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a purpose for modeling, quoted from the source -->
@@ -465,11 +465,11 @@ text-align: center;
 <p><span class="theorem-title"><strong>Example 1 (Testing whether glucose treatment prevents complications)</strong></span> Researchers in the UK Prospective Diabetes Study randomized 3,867 patients with newly diagnosed type 2 diabetes to intensive or conventional treatment of their blood glucose, and compared the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> of complications in the two groups <span class="citation" data-cites="ukpds1998intensive"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. Its analysis is <a href="#/def-explanatory-modeling">explanatory modeling</a>, because it asks about a cause: does lowering blood glucose prevent complications?</p>
 <!-- no-figure: the example classifies a published trial by its question and reports no data to plot -->
 </div>
-<p><a href="https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model">Predictive modeling</a> has a different purpose: “<a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predicting</a> new or future <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>” <span class="citation" data-cites="shmueli2010explain"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 1.2]</a></span>. A third kind of modeling does neither.</p>
+<p><a href="https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model" class="cross-site-xref">Predictive modeling</a> has a different purpose: “<a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicting</a> new or future <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>” <span class="citation" data-cites="shmueli2010explain"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 1.2]</a></span>. A third kind of modeling does neither.</p>
 </section><section class="slide level2"><div id="def-descriptive-modeling" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Descriptive modeling)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a purpose for modeling, quoted from the source -->
-<p><strong>Descriptive modeling</strong> is modeling “aimed at summarizing or representing the data structure in a compact manner” <span class="citation" data-cites="shmueli2010explain wiktionary_descriptive wiktionary_modeling"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 1.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. A <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> is descriptive when it summarizes an association, rather than supporting a causal conclusion or a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a>. <!-- check-prose-symbols: allow: prediction as an aim, not one predicted value --></p>
+<p><strong>Descriptive modeling</strong> is modeling “aimed at summarizing or representing the data structure in a compact manner” <span class="citation" data-cites="shmueli2010explain wiktionary_descriptive wiktionary_modeling"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 1.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. A <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> is descriptive when it summarizes an association, rather than supporting a causal conclusion or a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a>. <!-- check-prose-symbols: allow: prediction as an aim, not one predicted value --></p>
 </div>
 </section><section class="slide level2"><div id="exm-descriptive-modeling" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Summarizing how blood pressure varies with age)</strong></span> &nbsp;</p>
@@ -515,7 +515,7 @@ Figure&nbsp;1: Systolic blood pressure at baseline and age, for the women in the
 </div>
 </div>
 <h3 id="sec-one-coefficient-two-purposes">One coefficient, two purposes</h3>
-<p>A <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> can be helpful for <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a> and misleading as an explanation.</p>
+<p>A <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> can be helpful for <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a> and misleading as an explanation.</p>
 </section><section class="slide level2"><div id="exm-glucose-treatment" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Glucose treatment predicts higher glucose, although it lowers glucose)</strong></span> &nbsp;</p>
 <div class="cell">
@@ -549,8 +549,8 @@ Figure&nbsp;1: Systolic blood pressure at baseline and age, for the women in the
 <span id="cb5-28"><a aria-label="28"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Among the 728 women in the HERS trial who had diabetes, <a href="#/fig-glucose-treatment" class="quarto-xref">Figure&nbsp;2</a> compares the women who took insulin or diabetes pills with the women who took neither. The treated women had the higher mean fasting glucose: 163 mg/dL, compared with 139 mg/dL. In a linear model that also includes age and body mass index, the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of treatment is 23.2 mg/dL (<a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> 3.8).</p>
-<p>For <a href="https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model">predictive modeling</a>, treatment is a useful <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a>. Adding it to age and body mass index reduces the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse">root mean squared error</a> of leave-one-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predictions</a> from 48.3 to 47.2 mg/dL.</p>
+<p>Among the 728 women in the HERS trial who had diabetes, <a href="#/fig-glucose-treatment" class="quarto-xref">Figure&nbsp;2</a> compares the women who took insulin or diabetes pills with the women who took neither. The treated women had the higher mean fasting glucose: 163 mg/dL, compared with 139 mg/dL. In a linear model that also includes age and body mass index, the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of treatment is 23.2 mg/dL (<a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> 3.8).</p>
+<p>For <a href="https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model" class="cross-site-xref">predictive modeling</a>, treatment is a useful <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>. Adding it to age and body mass index reduces the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse" class="cross-site-xref">root mean squared error</a> of leave-one-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictions</a> from 48.3 to 47.2 mg/dL.</p>
 <p>For <a href="#/def-explanatory-modeling">explanatory modeling</a>, the same coefficient is misleading. It seems to say that treatment raises glucose by about 23 mg/dL, but a randomized trial found the opposite: in the UK Prospective Diabetes Study, intensive treatment with insulin or a sulfonylurea lowered hemoglobin A1c, which reflects average blood glucose, to 7.0%, compared with 7.9% under conventional treatment <span class="citation" data-cites="ukpds1998intensive"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. A likely reason for the pattern in HERS is that women with more severe diabetes were more likely to be treated. The severity of their diabetes is then a <a href="../chapters/causal-inference.html#def-confounder">confounder</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>diabetes_data <span class="sc">|&gt;</span></span>
 <span id="cb6-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
@@ -585,7 +585,7 @@ Figure&nbsp;2: Fasting glucose at baseline by treatment for diabetes, for the wo
 <p>The two kinds of model can work together: a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a> can show who needs help, and a causal effect can show which treatment would help them.</p>
 </div>
 <h3 id="sec-purpose-changes-steps">The purpose changes each modeling step</h3>
-<p><a href="#/tbl-explain-predict-steps" class="quarto-xref">Table&nbsp;1</a> compares the steps of explanatory and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model">predictive modeling</a>.</p>
+<p><a href="#/tbl-explain-predict-steps" class="quarto-xref">Table&nbsp;1</a> compares the steps of explanatory and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model" class="cross-site-xref">predictive modeling</a>.</p>
 <div id="tbl-explain-predict-steps" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-explain-predict-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: The purpose of a model changes each step of building it. Adapted from section 2 of <span class="citation" data-cites="shmueli2010explain">Shmueli <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.
@@ -594,57 +594,57 @@ Table&nbsp;1: The purpose of a model changes each step of building it. Adapted f
 <thead><tr class="header">
 <th style="text-align: left;">Step</th>
 <th style="text-align: left;"><a href="#/def-explanatory-modeling">Explanatory modeling</a></th>
-<th style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model">Predictive modeling</a></th>
+<th style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-predictive-model" class="cross-site-xref">Predictive modeling</a></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Choose <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariates</a>
+<td style="text-align: left;">Choose <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>
 </td>
 <td style="text-align: left;">By causal role: include <a href="../chapters/causal-inference.html#def-confounder">confounders</a>, and leave out <a href="../chapters/causal-inference.html#def-mediator">mediators</a> and <a href="../chapters/causal-inference.html#def-collider">colliders</a>
 </td>
-<td style="text-align: left;">By association with the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, among the covariates known when we <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predict</a>
+<td style="text-align: left;">By association with the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, among the covariates known when we <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a>
 </td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Handle <a href="#/def-collinearity">collinear</a> covariates</td>
-<td style="text-align: left;">A problem: they widen the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> of the effect</td>
-<td style="text-align: left;">A smaller problem: the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predictions</a> can still be accurate</td>
+<td style="text-align: left;">A problem: they widen the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of the effect</td>
+<td style="text-align: left;">A smaller problem: the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictions</a> can still be accurate</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Choose the error to reduce</td>
 <td style="text-align: left;">
-<a href="https://morrison-lab.github.io/sds/estimation.html#def-bias">Bias</a> in the effect</td>
+<a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">Bias</a> in the effect</td>
 <td style="text-align: left;">
-<a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">Prediction error</a>, which combines bias and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>
+<a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">Prediction error</a>, which combines bias and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>
 </td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Evaluate the model</td>
-<td style="text-align: left;">Compare it with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> and with the causal assumptions</td>
+<td style="text-align: left;">Compare it with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> and with the causal assumptions</td>
 <td style="text-align: left;">
-<a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">Estimate</a> its prediction error in data that weren’t used to fit it</td>
+<a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimate</a> its prediction error in data that weren’t used to fit it</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>For example, length of stay in the hospital may be strongly associated with readmission, but a model that <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predicts</a> readmission on the day of admission can’t use it, because nobody knows it yet.</p>
+<p>For example, length of stay in the hospital may be strongly associated with readmission, but a model that <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicts</a> readmission on the day of admission can’t use it, because nobody knows it yet.</p>
 <h3 id="sec-true-model-not-best">The true model isn’t always the best predictor</h3>
 </section><section class="slide level2"><div id="exr-omit-weak-covariate" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Leaving out a covariate that matters)</strong></span> Suppose that the mean of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> truly changes with a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a>, so the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">slope of</a> that covariate isn’t zero.</p>
-<p>When does leaving the covariate out of the model make its <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predictions</a> more accurate?</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Leaving out a covariate that matters)</strong></span> Suppose that the mean of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> truly changes with a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>, so the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">slope of</a> that covariate isn’t zero.</p>
+<p>When does leaving the covariate out of the model make its <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictions</a> more accurate?</p>
 </div>
 </section><section class="slide level2"><div id="thm-omit-weak-covariate" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Leaving out a covariate with a small slope improves prediction)</strong></span> Suppose that for <span class="math inline">\(i = 1, \ldots, n\)</span>,</p>
 <p><span id="eq-omit-model"><span class="math display">\[
 Y_i = \alpha+ \beta x_i + \varepsilon_i,
 \tag{1}\]</span></span></p>
-<p>where the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> values <span class="math inline">\(x_i\)</span> are constants that aren’t all equal, and the errors <span class="math inline">\(\varepsilon_i\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> with mean 0 and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span>. Let <span class="math inline">\(\hat{\beta}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> of <span class="math inline">\(\beta\)</span>, and define:</p>
+<p>where the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> values <span class="math inline">\(x_i\)</span> are constants that aren’t all equal, and the errors <span class="math inline">\(\varepsilon_i\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> with mean 0 and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>. Let <span class="math inline">\(\hat{\beta}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least squares</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of <span class="math inline">\(\beta\)</span>, and define:</p>
 <p><span id="eq-omit-spread"><span class="math display">\[
 S \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}
 \tag{2}\]</span></span></p>
-<p>A new person’s covariate value differs from the mean <span class="math inline">\({\bar{x}}\)</span> by a nonzero amount <span class="math inline">\(d\)</span>, and their <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y_0\)</span> follows the same model, independently of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a>. We can <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predict</a> <span class="math inline">\(Y_0\)</span> with the covariate or without it:</p>
+<p>A new person’s covariate value differs from the mean <span class="math inline">\({\bar{x}}\)</span> by a nonzero amount <span class="math inline">\(d\)</span>, and their <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y_0\)</span> follows the same model, independently of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>. We can <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> <span class="math inline">\(Y_0\)</span> with the covariate or without it:</p>
 <p><span id="eq-omit-predictions"><span class="math display">\[
 \begin{aligned}
 P_1 &amp;\stackrel{\text{def}}{=}{\bar{Y}} + \hat{\beta}d
@@ -653,15 +653,15 @@ P_1 &amp;\stackrel{\text{def}}{=}{\bar{Y}} + \hat{\beta}d
 &amp;&amp; \text{(without it)}
 \end{aligned}
 \tag{3}\]</span></span></p>
-<p>Then the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe">expected squared prediction errors</a> differ by:</p>
+<p>Then the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe" class="cross-site-xref">expected squared prediction errors</a> differ by:</p>
 <p><span id="eq-omit-difference"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_1\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_0\right)\mathclose{}}^{2}\right]\mathclose{}}
 = d^2 \mathopen{}\left(\frac{\sigma^2}{S} - \beta^2\right)\mathclose{}
 \tag{4}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a> without the covariate has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe">expected squared error</a> exactly when the squared <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope">slope</a> <span class="math inline">\(\beta^2\)</span> is less than the variance <span class="math inline">\(\sigma^2 / S\)</span> of its estimate.</p>
+<p>The <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a> without the covariate has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe" class="cross-site-xref">expected squared error</a> exactly when the squared <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\beta^2\)</span> is less than the variance <span class="math inline">\(\sigma^2 / S\)</span> of its estimate.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><strong>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope">slope</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a>.</strong> The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation">deviations</a> <span class="math inline">\(x_i - {\bar{x}}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> to 0, so:</p>
+<p><span class="proof-title"><em>Proof</em>. </span><strong>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a>.</strong> The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a> <span class="math inline">\(x_i - {\bar{x}}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> to 0, so:</p>
 <p><span id="eq-omit-slope"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}
@@ -698,7 +698,7 @@ V \stackrel{\text{def}}{=}\hat{\beta}- \beta
 <p><span id="eq-omit-u"><span class="math display">\[
 U \stackrel{\text{def}}{=}\varepsilon_0 - {\bar{\varepsilon}}
 \tag{9}\]</span></span></p>
-<p>Then <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The new error <span class="math inline">\(\varepsilon_0\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of <span class="math inline">\(V\)</span>, so:</p>
+<p>Then <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The new error <span class="math inline">\(\varepsilon_0\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of <span class="math inline">\(V\)</span>, so:</p>
 <p><span id="eq-omit-uv"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}}
@@ -712,7 +712,7 @@ U \stackrel{\text{def}}{=}\varepsilon_0 - {\bar{\varepsilon}}
 &amp;&amp; \text{(deviations sum to 0)}
 \end{aligned}
 \tag{10}\]</span></span></p>
-<p><strong>The two <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction errors</a>.</strong> Without the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a>:</p>
+<p><strong>The two <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction errors</a>.</strong> Without the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>:</p>
 <p><span id="eq-omit-error-without"><span class="math display">\[
 \begin{aligned}
 Y_0 - P_0
@@ -736,7 +736,7 @@ Y_0 - P_1
 &amp;&amp; \text{(definition of } V \text{)}
 \end{aligned}
 \tag{12}\]</span></span></p>
-<p><strong>Their <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squares</a>.</strong></p>
+<p><strong>Their <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a>.</strong></p>
 <p><span id="eq-omit-mse-without"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_0\right)\mathclose{}}^{2}\right]\mathclose{}}
@@ -767,9 +767,9 @@ Y_0 - P_1
 &amp;&amp; \text{(factor)}
 \end{aligned}
 \tag{15}\]</span></span></p>
-<p>The right side is positive exactly when the squared slope is less than <span class="math inline">\(\sigma^2 / S\)</span>, which is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(\hat{\beta}\)</span> by <a href="#/eq-omit-slope-variance" class="quarto-xref">Equation&nbsp;7</a>.</p>
+<p>The right side is positive exactly when the squared slope is less than <span class="math inline">\(\sigma^2 / S\)</span>, which is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of <span class="math inline">\(\hat{\beta}\)</span> by <a href="#/eq-omit-slope-variance" class="quarto-xref">Equation&nbsp;7</a>.</p>
 </div>
-<aside class="notes"><p><span class="citation" data-cites="shmueli2010explain">Shmueli <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, Appendix</span> compares models with and without a second <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a> in the same way, and cites a version for several omitted covariates.</p>
+<aside class="notes"><p><span class="citation" data-cites="shmueli2010explain">Shmueli <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, Appendix</span> compares models with and without a second <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> in the same way, and cites a version for several omitted covariates.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -803,9 +803,9 @@ Y_0 - P_1
 <span id="cb7-18"><a aria-label="18"></a>at_100 <span class="ot">&lt;-</span> <span class="fu">squared_errors</span>(<span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In <a href="#/exm-descriptive-modeling" class="quarto-xref">Example&nbsp;2</a>, the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">slope of</a> systolic blood pressure on age is 0.47 mmHg per year, the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> is 18.8 mmHg, and the standard deviation of age is 6.7 years. Suppose that these values are the true ones. We fit the model to a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> of <span class="math inline">\(n\)</span> women with the same spread of ages, and we <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predict</a> the blood pressure of a new woman who is 10 years older than their mean age.</p>
-<p><a href="#/fig-omit-weak-covariate" class="quarto-xref">Figure&nbsp;3</a> shows the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe">expected squared prediction errors</a> from <a href="#/thm-omit-weak-covariate" class="quarto-xref">Theorem&nbsp;1</a>. With 15 women, the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a> without age is better: its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe">expected squared error</a> is 398 mmHg², compared with 433 mmHg² for the prediction with age. With 100 women, the order is reversed: the two values are 378 and 364 mmHg². Leaving out age is better in samples of up to 36 women.</p>
-<p>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope">slope</a> isn’t zero at any sample size. A small sample <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimates</a> it so imprecisely that using the estimate adds more error than ignoring age does. A model for explaining how age affects blood pressure needs age at every sample size.</p>
+<p>In <a href="#/exm-descriptive-modeling" class="quarto-xref">Example&nbsp;2</a>, the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">slope of</a> systolic blood pressure on age is 0.47 mmHg per year, the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> is 18.8 mmHg, and the standard deviation of age is 6.7 years. Suppose that these values are the true ones. We fit the model to a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> of <span class="math inline">\(n\)</span> women with the same spread of ages, and we <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> the blood pressure of a new woman who is 10 years older than their mean age.</p>
+<p><a href="#/fig-omit-weak-covariate" class="quarto-xref">Figure&nbsp;3</a> shows the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe" class="cross-site-xref">expected squared prediction errors</a> from <a href="#/thm-omit-weak-covariate" class="quarto-xref">Theorem&nbsp;1</a>. With 15 women, the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a> without age is better: its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe" class="cross-site-xref">expected squared error</a> is 398 mmHg², compared with 433 mmHg² for the prediction with age. With 100 women, the order is reversed: the two values are 378 and 364 mmHg². Leaving out age is better in samples of up to 36 women.</p>
+<p>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> isn’t zero at any sample size. A small sample <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> it so imprecisely that using the estimate adds more error than ignoring age does. A model for explaining how age affects blood pressure needs age at every sample size.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">squared_errors</span>(<span class="dv">10</span><span class="sc">:</span><span class="dv">100</span>) <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
 <span id="cb8-3"><a aria-label="3"></a>    <span class="at">cols =</span> <span class="fu">c</span>(with_age, without_age),</span>
@@ -833,7 +833,7 @@ Y_0 - P_1
 <span id="cb8-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-omit-weak-covariate" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-omit-weak-covariate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe">Expected squared error</a> for the blood pressure of a new woman 10 years older than the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a>’s mean age, for the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predictions</a> with and without age.
+Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe" class="cross-site-xref">Expected squared error</a> for the blood pressure of a new woman 10 years older than the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>’s mean age, for the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictions</a> with and without age.
 </figcaption><div aria-describedby="fig-omit-weak-covariate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -851,7 +851,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 <span class="header-section-number">2.2</span> Three inferential goals</h2>
 <p>The appropriate strategy for predictor selection depends on the inferential goal of the analysis. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 10]</a></span> distinguishes three distinct goals:</p>
 <h3 id="sec-pred-sel-goal-pred">Goal 1: Prediction</h3>
-<p>The primary aim is to minimize <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a> for new observations. The predictors’ individual causal interpretations are secondary.</p>
+<p>The primary aim is to minimize <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> for new observations. The predictors’ individual causal interpretations are secondary.</p>
 </section><section class="slide level2"><div id="exm-pred-sel-goal-pred" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5</strong></span> <em>Example</em>: <span class="citation" data-cites="Walter2001">Walter et al. <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> developed a model to identify older adults at high risk of death following hospitalization, using backward selection on a development set and validating predictions in an independent hospital.</p>
 </div>
@@ -898,19 +898,19 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 <p><strong>Video lecture</strong></p>
 </div>
 <div class="callout-content">
-<p>David Rocke’s Epi 204 lecture <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4"><em>Prediction and Classification</em></a> (<a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-6%20Measures%20of%20Classification%20Success.pdf">slides</a>) covers sensitivity, <a href="https://morrison-lab.github.io/sds/classification.html#def-specificity">specificity</a>, predictive values, and ROC curves for classifying outcomes with a fitted <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+<p>David Rocke’s Epi 204 lecture <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-20.mp4"><em>Prediction and Classification</em></a> (<a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-6%20Measures%20of%20Classification%20Success.pdf">slides</a>) covers sensitivity, <a href="https://morrison-lab.github.io/sds/classification.html#def-specificity" class="cross-site-xref">specificity</a>, predictive values, and ROC curves for classifying outcomes with a fitted <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
 </div>
 </div>
 </div>
 </section><section id="sec-pred-sel-bias-var" class="slide level2" data-number="3.1"><h2>
 <span class="header-section-number">3.1</span> Bias–variance trade-off and overfitting</h2>
-<p>When building a prediction model, adding more predictors generally <strong>reduces <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias">bias</a></strong>: the model better captures the true relationships in the population. But it also <strong>increases <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a></strong>: more parameters to estimate means more sampling variability, and the model can start to fit noise in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set">training data</a>.</p>
+<p>When building a prediction model, adding more predictors generally <strong>reduces <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">bias</a></strong>: the model better captures the true relationships in the population. But it also <strong>increases <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a></strong>: more parameters to estimate means more sampling variability, and the model can start to fit noise in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a>.</p>
 <!-- The anchor keeps links to #def-overfitting working; the definition is in sds (rme#1523). -->
-<p><span id="def-overfitting"></span> Including too many predictors relative to the effective <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size causes <a href="https://morrison-lab.github.io/sds/model-validation.html#def-overfitting">overfitting</a>.</p>
-<p>A good prediction model minimizes the sum of bias and variance — the <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff">bias–variance trade-off</a></strong>. Adding a predictor helps only if the reduction in bias outweighs the increase in variance.</p>
+<p><span id="def-overfitting"></span> Including too many predictors relative to the effective <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> size causes <a href="https://morrison-lab.github.io/sds/model-validation.html#def-overfitting" class="cross-site-xref">overfitting</a>.</p>
+<p>A good prediction model minimizes the sum of bias and variance — the <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff" class="cross-site-xref">bias–variance trade-off</a></strong>. Adding a predictor helps only if the reduction in bias outweighs the increase in variance.</p>
 </section><section id="sec-pred-sel-overfit-example" class="slide level2" data-number="3.2"><h2>
 <span class="header-section-number">3.2</span> Numerical example of overfitting</h2>
-<p><a href="#/tbl-overfit-example" class="quarto-xref">Table&nbsp;2</a> gives a simple numerical example. A parsimonious model and an intentionally overfit model are both trained on the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set">development set</a>. The overfit model adds many noise predictors that have no true relationship with LDL.</p>
+<p><a href="#/tbl-overfit-example" class="quarto-xref">Table&nbsp;2</a> gives a simple numerical example. A parsimonious model and an intentionally overfit model are both trained on the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">development set</a>. The overfit model adds many noise predictors that have no true relationship with LDL.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">204</span>)</span>
 <span id="cb9-2"><a aria-label="2"></a>n_noise_predictors <span class="ot">&lt;-</span> <span class="dv">20</span></span>
 <span id="cb9-3"><a aria-label="3"></a></span>
@@ -982,17 +982,17 @@ Table&nbsp;2: Numerical example showing overfitting: lower training error but wo
 </div>
 </figure>
 </div>
-<p>In this example, the overfit model usually has lower training <a href="https://morrison-lab.github.io/sds/estimation.html#def-rmse">sample root mean squared error (sRMSE)</a> but higher validation sRMSE, which is the defining pattern of <a href="#/def-overfitting">overfitting</a>.</p>
+<p>In this example, the overfit model usually has lower training <a href="https://morrison-lab.github.io/sds/estimation.html#def-rmse" class="cross-site-xref">sample root mean squared error (sRMSE)</a> but higher validation sRMSE, which is the defining pattern of <a href="#/def-overfitting">overfitting</a>.</p>
 </section><section id="sec-pred-sel-pe" class="slide level2" data-number="3.3"><h2>
 <span class="header-section-number">3.3</span> Measures of prediction error</h2>
-<p>To select a model that minimizes <a href="https://morrison-lab.github.io/sds/prediction.html#def-prediction-error">prediction error</a>, we need a measure of PE that does not simply increase with the number of predictors.</p>
-<p>For <strong><a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var">continuous outcomes</a></strong>:</p>
+<p>To select a model that minimizes <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a>, we need a measure of PE that does not simply increase with the number of predictors.</p>
+<p>For <strong><a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var" class="cross-site-xref">continuous outcomes</a></strong>:</p>
 <ul>
 <li><p><strong>Adjusted <span class="math inline">\(R^2\)</span></strong> penalizes the number of predictors: <span id="eqn-cce2908e" class="equation-anchor-auto"><span class="math display">\[\bar R^2 = 1 - \frac{n-1}{n-p-1}(1 - R^2)\]</span></span> Adding a variable increases <span class="math inline">\(\bar R^2\)</span> only if it reduces the residual variance more than the penalty.</p></li>
-<li><p><strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a></strong> and <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic">BIC</a></strong> impose steeper penalties: <span id="eqn-85befd62" class="equation-anchor-auto"><span class="math display">\[\text{AIC} = -2\hat{\ell} + 2p, \quad
+<li><p><strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a></strong> and <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a></strong> impose steeper penalties: <span id="eqn-85befd62" class="equation-anchor-auto"><span class="math display">\[\text{AIC} = -2\hat{\ell} + 2p, \quad
 \text{BIC} = -2\hat{\ell} + p\log n\]</span></span> (see <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-aic-bic">AIC and BIC</a>). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --></p></li>
 </ul>
-<p>For <strong><a href="https://morrison-lab.github.io/sds/data.html#def-binary">binary outcomes</a></strong>, common measures include <strong>balanced accuracy</strong> and the <strong>C-statistic</strong>.</p>
+<p>For <strong><a href="https://morrison-lab.github.io/sds/data.html#def-binary" class="cross-site-xref">binary outcomes</a></strong>, common measures include <strong>balanced accuracy</strong> and the <strong>C-statistic</strong>.</p>
 <p><strong>Balanced accuracy</strong>: <span id="eqn-4b2e5596" class="equation-anchor-auto"><span class="math display">\[\text{BA} = \frac{\text{Sensitivity} + \text{Specificity}}{2}\]</span></span> where <span id="eqn-5b83368d" class="equation-anchor-auto"><span class="math display">\[\text{Sensitivity} = \Pr(\hat Y = 1 \mid Y = 1), \quad
 \text{Specificity} = \Pr(\hat Y = 0 \mid Y = 0).\]</span></span> If <span class="math inline">\(J\)</span> is <strong>Youden’s <span class="math inline">\(J\)</span> statistic</strong>, <span id="eqn-ea4b1afc" class="equation-anchor-auto"><span class="math display">\[J = \text{Sensitivity} + \text{Specificity} - 1,\]</span></span> then <span id="eqn-030a5927" class="equation-anchor-auto"><span class="math display">\[\text{BA} = \frac{J + 1}{2}.\]</span></span> So BA is a linear transformation of <span class="math inline">\(J\)</span>, and BA and <span class="math inline">\(J\)</span> are equivalent for comparing models.</p>
 <p><strong>C-statistic</strong> (area under the ROC curve, AUC): <span id="eqn-1a50f34c" class="equation-anchor-auto"><span class="math display">\[
@@ -1014,21 +1014,21 @@ I(\hat{\pi}_i &gt; \hat{\pi}_j)
 \hat C_{\text{index}}
 = \frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
 {N_{\text{comparable}}},
-\]</span></span> where pairs are comparable when one subject is observed to fail before the other is known to fail or be <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>, and concordance means the subject with earlier failure has the higher predicted <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a>.</p>
+\]</span></span> where pairs are comparable when one subject is observed to fail before the other is known to fail or be <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>, <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --> and concordance means the subject with earlier failure has the higher predicted <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a>. <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines --></p>
 </section><section id="sec-pred-sel-cv" class="slide level2" data-number="3.4"><h2>
 <span class="header-section-number">3.4</span> Optimism and cross-validation</h2>
-<p>Naive estimates of PE evaluated on the same data used to fit the model are <strong>optimistic</strong>: they overstate the model’s ability to predict new data. For example, <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared"><span class="math inline">\(R^2\)</span></a> always increases when a predictor is added, even if the predictor is pure noise.</p>
+<p>Naive estimates of PE evaluated on the same data used to fit the model are <strong>optimistic</strong>: they overstate the model’s ability to predict new data. For example, <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared" class="cross-site-xref"><span class="math inline">\(R^2\)</span></a> always increases when a predictor is added, even if the predictor is pure noise.</p>
 <p><strong>Cross-validation</strong> provides a less optimistic estimate of PE by evaluating predictions on observations not used to estimate the model.</p>
 <!-- The anchor keeps links to #def-kfold working; the definition is in sds (rme#1523). -->
-<p><span id="def-kfold"></span> Here, cross-validation means <!-- check-term-links: allow: "means" is the verb here, not the statistical mean --> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold"><span class="math inline">\(k\)</span>-fold cross-validation</a>, with the summary PE measure computed across all <a href="https://morrison-lab.github.io/sds/model-validation.html#def-folds">folds</a>. <!-- check-term-links: allow: "measure" is an ordinary noun here, not the measure-theory term --></p>
+<p><span id="def-kfold"></span> Here, cross-validation means <!-- check-term-links: allow: "means" is the verb here, not the statistical mean --> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref"><span class="math inline">\(k\)</span>-fold cross-validation</a>, with the summary PE measure computed across all <a href="https://morrison-lab.github.io/sds/model-validation.html#def-folds" class="cross-site-xref">folds</a>. <!-- check-term-links: allow: "measure" is an ordinary noun here, not the measure-theory term --></p>
 </section><section class="slide level2"><div id="rem-kfold-choice-of-k" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Typical values of <span class="math inline">\(k\)</span>). </span>Values of <span class="math inline">\(k = 5\)</span> or <span class="math inline">\(k = 10\)</span> are typical.</p>
 </div>
-<p>Using cross-validation to select predictors avoids overfitting because the predictive performance is evaluated on <a href="https://morrison-lab.github.io/sds/model-validation.html#def-held-out-set">held-out data</a> that did not influence the model fit.</p>
+<p>Using cross-validation to select predictors avoids overfitting because the predictive performance is evaluated on <a href="https://morrison-lab.github.io/sds/model-validation.html#def-held-out-set" class="cross-site-xref">held-out data</a> that did not influence the model fit.</p>
 </section><section id="sec-pred-sel-cv-hers" class="slide level2" data-number="3.5"><h2>
 <span class="header-section-number">3.5</span> Cross-validation for LASSO in the HERS data</h2>
 <!-- removed-content-ok: the LASSO section is on its own page now, so the sentence links to it -->
-<p><a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">The LASSO</a> uses <a href="#/def-kfold">cross-validation</a> <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> to select the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter">penalty parameter</a> <span class="math inline">\(\lambda\)</span> that minimizes prediction error. The <code>cv.glmnet</code> function implements 10-fold cross-validation, fitting the LASSO for a grid of <span class="math inline">\(\lambda\)</span> values and evaluating <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse">mean squared error</a> on held-out folds. The fitted object provides two key <span class="math inline">\(\lambda\)</span> values: <code>lambda.min</code> (minimizes CV mean squared error) and <code>lambda.1se</code> (largest <span class="math inline">\(\lambda\)</span> within <a href="https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule">one standard error</a> of the minimum). See <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">the LASSO section</a> for the HERS example <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> with coefficient paths and CV results.</p>
+<p><a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">The LASSO</a> uses <a href="#/def-kfold">cross-validation</a> <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> to select the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">penalty parameter</a> <span class="math inline">\(\lambda\)</span> that minimizes prediction error. The <code>cv.glmnet</code> function implements 10-fold cross-validation, fitting the LASSO for a grid of <span class="math inline">\(\lambda\)</span> values and evaluating <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse" class="cross-site-xref">mean squared error</a> on held-out folds. The fitted object provides two key <span class="math inline">\(\lambda\)</span> values: <code>lambda.min</code> (minimizes CV mean squared error) and <code>lambda.1se</code> (largest <span class="math inline">\(\lambda\)</span> within <a href="https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule" class="cross-site-xref">one standard error</a> of the minimum). See <a href="../chapters/automated-predictor-selection.html#sec-pred-sel-lasso">the LASSO section</a> for the HERS example <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection --> with coefficient paths and CV results.</p>
 <aside class="notes"><p>The two recommended values of <span class="math inline">\(\lambda\)</span> represent different points on the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff">bias–variance trade-off</a>:</p>
 <ul>
 <li>
@@ -1047,7 +1047,7 @@ I(\hat{\pi}_i &gt; \hat{\pi}_j)
           display:block!important;
       }</style></aside></section><section id="sec-pred-sel-split" class="slide level2" data-number="3.6"><h2>
 <span class="header-section-number">3.6</span> Development and validation sets</h2>
-<p>The most transparent approach to measuring prediction error is to split the data into a <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set">development set</a></strong> (used to fit the model) and a <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-validation-set">validation set</a></strong> (used only to evaluate predictions).</p>
+<p>The most transparent approach to measuring prediction error is to split the data into a <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">development set</a></strong> (used to fit the model) and a <strong><a href="https://morrison-lab.github.io/sds/model-validation.html#def-validation-set" class="cross-site-xref">validation set</a></strong> (used only to evaluate predictions).</p>
 <aside class="notes"><p>When a single data set must be split, a common allocation is two-thirds to development and one-third to validation. External validation using a completely independent sample (from a different time period or study site) provides the most rigorous assessment of generalizability.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1747,13 +1747,13 @@ Figure&nbsp;4: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 <div id="def-collinearity" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Collinearity)</strong></span> <strong>Collinearity</strong> refers to high <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> between predictors, sufficient to substantially degrade the precision of one or more regression coefficient estimates.</p>
 </div>
-<p>When two predictors are highly correlated, each appears unimportant in the model adjusting for the other, even if both are <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">statistically significant</a> in simpler models. The joint <a href="../chapters/linear-models-fit-and-selection.html#sec-partial-F-test">F-test</a> for both predictors may be highly significant, while the individual t-tests are not.</p>
+<p>When two predictors are highly correlated, each appears unimportant in the model adjusting for the other, even if both are <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> in simpler models. The joint <a href="../chapters/linear-models-fit-and-selection.html#sec-partial-F-test">F-test</a> for both predictors may be highly significant, while the individual t-tests are not.</p>
 <p>How we handle collinearity depends on the inferential goal:</p>
 <ul>
 <li>
 <strong>Prediction</strong>: If including both collinear predictors reduces PE, include both. <a href="#/def-kfold">Cross-validation</a> determines whether each contributes.</li>
 <li>
-<strong>Evaluating a primary predictor</strong>: If the primary predictor remains statistically significant after adjusting for a collinear <a href="../chapters/causal-inference.html#def-confounder">confounder</a>, the evidence for an independent effect is convincing. If collinearity with a <em>required</em> confounder inflates the primary predictor’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a>, we may need to accept reduced precision or present sensitivity analyses.</li>
+<strong>Evaluating a primary predictor</strong>: If the primary predictor remains statistically significant after adjusting for a collinear <a href="../chapters/causal-inference.html#def-confounder">confounder</a>, the evidence for an independent effect is convincing. If collinearity with a <em>required</em> confounder inflates the primary predictor’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a>, we may need to accept reduced precision or present sensitivity analyses.</li>
 <li>
 <strong>Collinearity among confounders</strong>: Does not affect the precision of the primary predictor’s estimate. Both variables can be retained if needed for confounding control.</li>
 <li>
@@ -1765,13 +1765,13 @@ Figure&nbsp;4: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 <p><span class="theorem-title"><strong>Definition 6 (Variance inflation factor, VIF)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: wrong-sense: VIF -->
 <!-- wiktionary-link: no-entry: VIF -->
-<p>Let <span class="math inline">\(R_j^2\)</span> be the <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared"><span class="math inline">\(R^2\)</span></a> from a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> of <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> on all of the other predictors, with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept">intercept term</a>. The <strong>variance inflation factor</strong> (<strong>VIF</strong>) of predictor <span class="math inline">\(j\)</span> is <span class="citation" data-cites="wikipedia_variance_inflation_factor"><a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>:</p>
+<p>Let <span class="math inline">\(R_j^2\)</span> be the <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared" class="cross-site-xref"><span class="math inline">\(R^2\)</span></a> from a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> of <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> on all of the other predictors, with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>. The <strong>variance inflation factor</strong> (<strong>VIF</strong>) of predictor <span class="math inline">\(j\)</span> is <span class="citation" data-cites="wikipedia_variance_inflation_factor"><a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>:</p>
 <p><span id="eq-vif"><span class="math display">\[
 \text{VIF}_j \stackrel{\text{def}}{=}\frac{1}{1 - R_j^2}
 \tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-vif-hers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Body mass index and waist circumference)</strong></span> Suppose we model LDL cholesterol in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> using body mass index (BMI), waist circumference, and age. In <a href="#/fig-vif-hers" class="quarto-xref">Figure&nbsp;5</a>, women with a larger waist circumference tend to have a higher BMI.</p>
+<p><span class="theorem-title"><strong>Example 10 (Body mass index and waist circumference)</strong></span> Suppose we model LDL cholesterol in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> using body mass index (BMI), waist circumference, and age. In <a href="#/fig-vif-hers" class="quarto-xref">Figure&nbsp;5</a>, women with a larger waist circumference tend to have a higher BMI.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>hers_waist <span class="ot">&lt;-</span> hers_ldl <span class="sc">|&gt;</span></span>
 <span id="cb18-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(BMI), <span class="sc">!</span><span class="fu">is.na</span>(waist))</span>
@@ -1794,7 +1794,7 @@ Figure&nbsp;4: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 <span id="cb19-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-vif-hers" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-vif-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Body mass index increases with waist circumference in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>.
+Figure&nbsp;5: Body mass index increases with waist circumference in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
 </figcaption><div aria-describedby="fig-vif-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1891,14 +1891,14 @@ Table&nbsp;6: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-vif-variance" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor)</strong></span> Fit a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept">intercept term</a> by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>. Suppose its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank">full column rank</a>. Let <span class="math inline">\(S_j \stackrel{\text{def}}{=}\sum_{i=1}^n(x_{ij} - {{\bar{x}}_{j}})^2\)</span>. Then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> is the variance that it would have if <span class="math inline">\(R_j^2\)</span> were 0, multiplied by the <a href="#/def-vif">variance inflation factor</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 2 (Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor)</strong></span> Fit a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood</a>. Suppose its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. Let <span class="math inline">\(S_j \stackrel{\text{def}}{=}\sum_{i=1}^n(x_{ij} - {{\bar{x}}_{j}})^2\)</span>. Then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> is the variance that it would have if <span class="math inline">\(R_j^2\)</span> were 0, multiplied by the <a href="#/def-vif">variance inflation factor</a>:</p>
 <p><span id="eq-vif-variance"><span class="math display">\[
 {{\operatorname{Var}\mathopen{}\left(\hat{\beta}_j \mid\mathbf{X}\right)\mathclose{}}} = \frac{\sigma^2}{S_j} \cdot \text{VIF}_j
 \tag{18}\]</span></span></p>
 <p><span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 4.2.2]</a>, p.&nbsp;74</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Regress <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> on the other predictors, with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept">intercept term</a>. Let <span class="math inline">\(\hat{x}_{ij}\)</span> be the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a>, and let <span class="math inline">\(u_{ij} \stackrel{\text{def}}{=}x_{ij} - \hat{x}_{ij}\)</span> be the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a>. Residuals are <a href="../chapters/linear-model-diagnostics.html#thm-ols-resid-orthogonal">orthogonal to the covariates in their model</a>. So for every other predictor <span class="math inline">\(k\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Regress <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> on the other predictors, with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>. Let <span class="math inline">\(\hat{x}_{ij}\)</span> be the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a>, and let <span class="math inline">\(u_{ij} \stackrel{\text{def}}{=}x_{ij} - \hat{x}_{ij}\)</span> be the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a>. Residuals are <a href="../chapters/linear-model-diagnostics.html#thm-ols-resid-orthogonal">orthogonal to the covariates in their model</a>. So for every other predictor <span class="math inline">\(k\)</span>:</p>
 <p><span id="eq-vif-orthogonal"><span class="math display">\[
 \sum_{i=1}^nu_{ij} = 0,
 \qquad
@@ -1906,7 +1906,7 @@ Table&nbsp;6: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \qquad
 \sum_{i=1}^nu_{ij} \hat{x}_{ij} = 0
 \tag{19}\]</span></span></p>
-<p>We use the third equation to simplify the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of products with predictor <span class="math inline">\(j\)</span> itself:</p>
+<p>We use the third equation to simplify the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of products with predictor <span class="math inline">\(j\)</span> itself:</p>
 <p><span id="eq-vif-own-product"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^nu_{ij} x_{ij}
@@ -1917,7 +1917,7 @@ Table&nbsp;6: All seven <a href="#/def-vif">variance inflation factors</a> are c
 &amp;= \sum_{i=1}^nu_{ij}^2 &amp;&amp; \text{(third equation)}
 \end{aligned}
 \tag{20}\]</span></span></p>
-<p>Now let <span class="math inline">\(\hat{\varepsilon}_i \stackrel{\text{def}}{=}y_i - \hat{y}_i\)</span> be the residuals of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> model. They are orthogonal to all of the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">columns</a> in <span class="math inline">\(\mathbf{X}\)</span>. The <span class="math inline">\(u_{ij}\)</span> are a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination">linear combination</a> of those columns, so:</p>
+<p>Now let <span class="math inline">\(\hat{\varepsilon}_i \stackrel{\text{def}}{=}y_i - \hat{y}_i\)</span> be the residuals of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> model. They are orthogonal to all of the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a> in <span class="math inline">\(\mathbf{X}\)</span>. The <span class="math inline">\(u_{ij}\)</span> are a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of those columns, so:</p>
 <p><span id="eq-vif-orthogonal-outcome"><span class="math display">\[
 \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i = 0
 \tag{21}\]</span></span></p>
@@ -1934,7 +1934,7 @@ Table&nbsp;6: All seven <a href="#/def-vif">variance inflation factors</a> are c
 &amp;= \hat{\beta}_j \sum_{i=1}^nu_{ij}^2 &amp;&amp; \text{(first result)}
 \end{aligned}
 \tag{22}\]</span></span></p>
-<p>Divide both sides by <span class="math inline">\(\sum_{i=1}^nu_{ij}^2\)</span> to solve for <span class="math inline">\(\hat{\beta}_j\)</span>. The <span class="math inline">\(u_{ij}\)</span> depend only on <span class="math inline">\(\mathbf{X}\)</span>, and the outcomes are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span>, so:</p>
+<p>Divide both sides by <span class="math inline">\(\sum_{i=1}^nu_{ij}^2\)</span> to solve for <span class="math inline">\(\hat{\beta}_j\)</span>. The <span class="math inline">\(u_{ij}\)</span> depend only on <span class="math inline">\(\mathbf{X}\)</span>, and the outcomes are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>, so:</p>
 <p><span id="eq-vif-variance-proof"><span class="math display">\[
 \begin{aligned}
 {{\operatorname{Var}\mathopen{}\left(\hat{\beta}_j \mid\mathbf{X}\right)\mathclose{}}}
@@ -1953,7 +1953,7 @@ Table&nbsp;6: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \tag{23}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-vif-toy" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Variance inflation and standard error inflation)</strong></span> Suppose a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> has two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, with <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r">sample correlation</a> <span class="math inline">\(r = 0.95\)</span>. Regressing <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span> gives <span class="math inline">\(R_1^2 = r^2 = 0.95^2 = 0.9025\)</span>. The <a href="#/def-vif">variance inflation factor</a> of <span class="math inline">\(x_1\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 12 (Variance inflation and standard error inflation)</strong></span> Suppose a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> has two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, with <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r" class="cross-site-xref">sample correlation</a> <span class="math inline">\(r = 0.95\)</span>. Regressing <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span> gives <span class="math inline">\(R_1^2 = r^2 = 0.95^2 = 0.9025\)</span>. The <a href="#/def-vif">variance inflation factor</a> of <span class="math inline">\(x_1\)</span> is:</p>
 <p><span id="eq-vif-toy"><span class="math display">\[
 \begin{aligned}
 \text{VIF}_1
@@ -1963,7 +1963,7 @@ Table&nbsp;6: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \\ &amp;\approx 10.26 &amp;&amp; \text{(divide)}
 \end{aligned}
 \tag{24}\]</span></span></p>
-<p>By <a href="#/thm-vif-variance" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_1\)</span> is 10.26 times what it would be if the two predictors were <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a>, so that <span class="math inline">\(R_1^2 = 0\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> of <span class="math inline">\(\hat{\beta}_1\)</span> is <span class="math inline">\(\sqrt{10.26} \approx 3.20\)</span> times as large. <a href="#/fig-vif-curve" class="quarto-xref">Figure&nbsp;6</a> shows that the standard error increases slowly at first, and steeply when the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> is near 1.</p>
+<p>By <a href="#/thm-vif-variance" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_1\)</span> is 10.26 times what it would be if the two predictors were <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a>, so that <span class="math inline">\(R_1^2 = 0\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of <span class="math inline">\(\hat{\beta}_1\)</span> is <span class="math inline">\(\sqrt{10.26} \approx 3.20\)</span> times as large. <a href="#/fig-vif-curve" class="quarto-xref">Figure&nbsp;6</a> shows that the standard error increases slowly at first, and steeply when the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> is near 1.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>se_multiplier <span class="ot">&lt;-</span> <span class="cf">function</span>(r) <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> r<span class="sc">^</span><span class="dv">2</span>))</span>
 <span id="cb21-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb21-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> se_multiplier, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.97</span>)) <span class="sc">+</span></span>
@@ -1980,7 +1980,7 @@ Table&nbsp;6: All seven <a href="#/def-vif">variance inflation factors</a> are c
 <span id="cb21-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-vif-curve" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-vif-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> grows with the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> between two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>. The dot marks a correlation of 0.95.
+Figure&nbsp;6: The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> grows with the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> between two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>. The dot marks a correlation of 0.95.
 </figcaption><div aria-describedby="fig-vif-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1995,7 +1995,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/sds/estimation.html#d
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-vif-se-hers" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Standard error of the BMI coefficient, with and without waist circumference)</strong></span> We continue <a href="#/exm-vif-hers" class="quarto-xref">Example&nbsp;10</a>. We fit the model for LDL cholesterol again, without waist circumference. Then we compute the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> of the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> in each model from <a href="#/thm-vif-variance" class="quarto-xref">Theorem&nbsp;2</a>.</p>
+<p><span class="theorem-title"><strong>Example 13 (Standard error of the BMI coefficient, with and without waist circumference)</strong></span> We continue <a href="#/exm-vif-hers" class="quarto-xref">Example&nbsp;10</a>. We fit the model for LDL cholesterol again, without waist circumference. Then we compute the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> in each model from <a href="#/thm-vif-variance" class="quarto-xref">Theorem&nbsp;2</a>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>ldl_no_waist <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> BMI <span class="sc">+</span> age, <span class="at">data =</span> hers_waist)</span>
 <span id="cb22-2"><a aria-label="2"></a>bmi_ss <span class="ot">&lt;-</span> <span class="fu">sum</span>((hers_waist<span class="sc">$</span>BMI <span class="sc">-</span> <span class="fu">mean</span>(hers_waist<span class="sc">$</span>BMI))<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -2010,7 +2010,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/sds/estimation.html#d
 <span id="cb22-11"><a aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Both standard errors match those from <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>. Without waist circumference, the standard error is 0.132. With it, the standard error is 0.241, which is 1.82 times as large. <a href="#/fig-vif-se-hers" class="quarto-xref">Figure&nbsp;7</a> shows the wider <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a>.</p>
+<p>Both standard errors match those from <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>. Without waist circumference, the standard error is 0.132. With it, the standard error is 0.241, which is 1.82 times as large. <a href="#/fig-vif-se-hers" class="quarto-xref">Figure&nbsp;7</a> shows the wider <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>bmi_intervals <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
 <span id="cb23-2"><a aria-label="2"></a>  <span class="st">"BMI and age"</span> <span class="ot">=</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ldl_no_waist, <span class="at">conf.int =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb23-3"><a aria-label="3"></a>  <span class="st">"BMI, age, and waist"</span> <span class="ot">=</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ldl_waist, <span class="at">conf.int =</span> <span class="cn">TRUE</span>),</span>
@@ -2030,7 +2030,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/sds/estimation.html#d
 <span id="cb23-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-vif-se-hers" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-vif-se-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a> for the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is wider when waist circumference is in the model.
+Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the BMI <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is wider when waist circumference is in the model.
 </figcaption><div aria-describedby="fig-vif-se-hers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2067,12 +2067,12 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/inference.html#de
 </div>
 </div>
 </div>
-<p>The rule is best used as a <strong>warning flag</strong>: if the EPV falls below 10, check whether the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard errors</a> are unusually large, and whether <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald</a> and <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio test</a> <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-values</a> give consistent results. If problems are detected, tighten the backward selection criterion (e.g., to <span class="math inline">\(p &lt; 0.15\)</span> or <span class="math inline">\(p &lt; 0.10\)</span>) and verify that a more parsimonious model gives consistent results.</p>
+<p>The rule is best used as a <strong>warning flag</strong>: if the EPV falls below 10, check whether the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> are unusually large, and whether <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald</a> and <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio test</a> <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> give consistent results. If problems are detected, tighten the backward selection criterion (e.g., to <span class="math inline">\(p &lt; 0.15\)</span> or <span class="math inline">\(p &lt; 0.10\)</span>) and verify that a more parsimonious model gives consistent results.</p>
 </section><section id="sec-pred-sel-alts" class="slide level2" data-number="6.4"><h2>
 <span class="header-section-number">6.4</span> Alternatives to backward selection</h2>
 <p>The main alternatives to backward selection are:</p>
 <ul>
-<li><p><strong>Best subsets</strong>: screens all possible subsets of candidate predictors and selects the model minimizing a summary measure (adjusted <span class="math inline">\(R^2\)</span>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a>, or a cross-validated PE measure). Computationally intensive for large sets of predictors.</p></li>
+<li><p><strong>Best subsets</strong>: screens all possible subsets of candidate predictors and selects the model minimizing a summary measure (adjusted <span class="math inline">\(R^2\)</span>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>, or a cross-validated PE measure). Computationally intensive for large sets of predictors.</p></li>
 <li><p><strong>Forward selection</strong>: starts with an empty model and adds the predictor providing the greatest improvement at each step. More prone to missing <em>negatively confounded</em> sets of variables (sets where no member appears important unless all are included).</p></li>
 <li><p><strong>Stepwise selection</strong>: augments forward selection by also allowing previously added variables to be removed. Better than pure forward but still misses some models that backward selection would find.</p></li>
 <li><p><strong>Bivariate screening</strong>: evaluates each candidate predictor individually before multivariable modeling. Convenient but shares the limitation of forward selection.</p></li>
@@ -2092,7 +2092,7 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/inference.html#de
 </div>
 </section><section id="sec-pred-sel-inference" class="slide level2 scrollable" data-number="6.5"><h2>
 <span class="header-section-number">6.5</span> Model selection complicates inference</h2>
-<p>When predictors are selected from the data, the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-values</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a> computed as if the model were pre-specified are no longer valid.</p>
+<p>When predictors are selected from the data, the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> computed as if the model were pre-specified are no longer valid.</p>
 <p>Specific problems include:</p>
 <ul>
 <li>
@@ -2156,9 +2156,9 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/sds/inference.html#de
 <p><strong>Across all goals</strong>:</p>
 <ul>
 <li>
-<a href="#/def-collinearity">Collinearity</a> between a primary predictor and a confounder can inflate <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard errors</a>; between adjustment variables, it does not.</li>
+<a href="#/def-collinearity">Collinearity</a> between a primary predictor and a confounder can inflate <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>; between adjustment variables, it does not.</li>
 <li>The EPV rule (10 events per predictor) flags potential problems but is not a hard limit.</li>
-<li>Model selection complicates inference: nominal <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-values</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a> are anticonservative when predictors have been selected from the data.</li>
+<li>Model selection complicates inference: nominal <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> are anticonservative when predictors have been selected from the data.</li>
 </ul></section></section><section><section id="sec-pred-sel-objectives" class="title-slide slide level1 unnumbered center"><h1>Learning Objectives</h1>
 
 </section><section class="slide level2 scrollable"><p>After completing this chapter, students should be able to:</p>

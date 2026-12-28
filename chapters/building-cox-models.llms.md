@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27: 23:32:35 (UTC)
+Last modified: 2026-12-28: 0:49:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -118,10 +118,10 @@ This chapter checks and modifies a [fitted](https://morrison-lab.github.io/sds/m
 >
 > From the [Fitting Proportional Hazards Models](../chapters/fitting-proportional-hazards-models.llms.md) chapter:
 >
-> - the [partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik)
+> - the [partial likelihood](../chapters/exam-formula-sheet.llms.md#def-ph-partial-lik)
 > - the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score), the [risk-set covariate mean](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-mean), and the [risk-set covariance matrix](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-cov)
 > - the [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score), the [partial Hessian](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-hessian), and the [full score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-full-score)
-> - the [Breslow estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est)
+> - the [Breslow estimator](../chapters/exam-formula-sheet.llms.md#def-breslow-baseline-cuhaz-est)
 >
 > From the [Nonparametric Survival Analysis](../chapters/nonparametric-survival-analysis.llms.md) chapter:
 >
@@ -3548,7 +3548,9 @@ This section is adapted from [\[11, Ch. 6\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
-> **Definition 9 (Competing Risks Data)** **Competing risks data** arise when multiple events can occur, and follow-up can end due to occurrence of one or more of those types of events, precluding observation of at least one of the other event types.
+> **Definition 9 (Competing Risks Data)**
+>
+> **Competing risks data** are [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) on the times of two or more types of event, in which the first event keeps us from observing at least one of the other types in the same person [\[4, p. 50\]](#ref-klein2003survival).
 
 Competing risks are common in medical research. For example, in a study of bone fracture risk in elderly men, participants may:
 
@@ -3630,7 +3632,11 @@ You can then examine [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictor
 
 > **NOTE:**
 >
-> **Definition 11 (Cumulative Incidence Function)** The **cumulative incidence function** (CIF) for cause type $k$ at time $t$, denoted $F_k(t)$, is the proportion of the population who have experienced the $k$-th event prior to time $t$.
+> **Definition 11 (Cumulative Incidence Function)**
+>
+> Let $T$ be the time of a participant’s first event of any type. The **cumulative incidence function** (CIF) for event type $k$, denoted $F_k(t)$, is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the first event happens by time $t$ and has type $k$ [\[4, p. 52\]](#ref-klein2003survival):
+>
+> $$F_k(t) \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}} \tag{40}$$
 
 The cumulative incidence function:
 
@@ -3784,7 +3790,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > Let $T$ be the time of a participant’s first event of any type. Let $T_k^*$ equal $T$ if that event has type $k$, and $\infty$ if it has any other type. The **subdistribution hazard** for event type $k$, denoted ${\mathbb{h}}_k^*(t)$, is the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $T_k^*$ [\[14\]](#ref-fine1999proportional), [\[15\]](#ref-wiktionary_subdistribution), [\[16\]](#ref-wiktionary_hazard):
 >
 > $${\mathbb{h}}_k^*(t) \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T_k^* = t \mid T_k^* \ge t\right)\mathclose{}}}
-> \tag{40}$$
+> \tag{41}$$
 >
 > Its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) includes the participants who haven’t had an event before time $t$, and also those who have already had a [competing event](#def-competing-risks).
 
@@ -3811,7 +3817,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > **Theorem 7 (The subdistribution hazard determines the cumulative incidence)** Let the first event time $T$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) and positive. Then at every time $t$ when some people haven’t had an event of type $k$ ($F_k(t) < 1$), the [cumulative incidence](#def-cumulative-incidence) of event type $k$ depends only on the [subdistribution hazard](#def-subdist-hazard) for type $k$ [\[14\]](#ref-fine1999proportional):
 >
 > $$F_k(t) = 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u) \, du\right\}\mathclose{}}
-> \tag{41}$$
+> \tag{42}$$
 
 > **NOTE:**
 >
@@ -3825,7 +3831,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= -\frac{\partial}{\partial u} {\operatorname{log}\mathopen{}\left\{1 - F_k(u)\right\}\mathclose{}}
 > && \text{(chain rule)}
 > \end{aligned}
-> \tag{42}$$
+> \tag{43}$$
 >
 > Now [integrate](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) from 0 to $t$:
 >
@@ -3843,7 +3849,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= -{\operatorname{log}\mathopen{}\left\{1 - F_k(t)\right\}\mathclose{}}
 > && ({\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0)
 > \end{aligned}
-> \tag{43}$$
+> \tag{44}$$
 >
 > Finally, solve for $F_k(t)$:
 >
@@ -3857,7 +3863,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > F_k(t) &= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_k^*(u) \, du\right\}\mathclose{}}
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{44}$$
+> \tag{45}$$
 
 > **NOTE:**
 >
@@ -3872,14 +3878,14 @@ An alternative approach directly models the [cumulative incidence function](#def
 >
 > At 5 years, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) of fracture is 8%. By [Theorem 7](#thm-subdist-cif), the average [subdistribution hazard](#def-subdist-hazard) over those 5 years is $-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167$ per year.
 >
-> Putting the [cause-specific hazard](#def-cause-specific-hazard) in place of the subdistribution hazard in [Equation 41](#eq-subdist-cif) would give the naive curve in [Figure 34](#fig-mros-cif-vs-naive), which is too high.
+> Putting the [cause-specific hazard](#def-cause-specific-hazard) in place of the subdistribution hazard in [Equation 42](#eq-subdist-cif) would give the naive curve in [Figure 34](#fig-mros-cif-vs-naive), which is too high.
 
 > **NOTE:**
 >
 > **Theorem 8 (The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free)** Let the first event time $T$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), with [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}(t)$. At every time $t$ when some people are still event-free ($\mathbb{S}(t) > 0$), the [subdistribution hazard](#def-subdist-hazard) and the [cause-specific hazard](#def-cause-specific-hazard) for event type $k$ are related by:
 >
 > $${\mathbb{h}}_k^*(t) = {\mathbb{h}}_k(t) \cdot \frac{\mathbb{S}(t)}{1 - F_k(t)}
-> \tag{45}$$
+> \tag{46}$$
 >
 > The [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) is the share who are event-free, among everyone who hasn’t had an event of type $k$. It is at most 1.
 
@@ -3904,9 +3910,9 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= {\mathbb{h}}_k(t) \cdot \mathbb{S}(t)
 > && (T \text{ is continuous})
 > \end{aligned}
-> \tag{46}$$
+> \tag{47}$$
 >
-> Then divide by the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of $T_k^*$, as in [Equation 42](#eq-subdist-log-deriv):
+> Then divide by the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of $T_k^*$, as in [Equation 43](#eq-subdist-log-deriv):
 >
 > $$\begin{aligned}
 > {\mathbb{h}}_k^*(t)
@@ -3919,7 +3925,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= {\mathbb{h}}_k(t) \cdot \frac{\mathbb{S}(t)}{1 - F_k(t)}
 > && \text{(regroup)}
 > \end{aligned}
-> \tag{47}$$
+> \tag{48}$$
 >
 > The people who are event-free are among those who haven’t had an event of type $k$. So the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) of the last [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) is at most its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), and the fraction is at most 1.
 
@@ -3936,7 +3942,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > The **Fine-Gray model**, also called the **proportional subdistribution hazards model**, for event type $k$ is a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for the [subdistribution hazard](#def-subdist-hazard) [\[14\]](#ref-fine1999proportional), [\[15\]](#ref-wiktionary_subdistribution), [\[17\]](#ref-wiktionary_model), [\[18\]](#ref-wiktionary_proportional), [\[19\]](#ref-wiktionary_hazards):
 >
 > $${\mathbb{h}}_k^*(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\mathbb{h}}_{k,0}^*(t) \cdot {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{48}$$
+> \tag{49}$$
 >
 > Here ${\mathbb{h}}_{k,0}^*(t)$ is the [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) subdistribution hazard. As in a Cox model, the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two people’s subdistribution hazards doesn’t change over time.
 
@@ -4049,7 +4055,7 @@ The Fine-Gray model:
 > **Corollary 1 (A Fine-Gray model’s hazard ratio gives the direction of the change in cumulative incidence)** This result follows from [Theorem 7](#thm-subdist-cif), and needs the same conditions. In the [Fine-Gray model](#def-fine-gray), let $F_{k,0}(t)$ be the [cumulative incidence](#def-cumulative-incidence) for someone with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Then for every [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $$F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - \mathopen{}\left\{1 - F_{k,0}(t)\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-> \tag{49}$$
+> \tag{50}$$
 >
 > Someone whose [subdistribution hazard](#def-subdist-hazard) is above the [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) has a cumulative incidence of at least $F_{k,0}(t)$ at every time, and someone whose subdistribution hazard is below it has one of at most $F_{k,0}(t)$.
 
@@ -4074,9 +4080,9 @@ The Fine-Gray model:
 > &= \mathopen{}\left\{1 - F_{k,0}(t)\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 > \\ &\quad \text{(the same theorem, for } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 > \end{aligned}
-> \tag{50}$$
+> \tag{51}$$
 >
-> Subtract both sides from 1 to get [Equation 49](#eq-fine-gray-cif). Because $1 - F_{k,0}(t)$ is at most 1, raising it to a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) above 1 makes it no larger, and so makes $F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ no smaller. A power below 1 does the opposite.
+> Subtract both sides from 1 to get [Equation 50](#eq-fine-gray-cif). Because $1 - F_{k,0}(t)$ is at most 1, raising it to a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) above 1 makes it no larger, and so makes $F_k(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ no smaller. A power below 1 does the opposite.
 
 > **NOTE:**
 >
@@ -4111,7 +4117,7 @@ The Fine-Gray model:
 > &= 0.133
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{51}$$
+> \tag{52}$$
 >
 > The [risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio) at 5 years is then 2.42, which is a little below the ratio of subdistribution hazards.
 

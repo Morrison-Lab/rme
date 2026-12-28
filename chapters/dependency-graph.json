@@ -212,46 +212,6 @@
    "url": "https://morrison-lab.github.io/cie/competing-events.html#def-standardization"
   },
   {
-   "id": "lads/linear-algebra-matrices#def-matrix-column",
-   "site": "lads",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix-column",
-   "kind": "def",
-   "title": "matrix column",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
-  },
-  {
-   "id": "lads/linear-algebra-matrices#def-matrix-row",
-   "site": "lads",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix-row",
-   "kind": "def",
-   "title": "matrix row",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
-  },
-  {
-   "id": "lads/linear-algebra-orthonormal-bases#def-outer-product",
-   "site": "lads",
-   "page": "linear-algebra-orthonormal-bases",
-   "div": "def-outer-product",
-   "kind": "def",
-   "title": "outer product",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product"
-  },
-  {
-   "id": "lads/linear-algebra-subspaces#def-full-column-rank",
-   "site": "lads",
-   "page": "linear-algebra-subspaces",
-   "div": "def-full-column-rank",
-   "kind": "def",
-   "title": "full column rank",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank"
-  },
-  {
    "id": "lads/linear-algebra-vectors#def-linear-combination",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -262,16 +222,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination"
   },
   {
-   "id": "mds/algebra-basics#def-power-exponent",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-power-exponent",
-   "kind": "def",
-   "title": "power exponent",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent"
-  },
-  {
    "id": "mds/algebra-basics#def-reciprocal",
    "site": "mds",
    "page": "algebra-basics",
@@ -280,16 +230,6 @@
    "title": "reciprocal",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal"
-  },
-  {
-   "id": "mds/algebra-basics#def-square",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-square",
-   "kind": "def",
-   "title": "square",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
   },
   {
    "id": "mds/algebra-basics#def-square-root",
@@ -382,16 +322,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional"
   },
   {
-   "id": "mds/algebra-sums#def-rate",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-rate",
-   "kind": "def",
-   "title": "rate",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-rate"
-  },
-  {
    "id": "mds/algebra-sums#def-ratio",
    "site": "mds",
    "page": "algebra-sums",
@@ -422,16 +352,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
   {
-   "id": "mds/calculus-derivatives#def-differentiable",
-   "site": "mds",
-   "page": "calculus-derivatives",
-   "div": "def-differentiable",
-   "kind": "def",
-   "title": "differentiable",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable"
-  },
-  {
    "id": "mds/calculus-derivatives#def-second-derivative",
    "site": "mds",
    "page": "calculus-derivatives",
@@ -450,16 +370,6 @@
    "title": "riemann integral",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral"
-  },
-  {
-   "id": "mds/indicator-functions#def-support",
-   "site": "mds",
-   "page": "indicator-functions",
-   "div": "def-support",
-   "kind": "def",
-   "title": "support",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-support"
   },
   {
    "id": "mds/linear-algebra-special-matrices#def-diagonal-matrix",
@@ -492,16 +402,6 @@
    "url": "https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative"
   },
   {
-   "id": "mds/vector-calculus#thm-chain-vec",
-   "site": "mds",
-   "page": "vector-calculus",
-   "div": "thm-chain-vec",
-   "kind": "thm",
-   "title": "chain vec",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/vector-calculus.html#thm-chain-vec"
-  },
-  {
    "id": "pds/distributions#cor-gamma-variance",
    "site": "pds",
    "page": "distributions",
@@ -510,26 +410,6 @@
    "title": "gamma variance",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance"
-  },
-  {
-   "id": "pds/distributions#def-binomial",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-binomial",
-   "kind": "def",
-   "title": "binomial",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/distributions.html#def-binomial"
-  },
-  {
-   "id": "pds/distributions#def-event-rate",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-event-rate",
-   "kind": "def",
-   "title": "event rate",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/distributions.html#def-event-rate"
   },
   {
    "id": "pds/distributions#def-gamma",
@@ -562,16 +442,6 @@
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
   },
   {
-   "id": "pds/independence#def-cind",
-   "site": "pds",
-   "page": "independence",
-   "div": "def-cind",
-   "kind": "def",
-   "title": "cind",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/independence.html#def-cind"
-  },
-  {
    "id": "pds/independence#def-iid",
    "site": "pds",
    "page": "independence",
@@ -590,36 +460,6 @@
    "title": "indpt",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
-  },
-  {
-   "id": "pds/loss-risk#def-outcome",
-   "site": "pds",
-   "page": "loss-risk",
-   "div": "def-outcome",
-   "kind": "def",
-   "title": "outcome",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-outcome"
-  },
-  {
-   "id": "pds/loss-risk#def-prediction",
-   "site": "pds",
-   "page": "loss-risk",
-   "div": "def-prediction",
-   "kind": "def",
-   "title": "prediction",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-prediction"
-  },
-  {
-   "id": "pds/loss-risk#def-prediction-error",
-   "site": "pds",
-   "page": "loss-risk",
-   "div": "def-prediction-error",
-   "kind": "def",
-   "title": "prediction error",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error"
   },
   {
    "id": "pds/probability-basics#def-conditional-prob",
@@ -692,16 +532,6 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli"
   },
   {
-   "id": "pds/random-variables#def-continuous-rv",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-continuous-rv",
-   "kind": "def",
-   "title": "continuous rv",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv"
-  },
-  {
    "id": "pds/random-variables#def-cuhaz",
    "site": "pds",
    "page": "random-variables",
@@ -740,16 +570,6 @@
    "title": "exponential",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-exponential"
-  },
-  {
-   "id": "pds/random-variables#def-hazard",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-hazard",
-   "kind": "def",
-   "title": "hazard",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-hazard"
   },
   {
    "id": "pds/random-variables#def-marginal",
@@ -842,16 +662,6 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov"
   },
   {
-   "id": "pds/variance-covariance#def-deviation",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-deviation",
-   "kind": "def",
-   "title": "deviation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation"
-  },
-  {
    "id": "pds/variance-covariance#def-deviation-pop-mean",
    "site": "pds",
    "page": "variance-covariance",
@@ -887,9 +697,9 @@
    "page": "Intro-to-GLMs",
    "div": "def-glm",
    "kind": "def",
-   "title": "Generalized linear model",
+   "title": "Generalized linear model, GLM",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/Intro-to-GLMs#def-interaction",
@@ -899,7 +709,7 @@
    "kind": "def",
    "title": "Interaction",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/Intro-to-GLMs#def-interaction-coefficient",
@@ -909,7 +719,7 @@
    "kind": "def",
    "title": "Interaction coefficient",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/Intro-to-GLMs#def-interaction-term",
@@ -919,7 +729,7 @@
    "kind": "def",
    "title": "Interaction term",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/Intro-to-GLMs#def-inverse-link",
@@ -927,9 +737,9 @@
    "page": "Intro-to-GLMs",
    "div": "def-inverse-link",
    "kind": "def",
-   "title": "Inverse link",
+   "title": "Inverse link, inverse link function",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/Intro-to-GLMs#def-linear-predictor",
@@ -949,7 +759,7 @@
    "kind": "def",
    "title": "Link function",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/Intro-to-GLMs#def-outcome",
@@ -967,9 +777,9 @@
    "page": "Intro-to-GLMs",
    "div": "def-outcome-distribution",
    "kind": "def",
-   "title": "Outcome distribution (random component)",
+   "title": "Outcome distribution, random component",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/Intro-to-GLMs#def-outcome-event",
@@ -989,7 +799,7 @@
    "kind": "def",
    "title": "Pearson chi-squared statistic",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/Intro-to-GLMs#def-pearson-residual-glm",
@@ -999,7 +809,7 @@
    "kind": "def",
    "title": "Pearson residual",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/Intro-to-GLMs#def-predictors",
@@ -1020,6 +830,16 @@
    "title": "Regression model",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "rme/Intro-to-GLMs#thm-linear-predictor-product",
+   "site": "rme",
+   "page": "Intro-to-GLMs",
+   "div": "thm-linear-predictor-product",
+   "kind": "thm",
+   "title": "The linear predictor is a product of two vectors",
+   "external": false,
+   "position": 5
   },
   {
    "id": "rme/Linear-models-overview#def-coef-interp-procedure",
@@ -2197,7 +2017,7 @@
    "page": "causal-inference",
    "div": "def-exchangeability",
    "kind": "def",
-   "title": "Exchangeability (no unmeasured confounding, ignorability)",
+   "title": "Exchangeability, no unmeasured confounding, ignorability",
    "external": false,
    "position": 15
   },
@@ -2522,6 +2342,16 @@
    "position": 7
   },
   {
+   "id": "rme/count-regression#def-pois-deviance-residual",
+   "site": "rme",
+   "page": "count-regression",
+   "div": "def-pois-deviance-residual",
+   "kind": "def",
+   "title": "Deviance residual in Poisson regression",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "rme/count-regression#def-pois-pearson-residual",
    "site": "rme",
    "page": "count-regression",
@@ -2569,7 +2399,7 @@
    "kind": "thm",
    "title": "The deviance of a Poisson regression model depends only on the observed and fitted counts",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/count-regression#thm-pois-deviance-residual",
@@ -2579,7 +2409,7 @@
    "kind": "thm",
    "title": "Deviance residuals in Poisson regression",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/count-regression#thm-pois-fitted-totals",
@@ -3139,7 +2969,7 @@
    "kind": "def",
    "title": "B-spline basis",
    "external": false,
-   "position": 8
+   "position": 11
   },
   {
    "id": "rme/generalized-additive-models#def-basis-expansion",
@@ -3149,7 +2979,27 @@
    "kind": "def",
    "title": "Basis expansion",
    "external": false,
-   "position": 3
+   "position": 5
+  },
+  {
+   "id": "rme/generalized-additive-models#def-basis-expansion-model",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-basis-expansion-model",
+   "kind": "def",
+   "title": "Basis-expansion regression model",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "rme/generalized-additive-models#def-bin-indicator",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-bin-indicator",
+   "kind": "def",
+   "title": "Bin indicator",
+   "external": false,
+   "position": 2
   },
   {
    "id": "rme/generalized-additive-models#def-cutpoint",
@@ -3169,7 +3019,7 @@
    "kind": "def",
    "title": "Deviance explained",
    "external": false,
-   "position": 18
+   "position": 22
   },
   {
    "id": "rme/generalized-additive-models#def-distributional-regression",
@@ -3179,7 +3029,7 @@
    "kind": "def",
    "title": "Distributional regression model, GAMLSS",
    "external": false,
-   "position": 17
+   "position": 21
   },
   {
    "id": "rme/generalized-additive-models#def-effective-degrees-of-freedom",
@@ -3189,7 +3039,7 @@
    "kind": "def",
    "title": "Effective degrees of freedom",
    "external": false,
-   "position": 12
+   "position": 15
   },
   {
    "id": "rme/generalized-additive-models#def-gam",
@@ -3199,7 +3049,7 @@
    "kind": "def",
    "title": "Generalized additive model",
    "external": false,
-   "position": 16
+   "position": 20
   },
   {
    "id": "rme/generalized-additive-models#def-knot",
@@ -3209,7 +3059,7 @@
    "kind": "def",
    "title": "Knot",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "rme/generalized-additive-models#def-local-regression",
@@ -3219,7 +3069,7 @@
    "kind": "def",
    "title": "Local regression estimate at $\\predvar_0$",
    "external": false,
-   "position": 14
+   "position": 18
   },
   {
    "id": "rme/generalized-additive-models#def-natural-cubic-spline",
@@ -3229,7 +3079,7 @@
    "kind": "def",
    "title": "Natural cubic spline",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "rme/generalized-additive-models#def-piecewise-polynomial",
@@ -3239,7 +3089,7 @@
    "kind": "def",
    "title": "Piecewise polynomial",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "rme/generalized-additive-models#def-polynomial-regression",
@@ -3257,9 +3107,9 @@
    "page": "generalized-additive-models",
    "div": "def-smoothing-spline",
    "kind": "def",
-   "title": "Smoothing spline (penalized least squares)",
+   "title": "Smoothing spline",
    "external": false,
-   "position": 10
+   "position": 13
   },
   {
    "id": "rme/generalized-additive-models#def-spline",
@@ -3269,7 +3119,7 @@
    "kind": "def",
    "title": "Spline",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "rme/generalized-additive-models#def-step-function-regression",
@@ -3279,7 +3129,7 @@
    "kind": "def",
    "title": "Step-function regression",
    "external": false,
-   "position": 2
+   "position": 4
   },
   {
    "id": "rme/generalized-additive-models#def-tricube-kernel",
@@ -3289,7 +3139,27 @@
    "kind": "def",
    "title": "Tricube kernel",
    "external": false,
-   "position": 13
+   "position": 17
+  },
+  {
+   "id": "rme/generalized-additive-models#thm-bin-indicator-sum",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "thm-bin-indicator-sum",
+   "kind": "thm",
+   "title": "The bin indicators sum to 1",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/generalized-additive-models#thm-edf-sensitivity",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "thm-edf-sensitivity",
+   "kind": "thm",
+   "title": "The effective degrees of freedom add up the partial derivatives of the fitted values",
+   "external": false,
+   "position": 16
   },
   {
    "id": "rme/generalized-additive-models#thm-local-constant",
@@ -3299,7 +3169,7 @@
    "kind": "thm",
    "title": "A local constant fit is a kernel-weighted average",
    "external": false,
-   "position": 15
+   "position": 19
   },
   {
    "id": "rme/generalized-additive-models#thm-penalized-least-squares",
@@ -3309,7 +3179,7 @@
    "kind": "thm",
    "title": "Penalized least squares has a closed-form solution",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
@@ -3319,7 +3189,7 @@
    "kind": "thm",
    "title": "Smoothing spline with an infinite penalty is the least-squares line",
    "external": false,
-   "position": 19
+   "position": 23
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -3329,7 +3199,7 @@
    "kind": "thm",
    "title": "Smoothing spline with no penalty interpolates the training data",
    "external": false,
-   "position": 20
+   "position": 24
   },
   {
    "id": "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -3339,7 +3209,7 @@
    "kind": "thm",
    "title": "Truncated power functions are splines",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "rme/hers-linear-models#def-emmean",
@@ -4067,7 +3937,7 @@
    "page": "intro-to-survival-analysis",
    "div": "def-left-censor",
    "kind": "def",
-   "title": "Left Censoring",
+   "title": "Left censoring",
    "external": false,
    "position": 2
   },
@@ -4117,7 +3987,7 @@
    "page": "intro-to-survival-analysis",
    "div": "def-right-censor",
    "kind": "def",
-   "title": "Right Censoring",
+   "title": "Right censoring",
    "external": false,
    "position": 1
   },
@@ -4157,7 +4027,7 @@
    "page": "intro-to-survival-analysis",
    "div": "thm-h-logS",
    "kind": "thm",
-   "title": "transform survival to hazard",
+   "title": "The hazard is minus the derivative of the log of survival",
    "external": false,
    "position": 15
   },
@@ -5387,7 +5257,7 @@
    "page": "nonparametric-survival-analysis",
    "div": "def-interval-censoring",
    "kind": "def",
-   "title": "Interval Censoring",
+   "title": "Interval censoring",
    "external": false,
    "position": 15
   },
@@ -5417,7 +5287,7 @@
    "page": "nonparametric-survival-analysis",
    "div": "def-logrank-test",
    "kind": "def",
-   "title": "Log-rank test (Mantel-Cox test)",
+   "title": "Log-rank test, Mantel-Cox test",
    "external": false,
    "position": 11
   },
@@ -5929,7 +5799,7 @@
    "kind": "cor",
    "title": "A hurdle Poisson model is overdispersed exactly when it has more zeros than its untruncated Poisson distribution",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-hurdle-nb-reg",
@@ -5939,7 +5809,7 @@
    "kind": "def",
    "title": "Hurdle negative binomial regression model",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-hurdle-reg",
@@ -5949,7 +5819,7 @@
    "kind": "def",
    "title": "Hurdle Poisson regression model",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-nb-reg",
@@ -5972,6 +5842,16 @@
    "position": 0
   },
   {
+   "id": "rme/overdispersion-excess-zeros#def-pearson-dispersion",
+   "site": "rme",
+   "page": "overdispersion-excess-zeros",
+   "div": "def-pearson-dispersion",
+   "kind": "def",
+   "title": "Pearson dispersion estimate",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "rme/overdispersion-excess-zeros#def-quasipoisson",
    "site": "rme",
    "page": "overdispersion-excess-zeros",
@@ -5979,7 +5859,7 @@
    "kind": "def",
    "title": "Quasipoisson regression",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-robust-se",
@@ -5989,7 +5869,7 @@
    "kind": "def",
    "title": "Robust standard error",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-sandwich-variance",
@@ -5999,7 +5879,7 @@
    "kind": "def",
    "title": "Sandwich variance estimator, robust variance estimator",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-structural-zero",
@@ -6009,7 +5889,7 @@
    "kind": "def",
    "title": "Structural zero",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-zero-truncated-poisson",
@@ -6019,7 +5899,7 @@
    "kind": "def",
    "title": "Zero-truncated Poisson distribution",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/overdispersion-excess-zeros#def-zip-reg",
@@ -6029,7 +5909,7 @@
    "kind": "def",
    "title": "Zero-inflated Poisson regression model",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/overdispersion-excess-zeros#prp-ztp-pmf",
@@ -6039,7 +5919,7 @@
    "kind": "prp",
    "title": "A zero-truncated Poisson probability is the Poisson probability divided by the probability of a positive count",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-count-design-se",
@@ -6049,7 +5929,7 @@
    "kind": "thm",
    "title": "The planned standard error of a log rate ratio is smaller in a larger trial",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-count-sample-size",
@@ -6059,7 +5939,7 @@
    "kind": "thm",
    "title": "The required sample size is larger if the counts are more dispersed",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-as-zip",
@@ -6069,7 +5949,7 @@
    "kind": "thm",
    "title": "A hurdle Poisson model matches a zero-inflated Poisson model if and only if it has more zeros than its Poisson part",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-loglik",
@@ -6079,7 +5959,7 @@
    "kind": "thm",
    "title": "The two parts of a hurdle Poisson model can be fitted separately",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-mean",
@@ -6089,7 +5969,7 @@
    "kind": "thm",
    "title": "The mean of a hurdle Poisson model is the probability of a positive count times the mean positive count",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-pmf",
@@ -6099,7 +5979,7 @@
    "kind": "thm",
    "title": "The two parts of a hurdle Poisson model multiply to give the probability of each positive count",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-hurdle-variance",
@@ -6109,7 +5989,7 @@
    "kind": "thm",
    "title": "The variance of a hurdle Poisson model depends on its mean and its untruncated Poisson mean",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-nb-mixture-moments",
@@ -6129,7 +6009,7 @@
    "kind": "thm",
    "title": "The robust variance of a two-group log rate ratio is a sum of one term per group",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-zip-as-hurdle",
@@ -6139,7 +6019,7 @@
    "kind": "thm",
    "title": "At one covariate pattern, a zero-inflated Poisson model is a hurdle Poisson model with extra zeros",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-zip-moments",
@@ -6149,7 +6029,7 @@
    "kind": "thm",
    "title": "Mean and variance of the zero-inflated Poisson model",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-zip-pmf",
@@ -6159,7 +6039,7 @@
    "kind": "thm",
    "title": "Probability mass function of the zero-inflated Poisson model",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/overdispersion-excess-zeros#thm-ztp-mean",
@@ -6169,7 +6049,7 @@
    "kind": "thm",
    "title": "The mean of a zero-truncated Poisson distribution is larger than its parameter",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/parametric-survival-models#cor-time-unit-hr",
@@ -6387,7 +6267,7 @@
    "page": "proportional-hazards-models",
    "div": "cor-diffloghaz-log-HR",
    "kind": "cor",
-   "title": "Difference of log-hazard from baseline equals log of the hazard factor",
+   "title": "The difference in log-hazard from baseline equals the log of the hazard ratio versus baseline",
    "external": false,
    "position": 17
   },
@@ -6437,7 +6317,7 @@
    "page": "proportional-hazards-models",
    "div": "def-base-hazard",
    "kind": "def",
-   "title": "baseline hazard (base hazard, reference hazard)",
+   "title": "Baseline hazard, base hazard, reference hazard",
    "external": false,
    "position": 3
   },
@@ -6447,7 +6327,7 @@
    "page": "proportional-hazards-models",
    "div": "def-base-loghaz",
    "kind": "def",
-   "title": "baseline log-hazard",
+   "title": "Baseline log-hazard",
    "external": false,
    "position": 8
   },
@@ -6467,7 +6347,7 @@
    "page": "proportional-hazards-models",
    "div": "def-cond-hazard",
    "kind": "def",
-   "title": "conditional hazard",
+   "title": "Conditional hazard function, conditional hazard",
    "external": false,
    "position": 2
   },
@@ -6477,7 +6357,7 @@
    "page": "proportional-hazards-models",
    "div": "def-cond-loghaz",
    "kind": "def",
-   "title": "conditional log-hazard",
+   "title": "Conditional log-hazard function, conditional log-hazard",
    "external": false,
    "position": 7
   },
@@ -6527,7 +6407,7 @@
    "page": "proportional-hazards-models",
    "div": "def-loghaz",
    "kind": "def",
-   "title": "log-hazard",
+   "title": "Log-hazard function, log-hazard",
    "external": false,
    "position": 6
   },
@@ -6657,7 +6537,7 @@
    "page": "proportional-hazards-models",
    "div": "thm-haz-from-loghaz",
    "kind": "thm",
-   "title": "Hazard from log-hazard",
+   "title": "The hazard is the exponential of the log-hazard",
    "external": false,
    "position": 9
   },
@@ -7022,16 +6902,6 @@
    "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio"
   },
   {
-   "id": "sds/correlation-regression#def-design-matrix",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-design-matrix",
-   "kind": "def",
-   "title": "design matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix"
-  },
-  {
    "id": "sds/correlation-regression#def-ols",
    "site": "sds",
    "page": "correlation-regression",
@@ -7072,36 +6942,6 @@
    "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector"
   },
   {
-   "id": "sds/correlation-regression#def-slr-intercept",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-slr-intercept",
-   "kind": "def",
-   "title": "slr intercept",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept"
-  },
-  {
-   "id": "sds/correlation-regression#def-slr-slope",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-slr-slope",
-   "kind": "def",
-   "title": "slr slope",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope"
-  },
-  {
-   "id": "sds/data#def-binary",
-   "site": "sds",
-   "page": "data",
-   "div": "def-binary",
-   "kind": "def",
-   "title": "binary",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/data.html#def-binary"
-  },
-  {
    "id": "sds/data#def-binary-var",
    "site": "sds",
    "page": "data",
@@ -7120,16 +6960,6 @@
    "title": "categorical var",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/data.html#def-categorical-var"
-  },
-  {
-   "id": "sds/data#def-count",
-   "site": "sds",
-   "page": "data",
-   "div": "def-count",
-   "kind": "def",
-   "title": "count",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/data.html#def-count"
   },
   {
    "id": "sds/data#def-indicator-variable",
@@ -7232,16 +7062,6 @@
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean"
   },
   {
-   "id": "sds/exponential-families#def-glm",
-   "site": "sds",
-   "page": "exponential-families",
-   "div": "def-glm",
-   "kind": "def",
-   "title": "glm",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm"
-  },
-  {
    "id": "sds/exponential-families#def-glm-deviance",
    "site": "sds",
    "page": "exponential-families",
@@ -7270,36 +7090,6 @@
    "title": "glm saturated model",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model"
-  },
-  {
-   "id": "sds/exponential-families#def-interaction",
-   "site": "sds",
-   "page": "exponential-families",
-   "div": "def-interaction",
-   "kind": "def",
-   "title": "interaction",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-interaction"
-  },
-  {
-   "id": "sds/exponential-families#def-interaction-term",
-   "site": "sds",
-   "page": "exponential-families",
-   "div": "def-interaction-term",
-   "kind": "def",
-   "title": "interaction term",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term"
-  },
-  {
-   "id": "sds/exponential-families#def-link-function",
-   "site": "sds",
-   "page": "exponential-families",
-   "div": "def-link-function",
-   "kind": "def",
-   "title": "link function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-link-function"
   },
   {
    "id": "sds/exponential-families#def-natural-parameter",
@@ -7412,16 +7202,6 @@
    "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern"
   },
   {
-   "id": "sds/logistic-inference#def-logistic-regression",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-logistic-regression",
-   "kind": "def",
-   "title": "logistic regression",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression"
-  },
-  {
    "id": "sds/logistic-inference#def-replicates",
    "site": "sds",
    "page": "logistic-inference",
@@ -7432,16 +7212,6 @@
    "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates"
   },
   {
-   "id": "sds/model-validation#def-covariate",
-   "site": "sds",
-   "page": "model-validation",
-   "div": "def-covariate",
-   "kind": "def",
-   "title": "covariate",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-covariate"
-  },
-  {
    "id": "sds/model-validation#def-data-set",
    "site": "sds",
    "page": "model-validation",
@@ -7450,16 +7220,6 @@
    "title": "data set",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/model-validation.html#def-data-set"
-  },
-  {
-   "id": "sds/model-validation#def-epe",
-   "site": "sds",
-   "page": "model-validation",
-   "div": "def-epe",
-   "kind": "def",
-   "title": "epe",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-epe"
   },
   {
    "id": "sds/model-validation#def-fitted-model",
@@ -7500,26 +7260,6 @@
    "title": "empirical cdf",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf"
-  },
-  {
-   "id": "sds/poisson-regression#def-rate-ratio",
-   "site": "sds",
-   "page": "poisson-regression",
-   "div": "def-rate-ratio",
-   "kind": "def",
-   "title": "rate ratio",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio"
-  },
-  {
-   "id": "sds/r-squared-nested-models#def-r-squared",
-   "site": "sds",
-   "page": "r-squared-nested-models",
-   "div": "def-r-squared",
-   "kind": "def",
-   "title": "r squared",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared"
   }
  ],
  "edges": [
@@ -7533,19 +7273,31 @@
   ],
   [
    "rme/Intro-to-GLMs#def-glm",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-glm",
    "rme/Intro-to-GLMs#def-outcome-distribution"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-glm",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/Intro-to-GLMs#def-glm",
    "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
-   "rme/Intro-to-GLMs#def-glm",
-   "sds/exponential-families#def-glm"
+   "rme/Intro-to-GLMs#def-interaction",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/Intro-to-GLMs#def-interaction",
-   "sds/exponential-families#def-interaction"
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-interaction",
+   "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
    "rme/Intro-to-GLMs#def-interaction-coefficient",
@@ -7561,15 +7313,23 @@
   ],
   [
    "rme/Intro-to-GLMs#def-interaction-term",
-   "sds/exponential-families#def-interaction-term"
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/Intro-to-GLMs#def-inverse-link",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
-   "rme/Intro-to-GLMs#def-link-function",
-   "mds/calculus-derivatives#def-differentiable"
+   "rme/Intro-to-GLMs#def-inverse-link",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-linear-predictor",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-linear-predictor",
+   "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
    "rme/Intro-to-GLMs#def-link-function",
@@ -7577,7 +7337,19 @@
   ],
   [
    "rme/Intro-to-GLMs#def-link-function",
-   "sds/exponential-families#def-link-function"
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-link-function",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-outcome-distribution",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-outcome-distribution",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/Intro-to-GLMs#def-outcome-distribution",
@@ -7602,6 +7374,18 @@
   [
    "rme/Intro-to-GLMs#def-pearson-residual-glm",
    "rme/canonical-links#def-variance-function"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-predictors",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/Intro-to-GLMs#def-predictors",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/Intro-to-GLMs#thm-linear-predictor-product",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/Linear-models-overview#def-coef-interp-procedure",
@@ -7709,19 +7493,7 @@
   ],
   [
    "rme/automated-predictor-selection#def-grouped-binomial-data",
-   "lads/linear-algebra-matrices#def-matrix-row"
-  ],
-  [
-   "rme/automated-predictor-selection#def-grouped-binomial-data",
    "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/automated-predictor-selection#def-grouped-binomial-data",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/automated-predictor-selection#def-grouped-binomial-data",
-   "sds/logistic-inference#def-covariate-pattern"
   ],
   [
    "rme/automated-predictor-selection#def-lasso",
@@ -7733,23 +7505,7 @@
   ],
   [
    "rme/automated-predictor-selection#def-press",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "rme/automated-predictor-selection#def-press",
    "rme/Linear-models-overview#def-predicted-value"
-  ],
-  [
-   "rme/automated-predictor-selection#def-press",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/automated-predictor-selection#def-press",
-   "sds/model-validation#def-data-set"
-  ],
-  [
-   "rme/automated-predictor-selection#def-press",
-   "sds/model-validation#def-fitted-model"
   ],
   [
    "rme/automated-predictor-selection#thm-aic-lrt",
@@ -7757,51 +7513,7 @@
   ],
   [
    "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "mds/algebra-basics#def-power-exponent"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "pds/distributions#def-binomial"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "pds/random-variables#def-bernoulli"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
    "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "sds/data#def-count"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
-   "sds/logistic-inference#def-covariate-pattern"
   ],
   [
    "rme/automated-predictor-selection#thm-lasso-soft-threshold",
@@ -7913,6 +7625,10 @@
   ],
   [
    "rme/binary-outcome-associations#def-exposure-OR",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#def-inv-odds",
    "rme/binary-outcome-associations#def-odds"
   ],
   [
@@ -8053,10 +7769,6 @@
   ],
   [
    "rme/building-cox-models#def-cause-specific-hazard",
-   "mds/algebra-sums#def-rate"
-  ],
-  [
-   "rme/building-cox-models#def-cause-specific-hazard",
    "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
@@ -8085,19 +7797,11 @@
   ],
   [
    "rme/building-cox-models#def-ph-time-interaction",
-   "mds/algebra-basics#def-power-exponent"
-  ],
-  [
-   "rme/building-cox-models#def-ph-time-interaction",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/building-cox-models#def-ph-time-interaction",
    "rme/proportional-hazards-models#def-ph-model"
-  ],
-  [
-   "rme/building-cox-models#def-ph-time-interaction",
-   "sds/model-validation#def-covariate"
   ],
   [
    "rme/building-cox-models#def-scaled-schoenfeld",
@@ -8625,6 +8329,10 @@
   ],
   [
    "rme/causal-inference#def-confounding-obs",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#def-confounding-obs",
    "rme/causal-inference#def-confounder"
   ],
   [
@@ -8653,7 +8361,7 @@
   ],
   [
    "rme/causal-inference#def-exchangeability",
-   "pds/independence#def-cind"
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/causal-inference#def-exchangeability",
@@ -8681,14 +8389,6 @@
   ],
   [
    "rme/causal-inference#def-population-slope",
-   "pds/variance-covariance#def-cov"
-  ],
-  [
-   "rme/causal-inference#def-population-slope",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "rme/causal-inference#def-population-slope",
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
@@ -8697,7 +8397,7 @@
   ],
   [
    "rme/causal-inference#def-positivity",
-   "mds/indicator-functions#def-support"
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/causal-inference#def-potential-outcomes",
@@ -8741,7 +8441,15 @@
   ],
   [
    "rme/causal-inference#def-unconditional-exchangeability",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/causal-inference#def-unconditional-exchangeability",
    "rme/causal-inference#def-exchangeability"
+  ],
+  [
+   "rme/causal-inference#def-unconditional-exchangeability",
+   "rme/causal-inference#def-potential-outcomes"
   ],
   [
    "rme/causal-inference#lem-reliability-ratio",
@@ -8913,10 +8621,6 @@
   ],
   [
    "rme/causal-inference#thm-outcome-error",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/causal-inference#thm-outcome-error",
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
@@ -8949,6 +8653,10 @@
   ],
   [
    "rme/causal-inference#thm-rct-identification",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#thm-rct-identification",
    "rme/causal-inference#def-ate"
   ],
   [
@@ -8960,12 +8668,12 @@
    "rme/causal-inference#def-unconditional-exchangeability"
   ],
   [
-   "rme/causal-inference#thm-regression-dilution",
-   "mds/algebra-sums#def-denominator"
+   "rme/causal-inference#thm-rct-identification",
+   "rme/odds-ratio-alternatives#def-potential-mean"
   ],
   [
    "rme/causal-inference#thm-regression-dilution",
-   "pds/independence#def-indpt"
+   "mds/algebra-sums#def-denominator"
   ],
   [
    "rme/causal-inference#thm-regression-dilution",
@@ -9032,6 +8740,18 @@
    "rme/count-regression#thm-pois-conditional-binomial"
   ],
   [
+   "rme/count-regression#def-pois-deviance-residual",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/count-regression#def-pois-deviance-residual",
+   "rme/count-regression#def-poisson-reg"
+  ],
+  [
+   "rme/count-regression#def-pois-deviance-residual",
+   "rme/linear-models-fit-and-selection#def-saturated-model"
+  ],
+  [
    "rme/count-regression#def-pois-pearson-residual",
    "rme/Intro-to-GLMs#def-pearson-residual-glm"
   ],
@@ -9048,12 +8768,8 @@
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
-   "rme/count-regression#def-rate-ratio-patterns",
-   "pds/distributions#def-event-rate"
-  ],
-  [
-   "rme/count-regression#def-rate-ratio-patterns",
-   "sds/poisson-regression#def-rate-ratio"
+   "rme/count-regression#def-poisson-reg",
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/count-regression#thm-pois-conditional-binomial",
@@ -9074,6 +8790,18 @@
   [
    "rme/count-regression#thm-pois-deviance",
    "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/count-regression#thm-pois-deviance-residual",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/count-regression#thm-pois-deviance-residual",
+   "rme/count-regression#def-pois-deviance-residual"
+  ],
+  [
+   "rme/count-regression#thm-pois-deviance-residual",
+   "rme/count-regression#def-poisson-reg"
   ],
   [
    "rme/count-regression#thm-pois-deviance-residual",
@@ -9122,6 +8850,14 @@
   [
    "rme/count-regression#thm-pois-two-group-se",
    "sds/intro-MLEs#def-oinf"
+  ],
+  [
+   "rme/count-regression#thm-poisson-rate-ratio",
+   "rme/Intro-to-GLMs#def-interaction"
+  ],
+  [
+   "rme/count-regression#thm-poisson-rate-ratio",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/count-regression#thm-poisson-rate-ratio",
@@ -9232,36 +8968,12 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
-   "rme/fitting-logistic-regression-models#thm-ci-log-OR",
-   "sds/inference#def-confidence-interval"
-  ],
-  [
-   "rme/fitting-logistic-regression-models#thm-ci-log-OR",
-   "sds/intro-MLEs#def-mle"
-  ],
-  [
    "rme/fitting-logistic-regression-models#thm-ci-logodds",
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
-   "rme/fitting-logistic-regression-models#thm-ci-logodds",
-   "sds/inference#def-confidence-interval"
-  ],
-  [
-   "rme/fitting-logistic-regression-models#thm-ci-logodds",
-   "sds/intro-MLEs#def-mle"
-  ],
-  [
    "rme/fitting-logistic-regression-models#thm-ci-prob",
    "rme/logistic-regression#def-logistic-regression"
-  ],
-  [
-   "rme/fitting-logistic-regression-models#thm-ci-prob",
-   "sds/inference#def-confidence-interval"
-  ],
-  [
-   "rme/fitting-logistic-regression-models#thm-d_odds_d_beta",
-   "mds/vector-calculus#thm-chain-vec"
   ],
   [
    "rme/fitting-logistic-regression-models#thm-d_odds_d_beta",
@@ -9340,16 +9052,8 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
-   "rme/fitting-logistic-regression-models#thm-var-diff-logodds",
-   "sds/intro-MLEs#def-mle"
-  ],
-  [
    "rme/fitting-logistic-regression-models#thm-var-logodds",
    "rme/logistic-regression#def-logistic-regression"
-  ],
-  [
-   "rme/fitting-logistic-regression-models#thm-var-logodds",
-   "sds/intro-MLEs#def-mle"
   ],
   [
    "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
@@ -9362,10 +9066,6 @@
   [
    "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
    "rme/nonparametric-survival-analysis#def-number-at-risk"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
-   "sds/model-validation#def-covariate"
   ],
   [
    "rme/fitting-proportional-hazards-models#cor-ph-partial-loglik-concave",
@@ -9425,23 +9125,11 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-cov",
-   "lads/linear-algebra-orthonormal-bases#def-outer-product"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-cov",
-   "pds/variance-covariance#def-deviation"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-cov",
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean"
   ],
   [
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-cov",
    "rme/proportional-hazards-models#def-risk-score"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-cov",
-   "sds/correlation-regression#def-slr-covariate-vector"
   ],
   [
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean",
@@ -9452,24 +9140,12 @@
    "rme/proportional-hazards-models#def-risk-score"
   ],
   [
-   "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean",
-   "sds/correlation-regression#def-slr-covariate-vector"
-  ],
-  [
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-score",
    "rme/proportional-hazards-models#def-risk-score"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-censored-lik",
-   "pds/independence#def-cind"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#lem-censored-lik",
    "rme/intro-to-survival-analysis#def-noninformative-censoring"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#lem-censored-lik",
-   "sds/intro-MLEs#def-lik"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-lik-by-interval",
@@ -9620,6 +9296,26 @@
    "rme/generalized-additive-models#def-spline"
   ],
   [
+   "rme/generalized-additive-models#def-basis-expansion",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/generalized-additive-models#def-basis-expansion-model",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/generalized-additive-models#def-basis-expansion-model",
+   "rme/generalized-additive-models#def-basis-expansion"
+  ],
+  [
+   "rme/generalized-additive-models#def-bin-indicator",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/generalized-additive-models#def-bin-indicator",
+   "rme/generalized-additive-models#def-cutpoint"
+  ],
+  [
    "rme/generalized-additive-models#def-cutpoint",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -9642,6 +9338,14 @@
   [
    "rme/generalized-additive-models#def-distributional-regression",
    "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/generalized-additive-models#def-effective-degrees-of-freedom",
+   "rme/generalized-additive-models#def-smoothing-spline"
+  ],
+  [
+   "rme/generalized-additive-models#def-effective-degrees-of-freedom",
+   "rme/generalized-additive-models#thm-penalized-least-squares"
   ],
   [
    "rme/generalized-additive-models#def-gam",
@@ -9701,7 +9405,31 @@
   ],
   [
    "rme/generalized-additive-models#def-step-function-regression",
-   "rme/generalized-additive-models#def-cutpoint"
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/generalized-additive-models#def-step-function-regression",
+   "rme/generalized-additive-models#def-bin-indicator"
+  ],
+  [
+   "rme/generalized-additive-models#thm-bin-indicator-sum",
+   "rme/generalized-additive-models#def-bin-indicator"
+  ],
+  [
+   "rme/generalized-additive-models#thm-edf-sensitivity",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/generalized-additive-models#thm-edf-sensitivity",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/generalized-additive-models#thm-edf-sensitivity",
+   "rme/generalized-additive-models#def-effective-degrees-of-freedom"
+  ],
+  [
+   "rme/generalized-additive-models#thm-edf-sensitivity",
+   "rme/generalized-additive-models#thm-penalized-least-squares"
   ],
   [
    "rme/generalized-additive-models#thm-local-constant",
@@ -10012,6 +9740,14 @@
    "rme/intro-multilevel-models#def-working-correlation"
   ],
   [
+   "rme/intro-multilevel-models#def-fixed-effect",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/intro-multilevel-models#def-fixed-effect",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
    "rme/intro-multilevel-models#def-gee",
    "rme/Intro-to-GLMs#def-glm"
   ],
@@ -10184,18 +9920,6 @@
    "pds/random-variables#def-discrete-hazard"
   ],
   [
-   "rme/intro-to-survival-analysis#def-hazard",
-   "pds/random-variables#def-hazard"
-  ],
-  [
-   "rme/intro-to-survival-analysis#def-hazard",
-   "pds/random-variables#def-pdf"
-  ],
-  [
-   "rme/intro-to-survival-analysis#def-hazard",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "rme/intro-to-survival-analysis#def-hazard-ratio",
    "rme/intro-to-survival-analysis#def-hazard"
   ],
@@ -10252,6 +9976,14 @@
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
+   "rme/intro-to-survival-analysis#def-noninformative-censoring",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/intro-to-survival-analysis#def-noninformative-censoring",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
    "rme/intro-to-survival-analysis#def-surv-fn",
    "pds/expectation#def-expectation"
   ],
@@ -10266,6 +9998,14 @@
   [
    "rme/intro-to-survival-analysis#lem-joint-prob-same-var",
    "pds/probability-basics#thm-prob-subset"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-h-logS",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-h-logS",
+   "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
    "rme/intro-to-survival-analysis#thm-homogenous-incidence",
@@ -10540,6 +10280,10 @@
    "sds/exponential-families#def-glm-null-deviance"
   ],
   [
+   "rme/linear-models-fit-and-selection#def-null-model",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
    "rme/linear-models-fit-and-selection#def-partial-F-statistic",
    "sds/correlation-regression#def-rss"
   ],
@@ -10757,10 +10501,6 @@
   ],
   [
    "rme/logistic-regression#cor-log-or",
-   "mds/algebra-exponentials#def-natural-log"
-  ],
-  [
-   "rme/logistic-regression#cor-log-or",
    "rme/logistic-regression#cor-logistic-OR"
   ],
   [
@@ -10772,8 +10512,28 @@
    "rme/logistic-regression#lem-logistic-OR"
   ],
   [
+   "rme/logistic-regression#cor-logistic-slope",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/logistic-regression#cor-logistic-slope",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/logistic-regression#cor-logistic-slope",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/logistic-regression#cor-logistic-slope",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/logistic-regression#cor-logistic-slope",
+   "rme/logistic-regression#thm-d_prob-d_logodds"
+  ],
+  [
    "rme/logistic-regression#cor-odds-multiplier",
-   "mds/algebra-exponentials#def-exponential-function"
+   "rme/binary-outcome-associations#def-OR"
   ],
   [
    "rme/logistic-regression#cor-odds-multiplier",
@@ -10784,28 +10544,24 @@
    "rme/logistic-regression#thm-logistic-OR"
   ],
   [
-   "rme/logistic-regression#cor-odds-multiplier",
-   "sds/logistic-inference#def-covariate-pattern"
-  ],
-  [
-   "rme/logistic-regression#def-logistic-regression",
-   "pds/expectation#def-cond-expectation"
-  ],
-  [
    "rme/logistic-regression#def-logistic-regression",
    "rme/Intro-to-GLMs#def-predictors"
   ],
   [
-   "rme/logistic-regression#def-logistic-regression",
-   "sds/data#def-binary"
-  ],
-  [
-   "rme/logistic-regression#def-logistic-regression",
-   "sds/logistic-inference#def-logistic-regression"
+   "rme/logistic-regression#lem-d_logodds-d_x",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/logistic-regression#lem-d_logodds-d_x",
-   "rme/Intro-to-GLMs#def-linear-predictor"
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/logistic-regression#lem-d_logodds-d_x",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/logistic-regression#lem-d_logodds-d_x",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/logistic-regression#thm-bernoulli-lik-general",
@@ -11020,12 +10776,20 @@
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
+   "rme/nonparametric-survival-analysis#def-emp-surv-no-cens",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
    "rme/nonparametric-survival-analysis#def-independent-truncation",
    "rme/nonparametric-survival-analysis#def-left-truncation"
   ],
   [
    "rme/nonparametric-survival-analysis#def-interval-fail-prob",
    "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-logrank-test",
+   "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
    "rme/nonparametric-survival-analysis#def-logrank-test",
@@ -11341,10 +11105,6 @@
   ],
   [
    "rme/odds-ratio-alternatives#thm-collapsibility",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
    "rme/binary-outcome-associations#def-OR"
   ],
   [
@@ -11376,26 +11136,6 @@
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk"
   ],
   [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
-   "sds/estimation#def-estimand"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
-   "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
-   "pds/independence#def-iid"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
-   "pds/random-variables#def-marginal"
-  ],
-  [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -11418,14 +11158,6 @@
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
-   "sds/estimation#def-estimator"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
-   "sds/intro-MLEs#def-mle"
   ],
   [
    "rme/odds-ratio-alternatives#thm-log-binomial-rr",
@@ -11528,8 +11260,24 @@
    "rme/count-regression#def-poisson-reg"
   ],
   [
-   "rme/overdispersion-excess-zeros#def-quasipoisson",
+   "rme/overdispersion-excess-zeros#def-pearson-dispersion",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-pearson-dispersion",
    "rme/Intro-to-GLMs#def-pearson-chisq-glm"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-pearson-dispersion",
+   "rme/count-regression#def-poisson-reg"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-quasipoisson",
+   "rme/count-regression#def-poisson-reg"
+  ],
+  [
+   "rme/overdispersion-excess-zeros#def-quasipoisson",
+   "rme/overdispersion-excess-zeros#def-pearson-dispersion"
   ],
   [
    "rme/overdispersion-excess-zeros#def-robust-se",
@@ -11685,19 +11433,15 @@
   ],
   [
    "rme/parametric-survival-models#cor-time-unit-hr",
-   "mds/algebra-sums#def-ratio"
-  ],
-  [
-   "rme/parametric-survival-models#cor-time-unit-hr",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "rme/parametric-survival-models#cor-time-unit-hr",
    "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
    "rme/parametric-survival-models#cor-time-unit-hr",
    "rme/parametric-survival-models#thm-time-unit-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#def-acceleration-factor",
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/parametric-survival-models#def-aft",
@@ -11706,10 +11450,6 @@
   [
    "rme/parametric-survival-models#def-aft",
    "rme/proportional-hazards-models#def-baseline-surv"
-  ],
-  [
-   "rme/parametric-survival-models#def-exp-reg",
-   "pds/random-variables#def-exponential"
   ],
   [
    "rme/parametric-survival-models#def-exp-reg",
@@ -11725,14 +11465,6 @@
   ],
   [
    "rme/parametric-survival-models#def-gamma-regression",
-   "mds/algebra-exponentials#def-natural-log"
-  ],
-  [
-   "rme/parametric-survival-models#def-gamma-regression",
-   "pds/distributions#def-gamma"
-  ],
-  [
-   "rme/parametric-survival-models#def-gamma-regression",
    "rme/Intro-to-GLMs#def-glm"
   ],
   [
@@ -11742,10 +11474,6 @@
   [
    "rme/parametric-survival-models#def-gamma-regression",
    "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/parametric-survival-models#def-gamma-regression",
-   "sds/logistic-inference#def-covariate-pattern"
   ],
   [
    "rme/parametric-survival-models#thm-aft-quantiles",
@@ -11801,14 +11529,6 @@
   ],
   [
    "rme/parametric-survival-models#thm-time-unit-hazard",
-   "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "rme/parametric-survival-models#thm-time-unit-hazard",
-   "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "rme/parametric-survival-models#thm-time-unit-hazard",
    "rme/intro-to-survival-analysis#def-cuhaz"
   ],
   [
@@ -11838,10 +11558,6 @@
   [
    "rme/predictor-selection#def-collinearity",
    "pds/variance-covariance#def-correlation"
-  ],
-  [
-   "rme/predictor-selection#def-descriptive-modeling",
-   "pds/loss-risk#def-prediction"
   ],
   [
    "rme/predictor-selection#def-descriptive-modeling",
@@ -11876,96 +11592,8 @@
    "rme/Linear-models-overview#def-lm-general-form"
   ],
   [
-   "rme/predictor-selection#def-vif",
-   "sds/correlation-regression#def-slr-intercept"
-  ],
-  [
-   "rme/predictor-selection#def-vif",
-   "sds/r-squared-nested-models#def-r-squared"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "pds/loss-risk#def-prediction"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "pds/loss-risk#def-prediction-error"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "pds/variance-covariance#def-deviation"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
    "rme/predictor-selection#thm-omit-weak-covariate",
    "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "sds/correlation-regression#def-ols"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "sds/correlation-regression#def-slr-slope"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "sds/estimation#def-estimate"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "sds/exploratory-descriptive#def-sample"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "sds/model-validation#def-covariate"
-  ],
-  [
-   "rme/predictor-selection#thm-omit-weak-covariate",
-   "sds/model-validation#def-epe"
-  ],
-  [
-   "rme/predictor-selection#thm-vif-variance",
-   "lads/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "rme/predictor-selection#thm-vif-variance",
-   "lads/linear-algebra-subspaces#def-full-column-rank"
-  ],
-  [
-   "rme/predictor-selection#thm-vif-variance",
-   "lads/linear-algebra-vectors#def-linear-combination"
-  ],
-  [
-   "rme/predictor-selection#thm-vif-variance",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/predictor-selection#thm-vif-variance",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/predictor-selection#thm-vif-variance",
-   "pds/variance-covariance#def-variance"
   ],
   [
    "rme/predictor-selection#thm-vif-variance",
@@ -12000,20 +11628,16 @@
    "rme/predictor-selection#def-vif"
   ],
   [
-   "rme/predictor-selection#thm-vif-variance",
-   "sds/correlation-regression#def-design-matrix"
+   "rme/proportional-hazards-models#cor-diffloghaz-log-HR",
+   "rme/proportional-hazards-models#def-difflog-hazard-from-baseline"
   ],
   [
-   "rme/predictor-selection#thm-vif-variance",
-   "sds/correlation-regression#def-slr-intercept"
+   "rme/proportional-hazards-models#cor-diffloghaz-log-HR",
+   "rme/proportional-hazards-models#def-hr-vs-baseline"
   ],
   [
-   "rme/predictor-selection#thm-vif-variance",
-   "sds/estimation#def-estimate"
-  ],
-  [
-   "rme/predictor-selection#thm-vif-variance",
-   "sds/intro-MLEs#def-mle"
+   "rme/proportional-hazards-models#cor-diffloghaz-log-HR",
+   "rme/proportional-hazards-models#thm-diff-loghaz"
   ],
   [
    "rme/proportional-hazards-models#def-base-cuhaz",
@@ -12021,11 +11645,23 @@
   ],
   [
    "rme/proportional-hazards-models#def-base-hazard",
-   "rme/intro-to-survival-analysis#def-hazard"
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/proportional-hazards-models#def-base-hazard",
+   "rme/proportional-hazards-models#def-cond-hazard"
   ],
   [
    "rme/proportional-hazards-models#def-base-loghaz",
-   "rme/proportional-hazards-models#def-loghaz"
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/proportional-hazards-models#def-base-loghaz",
+   "rme/proportional-hazards-models#def-cond-loghaz"
+  ],
+  [
+   "rme/proportional-hazards-models#def-baseline-surv",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/proportional-hazards-models#def-baseline-surv",
@@ -12052,12 +11688,28 @@
    "rme/proportional-hazards-models#thm-population-hazard"
   ],
   [
-   "rme/proportional-hazards-models#def-loghaz",
-   "mds/algebra-exponentials#def-natural-log"
+   "rme/proportional-hazards-models#def-difflog-hazard-from-baseline",
+   "rme/proportional-hazards-models#def-base-hazard"
   ],
   [
-   "rme/proportional-hazards-models#def-ph-model",
-   "mds/linear-algebra-vectors#def-linear-combination"
+   "rme/proportional-hazards-models#def-difflog-hazard-from-baseline",
+   "rme/proportional-hazards-models#def-diffloghaz"
+  ],
+  [
+   "rme/proportional-hazards-models#def-diffloghaz",
+   "rme/proportional-hazards-models#def-cond-loghaz"
+  ],
+  [
+   "rme/proportional-hazards-models#def-hr-vs-baseline",
+   "rme/intro-to-survival-analysis#def-hazard-ratio"
+  ],
+  [
+   "rme/proportional-hazards-models#def-hr-vs-baseline",
+   "rme/proportional-hazards-models#def-base-hazard"
+  ],
+  [
+   "rme/proportional-hazards-models#def-loghaz",
+   "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
    "rme/proportional-hazards-models#def-ph-model",
@@ -12066,6 +11718,10 @@
   [
    "rme/proportional-hazards-models#def-ph-model",
    "rme/proportional-hazards-models#def-difflog-hazard-from-baseline"
+  ],
+  [
+   "rme/proportional-hazards-models#def-pha",
+   "rme/intro-to-survival-analysis#def-hazard-ratio"
   ],
   [
    "rme/proportional-hazards-models#def-risk-score",
@@ -12090,6 +11746,14 @@
   [
    "rme/proportional-hazards-models#thm-exp-surv",
    "pds/random-variables#def-exponential"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-haz-from-loghaz",
+   "rme/proportional-hazards-models#def-cond-hazard"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-haz-from-loghaz",
+   "rme/proportional-hazards-models#def-cond-loghaz"
   ],
   [
    "rme/proportional-hazards-models#thm-ph-also",
@@ -12180,6 +11844,10 @@
    "rme/study-designs#def-set-logistic"
   ],
   [
+   "rme/study-designs#def-incidence-density-sampling",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
    "rme/study-designs#def-matched-conditional-lik",
    "rme/study-designs#def-matched-set"
   ],
@@ -12214,6 +11882,10 @@
   [
    "rme/study-designs#thm-incidence-density-sampling",
    "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/study-designs#thm-incidence-density-sampling",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
    "rme/study-designs#thm-matched-pairs-or",

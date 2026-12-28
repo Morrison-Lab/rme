@@ -644,7 +644,7 @@ Table&nbsp;1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 <p><strong>Common mistake</strong></p>
 </div>
 <div class="callout-content">
-<p>Estimating the median by fitting an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a> model (<span class="math inline">\(\hat\lambda = \text{events} / \text{total follow-up}\)</span>, then <span class="math inline">\({\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T\right]\mathclose{}} = 1/\hat\lambda\)</span>). That computes an exponential-model <strong>mean</strong>, not the nonparametric <strong>median</strong>, and answers a different question. A second error was reading the median off the wrong curve or the wrong row.</p>
+<p>Estimating the median by fitting an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a> model (<span class="math inline">\(\hat\lambda = \text{events} / \text{total follow-up}\)</span>, then <span class="math inline">\({\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T\right]\mathclose{}} = 1/\hat\lambda\)</span>). That computes an exponential-model <strong>mean</strong>, not the nonparametric <strong>median</strong>, and answers a different question. A second error was reading the median off the wrong curve or the wrong row.</p>
 </div>
 </div>
 </div>
@@ -765,7 +765,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </div>
 </figure>
 </div>
-<p>The exam also provided the estimated <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x">covariance matrix</a> of the coefficient estimates (on the <span class="math inline">\(\log(HR)\)</span> scale). The relevant entries are:</p>
+<p>The exam also provided the estimated <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of the coefficient estimates (on the <span class="math inline">\(\log(HR)\)</span> scale). The relevant entries are:</p>
 <p><span id="eqn-435898b1" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}}(\hat\beta_L) = 0.024840,
 \quad
 {\operatorname{Var}}(\hat\beta_H) = 0.021905,
@@ -785,10 +785,10 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <div class="callout-content">
 <p>Several patterns lost the most points here:</p>
 <ul>
-<li>Treating the question as “interpret the coefficients” and writing only the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a>, omitting the <strong><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a></strong>, the <strong>distribution functions</strong>, and the <strong>assumptions</strong>.</li>
+<li>Treating the question as “interpret the coefficients” and writing only the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a>, omitting the <strong><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a></strong>, the <strong>distribution functions</strong>, and the <strong>assumptions</strong>.</li>
 <li>Listing assumption <em>names</em> without <strong>showing where they are used</strong>, or writing the math without naming the assumption.</li>
 <li>Adding a spurious <strong>“<a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> is exponential”</strong> assumption. The Cox model leaves the baseline hazard <span class="math inline">\({\mathbb{h}}_0(t)\)</span> <strong>unspecified</strong>. <!-- check-term-links: allow: the bold is emphasis, not a new term --> Assuming a parametric form is wrong.</li>
-<li>Omitting one or more of the standalone distribution functions (<a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a>, <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a>, <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>, <a href="../chapters/proportional-hazards-models.html#def-loghaz">log-hazard</a>, <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>).</li>
+<li>Omitting one or more of the standalone distribution functions (<a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a>, <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a>, <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>, <a href="../chapters/proportional-hazards-models.html#def-loghaz">log-hazard</a>, <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>).</li>
 </ul>
 </div>
 </div>
@@ -797,7 +797,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <p><span class="proof-title"><em>Solution</em>. </span>A full-credit answer connects the likelihood to the linear predictor through a chain of named components and assumptions. Using <span class="math inline">\(\tilde X = (L, H, A, P, B, C)\)</span>:</p>
 <p><strong>Joint likelihood of the data set:</strong> <span id="eqn-60914129" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}\stackrel{\text{def}}{=}\mathbb{p}(\tilde Y = \tilde y, \tilde D = \tilde d \mid \mathbf X = \mathbf x)\]</span></span></p>
 <p><strong>Marginal likelihood contribution of observation <span class="math inline">\(i\)</span>:</strong> <span id="eqn-d16d0e80" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i = y_i, D_i = d_i \mid \tilde X_i = \tilde x_i)\]</span></span></p>
-<p><strong><em><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independent</a>-observations assumption</em></strong> (used to factor the likelihood): <span id="eqn-4eda36be" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i\]</span></span></p>
+<p><strong><em><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">Independent</a>-observations assumption</em></strong> (used to factor the likelihood): <span id="eqn-4eda36be" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i\]</span></span></p>
 <p><strong><em><a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">Non-informative censoring</a> assumption</em></strong> (used so each contribution reduces to survival and hazard terms): <span class="math inline">\(T_i \perp\!\!\!\perp C_i \mid \tilde X_i\)</span>, giving <span id="eqn-5ad70d43" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}_i \propto \mathopen{}\left[\mathbb{f}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}
 \mathopen{}\left[\mathbb{S}(y_i \mid \tilde x_i)\right]\mathclose{}^{1 - d_i}
 = \mathbb{S}(y_i \mid \tilde x_i)\cdot\mathopen{}\left[{\mathbb{h}}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}\]</span></span></p>
@@ -814,7 +814,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <p><strong><em>Logarithmic-<a href="../chapters/Intro-to-GLMs.html#sec-why-link">link</a> assumption</em></strong> (used to make the covariate factor a function of a linear predictor): <span id="eqn-c7b39e14" class="equation-anchor-auto"><span class="math display">\[\eta(t \mid \tilde x) = \eta_0(t) + \Delta\eta(\tilde x),
 \qquad
 \theta(\tilde x) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\tilde x)\right\}\mathclose{}}\]</span></span></p>
-<p><strong><em>Linear functional-form assumption</em></strong> (used to write the covariate term as a <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">linear combination</a>): <span id="eqn-75d80e36" class="equation-anchor-auto"><span class="math display">\[\Delta\eta(\tilde x) = \tilde x \cdot \tilde\beta
+<p><strong><em>Linear functional-form assumption</em></strong> (used to write the covariate term as a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a>): <span id="eqn-75d80e36" class="equation-anchor-auto"><span class="math display">\[\Delta\eta(\tilde x) = \tilde x \cdot \tilde\beta
 = \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c\]</span></span></p>
 <p>Notice that the baseline hazard <span class="math inline">\({\mathbb{h}}_0(t)\)</span> is carried along symbolically the whole time — we never assume a shape for it.</p>
 </div>
@@ -833,14 +833,14 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <ul>
 <li>Reporting the direction of the effect but omitting the <strong>magnitude</strong> (“X% higher/lower hazard”) or the <strong>reference group</strong>.</li>
 <li>Forgetting to say the estimate is <strong>adjusted for / holding constant</strong> the other covariates.</li>
-<li>Omitting <strong><a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">statistical significance</a></strong> (whether the 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">CI</a> excludes 1, or <span class="math inline">\(p &lt; 0.05\)</span>).</li>
+<li>Omitting <strong><a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistical significance</a></strong> (whether the 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">CI</a> excludes 1, or <span class="math inline">\(p &lt; 0.05\)</span>).</li>
 <li>Calling the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> a <strong>risk</strong> or an <strong><a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a></strong>. It is a ratio of <em>hazards</em>, not of risks or <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a>.</li>
 </ul>
 </div>
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>A complete interpretation has four parts: magnitude, <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level">reference group</a>, adjustment, and significance. For the smoking effect in <a href="#/tbl-wcgs" class="quarto-xref">Table&nbsp;2</a>:</p>
+<p><span class="proof-title"><em>Solution</em>. </span>A complete interpretation has four parts: magnitude, <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference group</a>, adjustment, and significance. For the smoking effect in <a href="#/tbl-wcgs" class="quarto-xref">Table&nbsp;2</a>:</p>
 <blockquote>
 <p>Adjusting for age, behavior pattern, overweight, and cholesterol, <strong>light smokers</strong> had an estimated hazard of incident CHD about <strong>43% higher</strong> than <strong>nonsmokers</strong> (<span class="math inline">\(\widehat{HR} = 1.43\)</span>); this hazard ratio is statistically significant at the 0.05 level, since the 95% CI <span class="math inline">\((1.05, 1.95)\)</span> excludes 1 (<span class="math inline">\(p = 0.023\)</span>).</p>
 <p><strong>Heavy smokers</strong> had an estimated hazard about <strong>118% higher</strong> (roughly double; <span class="math inline">\(\widehat{HR} = 2.18\)</span>) than nonsmokers, also adjusting for the other covariates; this hazard ratio is highly significant (<span class="math inline">\(p &lt; 0.001\)</span>, CI <span class="math inline">\((1.63, 2.91)\)</span>).</p>
@@ -877,7 +877,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </section><section id="sec-wald" class="slide level2" data-number="3.4"><h2>
 <span class="header-section-number">3.4</span> Comparing two coefficients: variance of a <em>difference</em>
 </h2>
-<p><em>Exam reference: <strong>Exercise 2.4</strong> (2 points) — test whether the hazard of incident CHD differs between heavy and light smokers; compute the <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic">z-statistic</a> and two-sided <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-value</a>.</em></p>
+<p><em>Exam reference: <strong>Exercise 2.4</strong> (2 points) — test whether the hazard of incident CHD differs between heavy and light smokers; compute the <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">z-statistic</a> and two-sided <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a>.</em></p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -887,21 +887,21 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <p><strong>Common mistake</strong></p>
 </div>
 <div class="callout-content">
-<p>This mistake was the <strong>single most consequential Part 2 error</strong>. To test <span class="math inline">\(H_0: \beta_H = \beta_L\)</span>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE">standard error</a> of <span class="math inline">\(\hat\beta_H - \hat\beta_L\)</span> was computed incorrectly in several ways:</p>
+<p>This mistake was the <strong>single most consequential Part 2 error</strong>. To test <span class="math inline">\(H_0: \beta_H = \beta_L\)</span>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of <span class="math inline">\(\hat\beta_H - \hat\beta_L\)</span> was computed incorrectly in several ways:</p>
 <ul>
-<li>Using a <strong>single <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov">covariance</a> entry</strong> <span class="math inline">\(\operatorname{Cov}(\hat\beta_L, \hat\beta_H)\)</span> as the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>.</li>
+<li>Using a <strong>single <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov" class="cross-site-xref">covariance</a> entry</strong> <span class="math inline">\(\operatorname{Cov}(\hat\beta_L, \hat\beta_H)\)</span> as the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>.</li>
 <li>
 <strong>Adding</strong> <span class="math inline">\(2\,\operatorname{Cov}\)</span> instead of <strong>subtracting</strong> it.</li>
 <li>Plugging in the <strong>hazard ratios</strong> (<span class="math inline">\(2.18\)</span>, <span class="math inline">\(1.43\)</span>) instead of the <strong>coefficients</strong> (<span class="math inline">\(0.78\)</span>, <span class="math inline">\(0.36\)</span>) in the numerator.</li>
-<li>Guessing a value for <span class="math inline">\(z\)</span> because the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom">variance-of-a-difference formula</a> was not on the formula sheet.</li>
+<li>Guessing a value for <span class="math inline">\(z\)</span> because the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom" class="cross-site-xref">variance-of-a-difference formula</a> was not on the formula sheet.</li>
 </ul>
 </div>
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>Work on the <span class="math inline">\(\log(HR)\)</span> (coefficient) scale, where the estimates are approximately <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">normal</a>. The point estimate of the difference is</p>
+<p><span class="proof-title"><em>Solution</em>. </span>Work on the <span class="math inline">\(\log(HR)\)</span> (coefficient) scale, where the estimates are approximately <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">normal</a>. The point estimate of the difference is</p>
 <p><span id="eqn-dcf05ab0" class="equation-anchor-auto"><span class="math display">\[\widehat{\Delta} = \hat\beta_H - \hat\beta_L = 0.78 - 0.36 = 0.42\]</span></span></p>
-<p>The variance of a <strong>difference</strong> of two estimates uses <strong>all three</strong> relevant entries of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x">covariance matrix</a>:</p>
+<p>The variance of a <strong>difference</strong> of two estimates uses <strong>all three</strong> relevant entries of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a>:</p>
 <p><span id="eqn-ce8e3ea5" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}}(\hat\beta_H - \hat\beta_L)
 = {\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L) - 2\,\operatorname{Cov}(\hat\beta_H, \hat\beta_L)\]</span></span></p>
 <p>The <span class="math inline">\(-2\,\operatorname{Cov}\)</span> term is essential — its sign is <strong>minus</strong> for a difference. Plugging in:</p>
@@ -922,7 +922,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <span id="cb6-14"><a aria-label="14"></a><span class="co">#&gt;  0.4200  0.1604  2.6180  0.0088</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>So <span class="math inline">\(z = 0.42 / 0.160 = 2.62\)</span>, two-sided <span class="math inline">\(p = 0.0088\)</span>. We <strong>reject</strong> <span class="math inline">\(H_0\)</span>: the hazard of CHD differs <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">significantly</a> between heavy and light smokers, holding the other covariates constant.</p>
+<p>So <span class="math inline">\(z = 0.42 / 0.160 = 2.62\)</span>, two-sided <span class="math inline">\(p = 0.0088\)</span>. We <strong>reject</strong> <span class="math inline">\(H_0\)</span>: the hazard of CHD differs <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">significantly</a> between heavy and light smokers, holding the other covariates constant.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -932,14 +932,14 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p>Compare with the <strong>naive</strong> standard error that ignores the covariance, <span class="math inline">\(\sqrt{{\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L)} = 0.216\)</span>. Because <span class="math inline">\(\hat\beta_H\)</span> and <span class="math inline">\(\hat\beta_L\)</span> are <em>positively</em> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlated</a>, subtracting <span class="math inline">\(2\,\operatorname{Cov}\)</span> makes the correct SE (0.160) <strong>smaller</strong>, which sharpens the test. Using a single covariance cell as the variance gave a wildly wrong SE and an absurd <span class="math inline">\(z\)</span>.</p>
+<p>Compare with the <strong>naive</strong> standard error that ignores the covariance, <span class="math inline">\(\sqrt{{\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L)} = 0.216\)</span>. Because <span class="math inline">\(\hat\beta_H\)</span> and <span class="math inline">\(\hat\beta_L\)</span> are <em>positively</em> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlated</a>, subtracting <span class="math inline">\(2\,\operatorname{Cov}\)</span> makes the correct SE (0.160) <strong>smaller</strong>, which sharpens the test. Using a single covariance cell as the variance gave a wildly wrong SE and an absurd <span class="math inline">\(z\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 </section><section id="sec-ci-hr" class="slide level2" data-number="3.5"><h2>
 <span class="header-section-number">3.5</span> A confidence interval for a hazard ratio: build it on the log scale, then exponentiate</h2>
-<p><em>Exam reference: <strong>Exercise 2.5</strong> (2 points) — a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence interval</a> for the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> comparing heavy to light smokers.</em></p>
+<p><em>Exam reference: <strong>Exercise 2.5</strong> (2 points) — a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> comparing heavy to light smokers.</em></p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -952,7 +952,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <ul>
 <li>Forming the interval directly on the HR scale, <span class="math inline">\(\widehat{HR} \pm 1.96 \cdot \text{SE}\)</span> (e.g.&nbsp;<span class="math inline">\(1.52 \pm 0.31\)</span>), instead of on the log scale.</li>
 <li>Building the log-scale interval correctly but <strong>never exponentiating</strong>, then reporting a log-scale interval as if it were the HR (sometimes even declaring “significant” while the reported interval contained 1).</li>
-<li>Reusing the wrong SE from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald test</a> in <a href="#/sec-wald" class="quarto-xref">Section&nbsp;3.4</a>.</li>
+<li>Reusing the wrong SE from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald test</a> in <a href="#/sec-wald" class="quarto-xref">Section&nbsp;3.4</a>.</li>
 </ul>
 </div>
 </div>

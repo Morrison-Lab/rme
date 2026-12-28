@@ -402,7 +402,9 @@ text-align: center;
 </section><section class="slide level2"><p>The models in earlier chapters assumed that the outcomes <span class="math inline">\(Y_1, \ldots, Y_n\)</span> were mutually independent given the covariates. Many epidemiologic studies collect data in <strong>clusters</strong>: repeated measurements on the same person, patients treated at the same hospital, or houses in the same county <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a></span>. Observations in the same cluster tend to resemble one another more than observations in different clusters, so the independence assumption fails. Ignoring that correlation usually makes standard errors too small, because the data carry less information than the same number of independent observations would <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a></span>.</p>
 <p>Two kinds of model term describe clusters.</p>
 </section><section class="slide level2"><div id="def-fixed-effect" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Fixed effect)</strong></span> A <strong>fixed effect</strong> is a model term whose coefficient the model treats as an unknown constant, such as the effect of a specific treatment or the mean of a specific group; the goal is to estimate that particular value <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Fixed effect)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the definition names a kind of model term, and the example after it shows one in an equation -->
+<p>A <strong>fixed effect</strong> is a term of a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> whose <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> the model treats as an unknown constant, such as the effect of a specific <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatment</a> or the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of a specific group <!-- check-prose-symbols: allow: names one kind of quantity, not one mean used here --> <span class="citation" data-cites="wikipedia_fixed_effect rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. The goal is to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> that particular value.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fixed-effect" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A treatment fixed effect)</strong></span> In a trial comparing a new blood-pressure drug with a placebo, let <span class="math inline">\(X = 1\)</span> for the drug group and <span class="math inline">\(X = 0\)</span> for the placebo group, and suppose that the mean systolic blood pressure (in mmHg) is <span id="eqn-a4d0a003" class="equation-anchor-auto"><span class="math display">\[
@@ -421,7 +423,7 @@ text-align: center;
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-random-effect" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Random effect)</strong></span> A <strong>random effect</strong> is a model term that treats the groups in the data as a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> from a larger <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of groups <span class="citation" data-cites="wikipedia_random_effect"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>: each group’s effect is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, and the groups’ effects are drawn from a common distribution, such as <span id="eqn-a999ed3b" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 2 (Random effect)</strong></span> A <strong>random effect</strong> is a model term that treats the groups in the data as a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> from a larger <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of groups <span class="citation" data-cites="wikipedia_random_effect"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>: each group’s effect is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, and the groups’ effects are drawn from a common distribution, such as <span id="eqn-a999ed3b" class="equation-anchor-auto"><span class="math display">\[
 \alpha_1, \ldots, \alpha_a \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}.
 \]</span></span> For these groups, the model’s parameters are the parameters of that distribution, especially its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma_\alpha^2\)</span> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The effects of the particular groups in the data are not parameters, but we can still <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> them from the data.</p>
 </div>
@@ -454,7 +456,7 @@ text-align: center;
 <p>Two <a href="#/def-random-effect">random effects</a> are <strong>nested</strong> when each group of one belongs to exactly one group of the other <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-nested-effects" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Casks of paste within deliveries)</strong></span> The <code>Pastes</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> record the strength of a chemical paste that arrived in 10 deliveries. Three casks from each delivery were tested, twice each. Each cask came in exactly one delivery, so casks are <a href="#/def-nested-effects">nested</a> within deliveries, as <a href="#/fig-nested-effects" class="quarto-xref">Figure&nbsp;1</a> shows.</p>
+<p><span class="theorem-title"><strong>Example 4 (Casks of paste within deliveries)</strong></span> The <code>Pastes</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> record the strength of a chemical paste that arrived in 10 deliveries. Three casks from each delivery were tested, twice each. Each cask came in exactly one delivery, so casks are <a href="#/def-nested-effects">nested</a> within deliveries, as <a href="#/fig-nested-effects" class="quarto-xref">Figure&nbsp;1</a> shows.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>pastes_cells <span class="ot">&lt;-</span> <span class="fu">subset</span>(Pastes, batch <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>))</span>
 <span id="cb3-2"><a aria-label="2"></a>pastes_cells <span class="ot">&lt;-</span> <span class="fu">unique</span>(pastes_cells[<span class="fu">c</span>(<span class="st">"batch"</span>, <span class="st">"sample"</span>)])</span>
 <span id="cb3-3"><a aria-label="3"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(pastes_cells) <span class="sc">+</span></span>
@@ -484,7 +486,7 @@ Figure&nbsp;1: Each cask belongs to one delivery. Filled cells mark the casks th
 <p>Two <a href="#/def-random-effect">random effects</a> are <strong>crossed</strong> when every group of one appears together with every group of the other <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-crossed-effects" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Penicillin solutions on assay plates)</strong></span> The <code>Penicillin</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> come from a study that tested 6 penicillin solutions <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation --> on each of 24 plates of bacteria. The variable <code>sample</code> is the letter of the solution. Every solution was tested on every plate, so solutions and plates are crossed, <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation --> as <a href="#/fig-crossed-effects" class="quarto-xref">Figure&nbsp;2</a> shows.</p>
+<p><span class="theorem-title"><strong>Example 5 (Penicillin solutions on assay plates)</strong></span> The <code>Penicillin</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> come from a study that tested 6 penicillin solutions <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation --> on each of 24 plates of bacteria. The variable <code>sample</code> is the letter of the solution. Every solution was tested on every plate, so solutions and plates are crossed, <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation --> as <a href="#/fig-crossed-effects" class="quarto-xref">Figure&nbsp;2</a> shows.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>penicillin_cells <span class="ot">&lt;-</span> <span class="fu">subset</span>(Penicillin, plate <span class="sc">%in%</span> letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>])</span>
 <span id="cb4-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(penicillin_cells) <span class="sc">+</span></span>
 <span id="cb4-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> plate, <span class="at">y =</span> sample) <span class="sc">+</span></span>
@@ -583,7 +585,7 @@ Y_{ij} \stackrel{\text{def}}{=}\mu + \alpha_i + \epsilon_{ij},
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-dyestuff" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Batches of dyestuff)</strong></span> The <code>Dyestuff</code> data in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> record the yield of dyestuff (in grams of standard color) from <span class="math inline">\(m = 5\)</span> preparations in each of <span class="math inline">\(a = 6\)</span> batches of an intermediate product. The batches are a sample of all the batches the process could produce, so a one-way random-effects model treats <span class="math inline">\(\alpha_i\)</span> as the deviation of batch <span class="math inline">\(i\)</span>’s mean yield from the overall mean <span class="math inline">\(\mu\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 9 (Batches of dyestuff)</strong></span> The <code>Dyestuff</code> data in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> record the yield of dyestuff (in grams of standard color) from <span class="math inline">\(m = 5\)</span> preparations in each of <span class="math inline">\(a = 6\)</span> batches of an intermediate product. The batches are a sample of all the batches the process could produce, so a one-way random-effects model treats <span class="math inline">\(\alpha_i\)</span> as the deviation of batch <span class="math inline">\(i\)</span>’s mean yield from the overall mean <span class="math inline">\(\mu\)</span>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">with</span>(Dyestuff, <span class="fu">tapply</span>(Yield, Batch, mean))</span>
 <span id="cb5-2"><a aria-label="2"></a><span class="co">#&gt;    A    B    C    D    E    F </span></span>
@@ -835,7 +837,7 @@ Y_{ij} \stackrel{\text{def}}{=}\mu + \alpha_i + \epsilon_{ij},
 &amp;&amp; \text{(round to one decimal place)}
 \end{aligned}
 \tag{16}\]</span></span></p>
-<p>The <code>lmer()</code> function in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> fits the same model by restricted maximum likelihood (REML); <code>(1 | Batch)</code> requests a random intercept for each batch:</p>
+<p>The <code>lmer()</code> function in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> fits the same model by restricted maximum likelihood (REML); <code>(1 | Batch)</code> requests a random intercept for each batch:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>dyestuff_lmer <span class="ot">&lt;-</span> <span class="fu">lmer</span>(Yield <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> Batch), <span class="at">data =</span> Dyestuff)</span>
 <span id="cb7-2"><a aria-label="2"></a><span class="fu">VarCorr</span>(dyestuff_lmer) <span class="sc">|&gt;</span> <span class="fu">as.data.frame</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -849,7 +851,7 @@ Y_{ij} \stackrel{\text{def}}{=}\mu + \alpha_i + \epsilon_{ij},
 </div>
 <p>In this balanced design with a positive moment estimate, the REML estimates match the method-of-moments estimates.</p>
 </div>
-<p>The method-of-moments estimate <span class="math inline">\(\hat{\sigma}_\alpha^2\)</span> is negative whenever <span class="math inline">\(\text{MSA} &lt; \text{MSE}\)</span>, which is impossible for a variance; likelihood-based methods such as REML constrain the estimate to be nonnegative, and they also handle unbalanced designs <span class="citation" data-cites="rocke2021epi204 bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+<p>The method-of-moments estimate <span class="math inline">\(\hat{\sigma}_\alpha^2\)</span> is negative whenever <span class="math inline">\(\text{MSA} &lt; \text{MSE}\)</span>, which is impossible for a variance; likelihood-based methods such as REML constrain the estimate to be nonnegative, and they also handle unbalanced designs <span class="citation" data-cites="rocke2021epi204 bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </section><section id="nested-random-effects-1" class="slide level2" data-number="2.3"><h2>
 <span class="header-section-number">2.3</span> Nested random effects</h2>
 <p>A model can have more than one level of <a href="#/def-random-effect">random effects</a>. When each lower-level group belongs to exactly one higher-level group, the random effects are <strong>nested</strong> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
@@ -862,7 +864,7 @@ Y_{ijk} \stackrel{\text{def}}{=}\mu + L_i + B_{ij} + \epsilon_{ijk},
 </div>
 <p>By the same argument as <a href="#/thm-ems-one-way" class="quarto-xref">Theorem&nbsp;2</a>, the expected mean squares of the nested ANOVA are <span class="math inline">\({\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}} = br\sigma_L^2 + r\sigma_B^2 + \sigma^2\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}} = r\sigma_B^2 + \sigma^2\)</span>, and <span class="math inline">\({\mathbb{E}\mathopen{}\left[\text{MS}_E\right]\mathclose{}} = \sigma^2\)</span> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. So the correct <span class="math inline">\(F\)</span> test for laboratories divides <span class="math inline">\(\text{MS}_L\)</span> by <span class="math inline">\(\text{MS}_B\)</span>, not by <span class="math inline">\(\text{MS}_E\)</span>.</p>
 </section><section class="slide level2"><div id="exm-coop" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (A cooperative trial)</strong></span> The <code>coop</code> data in the <code>MASS</code> package <span class="citation" data-cites="venables2002modern"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> come from a cooperative trial in which <span class="math inline">\(a = 6\)</span> laboratories each analyzed <span class="math inline">\(b = 3\)</span> batches, a month apart, with <span class="math inline">\(r = 2\)</span> replicates per batch. We use the measurements of specimen <code>S1</code>:</p>
+<p><span class="theorem-title"><strong>Example 14 (A cooperative trial)</strong></span> The <code>coop</code> data in the <code>MASS</code> package <span class="citation" data-cites="venables2002modern"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> come from a cooperative trial in which <span class="math inline">\(a = 6\)</span> laboratories each analyzed <span class="math inline">\(b = 3\)</span> batches, a month apart, with <span class="math inline">\(r = 2\)</span> replicates per batch. We use the measurements of specimen <code>S1</code>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>coop2 <span class="ot">&lt;-</span> <span class="fu">subset</span>(MASS<span class="sc">::</span>coop, Spc <span class="sc">==</span> <span class="st">"S1"</span>)</span>
 <span id="cb8-2"><a aria-label="2"></a><span class="fu">anova</span>(<span class="fu">lm</span>(Conc <span class="sc">~</span> Lab <span class="sc">+</span> Lab<span class="sc">:</span>Bat, <span class="at">data =</span> coop2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -964,7 +966,7 @@ Y_{ijk} \stackrel{\text{def}}{=}\mu + L_i + B_{ij} + \epsilon_{ijk},
 <div id="def-crossed-re" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Two-way crossed random-effects model)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: random-effects -->
-<p>Suppose that each of <span class="math inline">\(b\)</span> penicillin solutions is measured once on each of <span class="math inline">\(a\)</span> plates. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation --> Let <span class="math inline">\(Y_{ij}\)</span> be the measurement of solution <span class="math inline">\(j\)</span> on plate <span class="math inline">\(i\)</span>. The <strong>two-way <a href="#/def-crossed-effects">crossed random-effects</a> model</strong> is <span class="citation" data-cites="wiktionary_two-way wiktionary_crossed wiktionary_model"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
+<p>Suppose that each of <span class="math inline">\(b\)</span> penicillin solutions is measured once on each of <span class="math inline">\(a\)</span> plates. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation --> Let <span class="math inline">\(Y_{ij}\)</span> be the measurement of solution <span class="math inline">\(j\)</span> on plate <span class="math inline">\(i\)</span>. The <strong>two-way <a href="#/def-crossed-effects">crossed random-effects</a> model</strong> is <span class="citation" data-cites="wiktionary_two-way wiktionary_crossed wiktionary_model"><a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
 <p><span id="eq-crossed-re"><span class="math display">\[
 Y_{ij} \stackrel{\text{def}}{=}\mu+ P_i + S_j + \epsilon_{ij}
 \tag{19}\]</span></span></p>
@@ -1137,13 +1139,13 @@ Figure&nbsp;3: The diameters differ between solutions more than between plates. 
 <p><strong>Video lecture</strong></p>
 </div>
 <div class="callout-content">
-<p>Richard McElreath’s <a href="https://www.youtube.com/watch?v=jh3RltVrQ-Q"><em>Multilevel Models</em></a> (Statistical Rethinking 2026, Lecture B01) introduces multilevel models and <a href="#/def-partial-pooling">partial pooling</a>. <!-- check-forward-crossrefs: allow: describes what a reading covers --> The lecture fits these models using <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm">Bayesian inference</a>. The same model structures can also be fit by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>, as this chapter does with <code>lmer()</code> <span class="citation" data-cites="mcelreath2026rethinking"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+<p>Richard McElreath’s <a href="https://www.youtube.com/watch?v=jh3RltVrQ-Q"><em>Multilevel Models</em></a> (Statistical Rethinking 2026, Lecture B01) introduces multilevel models and <a href="#/def-partial-pooling">partial pooling</a>. <!-- check-forward-crossrefs: allow: describes what a reading covers --> The lecture fits these models using <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm" class="cross-site-xref">Bayesian inference</a>. The same model structures can also be fit by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood</a>, as this chapter does with <code>lmer()</code> <span class="citation" data-cites="mcelreath2026rethinking"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
 </div>
 </div>
 </div>
-<p>A <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model" class="cross-site-xref">multilevel model</a> is a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> whose coefficients are allowed to vary by group, with the group-level coefficients themselves given a model <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 12]</a></span>. The <a href="#/def-random-effect">random-effects</a> models in <a href="#/def-one-way-re" class="quarto-xref">Definition&nbsp;6</a> and <a href="#/def-nested-re" class="quarto-xref">Definition&nbsp;9</a> are the simplest multilevel models.</p>
+<p>A <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model" class="cross-site-xref">multilevel model</a> is a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> whose coefficients are allowed to vary by group, with the group-level coefficients themselves given a model <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[11, Ch. 12]</a></span>. The <a href="#/def-random-effect">random-effects</a> models in <a href="#/def-one-way-re" class="quarto-xref">Definition&nbsp;6</a> and <a href="#/def-nested-re" class="quarto-xref">Definition&nbsp;9</a> are the simplest multilevel models.</p>
 </section><section class="slide level2"><div id="exm-radon-data" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Radon in Minnesota homes)</strong></span> <span class="citation" data-cites="gelman2006data">Gelman and Hill <a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 12]</a></span> analyze measurements of indoor radon, a radioactive gas that can cause lung cancer, from 919 houses in 85 Minnesota counties. We use the copy of these data distributed with the <code>rstanarm</code> R package <span class="citation" data-cites="goodrich2024rstanarm"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>:</p>
+<p><span class="theorem-title"><strong>Example 18 (Radon in Minnesota homes)</strong></span> <span class="citation" data-cites="gelman2006data">Gelman and Hill <a href="#/references" role="doc-biblioref" onclick="">[11, Ch. 12]</a></span> analyze measurements of indoor radon, a radioactive gas that can cause lung cancer, from 919 houses in 85 Minnesota counties. We use the copy of these data distributed with the <code>rstanarm</code> R package <span class="citation" data-cites="goodrich2024rstanarm"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>:</p>
 <ul>
 <li>
 <code>log_radon</code>: <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural log</a> of the radon measurement in the house;</li>
@@ -1178,9 +1180,9 @@ Y_{ij} &amp;= \mu_j + \epsilon_{ij}, &amp; \epsilon_{ij} &amp;\ \sim_{\operatorn
 <p>The second equation gives the county <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> <span class="math inline">\(\mu_j\)</span> a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>, which is what makes this model multilevel. Without the second equation, the 85 county means would be 85 unrelated parameters.</p>
 </div>
 <p>Substituting the second line of <a href="#/eq-multilevel-radon" class="quarto-xref">Equation&nbsp;24</a> into the first gives the <a href="#/def-one-way-re">one-way random-effects model</a>, with the indices swapped and with group sizes that can differ. Here <span class="math inline">\(j\)</span> is the group (the county) and <span class="math inline">\(i\)</span> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> (the house), in the opposite order from <a href="#/def-one-way-re" class="quarto-xref">Definition&nbsp;6</a>. County <span class="math inline">\(j\)</span> has <span class="math inline">\(n_j\)</span> houses, instead of the same number <span class="math inline">\(m\)</span> in every group.</p>
-<p>Let <span class="math inline">\(\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j\)</span> denote the true mean log radon level in county <span class="math inline">\(j\)</span>. There are three ways to estimate it <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 12]</a></span>: <a href="#/def-complete-pooling">complete pooling</a>, <a href="#/def-no-pooling">no pooling</a>, and <a href="#/def-partial-pooling">partial pooling</a>.</p>
+<p>Let <span class="math inline">\(\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j\)</span> denote the true mean log radon level in county <span class="math inline">\(j\)</span>. There are three ways to estimate it <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[11, Ch. 12]</a></span>: <a href="#/def-complete-pooling">complete pooling</a>, <a href="#/def-no-pooling">no pooling</a>, and <a href="#/def-partial-pooling">partial pooling</a>.</p>
 </section><section class="slide level2"><div id="def-complete-pooling" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (Complete pooling)</strong></span> Suppose that there are <span class="math inline">\(G\)</span> groups, that group <span class="math inline">\(j\)</span> has <span class="math inline">\(n_j\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="math inline">\(y_{1j}, \ldots, y_{n_j j}\)</span>, and that all the groups together have <span class="math inline">\(n\)</span>. <strong>Complete pooling</strong> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> every group’s mean by the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of all <span class="math inline">\(n\)</span> outcomes <span class="citation" data-cites="wiktionary_complete wiktionary_pooling"><a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 11 (Complete pooling)</strong></span> Suppose that there are <span class="math inline">\(G\)</span> groups, that group <span class="math inline">\(j\)</span> has <span class="math inline">\(n_j\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="math inline">\(y_{1j}, \ldots, y_{n_j j}\)</span>, and that all the groups together have <span class="math inline">\(n\)</span>. <strong>Complete pooling</strong> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> every group’s mean by the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of all <span class="math inline">\(n\)</span> outcomes <span class="citation" data-cites="wiktionary_complete wiktionary_pooling"><a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>:</p>
 <p><span id="eq-complete-pooling"><span class="math display">\[
 \hat{\mu}_j^{\text{complete}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{j=1}^{G} \sum_{i=1}^{n_j} y_{ij}
 \tag{25}\]</span></span></p>
@@ -1218,7 +1220,7 @@ Figure&nbsp;4: <a href="#/def-complete-pooling">Complete pooling</a> treats all 
 </div>
 </div>
 </section><section class="slide level2"><div id="def-no-pooling" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (No pooling)</strong></span> Suppose that group <span class="math inline">\(j\)</span> has <span class="math inline">\(n_j\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="math inline">\(y_{1j}, \ldots, y_{n_j j}\)</span>. <strong>No pooling</strong> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> each group’s mean by the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> <span class="math inline">\(\bar{y}_j\)</span> of that group’s own outcomes <span class="citation" data-cites="wiktionary_no wiktionary_pooling"><a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 12 (No pooling)</strong></span> Suppose that group <span class="math inline">\(j\)</span> has <span class="math inline">\(n_j\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="math inline">\(y_{1j}, \ldots, y_{n_j j}\)</span>. <strong>No pooling</strong> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> each group’s mean by the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> <span class="math inline">\(\bar{y}_j\)</span> of that group’s own outcomes <span class="citation" data-cites="wiktionary_no wiktionary_pooling"><a href="#/references" role="doc-biblioref" onclick="">[14]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>:</p>
 <p><span id="eq-no-pooling"><span class="math display">\[
 \hat{\mu}_j^{\text{none}} \stackrel{\text{def}}{=}\bar{y}_j
 \tag{26}\]</span></span></p>
@@ -1272,7 +1274,7 @@ Figure&nbsp;5: <a href="#/def-no-pooling">No-pooling</a> <a href="https://morris
 </div>
 </div>
 </section><section class="slide level2"><div id="def-partial-pooling" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Partial pooling)</strong></span> Suppose that the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> of all the groups follow a <a href="#/def-one-way-re">random-intercept model</a>, in which group <span class="math inline">\(j\)</span> has mean <span class="math inline">\(\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j\)</span> (<a href="#/def-one-way-re" class="quarto-xref">Definition&nbsp;6</a>). <strong>Partial pooling</strong> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> each group’s mean by its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a>, given all the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <!-- check-prose-symbols: allow: the display equation shows the expected value --> <span class="citation" data-cites="wiktionary_partial wiktionary_pooling"><a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 13 (Partial pooling)</strong></span> Suppose that the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> of all the groups follow a <a href="#/def-one-way-re">random-intercept model</a>, in which group <span class="math inline">\(j\)</span> has mean <span class="math inline">\(\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j\)</span> (<a href="#/def-one-way-re" class="quarto-xref">Definition&nbsp;6</a>). <strong>Partial pooling</strong> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> each group’s mean by its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a>, given all the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <!-- check-prose-symbols: allow: the display equation shows the expected value --> <span class="citation" data-cites="wiktionary_partial wiktionary_pooling"><a href="#/references" role="doc-biblioref" onclick="">[14]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>:</p>
 <p><span id="eq-def-partial-pooling"><span class="math display">\[
 \hat{\mu}_j^{\text{partial}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mu+ \alpha_j \mid\text{data}\right]\mathclose{}}
 \tag{27}\]</span></span></p>
@@ -1374,7 +1376,7 @@ Figure&nbsp;6: <a href="#/def-partial-pooling">Partial pooling</a> moves the <a 
 \qquad
 w_j \stackrel{\text{def}}{=}\frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\alpha^2},
 \tag{28}\]</span></span></p>
-<p>a weighted average of the group’s sample mean and the overall mean, with weights proportional to their <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precisions</a> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 12]</a></span>.</p>
+<p>a weighted average of the group’s sample mean and the overall mean, with weights proportional to their <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precisions</a> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[11, Ch. 12]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>In the <a href="#/def-one-way-re">random-intercept model</a>, different groups are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, and the parameters are known. Only the <span class="math inline">\(n_j\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> of group <span class="math inline">\(j\)</span>, <span class="math inline">\(y_{1j}, \ldots, y_{n_j j}\)</span>, depend on its mean <span class="math inline">\(\mu_j\)</span>. Given <span class="math inline">\(\mu_j\)</span>, those outcomes are independent with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu_j, \sigma^2\right)\mathclose{}}\)</span>, and <span class="math inline">\(\mu_j\)</span> itself has distribution <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma_\alpha^2\right)\mathclose{}}\)</span>.</p>
@@ -1455,7 +1457,7 @@ w_j \stackrel{\text{def}}{=}\frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\a
 </section><section class="slide level2"><div id="def-shrinkage" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 14 (Shrinkage, shrunk estimate)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a comparison of two estimates, with no formula of its own -->
-<p>A group’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> is <strong>shrunk</strong> <!-- check-prose-symbols: allow: any estimate, not one with a symbol --> when a method moves it from the group’s own <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> toward a value shared by all the groups. This movement is called <strong>shrinkage</strong> <span class="citation" data-cites="rocke2021epi204 wiktionary_shrinkage"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
+<p>A group’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> is <strong>shrunk</strong> <!-- check-prose-symbols: allow: any estimate, not one with a symbol --> when a method moves it from the group’s own <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> toward a value shared by all the groups. This movement is called <strong>shrinkage</strong> <span class="citation" data-cites="rocke2021epi204 wiktionary_shrinkage"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-radon-shrinkage" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Shrinkage of county mean radon levels)</strong></span> <a href="#/exm-partial-pooling" class="quarto-xref">Example&nbsp;22</a> fits the <a href="#/def-one-way-re">random-intercept model</a> to the radon <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. Its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> parameters are:</p>
@@ -1707,11 +1709,11 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 <p><strong>Video lecture</strong></p>
 </div>
 <div class="callout-content">
-<p>Richard McElreath’s <a href="https://www.youtube.com/watch?v=Nv2rm1s9q6I"><em>Multilevel Model Expansion</em></a> (Statistical Rethinking 2026, Lecture B02) continues Lecture B01’s treatment of multilevel models, again using <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm">Bayesian inference</a> <span class="citation" data-cites="mcelreath2026rethinking"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+<p>Richard McElreath’s <a href="https://www.youtube.com/watch?v=Nv2rm1s9q6I"><em>Multilevel Model Expansion</em></a> (Statistical Rethinking 2026, Lecture B02) continues Lecture B01’s treatment of multilevel models, again using <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm" class="cross-site-xref">Bayesian inference</a> <span class="citation" data-cites="mcelreath2026rethinking"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
 </div>
 </div>
 </div>
-<p>Covariates enter a multilevel model as <a href="#/def-fixed-effect">fixed effects</a>, and their coefficients can also vary by group <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 12]</a></span>. For house <span class="math inline">\(i\)</span> in county <span class="math inline">\(j\)</span> with floor <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(x_{ij}\)</span>:</p>
+<p>Covariates enter a multilevel model as <a href="#/def-fixed-effect">fixed effects</a>, and their coefficients can also vary by group <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[11, Ch. 12]</a></span>. For house <span class="math inline">\(i\)</span> in county <span class="math inline">\(j\)</span> with floor <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(x_{ij}\)</span>:</p>
 <ul>
 <li>the <strong>varying-intercept</strong> model is <span class="math inline">\(Y_{ij} = \beta_0 + \alpha_j + \beta_1 x_{ij} + \epsilon_{ij}\)</span>;</li>
 <li>the <strong>varying-intercept, varying-slope</strong> model is <span class="math inline">\(Y_{ij} = \beta_0 + \alpha_j + (\beta_1 + \gamma_j) x_{ij} + \epsilon_{ij}\)</span>, where each county’s pair <span class="math inline">\((\alpha_j, \gamma_j)\)</span> is <a href="https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn" class="cross-site-xref">bivariate normal</a> with mean zero.</li>
@@ -1773,7 +1775,7 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 <p><span class="theorem-title"><strong>Definition 15 (Generalized linear mixed model, GLMM)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a class of models; @eq-glmm shows one member -->
 <!-- check-example-placement: allow: @eq-glmm and @exm-cbpp follow -->
-<p>A <strong>generalized linear mixed model</strong> (<strong>GLMM</strong>) is a <a href="../chapters/Intro-to-GLMs.html#def-glm">generalized linear model</a> with <a href="#/def-random-effect">random effects</a> added to its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="citation" data-cites="dobson4e gelman2006data wikipedia_generalized_linear_mixed_model wikipedia_glmm"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 14]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span>.</p>
+<p>A <strong>generalized linear mixed model</strong> (<strong>GLMM</strong>) is a <a href="../chapters/Intro-to-GLMs.html#def-glm">generalized linear model</a> with <a href="#/def-random-effect">random effects</a> added to its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="citation" data-cites="dobson4e gelman2006data wikipedia_generalized_linear_mixed_model wikipedia_glmm"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[11, Ch. 14]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
 </div>
 </section><section class="slide level2"><p>For a <a href="https://morrison-lab.github.io/sds/data.html#def-binary" class="cross-site-xref">binary outcome</a> with <a href="#/def-one-way-re">random intercept terms</a>, the <a href="#/def-glmm">GLMM</a> is</p>
 <p><span id="eq-glmm"><span class="math display">\[
@@ -1781,9 +1783,9 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 \qquad
 \alpha_j \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}
 \tag{35}\]</span></span></p>
-<p><span class="citation" data-cites="dobson4e gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 14]</a></span>. Each group’s <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> are multiplied by <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\)</span>, so about 95% of groups have odds within a factor of <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\pm 2\sigma_\alpha\right\}\mathclose{}}\)</span> of the odds for a typical group <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
+<p><span class="citation" data-cites="dobson4e gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[11, Ch. 14]</a></span>. Each group’s <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> are multiplied by <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\)</span>, so about 95% of groups have odds within a factor of <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\pm 2\sigma_\alpha\right\}\mathclose{}}\)</span> of the odds for a typical group <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </section><section class="slide level2"><div id="exm-cbpp" class="theorem example">
-<p><span class="theorem-title"><strong>Example 27 (Contagious bovine pleuropneumonia)</strong></span> The <code>cbpp</code> data in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> record the number of new cases of contagious bovine pleuropneumonia in 15 herds of zebu cattle in Ethiopia, each observed in up to four periods. The herds are a sample of all herds, so we model herd as a random effect and period as a <a href="#/def-fixed-effect">fixed effect</a>:</p>
+<p><span class="theorem-title"><strong>Example 27 (Contagious bovine pleuropneumonia)</strong></span> The <code>cbpp</code> data in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> record the number of new cases of contagious bovine pleuropneumonia in 15 herds of zebu cattle in Ethiopia, each observed in up to four periods. The herds are a sample of all herds, so we model herd as a random effect and period as a <a href="#/def-fixed-effect">fixed effect</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>cbpp_glmer <span class="ot">&lt;-</span> <span class="fu">glmer</span>(</span>
 <span id="cb27-2"><a aria-label="2"></a>  <span class="fu">cbind</span>(incidence, size <span class="sc">-</span> incidence) <span class="sc">~</span> period <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> herd),</span>
@@ -1807,11 +1809,11 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 </section></section><section><section id="sec-gee" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Marginal models and generalized estimating equations</h1>
 
-</section><section class="slide level2"><p>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of a <a href="#/def-mixed-model">mixed-effects</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> compare <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> within one group. Some questions are about the whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a> instead, such as how much an intervention would reduce the average <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> across all herds.</p>
+</section><section class="slide level2"><p>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of a <a href="#/def-mixed-model">mixed-effects</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> compare <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> within one group. Some questions are about the whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> instead, such as how much an intervention would reduce the average <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> across all herds.</p>
 </section><section class="slide level2"><div id="def-marginal-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 16 (Marginal model, population-averaged model)</strong></span> Let <span class="math inline">\(Y_{ij}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(j\)</span> in cluster <span class="math inline">\(i\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\)</span> be its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, and let <span class="math inline">\(g\)</span> be a <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a>. A <strong>marginal model</strong> (or <strong><a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>-averaged model</strong>) is a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> for the mean outcome averaged over the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of clusters, with no <a href="#/def-random-effect">random effects</a>:</p>
 <p><span id="eq-marginal-model"><span class="math display">\[g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{36}\]</span></span></p>
-<p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
+<p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-model" class="theorem example">
 <p><span class="theorem-title"><strong>Example 28 (A typical herd and the average herd)</strong></span> The <a href="#/def-mixed-model">mixed model</a> in <a href="#/exm-cbpp" class="quarto-xref">Example&nbsp;27</a> has a separate <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a new case for each herd. A typical herd has <span class="math inline">\(\alpha_j = 0\)</span>.</p>
@@ -1872,7 +1874,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 </div>
 </div>
 </section><section class="slide level2"><div id="def-working-correlation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Working correlation)</strong></span> A <strong>working <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is an assumed <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 17 (Working correlation)</strong></span> A <strong>working <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is an assumed <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-working-correlation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 29 (Two working correlations for four repeated measurements)</strong></span> Suppose that each person is measured four times. An <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independence</a> <a href="#/def-working-correlation">working correlation</a> assumes that the four measurements are <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a>. A first-order autoregressive working correlation assumes that measurements closer in time are more alike. In <a href="#/fig-working-correlation" class="quarto-xref">Figure&nbsp;9</a>, neighboring measurements have a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.5, and each further step in time multiplies the correlation by 0.5 again.</p>
@@ -1922,7 +1924,7 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/pds/independence.html#def
 </section><section class="slide level2"><div id="def-exchangeable-correlation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Exchangeable working correlation)</strong></span> An <strong><a href="https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable" class="cross-site-xref">exchangeable</a> working <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is a <a href="#/def-working-correlation">working correlation</a> that gives every pair of <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in a cluster the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\(\rho\)</span>. For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> of cluster <span class="math inline">\(i\)</span>, with <span class="math inline">\(j \ne k\)</span>:</p>
 <p><span id="eq-exchangeable-correlation"><span class="math display">\[{\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{37}\]</span></span></p>
-<p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
+<p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exchangeable-correlation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 30 (Animals in the same herd)</strong></span> The cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> give <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> of animals, so they do not say which animals were seen in more than one period. We therefore assume the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> for every pair of animals in a herd, whether or not the two were observed in the same period. <a href="#/fig-exchangeable-correlation" class="quarto-xref">Figure&nbsp;10</a> shows the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> for four animals with a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.03.</p>
@@ -1957,10 +1959,10 @@ Figure&nbsp;10: <a href="#/def-exchangeable-correlation">Exchangeable working co
 \underbrace{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i)}_{n_i \times 1}
 = \mathbf{0}_{p \times 1}
 \tag{38}\]</span></span></p>
-<p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
+<p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gee" class="theorem example">
-<p><span class="theorem-title"><strong>Example 31 (Period effects averaged over herds)</strong></span> We fit a <a href="#/def-marginal-model">marginal model</a> to the <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with <code>geeglm()</code> from the <code>geepack</code> package <span class="citation" data-cites="halekoh2006geepack"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> is between animals, so the data need one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per animal. We therefore first expand the herd <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> into 842 rows. Each row is one animal in one period.</p>
+<p><span class="theorem-title"><strong>Example 31 (Period effects averaged over herds)</strong></span> We fit a <a href="#/def-marginal-model">marginal model</a> to the <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with <code>geeglm()</code> from the <code>geepack</code> package <span class="citation" data-cites="halekoh2006geepack"><a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlation</a> is between animals, so the data need one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per animal. We therefore first expand the herd <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> into 842 rows. Each row is one animal in one period.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>cbpp_animals <span class="ot">&lt;-</span></span>
 <span id="cb32-2"><a aria-label="2"></a>  cbpp <span class="sc">|&gt;</span></span>
@@ -2042,7 +2044,7 @@ Figure&nbsp;11: <a href="../chapters/binary-outcome-associations.html#def-OR">Od
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-gee-robust" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Robust standard errors need many clusters). </span>GEE software reports a robust (“sandwich”) <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> by default, which uses the spread of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> in each cluster instead of trusting the <a href="#/def-working-correlation">working correlation</a>. If the clusters are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of each other, the model for the mean is correct, and there are many clusters, then the coefficient <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> and the robust standard errors remain valid even if the <a href="#/def-working-correlation">working correlation</a> is wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>. With fewer than 30 to 40 clusters, the robust <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> estimate tends to be too small, so true <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypotheses</a> are rejected too often <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>. The <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have only 15 herds, so the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for the <a href="#/def-marginal-model">marginal model</a> in <a href="#/fig-gee" class="quarto-xref">Figure&nbsp;11</a> are probably too narrow.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Robust standard errors need many clusters). </span>GEE software reports a robust (“sandwich”) <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> by default, which uses the spread of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> in each cluster instead of trusting the <a href="#/def-working-correlation">working correlation</a>. If the clusters are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of each other, the model for the mean is correct, and there are many clusters, then the coefficient <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> and the robust standard errors remain valid even if the <a href="#/def-working-correlation">working correlation</a> is wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>. With fewer than 30 to 40 clusters, the robust <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> estimate tends to be too small, so true <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypotheses</a> are rejected too often <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>. The <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have only 15 herds, so the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for the <a href="#/def-marginal-model">marginal model</a> in <a href="#/fig-gee" class="quarto-xref">Figure&nbsp;11</a> are probably too narrow.</p>
 </div>
 </section><section class="slide level2"><div id="rem-gee-row-order" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Sort the rows by cluster first). </span>Both packages treat each run of consecutive <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> with the same <code>id</code> as one cluster. If the rows of a cluster are not together, the software <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> too many clusters, as <a href="#/exm-gee-row-order" class="quarto-xref">Example&nbsp;32</a> shows.</p>
@@ -2201,41 +2203,41 @@ Table&nbsp;1: Comparison of <code>geepack</code> 1.3.13 and <code>gee</code> 4.1
 <li>
 <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 11, on clustered and longitudinal data</li>
 <li>
-<span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span> <a href="https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_7">Chapter 7</a>
+<span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span> <a href="https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_7">Chapter 7</a>
 </li>
-<li><span class="citation" data-cites="gelman2006data">Gelman and Hill <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span></li>
+<li><span class="citation" data-cites="gelman2006data">Gelman and Hill <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span></li>
 <li>
-<span class="citation" data-cites="jiming2021">Jiang and Nguyen <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>
+<span class="citation" data-cites="jiming2021">Jiang and Nguyen <a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>
 <ul>
 <li>by UC Davis Statistics Professor and GGE faculty member <a href="https://www.stat.ucdavis.edu/~jiang/">Jiming Jiang</a>
 </li>
 </ul>
 </li>
-<li><span class="citation" data-cites="faraway2016extending">Faraway <a href="#/references" role="doc-biblioref" onclick="">[23]</a></span></li>
-<li><span class="citation" data-cites="mcculloch2008generalized">McCulloch et al. <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span></li>
-<li><span class="citation" data-cites="hedeker2006">Hedeker and Gibbons <a href="#/references" role="doc-biblioref" onclick="">[25]</a></span></li>
-<li><span class="citation" data-cites="wakefield2013">Wakefield <a href="#/references" role="doc-biblioref" onclick="">[26]</a></span></li>
-<li><span class="citation" data-cites="zuur2009">Zuur <a href="#/references" role="doc-biblioref" onclick="">[27]</a></span></li>
-<li><span class="citation" data-cites="DigglePeter2013AoLD">Diggle et al. <a href="#/references" role="doc-biblioref" onclick="">[28]</a></span></li>
+<li><span class="citation" data-cites="faraway2016extending">Faraway <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span></li>
+<li><span class="citation" data-cites="mcculloch2008generalized">McCulloch et al. <a href="#/references" role="doc-biblioref" onclick="">[25]</a></span></li>
+<li><span class="citation" data-cites="hedeker2006">Hedeker and Gibbons <a href="#/references" role="doc-biblioref" onclick="">[26]</a></span></li>
+<li><span class="citation" data-cites="wakefield2013">Wakefield <a href="#/references" role="doc-biblioref" onclick="">[27]</a></span></li>
+<li><span class="citation" data-cites="zuur2009">Zuur <a href="#/references" role="doc-biblioref" onclick="">[28]</a></span></li>
+<li><span class="citation" data-cites="DigglePeter2013AoLD">Diggle et al. <a href="#/references" role="doc-biblioref" onclick="">[29]</a></span></li>
 <li>
-<span class="citation" data-cites="fitzmaurice2012">Fitzmaurice et al. <a href="#/references" role="doc-biblioref" onclick="">[29]</a></span>
+<span class="citation" data-cites="fitzmaurice2012">Fitzmaurice et al. <a href="#/references" role="doc-biblioref" onclick="">[30]</a></span>
 <ul>
 <li>The <a href="https://content.sph.harvard.edu/fitzmaur/ala2e/">book’s website</a> has the datasets, lecture slides, and example programs in SAS, Stata, and R.</li>
 </ul>
 </li>
-<li><span class="citation" data-cites="fitzmaurice2009">Fitzmaurice et al. <a href="#/references" role="doc-biblioref" onclick="">[30]</a></span></li>
-<li><span class="citation" data-cites="galecki2013">Gałecki and Burzykowski <a href="#/references" role="doc-biblioref" onclick="">[31]</a></span></li>
-<li><span class="citation" data-cites="congdon2020">Congdon <a href="#/references" role="doc-biblioref" onclick="">[32]</a></span></li>
-<li><span class="citation" data-cites="molenberghs2005">Molenberghs and Verbeke <a href="#/references" role="doc-biblioref" onclick="">[33]</a></span></li>
-<li><span class="citation" data-cites="VerbekeGeert2000LMMf">Verbeke and Molenberghs <a href="#/references" role="doc-biblioref" onclick="">[34]</a></span></li>
+<li><span class="citation" data-cites="fitzmaurice2009">Fitzmaurice et al. <a href="#/references" role="doc-biblioref" onclick="">[31]</a></span></li>
+<li><span class="citation" data-cites="galecki2013">Gałecki and Burzykowski <a href="#/references" role="doc-biblioref" onclick="">[32]</a></span></li>
+<li><span class="citation" data-cites="congdon2020">Congdon <a href="#/references" role="doc-biblioref" onclick="">[33]</a></span></li>
+<li><span class="citation" data-cites="molenberghs2005">Molenberghs and Verbeke <a href="#/references" role="doc-biblioref" onclick="">[34]</a></span></li>
+<li><span class="citation" data-cites="VerbekeGeert2000LMMf">Verbeke and Molenberghs <a href="#/references" role="doc-biblioref" onclick="">[35]</a></span></li>
 <li>
-<span class="citation" data-cites="alday_embrace_uncertainty">Alday et al. <a href="#/references" role="doc-biblioref" onclick="">[35]</a></span>
+<span class="citation" data-cites="alday_embrace_uncertainty">Alday et al. <a href="#/references" role="doc-biblioref" onclick="">[36]</a></span>
 <ul>
 <li>This free online book fits <a href="#/def-mixed-model">mixed models</a> in Julia, with the <code>MixedModels.jl</code> package. One of its authors, Douglas Bates, is also an author of <code>lme4</code>.</li>
 </ul>
 </li>
 <li>
-<span class="citation" data-cites="jewell2016analysis">Jewell and Hubbard <a href="#/references" role="doc-biblioref" onclick="">[36]</a></span>
+<span class="citation" data-cites="jewell2016analysis">Jewell and Hubbard <a href="#/references" role="doc-biblioref" onclick="">[37]</a></span>
 <ul>
 <li>by UC Berkeley professors</li>
 </ul>
@@ -2255,155 +2257,160 @@ Table&nbsp;1: Comparison of <code>geepack</code> 1.3.13 and <code>gee</code> 4.1
 <div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. Available: <a href="https://doi.org/10.1201/9781315182780">https://doi.org/10.1201/9781315182780</a>
 </div>
 </div>
-<div id="ref-wikipedia_random_effect" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_fixed_effect" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Fixed effects model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Fixed_effects_model">https://en.wikipedia.org/wiki/Fixed_effects_model</a>
+</div>
+</div>
+<div id="ref-wikipedia_random_effect" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Random effect — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Random_effect">https://en.wikipedia.org/wiki/Random_effect</a>
 </div>
 </div>
 <div id="ref-bates2015lme4" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">D. Bates, M. Mächler, B. Bolker, and S. Walker, <span>“Fitting linear mixed-effects models using <span class="nocase">lme4</span>,”</span> <em>Journal of Statistical Software</em>, vol. 67, no. 1, pp. 1–48, 2015, doi: <a href="https://doi.org/10.18637/jss.v067.i01">10.18637/jss.v067.i01</a>.</div>
 </div>
 <div id="ref-venables2002modern" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">W. N. Venables and B. D. Ripley, <em>Modern applied statistics with <span>S</span></em>, 4th ed. New York: Springer, 2002. doi: <a href="https://doi.org/10.1007/978-0-387-21706-2">10.1007/978-0-387-21706-2</a>.</div>
 </div>
 <div id="ref-wiktionary_two-way" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Two-way — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/two-way">https://en.wiktionary.org/wiki/two-way</a>
 </div>
 </div>
 <div id="ref-wiktionary_crossed" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Crossed — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/crossed">https://en.wiktionary.org/wiki/crossed</a>
 </div>
 </div>
 <div id="ref-wiktionary_model" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Model — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/model">https://en.wiktionary.org/wiki/model</a>
 </div>
 </div>
 <div id="ref-mcelreath2026rethinking" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">R. McElreath, <span>“Statistical rethinking 2026.”</span> Lecture videos, YouTube, 2026. Available: <a href="https://github.com/rmcelreath/stat_rethinking_2026">https://github.com/rmcelreath/stat_rethinking_2026</a>
 </div>
 </div>
 <div id="ref-gelman2006data" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">A. Gelman and J. Hill, <em>Data analysis using regression and multilevel/hierarchical models</em>. in Analytical methods for social research. Cambridge, MA: Cambridge University Press, 2007.</div>
 </div>
 <div id="ref-goodrich2024rstanarm" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">B. Goodrich, J. Gabry, I. Ali, and S. Brilleman, <em><span class="nocase">rstanarm</span>: <span>Bayesian</span> applied regression modeling via <span>Stan</span></em>. 2024. Available: <a href="https://mc-stan.org/rstanarm/">https://mc-stan.org/rstanarm/</a>
 </div>
 </div>
 <div id="ref-wiktionary_complete" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Complete — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/complete">https://en.wiktionary.org/wiki/complete</a>
 </div>
 </div>
 <div id="ref-wiktionary_pooling" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Pooling — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/pooling">https://en.wiktionary.org/wiki/pooling</a>
 </div>
 </div>
 <div id="ref-wiktionary_no" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“No — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/no">https://en.wiktionary.org/wiki/no</a>
 </div>
 </div>
 <div id="ref-wiktionary_partial" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Partial — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/partial">https://en.wiktionary.org/wiki/partial</a>
 </div>
 </div>
 <div id="ref-wiktionary_shrinkage" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Shrinkage — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/shrinkage">https://en.wiktionary.org/wiki/shrinkage</a>
 </div>
 </div>
 <div id="ref-wikipedia_generalized_linear_mixed_model" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Generalized linear mixed model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Generalized_linear_mixed_model">https://en.wikipedia.org/wiki/Generalized_linear_mixed_model</a>
 </div>
 </div>
 <div id="ref-wikipedia_glmm" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
+<div class="csl-left-margin">[19] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“GLMM — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/GLMM">https://en.wikipedia.org/wiki/GLMM</a>
 </div>
 </div>
 <div id="ref-gallis2020xtgeebcv" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div>
+<div class="csl-left-margin">[20] </div>
 <div class="csl-right-inline">J. A. Gallis, F. Li, and E. L. Turner, <span>“Xtgeebcv: A command for bias-corrected sandwich variance estimation for <span>GEE</span> analyses of cluster randomized trials,”</span> <em>The Stata Journal</em>, vol. 20, no. 2, pp. 363–381, 2020, doi: <a href="https://doi.org/10.1177/1536867X20931001">10.1177/1536867X20931001</a>.</div>
 </div>
 <div id="ref-halekoh2006geepack" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[20] </div>
+<div class="csl-left-margin">[21] </div>
 <div class="csl-right-inline">U. Halekoh, S. Højsgaard, and J. Yan, <span>“The <span>R</span> package geepack for generalized estimating equations,”</span> <em>Journal of Statistical Software</em>, vol. 15, no. 2, pp. 1–11, 2006, doi: <a href="https://doi.org/10.18637/jss.v015.i02">10.18637/jss.v015.i02</a>.</div>
 </div>
 <div id="ref-vittinghoff2e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div>
+<div class="csl-left-margin">[22] </div>
 <div class="csl-right-inline">E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, <em>Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models</em>, 2nd ed. Springer, 2012. Available: <a href="https://doi.org/10.1007/978-1-4614-1353-0">https://doi.org/10.1007/978-1-4614-1353-0</a>
 </div>
 </div>
 <div id="ref-jiming2021" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div>
+<div class="csl-left-margin">[23] </div>
 <div class="csl-right-inline">J. Jiang and T. Nguyen, <em>Linear and generalized linear mixed models and their applications</em>, Second edition. in Springer series in statistics. New York, NY: Springer, 2021. doi: <a href="https://doi.org/10.1007/978-1-0716-1282-8">10.1007/978-1-0716-1282-8</a>.</div>
 </div>
 <div id="ref-faraway2016extending" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div>
+<div class="csl-left-margin">[24] </div>
 <div class="csl-right-inline">J. J. Faraway, <em>Extending the linear model with r: Generalized linear, mixed effects and nonparametric regression models</em>, 2nd ed. Chapman; Hall/CRC, 2016. doi: <a href="https://doi.org/10.1201/9781315382722">10.1201/9781315382722</a>.</div>
 </div>
 <div id="ref-mcculloch2008generalized" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div>
+<div class="csl-left-margin">[25] </div>
 <div class="csl-right-inline">C. E. McCulloch, Searle Shayle R, and J. M. Neuhaus, <em>Generalized, linear, and mixed models</em>, 2nd ed., vol. 651. John Wiley &amp; Sons, 2008.</div>
 </div>
 <div id="ref-hedeker2006" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[25] </div>
+<div class="csl-left-margin">[26] </div>
 <div class="csl-right-inline">D. R. Hedeker and R. D. Gibbons, <em>Longitudinal data analysis</em>. in Wiley series in probability and statistics. Hoboken, N.J: Wiley-Interscience, 2006.</div>
 </div>
 <div id="ref-wakefield2013" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[26] </div>
+<div class="csl-left-margin">[27] </div>
 <div class="csl-right-inline">Jon. Wakefield, <em>Bayesian and frequentist regression methods</em>, 1st ed. 2013. in Springer series in statistics. New York, NY: Springer New York, 2013.</div>
 </div>
 <div id="ref-zuur2009" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[27] </div>
+<div class="csl-left-margin">[28] </div>
 <div class="csl-right-inline">A. F. Zuur, <em>Mixed effects models and extensions in ecology with r</em>. in Statistics for biology and health. New York ; Springer, 2009.</div>
 </div>
 <div id="ref-DigglePeter2013AoLD" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[28] </div>
+<div class="csl-left-margin">[29] </div>
 <div class="csl-right-inline">P. Diggle, S. Zeger, P. Heagerty, and K.-Y. Liang, <em>Analysis of longitudinal data</em>, Second edition., vol. 25. in Oxford statistical science series, vol. 25. United Kingdom: Oxford University Press, 2013, pp. xv–xv.</div>
 </div>
 <div id="ref-fitzmaurice2012" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[29] </div>
+<div class="csl-left-margin">[30] </div>
 <div class="csl-right-inline">G. M. Fitzmaurice, N. M. Laird, and J. H. Ware, <em>Applied longitudinal analysis</em>, 2nd ed., vol. 998. in Wiley series in probability and statistics, vol. 998. Chicester: Wiley, 2012. doi: <a href="https://doi.org/10.1002/9781119513469">10.1002/9781119513469</a>.</div>
 </div>
 <div id="ref-fitzmaurice2009" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[30] </div>
+<div class="csl-left-margin">[31] </div>
 <div class="csl-right-inline">G. M. Fitzmaurice, M. Davidian, G. Verbeke, and G. Molenberghs, <em>Longitudinal data analysis</em>. in Chapman &amp; hall/CRC handbooks of modern statistical methods. Boca Raton: CRC Press, 2009. doi: <a href="https://doi.org/10.1201/9781420011579">10.1201/9781420011579</a>.</div>
 </div>
 <div id="ref-galecki2013" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[31] </div>
+<div class="csl-left-margin">[32] </div>
 <div class="csl-right-inline">A. T. Gałecki and Tomasz. Burzykowski, <em>Linear mixed-effects models using <span>R</span> : A step-by-step approach</em>. in Springer texts in statistics. New York, NY: Springer, 2013. doi: <a href="https://doi.org/10.1007/978-1-4614-3900-4">10.1007/978-1-4614-3900-4</a>.</div>
 </div>
 <div id="ref-congdon2020" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[32] </div>
+<div class="csl-left-margin">[33] </div>
 <div class="csl-right-inline">P. D. Congdon, <em>Bayesian hierarchical models: With applications using <span>R</span>, second edition</em>, 2nd edition. Milton: CRC Press, 2020.</div>
 </div>
 <div id="ref-molenberghs2005" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[33] </div>
+<div class="csl-left-margin">[34] </div>
 <div class="csl-right-inline">Geert. Molenberghs and Geert. Verbeke, <em>Models for discrete longitudinal data</em>. in Springer series in statistics. New York: Springer Science+Business Media, Inc., 2005. doi: <a href="https://doi.org/10.1007/0-387-28980-1">10.1007/0-387-28980-1</a>.</div>
 </div>
 <div id="ref-VerbekeGeert2000LMMf" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[34] </div>
+<div class="csl-left-margin">[35] </div>
 <div class="csl-right-inline">G. Verbeke and G. Molenberghs, <em>Linear mixed models for longitudinal data</em>, 1st ed. in Springer series in statistics. New York, NY: SpringerLink (Online service); Springer, 2000. doi: <a href="https://doi.org/10.1007/978-1-4419-0300-6">10.1007/978-1-4419-0300-6</a>.</div>
 </div>
 <div id="ref-alday_embrace_uncertainty" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[35] </div>
+<div class="csl-left-margin">[36] </div>
 <div class="csl-right-inline">P. Alday, R. Kliegl, and D. Bates, <span>“Embrace uncertainty: Mixed-effects models with <span>Julia</span>.”</span> Available: <a href="https://embraceuncertaintybook.com/">https://embraceuncertaintybook.com/</a>
 </div>
 </div>
 <div id="ref-jewell2016analysis" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[36] </div>
+<div class="csl-left-margin">[37] </div>
 <div class="csl-right-inline">N. P. Jewell and A. E. Hubbard, <em>Analysis of longitudinal studies in epidemiology</em>. in Chapman &amp; hall/CRC texts in statistical science. Taylor &amp; Francis, 2016. Available: <a href="https://books.google.com/books?id=-LoLPQAACAAJ">https://books.google.com/books?id=-LoLPQAACAAJ</a>
 </div>
 </div>
