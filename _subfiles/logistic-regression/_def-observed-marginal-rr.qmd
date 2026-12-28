@@ -1,0 +1,16 @@
+:::{#def-observed-marginal-rr}
+#### Observed marginal risk ratio, OMRR, associational risk ratio
+
+<!-- wiktionary-link: no-entry: Observed marginal risk ratio, OMRR, associational risk ratio -->
+
+The **observed marginal risk ratio**, also called the **OMRR** or the **associational risk ratio**,
+is the [risk ratio](#def-RR) that compares [exposure](@pds:def-exposure) level 1 with level 0,
+computed from the two [observed marginal risks](#def-observed-marginal-risk)
+[@hernan2020causal, Section 1.5].
+It is denoted $\text{OMRR}$:
+
+$$
+\text{OMRR} \eqdef \frac{\prob\paren{1}}{\prob\paren{0}}
+$$ {#eq-def-observed-marginal-rr}
+
+:::
