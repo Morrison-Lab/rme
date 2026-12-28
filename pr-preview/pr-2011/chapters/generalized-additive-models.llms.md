@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 21:42:45 (UTC)
+Last modified: 2026-12-28: 22:01:04 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1882,7 +1882,7 @@ You can mix smooth and parametric terms freely. Parametric terms contribute conv
 > | `by` | factor for per-level smooths | predictor-by-factor interactions |
 > | `id` | label for sharing smoothness across smooths | when two or more smooths should share a single $\lambda$, e.g. `s(x1, id = 1) + s(x2, id = 1)` |
 > | `m` | order of the penalty derivative | rarely; default penalizes 2nd derivative |
-> | `pc` | constraint point | when you need the smooth to pass through 0 at a chosen $x$ |
+> | `pc` | place where the smooth must equal 0 | when you need the smooth to pass through 0 at a chosen $x$ |
 >
 > Table 5: Arguments of the function [`mgcv::s()`](https://rdrr.io/pkg/mgcv/man/s.html), which adds a smooth term to a [GAM](#def-gam).
 

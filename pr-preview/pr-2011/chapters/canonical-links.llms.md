@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-28: 21:42:45 (UTC)
+Last modified: 2026-12-28: 22:01:04 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -555,7 +555,7 @@ The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\
 > >
 > > Figure 2: The three hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) (dots) and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$ (curve). Each dashed line is one $y_{i}- \mu_i$.
 >
-> Each $y_{i}- \mu_i$ is added up twice, once as it is and once multiplied by $x_{i}$:
+> The terms $y_{i}- \mu_i$ are summed twice: once unweighted, and once weighted by $x_{i}$:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}\mathopen{}\left({(0, 1)}^{\top}\right)\mathclose{}
