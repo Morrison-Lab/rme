@@ -1,8 +1,8 @@
 :::{#def-sign-function}
 #### Sign function
 
-The **sign function** $\signt$ takes a [real number](@mcs:def-real-number) $\predvar$
-and returns $1$, $0$, or $-1$ [@wiktionary_sign_function; @wikipedia_sign_function]:
+The **sign function** $\signt$ is the [function](@mcs:def-function) of a [real number](@mcs:def-real-number) $\predvar$
+whose value is $1$, $0$, or $-1$ [@wiktionary_sign_function; @wikipedia_sign_function]:
 
 $$
 \signt(\predvar) \eqdef
