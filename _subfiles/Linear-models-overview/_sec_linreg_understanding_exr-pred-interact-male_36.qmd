@@ -1,15 +1,6 @@
-:::{#exr-pred-interact-male_36}
-What's the mean birthweight for a male born at 36 weeks?
+::: {#exr-pred-interact-male_36}
+#### Mean birthweight of males in the interaction model
 
-```{r}
-#| code-fold: false
-#| echo: false
-bw_lm2 |>
-  parameters() |>
-  print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
+[Estimate](@sds:def-estimate) the mean birthweight of males born at 36 weeks from the [coefficients](#def-linear-predictor) in @tbl-bw-model-coefs-interact.
 
 :::

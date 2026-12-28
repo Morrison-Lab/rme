@@ -1,3 +1,6 @@
-:::{#exr-pred-fem-interact}
-According to this model, what's the mean birthweight for a female born at 36 weeks?
+::: {#exr-pred-fem-interact}
+#### Mean birthweight of females in the interaction model
+
+[Estimate](@sds:def-estimate) the mean birthweight of females born at 36 weeks from the [coefficients](#def-linear-predictor) in @tbl-bw-model-coefs-interact.
+
 :::

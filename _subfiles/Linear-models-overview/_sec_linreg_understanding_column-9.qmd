@@ -1,9 +1,8 @@
-:::{.column width=45%}
+::: {.column width=45%}
+
+::: {#tbl-bw-model-coefs-strat}
 
 ```{r}
-#| label: tbl-bw-model-coefs-strat
-#| tbl-cap: "Birthweight model - stratified betas"
-
 bw_lm_strat <-
   bw |>
   lm(
@@ -12,10 +11,14 @@ bw_lm_strat <-
   )
 
 bw_lm_strat |>
-  parameters() |>
-  print_md(
+  parameters::parameters() |>
+  parameters::print_md(
     select = "{estimate}"
   )
 ```
+
+[Coefficient](#def-linear-predictor) [estimates](@sds:def-estimate) of the model with a separate [intercept term](#def-linear-predictor) and [slope](@mds:def-slope) for each sex, [fitted](@sds:def-fitted-model) to the `birthweight` [data](@sds:def-data-set)
+
+:::
 
 :::

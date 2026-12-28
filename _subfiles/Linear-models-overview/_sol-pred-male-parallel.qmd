@@ -1,0 +1,31 @@
+::: {.solution}
+#### Estimating the mean birthweight of males at 36 weeks
+
+@tbl-lm-parallel gives the [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate).
+
+```{r}
+#| label: pred-male-parallel
+#| code-fold: true
+pred_male <-
+  coef(bw_lm1)[["(Intercept)"]] +
+  coef(bw_lm1)[["sexmale"]] +
+  coef(bw_lm1)[["age"]] * 36
+pred_male
+```
+
+$$
+\ba
+\estmeanf{1, 36}
+&= \eb_0 + \eb_M \cdot 1 + \eb_A \cdot 36
+&& \text{(male)}
+\\
+&= `r coef(bw_lm1)[["(Intercept)"]]` + `r coef(bw_lm1)[["sexmale"]]` \cdot 1 + `r coef(bw_lm1)[["age"]]` \cdot 36
+&& \text{(estimates)}
+\\
+&= `r pred_male`
+\ea
+$$ {#eq-pred-parallel-male-36}
+
+The [estimated](@sds:def-estimate) mean birthweight is `r round(pred_male)` grams.
+
+:::

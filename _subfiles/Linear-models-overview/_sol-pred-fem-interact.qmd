@@ -1,0 +1,29 @@
+::: {.solution}
+#### Estimating the mean birthweight of females from the interaction model
+
+@tbl-bw-model-coefs-interact gives the [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate).
+
+```{r}
+#| label: pred-fem-interact
+#| code-fold: true
+pred_female <- coef(bw_lm2)[["(Intercept)"]] + coef(bw_lm2)[["age"]] * 36
+pred_female
+```
+
+$$
+\ba
+\estmeanf{0, 36}
+&= \eb_0 + \eb_M \cdot 0 + \eb_A \cdot 36 + \eb_{AM} \cdot \paren{36 \cdot 0}
+&& \text{(female)}
+\\
+&= \eb_0 + \eb_A \cdot 36
+&& \text{(drop the zero terms)}
+\\
+&= `r pred_female`
+&& \text{(estimates)}
+\ea
+$$ {#eq-pred-interact-female-36}
+
+The [estimated](@sds:def-estimate) mean birthweight is `r round(pred_female)` grams.
+
+:::

@@ -1,0 +1,32 @@
+::: {.solution}
+#### Estimating the mean birthweight of females at 36 weeks
+
+@tbl-lm-parallel gives the [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate).
+
+```{r}
+#| label: pred-fem-parallel
+#| code-fold: true
+pred_female <- coef(bw_lm1)[["(Intercept)"]] + coef(bw_lm1)[["age"]] * 36
+pred_female
+
+# or, with the built-in function:
+new_female <- tibble(sex = "female", age = 36)
+predict(bw_lm1, newdata = new_female)
+```
+
+$$
+\ba
+\estmeanf{0, 36}
+&= \eb_0 + \eb_M \cdot 0 + \eb_A \cdot 36
+&& \text{(female)}
+\\
+&= `r coef(bw_lm1)[["(Intercept)"]]` + `r coef(bw_lm1)[["sexmale"]]` \cdot 0 + `r coef(bw_lm1)[["age"]]` \cdot 36
+&& \text{(estimates)}
+\\
+&= `r pred_female`
+\ea
+$$ {#eq-pred-parallel-female-36}
+
+The [estimated](@sds:def-estimate) mean birthweight is `r round(pred_female)` grams.
+
+:::
