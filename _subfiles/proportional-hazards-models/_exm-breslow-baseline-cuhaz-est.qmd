@@ -9,7 +9,7 @@ Subjects 1 and 3 are [censored](#def-right-censor) in year 5.
 
 All four subjects are in the [risk set](#def-risk-set) in year 2,
 and subject 4 has left it by year 4.
-By @def-breslow-baseline-cuhaz-est, the [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](#def-base-cuhaz) in year 4 is:
+The [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](#def-base-cuhaz) in year 4 is:
 
 $$
 \ba
