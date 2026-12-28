@@ -42,6 +42,8 @@ bw_lm2 |>
 
 @tbl-mod-intx shows the same standard errors,
 with the [confidence intervals](@sds:def-confidence-interval) and [p-values](@sds:def-p-value) that they give.
+So we can compute confidence intervals, [hypothesis tests](@sds:sec-hypothesis-tests), and p-values
+exactly as in the one-variable case.
 
 {{< include _subfiles/Linear-models-overview/_tbl-mod-intx.qmd >}}
 
