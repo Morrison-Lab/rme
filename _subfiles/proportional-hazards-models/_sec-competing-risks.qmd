@@ -147,14 +147,14 @@ at 5 years of follow-up:
 The cumulative incidence at time $t$ is calculated as:
 
 $$
-\hat{F}_k(t) = \sum_{t_i \le t} \eskmf{t_{i-1}} \times \frac{d_{ki}}{n_i}
-$$
+\ecumincf{k}{t} = \sum_{t_i \le t} \eskmf{t_{i-1}} \cd \frac{d_{ki}}{\nobs_i}
+$$ {#eq-cumulative-incidence-est}
 
 where:
 
 - $t_i$ are the ordered event times
 - $d_{ki}$ is the number of type-$k$ events at time $t_i$
-- $n_i$ is the [number at risk](#def-number-at-risk) at time $t_i$
+- $\nobs_i$ is the [number at risk at time](#def-number-at-risk) $t_i$
 - $\eskmf{t_{i-1}}$ is the [Kaplan-Meier estimate](#def-KM-estimator) of event-free survival
   just before time $t_i$
 

@@ -23,7 +23,7 @@ By @cor-fine-gray-cif, the men with low bone density have <!-- check-term-links:
 
 $$
 \ba
-F_1(5)
+\cumincf{1}{5}
 &= 1 - (1 - `r base_cif`)^{`r fracture_ratio`}
 && \text{(substitute)}
 \\
