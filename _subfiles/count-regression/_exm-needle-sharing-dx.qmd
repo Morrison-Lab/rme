@@ -30,7 +30,7 @@ when $\outvar_i = 0$, the deviance residual is $-\sqrt{2 \emean_i}$.
 The horizontal axis of that panel is $\logf{\emean_i}$.
 
 If the model were right,
-the [standardized Pearson residuals](#def-standardized-pearson-residual) would have a [variance](@pds:def-variance) of about 1.
+the [standardized Pearson residuals](#def-pois-std-pearson-residual) would have a [variance](@pds:def-variance) of about 1.
 Here their [sample variance](@sds:def-sample-variance) is `r round(var(needles_std_resid), 1)`,
 and `r sum(needles_std_resid > 10)` of the `r length(needles_std_resid)` participants have a standardized Pearson residual above 10.
 So the [counts](@sds:def-count) vary more than this model allows,

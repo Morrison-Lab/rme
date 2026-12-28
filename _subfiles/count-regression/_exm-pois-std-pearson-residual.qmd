@@ -1,0 +1,71 @@
+:::{#exm-pois-std-pearson-residual}
+#### The participant with the highest leverage in the needle-sharing model
+
+```{r}
+#| include: false
+needles_pearson <- residuals(glm1, type = "pearson")
+needles_leverage <- hatvalues(glm1)
+top_id <- which.max(needles_leverage)
+top_pearson <- needles_pearson[[top_id]]
+top_leverage <- needles_leverage[[top_id]]
+top_shrink <- sqrt(1 - top_leverage)
+top_std <- top_pearson / top_shrink
+```
+
+In the needle-sharing [Poisson regression model](#def-poisson-reg),
+the participant with the highest [leverage](#def-leverage-glm) has $\leverage{\iobs} \approx `r round(top_leverage, 3)`$.
+Their [Pearson residual](#def-pois-pearson-residual) is $r_\iobs \approx `r round(top_pearson, 2)`$.
+Their [standardized Pearson residual](#def-pois-std-pearson-residual) is:
+
+$$
+\ba
+r_{p,\iobs}
+&= \frac{r_\iobs}{\sqrt{1 - \leverage{\iobs}}}
+&& \text{(standardized Pearson residual)}
+\\
+&\approx \frac{`r round(top_pearson, 2)`}{\sqrt{1 - `r round(top_leverage, 3)`}}
+&& \text{(substitute)}
+\\
+&\approx `r round(top_std, 2)`
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-pois-std-pearson-residual}
+
+@fig-pois-std-pearson compares the two [residuals](#def-resid-fitted) of every participant.
+
+:::: {#fig-pois-std-pearson}
+
+```{r}
+#| label: pois-std-pearson-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Standardized Pearson residuals against Pearson residuals,
+#|   with one dot for each participant and a dashed line of slope 1.
+#|   Most dots lie on the line.
+#|   The dot of the participant with the highest leverage is circled
+#|   and lies off the line.
+library(ggplot2)
+pearson_pairs <- broom::augment(glm1, type.residuals = "pearson")
+top_pair <- dplyr::slice_max(pearson_pairs, .hat, n = 1)
+
+ggplot(pearson_pairs) +
+  aes(x = .resid, y = .std.resid) +
+  geom_abline(slope = 1, linetype = "dashed") +
+  geom_point(aes(col = .hat)) +
+  geom_point(data = top_pair, shape = 1, size = 5) +
+  labs(
+    x = "Pearson residual",
+    y = "Standardized Pearson residual",
+    col = "Leverage"
+  ) +
+  theme_bw()
+```
+
+[Pearson residuals](#def-pois-pearson-residual) and [standardized Pearson residuals](#def-pois-std-pearson-residual)
+in the needle-sharing [Poisson regression model](#def-poisson-reg).
+On the dashed line, the two are equal.
+The ringed dot is the participant with the highest [leverage](#def-leverage-glm).
+
+::::
+
+:::

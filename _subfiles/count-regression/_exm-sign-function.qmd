@@ -1,0 +1,44 @@
+:::{#exm-sign-function}
+#### The sign function of three numbers
+
+The [sign function](#def-sign-function) of a negative number is $-1$,
+of 0 is $0$,
+and of a positive number is $1$:
+
+- $\signt(-2.5) = -1$
+- $\signt(0) = 0$
+- $\signt(2.5) = 1$
+
+@fig-sign-function draws the function.
+
+:::: {#fig-sign-function}
+
+```{r}
+#| label: sign-function-plot
+#| code-fold: true
+#| fig-alt: >
+#|   A graph of the sign function from -3 to 3.
+#|   It is flat at height -1 left of 0 and flat at height 1 right of 0,
+#|   with open circles at 0 on both flat parts and a solid dot at (0, 0).
+library(ggplot2)
+sign_parts <- tibble::tribble(
+  ~from, ~to, ~height,
+  -3, 0, -1,
+  0, 3, 1
+)
+
+ggplot(sign_parts) +
+  geom_segment(aes(x = from, xend = to, y = height, yend = height)) +
+  geom_point(aes(x = 0, y = height), shape = 21, fill = "white", size = 3) +
+  annotate("point", x = 0, y = 0, size = 3) +
+  labs(x = "Number", y = "Sign of the number") +
+  theme_bw()
+```
+
+The [sign function](#def-sign-function).
+The open dots mark heights that the function does not take at 0.
+The solid dot marks its height at 0.
+
+::::
+
+:::

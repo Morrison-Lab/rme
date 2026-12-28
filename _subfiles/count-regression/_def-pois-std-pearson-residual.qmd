@@ -1,0 +1,16 @@
+:::{#def-pois-std-pearson-residual}
+#### Standardized Pearson residual in Poisson regression
+
+<!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
+<!-- local-definition-ok: the Poisson case; the logistic regression page defines this residual for a covariate pattern -->
+
+The **standardized Pearson residual** $r_{p,\iobs}$ of [observation](@sds:def-observation) $\iobs$ in a [Poisson regression model](#def-poisson-reg)
+is its [Pearson residual](#def-pois-pearson-residual) $r_\iobs$,
+corrected for its [leverage](#def-leverage-glm) $\leverage{\iobs}$
+[@dobson4e, p. 199]:
+
+$$
+r_{p,\iobs} \eqdef \frac{r_\iobs}{\sqrt{1 - \leverage{\iobs}}}
+$$ {#eq-pois-std-pearson-residual}
+
+:::

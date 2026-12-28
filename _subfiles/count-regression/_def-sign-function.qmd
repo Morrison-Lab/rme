@@ -1,0 +1,15 @@
+:::{#def-sign-function}
+#### Sign function
+
+The **sign function** $\signt$ takes a [real number](@mcs:def-real-number) $\predvar$
+and returns $1$, $0$, or $-1$ [@wiktionary_sign_function; @wikipedia_sign_function]:
+
+$$
+\signt(\predvar) \eqdef
+\begin{cases}
+\dfrac{\predvar}{\abs{\predvar}} & \text{if } \predvar \neq 0 \\
+0 & \text{if } \predvar = 0
+\end{cases}
+$$ {#eq-sign-function}
+
+:::

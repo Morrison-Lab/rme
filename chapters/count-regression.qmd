@@ -178,7 +178,49 @@ rather than the [maximum likelihood estimation](@sds:def-mle) used in this chapt
 # Diagnostics
 
 ## Residuals
-{{< include _subfiles/count-regression/_sec_poisson_dx.qmd >}}
+
+### Observation residuals
+
+The [residual](#def-resid-fitted) of [observation](@sds:def-observation) $\iobs$ in a [Poisson regression model](#def-poisson-reg)
+is its [count](@sds:def-count) minus its [fitted value](#def-fitted-value):
+
+$$
+\resid_\iobs = \outvar_\iobs - \emean_\iobs
+$$ {#eq-pois-observation-residual}
+
+### Pearson residuals
+
+<!-- No slidebreak here: the heading shares its slide with the def-pois-pearson-residual div. -->
+
+{{< include _subfiles/count-regression/_def-pois-pearson-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-pois-pearson-denominator.qmd >}}
+
+### Standardized Pearson residuals
+
+<!-- No slidebreak here: the heading shares its slide with the def-pois-std-pearson-residual div. -->
+
+{{< include _subfiles/count-regression/_def-pois-std-pearson-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-pois-std-pearson-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-pois-leverage.qmd >}}
+
+### Deviance residuals
+
+<!-- No slidebreak here: the heading shares its slide with the def-sign-function div. -->
+
+{{< include _subfiles/count-regression/_def-sign-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_exm-sign-function.qmd >}}
 
 {{< slidebreak >}}
 
