@@ -4,7 +4,7 @@
 <!-- no-figure: the example adds three numbers from the example before it -->
 In @exm-effective-degrees-of-freedom, take $\l = 2$.
 The smoother [matrix](@lads:def-matrix) then has [diagonal entries](@lads:def-diagonal-entry) $1/3 + \predvari^2/4$.
-The [partial derivatives](@mds:def-partial-derivative) of the [fitted values](#def-fitted-value) in their own [outcomes](#def-outcome) are these entries:
+The [partial derivatives](@vcods:def-partial-derivative) of the [fitted values](#def-fitted-value) in their own [outcomes](#def-outcome) are these entries:
 
 - $7/12$ at $\predvar = -1$,
 - $1/3$ at $\predvar = 0$,

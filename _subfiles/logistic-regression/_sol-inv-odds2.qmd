@@ -1,7 +1,7 @@
 :::{#sol-inv-odds2}
 
 Let $\odds > 0$,
-so that $\odds$ has a [reciprocal](@mds:def-reciprocal), $\invn{\odds}$.
+so that $\odds$ has a [reciprocal](@mcs:def-reciprocal), $\invn{\odds}$.
 Starting from @def-inv-odds:
 
 $$

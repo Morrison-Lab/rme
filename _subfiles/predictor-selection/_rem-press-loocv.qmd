@@ -1,7 +1,7 @@
 :::{#rem-press-loocv}
 #### PRESS is leave-one-out cross-validation
 
-Dividing [PRESS](#def-press) by $n$ gives the [leave-one-out cross-validation](@sds:def-loocv) [estimate](@sds:def-estimate) of the [mean squared error](@sds:def-prediction-mse):
+Dividing [PRESS](#def-press) by $n$ gives the [leave-one-out cross-validation](@sds:def-loocv) [estimate](@sds:def-estimate) of the [mean squared error](@lds:def-prediction-mse):
 [$k$-fold cross-validation](#def-kfold) with $k = n$, so that each [fold](@sds:def-folds) holds one [observation](@sds:def-observation).
 Models [fitted](@sds:def-fitted-model) to the same $n$ observations therefore have the same ranking by PRESS and by leave-one-out cross-validation.
 

@@ -4,7 +4,7 @@
 In the [model](#def-logistic-regression) of @eq-wcgs-model-1,
 with the [odds ratio](#def-OR) $\ror(\Delta a = 1 \given P = p)$ of @eq-wcgs-or-age,
 the [exponential](@mds:def-exponential-function) of the [interaction coefficient](#def-interaction-coefficient) $\b_{PA}$
-is the [ratio](@mds:def-ratio) of two odds ratios for a one-year [difference](@mds:def-difference) in age:
+is the [ratio](@mds:def-ratio) of two odds ratios for a one-year [difference](@mds:def-signed-difference) in age:
 the one for type A personalities ($P = 1$) over the one for type B personalities ($P = 0$):
 
 $$
@@ -17,7 +17,7 @@ $$ {#eq-wcgs-interaction-or}
 :::
 
 ::: proof
-@thm-wcgs-interaction gives $\b_{PA}$ as a [difference](@mds:def-difference) between two [slopes](@mds:def-slope).
+@thm-wcgs-interaction gives $\b_{PA}$ as a [difference](@mds:def-signed-difference) between two [slopes](@mds:def-slope).
 The [ratio](@mds:def-ratio) of the two [odds ratios](#def-OR) is the [exponential](@mds:def-exponential-function) of this difference.
 @eq-wcgs-exp-betaPA, in the solution to @exr-logistic-coef-interp, derives this equation.
 :::

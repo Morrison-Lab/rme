@@ -9,7 +9,7 @@ $$
 \lincomp(\predvar, z) = 1 + 2\predvar + 3z + 4\predvar z
 $$ {#eq-exm-interaction}
 
-The [difference](@mds:def-difference) in $\lincomp$ per unit difference in $\predvar$, at the same value of $z$, is:
+The [difference](@mds:def-signed-difference) in $\lincomp$ per unit difference in $\predvar$, at the same value of $z$, is:
 
 $$
 \ba

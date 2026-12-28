@@ -196,7 +196,7 @@ $$ {#eq-lm-review-fitted}
 
 The fitted value estimates the [conditional mean](@pds:def-cond-expectation) of the outcome,
 given the [covariate vector](@sds:def-slr-covariate-vector) $\vx_i$.
-Together with the [prediction error](@sds:def-prediction-error),
+Together with the [prediction error](@pds:def-prediction-error),
 it describes the [distribution](@pds:def-distribution) that we [predict](@pds:def-prediction) for the outcome.
 
 ### Review: Residuals in Linear Regression

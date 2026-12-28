@@ -15,10 +15,10 @@ its steps are:
 2. [Differentiate](@mds:def-derivative) or difference $\lincomp(\vx)$ with respect to $\predvar_j$:
 
    a. If $\predvar_j$ is [continuous](@sds:def-continuous-var),
-      find the [partial derivative](@mds:def-partial-derivative) $\deriv{\predvar_j}\lincomp(\vx)$.
+      find the [partial derivative](@vcods:def-partial-derivative) $\deriv{\predvar_j}\lincomp(\vx)$.
 
    b. If $\predvar_j$ is [discrete](@sds:def-discrete-var),
-      find the [difference](@mds:def-difference) for one unit,
+      find the [difference](@mds:def-signed-difference) for one unit,
       $\evalAt{\lincomp(\vx)}{\predvar_j = a+1} - \evalAt{\lincomp(\vx)}{\predvar_j = a}$.
 
 3. Set the other covariates to their [reference levels](@sds:def-reference-level).

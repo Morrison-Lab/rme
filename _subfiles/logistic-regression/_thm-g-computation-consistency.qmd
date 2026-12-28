@@ -44,7 +44,7 @@ $$ {#eq-g-computation-mle}
 @cor-deriv-expit gives the [derivative of](@mds:def-derivative) the [expit function](#def-expit),
 which is at most $\tfrac{1}{4}$.
 By the [mean value theorem](https://en.wikipedia.org/wiki/Mean_value_theorem),
-the expits of two numbers differ by at most a quarter of the [difference](@mds:def-difference) between the numbers:
+the expits of two numbers differ by at most a quarter of the [difference](@mds:def-signed-difference) between the numbers:
 
 $$
 \ba

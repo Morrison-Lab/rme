@@ -13,7 +13,7 @@ is the [mean](@pds:def-expectation) [outcome](#def-outcome) of the participants 
 
 $$\E{\Outvar(\trtvar)} = \condE{\Outvar}{\Trtvar = \trtvar}$$ {#eq-rct-mean}
 
-The [ATE](#def-ate) is the [difference](@mds:def-difference) between the two groups' mean outcomes:
+The [ATE](#def-ate) is the [difference](@mds:def-signed-difference) between the two groups' mean outcomes:
 
 $$\ATE = \condE{\Outvar}{\Trtvar = 1} - \condE{\Outvar}{\Trtvar = 0}$$ {#eq-rct-ate}
 

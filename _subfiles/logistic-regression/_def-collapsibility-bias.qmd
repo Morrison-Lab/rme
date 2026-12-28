@@ -4,7 +4,7 @@
 <!-- wiktionary-link: no-entry: Collapsibility bias -->
 
 The **collapsibility bias** of an [estimand](@sds:def-estimand) over a [covariate](#def-predictors) $Z$
-is the [difference](@mds:def-difference) between its [population](@sds:def-population) value $\param$
+is the [difference](@mds:def-signed-difference) between its [population](@sds:def-population) value $\param$
 and the [expectation of](@pds:def-expectation) its [stratum](@sds:def-stratum) values $\param(Z)$:
 
 $$

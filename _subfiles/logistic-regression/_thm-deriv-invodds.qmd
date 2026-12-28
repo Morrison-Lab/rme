@@ -5,7 +5,7 @@
 If an [event](@pds:def-event) has [odds](#def-odds) $\odds$ and [probability](@pds:def-probability) $\prob$, neither 0 nor 1,
 then the [derivative](@mds:def-derivative) $\dif{\prob}{\odds}$ of the probability $\prob$ with respect to the odds
 is the [square](@mds:def-square) $\sqf{1-\prob}$ of the probability $1-\prob$ of no event,
-which is also the [reciprocal](@mds:def-reciprocal) of the square of one plus the odds:
+which is also the [reciprocal](@mcs:def-reciprocal) of the square of one plus the odds:
 
 $$
 \ba
