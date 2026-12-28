@@ -1,15 +1,19 @@
 :::{#def-cuhaz}
 
-##### cumulative hazard
+##### Cumulative hazard function, cumulative hazard
 
 <!-- local-definition-ok: rme defines the cumulative hazard of a nonnegative event time, integrating from 0; pds's definition integrates from minus infinity and derives the from-0 form as cor-cuhaz-nonneg -->
 
-The **[cumulative hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz)**,
-often denoted $\cuhaz(t)$ or $\Lambda(t)$,^[@wikipedia_survival_analysis gives both symbols.]
-is defined as
+Let $T$ be a nonnegative [event](@pds:def-event) time with [hazard function](#def-hazard) $\haz(t)$.
+The **cumulative hazard function**, also called the **cumulative hazard**, of $T$ at time $t$
+is the [integral](@mds:def-riemann-integral) of the hazard function from 0 to $t$
 [@wiktionary_cumulative;
-@wiktionary_hazard]:
+@wiktionary_hazard]:^[Some sources write $\Lambda(t)$ instead of $\cuhaz(t)$.
+@wikipedia_survival_analysis gives both symbols.
+The [definition for any random variable](@pds:def-cuhaz) [integrates](@mds:def-riemann-integral) from $-\infty$.]
 
-$$\cuhaz(t) \eqdef \int_{u=0}^t \haz(u) du$$
+$$
+\cuhaz(t) \eqdef \int_{u=0}^t \haz(u) \, du
+$$ {#eq-def-cuhaz}
 
 :::
