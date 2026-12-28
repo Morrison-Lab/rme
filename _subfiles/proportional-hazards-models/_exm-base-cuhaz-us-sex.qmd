@@ -42,8 +42,8 @@ at 2004 [rates](@mds:def-rate).
 
 ::::
 
-Each yearly rate is constant for one year,
-so the baseline cumulative hazard at age 80 is the [sum](@mds:def-summation) of the first 80 yearly rates:
-$\cuhaz_0(80) = `r round(cuhaz_at_80, 2)`$.
+Each yearly rate is constant for one year.
+The [sum](@mds:def-summation) of the first 80 yearly rates is therefore the baseline cumulative hazard at age 80.
+It is $\cuhaz_0(80) = `r round(cuhaz_at_80, 2)`$.
 
 :::
