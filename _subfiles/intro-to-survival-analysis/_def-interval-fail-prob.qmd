@@ -1,12 +1,19 @@
 :::{#def-interval-fail-prob}
 #### Interval failure probability
 
-Choose an interval width $\Delta t$ and grid points $\tau$.
-For subject $j$, the **interval failure probability** at $\tau$ is the
-[conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) that $j$ fails during $[\tau, \tau + \Delta t)$,
-given that $j$ is still at risk at $\tau$:
+<!-- wiktionary-link: no-entry: interval failure probability -->
+<!-- no-graph: at the constant hazard of the example, the probability is the same at every start time -->
+
+Choose a positive [interval](@mcs:def-interval) width $\Delta t$ and a grid of times $\tau$.
+Let $T_j$ be the time of subject $j$'s [event](@pds:def-event).
+The **interval failure probability** of subject $j$ at $\tau$
+is the [conditional probability](@pds:def-conditional-prob)
+that the event happens during the interval that starts at $\tau$,
+given that the subject is in the [risk set](#def-risk-set) $\risksetf{\tau}$
+[@klein2003survival, p. 153]:
 
 $$
-q_j(\tau) \eqdef \Pr\sb{j \text{ fails in } [\tau,\, \tau + \Delta t) \mid j \text{ at risk at } \tau}.
-$$
+q_j(\tau) \eqdef \condPr{T_j \in [\tau,\, \tau + \Delta t)}{j \in \risksetf{\tau}}
+$$ {#eq-def-interval-fail-prob}
+
 :::

@@ -1,0 +1,50 @@
+:::{#lem-first-order-interval-fail-approx}
+#### The first-order probability approximates the interval failure probability
+
+Suppose that $T_j$ is a [continuous random variable](@pds:def-crv),
+and that [censoring is non-informative](#def-noninformative-censoring).
+For a small [interval](@mcs:def-interval) width $\Delta t$,
+the [first-order interval failure probability](#def-first-order-interval-fail-prob) $q^*_j(\tau)$
+approximates the [interval failure probability](#def-interval-fail-prob) $q_j(\tau)$:
+
+$$
+q_j(\tau) \approx q^*_j(\tau)
+$$ {#eq-first-order-interval-fail-approx}
+
+:::
+
+::: {.proof}
+
+The [conditional hazard](#def-cond-hazard) is the [limit](@mds:def-limit)
+of the [interval failure probability](#def-interval-fail-prob) per unit of time
+[@klein2003survival, p. 27]:
+
+$$
+\ba
+\condhaz{\tau}{\vx_j}
+&= \lim_{\Delta t \to 0} \frac{\condPr{T_j \in [\tau,\, \tau + \Delta t)}{T_j \ge \tau}}{\Delta t}
+&& \text{(hazard as a limit)}
+\\
+&= \lim_{\Delta t \to 0} \frac{q_j(\tau)}{\Delta t}
+&& \text{(non-informative censoring)}
+\ea
+$$ {#eq-hazard-limit-interval-fail}
+
+So for a small width $\Delta t$:
+
+$$
+\ba
+\frac{q_j(\tau)}{\Delta t}
+&\approx \condhaz{\tau}{\vx_j}
+&& \text{(close to the limit)}
+\\
+q_j(\tau)
+&\approx \condhaz{\tau}{\vx_j}\,\Delta t
+&& \text{(multiply both sides by } \Delta t \text{)}
+\\
+&= q^*_j(\tau)
+&& \text{(definition of } q^*_j \text{)}
+\ea
+$$ {#eq-first-order-interval-fail-proof}
+
+:::

@@ -1,17 +1,16 @@
 :::{#def-first-order-interval-fail-prob}
 #### First-order interval failure probability
 
-The **first-order interval failure probability** is
-the [hazard](#def-hazard) times the [interval](@mcs:def-interval) width:
+<!-- wiktionary-link: no-entry: first-order interval failure probability -->
+
+Let $\vx_j$ be the [covariate vector](@sds:def-slr-covariate-vector) of subject $j$.
+The **first-order interval failure probability** of subject $j$ at time $\tau$
+is the subject's [conditional hazard](#def-cond-hazard) at $\tau$
+times the width $\Delta t$ of the [interval](@mcs:def-interval)
+[@klein2003survival, p. 27]:
 
 $$
-q^*_j(\tau) \eqdef \haz(\tau)\,\Delta t
+q^*_j(\tau) \eqdef \condhaz{\tau}{\vx_j}\,\Delta t
 $$ {#eq-first-order-interval-fail-prob}
+
 :::
-
-To first order in $\Delta t$, it approximates the
-[interval failure probability](#def-interval-fail-prob):
-
-$$
-q_j(\tau) \approx q^*_j(\tau)
-$$ {#eq-first-order-interval-fail-approx}
