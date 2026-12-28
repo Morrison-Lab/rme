@@ -1,0 +1,21 @@
+:::: {#tbl-LRT-manual}
+
+```{r}
+#| label: LRT-manual
+#| code-fold: show
+lambda <- n * log(rss0 / rss1)
+lrt_p_val <- pchisq(lambda, df = q, lower.tail = FALSE)
+
+tibble::tribble(
+  ~Quantity, ~Value,
+  "$\\lambda$", lambda,
+  "$q \\cdot F$", q * F_stat,
+  "p-value of $\\lambda$ from $\\chi^2_q$", lrt_p_val
+) |>
+  knitr::kable(digits = 3)
+```
+
+[Likelihood ratio statistic](@sds:def-lrt-stat), computed by hand, beside $q \cdot F$,
+for the sex-by-age [interaction](#def-interaction) in the birth weights of 24 babies.
+
+::::

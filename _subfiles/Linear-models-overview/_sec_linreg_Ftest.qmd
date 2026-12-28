@@ -182,25 +182,17 @@ and both statistics have the same asymptotic null distribution $\chi^2_q$
 #### In R {#sec-partial-F-test-R}
 
 In R, the [partial F-test](#sec-partial-F-test) for two nested `lm` models
-is performed with `anova()`:
+is performed with `anova()`, as in @tbl-partial-F-bw.
 
-```{r}
-#| label: tbl-partial-F-bw
-#| code-fold: false
-anova(bw_lm1, bw_lm2)
-```
+{{< include _subfiles/Linear-models-overview/_tbl-partial-F-bw.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-2.qmd >}}
 
 ---
 
-For comparison, the approximate likelihood ratio test using the `lmtest` package:
+For comparison, @tbl-LRT-bw-compare shows the approximate [likelihood ratio test](@sds:sec-lrt-mles) from the `lmtest` package.
 
-```{r}
-#| label: tbl-LRT-bw-compare
-#| code-fold: false
-lmtest::lrtest(bw_lm1, bw_lm2)
-```
+{{< include _subfiles/Linear-models-overview/_tbl-LRT-bw-compare.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-3.qmd >}}
 
@@ -208,38 +200,14 @@ lmtest::lrtest(bw_lm1, bw_lm2)
 
 ##### Extracting F-test components by hand
 
-To understand the computation, we can replicate the F-statistic manually:
+To understand the computation, we can compute the [F-statistic](#def-partial-F-statistic) by hand, as in @tbl-F-manual.
 
-```{r}
-#| label: tbl-F-manual
-#| code-fold: false
-rss0 <- deviance(bw_lm1)   # RSS of reduced model
-rss1 <- deviance(bw_lm2)   # RSS of full model
-n    <- nobs(bw_lm2)
-p2   <- length(coef(bw_lm2))
-q    <- length(coef(bw_lm2)) - length(coef(bw_lm1))
-s2   <- rss1 / (n - p2)    # residual variance estimate from full model
-
-F_stat <- ((rss0 - rss1) / q) / s2
-p_val  <- pf(F_stat, df1 = q, df2 = n - p2, lower.tail = FALSE)
-
-cat("RSS_0 =", rss0, "\n")
-cat("RSS_1 =", rss1, "\n")
-cat("q     =", q,    "\n")
-cat("s^2   =", s2,   "\n")
-cat("F     =", F_stat, "\n")
-cat("p-val =", p_val,  "\n")
-```
+{{< include _subfiles/Linear-models-overview/_tbl-F-manual.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-4.qmd >}}
 
-```{r}
-#| label: tbl-LRT-manual
-#| code-fold: false
-lambda <- n * log(rss0 / rss1)
-cat("LRT statistic lambda =", lambda, "\n")
-cat("q * F               =", q * F_stat, "\n")
-cat("LRT p-val (chi^2)   =", pchisq(lambda, df = q, lower.tail = FALSE), "\n")
-```
+@tbl-LRT-manual does the same for the [likelihood ratio test](@sds:sec-lrt-mles).
+
+{{< include _subfiles/Linear-models-overview/_tbl-LRT-manual.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest_notes-5.qmd >}}

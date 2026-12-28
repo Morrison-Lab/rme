@@ -1,0 +1,15 @@
+:::: {#tbl-LRT-bw-compare}
+
+```{r}
+#| label: LRT-bw-compare
+#| code-fold: show
+lmtest::lrtest(bw_lm1, bw_lm2) |>
+  knitr::kable(digits = 3)
+```
+
+Approximate [likelihood ratio test](@sds:sec-lrt-mles) of the parallel-slopes model (row 1) <!-- check-term-links: allow: a row of this table, not of a matrix -->
+against the model with a sex-by-age [interaction](#def-interaction),
+for the birth weights of 24 babies.
+The first model has no [test](@sds:sec-hypothesis-tests), so its last three cells are `NA`.
+
+::::

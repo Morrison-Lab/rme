@@ -1,0 +1,17 @@
+:::: {#tbl-plos-lin-quad-anova}
+
+```{r}
+#| label: plos-lin-quad-anova
+#| code-fold: show
+anova(lm_PLOS_linear, lm_PLOS_quad) |>
+  tibble::as_tibble() |>
+  dplyr::mutate(`Pr(>F)` = scales::pvalue(`Pr(>F)`)) |>
+  knitr::kable(digits = 3)
+```
+
+[Partial F-test](#sec-partial-F-test) of the [linear model](#def-lm-general-form) (row 1) <!-- check-term-links: allow: a row of this table, not of a matrix -->
+against the [quadratic](@mds:def-quadratic-polynomial) model,
+for [predicting](@pds:def-prediction) title length in PLOS Medicine articles.
+The first model has no [test](@sds:sec-hypothesis-tests), so its last four cells are `NA`.
+
+::::
