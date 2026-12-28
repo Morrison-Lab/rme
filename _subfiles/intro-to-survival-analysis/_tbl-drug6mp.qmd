@@ -1,0 +1,15 @@
+:::: {#tbl-drug6mp}
+
+```{r}
+#| label: drug6mp
+#| code-fold: true
+library(KMsurv)
+data(drug6mp)
+drug6mp <- drug6mp |> tibble::as_tibble()
+drug6mp
+```
+
+Times in remission of 42 children with acute leukemia,
+from the `drug6mp` [data](@sds:def-data-set) of the `KMsurv` package.
+
+::::

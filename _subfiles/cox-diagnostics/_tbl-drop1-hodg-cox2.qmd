@@ -1,0 +1,22 @@
+:::: {#tbl-drop1-hodg-cox2}
+
+```{r}
+#| label: drop1-hodg-cox2
+#| code-fold: show
+hodg_cox2 |>
+  drop1(test = "Chisq") |>
+  tibble::rownames_to_column("Term left out") |>
+  dplyr::transmute(
+    `Term left out` = stringr::str_remove_all(`Term left out`, "[<>]"),
+    AIC,
+    Df,
+    `Test statistic` = LRT,
+    `p-value` = scales::pvalue(`Pr(>Chi)`)
+  ) |>
+  knitr::kable(digits = 2)
+```
+
+[AIC](@sds:def-aic) and [likelihood ratio tests](@sds:sec-lrt-mles) for leaving each term out of the [Cox model](#def-ph-model)
+with waiting time split at 80 months.
+
+::::

@@ -1,0 +1,29 @@
+:::: {#tbl-hodg-cox2-lp}
+
+```{r}
+#| label: hodg-cox2-lp
+#| code-fold: true
+hodg_cox2_lp <- hodg_cox2 |>
+  predict(
+    reference = "zero",
+    newdata = means |>
+      mutate(
+        wt2 = "short",
+        score = 0
+      ),
+    type = "lp"
+  )
+means |>
+  dplyr::transmute(
+    Disease = dtype,
+    Graft = gtype,
+    `Linear predictor` = hodg_cox2_lp
+  ) |>
+  knitr::kable(digits = 3, row.names = FALSE)
+```
+
+[Linear predictors](#def-linear-predictor) of the [Cox model](#def-ph-model) with dichotomized waiting time
+for each disease and graft type,
+at a short waiting time and a Karnofsky score of 0.
+
+::::

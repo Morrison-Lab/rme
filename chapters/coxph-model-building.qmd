@@ -65,16 +65,12 @@ hodg2 |> print()
 
 ## Proportional hazards model
 
-```{r}
-#| label: tbl-summary-hodg_cox1
-#| tbl-cap: "Summary of Proportional Hazards model for Hodgkins Lymphoma data"
-hodg_cox1 <- coxph(
-  formula = surv ~ gtype * dtype + score + wtime,
-  data = hodg2
-)
+@tbl-summary-hodg_cox1 has the [estimates](@sds:def-estimate),
+and @tbl-tests-hodg-cox1 [tests](@sds:sec-hypothesis-tests) all of the [covariates](@sds:def-covariate) together.
 
-summary(hodg_cox1)
-```
+{{< include _subfiles/cox-diagnostics/_tbl-summary-hodg_cox1.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_tbl-tests-hodg-cox1.qmd >}}
 
 ## Diagnostic graphs for proportional hazards assumption
 
@@ -568,15 +564,11 @@ hodg_cox2 <-
   )
 ```
 
-```{r}
-#| tbl-cap: "Model summary table with waiting time on continuous scale"
-hodg_cox1 |> drop1(test = "Chisq")
-```
+@tbl-drop1-hodg-cox1 and @tbl-drop1-hodg-cox2 compare the two versions of the model.
 
-```{r}
-#| tbl-cap: "Model summary table with dichotomized waiting time"
-hodg_cox2 |> drop1(test = "Chisq")
-```
+{{< include _subfiles/cox-diagnostics/_tbl-drop1-hodg-cox1.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_tbl-drop1-hodg-cox2.qmd >}}
 
 The new model has better (lower) [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 
@@ -802,22 +794,9 @@ hodg2[c(1, 15, 16, 18, 29), ] |>
 -   A main point that we want to be sure of is the relative risk
     difference by disease type and graft type.
 
-```{r}
-#| tbl-cap: "Linear Risk Predictors for Lymphoma"
-library(pander)
-hodg_cox2 |>
-  predict(
-    reference = "zero",
-    newdata = means |>
-      mutate(
-        wt2 = "short",
-        score = 0
-      ),
-    type = "lp"
-  ) |>
-  data.frame("linear predictor" = _) |>
-  pander()
-```
+@tbl-hodg-cox2-lp compares the four groups.
+
+{{< include _subfiles/cox-diagnostics/_tbl-hodg-cox2-lp.qmd >}}
 
 For non-Hodgkin's, the allogenic graft has the smaller [estimated hazard](intro-to-survival-analysis.qmd#def-hazard),
 but this result is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ($p =$ `r round(summary(hodg_cox2)$coefficients["gtypeAutologous", "Pr(>|z|)"], 2)`).
@@ -942,21 +921,7 @@ print(hodg_cox4_zph)
 
 ### Comparing models
 
-```{r}
-#| label: tbl-model-compare
-#| tbl-cap: >
-#|   The global test rejects proportional hazards for every model
-#|   except the one with four strata.
-#| code-fold: true
-list(
-  "hodg_cox2: gtype*dtype + score + wt2" = hodg_cox2_zph,
-  "hodg_cox3: gtype + score + wt2 + strata(dtype)" = hodg_cox3_zph,
-  "hodg_cox4: score + wt2 + strata(dtype, gtype)" = hodg_cox4_zph
-) |>
-  sapply(function(zph) zph$table["GLOBAL", "p"]) |>
-  tibble::enframe("Model", "Global test p-value") |>
-  knitr::kable(digits = 3)
-```
+{{< include _subfiles/cox-diagnostics/_tbl-model-compare.qmd >}}
 
 ::: notes
 We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) from this comparison:
