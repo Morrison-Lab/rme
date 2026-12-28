@@ -1,0 +1,14 @@
+::: {#tbl-spline-comparison}
+
+| Aspect | Regression spline | Smoothing spline |
+|:--|:--|:--|
+| [Knot](#def-knot) [count](@sds:def-count) | Modeler picks $K$ (small) | One per distinct $\predvari$ (at most $\nobs$) |
+| Knot placement | Modeler or [quantile](@sds:def-sample-quantile) rule | Every distinct $\predvari$ |
+| Smoothness control | Number of knots | Penalty parameter $\l$ |
+| Overfitting risk | Choose $K$ too large | Choose $\l$ too small |
+| Inference | Standard linear-model output | Bayesian / EDF-based |
+| Software default | `splines::ns(df = ...)` | `mgcv::s(...)`, `smooth.spline()` |
+
+How [regression splines](@lds:def-regression-spline) and [smoothing splines](#def-smoothing-spline) choose their knots and control their smoothness.
+
+:::
