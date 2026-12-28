@@ -1,0 +1,38 @@
+:::{#sol-rescaling-interaction}
+#### Coefficients after rescaling gestational age
+
+Substitute $a = a^* + 32$ in @eq-BW-lm-interact:
+
+$$
+\ba
+&\condE{\Outvar}{M=m, A^*=a^*}
+\\ &= \condE{\Outvar}{M=m, A=a^*+32}
+\\ &\quad \text{(definition of } A^* \text{)}
+\\ &= \regcoef_0 + \regcoef_A (a^* + 32) + \regcoef_M m + \regcoef_{AM} \paren{(a^* + 32) \cdot m}
+\\ &\quad \text{(the original model)}
+\\ &= \regcoef_0 + \regcoef_A a^* + 32\regcoef_A + \regcoef_M m + \regcoef_{AM} (m \cdot a^*) + 32\regcoef_{AM} m
+\\ &\quad \text{(expand the products)}
+\\ &= \paren{\regcoef_0 + 32\regcoef_A} + \paren{\regcoef_M + 32\regcoef_{AM}} m + \regcoef_A a^* + \regcoef_{AM} (m \cdot a^*)
+\\ &\quad \text{(collect the terms)}
+\ea
+$$ {#eq-lm-rescaled-expand}
+
+Now match the terms with @eq-BW-lm-interact-rescaled:
+
+$$
+\ba
+\g_0 &= \regcoef_0 + 32\regcoef_A
+&& \text{(constant terms)}
+\\
+\g_M &= \regcoef_M + 32\regcoef_{AM}
+&& \text{(terms in } m \text{)}
+\\
+\g_{A^*} &= \regcoef_A
+&& \text{(terms in } a^* \text{)}
+\\
+\g_{A^*M} &= \regcoef_{AM}
+&& \text{(terms in } m \cdot a^* \text{)}
+\ea
+$$ {#eq-lm-rescaled-coefs}
+
+:::
