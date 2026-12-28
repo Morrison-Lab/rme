@@ -27,7 +27,6 @@ $$ {#eq-km-drug6mp-week-7}
 
 So the [estimated](@sds:def-estimate) [probability](@pds:def-probability) of staying in remission for more than 7 weeks is about 81%.
 @fig-KM-mp6 shows the [estimate](@sds:def-estimate) of the [survival function](#def-surv-fn) at every time.
-Later sections of this chapter explain the code.
 
 :::{#fig-KM-mp6}
 ```{r}
