@@ -1,0 +1,10 @@
+::: {#rem-quasibinomial-grouped}
+
+#### Single binary outcomes have no extra variance
+
+@pds:thm-binomial-moments gives a single [binary outcome](@sds:def-binary-var) with [risk](#def-risk-epi) $\risk$
+the [variance](@pds:def-variance) $\risk \cdot (1 - \risk)$.
+So the dispersion factor in @eq-quasibinomial-var can differ from 1
+only at a [covariate pattern](@sds:def-covariate-pattern) with two or more [observations](@sds:def-observation).
+
+:::
