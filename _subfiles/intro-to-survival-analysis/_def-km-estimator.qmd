@@ -1,14 +1,23 @@
 :::{#def-KM-estimator}
+#### Kaplan-Meier estimator, product-limit estimator
 
-#### Kaplan-Meier Product-Limit Estimator of Survival Function
+<!-- wiktionary-link: no-entry: product-limit estimator -->
 
-If a time-to-event data set contains 
-$k$ event times $t_i$, ($i \in {1:k}$),
-where $r_i$ is the [number of individuals at risk](#def-number-at-risk) at time $t_i$
-and $d_i$ is the number of events at time $t_i$,
-then the **Kaplan-Meier Product-Limit Estimator**
-of the [survival function](#def-surv-fn) is:
+Let $t_1, t_2, \dots$ be the times of the [events](@pds:def-event) in the [data](@sds:def-data-set), in increasing order.
+For each time $t_i$:
 
-{{< include _subfiles/intro-to-survival-analysis/_eq-def-km-surv-est.qmd >}}
+- $d_i$ is the [number of events](@sds:def-count) at $t_i$;
+- $r_i$ is the [number at risk](#def-number-at-risk) at $t_i$;
+- $\ehaz_i \eqdef d_i/r_i$ is the [fraction](@mds:def-fraction) of those $r_i$ people who have the event at $t_i$;
+- $\est{\cs}_i \eqdef 1 - \ehaz_i$ is the fraction of them who do not.
+
+The **Kaplan-Meier estimator** of the [survival function](#def-surv-fn),
+also called the **product-limit estimator**,
+is the [product](@mds:def-product) of the fractions $\est{\cs}_i$ over the event times up to $t$
+[@klein2003survival, p. 92; @wikipedia_kaplan_meier]:
+
+$$
+\eskmf{t} \eqdef \prod_{\set{i:\ t_i \le t}} \est{\cs}_i
+$$ {#eq-km-estimator}
 
 :::
