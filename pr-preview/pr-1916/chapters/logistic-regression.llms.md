@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-27: 20:11:30 (UTC)
+Last modified: 2026-12-27: 23:55:47 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -140,7 +140,7 @@ This content is adapted from:
 >
 > **Definition 1 (Logistic regression model)**
 >
-> **[Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression)** is a framework for modeling [binary](https://morrison-lab.github.io/sds/data.html#def-binary) outcomes, [conditional on](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) one or more *[predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors)* (also called *[covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)*) [\[4\]](#ref-wikipedia_logistic_regression).
+> **[Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression)** is a framework for modeling [binary](https://morrison-lab.github.io/sds/data.html#def-binary) outcomes, [conditional on](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) one or more *[predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors)* (also called *[covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)*) [\[4\]](#ref-wikipedia_logistic_regression).
 
 > **NOTE:**
 >
@@ -1085,7 +1085,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> *Proof*. Differentiating the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to the covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using [the derivative of a linear combination](https://morrison-lab.github.io/mds/vector-calculus.html#thm-deriv-lincom):
+> *Proof*. Differentiating the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to the covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using [the derivative of a linear combination](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-deriv-lincom):
 >
 > $$\begin{aligned}
 > \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} &= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
