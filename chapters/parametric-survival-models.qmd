@@ -32,7 +32,7 @@ using the `anderson` data
 
 The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the baseline parametric model in survival analysis.
 It assumes a constant [hazard rate](intro-to-survival-analysis.qmd#def-hazard) $\lambda > 0$ over time.
-This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time (the memoryless property).
+This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time ([the memoryless property](#thm-exp-memoryless)).
 
 @tbl-exp-functions summarizes the exponential distribution.
 
