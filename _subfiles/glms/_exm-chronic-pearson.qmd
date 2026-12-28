@@ -1,16 +1,16 @@
 ::: {#exm-chronic-pearson}
 #### Pearson residuals for the chronic medical conditions model
 
-The town woman who reports 4 conditions has fitted mean
-$\est{\mu}_i = \bar{y}_{\text{town}} = 37/26$
-(@exm-chronic-mle),
-so her Pearson residual is
+One town woman reports 4 conditions.
+Her [fitted mean](#def-fitted-value) is the mean of the town women in @exm-chronic-mle, <!-- check-forward-crossrefs: allow: the Linear Models Overview chapter defines this term -->
+$\emean_i = 37/26$.
+Her [Pearson residual](#def-pearson-residual-glm) is
 
 $$
 \ba
 r_i
 &= \frac{4 - 37/26}{\sqrt{37/26}}
-&& \text{(Pearson residual with } V(\mu) = \mu \text{)}
+&& \text{(Pearson residual with } V(\mean) = \mean \text{)}
 \\
 &\approx \frac{4 - 1.4231}{1.1929}
 && \text{(evaluate } 37/26 \text{ and its square root)}
@@ -21,7 +21,7 @@ r_i
 &\approx 2.160
 && \text{(divide)}
 \ea
-$$
+$$ {#eq-chronic-pearson-resid}
 
 ```{r}
 #| label: chronic-pearson
