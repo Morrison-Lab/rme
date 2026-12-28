@@ -9,7 +9,7 @@ the [log-likelihood](@sds:def-loglik) is
 $$
 \ba
 \llikf{\b_0, \b_1}
-&= \sumto{i}{49} \logf{\frac{\mean_i^{\outvar_i} \expf{-\mean_i}}{\factorial{\outvar_i}}}
+&\eqdef \sumto{i}{49} \logf{\frac{\mean_i^{\outvar_i} \expf{-\mean_i}}{\factorial{\outvar_i}}}
 && \text{(independent Poisson outcomes)}
 \\
 &= \sumto{i}{49} \sb{\outvar_i \logf{\mean_i} - \mean_i - \logf{\factorial{\outvar_i}}}
@@ -20,8 +20,8 @@ $$
 \ea
 $$ {#eq-chronic-loglik}
 
-The [linear predictor](#def-linear-predictor) is $\lincomp_i = \b_0 + \b_1 \predvar_i$,
-so its [partial derivatives](@vcods:def-partial-derivative) are
+The [linear predictor](#def-linear-predictor) is $\lincomp_i = \b_0 + \b_1 \predvar_i$.
+Its [partial derivatives](@vcods:def-partial-derivative) are
 $\derivf{\lincomp_i}{\b_0} = 1$ and $\derivf{\lincomp_i}{\b_1} = \predvar_i$.
 Differentiating @eq-chronic-loglik term by term gives the two parts of the [score function](@sds:def-score).
 The first is
@@ -149,9 +149,10 @@ and $\emean_i = \outbar_{\text{country}}$ for country women.
 
 @fig-chronic-loglik marks the two estimates on the log-likelihood surface.
 Its curves join the coefficient values whose log-likelihood is 1, 2, 4, or 8 below the [maximum](@mds:def-maximum).
-Each drop is twice the one before,
-because the surface gets steeper away from its peak
-and equal steps would crowd the outer curves together.
+Each drop is twice the one before.
+A slice of the surface through its peak is close to a [parabola](@mds:def-parabola),
+so the width of a curve grows with the [square root](@mds:def-square-root) of its drop.
+Equal steps would therefore crowd the outer curves together.
 
 :::: {#fig-chronic-loglik}
 
