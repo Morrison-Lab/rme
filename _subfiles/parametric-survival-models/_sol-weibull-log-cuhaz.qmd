@@ -1,0 +1,30 @@
+:::{#sol-weibull-log-cuhaz}
+#### Weibull parameters from a line
+
+Compare @eq-weibull-line-example with @eq-weibull-log-cuhaz.
+The [slope](@mds:def-slope) is $p = 1.5$.
+The constant term is $p \logf{\lambda} = -3$.
+Solve it for $\lambda$:
+
+$$
+\ba
+\logf{\lambda}
+&= \frac{-3}{p}
+&& \text{(divide by } p \text{)}
+\\
+&= \frac{-3}{1.5}
+&& \text{(substitute } p = 1.5 \text{)}
+\\
+&= -2
+&& \text{(divide)}
+\\
+\lambda
+&= \ef{-2}
+&& \text{(exponentiate both sides)}
+\\
+&\approx 0.135
+&& \text{(evaluate)}
+\ea
+$$ {#eq-weibull-line-lambda}
+
+:::
