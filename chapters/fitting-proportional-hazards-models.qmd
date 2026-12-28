@@ -217,9 +217,14 @@ the [baseline cumulative hazard](#def-base-cuhaz) is [estimated](@sds:def-estima
 
 {{< include _subfiles/proportional-hazards-models/_def-breslow-baseline-cuhaz-est.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-breslow-baseline-cuhaz-est.qmd >}}
+
 ::: notes
 Several other [estimators](@sds:def-estimator) have also been proposed.
-To derive it as a [profile likelihood](@sds:def-profile-loglik), substitute the proportional-hazards
+To derive the [Breslow estimator](#def-breslow-baseline-cuhaz-est) as a [profile likelihood](@sds:def-profile-loglik) maximizer,
+substitute the [proportional-hazards](#def-ph-model)
 decomposition into the full censored-data likelihood
 (@lem-censored-lik):
 :::

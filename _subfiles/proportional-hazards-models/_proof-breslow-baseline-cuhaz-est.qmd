@@ -15,23 +15,31 @@ places point masses $\blue{h_{0i}} \eqdef \blue{\haz_0(t_i)}$ only at the $K$ ev
 By @lem-ph-breslow-profile-lik, substituting this form into @eq-ph-breslow-full-lik
 gives the profile likelihood @eq-ph-breslow-profile-lik in terms of the point masses
 and the risk-set score totals $\red{S_i}$ (@def-ph-risk-set-score).
-By @lem-ph-breslow-mle, each point mass is maximized at $\blue{\hat h_{0i}} = 1/\red{S_i}$.
-Summing the estimated point masses over event times $t_i \le t$ gives the **Breslow estimator**
-of the baseline cumulative hazard,
+@lem-ph-breslow-mle gives the maximizing value of each point mass, $\blue{\est{h}_{0i}} = 1/\red{S_i}$.
+[Sum](@mds:def-summation) the [estimated](@sds:def-estimate) point masses over the event times $t_i \le t$:
 
 $$
-\blue{\hat \cuhaz_0(t)} = \sum_{t_i \le t} \blue{\hat h_{0i}} = \sum_{t_i \le t} \frac{1}{\red{S_i}} ,
-$$
+\ba
+\blue{\ecuhaz_0(t)}
+&= \sum_{t_i \le t} \blue{\est{h}_{0i}}
+&& \text{(sum of the point masses)}
+\\
+&= \sum_{t_i \le t} \frac{1}{\red{S_i}}
+&& \text{(substitute the maximizers)}
+\ea
+$$ {#eq-ph-breslow-sum-masses}
 
-matching @def-breslow-baseline-cuhaz-est under the no-ties assumption ($d_i = 1$ for every $i$).
-With tied event times, the numerator generalizes to $d_i$, the number of events at $t_i$
+With $\vb$ set to $\evb$,
+the last line is the [Breslow estimator](#def-breslow-baseline-cuhaz-est) without ties,
+where $d_i = 1$ for every $i$.
+With tied event times, the [numerator](@mds:def-numerator) becomes $d_i$, the [number of events](@sds:def-count) at $t_i$
 (see [@klein2003survival, §8.8] for the tie-handling adjustments).
 
-By @lem-ph-breslow-closes-loop, substituting $\blue{\hat h_{0i}}$ back into the profile likelihood recovers
+@lem-ph-breslow-closes-loop says that substituting $\blue{\est{h}_{0i}}$ back into the profile likelihood recovers
 the partial likelihood up to a $\vb$-free constant,
-$\Lik\sb{\vb,\,\hat h_{01},\dots,\hat h_{0K}} = e^{-K}\,\Lik^*(\vb)$,
+$\Lik\sb{\vb,\,\est{h}_{01},\dots,\est{h}_{0K}} = \ef{-K}\,\Lik^*(\vb)$,
 where $\Lik^*(\vb)$ is the partial likelihood of @def-ph-partial-lik.
-Since $e^{-K}$ does not depend on $\vb$, the profile likelihood is proportional to $\Lik^*(\vb)$.
+Since $\ef{-K}$ does not depend on $\vb$, the profile likelihood is [proportional](@mds:def-proportional) to $\Lik^*(\vb)$.
 This proportionality justifies treating the partial likelihood as a profile likelihood
 for $\vb$, with $\haz_0(\cdot)$ concentrated out.
 
