@@ -1,0 +1,33 @@
+:::{#tbl-beetles-model-grouped}
+
+```{r}
+#| label: beetles-model-grouped-tbl
+
+library(glmx)
+library(dplyr)
+data(BeetleMortality)
+beetles <- BeetleMortality |>
+  mutate(
+    pct = died / n,
+    survived = n - died
+  )
+
+beetles_glm_grouped <-
+  beetles |>
+  glm(
+    formula = cbind(died, survived) ~ dose,
+    family = "binomial"
+  )
+
+library(parameters)
+beetles_glm_grouped |>
+  parameters() |>
+  print_md()
+```
+
+[Estimates](@sds:def-estimate) of the [coefficients](#def-linear-predictor)
+of the [logistic regression model](#def-logistic-regression)
+for beetle deaths by dose,
+[fitted](@sds:def-fitted-model) to the [number](@sds:def-count) of deaths at each dose.
+
+:::

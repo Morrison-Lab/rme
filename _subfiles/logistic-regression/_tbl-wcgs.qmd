@@ -1,0 +1,11 @@
+:::: {#tbl-wcgs}
+
+```{r}
+#| label: wcgs-data
+#| code-fold: true
+wcgs
+```
+
+[Data](@sds:def-data-set) from the Western Collaborative Group Study (WCGS).
+
+::::

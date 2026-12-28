@@ -1,47 +1,12 @@
-:::{#tbl-beetles-model-grouped}
-
-```{r}
-#| label: beetles-model-grouped-tbl
-
-library(glmx)
-library(dplyr)
-data(BeetleMortality)
-beetles <- BeetleMortality |>
-  mutate(
-    pct = died / n,
-    survived = n - died
-  )
-
-beetles_glm_grouped <-
-  beetles |>
-  glm(
-    formula = cbind(died, survived) ~ dose,
-    family = "binomial"
-  )
-
-library(parameters)
-beetles_glm_grouped |>
-  parameters() |>
-  print_md()
-```
-
-[logistic regression model](#def-logistic-regression) for beetles data with grouped (binomial) data
-
-:::
+{{< include _subfiles/logistic-regression/_tbl-beetles-model-grouped.qmd >}}
 
 {{< slidebreak >}}
 
 #### Fitted values
 
-[Fitted values](#def-fitted-value) are provided on the probability scale (@tbl-beetles-model-fitted-values)
+[Fitted values](#def-fitted-value) are provided on the [probability scale](@pds:def-probability) (@tbl-beetles-model-fitted-values).
 
-```{r}
-#| label: tbl-beetles-model-fitted-values
-#| code-fold: show
-
-fitted(beetles_glm_grouped)
-predict(beetles_glm_grouped, type = "response")
-```
+{{< include _subfiles/logistic-regression/_tbl-beetles-model-fitted-values.qmd >}}
 
 {{< slidebreak >}}
 
@@ -99,57 +64,18 @@ predict(beetles_glm_grouped, type = "link")
 
 #### Individual observations
 
-```{r}
-#| tbl-cap: "`beetles` data in long format"
-#| label: tbl-beetles-long
+@tbl-beetles-long shows the [data](@sds:def-data-set) with one row for each beetle. <!-- check-term-links: allow: a row of a table, not of a matrix -->
 
-beetles_long
-```
+{{< include _subfiles/logistic-regression/_tbl-beetles-long.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#tbl-beetles-model-ungrouped}
-
-```{r}
-#| label: beetles-ungrouped-param-ests
-beetles_glm_ungrouped <-
-  beetles_long |>
-  glm(
-    formula = outcome ~ dose,
-    family = "binomial"
-  )
-
-beetles_glm_ungrouped |>
-  parameters() |>
-  print_md()
-```
-
-[logistic regression model](#def-logistic-regression) for beetles data with individual [Bernoulli](@pds:def-bernoulli) data
-
-:::
-
-:::{#exr-compare-grouped-ungrouped}
-Compare this model with the grouped-observations model (@tbl-beetles-model-grouped).
-:::
+{{< include _subfiles/logistic-regression/_tbl-beetles-model-ungrouped.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-compare-grouped-ungrouped}
+{{< include _subfiles/logistic-regression/_exr-compare-grouped-ungrouped.qmd >}}
 
-::: notes
-They seem the same! But not quite:
-:::
+{{< slidebreak >}}
 
-```{r}
-#| code-fold: show
-logLik(beetles_glm_grouped)
-logLik(beetles_glm_ungrouped)
-```
-
-::: notes
-The difference is due to the binomial coefficient
-$\binom{n}{x}$ which isn't included in the
-individual-observations (Bernoulli) version of the model.
-:::
-
-:::
+{{< include _subfiles/logistic-regression/_sol-compare-grouped-ungrouped.qmd >}}

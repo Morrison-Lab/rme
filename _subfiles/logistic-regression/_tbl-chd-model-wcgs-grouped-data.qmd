@@ -1,0 +1,17 @@
+:::: {#tbl-chd-model-wcgs-grouped-data}
+
+```{r}
+#| label: chd-model-wcgs-grouped-data
+#| code-fold: true
+library(parameters)
+chd_glm_contrasts_grouped |>
+  parameters() |>
+  print_md()
+```
+
+[Estimates](@sds:def-estimate) of the [coefficients](#def-linear-predictor)
+of the [logistic regression model](#def-logistic-regression)
+for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS),
+[fitted](@sds:def-fitted-model) to [counts](@sds:def-count) grouped by personality type and age.
+
+::::

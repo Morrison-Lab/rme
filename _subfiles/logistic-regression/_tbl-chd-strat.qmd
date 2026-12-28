@@ -1,0 +1,16 @@
+:::: {#tbl-chd-strat}
+
+```{r}
+#| label: chd-strat
+#| code-fold: true
+chd_glm_strat |>
+  parameters() |>
+  print_md()
+```
+
+[Estimates](@sds:def-estimate) of the [coefficients](#def-linear-predictor)
+of the [logistic regression model](#def-logistic-regression)
+for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS),
+with a separate [intercept term](#def-linear-predictor) and age [slope](@mds:def-slope) for each personality type.
+
+::::
