@@ -1,0 +1,7 @@
+:::{#rem-potential-mean-interpretation}
+#### Interpretation of the potential mean
+
+The [potential mean](#def-potential-mean) $\mean_{\trtvar}$ is what the average [outcome](#def-outcome) would be
+if the entire [population](@sds:def-population) had [exposure](@pds:def-exposure) level $\trtvar$.
+
+:::
