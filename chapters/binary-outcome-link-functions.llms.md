@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 20:38:16 (UTC)
+Last modified: 2026-12-28: 21:36:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -560,7 +560,173 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 
 # 4 Quasibinomial
 
-A quasibinomial model multiplies the [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) by a dispersion factor, and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that factor from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The model has a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and a variance but no [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik). To see how the estimates are found, read [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to).
+> **NOTE:**
+>
+> **Definition 4 (Quasibinomial regression)**
+>
+> **Quasibinomial regression** has the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), and multiplies the [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ by a dispersion factor $\theta> 0$. At a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with ${n_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), the number $Y$ of observations with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) 1 has this variance [\[1, p. 167\]](#ref-dobson4e):
+>
+> $${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \theta\cdot {n_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}} \cdot \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot {\mathopen{}\left(1 - \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
+> \tag{9}$$
+>
+> It does not assume a complete [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for $Y$, so it has no [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik). It [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with the [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Its estimate $\hat{\theta}$ is the [Pearson chi-squared statistic](../chapters/Intro-to-GLMs.llms.md#def-pearson-chisq-glm) divided by the number of covariate patterns minus the number of coefficients. Its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of each $\hat{\beta}_j$ is the logistic regression one multiplied by $\sqrt{\hat{\theta}}$.
+
+> **NOTE:**
+>
+> **Example 5 (Quasibinomial standard errors for the flour beetles)** The flour beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have 8 doses, and a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with the dose as its [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). We fit [quasibinomial regression](#def-quasibinomial) with the same [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) and covariate:
+>
+> Show R code
+>
+> ``` downlit
+> beetles_binomial <- glm(
+>   formula = cbind(died, survived) ~ dose,
+>   data = beetles,
+>   family = binomial
+> )
+> beetles_quasi <- update(beetles_binomial, family = quasibinomial)
+> stopifnot(beetles_binomial$converged, beetles_quasi$converged)
+> quasi_theta <- summary(beetles_quasi)$dispersion
+> quasi_theta
+> #> [1] 1.67114
+> ```
+>
+> The [Pearson chi-squared statistic](../chapters/Intro-to-GLMs.llms.md#def-pearson-chisq-glm) gives the same dispersion [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
+>
+> $$\begin{aligned}
+> \hat{\theta}
+> &= \frac{10.03}{8 - 2}
+> && \text{(substitute)}
+> \\
+> &= \frac{10.03}{6}
+> && \text{(subtract)}
+> \\
+> &\approx 1.67
+> && \text{(divide)}
+> \end{aligned}
+> \tag{10}$$
+>
+> So the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the dose coefficient becomes:
+>
+> $$\begin{aligned}
+> \sqrt{\hat{\theta}} \cdot 2.91
+> &\approx 1.29 \cdot 2.91
+> && \text{(take the square root)}
+> \\
+> &\approx 3.76
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{11}$$
+>
+> The two models have the same [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value), but the quasibinomial [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is wider ([Figure 6](#fig-quasibinomial-beetles)).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > dose_range <- range(beetles$dose)
+> > dose_values <- seq(dose_range[1], dose_range[2], length.out = 200)
+> > quasi_grid <- tibble::tibble(dose = dose_values)
+> > quasi_fit <- predict(beetles_binomial, newdata = quasi_grid, se.fit = TRUE)
+> > z_mult <- qnorm(0.975)
+> > t_mult <- qt(0.975, df = quasi_df) * sqrt(quasi_theta)
+> > half_quasi <- quasi_grid |>
+> >   dplyr::mutate(half = t_mult * quasi_fit$se.fit)
+> > half_binomial <- quasi_grid |>
+> >   dplyr::mutate(half = z_mult * quasi_fit$se.fit)
+> > band_colors <- c(Quasibinomial = "#56B4E9", Binomial = "#D55E00")
+> > quasi_bands <- dplyr::bind_rows(
+> >   Quasibinomial = half_quasi,
+> >   Binomial = half_binomial,
+> >   .id = "Model"
+> > ) |>
+> >   dplyr::mutate(
+> >     eta = rep(quasi_fit$fit, times = 2),
+> >     risk = plogis(eta),
+> >     lower = plogis(eta - half),
+> >     upper = plogis(eta + half),
+> >     Model = forcats::fct_inorder(Model)
+> >   )
+> > ggplot(quasi_bands) +
+> >   aes(x = dose) +
+> >   geom_ribbon(aes(ymin = lower, ymax = upper, fill = Model), alpha = 0.5) +
+> >   geom_line(aes(y = risk)) +
+> >   geom_point(aes(y = pct), data = beetles) +
+> >   scale_y_continuous(labels = scales::percent) +
+> >   scale_fill_manual(values = band_colors) +
+> >   labs(
+> >     x = "Log10 dose of carbon disulphide (mg/L)",
+> >     y = "Beetles killed",
+> >     fill = "95% confidence band"
+> >   ) +
+> >   theme_bw(base_size = 14) +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Proportion of beetles killed against dose, with an S-shaped fitted curve. The curve rises from about 6 percent to about 98 percent. The quasibinomial confidence band surrounds the narrower binomial band.](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-22-1.png)](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 6: Fitted risk of death for the flour beetles (curve) and proportions of the beetles that died (dots), with 95% confidence bands from binomial and quasibinomial regression.")
+> >
+> > Figure 6: [Fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of death for the flour beetles (curve) and [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the beetles that died (dots), with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) from [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) and [quasibinomial regression](#def-quasibinomial).
+
+> **NOTE:**
+>
+> **Example 6 (A better link function removes the extra variation (counterexample))** A large dispersion [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) can also come from a wrong [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) or a missing [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) [\[1, p. 167\]](#ref-dobson4e). For the flour beetles, we replace the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn) with the complementary log-log [link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+>
+> Show R code
+>
+> ``` downlit
+> quasi_cloglog <- quasibinomial(link = "cloglog")
+> beetles_quasi_cloglog <- glm(
+>   formula = cbind(died, survived) ~ dose,
+>   data = beetles,
+>   family = quasi_cloglog
+> )
+> stopifnot(beetles_quasi_cloglog$converged)
+> cloglog_theta <- summary(beetles_quasi_cloglog)$dispersion
+> c(logit = quasi_theta, cloglog = cloglog_theta)
+> #>    logit  cloglog 
+> #> 1.671141 0.549114
+> ```
+>
+> The dispersion estimate falls from 1.67 to 0.55. So these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) show no extra [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) once the link fits, and wider [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) would hide a problem with the curve. [Figure 7](#fig-quasibinomial-wrong-link) shows the problem: the [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) of the [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) model follow a curve.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > beetles |>
+> >   dplyr::mutate(
+> >     Logit = residuals(beetles_quasi, type = "pearson"),
+> >     `Complementary log-log` = residuals(beetles_quasi_cloglog, type = "pearson")
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = Logit:`Complementary log-log`,
+> >     names_to = "link",
+> >     values_to = "residual"
+> >   ) |>
+> >   dplyr::mutate(link = forcats::fct_inorder(link)) |>
+> >   ggplot() +
+> >   aes(x = dose, y = residual) +
+> >   geom_hline(yintercept = 0, linetype = "dashed") +
+> >   geom_segment(aes(xend = dose, yend = 0)) +
+> >   geom_point(size = 2) +
+> >   facet_wrap(~link) +
+> >   labs(
+> >     x = "Log10 dose of carbon disulphide (mg/L)",
+> >     y = "Pearson residual"
+> >   ) +
+> >   theme_bw(base_size = 14)
+> > ```
+> >
+> > [![Pearson residuals against dose for two links, in two panels. With the logit link they start above zero, dip below it, and end above it. With the complementary log-log link they stay closer to zero.](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-24-1.png)](binary-outcome-link-functions_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 7: Pearson residuals of the flour beetle counts under two link functions.")
+> >
+> > Figure 7: [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) of the flour beetle [counts](https://morrison-lab.github.io/sds/data.html#def-count) under two [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function).
+
+> **NOTE:**
+>
+> *Remark 4* (Single binary outcomes have no extra variance). [Theorem 2 in Key distributions (Probability for Data Science)](https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments) gives a single [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi$ the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\pi\cdot (1 - \pi)$. So the dispersion factor in [Equation 9](#eq-quasibinomial-var) can differ from 1 only at a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) with two or more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+
+[Quasipoisson regression](../chapters/overdispersion-excess-zeros.llms.md#def-quasipoisson) makes the same change to a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg). To see how the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are found, read [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes](https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to).
 
 # References
 

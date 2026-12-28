@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 20:38:16 (UTC)
+Last modified: 2026-12-28: 21:36:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1459,7 +1459,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 >
 > **Definition 8 (Predictive margins)** A **predictive margin** is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) that a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value) at one [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a$ for a chosen set $S$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[9\]](#ref-graubard1999predictive):
 >
-> $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a,i}
+> $${\widehat{\operatorname{PM}}\mathopen{}\left(a \mid S\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a,i}
 > \tag{62}$$
 >
 > Here $\hat{\pi}_{a,i}$ is ${\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}$, as in [g-computation](#def-g-computation), and $\mathopen{}\left|S\right|\mathclose{}$ is the number of observations in $S$. The choice of the set $S$ determines the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) of the margin.
@@ -1481,14 +1481,14 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 >
 > **Definition 9 (Full-sample predictive margin)** The **full-sample predictive margin** is the [predictive margin](#def-predictive-margins) over the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), $S = {\mathopen{}\left\{1, \dots, n\right\}\mathclose{}}$:
 >
-> $$\widehat{\text{PM}}(a) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}
+> $${\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}
 > \tag{63}$$
 >
 > This average is also the [g-computation](#def-g-computation) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\pi}_a$.
 
 > **NOTE:**
 >
-> **Example 18 (Illustration: full-sample predictive margin)** In the WCGS example ([Example 16](#exm-wcgs-causal-marginal-risks)), the [g-computation](#def-g-computation) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\pi}_1$ is simultaneously the [full-sample predictive margin](#def-full-sample-predictive-margin) $\widehat{\text{PM}}(1)$: both are the same average $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{1,i}$ of the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) under Type A over the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). [Figure 11](#fig-full-sample-pm) shows those fitted risks and their average. The [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) has one [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) per [percentage point](https://en.wikipedia.org/wiki/Percentage_point), because its values lie between 6% and 22%.
+> **Example 18 (Illustration: full-sample predictive margin)** In the WCGS example ([Example 16](#exm-wcgs-causal-marginal-risks)), the [g-computation](#def-g-computation) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\pi}_1$ is simultaneously the [full-sample predictive margin](#def-full-sample-predictive-margin) ${\widehat{\operatorname{PM}}\mathopen{}\left(1\right)\mathclose{}}$: both are the same average $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{1,i}$ of the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) under Type A over the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). [Figure 11](#fig-full-sample-pm) shows those fitted risks and their average. The [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) has one [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) per [percentage point](https://en.wikipedia.org/wiki/Percentage_point), because its values lie between 6% and 22%.
 >
 > > **NOTE:**
 > >
@@ -1517,14 +1517,14 @@ Because the [full-sample predictive margin](#def-full-sample-predictive-margin) 
 >
 > **Corollary 4 (Full-sample predictive margin estimates the causal marginal risk)** The [full-sample predictive margin](#def-full-sample-predictive-margin) is [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for the [causal marginal risk](#def-causal-marginal-risk) $\pi_{a}$, under the conditions of [Theorem 7](#thm-g-computation-consistency):
 >
-> $$\widehat{\text{PM}}(a) \overset{\scriptstyle p}{\longrightarrow}\pi_{a}
+> $${\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}} \overset{\scriptstyle p}{\longrightarrow}\pi_{a}
 > \tag{64}$$
 >
 > > **NOTE:**
 > >
 > > *Proof*. The [full-sample predictive margin](#def-full-sample-predictive-margin) $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}$ is, term for term, the [g-computation](#def-g-computation) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\pi}_a$. So its [consistency](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_{a}$ is exactly [Theorem 7](#thm-g-computation-consistency).
 
-The WCGS [predictive margin](#def-predictive-margins) computed in [Example 18](#exm-full-sample-pm) is therefore consistent for the [causal marginal risk](#def-causal-marginal-risk) $\pi_1$ by [Corollary 4](#cor-full-sample-pm).
+The WCGS [predictive margin](#def-predictive-margins) computed in [Example 18](#exm-full-sample-pm) is therefore [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for the [causal marginal risk](#def-causal-marginal-risk) $\pi_{1}$ by [Corollary 4](#cor-full-sample-pm).
 
 > **NOTE:**
 >
@@ -2992,26 +2992,26 @@ $$\begin{aligned}
 
 **[Predictive margin](#def-predictive-margins)** over a set $S$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
-$$\widehat{\text{PM}}(a\mid S) = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
+$${\widehat{\operatorname{PM}}\mathopen{}\left(a\mid S\right)\mathclose{}} = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
 \tag{113}$$
 
 **[Full-sample predictive margin](#def-full-sample-predictive-margin)** (consistent for $\pi_{a}$ by [Corollary 4](#cor-full-sample-pm))
 
 $$\begin{aligned}
-\widehat{\text{PM}}(a)
+{\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}}
 &= \frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
 \\
 &= \hat{\pi}_{a}
 \end{aligned}
 \tag{114}$$
 
-**[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem 8](#thm-subgroup-pm); exactly $\bar{Y}_{a}$ by [Lemma 1](#lem-subgroup-pm-proportion))
+**[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem 8](#thm-subgroup-pm); exactly ${{\bar{Y}}_{a}}$ by [Lemma 1](#lem-subgroup-pm-proportion))
 
 $$\begin{aligned}
 \hat{\pi}_{a}(a)
 &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} \hat{\pi}_{a, i}
 \\
-&= \bar{Y}_{a}
+&= {{\bar{Y}}_{a}}
 \end{aligned}
 \tag{115}$$
 

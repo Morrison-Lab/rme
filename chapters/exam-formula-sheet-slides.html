@@ -651,24 +651,24 @@ Figure&nbsp;1: Diagram of <a href="../chapters/logistic-regression.html#def-logi
 \tag{9}\]</span></span></p>
 <p><strong><a href="../chapters/odds-ratio-alternatives.html#def-predictive-margins">Predictive margin</a></strong> over a set <span class="math inline">\(S\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a></p>
 <p><span id="eq-summary-predictive-margin"><span class="math display">\[
-\widehat{\text{PM}}(a\mid S) = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
+{\widehat{\operatorname{PM}}\mathopen{}\left(a\mid S\right)\mathclose{}} = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
 \tag{10}\]</span></span></p>
 <p><strong><a href="../chapters/odds-ratio-alternatives.html#def-full-sample-predictive-margin">Full-sample predictive margin</a></strong> (consistent for <span class="math inline">\(\pi_{a}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#cor-full-sample-pm">Corollary: Full-sample predictive margin estimates the causal marginal risk</a>)</p>
 <p><span id="eq-summary-full-sample-margin"><span class="math display">\[
 \begin{aligned}
-\widehat{\text{PM}}(a)
+{\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}}
 &amp;= \frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
 \\
 &amp;= \hat{\pi}_{a}
 \end{aligned}
 \tag{11}\]</span></span></p>
-<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\({\pi\mathopen{}\left(a\right)\mathclose{}}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#thm-subgroup-pm">Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk</a>; exactly <span class="math inline">\(\bar{Y}_{a}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#lem-subgroup-pm-proportion">Lemma: The exposed-subgroup predictive margin is the observed proportion of events</a>)</p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\({\pi\mathopen{}\left(a\right)\mathclose{}}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#thm-subgroup-pm">Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk</a>; exactly <span class="math inline">\({{\bar{Y}}_{a}}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#lem-subgroup-pm-proportion">Lemma: The exposed-subgroup predictive margin is the observed proportion of events</a>)</p>
 <p><span id="eq-summary-subgroup-margin"><span class="math display">\[
 \begin{aligned}
 \hat{\pi}_{a}(a)
 &amp;= \frac{1}{{n_{a}}} \sum_{i : A_i = a} \hat{\pi}_{a, i}
 \\
-&amp;= \bar{Y}_{a}
+&amp;= {{\bar{Y}}_{a}}
 \end{aligned}
 \tag{12}\]</span></span></p>
 <p><strong><a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-rd">Observed marginal risk difference</a></strong> and <strong><a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-rr">observed marginal risk ratio</a></strong></p>

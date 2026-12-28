@@ -1486,6 +1486,16 @@
    "position": 2
   },
   {
+   "id": "rme/binary-outcome-link-functions#def-quasibinomial",
+   "site": "rme",
+   "page": "binary-outcome-link-functions",
+   "div": "def-quasibinomial",
+   "kind": "def",
+   "title": "Quasibinomial regression",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "rme/binary-outcome-link-functions#thm-additive-risk-rd",
    "site": "rme",
    "page": "binary-outcome-link-functions",
@@ -8040,6 +8050,26 @@
   [
    "rme/binary-outcome-link-functions#def-modified-poisson",
    "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-quasibinomial",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-quasibinomial",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-quasibinomial",
+   "rme/Intro-to-GLMs#def-pearson-chisq-glm"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-quasibinomial",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-quasibinomial",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/binary-outcome-link-functions#thm-additive-risk-rd",

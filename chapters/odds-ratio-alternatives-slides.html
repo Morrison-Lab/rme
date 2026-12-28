@@ -1722,7 +1722,7 @@ Figure&nbsp;10: <a href="#/def-g-computation">G-computation</a> <a href="https:/
 </section><section class="slide level2"><div id="def-predictive-margins" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Predictive margins)</strong></span> A <strong>predictive margin</strong> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">average</a> of the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">fitted risks</a> that a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicts</a> at one <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> level <span class="math inline">\(a\)</span> for a chosen set <span class="math inline">\(S\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="citation" data-cites="graubard1999predictive"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
 <p><span id="eq-predictive-margin"><span class="math display">\[
-\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a,i}
+{\widehat{\operatorname{PM}}\mathopen{}\left(a \mid S\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a,i}
 \tag{62}\]</span></span></p>
 <p>Here <span class="math inline">\(\hat{\pi}_{a,i}\)</span> is <span class="math inline">\({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}\)</span>, as in <a href="#/def-g-computation">g-computation</a>, and <span class="math inline">\(\mathopen{}\left|S\right|\mathclose{}\)</span> is the number of observations in <span class="math inline">\(S\)</span>. The choice of the set <span class="math inline">\(S\)</span> determines the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimand</a> of the margin.</p>
 <p>The term “predictive margin” is due to <span class="citation" data-cites="graubard1999predictive">Graubard and Korn <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. The underlying framework, which treats <a href="https://morrison-lab.github.io/cie/competing-events.html#def-standardization">standardization</a> as <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a>, is due to <span class="citation" data-cites="lane1982analysis">Lane and Nelder <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
@@ -1742,12 +1742,12 @@ Figure&nbsp;10: <a href="#/def-g-computation">G-computation</a> <a href="https:/
 </section><section class="slide level2"><div id="def-full-sample-predictive-margin" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Full-sample predictive margin)</strong></span> The <strong>full-sample predictive margin</strong> is the <a href="#/def-predictive-margins">predictive margin</a> over the whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, <span class="math inline">\(S = {\mathopen{}\left\{1, \dots, n\right\}\mathclose{}}\)</span>:</p>
 <p><span id="eq-full-sample-predictive-margin"><span class="math display">\[
-\widehat{\text{PM}}(a) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}
+{\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}
 \tag{63}\]</span></span></p>
 <p>This average is also the <a href="#/def-g-computation">g-computation</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\pi}_a\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-full-sample-pm" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Illustration: full-sample predictive margin)</strong></span> In the WCGS example (<a href="#/exm-wcgs-causal-marginal-risks" class="quarto-xref">Example&nbsp;16</a>), the <a href="#/def-g-computation">g-computation</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\pi}_1\)</span> is simultaneously the <a href="#/def-full-sample-predictive-margin">full-sample predictive margin</a> <span class="math inline">\(\widehat{\text{PM}}(1)\)</span>: both are the same average <span class="math inline">\(\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{1,i}\)</span> of the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">fitted risks</a> under Type A over the whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>. <a href="#/fig-full-sample-pm" class="quarto-xref">Figure&nbsp;11</a> shows those fitted risks and their average. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram" class="cross-site-xref">histogram</a> has one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bin</a> per <a href="https://en.wikipedia.org/wiki/Percentage_point">percentage point</a>, because its values lie between 6% and 22%.</p>
+<p><span class="theorem-title"><strong>Example 18 (Illustration: full-sample predictive margin)</strong></span> In the WCGS example (<a href="#/exm-wcgs-causal-marginal-risks" class="quarto-xref">Example&nbsp;16</a>), the <a href="#/def-g-computation">g-computation</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\pi}_1\)</span> is simultaneously the <a href="#/def-full-sample-predictive-margin">full-sample predictive margin</a> <span class="math inline">\({\widehat{\operatorname{PM}}\mathopen{}\left(1\right)\mathclose{}}\)</span>: both are the same average <span class="math inline">\(\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{1,i}\)</span> of the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">fitted risks</a> under Type A over the whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>. <a href="#/fig-full-sample-pm" class="quarto-xref">Figure&nbsp;11</a> shows those fitted risks and their average. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram" class="cross-site-xref">histogram</a> has one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bin</a> per <a href="https://en.wikipedia.org/wiki/Percentage_point">percentage point</a>, because its values lie between 6% and 22%.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb26-2"><a aria-label="2"></a>type_a_risks <span class="ot">&lt;-</span> wcgs_counterfactual_a <span class="sc">|&gt;</span></span>
 <span id="cb26-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">risk =</span> <span class="fu">predict</span>(fit, <span class="at">newdata =</span> wcgs_counterfactual_a, <span class="at">type =</span> <span class="st">"response"</span>))</span>
@@ -1778,13 +1778,13 @@ Figure&nbsp;11: <a href="../chapters/binary-outcome-associations.html#def-risk-e
 </section><section class="slide level2"><div id="cor-full-sample-pm" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 4 (Full-sample predictive margin estimates the causal marginal risk)</strong></span> The <a href="#/def-full-sample-predictive-margin">full-sample predictive margin</a> is <a href="https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent" class="cross-site-xref">consistent</a> for the <a href="#/def-causal-marginal-risk">causal marginal risk</a> <span class="math inline">\(\pi_{a}\)</span>, under the conditions of <a href="#/thm-g-computation-consistency" class="quarto-xref">Theorem&nbsp;7</a>:</p>
 <p><span id="eq-full-sample-pm-consistent"><span class="math display">\[
-\widehat{\text{PM}}(a) \overset{\scriptstyle p}{\longrightarrow}\pi_{a}
+{\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}} \overset{\scriptstyle p}{\longrightarrow}\pi_{a}
 \tag{64}\]</span></span></p>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-full-sample-predictive-margin">full-sample predictive margin</a> <span class="math inline">\(\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}\)</span> is, term for term, the <a href="#/def-g-computation">g-computation</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> <span class="math inline">\(\hat{\pi}_a\)</span>. So its <a href="https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent" class="cross-site-xref">consistency</a> for <span class="math inline">\(\pi_{a}\)</span> is exactly <a href="#/thm-g-computation-consistency" class="quarto-xref">Theorem&nbsp;7</a>.</p>
 </div>
 </div>
-<p>The WCGS <a href="#/def-predictive-margins">predictive margin</a> computed in <a href="#/exm-full-sample-pm" class="quarto-xref">Example&nbsp;18</a> is therefore consistent for the <a href="#/def-causal-marginal-risk">causal marginal risk</a> <span class="math inline">\(\pi_1\)</span> by <a href="#/cor-full-sample-pm" class="quarto-xref">Corollary&nbsp;4</a>.</p>
+<p>The WCGS <a href="#/def-predictive-margins">predictive margin</a> computed in <a href="#/exm-full-sample-pm" class="quarto-xref">Example&nbsp;18</a> is therefore <a href="https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent" class="cross-site-xref">consistent</a> for the <a href="#/def-causal-marginal-risk">causal marginal risk</a> <span class="math inline">\(\pi_{1}\)</span> by <a href="#/cor-full-sample-pm" class="quarto-xref">Corollary&nbsp;4</a>.</p>
 </section><section class="slide level2"><div id="def-subgroup-predictive-margin" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Exposed-subgroup predictive margin)</strong></span> &nbsp;</p>
 <!-- no-graph: its argument names an exposure group, so it takes one value per group, and the example after this definition plots one of them -->
@@ -3333,24 +3333,24 @@ Figure&nbsp;20: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \tag{112}\]</span></span></p>
 <p><strong><a href="#/def-predictive-margins">Predictive margin</a></strong> over a set <span class="math inline">\(S\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a></p>
 <p><span id="eq-summary-predictive-margin"><span class="math display">\[
-\widehat{\text{PM}}(a\mid S) = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
+{\widehat{\operatorname{PM}}\mathopen{}\left(a\mid S\right)\mathclose{}} = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
 \tag{113}\]</span></span></p>
 <p><strong><a href="#/def-full-sample-predictive-margin">Full-sample predictive margin</a></strong> (consistent for <span class="math inline">\(\pi_{a}\)</span> by <a href="#/cor-full-sample-pm" class="quarto-xref">Corollary&nbsp;4</a>)</p>
 <p><span id="eq-summary-full-sample-margin"><span class="math display">\[
 \begin{aligned}
-\widehat{\text{PM}}(a)
+{\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}}
 &amp;= \frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
 \\
 &amp;= \hat{\pi}_{a}
 \end{aligned}
 \tag{114}\]</span></span></p>
-<p><strong><a href="#/def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\({\pi\mathopen{}\left(a\right)\mathclose{}}\)</span> by <a href="#/thm-subgroup-pm" class="quarto-xref">Theorem&nbsp;8</a>; exactly <span class="math inline">\(\bar{Y}_{a}\)</span> by <a href="#/lem-subgroup-pm-proportion" class="quarto-xref">Lemma&nbsp;1</a>)</p>
+<p><strong><a href="#/def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\({\pi\mathopen{}\left(a\right)\mathclose{}}\)</span> by <a href="#/thm-subgroup-pm" class="quarto-xref">Theorem&nbsp;8</a>; exactly <span class="math inline">\({{\bar{Y}}_{a}}\)</span> by <a href="#/lem-subgroup-pm-proportion" class="quarto-xref">Lemma&nbsp;1</a>)</p>
 <p><span id="eq-summary-subgroup-margin"><span class="math display">\[
 \begin{aligned}
 \hat{\pi}_{a}(a)
 &amp;= \frac{1}{{n_{a}}} \sum_{i : A_i = a} \hat{\pi}_{a, i}
 \\
-&amp;= \bar{Y}_{a}
+&amp;= {{\bar{Y}}_{a}}
 \end{aligned}
 \tag{115}\]</span></span></p>
 <p><strong><a href="#/def-observed-marginal-rd">Observed marginal risk difference</a></strong> and <strong><a href="#/def-observed-marginal-rr">observed marginal risk ratio</a></strong></p>

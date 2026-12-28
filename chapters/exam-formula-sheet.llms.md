@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 20:38:16 (UTC)
+Last modified: 2026-12-28: 21:36:41 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -469,26 +469,26 @@ $$\begin{aligned}
 
 **[Predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-predictive-margins)** over a set $S$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
-$$\widehat{\text{PM}}(a\mid S) = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
+$${\widehat{\operatorname{PM}}\mathopen{}\left(a\mid S\right)\mathclose{}} = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
 \tag{10}$$
 
 **[Full-sample predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-full-sample-predictive-margin)** (consistent for $\pi_{a}$ by [Corollary: Full-sample predictive margin estimates the causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#cor-full-sample-pm))
 
 $$\begin{aligned}
-\widehat{\text{PM}}(a)
+{\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}}
 &= \frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
 \\
 &= \hat{\pi}_{a}
 \end{aligned}
 \tag{11}$$
 
-**[Exposed-subgroup predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#thm-subgroup-pm); exactly $\bar{Y}_{a}$ by [Lemma: The exposed-subgroup predictive margin is the observed proportion of events](../chapters/odds-ratio-alternatives.llms.md#lem-subgroup-pm-proportion))
+**[Exposed-subgroup predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#thm-subgroup-pm); exactly ${{\bar{Y}}_{a}}$ by [Lemma: The exposed-subgroup predictive margin is the observed proportion of events](../chapters/odds-ratio-alternatives.llms.md#lem-subgroup-pm-proportion))
 
 $$\begin{aligned}
 \hat{\pi}_{a}(a)
 &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} \hat{\pi}_{a, i}
 \\
-&= \bar{Y}_{a}
+&= {{\bar{Y}}_{a}}
 \end{aligned}
 \tag{12}$$
 
