@@ -572,49 +572,85 @@ text-align: center;
 <li>The <strong>diagonal</strong> entries are the <strong><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a></strong> of the individual coefficient estimates: the entry in matrix position <span class="math inline">\((j+1, j+1)\)</span> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\hat\beta_j\right)\mathclose{}}\)</span>, for <span class="math inline">\(j = 0, 1, \ldots, p - 1\)</span>.</li>
 <li>The <strong>off-diagonal</strong> entries are the <strong><a href="https://morrison-lab.github.io/pds/covariance.html#def-cov" class="cross-site-xref">covariances</a></strong> between pairs of coefficient estimates: the entry in matrix position <span class="math inline">\((i+1, j+1)\)</span> is <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(\hat\beta_i, \hat\beta_j\right)\mathclose{}}\)</span>, for <span class="math inline">\(i \neq j\)</span>.</li>
 <li>The matrix is <strong>symmetric</strong>: <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(\hat\beta_i, \hat\beta_j\right)\mathclose{}} = {\operatorname{Cov}\mathopen{}\left(\hat\beta_j, \hat\beta_i\right)\mathclose{}}\)</span>.</li>
-</ul>
-<div id="exm-vcov-bw" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2</strong></span> For <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model</a>, which has four coefficients <span class="math inline">\((\hat\beta_0, \hat\beta_M, \hat\beta_A, \hat\beta_{AM})\)</span>, the covariance matrix has the following layout:</p>
-<p><span id="eqn-91c71c27" class="equation-anchor-auto"><span class="math display">\[
-\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}) =
+</ul></section><section class="slide level2"><div id="exm-vcov-bw" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Covariance matrix of the birthweight coefficients)</strong></span> &nbsp;</p>
+<!-- no-figure: the example lays out one matrix and prints its values -->
+<p>The <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">interaction model</a> of birthweight has four <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, so the <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {(\hat{\beta}_0, \hat{\beta}_M, \hat{\beta}_A, \hat{\beta}_{AM})}^{\top}\)</span> has this layout:</p>
+<p><span id="eq-vcov-bw"><span class="math display">\[
+\begin{aligned}
+&amp;\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})
+\\
+&amp;=
 \begin{array}{c|cccc}
-  &amp; \hat\beta_0 &amp; \hat\beta_M &amp; \hat\beta_A &amp; \hat\beta_{AM} \\
+&amp; \hat{\beta}_0 &amp; \hat{\beta}_M &amp; \hat{\beta}_A &amp; \hat{\beta}_{AM}
+\\
 \hline
-\hat\beta_0   &amp; {\operatorname{Var}\mathopen{}\left(\hat\beta_0\right)\mathclose{}}                &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_0, \hat\beta_M\right)\mathclose{}}    &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_0, \hat\beta_A\right)\mathclose{}}    &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_0, \hat\beta_{AM}\right)\mathclose{}}    \\
-\hat\beta_M   &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_M, \hat\beta_0\right)\mathclose{}}    &amp; {\operatorname{Var}\mathopen{}\left(\hat\beta_M\right)\mathclose{}}               &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_M, \hat\beta_A\right)\mathclose{}}    &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_M, \hat\beta_{AM}\right)\mathclose{}}    \\
-\hat\beta_A   &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_A, \hat\beta_0\right)\mathclose{}}    &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_A, \hat\beta_M\right)\mathclose{}}    &amp; {\operatorname{Var}\mathopen{}\left(\hat\beta_A\right)\mathclose{}}               &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_A, \hat\beta_{AM}\right)\mathclose{}}    \\
-\hat\beta_{AM}&amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_{AM}, \hat\beta_0\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_{AM}, \hat\beta_M\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat\beta_{AM}, \hat\beta_A\right)\mathclose{}} &amp; {\operatorname{Var}\mathopen{}\left(\hat\beta_{AM}\right)\mathclose{}}
+\hat{\beta}_0 &amp; {\operatorname{Var}\mathopen{}\left(\hat{\beta}_0\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_0, \hat{\beta}_M\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_0, \hat{\beta}_A\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_0, \hat{\beta}_{AM}\right)\mathclose{}}
+\\
+\hat{\beta}_M &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_M, \hat{\beta}_0\right)\mathclose{}} &amp; {\operatorname{Var}\mathopen{}\left(\hat{\beta}_M\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_M, \hat{\beta}_A\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_M, \hat{\beta}_{AM}\right)\mathclose{}}
+\\
+\hat{\beta}_A &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_A, \hat{\beta}_0\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_A, \hat{\beta}_M\right)\mathclose{}} &amp; {\operatorname{Var}\mathopen{}\left(\hat{\beta}_A\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_A, \hat{\beta}_{AM}\right)\mathclose{}}
+\\
+\hat{\beta}_{AM} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_{AM}, \hat{\beta}_0\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_{AM}, \hat{\beta}_M\right)\mathclose{}} &amp; {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_{AM}, \hat{\beta}_A\right)\mathclose{}} &amp; {\operatorname{Var}\mathopen{}\left(\hat{\beta}_{AM}\right)\mathclose{}}
 \end{array}
-\]</span></span></p>
-<p>The estimate of that matrix, <span class="math inline">\(\hat{\operatorname{Cov}}\mathopen{}\left(\hat{\beta}\right)\mathclose{}\)</span> is in <a href="#/tbl-vcov" class="quarto-xref">Table&nbsp;1</a>.</p>
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>bw_lm2 <span class="sc">|&gt;</span> <span class="fu">vcov</span>()</span>
-<span id="cb6-2"><a aria-label="2"></a><span class="co">#&gt;             (Intercept)  sexmale        age sexmale:age</span></span>
-<span id="cb6-3"><a aria-label="3"></a><span class="co">#&gt; (Intercept)     1353968 -1353968 -34870.966   34870.966</span></span>
-<span id="cb6-4"><a aria-label="4"></a><span class="co">#&gt; sexmale        -1353968  2596387  34870.966  -67210.974</span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="co">#&gt; age              -34871    34871    899.896    -899.896</span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="co">#&gt; sexmale:age       34871   -67211   -899.896    1743.548</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p><a href="#/tbl-vcov" class="quarto-xref">Table&nbsp;1</a> shows the estimate of this <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>.</p>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>bw_lm2 <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a aria-label="2"></a>  <span class="fu">vcov</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a aria-label="3"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-vcov" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vcov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Covariance matrix of <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> for <code>birthweight</code> <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model</a> (with <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a>)
+Table&nbsp;1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> with an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> between sex and gestational age, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>
 </figcaption><div aria-describedby="tbl-vcov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div>
-
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">(Intercept)</th>
+<th style="text-align: right;">sexmale</th>
+<th style="text-align: right;">age</th>
+<th style="text-align: right;">sexmale:age</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">1353968</td>
+<td style="text-align: right;">-1353968</td>
+<td style="text-align: right;">-34871.0</td>
+<td style="text-align: right;">34870.97</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sexmale</td>
+<td style="text-align: right;">-1353968</td>
+<td style="text-align: right;">2596387</td>
+<td style="text-align: right;">34871.0</td>
+<td style="text-align: right;">-67210.97</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age</td>
+<td style="text-align: right;">-34871</td>
+<td style="text-align: right;">34871</td>
+<td style="text-align: right;">899.9</td>
+<td style="text-align: right;">-899.90</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sexmale:age</td>
+<td style="text-align: right;">34871</td>
+<td style="text-align: right;">-67211</td>
+<td style="text-align: right;">-899.9</td>
+<td style="text-align: right;">1743.55</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </figure>
 </div>
-<aside class="notes"><p>The square roots of the diagonal entries give the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> of the coefficient estimates:</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside><div class="cell">
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square roots</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry" class="cross-site-xref">diagonal entries</a> are the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> of the coefficient estimates:</p>
+<div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>bw_lm2 <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a aria-label="2"></a>  <span class="fu">vcov</span>() <span class="sc">|&gt;</span></span>
 <span id="cb7-3"><a aria-label="3"></a>  <span class="fu">diag</span>() <span class="sc">|&gt;</span></span>
@@ -623,16 +659,17 @@ Table&nbsp;1: Covariance matrix of <span class="math inline">\(\hat{\mathord{\sm
 <span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell">
+<p><a href="#/tbl-mod-intx" class="quarto-xref">Table&nbsp;2</a> shows the same standard errors, with the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> that they give. So we can compute confidence intervals, <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">hypothesis tests</a>, and p-values exactly as in the one-variable case.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>bw_lm2 <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a aria-label="2"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
 <span id="cb8-3"><a aria-label="3"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-mod-intx" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-mod-intx" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mod-intx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Estimated model for <code>birthweight</code> data with interaction term
+Table&nbsp;2: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> with an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> between sex and gestational age, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>
 </figcaption><div aria-describedby="tbl-mod-intx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <colgroup>
 <col style="width: 22%">
 <col style="width: 17%">
@@ -686,21 +723,9 @@ Table&nbsp;2: Estimated model for <code>birthweight</code> data with interaction
 </table>
 </div>
 </div>
+</div>
 </figure>
 </div>
-</div>
-<aside class="notes"><p>So we can do <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>, <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">hypothesis tests</a>, and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> exactly as in the one-variable case we looked at previously.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </div>
 <h3 id="wald-tests-and-confidence-intervals">Wald tests and confidence intervals</h3>
 <p>For Gaussian linear regression, the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares</a> (OLS) estimates <span class="math inline">\(\hat\beta_k\)</span> are exactly Gaussian when the error terms <span class="math inline">\(\epsilon_i\)</span> are Gaussian, for any sample size. See also the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests">table of Gaussian vs.&nbsp;MLE-based tests</a>.</p>
@@ -712,19 +737,19 @@ Table&nbsp;2: Estimated model for <code>birthweight</code> data with interaction
 <p>A 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for <span class="math inline">\(\beta_k\)</span> is:</p>
 <p><span id="eqn-5b043f62" class="equation-anchor-auto"><span class="math display">\[\hat\beta_k \pm t_{n-p}(0.975) \cdot \widehat{SE}(\hat\beta_k)\]</span></span></p>
 <h4 id="in-r">In R</h4>
-<p>In R, <code>parameters()</code> from the <code>parameters</code> package automatically computes <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald tests</a> and confidence intervals for <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> coefficients:</p>
-<div class="cell">
+<p>In R, <code>parameters()</code> from the <code>parameters</code> package automatically computes <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald tests</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, as in <a href="#/tbl-bw-wald-tests" class="quarto-xref">Table&nbsp;3</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>bw_lm2 <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a aria-label="2"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
 <span id="cb9-3"><a aria-label="3"></a>  <span class="fu">print_md</span>(</span>
 <span id="cb9-4"><a aria-label="4"></a>    <span class="at">include_reference =</span> <span class="cn">TRUE</span></span>
 <span id="cb9-5"><a aria-label="5"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-bw-wald-tests" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-bw-wald-tests" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bw-wald-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Wald tests and 95% CIs for <code>birthweight</code> linear regression
+Table&nbsp;3: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald tests</a> and 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> with an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> between sex and gestational age, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>
 </figcaption><div aria-describedby="tbl-bw-wald-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <colgroup>
 <col style="width: 22%">
 <col style="width: 17%">
@@ -786,8 +811,8 @@ Table&nbsp;3: Wald tests and 95% CIs for <code>birthweight</code> linear regress
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 <p>To understand what’s happening, let’s replicate these results by hand for the interaction term.</p>
 <h4 class="smaller" id="p-values">P-values</h4>
@@ -853,18 +878,8 @@ Table&nbsp;3: Wald tests and 95% CIs for <code>birthweight</code> linear regress
 &amp;= 0.663893
 \end{aligned}
 \]</span></span></p>
-<aside class="notes"><p>This manual calculation matches the result in <a href="#/tbl-bw-wald-tests" class="quarto-xref">Table&nbsp;3</a>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside><h4 class="smaller" id="confidence-intervals">Confidence intervals</h4>
+<p>The result matches the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> in <a href="#/tbl-bw-wald-tests" class="quarto-xref">Table&nbsp;3</a>.</p>
+<h4 class="smaller" id="confidence-intervals">Confidence intervals</h4>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>q_t_upper <span class="ot">&lt;-</span> <span class="fu">qt</span>(</span>
 <span id="cb12-2"><a aria-label="2"></a>  <span class="at">p =</span> <span class="fl">0.975</span>,</span>
@@ -887,18 +902,8 @@ Table&nbsp;3: Wald tests and 95% CIs for <code>birthweight</code> linear regress
 <span id="cb12-19"><a aria-label="19"></a><span class="co">#&gt; [1] -105.5184   68.6839</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<aside class="notes"><p>This calculated confidence interval also matches.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside><h4 class="smaller" id="gaussian-approximations">Gaussian approximations</h4>
+<p>The result matches the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> in <a href="#/tbl-bw-wald-tests" class="quarto-xref">Table&nbsp;3</a>.</p>
+<h4 class="smaller" id="gaussian-approximations">Gaussian approximations</h4>
 <p>For large samples, the <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref">t-distribution</a> is well-approximated by the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian</a>:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>pval_z <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(<span class="fu">abs</span>(t_stat), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>) <span class="sc">*</span> <span class="dv">2</span></span>
@@ -986,7 +991,7 @@ z
 &amp;= \frac{z_1 + z_2}{\sqrt{2}}
 &amp;&amp; \text{(definitions)}
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{3}\]</span></span></p>
 <p>The first p-value gives <span class="math inline">\(z_1 = 1.75\)</span>. The second z-statistic is approximately <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> 1, and its mean is the true slope divided by <span class="math inline">\(s\)</span>.</p>
 <p><a href="#/fig-trending-significance" class="quarto-xref">Figure&nbsp;1</a> shows where the new p-value can land. If the true slope is zero, the p-value gets larger 77% of the time, and it falls below 0.05 only 15% of the time. Even if the first estimate was exactly right, the new p-value is still at least 0.05 in 23% of samples.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>trend_probs <span class="sc">|&gt;</span></span>
@@ -1095,7 +1100,7 @@ Figure&nbsp;1: More <a href="https://morrison-lab.github.io/sds/model-validation
 <p><span class="proof-title"><em>Solution 2</em>. </span><span id="eq-se-sqrt-var-mean"><span class="math display">\[
 {{\color{green}{{\operatorname{SE}\mathopen{}\left(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}} =
 \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}}}
-\tag{3}\]</span></span></p>
+\tag{4}\]</span></span></p>
 <p>By the definition <span class="math inline">\(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom">the variance of a linear combination</a>:</p>
 <p><span id="eq-var-mean"><span class="math display">\[
 \begin{aligned}
@@ -1106,10 +1111,10 @@ Figure&nbsp;1: More <a href="https://morrison-lab.github.io/sds/model-validation
 \\
 &amp;= {{\color{red}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\Sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{5}\]</span></span></p>
 <p>where <span class="math inline">\(\Sigma \stackrel{\text{def}}{=}\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\)</span>.</p>
 <hr>
-<aside class="notes"><p>Expanding <a href="#/eq-var-mean" class="quarto-xref">Equation&nbsp;4</a> out of matrix-vector notation, we have:</p>
+<aside class="notes"><p>Expanding <a href="#/eq-var-mean" class="quarto-xref">Equation&nbsp;5</a> out of matrix-vector notation, we have:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1129,7 +1134,7 @@ Figure&nbsp;1: More <a href="https://morrison-lab.github.io/sds/model-validation
 \end{aligned}
 \]</span></span></p>
 <hr>
-<p>We do not know <span class="math inline">\(\Sigma\)</span>, so we replace it in <a href="#/eq-var-mean" class="quarto-xref">Equation&nbsp;4</a> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\Sigma}\)</span>:</p>
+<p>We do not know <span class="math inline">\(\Sigma\)</span>, so we replace it in <a href="#/eq-var-mean" class="quarto-xref">Equation&nbsp;5</a> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\Sigma}\)</span>:</p>
 <p><span id="eqn-39ebd855" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}}
@@ -1137,7 +1142,7 @@ Figure&nbsp;1: More <a href="https://morrison-lab.github.io/sds/model-validation
 &amp;&amp; \text{(plug in } \hat{\Sigma} \text{ for } \Sigma\text{)}
 \end{aligned}
 \]</span></span></p>
-<p>Then, by <a href="#/eq-se-sqrt-var-mean" class="quarto-xref">Equation&nbsp;3</a>:</p>
+<p>Then, by <a href="#/eq-se-sqrt-var-mean" class="quarto-xref">Equation&nbsp;4</a>:</p>
 <p><span id="eqn-9770398d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {{\color{blue}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}}
@@ -1164,11 +1169,11 @@ Figure&nbsp;1: More <a href="https://morrison-lab.github.io/sds/model-validation
 </section><section class="slide level2"><div id="thm-est-se-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Estimated variance and standard error of predicted mean)</strong></span> <span id="eq-est-var-mean"><span class="math display">\[
 {{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}} = {{\color{orange}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
-\tag{5}\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p><span id="eq-est-se-mean"><span class="math display">\[
 {{\color{blue}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}} =
 {{\color{blue}{\sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}}
-\tag{6}\]</span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-se-mean" class="quarto-xref">Exercise&nbsp;2</a>, worked in <a href="#/sol-se-mean" class="quarto-xref">Solution&nbsp;2</a>.</p>
@@ -1190,35 +1195,42 @@ Figure&nbsp;1: More <a href="https://morrison-lab.github.io/sds/model-validation
 <p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is 5062 g<span class="math inline">\(^2\)</span>, so the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> is <span class="math inline">\(\sqrt{5062} = 71.1\)</span> g. <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> reports the same value, 71.1 g.</p>
 </div>
 </section><section class="slide level2"><h3 id="sec-pred-means-r">Estimated means in R</h3>
-<p>In R, <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> with <code>se.fit = TRUE</code> computes the estimated mean <span class="math inline">\(\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> and its estimated standard error for each covariate pattern:</p>
-<div class="cell">
+<p>In R, <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> with <code>se.fit = TRUE</code> computes the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean for each <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
+<p><span id="eq-est-mean-in-r"><span class="math display">\[
+{\hat{\mu}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+\tag{8}\]</span></span></p>
+<p>It also computes the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> of each mean. <a href="#/tbl-bw-pred-mean" class="quarto-xref">Table&nbsp;4</a> uses both to compute <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb20-2"><a aria-label="2"></a>new_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb20-3"><a aria-label="3"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">36</span>, <span class="dv">38</span>, <span class="dv">40</span>),</span>
-<span id="cb20-4"><a aria-label="4"></a>  <span class="at">sex =</span> <span class="st">"male"</span></span>
-<span id="cb20-5"><a aria-label="5"></a>)</span>
-<span id="cb20-6"><a aria-label="6"></a></span>
-<span id="cb20-7"><a aria-label="7"></a>pred_mean <span class="ot">&lt;-</span></span>
-<span id="cb20-8"><a aria-label="8"></a>  bw_lm2 <span class="sc">|&gt;</span></span>
-<span id="cb20-9"><a aria-label="9"></a>  <span class="fu">predict</span>(</span>
-<span id="cb20-10"><a aria-label="10"></a>    <span class="at">newdata =</span> new_data,</span>
-<span id="cb20-11"><a aria-label="11"></a>    <span class="at">se.fit =</span> <span class="cn">TRUE</span></span>
-<span id="cb20-12"><a aria-label="12"></a>  )</span>
-<span id="cb20-13"><a aria-label="13"></a></span>
-<span id="cb20-14"><a aria-label="14"></a>new_data <span class="sc">|&gt;</span></span>
-<span id="cb20-15"><a aria-label="15"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb20-16"><a aria-label="16"></a>    <span class="at">mu_hat =</span> pred_mean<span class="sc">$</span>fit,</span>
-<span id="cb20-17"><a aria-label="17"></a>    <span class="at">se =</span> pred_mean<span class="sc">$</span>se.fit,</span>
-<span id="cb20-18"><a aria-label="18"></a>    <span class="at">ci_lower =</span> mu_hat <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> bw_lm2<span class="sc">$</span>df.residual) <span class="sc">*</span> se,</span>
-<span id="cb20-19"><a aria-label="19"></a>    <span class="at">ci_upper =</span> mu_hat <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> bw_lm2<span class="sc">$</span>df.residual) <span class="sc">*</span> se</span>
-<span id="cb20-20"><a aria-label="20"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb20-21"><a aria-label="21"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-bw-pred-mean" class="cell quarto-float quarto-figure quarto-figure-center">
+<span id="cb20-2"><a aria-label="2"></a>ages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">36</span>, <span class="dv">38</span>, <span class="dv">40</span>)</span>
+<span id="cb20-3"><a aria-label="3"></a>new_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb20-4"><a aria-label="4"></a>  <span class="at">age =</span> ages,</span>
+<span id="cb20-5"><a aria-label="5"></a>  <span class="at">sex =</span> <span class="st">"male"</span></span>
+<span id="cb20-6"><a aria-label="6"></a>)</span>
+<span id="cb20-7"><a aria-label="7"></a></span>
+<span id="cb20-8"><a aria-label="8"></a>pred_mean <span class="ot">&lt;-</span></span>
+<span id="cb20-9"><a aria-label="9"></a>  bw_lm2 <span class="sc">|&gt;</span></span>
+<span id="cb20-10"><a aria-label="10"></a>  <span class="fu">predict</span>(</span>
+<span id="cb20-11"><a aria-label="11"></a>    <span class="at">newdata =</span> new_data,</span>
+<span id="cb20-12"><a aria-label="12"></a>    <span class="at">se.fit =</span> <span class="cn">TRUE</span></span>
+<span id="cb20-13"><a aria-label="13"></a>  )</span>
+<span id="cb20-14"><a aria-label="14"></a></span>
+<span id="cb20-15"><a aria-label="15"></a>t_crit_mean <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> bw_lm2<span class="sc">$</span>df.residual)</span>
+<span id="cb20-16"><a aria-label="16"></a></span>
+<span id="cb20-17"><a aria-label="17"></a>new_data <span class="sc">|&gt;</span></span>
+<span id="cb20-18"><a aria-label="18"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-19"><a aria-label="19"></a>    <span class="at">mu_hat =</span> pred_mean<span class="sc">$</span>fit,</span>
+<span id="cb20-20"><a aria-label="20"></a>    <span class="at">se =</span> pred_mean<span class="sc">$</span>se.fit,</span>
+<span id="cb20-21"><a aria-label="21"></a>    <span class="at">ci_lower =</span> mu_hat <span class="sc">-</span> t_crit_mean <span class="sc">*</span> se,</span>
+<span id="cb20-22"><a aria-label="22"></a>    <span class="at">ci_upper =</span> mu_hat <span class="sc">+</span> t_crit_mean <span class="sc">*</span> se</span>
+<span id="cb20-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb20-24"><a aria-label="24"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-bw-pred-mean" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bw-pred-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Predicted means and 95% CI for <code>birthweight</code> linear regression
+Table&nbsp;4: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> mean birthweights of males born at 36, 38, and 40 weeks, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>, from the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> that <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> reports
 </figcaption><div aria-describedby="tbl-bw-pred-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: right;">age</th>
 <th style="text-align: left;">sex</th>
@@ -1256,11 +1268,10 @@ Table&nbsp;4: Predicted means and 95% CI for <code>birthweight</code> linear reg
 </table>
 </div>
 </div>
+</div>
 </figure>
 </div>
-</div>
-<p>Alternatively, <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> with <code>interval = "confidence"</code> gives the same result:</p>
-<div class="cell">
+<p>Alternatively, <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> with <code>interval = "confidence"</code> gives the same result, as <a href="#/tbl-bw-pred-ci" class="quarto-xref">Table&nbsp;5</a> shows.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>bw_lm2 <span class="sc">|&gt;</span></span>
 <span id="cb21-2"><a aria-label="2"></a>  <span class="fu">predict</span>(</span>
 <span id="cb21-3"><a aria-label="3"></a>    <span class="at">newdata =</span> new_data,</span>
@@ -1268,12 +1279,13 @@ Table&nbsp;4: Predicted means and 95% CI for <code>birthweight</code> linear reg
 <span id="cb21-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb21-6"><a aria-label="6"></a>  <span class="fu">cbind</span>(new_data) <span class="sc">|&gt;</span></span>
 <span id="cb21-7"><a aria-label="7"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-bw-pred-ci" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-bw-pred-ci" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bw-pred-ci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Predicted means and 95% CI using <code>interval = 'confidence'</code>
+Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> mean birthweights of males born at 36, 38, and 40 weeks, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>, from <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> with <code>interval = "confidence"</code>
 </figcaption><div aria-describedby="tbl-bw-pred-ci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: right;">fit</th>
 <th style="text-align: right;">lwr</th>
@@ -1307,8 +1319,8 @@ Table&nbsp;5: Predicted means and 95% CI using <code>interval = 'confidence'</co
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 </section><section class="slide level2"><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">library</span>(sjPlot)</span>
 <span id="cb22-2"><a aria-label="2"></a>bw_lm2 <span class="sc">|&gt;</span></span>
@@ -1322,7 +1334,7 @@ Figure&nbsp;2: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Predicted values and confidence bands for the birthweight model with interaction term"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-10-1.png" width="672"></a></p>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Predicted values and confidence bands for the birthweight model with interaction term"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1337,7 +1349,7 @@ Figure&nbsp;2: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 <p><span id="eq-var-fitted-slr"><span class="math display">\[
 {{\operatorname{Var}\mathopen{}\left(\hat{\mu}(a) \mid\mathbf{X}\right)\mathclose{}}}
 = {{\color{red}{\sigma^2\mathopen{}\left(\frac{1}{n} + \frac{{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{S_{AA}}\right)\mathclose{}}}}
-\tag{7}\]</span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First we write the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> as a <a href="https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form" class="cross-site-xref">quadratic form</a> in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, using the <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> from <a href="#/thm-ols-mean-cov" class="quarto-xref">Theorem&nbsp;1</a>:</p>
@@ -1356,7 +1368,7 @@ Figure&nbsp;2: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 &amp;= \sigma^2\,\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times 2}\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}}_{2 \times 2}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}_{2 \times 1}
 &amp;&amp; \text{(move the scalar } \sigma^2\text{ to the front)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p><em>The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>.</em> The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> of <span class="math inline">\(\mathbf{X}\)</span> are <span class="math inline">\((1, a_i)\)</span>, so:</p>
 <p><span id="eq-slr-xtx"><span class="math display">\[
 \begin{aligned}
@@ -1376,7 +1388,7 @@ Figure&nbsp;2: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 &amp;= \begin{pmatrix}n&amp; n{\bar{a}} \\ n{\bar{a}} &amp; \sum_{i=1}^na_i^2\end{pmatrix}
 &amp;&amp; \text{(} \textstyle\sum_{i=1}^na_i = n{\bar{a}} \text{)}
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p><em>Its <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant" class="cross-site-xref">determinant</a>.</em></p>
 <p><span id="eq-slr-xtx-det"><span class="math display">\[
 \begin{aligned}
@@ -1393,13 +1405,13 @@ Figure&nbsp;2: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 &amp;= n\, S_{AA}
 &amp;&amp; \text{(expanded centered sum of squares)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p>The last step is the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#lem-sxx-expand" class="cross-site-xref">expansion of the centered sum of squares</a>. Since the <span class="math inline">\(a_i\)</span> are not all equal, <span class="math inline">\(S_{AA} &gt; 0\)</span>, so the determinant is not zero and <span class="math inline">\({\mathbf{X}}^{\top} \mathbf{X}\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix" class="cross-site-xref">invertible</a>. Its <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> is:</p>
 <p><span id="eq-slr-xtx-inv"><span class="math display">\[
 {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}
 = \frac{1}{n\, S_{AA}}
 \begin{pmatrix}\sum_{i=1}^na_i^2 &amp; -n{\bar{a}} \\ -n{\bar{a}} &amp; n\end{pmatrix}
-\tag{11}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p><em>The <a href="https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form" class="cross-site-xref">quadratic form</a>.</em> In the sixth step we substitute <span class="math inline">\(\sum_{i=1}^na_i^2 = S_{AA} + n{\bar{a}}^2\)</span>, which is the same <a href="https://morrison-lab.github.io/sds/correlation-regression.html#lem-sxx-expand" class="cross-site-xref">expansion</a> rearranged:</p>
 <p><span id="eq-slr-qform"><span class="math display">\[
 \begin{aligned}
@@ -1439,13 +1451,13 @@ Figure&nbsp;2: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 &amp;= \frac{1}{n} + \frac{{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{S_{AA}}
 &amp;&amp; \text{(cancel)}
 \end{aligned}
-\tag{12}\]</span></span></p>
-<p>Substituting <a href="#/eq-slr-qform" class="quarto-xref">Equation&nbsp;12</a> into <a href="#/eq-var-fitted-slr-qform" class="quarto-xref">Equation&nbsp;8</a> gives <a href="#/eq-var-fitted-slr" class="quarto-xref">Equation&nbsp;7</a>.</p>
+\tag{14}\]</span></span></p>
+<p>Substituting <a href="#/eq-slr-qform" class="quarto-xref">Equation&nbsp;14</a> into <a href="#/eq-var-fitted-slr-qform" class="quarto-xref">Equation&nbsp;10</a> gives <a href="#/eq-var-fitted-slr" class="quarto-xref">Equation&nbsp;9</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-var-fitted-slr-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Variance of the estimated mean birthweight at three gestational ages)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares a formula with software output at three ages; the next example draws the band -->
-<p>We regress birthweight on gestational age alone. We then compute the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> in <a href="#/eq-var-fitted-slr" class="quarto-xref">Equation&nbsp;7</a> at the average age, 1.5 weeks before it, and three weeks before it, with <span class="math inline">\(\sigma^2\)</span> replaced by its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}^2\)</span>:</p>
+<p>We regress birthweight on gestational age alone. We then compute the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> in <a href="#/eq-var-fitted-slr" class="quarto-xref">Equation&nbsp;9</a> at the average age, 1.5 weeks before it, and three weeks before it, with <span class="math inline">\(\sigma^2\)</span> replaced by its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}^2\)</span>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>bw_slr <span class="ot">&lt;-</span> <span class="fu">lm</span>(weight <span class="sc">~</span> age, <span class="at">data =</span> bw)</span>
 <span id="cb23-2"><a aria-label="2"></a>age_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(bw<span class="sc">$</span>age)</span>
@@ -1467,13 +1479,13 @@ Figure&nbsp;2: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 </div>
 </div>
 </div>
-<p><a href="#/eq-var-fitted-slr" class="quarto-xref">Equation&nbsp;7</a> agrees with <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code>. Three weeks from the average age, the variance is 3.8 times as large as at the average age.</p>
+<p><a href="#/eq-var-fitted-slr" class="quarto-xref">Equation&nbsp;9</a> agrees with <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code>. Three weeks from the average age, the variance is 3.8 times as large as at the average age.</p>
 </div>
-</section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of <span class="math inline">\(\hat{\mu}(a)\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> in <a href="#/eq-var-fitted-slr" class="quarto-xref">Equation&nbsp;7</a>. Replacing <span class="math inline">\(\sigma\)</span> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}\)</span> gives the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a>:</p>
+</section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of <span class="math inline">\(\hat{\mu}(a)\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> in <a href="#/eq-var-fitted-slr" class="quarto-xref">Equation&nbsp;9</a>. Replacing <span class="math inline">\(\sigma\)</span> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}\)</span> gives the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a>:</p>
 <p><span id="eq-se-fitted-slr"><span class="math display">\[
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}(a)\right)\mathclose{}}
 = \hat{\sigma}\sqrt{\frac{1}{n} + \frac{{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{S_{AA}}}
-\tag{13}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>It increases as <span class="math inline">\(a\)</span> moves away from <span class="math inline">\({\bar{a}}\)</span> in either direction, because <span class="math inline">\({\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}\)</span> does.</p>
 </section><section class="slide level2"><div id="cor-se-fitted-slr-min" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (The confidence band of a simple linear regression is narrowest at the average covariate value)</strong></span> Suppose that the conditions of <a href="#/thm-var-fitted-slr" class="quarto-xref">Theorem&nbsp;4</a> hold, and that there are at least three <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>. Then the 95% <a href="#/thm-ci-mean">confidence interval</a> for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu(a)\)</span> is narrowest at the average <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> value. In symbols, its <a href="https://morrison-lab.github.io/sds/inference.html#def-margin-error" class="cross-site-xref">half-width</a> at every value <span class="math inline">\(a\)</span> is at least its half-width at <span class="math inline">\({\bar{a}}\)</span>:</p>
@@ -1481,11 +1493,11 @@ Figure&nbsp;2: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 t_{n-2}(0.975) \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}(a)\right)\mathclose{}}
 \ge
 t_{n-2}(0.975) \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}({\bar{a}})\right)\mathclose{}}
-\tag{14}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/sds/inference.html#def-margin-error" class="cross-site-xref">half-width</a> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> is the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> in <a href="#/eq-se-fitted-slr" class="quarto-xref">Equation&nbsp;13</a> times a <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref"><span class="math inline">\(t\)</span> distribution</a>. The quantile does not depend on <span class="math inline">\(a\)</span>, so the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> is narrowest where the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> is smallest.</p>
-<p>Under the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> in <a href="#/eq-se-fitted-slr" class="quarto-xref">Equation&nbsp;13</a>, only the squared <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> <span class="math inline">\({\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}\)</span> depends on <span class="math inline">\(a\)</span>. This squared distance is zero at the average <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> value and positive at every other value. A larger number has a larger square root, so the standard error is smallest at the average covariate value.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/sds/inference.html#def-margin-error" class="cross-site-xref">half-width</a> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> is the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> in <a href="#/eq-se-fitted-slr" class="quarto-xref">Equation&nbsp;15</a> times a <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref"><span class="math inline">\(t\)</span> distribution</a>. The quantile does not depend on <span class="math inline">\(a\)</span>, so the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> is narrowest where the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> is smallest.</p>
+<p>Under the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> in <a href="#/eq-se-fitted-slr" class="quarto-xref">Equation&nbsp;15</a>, only the squared <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> <span class="math inline">\({\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}\)</span> depends on <span class="math inline">\(a\)</span>. This squared distance is zero at the average <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> value and positive at every other value. A larger number has a larger square root, so the standard error is smallest at the average covariate value.</p>
 </div>
 </section><section class="slide level2"><div id="exm-ci-narrowest-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (The birthweight confidence bands are narrowest at the average gestational age)</strong></span> <a href="#/fig-ci-narrowest-bw" class="quarto-xref">Figure&nbsp;3</a> shows the regression of birthweight on gestational age alone. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a> is narrowest at the average age, 38.5 weeks:</p>
@@ -1513,8 +1525,8 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 <p><span id="eq-se-fitted-by-sex"><span class="math display">\[
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}_s(a)\right)\mathclose{}}
 = \hat{\sigma}\sqrt{\frac{1}{n_s} + \frac{{\mathopen{}\left(a - {{\bar{a}}_{s}}\right)\mathclose{}}^{2}}{S_{AA}^{(s)}}}
-\tag{15}\]</span></span></p>
-<p>For boys born at 40 weeks, <a href="#/eq-se-fitted-by-sex" class="quarto-xref">Equation&nbsp;15</a> and <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> give the same value:</p>
+\tag{17}\]</span></span></p>
+<p>For boys born at 40 weeks, <a href="#/eq-se-fitted-by-sex" class="quarto-xref">Equation&nbsp;17</a> and <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> give the same value:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>boys_ages <span class="ot">&lt;-</span> bw<span class="sc">$</span>age[bw<span class="sc">$</span>sex <span class="sc">==</span> <span class="st">"male"</span>]</span>
 <span id="cb25-2"><a aria-label="2"></a>boys_saa <span class="ot">&lt;-</span> <span class="fu">sum</span>((boys_ages <span class="sc">-</span> <span class="fu">mean</span>(boys_ages))<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -1599,7 +1611,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 \\
 &amp;= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{18}\]</span></span></p>
 <p>where <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-diff-means-lincom" class="theorem">
@@ -1643,7 +1655,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 <p><span class="proof-title"><em>Solution 5</em>. </span><span id="eq-se-sqrt-var-diff-means"><span class="math display">\[
 {{\color{green}{{\operatorname{SE}\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}} =
 \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}}}
-\tag{17}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>By <a href="#/thm-diff-means-lincom" class="quarto-xref">Theorem&nbsp;6</a> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom">the variance of a linear combination</a>:</p>
 <p><span id="eq-var-diff-means"><span class="math display">\[
 \begin{aligned}
@@ -1654,10 +1666,10 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 \\
 &amp;= {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}\Sigma(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
 \end{aligned}
-\tag{18}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p>where <span class="math inline">\(\Sigma \stackrel{\text{def}}{=}\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\)</span>.</p>
 <hr>
-<aside class="notes"><p>Expanding <a href="#/eq-var-diff-means" class="quarto-xref">Equation&nbsp;18</a> out of matrix-vector notation, we have:</p>
+<aside class="notes"><p>Expanding <a href="#/eq-var-diff-means" class="quarto-xref">Equation&nbsp;20</a> out of matrix-vector notation, we have:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1679,7 +1691,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 \end{aligned}
 \]</span></span></p>
 <hr>
-<p>We do not know <span class="math inline">\(\Sigma\)</span>, so we replace it in <a href="#/eq-var-diff-means" class="quarto-xref">Equation&nbsp;18</a> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\Sigma}\)</span>:</p>
+<p>We do not know <span class="math inline">\(\Sigma\)</span>, so we replace it in <a href="#/eq-var-diff-means" class="quarto-xref">Equation&nbsp;20</a> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\Sigma}\)</span>:</p>
 <p><span id="eqn-9c330b5b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}}
@@ -1687,7 +1699,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 &amp;&amp; \text{(plug in } \hat{\Sigma} \text{ for } \Sigma\text{)}
 \end{aligned}
 \]</span></span></p>
-<p>Then, by <a href="#/eq-se-sqrt-var-diff-means" class="quarto-xref">Equation&nbsp;17</a>:</p>
+<p>Then, by <a href="#/eq-se-sqrt-var-diff-means" class="quarto-xref">Equation&nbsp;19</a>:</p>
 <p><span id="eqn-5b88e9c2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {{\color{blue}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}}
@@ -1714,16 +1726,16 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 </section><section class="slide level2"><div id="thm-est-se-diff-means" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Estimated variance and standard error of difference in means)</strong></span> <span id="eq-est-var-diff-means"><span class="math display">\[
 {{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}} = {{\color{orange}{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
-\tag{19}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p><span id="eq-est-se-diff-means"><span class="math display">\[
 {{\color{blue}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta \mu}\right)\mathclose{}}}}} =
 {{\color{blue}{\sqrt{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}}
-\tag{20}\]</span></span></p>
+\tag{22}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof is the solution to <a href="#/exr-se-diff-means" class="quarto-xref">Exercise&nbsp;5</a>, worked in <a href="#/sol-se-diff-means" class="quarto-xref">Solution&nbsp;5</a>.</p>
 </div>
-<aside class="notes"><p>Compare <a href="#/eq-est-se-diff-means" class="quarto-xref">Equation&nbsp;20</a> with the formula for <a href="#/exr-se-mean">inference for predicted means</a>: the only change is to replace <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>.</p>
+<aside class="notes"><p>Compare <a href="#/eq-est-se-diff-means" class="quarto-xref">Equation&nbsp;22</a> with the formula for <a href="#/exr-se-mean">inference for predicted means</a>: the only change is to replace <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1750,43 +1762,49 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html
 </div>
 <p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is 9186 g<span class="math inline">\(^2\)</span>, so the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard error</a> is <span class="math inline">\(\sqrt{9186} = 95.8\)</span> g. It is larger than the standard error of either mean (71.1 g for boys and 64.2 g for girls), because this model computes the boys’ mean and the girls’ mean from different babies, so their variances add up.</p>
 </div>
-</section><section class="slide level2"><p>In R, we can compute the CI for the difference in means by computing the predicted means for both covariate patterns and applying the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> formula directly:</p>
-<div class="cell">
+</section><section class="slide level2"><p>In R, we can compute the CI for the difference in means by computing the predicted means for both covariate patterns and applying <a href="#/thm-est-se-diff-means" class="quarto-xref">Theorem&nbsp;7</a> directly. <a href="#/tbl-bw-diff-means" class="quarto-xref">Table&nbsp;6</a> shows the result.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb29-2"><a aria-label="2"></a>new_data_pair <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb29-3"><a aria-label="3"></a>  <span class="at">sex =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>), <span class="at">levels =</span> <span class="fu">levels</span>(bw<span class="sc">$</span>sex)),</span>
-<span id="cb29-4"><a aria-label="4"></a>  <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">40</span>)</span>
-<span id="cb29-5"><a aria-label="5"></a>)</span>
-<span id="cb29-6"><a aria-label="6"></a></span>
-<span id="cb29-7"><a aria-label="7"></a>pred_pair <span class="ot">&lt;-</span></span>
-<span id="cb29-8"><a aria-label="8"></a>  bw_lm2 <span class="sc">|&gt;</span></span>
-<span id="cb29-9"><a aria-label="9"></a>  <span class="fu">predict</span>(</span>
-<span id="cb29-10"><a aria-label="10"></a>    <span class="at">newdata =</span> new_data_pair,</span>
-<span id="cb29-11"><a aria-label="11"></a>    <span class="at">se.fit =</span> <span class="cn">TRUE</span></span>
-<span id="cb29-12"><a aria-label="12"></a>  )</span>
-<span id="cb29-13"><a aria-label="13"></a></span>
-<span id="cb29-14"><a aria-label="14"></a>design_mat <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="fu">delete.response</span>(<span class="fu">terms</span>(bw_lm2)), new_data_pair)</span>
-<span id="cb29-15"><a aria-label="15"></a>delta_x <span class="ot">&lt;-</span> design_mat[<span class="dv">2</span>, ] <span class="sc">-</span> design_mat[<span class="dv">1</span>, ]</span>
-<span id="cb29-16"><a aria-label="16"></a></span>
-<span id="cb29-17"><a aria-label="17"></a>sigma_hat <span class="ot">&lt;-</span> <span class="fu">vcov</span>(bw_lm2)</span>
-<span id="cb29-18"><a aria-label="18"></a></span>
-<span id="cb29-19"><a aria-label="19"></a>diff_mean_hat <span class="ot">&lt;-</span> <span class="fu">diff</span>(pred_pair<span class="sc">$</span>fit)</span>
-<span id="cb29-20"><a aria-label="20"></a>se_diff <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">t</span>(delta_x) <span class="sc">%*%</span> sigma_hat <span class="sc">%*%</span> delta_x)</span>
-<span id="cb29-21"><a aria-label="21"></a>t_crit <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> bw_lm2<span class="sc">$</span>df.residual)</span>
-<span id="cb29-22"><a aria-label="22"></a></span>
-<span id="cb29-23"><a aria-label="23"></a><span class="fu">tibble</span>(</span>
-<span id="cb29-24"><a aria-label="24"></a>  <span class="at">diff_mean =</span> diff_mean_hat,</span>
-<span id="cb29-25"><a aria-label="25"></a>  <span class="at">se =</span> <span class="fu">as.numeric</span>(se_diff),</span>
-<span id="cb29-26"><a aria-label="26"></a>  <span class="at">ci_lower =</span> diff_mean_hat <span class="sc">-</span> t_crit <span class="sc">*</span> se,</span>
-<span id="cb29-27"><a aria-label="27"></a>  <span class="at">ci_upper =</span> diff_mean_hat <span class="sc">+</span> t_crit <span class="sc">*</span> se</span>
-<span id="cb29-28"><a aria-label="28"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb29-29"><a aria-label="29"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-bw-diff-means" class="cell quarto-float quarto-figure quarto-figure-center">
+<span id="cb29-2"><a aria-label="2"></a>new_data_pair <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb29-3"><a aria-label="3"></a>  <span class="sc">~</span>sex, <span class="sc">~</span>age,</span>
+<span id="cb29-4"><a aria-label="4"></a>  <span class="st">"female"</span>, <span class="dv">40</span>,</span>
+<span id="cb29-5"><a aria-label="5"></a>  <span class="st">"male"</span>, <span class="dv">40</span></span>
+<span id="cb29-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb29-7"><a aria-label="7"></a>  <span class="fu">mutate</span>(<span class="at">sex =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>)))</span>
+<span id="cb29-8"><a aria-label="8"></a></span>
+<span id="cb29-9"><a aria-label="9"></a>pred_pair <span class="ot">&lt;-</span></span>
+<span id="cb29-10"><a aria-label="10"></a>  bw_lm2 <span class="sc">|&gt;</span></span>
+<span id="cb29-11"><a aria-label="11"></a>  <span class="fu">predict</span>(</span>
+<span id="cb29-12"><a aria-label="12"></a>    <span class="at">newdata =</span> new_data_pair,</span>
+<span id="cb29-13"><a aria-label="13"></a>    <span class="at">se.fit =</span> <span class="cn">TRUE</span></span>
+<span id="cb29-14"><a aria-label="14"></a>  )</span>
+<span id="cb29-15"><a aria-label="15"></a></span>
+<span id="cb29-16"><a aria-label="16"></a>design_mat <span class="ot">&lt;-</span></span>
+<span id="cb29-17"><a aria-label="17"></a>  <span class="fu">terms</span>(bw_lm2) <span class="sc">|&gt;</span></span>
+<span id="cb29-18"><a aria-label="18"></a>  <span class="fu">delete.response</span>() <span class="sc">|&gt;</span></span>
+<span id="cb29-19"><a aria-label="19"></a>  <span class="fu">model.matrix</span>(<span class="at">data =</span> new_data_pair)</span>
+<span id="cb29-20"><a aria-label="20"></a>delta_x <span class="ot">&lt;-</span> design_mat[<span class="dv">2</span>, ] <span class="sc">-</span> design_mat[<span class="dv">1</span>, ]</span>
+<span id="cb29-21"><a aria-label="21"></a></span>
+<span id="cb29-22"><a aria-label="22"></a>sigma_hat <span class="ot">&lt;-</span> <span class="fu">vcov</span>(bw_lm2)</span>
+<span id="cb29-23"><a aria-label="23"></a></span>
+<span id="cb29-24"><a aria-label="24"></a>diff_mean_hat <span class="ot">&lt;-</span> <span class="fu">diff</span>(pred_pair<span class="sc">$</span>fit)</span>
+<span id="cb29-25"><a aria-label="25"></a>var_diff <span class="ot">&lt;-</span> <span class="fu">t</span>(delta_x) <span class="sc">%*%</span> sigma_hat <span class="sc">%*%</span> delta_x</span>
+<span id="cb29-26"><a aria-label="26"></a>se_diff <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(var_diff[<span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb29-27"><a aria-label="27"></a>t_crit <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> bw_lm2<span class="sc">$</span>df.residual)</span>
+<span id="cb29-28"><a aria-label="28"></a></span>
+<span id="cb29-29"><a aria-label="29"></a><span class="fu">tibble</span>(</span>
+<span id="cb29-30"><a aria-label="30"></a>  <span class="at">diff_mean =</span> diff_mean_hat,</span>
+<span id="cb29-31"><a aria-label="31"></a>  <span class="at">se =</span> se_diff,</span>
+<span id="cb29-32"><a aria-label="32"></a>  <span class="at">ci_lower =</span> diff_mean_hat <span class="sc">-</span> t_crit <span class="sc">*</span> se,</span>
+<span id="cb29-33"><a aria-label="33"></a>  <span class="at">ci_upper =</span> diff_mean_hat <span class="sc">+</span> t_crit <span class="sc">*</span> se</span>
+<span id="cb29-34"><a aria-label="34"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb29-35"><a aria-label="35"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-bw-diff-means" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bw-diff-means-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: 95% CI for difference in birthweight means (male vs.&nbsp;female)
+Table&nbsp;6: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> in mean birthweight between males and females born at 40 weeks, with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> and 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a>
 </figcaption><div aria-describedby="tbl-bw-diff-means-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: right;">diff_mean</th>
 <th style="text-align: right;">se</th>
@@ -1802,8 +1820,8 @@ Table&nbsp;6: 95% CI for difference in birthweight means (male vs.&nbsp;female)
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 </section><section id="sec-predict-LMs" class="slide level2" data-number="1.5"><h2>
 <span class="header-section-number">1.5</span> Prediction</h2>
@@ -1892,12 +1910,12 @@ Figure&nbsp;4: Average error from <a href="https://morrison-lab.github.io/pds/lo
 <p>A new observation <span class="math inline">\(Y^*\)</span> at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> follows the same linear model as the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a>:</p>
 <p><span id="eq-new-observation"><span class="math display">\[
 Y^* = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \varepsilon^*
-\tag{21}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>where the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> <span class="math inline">\(\varepsilon^* \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the training data (and therefore independent of <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>).</p>
 <p>By its definition, the <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> of <span class="math inline">\(Y^*\)</span> is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> at <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
 <p><span id="eq-new-predicted-value"><span class="math display">\[
 \hat{Y}^* = \hat{\mu}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-\tag{22}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>We base the <a href="https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval" class="cross-site-xref">prediction interval</a> on the <strong><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a></strong> <span class="math inline">\(Y^* - \hat{Y}^*\)</span>, <!-- check-term-links: allow: "base" is a verb here --> so we first find its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>.</p>
 <aside class="notes"><p>See <span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> §7.6 (p.&nbsp;340).</p>
 <style type="text/css">
@@ -1915,7 +1933,7 @@ Y^* = {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim
 <p>Then, given <span class="math inline">\(\mathbf{X}\)</span>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y^* - \hat{Y}^* \mid\mathbf{X}\right]\mathclose{}}}\)</span> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> <span class="math inline">\(Y^* - \hat{Y}^*\)</span> is zero:</p>
 <p><span id="eq-prediction-error-mean"><span class="math display">\[
 {{\mathbb{E}\mathopen{}\left[Y^* - \hat{Y}^* \mid\mathbf{X}\right]\mathclose{}}} = 0
-\tag{23}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First we split the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> into two parts: the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation" class="cross-site-xref">new observation</a>, and the part that comes from the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>:</p>
@@ -1931,7 +1949,7 @@ Y^* - \hat{Y}^*
 &amp;= \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
 &amp;&amp; \text{(factor out } -{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \text{)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p><a href="#/thm-ols-mean-cov" class="quarto-xref">Theorem&nbsp;1</a> says that <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased" class="cross-site-xref">unbiased</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
 <p><span id="eq-prediction-error-mean-steps"><span class="math display">\[
 \begin{aligned}
@@ -1954,7 +1972,7 @@ Y^* - \hat{Y}^*
 &amp;= 0
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-prediction-error-mean-sim" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (Simulated prediction errors average about zero)</strong></span> To see <a href="#/thm-prediction-error-mean" class="quarto-xref">Theorem&nbsp;8</a> at work, we treat the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a> as the truth. We <a href="https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study" class="cross-site-xref">simulate</a> the whole process 10,000 times: generate new <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a> with the same babies’ ages and sexes, refit the model, <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> the birthweight of a new boy born at 40 weeks, and compare the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a> with a birthweight generated for that boy.</p>
@@ -2002,10 +2020,10 @@ Figure&nbsp;5: Simulated <a href="https://morrison-lab.github.io/pds/loss-risk.h
 <p><span id="eq-prediction-var"><span class="math display">\[
 {{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^* \mid\mathbf{X}\right)\mathclose{}}}
 = \sigma^2+ \sigma^2\,\underbrace{{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}}_{1 \times p}\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}}_{p \times p}\underbrace{\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}_{p \times 1}
-\tag{26}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><a href="#/eq-prediction-error-split" class="quarto-xref">Equation&nbsp;24</a> splits the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> <span class="math inline">\(Y^* - \hat{Y}^*\)</span> into two parts. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> depends only on the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a>, so it is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> <span class="math inline">\(\varepsilon^*\)</span>. <a href="#/thm-ols-mean-cov" class="quarto-xref">Theorem&nbsp;1</a> gives the <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/eq-prediction-error-split" class="quarto-xref">Equation&nbsp;26</a> splits the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> <span class="math inline">\(Y^* - \hat{Y}^*\)</span> into two parts. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> depends only on the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a>, so it is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> <span class="math inline">\(\varepsilon^*\)</span>. <a href="#/thm-ols-mean-cov" class="quarto-xref">Theorem&nbsp;1</a> gives the <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
 <p><span id="eq-prediction-var-steps"><span class="math display">\[
 \begin{aligned}
 {{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^* \mid\mathbf{X}\right)\mathclose{}}}
@@ -2039,12 +2057,12 @@ Figure&nbsp;5: Simulated <a href="https://morrison-lab.github.io/pds/loss-risk.h
 &amp;= \sigma^2+ \sigma^2\,{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
 &amp;&amp; \text{(move the scalar } \sigma^2\text{ to the front)}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-prediction-error-var-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Variance of the prediction error for one new baby)</strong></span> &nbsp;</p>
 <!-- no-figure: the example splits one variance into two numbers -->
-<p>Suppose we use the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a> to <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> the birthweight of a new boy born at 40 weeks. We replace <span class="math inline">\(\sigma^2\)</span> in <a href="#/eq-prediction-var" class="quarto-xref">Equation&nbsp;26</a> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}^2\)</span>:</p>
+<p>Suppose we use the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a> to <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> the birthweight of a new boy born at 40 weeks. We replace <span class="math inline">\(\sigma^2\)</span> in <a href="#/eq-prediction-var" class="quarto-xref">Equation&nbsp;28</a> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}^2\)</span>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>new_boy <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">sex =</span> <span class="st">"male"</span>, <span class="at">age =</span> <span class="dv">40</span>)</span>
 <span id="cb34-2"><a aria-label="2"></a>new_boy_mean <span class="ot">&lt;-</span> <span class="fu">predict</span>(bw_lm2, <span class="at">newdata =</span> new_boy, <span class="at">se.fit =</span> <span class="cn">TRUE</span>)</span>
@@ -2061,7 +2079,7 @@ Figure&nbsp;5: Simulated <a href="https://morrison-lab.github.io/pds/loss-risk.h
 </ul>
 <p>So 87% of the variance of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> comes from the noise. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of the prediction error is <span class="math inline">\(\sqrt{37{,}683} = 194\)</span> g.</p>
 </div>
-</section><section class="slide level2"><p>The two parts of the variance in <a href="#/eq-prediction-var" class="quarto-xref">Equation&nbsp;26</a> explain why a <a href="https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval" class="cross-site-xref">prediction interval</a> is always wider than the corresponding <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span>:</p>
+</section><section class="slide level2"><p>The two parts of the variance in <a href="#/eq-prediction-var" class="quarto-xref">Equation&nbsp;28</a> explain why a <a href="https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval" class="cross-site-xref">prediction interval</a> is always wider than the corresponding <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span>:</p>
 <ul>
 <li>The confidence interval only accounts for the second part, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> that comes from <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimating</a> <span class="math inline">\(\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\)</span> from the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</li>
 <li>The prediction interval must also account for the first part, the noise <span class="math inline">\(\varepsilon^*\)</span> in the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation" class="cross-site-xref">new observation</a>. This part is <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">irreducible</a>: more <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a> cannot make it smaller.</li>
@@ -2085,14 +2103,14 @@ Figure&nbsp;5: Simulated <a href="https://morrison-lab.github.io/pds/loss-risk.h
 &amp;= \sigma\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}
 &amp;&amp; \text{(} \sigma&gt; 0 \text{)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{30}\]</span></span></p>
 <p>Replacing <span class="math inline">\(\sigma\)</span> with the residual standard error <span class="math inline">\(\hat{\sigma}\)</span> <!-- check-term-links: allow: no lab page defines the residual standard error yet; the next theorem defines its square --> gives the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a>:</p>
 <p><span id="eq-prediction-se"><span class="math display">\[
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
 = \hat{\sigma}\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}
-\tag{29}\]</span></span></p>
+\tag{31}\]</span></span></p>
 </section><section class="slide level2"><div id="thm-prediction-interval" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 10 (Prediction interval: with probability <span class="math inline">\(1 - \alpha\)</span>, a new observation differs from its predicted value by at most a <span class="math inline">\(t\)</span> quantile times the estimated standard error of the prediction error)</strong></span> Suppose that the conditions of <a href="#/thm-prediction-error-mean" class="quarto-xref">Theorem&nbsp;8</a> hold, and that the number <span class="math inline">\(n\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> is larger than the number <span class="math inline">\(p\)</span> of <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>. Choose a miss <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\alpha \in (0, 1)\)</span>. Let <span class="math inline">\(\hat{\sigma}^2 \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{n- p}\)</span> be the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> <span class="math inline">\(\sigma^2\)</span>, where <span class="math inline">\(\operatorname{RSS}\)</span> is the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>. Let <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> in <a href="#/eq-prediction-se" class="quarto-xref">Equation&nbsp;29</a>. Let <span class="math inline">\(t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}\)</span> be the <span class="math inline">\(1 - \frac{\alpha}{2}\)</span> <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation --> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref"><span class="math inline">\(t\)</span> distribution</a> with <span class="math inline">\(n- p\)</span> <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref">degrees of freedom</a>. Then the following <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> is a <span class="math inline">\(100(1-\alpha)\%\)</span> <a href="https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval" class="cross-site-xref">prediction interval</a> for the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation" class="cross-site-xref">new observation</a> <span class="math inline">\(Y^*\)</span> <span class="citation" data-cites="kutner2005applied"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 6.7]</a>, p.&nbsp;230</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 10 (Prediction interval: with probability <span class="math inline">\(1 - \alpha\)</span>, a new observation differs from its predicted value by at most a <span class="math inline">\(t\)</span> quantile times the estimated standard error of the prediction error)</strong></span> Suppose that the conditions of <a href="#/thm-prediction-error-mean" class="quarto-xref">Theorem&nbsp;8</a> hold, and that the number <span class="math inline">\(n\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> is larger than the number <span class="math inline">\(p\)</span> of <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>. Choose a miss <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\alpha \in (0, 1)\)</span>. Let <span class="math inline">\(\hat{\sigma}^2 \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{n- p}\)</span> be the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> <span class="math inline">\(\sigma^2\)</span>, where <span class="math inline">\(\operatorname{RSS}\)</span> is the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>. Let <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> in <a href="#/eq-prediction-se" class="quarto-xref">Equation&nbsp;31</a>. Let <span class="math inline">\(t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}\)</span> be the <span class="math inline">\(1 - \frac{\alpha}{2}\)</span> <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation --> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref"><span class="math inline">\(t\)</span> distribution</a> with <span class="math inline">\(n- p\)</span> <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref">degrees of freedom</a>. Then the following <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> is a <span class="math inline">\(100(1-\alpha)\%\)</span> <a href="https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval" class="cross-site-xref">prediction interval</a> for the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation" class="cross-site-xref">new observation</a> <span class="math inline">\(Y^*\)</span> <span class="citation" data-cites="kutner2005applied"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 6.7]</a>, p.&nbsp;230</span>:</p>
 <p><span id="eq-prediction-interval"><span class="math display">\[
 \mathopen{}\left(
 \hat{Y}^*
@@ -2101,18 +2119,18 @@ t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{} % &lt;!-- check-
 \cdot
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
 \right)\mathclose{}
-\tag{30}\]</span></span></p>
+\tag{32}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(h^* \stackrel{\text{def}}{=}{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>. Then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> in <a href="#/eq-prediction-var" class="quarto-xref">Equation&nbsp;26</a> is <span class="math inline">\(\sigma^2(1 + h^*)\)</span>, and its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> in <a href="#/eq-prediction-se" class="quarto-xref">Equation&nbsp;29</a> is <span class="math inline">\(\hat{\sigma}\sqrt{1 + h^*}\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(h^* \stackrel{\text{def}}{=}{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>. Then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> in <a href="#/eq-prediction-var" class="quarto-xref">Equation&nbsp;28</a> is <span class="math inline">\(\sigma^2(1 + h^*)\)</span>, and its <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> in <a href="#/eq-prediction-se" class="quarto-xref">Equation&nbsp;31</a> is <span class="math inline">\(\hat{\sigma}\sqrt{1 + h^*}\)</span>.</p>
 <p><em>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a>.</em> Since <span class="math inline">\(\varepsilon^* \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}\)</span> and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\sim {\operatorname{N}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{}}\)</span> are both <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> and are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> <span class="math inline">\(Y^* - \hat{Y}^* = \varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}\)</span> is also Gaussian, with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> 0 and variance <span class="math inline">\(\sigma^2(1 + h^*)\)</span>. Dividing by its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> gives a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a>:</p>
 <p><span id="eq-prediction-z"><span class="math display">\[
 Z \stackrel{\text{def}}{=}\frac{Y^* - \hat{Y}^*}{\sigma\sqrt{1 + h^*}} \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
-\tag{31}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p><em>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a>.</em> In a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Gaussian linear regression model</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}^2\)</span> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>. Multiplied by <span class="math inline">\((n- p)/\sigma^2\)</span>, it has a <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-square distribution</a> <span class="citation" data-cites="hastie2009esl2e"><a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 3.2]</a>, p.&nbsp;47</span>:</p>
 <p><span id="eq-prediction-chisq"><span class="math display">\[
 V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{n-p}
-\tag{32}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">noise</a> <span class="math inline">\(\varepsilon^*\)</span> is independent of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-training-set" class="cross-site-xref">training data</a>, so it is independent of the pair <span class="math inline">\((\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}, \hat{\sigma}^2)\)</span>. Since <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> and <span class="math inline">\(\hat{\sigma}^2\)</span> are also independent of each other, <span class="math inline">\(\varepsilon^*\)</span>, <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, and <span class="math inline">\(\hat{\sigma}^2\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">mutually independent</a>. <span class="math inline">\(Z\)</span> depends only on <span class="math inline">\(\varepsilon^*\)</span> and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, and <span class="math inline">\(V\)</span> depends only on <span class="math inline">\(\hat{\sigma}^2\)</span>, so <span class="math inline">\(V\)</span> is independent of <span class="math inline">\(Z\)</span>.</p>
 <p><em>Putting them together.</em> Dividing a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian</a> variable by the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of an <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-square</a> variable over its <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref">degrees of freedom</a> gives a variable with a <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref"><span class="math inline">\(t\)</span> distribution</a>, so <span class="math inline">\(Z / \sqrt{V/(n-p)} \sim t_{n-p}\)</span>. The unknown <span class="math inline">\(\sigma\)</span> cancels from this <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a>:</p>
 <p><span id="eq-prediction-t"><span class="math display">\[
@@ -2139,11 +2157,11 @@ V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{
 &amp;= \frac{Y^* - \hat{Y}^*}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}}
 &amp;&amp; \text{(estimated standard error)}
 \end{aligned}
-\tag{33}\]</span></span></p>
-<p><em>Solving for the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation" class="cross-site-xref">new observation</a>.</em> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">Denote</a> <span class="math inline">\(q \stackrel{\text{def}}{=}t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}\)</span> and <span class="math inline">\(\hat{s} \stackrel{\text{def}}{=}{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}\)</span>. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation --> Let <span class="math inline">\(T\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> in <a href="#/eq-prediction-t" class="quarto-xref">Equation&nbsp;33</a>. It has a <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref"><span class="math inline">\(t\)</span> distribution</a>, which is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> and has the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> at <span class="math inline">\(-u\)</span> as at <span class="math inline">\(u\)</span>, so its two tails have the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>:</p>
+\tag{35}\]</span></span></p>
+<p><em>Solving for the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation" class="cross-site-xref">new observation</a>.</em> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">Denote</a> <span class="math inline">\(q \stackrel{\text{def}}{=}t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}\)</span> and <span class="math inline">\(\hat{s} \stackrel{\text{def}}{=}{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}\)</span>. <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation --> Let <span class="math inline">\(T\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> in <a href="#/eq-prediction-t" class="quarto-xref">Equation&nbsp;35</a>. It has a <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref"><span class="math inline">\(t\)</span> distribution</a>, which is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> and has the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> at <span class="math inline">\(-u\)</span> as at <span class="math inline">\(u\)</span>, so its two tails have the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>:</p>
 <p><span id="eq-prediction-t-tails"><span class="math display">\[
 {\Pr\mathopen{}\left(T \le -q\right)\mathclose{}} = {\Pr\mathopen{}\left(T \ge q\right)\mathclose{}}
-\tag{34}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>First we find the probability that <span class="math inline">\(T\)</span> is between <span class="math inline">\(-q\)</span> and <span class="math inline">\(q\)</span>:</p>
 <p><span id="eq-prediction-t-prob"><span class="math display">\[
 \begin{aligned}
@@ -2166,7 +2184,7 @@ V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{
 &amp;= 1 - \alpha
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <p>Then we solve for <span class="math inline">\(Y^*\)</span> inside the probability:</p>
 <p><span id="eq-prediction-coverage"><span class="math display">\[
 \begin{aligned}
@@ -2180,7 +2198,7 @@ V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{
 &amp;= {\Pr\mathopen{}\left(Y^* \in \mathopen{}\left[\hat{Y}^* - q\hat{s}, \hat{Y}^* + q\hat{s}\right]\mathclose{}\right)\mathclose{}}
 &amp;&amp; \text{(add } \hat{Y}^* \text{)}
 \end{aligned}
-\tag{36}\]</span></span></p>
+\tag{38}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-prediction-interval-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (Prediction interval for one new baby)</strong></span> For a new boy born at 40 weeks, we apply <a href="#/thm-prediction-interval" class="quarto-xref">Theorem&nbsp;10</a> to the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, and compare the result with <code>predict(interval = "prediction")</code>.</p>
@@ -2269,7 +2287,7 @@ Figure&nbsp;7: <a href="https://morrison-lab.github.io/sds/inference.html#def-co
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Confidence and prediction intervals for birthweight model"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-12-1.png" width="672"></a></p>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Confidence and prediction intervals for birthweight model"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-17-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2284,7 +2302,7 @@ Figure&nbsp;7: <a href="https://morrison-lab.github.io/sds/inference.html#def-co
 <p><span class="theorem-title"><strong>Definition 1 (Centered term)</strong></span> The <strong>centered term</strong> of <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> <span class="math inline">\(x_j\)</span> in a <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> <!-- check-prose-symbols: allow: the definition does not use the predicted value --> is the covariate minus its <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a>, multiplied by the covariate’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <!-- check-prose-symbols: allow: the display equation shows it --> <span class="citation" data-cites="wiktionary_centered wiktionary_term"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <p><span id="eq-centered-term"><span class="math display">\[
 c_j(x_j) \stackrel{\text{def}}{=}\hat{\beta}_j {\mathopen{}\left(x_j - {{\bar{x}}_{j}}\right)\mathclose{}}
-\tag{37}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>Here <span class="math inline">\({{\bar{x}}_{j}}\)</span> is the sample mean of the covariate in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> used to fit the model.</p>
 </div>
 </section><section class="slide level2"><div id="exm-centered-terms-bw" class="theorem example">
@@ -2305,7 +2323,7 @@ c_j(x_j) \stackrel{\text{def}}{=}\hat{\beta}_j {\mathopen{}\left(x_j - {{\bar{x}
 <p>The parallel-lines model for the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> uses sex and gestational age as <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>. The mean age is 38.54 weeks, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> age <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is 120.9 grams per week. For a boy born at 40 weeks, the <a href="#/def-centered-term">centered term</a> for age is:</p>
 <p><span id="eq-centered-term-age-bw"><span class="math display">\[
 c_A(40) = 120.9 \cdot {\mathopen{}\left(40 - 38.54\right)\mathclose{}} \approx 176 \text{ grams}
-\tag{38}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>The product without centering would be 4,836 grams, which compares this boy with a baby born at zero weeks.</p>
 <p><a href="#/fig-centered-terms-bw" class="quarto-xref">Figure&nbsp;8</a> shows both centered terms for this boy and for a girl born at 36 weeks.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>bw_terms <span class="sc">|&gt;</span></span>
@@ -2348,7 +2366,7 @@ Figure&nbsp;8: Each <a href="https://morrison-lab.github.io/sds/model-validation
 <p><span class="theorem-title"><strong>Theorem 11 (A predicted value is the mean outcome plus the centered terms)</strong></span> If a linear model has an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> and we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least squares</a>, <!-- check-prose-symbols: allow: the statement does not use the coefficients by symbol --> then every <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> plus the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="#/def-centered-term">centered terms</a>: <!-- check-prose-symbols: allow: the display equation shows it --></p>
 <p><span id="eq-prediction-centered-terms"><span class="math display">\[
 \hat{y}= {\bar{y}}+ \sum_{j=1}^pc_j(x_j)
-\tag{39}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <p>Here <span class="math inline">\(\hat{y}\)</span> is the predicted value for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> values <span class="math inline">\(x_1, \ldots, x_p\)</span>.</p>
 </div>
 <div class="proof">
@@ -2365,7 +2383,7 @@ Figure&nbsp;8: Each <a href="https://morrison-lab.github.io/sds/model-validation
 &amp;= {\bar{y}}- \frac{1}{n}\sum_{i=1}^n\hat{y}_i
 &amp;&amp; \text{(sample mean)}
 \end{aligned}
-\tag{40}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <p>Adding the mean <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a> to both sides and then writing each fitted value as a sum of products gives:</p>
 <p><span id="eq-mean-outcome-at-mean-covariates"><span class="math display">\[
 \begin{aligned}
@@ -2396,8 +2414,8 @@ Figure&nbsp;8: Each <a href="https://morrison-lab.github.io/sds/model-validation
 &amp;= \hat{\beta}_0 + \sum_{j=1}^p\hat{\beta}_j {{\bar{x}}_{j}}
 &amp;&amp; \text{(sample mean)}
 \end{aligned}
-\tag{41}\]</span></span></p>
-<p>Subtract <a href="#/eq-mean-outcome-at-mean-covariates" class="quarto-xref">Equation&nbsp;41</a> from the <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a>:</p>
+\tag{43}\]</span></span></p>
+<p>Subtract <a href="#/eq-mean-outcome-at-mean-covariates" class="quarto-xref">Equation&nbsp;43</a> from the <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a>:</p>
 <p><span id="eq-prediction-minus-mean"><span class="math display">\[
 \begin{aligned}
 \hat{y}- {\bar{y}}
@@ -2415,8 +2433,8 @@ Figure&nbsp;8: Each <a href="https://morrison-lab.github.io/sds/model-validation
 &amp;= \sum_{j=1}^pc_j(x_j)
 &amp;&amp; \text{(centered term)}
 \end{aligned}
-\tag{42}\]</span></span></p>
-<p>The last line uses the definition in <a href="#/eq-centered-term" class="quarto-xref">Equation&nbsp;37</a>. Adding the mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> to both sides gives <a href="#/eq-prediction-centered-terms" class="quarto-xref">Equation&nbsp;39</a>.</p>
+\tag{44}\]</span></span></p>
+<p>The last line uses the definition in <a href="#/eq-centered-term" class="quarto-xref">Equation&nbsp;39</a>. Adding the mean <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> to both sides gives <a href="#/eq-prediction-centered-terms" class="quarto-xref">Equation&nbsp;41</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-predict-terms-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (The <code>terms</code> option of <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code>)</strong></span> &nbsp;</p>
@@ -2521,7 +2539,7 @@ Figure&nbsp;9: Tooth length against dose for each supplement in the <code>ToothG
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Tooth length against dose for each supplement in the ToothGrowth data, with the parallel fitted lines of the additive model"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-14-1.png" alt="Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two parallel fitted lines. The OJ line rises from about 14 to 29, and the VC line from about 10 to 25." width="672"></a></p>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Tooth length against dose for each supplement in the ToothGrowth data, with the parallel fitted lines of the additive model"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-19-1.png" alt="Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two parallel fitted lines. The OJ line rises from about 14 to 29, and the VC line from about 10 to 25." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2587,7 +2605,7 @@ Figure&nbsp;10: Tooth length against dose for each supplement in the <code>Tooth
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Tooth length against dose for each supplement in the ToothGrowth data, with the fitted lines of the interaction model"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-15-1.png" alt="Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two fitted lines. The OJ line rises from about 15 to 27. The VC line is steeper, from about 9 to 27, so the lines almost meet at dose 2." width="672"></a></p>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Tooth length against dose for each supplement in the ToothGrowth data, with the fitted lines of the interaction model"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-20-1.png" alt="Scatter plot of tooth length against dose, at doses of 0.5, 1, and 2, with two fitted lines. The OJ line rises from about 15 to 27. The VC line is steeper, from about 9 to 27, so the lines almost meet at dose 2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2685,7 +2703,7 @@ Figure&nbsp;11: Title length against number of authors in the <code>PLOS</code> 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Title length against number of authors in the PLOS data, with the fitted lines from the original covariate and the centered one"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Scatter plot of title length against number of authors, from 1 to 30. The solid and dashed fitted lines lie on top of each other and rise from about 98 to about 162 characters." width="672"></a></p>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-22-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Title length against number of authors in the PLOS data, with the fitted lines from the original covariate and the centered one"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-22-1.png" alt="Scatter plot of title length against number of authors, from 1 to 30. The solid and dashed fitted lines lie on top of each other and rise from about 98 to about 162 characters." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2772,7 +2790,7 @@ Figure&nbsp;12: Diagnostic plots for the linear model of fuel economy in the <co
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-19-1.png" class="lightbox" data-gallery="fig-eoc-lm-diagnostics" title="Figure&nbsp;12&nbsp;(a): Residuals versus fitted values"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-19-1.png" data-ref-parent="fig-eoc-lm-diagnostics" alt="Scatter plot of residuals against fitted values with a U-shaped smooth curve. The curve starts near 2, falls to about -1 at a fitted value of 22, and rises back to about 2. The three largest residuals, near 6, are at the two ends." width="672"></a></p>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-24-1.png" class="lightbox" data-gallery="fig-eoc-lm-diagnostics" title="Figure&nbsp;12&nbsp;(a): Residuals versus fitted values"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-24-1.png" data-ref-parent="fig-eoc-lm-diagnostics" alt="Scatter plot of residuals against fitted values with a U-shaped smooth curve. The curve starts near 2, falls to about -1 at a fitted value of 22, and rises back to about 2. The three largest residuals, near 6, are at the two ends." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2790,7 +2808,7 @@ Figure&nbsp;12: Diagnostic plots for the linear model of fuel economy in the <co
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-20-1.png" class="lightbox" data-gallery="fig-eoc-lm-diagnostics" title="Figure&nbsp;12&nbsp;(b): QQ plot of the standardized residuals"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-20-1.png" data-ref-parent="fig-eoc-lm-diagnostics" alt="Quantile-quantile plot of the standardized residuals. Most are close to the reference line, but the three largest, near 2.3, are well over it." width="672"></a></p>
+<figure><p><a href="linear-models-inference_files/figure-revealjs/unnamed-chunk-25-1.png" class="lightbox" data-gallery="fig-eoc-lm-diagnostics" title="Figure&nbsp;12&nbsp;(b): QQ plot of the standardized residuals"><img data-src="linear-models-inference_files/figure-revealjs/unnamed-chunk-25-1.png" data-ref-parent="fig-eoc-lm-diagnostics" alt="Quantile-quantile plot of the standardized residuals. Most are close to the reference line, but the three largest, near 2.3, are well over it." width="672"></a></p>
 </figure>
 </div>
 </div>

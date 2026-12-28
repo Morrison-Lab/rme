@@ -376,49 +376,41 @@
 </ol>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-label="1"></a><span class="ex">quarto</span> render</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>see the source file repository for recent changes: <a href="https://github.com/Morrison-Lab/rme" class="uri">https://github.com/Morrison-Lab/rme</a></p></li></ol></aside></section><section class="slide level2 scrollable"><h3 class="unnumbered" id="extracting-latex-commands-from-the-online-version-of-the-notes">Extracting LaTeX commands from the online version of the notes</h3>
-<p>If you want to extract the LaTeX commands for any math expressions in the online lecture notes, you should be able to right-click and get this pop-up menu:</p>
-<div id="fig-right-click-math" class="quarto-float quarto-figure quarto-figure-center">
+<p>To copy the LaTeX code of an equation in the online notes, right-click the equation to open the menu in <a href="#/fig-right-click-math" class="quarto-xref">Figure&nbsp;1</a>.</p>
+<div id="fig-right-click-math" class="quarto-float quarto-figure quarto-figure-center" alt="Pop-up menu over an equation, with Show Math As open and TeX Commands selected.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-right-click-math-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Pop-up menu produced by right-clicking on math in online notes
+Figure&nbsp;1: The menu that opens when you right-click an equation in the online notes.
 </figcaption><div aria-describedby="fig-right-click-math-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../images/latex-popup-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Pop-up menu produced by right-clicking on math in online notes"><img data-src="../images/latex-popup-1.png"></a>
+<a href="../images/latex-popup-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The menu that opens when you right-click an equation in the online notes."><img data-src="../images/latex-popup-1.png" alt="Pop-up menu over an equation, with Show Math As open and TeX Commands selected."></a>
 </div>
 </figure>
 </div>
-<p>If you select “TeX commands”, you will get a window with LaTeX code.<sup>1</sup></p>
-<div id="fig-LaTeX-source-code-popup" class="quarto-float quarto-figure quarto-figure-center">
+<p>Choose “Show Math As” and then “TeX Commands” to open the window in <a href="#/fig-LaTeX-source-code-popup" class="quarto-xref">Figure&nbsp;2</a>.<sup>1</sup></p>
+<div id="fig-LaTeX-source-code-popup" class="quarto-float quarto-figure quarto-figure-center" alt="Window titled MathJax Original Source, with LaTeX code and a Copy to Clipboard button.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-LaTeX-source-code-popup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: LaTeX source code window
+Figure&nbsp;2: The window with the LaTeX code of the equation.
 </figcaption><div aria-describedby="fig-LaTeX-source-code-popup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../images/latex-popup-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: LaTeX source code window"><img data-src="../images/latex-popup-2.png"></a>
+<a href="../images/latex-popup-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The window with the LaTeX code of the equation."><img data-src="../images/latex-popup-2.png" alt="Window titled MathJax Original Source, with LaTeX code and a Copy to Clipboard button."></a>
 </div>
 </figure>
 </div>
-<p>You can also grab the TeX commands from the Quarto source files on GitHub, but those files use custom macros (maintained at <a href="https://github.com/d-morrison/macros" class="uri">https://github.com/d-morrison/macros</a>), so it’s a little harder to reuse code from the source files.</p>
+<p>You can also grab the TeX commands from the Quarto source files on GitHub, but those files use custom macros (maintained at <a href="https://github.com/Morrison-Lab/macros" class="uri">https://github.com/Morrison-Lab/macros</a>), so it’s a little harder to reuse code from the source files.</p>
 <aside><ol class="aside-footnotes"><li id="fn2"><p><a href="https://www.mathjax.org/">MathJax</a> is more or less a dialect of LaTeX</p></li></ol></aside></section><section class="slide level2"><h3 class="unnumbered" id="using-the-latex-macros-in-your-own-project">Using the LaTeX macros in your own project</h3>
-<p>The custom LaTeX macros used in these notes are maintained in a separate repository: <a href="https://github.com/d-morrison/macros" class="uri">https://github.com/d-morrison/macros</a>. You can reuse them in your own Quarto project in two ways:</p>
+<p>The custom LaTeX macros used in these notes are maintained in a separate repository: <a href="https://github.com/Morrison-Lab/macros" class="uri">https://github.com/Morrison-Lab/macros</a>. You can reuse them in your own Quarto project in two ways:</p>
 <h4 class="unnumbered" id="option-1-copy-macros.qmd-directly">Option 1: Copy <code>macros.qmd</code> directly</h4>
-<p>Download or copy <code>macros.qmd</code> from <a href="https://github.com/d-morrison/macros/blob/main/macros.qmd" class="uri">https://github.com/d-morrison/macros/blob/main/macros.qmd</a> into your project directory, then include it immediately after the YAML front matter of each <code>.qmd</code> file that uses the macros:</p>
+<p>Download or copy <code>macros.qmd</code> from <a href="https://github.com/Morrison-Lab/macros/blob/main/macros.qmd" class="uri">https://github.com/Morrison-Lab/macros/blob/main/macros.qmd</a> into your project directory, then include it immediately after the YAML front matter of each <code>.qmd</code> file that uses the macros:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a aria-label="1"></a>{{&lt; include ../../macros.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h4 class="unnumbered" id="option-2-add-as-a-git-submodule">Option 2: Add as a git submodule</h4>
 <p>Add the macros repository as a <a href="https://git-scm.com/book/en/v2/Git-Tools-Submodules">git submodule</a> so that your project always tracks a specific version of the macros:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a aria-label="1"></a><span class="fu">git</span> submodule add <span class="at">-b</span> main https://github.com/d-morrison/macros.git latex-macros</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a aria-label="1"></a><span class="fu">git</span> submodule add <span class="at">-b</span> main https://github.com/Morrison-Lab/macros.git latex-macros</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then include the macros immediately after the YAML front matter of each <code>.qmd</code> file:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a aria-label="1"></a>{{&lt; include latex-macros/macros.qmd &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>When cloning a repository that uses this submodule, run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a aria-label="1"></a><span class="fu">git</span> clone <span class="at">--recurse-submodules</span> <span class="op">&lt;</span>your-repo-url<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Or, if you have already cloned the repository without the submodule:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a aria-label="1"></a><span class="fu">git</span> submodule update <span class="at">--init</span> <span class="at">--recursive</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section><section class="slide level2"><h3 class="unnumbered" id="dark-mode">Dark Mode</h3>
-<p>The online notes have two color palette themes: light and dark. You can toggle between them using the oval button near the top-left corner:</p>
-<div id="fig-palette-toggle" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-palette-toggle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Palette toggle
-</figcaption><div aria-describedby="fig-palette-toggle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../images/dark-mode.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Palette toggle"><img data-src="../images/dark-mode.png"></a>
-</div>
-</figure>
-</div>
+</section><section class="slide level2"><h3 class="unnumbered" id="color-themes">Color themes</h3>
+<p>The online notes have four color themes: light, off-white, parchment, and dark. Off-white is the default. To change the theme, click the palette icon near the right end of the navigation bar and choose one from the menu. The site remembers your choice.</p>
 </section><section id="other-resources" class="slide level2 unnumbered scrollable"><h2>Other resources</h2>
 <p>These notes represent my still-developing perspective on regression models in epidemiology. Many other statisticians and epidemiologists have published their own perspectives, and I encourage you to explore your many options and find ones that resonate with you. I have attempted to cite my sources throughout these notes.</p>
 <p>Here are some additional resources that I’ve come across; I haven’t had time to read some of them thoroughly yet, but they’re all on my to-do list. I’ll add my thoughts on them over time.</p>

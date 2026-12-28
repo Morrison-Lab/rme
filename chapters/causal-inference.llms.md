@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1687,21 +1687,17 @@ In [Figure 12](#fig-hers-dag):
 
 Using DAG theory, we can identify the minimum adjustment set needed to estimate the total causal effect of HT on CHD.
 
-> **NOTE:**
->
-> Show R code
->
-> ``` downlit
-> adjustmentSets(
->   hers_dag,
->   exposure = "HT",
->   outcome = "CHD",
->   type = "minimal"
-> )
-> #>  {}
-> ```
->
-> Table 3
+Show R code
+
+``` downlit
+adjustmentSets(
+  hers_dag,
+  exposure = "HT",
+  outcome = "CHD",
+  type = "minimal"
+)
+#>  {}
+```
 
 Since HT was randomized in HERS, there are no [backdoor paths](#def-backdoor-criterion) from HT to CHD. The [`adjustmentSets()`](https://rdrr.io/pkg/dagitty/man/adjustmentSets.html) function confirms that no adjustment is needed to estimate the total causal effect of HT on CHD.
 
@@ -1736,7 +1732,7 @@ hers_ldl <-
   )
 ```
 
-[Table 4](#tbl-hers-ldl-full) shows that the two groups were alike before treatment.
+[Table 3](#tbl-hers-ldl-full) shows that the two groups were alike before treatment.
 
 > **NOTE:**
 >
@@ -1757,7 +1753,7 @@ hers_ldl <-
 >
 > [TABLE]
 >
-> Table 4: Baseline variables and year 1 LDL in HERS, for each assigned treatment.
+> Table 3: Baseline variables and year 1 LDL in HERS, for each assigned treatment.
 
 In [Figure 13](#fig-hers-ldl-change), the two groups start with nearly the same [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL, and after one year the women on hormone therapy have less LDL than the women on placebo.
 
@@ -1811,9 +1807,9 @@ In [Figure 13](#fig-hers-ldl-change), the two groups start with nearly the same
 >
 > [TABLE]
 >
-> Table 5: Unadjusted [linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS.
+> Table 4: Unadjusted [linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS.
 
-In [Table 5](#tbl-hers-ldl-unadj), [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL after one year is 15.4 mg/dL less on hormone therapy than on placebo. This gap is 11% of the placebo mean. It agrees with the 11% that the HERS investigators reported [\[15\]](#ref-HulleyStephen1998RToE).
+In [Table 4](#tbl-hers-ldl-unadj), [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL after one year is 15.4 mg/dL less on hormone therapy than on placebo. This gap is 11% of the placebo mean. It agrees with the 11% that the HERS investigators reported [\[15\]](#ref-HulleyStephen1998RToE).
 
 ### 4.6.2 Adjusted model
 
@@ -1834,9 +1830,9 @@ In a [randomized trial](#sec-causal-rct), treatment assignment is [independent](
 >
 > [TABLE]
 >
-> Table 6: [Linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS, adjusted for baseline variables.
+> Table 5: [Linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS, adjusted for baseline variables.
 
-In [Table 6](#tbl-hers-ldl-adj), the gap is 15.6 mg/dL, close to the unadjusted one, as we expect in a randomized trial. Its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is 20% narrower.
+In [Table 5](#tbl-hers-ldl-adj), the gap is 15.6 mg/dL, close to the unadjusted one, as we expect in a randomized trial. Its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is 20% narrower.
 
 ## 4.7 An observational study example: WCGS
 
@@ -1858,7 +1854,7 @@ The WCGS was a prospective cohort study of 3,154 men employed by California comp
 > | `sbp` | Systolic blood pressure | Continuous |
 > | `bmi` | Body mass index | Continuous |
 >
-> Table 7
+> Table 6
 
 > **NOTE:**
 >
@@ -2284,7 +2280,7 @@ The regression adjustment estimator for the [ATE](#def-ate) is equivalent to [G-
 
 The HERS diagram in [Figure 12](#fig-hers-dag) shows that `LDL` and `HDL` during the trial are [mediators](#def-mediator) of the HT → CHD pathway. We should not adjust for them when we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the effect of HT on CHD through all pathways.
 
-To estimate the effect of HT on LDL itself, we use a separate [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with year 1 LDL as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), as in [Table 6](#tbl-hers-ldl-adj). [G-computation](#sec-causal-g-computation) uses that model to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) each woman’s year 1 LDL twice, once with HT and once with placebo:
+To estimate the effect of HT on LDL itself, we use a separate [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with year 1 LDL as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), as in [Table 5](#tbl-hers-ldl-adj). [G-computation](#sec-causal-g-computation) uses that model to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) each woman’s year 1 LDL twice, once with HT and once with placebo:
 
 Show R code
 
@@ -2303,7 +2299,7 @@ ldl_gcomp
 #> 124.470 140.027
 ```
 
-Subtracting the second [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) from the first gives -15.56 mg/dL. The HT [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 6](#tbl-hers-ldl-adj) is the same number, -15.56 mg/dL, because the model is linear and has no [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) with treatment.
+Subtracting the second [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) from the first gives -15.56 mg/dL. The HT [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 5](#tbl-hers-ldl-adj) is the same number, -15.56 mg/dL, because the model is linear and has no [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) with treatment.
 
 ## 5.4 Measurement error
 
@@ -3144,9 +3140,9 @@ If the model is right, the weighted groups have about the same [mean](https://mo
 > | Age, BMI, blood pressure, cholesterol | 2.00       | 1.52, 2.64 |
 > | The same, and smoking                 | 1.93       | 1.46, 2.55 |
 >
-> Table 8: [Inverse probability weighted](#def-ipw) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) for CHD and Type A behavior in WCGS, with four choices of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+> Table 7: [Inverse probability weighted](#def-ipw) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) for CHD and Type A behavior in WCGS, with four choices of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 
-In [Table 8](#tbl-ps-wcgs-ipw):
+In [Table 7](#tbl-ps-wcgs-ipw):
 
 - Weighting by age, the only [confounder](#def-confounder) in [Figure 14](#fig-wcgs-dag), moves the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) from 2.37 to 2.21.
 - Adding BMI, blood pressure, and cholesterol moves it to 2.00. If the diagram is right, this number and the one for age alone both [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the effect through all pathways.
@@ -3171,7 +3167,7 @@ The [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def
 
 This check cannot tell us which one is right. That choice needs knowledge about the subject, so a report should show the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) with and without blood pressure.
 
-The [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) in [Table 8](#tbl-ps-wcgs-ipw) use robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE), which allow for the [weights](#def-ipw) [\[2, Ch. 12\]](#ref-hernan2020causal). The standard errors that a weighted [`glm()`](https://rdrr.io/r/stats/glm.html) prints are for a different kind of weight, such as the number of people who share the same values.
+The [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) in [Table 7](#tbl-ps-wcgs-ipw) use robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE), which allow for the [weights](#def-ipw) [\[2, Ch. 12\]](#ref-hernan2020causal). The standard errors that a weighted [`glm()`](https://rdrr.io/r/stats/glm.html) prints are for a different kind of weight, such as the number of people who share the same values.
 
 Counterparts in the lab’s other notes:
 

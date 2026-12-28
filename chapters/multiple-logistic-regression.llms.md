@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -215,15 +215,17 @@ wcgs <- haven::read_dta(url)
 
 A copy is also available on [Kaggle](https://www.kaggle.com/datasets/nmd2104/wcgs-data).
 
-Show R code
-
-``` downlit
-wcgs
-```
+[Table 1](#tbl-wcgs) shows the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) before any cleaning.
 
 > **NOTE:**
 >
-> Table 1: `wcgs` data
+> Show R code
+>
+> ``` downlit
+> wcgs
+> ```
+>
+> Table 1: [Data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the Western Collaborative Group Study (WCGS).
 
 ### 1.1.4 Data cleaning
 
@@ -574,7 +576,7 @@ chd_fit_layers <- list(
 
 > **NOTE:**
 >
-> **Exercise 2 (Interpret the coefficients of the WCGS interaction model)** The [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1) has the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} p a$ on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds). Its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) variable is the [product](https://morrison-lab.github.io/mds/#def-product) $p a$. The [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) applies to this function.
+> **Exercise 2 (Interpret the coefficients of the WCGS interaction model)** The [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1) has the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} p a$ on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds). Its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) variable is the product $p a$. The [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) applies to this function.
 >
 > Interpret each of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$, $\beta_P$, $\beta_A$, and $\beta_{PA}$ on the log-odds scale and on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds), in math and in words.
 
@@ -1105,16 +1107,16 @@ See [Section 5.1.1](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_
 
 [Table 7](#tbl-model-corner-point) shows the fitted model.
 
-Show R code
-
-``` downlit
-library(parameters)
-chd_glm_contrasts |>
-  parameters() |>
-  print_md()
-```
-
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(parameters)
+> chd_glm_contrasts |>
+>   parameters() |>
+>   print_md()
+> ```
 >
 > | Parameter             | Log-Odds |  SE  |     95% CI     |   z   |    p    |
 > |:----------------------|:--------:|:----:|:--------------:|:-----:|:-------:|
@@ -1123,19 +1125,19 @@ chd_glm_contrasts |>
 > | age                   |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.01   | 0.02 | (-0.04, 0.06)  | 0.42  |  0.674  |
 >
-> Table 7: CHD model (corner-point parametrization)
+> Table 7: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with type B personality as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
 
-We can get the corresponding [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) estimates ($e^{\hat{\beta}}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html):
-
-Show R code
-
-``` downlit
-chd_glm_contrasts |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
+We can get the corresponding [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ($\text{e}^{\hat{\beta}}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html), as in [Table 8](#tbl-chd-glm-contrasts-OR).
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> chd_glm_contrasts |>
+>   parameters(exponentiate = TRUE) |>
+>   print_md()
+> ```
 >
 > | Parameter             | Odds Ratio |    SE    |      95% CI      |   z   |    p    |
 > |:----------------------|:----------:|:--------:|:----------------:|:-----:|:-------:|
@@ -1144,7 +1146,7 @@ chd_glm_contrasts |>
 > | age                   |    1.06    |   0.02   |   (1.02, 1.11)   | 3.01  |  0.003  |
 > | dibpat (Type A) × age |    1.01    |   0.02   |   (0.96, 1.06)   | 0.42  |  0.674  |
 >
-> Table 8: Odds ratio estimates for CHD model
+> Table 8: Exponentiated [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with type B personality as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
 
 ### 1.3.5 Stratified parametrization
 
@@ -1166,15 +1168,17 @@ chd_glm_strat <- glm(
 )
 ```
 
-Show R code
-
-``` downlit
-chd_glm_strat |>
-  parameters() |>
-  print_md()
-```
+[Table 9](#tbl-chd-strat) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> chd_glm_strat |>
+>   parameters() |>
+>   print_md()
+> ```
 >
 > | Parameter             | Log-Odds |  SE  |     95% CI     |   z   |    p    |
 > |:----------------------|:--------:|:----:|:--------------:|:-----:|:-------:|
@@ -1183,19 +1187,19 @@ chd_glm_strat |>
 > | dibpat (Type B) × age |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.07   | 0.01 |  (0.05, 0.10)  | 5.24  | \< .001 |
 >
-> Table 9: CHD model, stratified parametrization
+> Table 9: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with a separate [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and age [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for each personality type.
 
-Again, we can get the corresponding [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) ($e^{\beta}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html):
-
-Show R code
-
-``` downlit
-chd_glm_strat |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-```
+Again, we can get the corresponding [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) ($\text{e}^{\beta}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html), as in [Table 10](#tbl-chd-glm-strat-OR).
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> chd_glm_strat |>
+>   parameters(exponentiate = TRUE) |>
+>   print_md()
+> ```
 >
 > | Parameter             | Odds Ratio |    SE    |      95% CI      |   z   |    p    |
 > |:----------------------|:----------:|:--------:|:----------------:|:-----:|:-------:|
@@ -1204,7 +1208,7 @@ chd_glm_strat |>
 > | dibpat (Type B) × age |    1.06    |   0.02   |   (1.02, 1.11)   | 3.01  |  0.003  |
 > | dibpat (Type A) × age |    1.07    |   0.01   |   (1.05, 1.10)   | 5.24  | \< .001 |
 >
-> Table 10: Odds ratio estimates for CHD model
+> Table 10: Exponentiated [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with a separate [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and age [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for each personality type.
 
 Compare with [Table 7](#tbl-model-corner-point).
 
@@ -2054,16 +2058,18 @@ chd_glm_contrasts_grouped |> equatiomatic::extract_eq()
 
 $$\log\left[ \frac { P( \operatorname{chd} ) }{ 1 - P( \operatorname{chd} ) } \right] = \alpha + \beta_{1}(\operatorname{dibpat}_{\operatorname{Type\ A}}) + \beta_{2}(\operatorname{age}) + \beta_{3}(\operatorname{dibpat}_{\operatorname{Type\ A}} \times \operatorname{age})$$
 
-Show R code
-
-``` downlit
-library(parameters)
-chd_glm_contrasts_grouped |>
-  parameters() |>
-  print_md()
-```
+[Table 13](#tbl-chd-model-wcgs-grouped-data) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> library(parameters)
+> chd_glm_contrasts_grouped |>
+>   parameters() |>
+>   print_md()
+> ```
 >
 > | Parameter             | Log-Odds |  SE  |     95% CI     |   z   |    p    |
 > |:----------------------|:--------:|:----:|:--------------:|:-----:|:-------:|
@@ -2072,7 +2078,7 @@ chd_glm_contrasts_grouped |>
 > | age                   |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.01   | 0.02 | (-0.04, 0.06)  | 0.42  |  0.674  |
 >
-> Table 13: CHD model with grouped `wcgs` data
+> Table 13: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to [counts](https://morrison-lab.github.io/sds/data.html#def-count) grouped by personality type and age.
 
 [Figure 11](#fig-wcgs-model-grouped-data) draws the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion):
 

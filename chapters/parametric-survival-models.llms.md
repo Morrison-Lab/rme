@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -124,7 +124,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > | Quantity | Value for $t \ge 0$ | Where it comes from |
 > |:---|:---|:---|
 > | [Density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | $\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t}$ | [definition](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) |
-> | [Log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) density | ${\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}t$ | [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a [product](https://morrison-lab.github.io/mds/#def-product) |
+> | [Log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) density | ${\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}t$ | [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a product |
 > | [Survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$ | [integral of the density](../chapters/proportional-hazards-models.llms.md#thm-exp-surv) |
 > | [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) | $\mathbb{F}(t) = 1 - \text{e}^{-{\lambda}t}$ | one minus survival |
 > | [Cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | ${\mathbb{H}}(t) = {\lambda}t$ | [Theorem 1](#thm-exp-cuhaz) |
@@ -1612,128 +1612,365 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 
 > **NOTE:**
 >
-> **Theorem 13 (A Weibull proportional hazards model is an AFT model)** Let $\mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-(\lambda t)^p\right\}\mathclose{}}$ be a Weibull baseline survival function with scale $\lambda > 0$ and shape $p > 0$. If subject $i$ has hazard ${\mathbb{h}}_0(t) \cdot \theta_i$ for a constant $\theta_i > 0$, then subject $i$’s survival function is
+> **Theorem 13 (A Weibull proportional hazards model rescales the time in the baseline survival function)** Suppose that an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ follows a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. Suppose also that its [baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) is [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape $p > 0$, $\mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-(\lambda t)^p\right\}\mathclose{}}$. Then the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the baseline survival function at a multiple of the time:
 >
-> $$\mathbb{S}_i(t) = \mathbb{S}_0\mathopen{}\left( t \cdot \theta_i^{1/p} \right)\mathclose{},$$
->
-> so the model is also an accelerated failure time model, with acceleration factor $\theta_i^{1/p}$.
-
-> **NOTE:**
->
-> *Proof*. $$\begin{aligned}
-> \mathbb{S}_i(t)
-> &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\int_0^t {\mathbb{h}}_0(u) \cdot \theta_i \, du\right\}\mathclose{}}
-> && \text{(survival function in terms of the hazard)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\theta_i \cdot {\mathbb{H}}_0(t)\right\}\mathclose{}}
-> && \text{(factor the constant $\theta_i$ out of the integral)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\theta_i (\lambda t)^p\right\}\mathclose{}}
-> && \text{(Weibull cumulative hazard ${\mathbb{H}}_0(t) = (\lambda t)^p$)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\theta_i^{1/p}\right)\mathclose{}^p (\lambda t)^p\right\}\mathclose{}}
-> && \text{(write $\theta_i = \mathopen{}\left(\theta_i^{1/p}\right)\mathclose{}^p$)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\lambda \cdot t \cdot \theta_i^{1/p}\right)\mathclose{}^p\right\}\mathclose{}}
-> && \text{(combine the $p$-th powers)} \\
-> &= \mathbb{S}_0\mathopen{}\left( t \cdot \theta_i^{1/p} \right)\mathclose{}
-> && \text{(Weibull baseline survival function at $t \cdot \theta_i^{1/p}$)}
-> \end{aligned}$$
-
-> **NOTE:**
->
-> **Example 19 (A hazard ratio of 4 with Weibull shape 2)** Take $\lambda = 0.05$, $p = 2$, and $\theta_i = 4$, with time in weeks. By [Theorem 13](#thm-weibull-ph-aft), the acceleration factor is
->
-> $$\begin{aligned}
-> \theta_i^{1/p}
-> &= 4^{1/2}
-> && \text{(substitute } \theta_i = 4,\ p = 2 \text{)} \\
-> &= 2
-> && \text{(square root)}
-> \end{aligned}$$
->
-> To check, compute subject $i$’s survival at 10 weeks both ways:
->
-> $$\begin{aligned}
-> \mathopen{}\left[\mathbb{S}_0(10)\right]\mathclose{}^{\theta_i}
-> &= \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-(0.05 \cdot 10)^2\right\}\mathclose{}}\right]\mathclose{}^{4}
-> && \text{(proportional hazards form)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-4 \cdot 0.25\right\}\mathclose{}}
-> && \text{(} (0.5)^2 = 0.25 \text{; exponent laws)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
-> && \text{(multiply)} \\
-> \mathbb{S}_0(10 \cdot 2)
-> &= {\operatorname{exp}\mathopen{}\left\{-(0.05 \cdot 20)^2\right\}\mathclose{}}
-> && \text{(AFT form with acceleration factor 2)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
-> && \text{(} (1)^2 = 1 \text{)}
-> \end{aligned}$$
->
-> Both forms give ${\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}} \approx 0.368$: a four-fold hazard means that subject $i$ ages twice as fast as baseline.
-
-> **NOTE:**
->
-> **Theorem 14 (The Weibull model is a log-linear model for event times)** Suppose subject $i$ has the Weibull proportional hazards survival function $\mathbb{S}_i(t) = {\operatorname{exp}\mathopen{}\left\{-\theta_i (\lambda t)^p\right\}\mathclose{}}$ of [Theorem 13](#thm-weibull-ph-aft), with $\theta_i \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}$ for a linear predictor $\eta_i$. Define $\alpha \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}$ and $\sigma \stackrel{\text{def}}{=}1/p$, and let $W$ have the standard (minimum) Gumbel distribution, $\mathbb{P}(W > w) = {\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}$. Then the log event time $Y_i \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{T_i\right\}\mathclose{}}$ has the same distribution as
->
-> $$\alpha - \sigma \eta_i + \sigma W.
+> $${\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \mathbb{S}_0\mathopen{}\left(t \cdot{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}\right)\mathclose{}
 > \tag{52}$$
 
 > **NOTE:**
 >
-> *Proof*. For any real $y$:
->
-> $$\begin{aligned}
-> \mathbb{P}(Y_i > y)
-> &= \mathbb{P}(T_i > \text{e}^{y})
-> && \text{(} \log \text{ is increasing)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\theta_i (\lambda \text{e}^{y})^p\right\}\mathclose{}}
-> && \text{(Weibull PH survival function at } \text{e}^{y} \text{)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta_i} (\lambda \text{e}^{y})^p\right\}\mathclose{}}
-> && \text{(} \theta_i = \text{e}^{\eta_i} \text{)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta_i} \lambda^p \text{e}^{p y}\right\}\mathclose{}}
-> && \text{(power of a product)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta_i} \text{e}^{p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{e}^{p y}\right\}\mathclose{}}
-> && \text{(} \lambda^p = \text{e}^{p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta_i + p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} + p y}\right\}\mathclose{}}
-> && \text{(product rule for exponentials)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta_i + (y - \alpha)/\sigma}\right\}\mathclose{}}
-> && \text{(substitute } p = 1/\sigma,\ {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} = -\alpha \text{)} \\
-> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{(y - \alpha + \sigma \eta_i)/\sigma}\right\}\mathclose{}}
-> && \text{(common denominator } \sigma \text{)} \\
-> &= {\mathbb{P}\mathopen{}\left(W > \frac{y - \alpha + \sigma \eta_i}{\sigma}\right)\mathclose{}}
-> && \text{(Gumbel survival function)} \\
-> &= {\mathbb{P}\mathopen{}\left(\sigma W > y - \alpha + \sigma \eta_i\right)\mathclose{}}
-> && \text{(multiply both sides by } \sigma > 0 \text{)} \\
-> &= {\mathbb{P}\mathopen{}\left(\alpha - \sigma \eta_i + \sigma W > y\right)\mathclose{}}
-> && \text{(add } \alpha - \sigma \eta_i \text{ to both sides)}
-> \end{aligned}$$
->
-> The two random variables have the same survival function, so they have the same distribution.
+> *Proof*. $$\begin{aligned}
+> {\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> &= \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> && \text{(PH survival function)}
+> \\
+> &= \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-(\lambda t)^p\right\}\mathclose{}}\right]\mathclose{}^{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> && \text{(Weibull baseline)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot(\lambda t)^p\right\}\mathclose{}}
+> && \text{(power of an exponential)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}\right)\mathclose{}^p \cdot(\lambda t)^p\right\}\mathclose{}}
+> && \text{(} p \text{-th power of the } p \text{-th root)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\lambda \cdot t \cdot{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}\right)\mathclose{}^p\right\}\mathclose{}}
+> && \text{(power of a product)}
+> \\
+> &= \mathbb{S}_0\mathopen{}\left(t \cdot{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}\right)\mathclose{}
+> && \text{(Weibull baseline)}
+> \end{aligned}
+> \tag{53}$$
 
 > **NOTE:**
 >
-> **Example 20 (Median event times from the log-linear form)** Take $\lambda = 0.1$ and $p = 2$, so $\alpha = -{\operatorname{log}\mathopen{}\left\{0.1\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{10\right\}\mathclose{}} \approx 2.3026$ and $\sigma = 0.5$. The median of $W$ solves ${\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}} = 0.5$, so $\text{e}^{w} = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}$ and $w = {\operatorname{log}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\right\}\mathclose{}} \approx -0.3665$. Because $\alpha - \sigma \eta + \sigma W$ is an increasing function of $W$, the median of $Y$ is that function evaluated at the median of $W$.
->
-> For a baseline subject ($\eta = 0$):
+> **Example 19 (Survival at 10 weeks, computed in two ways)** Suppose that time is in weeks, and the [baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) is [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with $\lambda = 0.05$ and $p = 2$. [Covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 4$. The [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-ph-model) form gives the [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at 10 weeks as a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) survival:
 >
 > $$\begin{aligned}
-> \text{median}(Y)
-> &= \alpha + \sigma \cdot (-0.3665)
-> && \text{(log-linear form at the median of } W \text{)} \\
-> &= 2.3026 - 0.1833
-> && \text{(multiply)} \\
-> &= 2.1193
-> && \text{(subtract)}
-> \end{aligned}$$
+> {\mathbb{S}\mathopen{}\left(10 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> &= \mathopen{}\left[\mathbb{S}_0(10)\right]\mathclose{}^{4}
+> && \text{(PH survival function)}
+> \\
+> &= \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-(0.05 \cdot 10)^2\right\}\mathclose{}}\right]\mathclose{}^{4}
+> && \text{(Weibull baseline)}
+> \\
+> &= \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-0.25\right\}\mathclose{}}\right]\mathclose{}^{4}
+> && \text{(square)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
+> && \text{(power of an exponential)}
+> \end{aligned}
+> \tag{54}$$
 >
-> so the median event time is $\text{e}^{2.1193} \approx 8.33$. Directly, $\mathbb{S}_0(8.33) = {\operatorname{exp}\mathopen{}\left\{-(0.833)^2\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.694\right\}\mathclose{}} \approx 0.5$.
+> [Theorem 13](#thm-weibull-ph-aft) gives it as the baseline survival at a later time:
 >
-> For a subject with hazard ratio $\theta = 4$, so $\eta = {\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}} \approx 1.3863$, the median of $Y$ shifts by $-\sigma \eta = -0.5 \cdot 1.3863 \approx -0.6931$, so the median event time is multiplied by $\text{e}^{-0.6931} = 0.5$, giving $8.33 \cdot 0.5 \approx 4.16$.
+> $$\begin{aligned}
+> {\mathbb{S}\mathopen{}\left(10 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> &= \mathbb{S}_0\mathopen{}\left(10 \cdot 4^{1/2}\right)\mathclose{}
+> && \text{(rescaled time)}
+> \\
+> &= \mathbb{S}_0(20)
+> && \text{(square root)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-(0.05 \cdot 20)^2\right\}\mathclose{}}
+> && \text{(Weibull baseline)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}
+> && \text{(multiply, then square)}
+> \end{aligned}
+> \tag{55}$$
+>
+> Both forms give ${\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}} \approx 0.368$. [Figure 17](#fig-weibull-ph-aft) marks this height on both curves.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > weibull_base_surv <- function(t) exp(-(0.05 * t)^2)
+> > weibull_x_surv <- function(t) weibull_base_surv(t)^4
+> > same_height <- exp(-1)
+> > same_height_points <-
+> >   tibble::tribble(
+> >     ~score, ~week,
+> >     "1 (baseline)", 20,
+> >     "4", 10
+> >   )
+> >
+> > ggplot() +
+> >   geom_function(fun = weibull_base_surv, aes(col = "1 (baseline)")) +
+> >   geom_function(fun = weibull_x_surv, aes(col = "4")) +
+> >   geom_hline(yintercept = same_height, linetype = "dotted") +
+> >   geom_point(
+> >     data = same_height_points,
+> >     aes(x = week, y = same_height, col = score),
+> >     size = 3
+> >   ) +
+> >   xlim(0, 50) +
+> >   ylim(0, 1) +
+> >   labs(
+> >     x = "Time (weeks)",
+> >     y = "Probability of survival",
+> >     col = "Risk score"
+> >   ) +
+> >   theme_bw()
+> > ```
+> >
+> > [![Two decreasing survival curves against weeks from 0 to 50. A horizontal dotted line at 0.368 meets the curve for risk score 4 at 10 weeks and the baseline curve at 20 weeks, both marked with dots.](parametric-survival-models_files/figure-revealjs/weibull-ph-aft-curves-1.png)](parametric-survival-models_files/figure-revealjs/weibull-ph-aft-curves-1.png "Figure 17: Weibull survival functions with risk scores 1 and 4. The dots mark where each curve reaches {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}. The baseline curve takes twice as long to reach it.")
+> >
+> > Figure 17: [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) with [risk scores](../chapters/proportional-hazards-models.llms.md#def-risk-score) 1 and 4. The dots mark where each curve reaches ${\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}$. The [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) curve takes twice as long to reach it.
 
-Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in $\eta_i$. By [Equation 52](#eq-weibull-log-linear), the coefficients in the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) time are:
+> **NOTE:**
+>
+> **Corollary 2 (A Weibull proportional hazards model is an AFT model)** In the setting of [Theorem 13](#thm-weibull-ph-aft), the model is also an [AFT model](#def-aft). Its [acceleration factor](#def-acceleration-factor) is the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) raised to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $1/p$:
+>
+> $${\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}
+> \tag{56}$$
+
+> **NOTE:**
+>
+> *Proof*. An [AFT model](#def-aft) has ${\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \mathbb{S}_0\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}$. [Theorem 13](#thm-weibull-ph-aft) gives this form, with ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}$ in the place of ${\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Example 20 (A risk score of 4 is an acceleration factor of 2 when the shape is 2)** In [Example 19](#exm-weibull-ph-aft), [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) 4, and the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) shape is $p = 2$. [Corollary 2](#cor-weibull-accel-factor) gives the [acceleration factor](#def-acceleration-factor):
+>
+> $$\begin{aligned}
+> {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> &= {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{1/p}
+> && \text{(Weibull acceleration factor)}
+> \\
+> &= 4^{1/2}
+> && \text{(substitute)}
+> \\
+> &= 2
+> && \text{(square root)}
+> \end{aligned}
+> \tag{57}$$
+>
+> A subject whose [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is four times the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) reaches each level of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) in half the time. [Figure 18](#fig-weibull-accel-factor) shows the acceleration factor at other risk scores.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > accel_shape_1 <- function(score) score
+> > accel_shape_2 <- function(score) sqrt(score)
+> >
+> > ggplot() +
+> >   geom_function(fun = accel_shape_1, aes(col = "1 (exponential)")) +
+> >   geom_function(fun = accel_shape_2, aes(col = "2")) +
+> >   annotate("point", x = 4, y = 2, size = 3) +
+> >   xlim(0, 6) +
+> >   labs(
+> >     x = "Risk score",
+> >     y = "Acceleration factor",
+> >     col = "Weibull shape p"
+> >   ) +
+> >   theme_bw()
+> > ```
+> >
+> > [![Acceleration factor against risk score from 0 to 6. For shape 1 it is a straight line of slope 1. For shape 2 it is a square root curve, with a dot at risk score 4 and acceleration factor 2. The two cross at risk score 1.](parametric-survival-models_files/figure-revealjs/weibull-accel-factor-curves-1.png)](parametric-survival-models_files/figure-revealjs/weibull-accel-factor-curves-1.png "Figure 18: Acceleration factor of a Weibull model against its risk score. With shape 1, the two are equal. The dot marks a risk score of 4 with shape 2.")
+> >
+> > Figure 18: [Acceleration factor](#def-acceleration-factor) of a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model against its [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score). With shape 1, the two are equal. The dot marks a risk score of 4 with shape 2.
+
+> **NOTE:**
+>
+> **Definition 4 (Standard extreme value distribution)** The **standard extreme value distribution** is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $W$ that exceeds each [real number](https://morrison-lab.github.io/mcs/#def-real-number) $w$ with this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [\[3, p. 396\]](#ref-klein2003survival), [\[5\]](#ref-wikipedia_gumbel):
+>
+> $${\Pr\mathopen{}\left(W > w\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}
+> \tag{58}$$
+
+> **NOTE:**
+>
+> **Example 21 (The median of the standard extreme value distribution)** Let $W$ have the [standard extreme value distribution](#def-std-extreme-value). Its [median](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) is the number $w$ for which ${\Pr\mathopen{}\left(W > w\right)\mathclose{}} = 0.5$:
+>
+> $$\begin{aligned}
+> {\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}
+> &= 0.5
+> && \text{(definition of the median)}
+> \\
+> -\text{e}^{w}
+> &= {\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{}}
+> && \text{(take logarithms)}
+> \\
+> \text{e}^{w}
+> &= {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}
+> && \text{(multiply by } -1 \text{)}
+> \\
+> w
+> &= {\operatorname{log}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}\right\}\mathclose{}}
+> && \text{(take logarithms)}
+> \\
+> &\approx -0.3665
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{59}$$
+>
+> [Figure 19](#fig-std-extreme-value) marks this median.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > extreme_tail <- function(w) exp(-exp(w))
+> > log_two <- log(2)
+> > extreme_median <- log(log_two)
+> >
+> > ggplot() +
+> >   geom_function(fun = extreme_tail) +
+> >   annotate("point", x = extreme_median, y = 0.5, size = 3) +
+> >   xlim(-6, 2) +
+> >   ylim(0, 1) +
+> >   labs(x = "Value w", y = "Probability that W exceeds w") +
+> >   theme_bw()
+> > ```
+> >
+> > [![A curve that falls from near 1 at w = -6 to near 0 at w = 2. It passes through height 0.5 at w = -0.37, marked with a dot.](parametric-survival-models_files/figure-revealjs/std-extreme-value-curve-1.png)](parametric-survival-models_files/figure-revealjs/std-extreme-value-curve-1.png "Figure 19: Probability that a standard extreme value variable W exceeds w. The dot marks the median.")
+> >
+> > Figure 19: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a [standard extreme value](#def-std-extreme-value) variable $W$ exceeds $w$. The dot marks the [median](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function).
+
+> **NOTE:**
+>
+> *Remark 1* (Extreme values can be minima or maxima). The [standard extreme value distribution](#def-std-extreme-value) of Klein and Moeschberger [\[3\]](#ref-klein2003survival) is a model for [minima](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum). Its other name is the standard minimum Gumbel [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The standard Gumbel distribution on Wikipedia is a model for [maxima](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum). It is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $-W$ [\[5\]](#ref-wikipedia_gumbel).
+
+> **NOTE:**
+>
+> **Theorem 14 (The log of a Weibull event time is a linear predictor plus a scaled extreme value variable)** Suppose that an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ follows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of [Theorem 13](#thm-weibull-ph-aft), with [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ for a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let $\alpha \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}$ and $\sigma \stackrel{\text{def}}{=}1/p$. Let $W$ have the [standard extreme value distribution](#def-std-extreme-value). Then for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event time has the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) as [\[3, p. 398\]](#ref-klein2003survival):
+>
+> $$\alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sigma W
+> \tag{60}$$
+
+> **NOTE:**
+>
+> *Proof*. For any [real number](https://morrison-lab.github.io/mcs/#def-real-number) $y$:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left({\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} > y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> &= {{\Pr\mathopen{}\left(T > \text{e}^{y} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> && \text{(exponentiate)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot(\lambda \text{e}^{y})^p\right\}\mathclose{}}
+> && \text{(Weibull PH survival)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot(\lambda \text{e}^{y})^p\right\}\mathclose{}}
+> && \text{(risk score)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot\lambda^p \cdot\text{e}^{p y}\right\}\mathclose{}}
+> && \text{(power of a product)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot\text{e}^{p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \cdot\text{e}^{p y}\right\}\mathclose{}}
+> && \text{(} \lambda = \text{e}^{{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} + p y}\right\}\mathclose{}}
+> && \text{(add exponents)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \alpha/\sigma + y/\sigma}\right\}\mathclose{}}
+> && \text{(substitute } \alpha \text{ and } \sigma \text{)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{(y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))/\sigma}\right\}\mathclose{}}
+> && \text{(common denominator)}
+> \\
+> &= {\Pr\mathopen{}\left(W > \frac{y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sigma}\right)\mathclose{}}
+> && \text{(extreme value tail)}
+> \\
+> &= {\Pr\mathopen{}\left(\sigma W > y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
+> && \text{(multiply by } \sigma > 0 \text{)}
+> \\
+> &= {\Pr\mathopen{}\left(\alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sigma W > y\right)\mathclose{}}
+> && \text{(add } \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
+> \end{aligned}
+> \tag{61}$$
+>
+> The two variables exceed every number $y$ with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). They therefore have the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+
+> **NOTE:**
+>
+> **Example 22 (Median event times from the log-linear form)** In [Example 19](#exm-weibull-ph-aft), $\lambda = 0.05$ and $p = 2$. In [Theorem 14](#thm-weibull-log-linear), these values give $\alpha = -{\operatorname{log}\mathopen{}\left\{0.05\right\}\mathclose{}} \approx 2.9957$ and $\sigma = 1/2$. The [median](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of $W$ is $-0.3665$, from [Equation 59](#eq-exm-std-extreme-value).
+>
+> The [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) has [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) 0. The [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of its [median](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) is:
+>
+> $$\begin{aligned}
+> \alpha + \sigma \cdot(-0.3665)
+> &\approx 2.9957 - 0.1833
+> && \text{(substitute)}
+> \\
+> &= 2.8124
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{62}$$
+>
+> The baseline median is $\text{e}^{2.8124}$, about 16.65 weeks.
+>
+> [Covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) 4, so its linear predictor is $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}} \approx 1.3863$. The log of its median is the log of the baseline median minus:
+>
+> $$\begin{aligned}
+> \sigma \cdot\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> &= \frac{1}{2} \cdot{\operatorname{log}\mathopen{}\left\{4\right\}\mathclose{}}
+> && \text{(substitute)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{4^{1/2}\right\}\mathclose{}}
+> && \text{(logarithm of a power)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}
+> && \text{(square root)}
+> \end{aligned}
+> \tag{63}$$
+>
+> The median for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the baseline median divided by 2, about 8.33 weeks. The divisor is the [acceleration factor](#def-acceleration-factor) in [Equation 57](#eq-exm-weibull-accel-factor). [Figure 20](#fig-weibull-log-linear) marks both medians on a log time axis.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > log_axis_base_surv <- function(t) exp(-(0.05 * t)^2)
+> > log_axis_x_surv <- function(t) exp(-4 * (0.05 * t)^2)
+> > weibull_medians <-
+> >   tibble::tribble(
+> >     ~score, ~week,
+> >     "1 (baseline)", weibull_base_median,
+> >     "4", weibull_base_median / 2
+> >   )
+> > week_limits <- c(1, 64)
+> > week_ticks <- 2^(0:6)
+> >
+> > ggplot() +
+> >   geom_function(fun = log_axis_base_surv, aes(col = "1 (baseline)")) +
+> >   geom_function(fun = log_axis_x_surv, aes(col = "4")) +
+> >   geom_hline(yintercept = 0.5, linetype = "dotted") +
+> >   geom_point(
+> >     data = weibull_medians,
+> >     aes(x = week, y = 0.5, col = score),
+> >     size = 3
+> >   ) +
+> >   scale_x_log10(limits = week_limits, breaks = week_ticks) + # check-unexplained-choices: allow
+> >   ylim(0, 1) +
+> >   labs(
+> >     x = "Time (weeks, log scale)",
+> >     y = "Probability of survival",
+> >     col = "Risk score"
+> >   ) +
+> >   theme_bw()
+> > ```
+> >
+> > [![Two survival curves of the same shape against weeks from 1 to 64, on a log axis. They cross height 0.5 at 8.3 weeks for risk score 4 and at 16.7 weeks for the baseline, both marked with dots.](parametric-survival-models_files/figure-revealjs/weibull-log-linear-curves-1.png)](parametric-survival-models_files/figure-revealjs/weibull-log-linear-curves-1.png "Figure 20: Weibull survival functions with risk scores 1 and 4, on a log time axis. Each tick is twice the one before it. The two curves have the same shape, one tick apart. The dots mark the medians.")
+> >
+> > Figure 20: [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) with [risk scores](../chapters/proportional-hazards-models.llms.md#def-risk-score) 1 and 4, on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) time axis. Each tick is twice the one before it. The two curves have the same shape, one tick apart. The dots mark the [medians](../chapters/intro-to-survival-analysis.llms.md#def-median-survival).
+
+Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. By [Equation 60](#eq-weibull-log-linear), the coefficients in the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) time are:
 
 $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} = -\sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}
-\tag{53}$$
+\tag{64}$$
 
-R’s [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) function [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}$ and $\sigma$. Both sides of [Equation 53](#eq-weibull-aft-ph-coef) belong to the same [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model. The [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) function fits a different model, which does not assume a Weibull [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), so its estimates do not satisfy [Equation 53](#eq-weibull-aft-ph-coef) exactly. [Example 22](#exm-aft-ph-hr) compares the estimates in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+R’s [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) function [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}$ and $\sigma$. Both sides of [Equation 64](#eq-weibull-aft-ph-coef) belong to the same [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model. The [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) function fits a different model, which does not assume a Weibull [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), so its estimates do not satisfy [Equation 64](#eq-weibull-aft-ph-coef) exactly. [Example 24](#exm-aft-ph-hr) compares the estimates in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-The exponential and Weibull distributions are the only continuous distributions that are simultaneously proportional hazards models and accelerated failure time models. Other parametric families commonly used for survival data (log-logistic, log-normal, and generalized gamma) are AFT families rather than PH families; the log-logistic distribution is additionally a proportional-odds model.
+The [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) is the only [continuous distribution](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) that is both a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) and an [accelerated failure time model](#def-aft) [\[3, p. 49\]](#ref-klein2003survival). The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the Weibull distribution with $p = 1$. Other parametric families commonly used for survival data (log-logistic, log-normal, and generalized gamma) are [AFT](#def-aft) families rather than PH families. The [log-logistic distribution](../chapters/intro-to-survival-analysis.llms.md#def-loglogistic) is additionally a proportional-odds model.
 
 ## 1.5 Dataset: Leukemia treatments
 
@@ -1860,7 +2097,7 @@ summary(anderson_weib)
 #> n= 42
 ```
 
-In [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html), regression parameters are reported on the log-time scale ($Y = \log T = \alpha + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \sigma W$). The estimated coefficient $\hat{\beta}_{\text{AFT}}$ for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse). The scale [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}$ corresponds to $1 / p$. By [Equation 53](#eq-weibull-aft-ph-coef), this Weibull model’s estimated [log hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is $\hat{\beta}_{\text{PH}} = -\hat{\beta}_{\text{AFT}} / \hat{\sigma}$.
+In [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html), regression parameters are reported on the log-time scale ($Y = \log T = \alpha + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \sigma W$). The estimated coefficient $\hat{\beta}_{\text{AFT}}$ for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse). The scale [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}$ corresponds to $1 / p$. By [Equation 64](#eq-weibull-aft-ph-coef), this Weibull model’s estimated [log hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is $\hat{\beta}_{\text{PH}} = -\hat{\beta}_{\text{AFT}} / \hat{\sigma}$.
 
 ### 1.5.3 Exponential parametric model
 
@@ -1891,16 +2128,16 @@ summary(anderson_exp)
 #> n= 42
 ```
 
-In the [exponential model](#def-exp-reg), $\sigma = 1$, so [Equation 53](#eq-weibull-aft-ph-coef) becomes:
+In the [exponential model](#def-exp-reg), $\sigma = 1$, so [Equation 64](#eq-weibull-aft-ph-coef) becomes:
 
 $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}
-\tag{54}$$
+\tag{65}$$
 
 The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is the negative of the same exponential model’s [log hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio).
 
 > **NOTE:**
 >
-> **Example 21 (Exponential rate estimates for the leukemia trial)** By the [MLE of the exponential rate parameter](../chapters/intro-to-survival-analysis.llms.md#thm-mle-exp), each group’s estimated hazard rate is its number of relapses divided by its total follow-up time:
+> **Example 23 (Exponential rate estimates for the leukemia trial)** By the [MLE of the exponential rate parameter](../chapters/intro-to-survival-analysis.llms.md#thm-mle-exp), each group’s estimated hazard rate is its number of relapses divided by its total follow-up time:
 >
 > Show R code
 >
@@ -1932,7 +2169,7 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 
 > **NOTE:**
 >
-> **Example 22 (Three estimates of the treatment hazard ratio)** We have [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) three models to the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Each one gives an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), standard treatment divided by new treatment. For the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg), we compute it from the [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [Equation 53](#eq-weibull-aft-ph-coef).
+> **Example 24 (Three estimates of the treatment hazard ratio)** We have [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) three models to the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Each one gives an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), standard treatment divided by new treatment. For the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg), we compute it from the [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [Equation 64](#eq-weibull-aft-ph-coef).
 >
 > Show R code
 >
@@ -1968,9 +2205,9 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 > >
 > > Table 3: The three models give different [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio).
 >
-> In [Table 3](#tbl-aft-ph-hr), the Weibull estimate is not equal to the [Cox](../chapters/proportional-hazards-models.llms.md#def-ph-model) estimate. If we put the Cox estimate into [Equation 53](#eq-weibull-aft-ph-coef), we get $-0.732 \times 1.572 \approx -1.151$. The [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) coefficient is $-1.267$.
+> In [Table 3](#tbl-aft-ph-hr), the Weibull estimate is not equal to the [Cox](../chapters/proportional-hazards-models.llms.md#def-ph-model) estimate. If we put the Cox estimate into [Equation 64](#eq-weibull-aft-ph-coef), we get $-0.732 \times 1.572 \approx -1.151$. The [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) coefficient is $-1.267$.
 >
-> The models differ in what they assume about the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard). The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) makes no assumption about its shape. [Figure 17](#fig-aft-ph-hr) compares the two parametric models with the [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
+> The models differ in what they assume about the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard). The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) makes no assumption about its shape. [Figure 21](#fig-aft-ph-hr) compares the two parametric models with the [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
 >
 > > **NOTE:**
 > >
@@ -2026,13 +2263,13 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Kaplan-Meier curves for remission in the two treatment groups, with smooth curves from the Weibull and exponential models. In the new treatment group, the exponential curve starts below the Weibull curve and crosses it near week 20, at about 0.6. In the standard treatment group, the curves cross near week 12, at about 0.25. Both curves stay close to the Kaplan-Meier steps.](parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png)](parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png "Figure 17: The Weibull and exponential models give different survival curves for the same data. The gray steps are the Kaplan-Meier estimates.")
+> > [![Kaplan-Meier curves for remission in the two treatment groups, with smooth curves from the Weibull and exponential models. In the new treatment group, the exponential curve starts below the Weibull curve and crosses it near week 20, at about 0.6. In the standard treatment group, the curves cross near week 12, at about 0.25. Both curves stay close to the Kaplan-Meier steps.](parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png)](parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png "Figure 21: The Weibull and exponential models give different survival curves for the same data. The gray steps are the Kaplan-Meier estimates.")
 > >
-> > Figure 17: The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg) give different [survival curves](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The gray steps are the [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
+> > Figure 21: The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg) give different [survival curves](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The gray steps are the [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
 
 ### 1.5.4 Diagnostic: complementary log-log survival plot
 
-To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](../chapters/proportional-hazards-models.llms.md#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), $\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t$, in [Figure 18](#fig-weibull-cloglog-check):
+To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](../chapters/proportional-hazards-models.llms.md#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), $\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t$, in [Figure 22](#fig-weibull-cloglog-check):
 
 > **NOTE:**
 >
@@ -2068,9 +2305,9 @@ To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.ht
 >   theme(legend.position = "bottom", legend.title = element_blank())
 > ```
 >
-> [![Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-11-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-11-1.png "Figure 18: Estimated cumulative hazard curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log survival curves).")
+> [![Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 22: Estimated cumulative hazard curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log survival curves).")
 >
-> Figure 18: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn)).
+> Figure 22: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn)).
 
 If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.
 
@@ -2092,7 +2329,7 @@ haz_week <- anderson |>
 
 > **NOTE:**
 >
-> **Exercise 5 (A hazard per week and per year)** In the leukemia trial, the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)’s [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the standard treatment is 0.1154 relapses per week ([Example 21](#exm-anderson-exp-mle)). A year has about 52.18 weeks.
+> **Exercise 5 (A hazard per week and per year)** In the leukemia trial, the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)’s [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the standard treatment is 0.1154 relapses per week ([Example 23](#exm-anderson-exp-mle)). A year has about 52.18 weeks.
 >
 > Find this estimated hazard in relapses per year.
 
@@ -2106,14 +2343,14 @@ haz_week <- anderson |>
 > &\approx 6.02 \ \frac{\text{relapses}}{\text{year}}
 > && \text{(cancel weeks)}
 > \end{aligned}
-> \tag{55}$$
+> \tag{66}$$
 
 > **NOTE:**
 >
 > **Theorem 15 (Changing the unit of time multiplies the hazard by the size of the new unit)** Let $T$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}_T$. Let one new unit of time equal $c > 0$ old units, so that the same time in new units is $U \stackrel{\text{def}}{=}T / c$. Then the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $U$ is $c$ times the hazard of $T$ at the same moment:
 >
 > $${\mathbb{h}}_U(u) = c \, {\mathbb{h}}_T(cu)
-> \tag{56}$$
+> \tag{67}$$
 
 > **NOTE:**
 >
@@ -2130,7 +2367,7 @@ haz_week <- anderson |>
 > &= \mathbb{S}_T(cu)
 > && \text{(survival function)}
 > \end{aligned}
-> \tag{57}$$
+> \tag{68}$$
 >
 > Next find the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz):
 >
@@ -2143,7 +2380,7 @@ haz_week <- anderson |>
 > &= {\mathbb{H}}_T(cu)
 > && \text{(cumulative hazard)}
 > \end{aligned}
-> \tag{58}$$
+> \tag{69}$$
 >
 > Then [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) to find the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard):
 >
@@ -2160,11 +2397,11 @@ haz_week <- anderson |>
 > &= c \, {\mathbb{h}}_T(cu)
 > && \text{(reorder)}
 > \end{aligned}
-> \tag{59}$$
+> \tag{70}$$
 
 > **NOTE:**
 >
-> **Example 23 (The leukemia relapse hazard in weeks and in years)** [Figure 19](#fig-time-unit-hazard) shows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) for the standard treatment, with time in weeks and with time in years.
+> **Example 25 (The leukemia relapse hazard in weeks and in years)** [Figure 23](#fig-time-unit-hazard) shows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) for the standard treatment, with time in weeks and with time in years.
 >
 > > **NOTE:**
 > >
@@ -2196,9 +2433,9 @@ haz_week <- anderson |>
 > >   theme_bw()
 > > ```
 > >
-> > [![Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year.](parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png)](parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png "Figure 19: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week.")
+> > [![Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year.](parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png)](parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png "Figure 23: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week.")
 > >
-> > Figure 19: The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the same shape in both units of time. Each value per year is 52.18 times the value per week.
+> > Figure 23: The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the same shape in both units of time. Each value per year is 52.18 times the value per week.
 >
 > At 10 weeks, the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 0.147 relapses per week. By [Theorem 15](#thm-time-unit-hazard), with $c = 52.18$ weeks per year, the same hazard is 7.67 relapses per year.
 
@@ -2219,16 +2456,16 @@ haz_week <- anderson |>
 > &\approx 4.6
 > && \text{(divide)}
 > \end{aligned}
-> \tag{60}$$
+> \tag{71}$$
 >
 > The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is the same as it was with time in weeks.
 
 > **NOTE:**
 >
-> **Corollary 2 (The hazard ratio does not depend on the unit of time)** Let $T_1$ and $T_0$ be [continuous random variables](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) for two groups, with [hazard functions](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}_{T_1}$ and ${\mathbb{h}}_{T_0}$. Let $U_1 \stackrel{\text{def}}{=}T_1 / c$ and $U_0 \stackrel{\text{def}}{=}T_0 / c$ be the same times in a new unit equal to $c > 0$ old units. By [Theorem 15](#thm-time-unit-hazard), at every moment when group 0’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is positive, the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two hazards is the same in both units:
+> **Corollary 3 (The hazard ratio does not depend on the unit of time)** Let $T_1$ and $T_0$ be [continuous random variables](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) for two groups, with [hazard functions](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}_{T_1}$ and ${\mathbb{h}}_{T_0}$. Let $U_1 \stackrel{\text{def}}{=}T_1 / c$ and $U_0 \stackrel{\text{def}}{=}T_0 / c$ be the same times in a new unit equal to $c > 0$ old units. By [Theorem 15](#thm-time-unit-hazard), at every moment when group 0’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is positive, the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two hazards is the same in both units:
 >
 > $$\frac{{\mathbb{h}}_{U_1}(u)}{{\mathbb{h}}_{U_0}(u)} = \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
-> \tag{61}$$
+> \tag{72}$$
 
 > **NOTE:**
 >
@@ -2241,11 +2478,11 @@ haz_week <- anderson |>
 > &= \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
 > && \text{(cancel } c \text{)}
 > \end{aligned}
-> \tag{62}$$
+> \tag{73}$$
 
 > **NOTE:**
 >
-> **Example 24 (The leukemia hazard ratio with time in weeks and in years)**
+> **Example 26 (The leukemia hazard ratio with time in weeks and in years)**
 >
 > We fit the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for treatment twice, first with time in weeks and then with time in years:
 >
@@ -2272,7 +2509,7 @@ haz_week <- anderson |>
 
 > **NOTE:**
 >
-> *Remark 1* (A hazard can be any number from 0 upward).
+> *Remark 2* (A hazard can be any number from 0 upward).
 >
 > [A hazard is never negative](https://morrison-lab.github.io/pds/random-variables.html#thm-hazard-nonnegative), but it can be arbitrarily large. By [Theorem 15](#thm-time-unit-hazard), any positive hazard is larger than 1 when the unit of time is long enough.
 >
@@ -2300,7 +2537,7 @@ When a study contains both delayed entry and interval-censored event times, spec
 
 - `flexsurv`: Fits flexible parametric survival models and allows custom likelihood specifications that incorporate both left-truncation conditioning and interval-censored bounds.
 - `icenReg`: Fits regression models for interval-censored data: Cox proportional-hazards, proportional-odds, and accelerated failure time. Semi-parametric and fully parametric forms are both available, but the fully parametric option covers the AFT models only. It does not itself provide left-truncation conditioning.
-- `interval`: Fits nonparametric survival curves (NPMLE) for interval-censored data and provides weighted logrank and Wilcoxon-type tests [\[5\]](#ref-fay2010exact). It is nonparametric throughout, so it supports neither regression nor truncation.
+- `interval`: Fits nonparametric survival curves (NPMLE) for interval-censored data and provides weighted logrank and Wilcoxon-type tests [\[6\]](#ref-fay2010exact). It is nonparametric throughout, so it supports neither regression nor truncation.
 
 # 3 Gamma Regression
 
@@ -2308,17 +2545,17 @@ The other models on this page describe times, which may be [censored](../chapter
 
 > **NOTE:**
 >
-> **Definition 4 (Gamma regression model)**
+> **Definition 5 (Gamma regression model)**
 >
-> Let $Y$ be a positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The **gamma regression model** is the [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) in which $Y$ has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape $\alpha$ and mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ [\[6, Sec. 8.2\]](#ref-vittinghoff2e), pp. 314–316:
+> Let $Y$ be a positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The **gamma regression model** is the [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) in which $Y$ has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape $\alpha$ and mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ [\[7, Sec. 8.2\]](#ref-vittinghoff2e), pp. 314–316:
 >
-> $$Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\sim {\operatorname{Gam}\mathopen{}\left(\alpha, \frac{\alpha}{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right)\mathclose{}} \tag{63}$$
+> $$Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\sim {\operatorname{Gam}\mathopen{}\left(\alpha, \frac{\alpha}{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right)\mathclose{}} \tag{74}$$
 >
 > The shape $\alpha$ is the same for every covariate pattern. The model can use any [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) for the mean. A common choice is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log): the model then sets ${\operatorname{log}\mathopen{}\left\{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 
 > **NOTE:**
 >
-> **Example 25 (Urinary copper by stage of liver disease)** A clinical trial in primary biliary cholangitis, a liver disease, measured each patient’s urinary copper in micrograms per day. The `survival` package has these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in `pbc`. We fit a [gamma regression model](#def-gamma-regression) with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is urinary copper, and the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is the stage of the disease, from 1 to 4:
+> **Example 27 (Urinary copper by stage of liver disease)** A clinical trial in primary biliary cholangitis, a liver disease, measured each patient’s urinary copper in micrograms per day. The `survival` package has these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in `pbc`. We fit a [gamma regression model](#def-gamma-regression) with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is urinary copper, and the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is the stage of the disease, from 1 to 4:
 >
 > Show R code
 >
@@ -2334,9 +2571,9 @@ The other models on this page describe times, which may be [censored](../chapter
 > stopifnot(copper_gamma$converged)
 > ```
 >
-> The model describes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the mean, and stage 1 is the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). So if $\hat{\beta}_j$ is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for stage $j$, then ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j\right\}\mathclose{}}$ is an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), stage $j$ divided by stage 1 [\[6, Sec. 8.2.3\]](#ref-vittinghoff2e), p. 316.
+> The model describes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the mean, and stage 1 is the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). So if $\hat{\beta}_j$ is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for stage $j$, then ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j\right\}\mathclose{}}$ is an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), stage $j$ divided by stage 1 [\[7, Sec. 8.2.3\]](#ref-vittinghoff2e), p. 316.
 >
-> In [Figure 20](#fig-gamma-copper-fit), the estimated mean increases with stage. The estimated mean in stage 4 is 2.02 times the mean in stage 1 (95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval): 1.32, 3.10).
+> In [Figure 24](#fig-gamma-copper-fit), the estimated mean increases with stage. The estimated mean in stage 4 is 2.02 times the mean in stage 1 (95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval): 1.32, 3.10).
 >
 > > **NOTE:**
 > >
@@ -2357,9 +2594,9 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-13-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-13-1.png "Figure 20: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
+> > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-14-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 24: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
 > >
-> > Figure 20: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the [gamma regression model](#def-gamma-regression).
+> > Figure 24: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the [gamma regression model](#def-gamma-regression).
 
 > **NOTE:**
 >
@@ -2369,7 +2606,7 @@ The other models on this page describe times, which may be [censored](../chapter
 
 > **NOTE:**
 >
-> *Solution 5* (Standard deviation of a gamma outcome). By [Equation 63](#eq-gamma-regression), the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is $4/10 = 0.4$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is [its shape divided by the square of its rate](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance):
+> *Solution 5* (Standard deviation of a gamma outcome). By [Equation 74](#eq-gamma-regression), the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is $4/10 = 0.4$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is [its shape divided by the square of its rate](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance):
 >
 > $$\begin{aligned}
 > {\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
@@ -2379,7 +2616,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > &= \frac{2}{0.4} && \text{(square root)} \\
 > &= 5 && \text{(division)}
 > \end{aligned}
-> \tag{64}$$
+> \tag{75}$$
 >
 > The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is half of the mean.
 
@@ -2387,13 +2624,13 @@ The other models on this page describe times, which may be [censored](../chapter
 >
 > **Theorem 16 (The standard deviation is proportional to the mean in gamma regression)** If $Y$ follows the [gamma regression model](#def-gamma-regression) with shape $\alpha$, then the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $Y$ is the mean divided by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the shape:
 >
-> $${\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} \tag{65}$$
+> $${\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} \tag{76}$$
 >
 > It is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the mean: ${\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \propto \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
 > **NOTE:**
 >
-> *Proof*. Let $\lambda \stackrel{\text{def}}{=}\alpha / \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Equation 63](#eq-gamma-regression). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is [its shape divided by the square of its rate](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance):
+> *Proof*. Let $\lambda \stackrel{\text{def}}{=}\alpha / \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Equation 74](#eq-gamma-regression). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is [its shape divided by the square of its rate](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance):
 >
 > $$\begin{aligned}
 > {\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
@@ -2403,11 +2640,11 @@ The other models on this page describe times, which may be [censored](../chapter
 > &= \sqrt{\alpha} \cdot \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\alpha} && \text{(substitute } \lambda \text{)} \\
 > &= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} && \text{(cancel } \sqrt{\alpha} \text{)}
 > \end{aligned}
-> \tag{66}$$
+> \tag{77}$$
 
 > **NOTE:**
 >
-> **Example 26 (Spread of urinary copper by stage)** By [Theorem 16](#thm-gamma-regression-sd), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) to the mean should be about the same in every disease stage. [Figure 21](#fig-gamma-copper-sd) compares the two quantities by stage.
+> **Example 28 (Spread of urinary copper by stage)** By [Theorem 16](#thm-gamma-regression-sd), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) to the mean should be about the same in every disease stage. [Figure 25](#fig-gamma-copper-sd) compares the two quantities by stage.
 >
 > Show R code
 >
@@ -2452,13 +2689,13 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-14-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 21: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")
+> > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-15-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-15-1.png "Figure 25: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")
 > >
-> > Figure 21: The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean. The line shows the standard deviation that the [gamma regression model](#def-gamma-regression) implies.
+> > Figure 25: The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean. The line shows the standard deviation that the [gamma regression model](#def-gamma-regression) implies.
 
 > **NOTE:**
 >
-> **Example 27 (Gamma regression compared with a model for log copper)** Another way to analyze a skewed positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is to fit a linear model to its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Exponentiating that model’s [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) does not [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean outcome. If the logarithm of the outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), then the result estimates the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [\[6, Sec. 8.2\]](#ref-vittinghoff2e), p. 314.
+> **Example 29 (Gamma regression compared with a model for log copper)** Another way to analyze a skewed positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is to fit a linear model to its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Exponentiating that model’s [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) does not [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean outcome. If the logarithm of the outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), then the result estimates the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [\[7, Sec. 8.2\]](#ref-vittinghoff2e), p. 314.
 >
 > Show R code
 >
@@ -2482,7 +2719,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > copper_4 <- round(copper_compare[4, -1], 1)
 > ```
 >
-> In stage 4, the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is 127.1 and the [sample median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) is 98.5. [Gamma regression](#def-gamma-regression) fits 127.1, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper gives 94.6. [Figure 22](#fig-gamma-vs-log-outcome) shows all four stages.
+> In stage 4, the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is 127.1 and the [sample median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) is 98.5. [Gamma regression](#def-gamma-regression) fits 127.1, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper gives 94.6. [Figure 26](#fig-gamma-vs-log-outcome) shows all four stages.
 >
 > > **NOTE:**
 > >
@@ -2522,9 +2759,9 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   )
 > > ```
 > >
-> > [![Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-15-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-15-1.png "Figure 22: Gamma regression describes the mean of urinary copper, and the model for log copper does not.")
+> > [![Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-16-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-16-1.png "Figure 26: Gamma regression describes the mean of urinary copper, and the model for log copper does not.")
 > >
-> > Figure 22: [Gamma regression](#def-gamma-regression) describes the mean of urinary copper, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper does not.
+> > Figure 26: [Gamma regression](#def-gamma-regression) describes the mean of urinary copper, and the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) copper does not.
 
 Back to top
 
@@ -2548,8 +2785,12 @@ Wikipedia contributors, “Accelerated failure time model — Wikipedia, the fre
 
 \[5\]
 
-M. P. Fay and P. A. Shaw, “Exact and asymptotic weighted logrank tests for interval censored data: The interval R package,” *Journal of Statistical Software*, vol. 36, no. 2, pp. 1–34, 2010, doi: [10.18637/jss.v036.i02](https://doi.org/10.18637/jss.v036.i02).
+Wikipedia contributors, “Gumbel distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Gumbel_distribution>
 
 \[6\]
+
+M. P. Fay and P. A. Shaw, “Exact and asymptotic weighted logrank tests for interval censored data: The interval R package,” *Journal of Statistical Software*, vol. 36, no. 2, pp. 1–34, 2010, doi: [10.18637/jss.v036.i02](https://doi.org/10.18637/jss.v036.i02).
+
+\[7\]
 
 E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>

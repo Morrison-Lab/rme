@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -204,7 +204,7 @@ Because the baseline factor cancels, this conditional probability depends only o
 >
 > **Definition 2 (Partial likelihood, Cox partial likelihood)**
 >
-> Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, and that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. The **partial likelihood**, also called the **Cox partial likelihood**, is the [product](https://morrison-lab.github.io/mds/#def-product) of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of the $K$ times [\[2, p. 253\]](#ref-klein2003survival):
+> Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, and that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. The **partial likelihood**, also called the **Cox partial likelihood**, is the product of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of the $K$ times [\[2, p. 253\]](#ref-klein2003survival):
 >
 > $$\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > \tag{3}$$
@@ -274,7 +274,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 
 > **NOTE:**
 >
-> **Lemma 1 (The first-order probability approximates the interval failure probability)** Suppose that $T_j$ is a [continuous random variable](https://morrison-lab.github.io/pds/#def-crv), and that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring). For a small [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t$, the [first-order interval failure probability](#def-first-order-interval-fail-prob) $q^*_j(\tau)$ approximates the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) $q_j(\tau)$:
+> **Lemma 1 (The first-order probability approximates the interval failure probability)** Suppose that $T_j$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), and that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring). For a small [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t$, the [first-order interval failure probability](#def-first-order-interval-fail-prob) $q^*_j(\tau)$ approximates the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) $q_j(\tau)$:
 >
 > $$q_j(\tau) \approx q^*_j(\tau)
 > \tag{7}$$
@@ -356,7 +356,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 
 > **NOTE:**
 >
-> **Lemma 2 (The survival function at a grid time is a product over the grid intervals)** Suppose that $T_j$ is a [continuous random variable](https://morrison-lab.github.io/pds/#def-crv), and that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring). Divide time into [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $\Delta t$, starting at time 0. Let $q_j(\tau)$ be the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject $j$ for the interval that starts at $\tau$. Then the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at a start time $t$ is the [product](https://morrison-lab.github.io/mds/#def-product) of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving each earlier interval:
+> **Lemma 2 (The survival function at a grid time is a product over the grid intervals)** Suppose that $T_j$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), and that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring). Divide time into [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $\Delta t$, starting at time 0. Let $q_j(\tau)$ be the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject $j$ for the interval that starts at $\tau$. Then the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at a start time $t$ is the product of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving each earlier interval:
 >
 > $${\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} = \prod_{{\mathopen{}\left\{\tau:\ \tau < t\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}
 > \tag{11}$$
@@ -470,11 +470,11 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 
 > **NOTE:**
 >
-> *Remark 1* (Times between grid times). If a time $t$ falls inside an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), the [product](https://morrison-lab.github.io/mds/#def-product) in [Lemma 2](#lem-surv-discretized) gives the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at a nearby grid time. As the width $\Delta t$ goes to 0, that grid time approaches $t$. The survival function has no jumps, because $T_j$ is a [continuous random variable](https://morrison-lab.github.io/pds/#def-crv), so the product [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) to ${\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}$.
+> *Remark 1* (Times between grid times). If a time $t$ falls inside an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), the product in [Lemma 2](#lem-surv-discretized) gives the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at a nearby grid time. As the width $\Delta t$ goes to 0, that grid time approaches $t$. The survival function has no jumps, because $T_j$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), so the product [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) to ${\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Lemma 3 (The likelihood of censored data is a product of survival and hazard values)** For each of $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) subjects, let $Y_j \stackrel{\text{def}}{=}{\min\mathopen{}\left(T_j, C_j\right)\mathclose{}}$ be the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time, and let $D_j \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T_j \le C_j\right)\mathclose{}}$ be the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of an observed failure. Suppose that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring), given the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j$. Leave out the factors that depend only on the times $C_j$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is a [product](https://morrison-lab.github.io/mds/#def-product) with one value of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for each subject and one value of the [conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) for each observed failure [\[2, p. 77\]](#ref-klein2003survival):
+> **Lemma 3 (The likelihood of censored data is a product of survival and hazard values)** For each of $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) subjects, let $Y_j \stackrel{\text{def}}{=}{\min\mathopen{}\left(T_j, C_j\right)\mathclose{}}$ be the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time, and let $D_j \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T_j \le C_j\right)\mathclose{}}$ be the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of an observed failure. Suppose that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring), given the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j$. Leave out the factors that depend only on the times $C_j$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is a product with one value of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for each subject and one value of the [conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) for each observed failure [\[2, p. 77\]](#ref-klein2003survival):
 >
 > $$\mathcal{L}= \prod_{j=1}^{n} {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\, {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
 > \tag{16}$$
@@ -499,7 +499,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 > \end{aligned}
 > \tag{17}$$
 >
-> The second step uses the [relationship between hazard, density, and survival](../chapters/intro-to-survival-analysis.llms.md#thm-hazard-dens-surv). The subjects are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the [product](https://morrison-lab.github.io/mds/#def-product) of these factors:
+> The second step uses the [relationship between hazard, density, and survival](../chapters/intro-to-survival-analysis.llms.md#thm-hazard-dens-surv). The subjects are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the product of these factors:
 >
 > $$\mathcal{L}= \prod_{j=1}^{n} \mathcal{L}_j
 > \tag{18}$$
@@ -530,7 +530,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 >
 > **Definition 4 (Per-interval likelihood factor)**
 >
-> Consider the grid [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that starts at time $\tau$, and the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) ${\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}$. Let $q_m(\tau)$ be the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject $m$. The **per-interval likelihood factor** at $\tau$ is a [product](https://morrison-lab.github.io/mds/#def-product) with one factor for each member of the risk set. The factor of subject $m$ is $q_m(\tau)$ if the subject has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) during the interval, and $1 - q_m(\tau)$ if not:
+> Consider the grid [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that starts at time $\tau$, and the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) ${\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}$. Let $q_m(\tau)$ be the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject $m$. The **per-interval likelihood factor** at $\tau$ is a product with one factor for each member of the risk set. The factor of subject $m$ is $q_m(\tau)$ if the subject has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) during the interval, and $1 - q_m(\tau)$ if not:
 >
 > $$\mathcal{L}_\tau
 > \stackrel{\text{def}}{=}\prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}}
@@ -553,7 +553,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 
 > **NOTE:**
 >
-> **Lemma 4 (The likelihood is approximately a product of per-interval factors)** Suppose that the conditions of [Lemma 3](#lem-censored-lik) and [Lemma 2](#lem-surv-discretized) hold, that every [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time $Y_j$ is a grid time, and that the width $\Delta t$ is small. Let $t_{\max}$ be the longest follow-up time. Leave out the factors that depend only on $\Delta t$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is approximately the [product](https://morrison-lab.github.io/mds/#def-product) of the [per-interval likelihood factors](#def-interval-lik-factor) over the grid times up to $t_{\max}$:
+> **Lemma 4 (The likelihood is approximately a product of per-interval factors)** Suppose that the conditions of [Lemma 3](#lem-censored-lik) and [Lemma 2](#lem-surv-discretized) hold, that every [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time $Y_j$ is a grid time, and that the width $\Delta t$ is small. Let $t_{\max}$ be the longest follow-up time. Leave out the factors that depend only on $\Delta t$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is approximately the product of the [per-interval likelihood factors](#def-interval-lik-factor) over the grid times up to $t_{\max}$:
 >
 > $$\mathcal{L}\approx \prod_{{\mathopen{}\left\{\tau:\ \tau \le t_{\max}\right\}\mathclose{}}} \mathcal{L}_\tau
 > \tag{22}$$
@@ -642,7 +642,7 @@ Under the proportional-hazards model, the first-order interval failure probabili
 
 > **NOTE:**
 >
-> **Corollary 1 (The first-order probability is a shared baseline factor times a hazard ratio)** Under the [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model), the [first-order interval failure probability](#def-first-order-interval-fail-prob) is the [product](https://morrison-lab.github.io/mds/#def-product) of a factor that every subject shares and the subject’s own [hazard ratio versus baseline](../chapters/proportional-hazards-models.llms.md#def-hr-vs-baseline):
+> **Corollary 1 (The first-order probability is a shared baseline factor times a hazard ratio)** Under the [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model), the [first-order interval failure probability](#def-first-order-interval-fail-prob) is the product of a factor that every subject shares and the subject’s own [hazard ratio versus baseline](../chapters/proportional-hazards-models.llms.md#def-hr-vs-baseline):
 >
 > $$q^*_j(\tau) = {{\color{teal}{{\mathbb{h}}_0(\tau)\,\Delta t}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}
 > \tag{30}$$
@@ -692,7 +692,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 
 > **NOTE:**
 >
-> **Lemma 5 (The failure probability of one subject is a shared factor times a hazard ratio)** Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) holds, and that the conditions of [Lemma 1](#lem-first-order-interval-fail-approx) hold for subject $j$. For a small [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t$, the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject $j$ at time $t_i$ is approximately the [product](https://morrison-lab.github.io/mds/#def-product) of a factor that every subject shares and the subject’s [hazard ratio versus baseline](../chapters/proportional-hazards-models.llms.md#def-hr-vs-baseline):
+> **Lemma 5 (The failure probability of one subject is a shared factor times a hazard ratio)** Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) holds, and that the conditions of [Lemma 1](#lem-first-order-interval-fail-approx) hold for subject $j$. For a small [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t$, the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject $j$ at time $t_i$ is approximately the product of a factor that every subject shares and the subject’s [hazard ratio versus baseline](../chapters/proportional-hazards-models.llms.md#def-hr-vs-baseline):
 >
 > $$q_j(t_i) \approx {{\color{teal}{{\mathbb{h}}_0(t_i)\,\Delta t}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}
 > \tag{33}$$
@@ -782,7 +782,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 
 > **NOTE:**
 >
-> *Proof*. Exactly one subject fails when some member $k$ of the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) fails and no other member does. The [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) for different $k$ are [disjoint](https://morrison-lab.github.io/pds/#def-disjoint), so their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) add:
+> *Proof*. Exactly one subject fails when some member $k$ of the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) fails and no other member does. The [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) for different $k$ are [disjoint](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive), so their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) add:
 >
 > $${{\Pr\mathopen{}\left(N_{t_i} = 1 \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
 > = \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} q_k(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}}
@@ -990,7 +990,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 
 > **NOTE:**
 >
-> **Theorem 1 (The likelihood is approximately the partial likelihood times a factor that contains the baseline hazard)** Suppose that the conditions of [Lemma 4](#lem-lik-by-interval) and [Lemma 6](#lem-ph-whether-failure) hold, and that each grid [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) contains at most one failure. Let $t_1, \dots, t_K$ be the failure times, let $t_{\max}$ be the longest [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time, and let $N_\tau$ be the number of failures in the interval that starts at $\tau$, for each grid time $\tau$ up to $t_{\max}$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is approximately the [product](https://morrison-lab.github.io/mds/#def-product) of the [partial likelihood](#def-ph-partial-lik) and a factor that contains the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard):
+> **Theorem 1 (The likelihood is approximately the partial likelihood times a factor that contains the baseline hazard)** Suppose that the conditions of [Lemma 4](#lem-lik-by-interval) and [Lemma 6](#lem-ph-whether-failure) hold, and that each grid [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) contains at most one failure. Let $t_1, \dots, t_K$ be the failure times, let $t_{\max}$ be the longest [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time, and let $N_\tau$ be the number of failures in the interval that starts at $\tau$, for each grid time $\tau$ up to $t_{\max}$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is approximately the product of the [partial likelihood](#def-ph-partial-lik) and a factor that contains the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard):
 >
 > $$\mathcal{L}\approx \underbrace{\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{\text{kept}}
 > \cdot
@@ -1057,7 +1057,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > - The kept factor is $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = 1/3$ (from [Example 14](#exm-ph-which-subject)).
 > - The dropped factor is about 0.30 (from [Example 12](#exm-ph-whether-failure)).
 >
-> Their [product](https://morrison-lab.github.io/mds/#def-product) is about 0.10, the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject 2. Now double the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), from 0.1 to 0.2 per year. The approximation of the dropped factor doubles to 0.60, but the kept factor is still $1/3$.
+> Their product is about 0.10, the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject 2. Now double the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), from 0.1 to 0.2 per year. The approximation of the dropped factor doubles to 0.60, but the kept factor is still $1/3$.
 
 > **NOTE:**
 >

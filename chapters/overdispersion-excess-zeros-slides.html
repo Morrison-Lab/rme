@@ -679,17 +679,18 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><div class="cell">
+      }</style></aside><p><a href="#/tbl-needles-nb" class="quarto-xref">Table&nbsp;1</a> gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># show the log-mean coefficients, on the same scale as the comparison table</span></span>
 <span id="cb9-2"><a aria-label="2"></a>glm1_nb <span class="sc">|&gt;</span></span>
 <span id="cb9-3"><a aria-label="3"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
 <span id="cb9-4"><a aria-label="4"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-needles-nb" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-needles-nb" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-needles-nb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Negative binomial model for needle-sharing data
+Table&nbsp;1: <a href="#/def-nb-reg">Negative binomial regression model</a> of the number of shared syringes in the past 30 days, in the needle-sharing study <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 8.3.1]</a></span>, with untransformed <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>.
 </figcaption><div aria-describedby="tbl-needles-nb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top" style="width:100%;">
+<table class="caption-top" style="width:100%;">
 <caption># Fixed Effects</caption>
 <colgroup>
 <col style="width: 40%">
@@ -798,7 +799,7 @@ Table&nbsp;1: Negative binomial model for needle-sharing data
 </tr>
 </tbody>
 </table>
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Dispersion</caption>
 <thead><tr class="header">
 <th style="text-align: left;">Parameter</th>
@@ -813,11 +814,11 @@ Table&nbsp;1: Negative binomial model for needle-sharing data
 </table>
 </div>
 </div>
+</div>
 </figure>
 </div>
-</div>
 </section><section class="slide level2"><p>Evaluating the estimated parameters across models reveals how accounting for overdispersion affects inference. The coefficient for homelessness, the exposure of interest, changes little between the <a href="../chapters/count-regression.html#def-poisson-reg">Poisson</a> and <a href="#/def-nb-reg">negative binomial models</a>, while several adjustment <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> shift substantially, and some change sign. The <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb" class="cross-site-xref">negative binomial</a> standard errors are several times the Poisson standard errors, reflecting the excess variability of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>.</p>
-<div class="cell">
+<p><a href="#/tbl-compare-poisson-nb" class="quarto-xref">Table&nbsp;2</a> puts the two sets of <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> side by side.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">tibble</span>(</span>
 <span id="cb10-2"><a aria-label="2"></a>  <span class="at">Parameter =</span> <span class="fu">names</span>(<span class="fu">coef</span>(glm1)),</span>
 <span id="cb10-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">Poisson Coef</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">coef</span>(glm1),</span>
@@ -826,12 +827,13 @@ Table&nbsp;1: Negative binomial model for needle-sharing data
 <span id="cb10-6"><a aria-label="6"></a>  <span class="st">`</span><span class="at">NB SE</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">summary</span>(glm1_nb)<span class="sc">$</span>coefficients<span class="sc">$</span>cond[, <span class="st">"Std. Error"</span>]</span>
 <span id="cb10-7"><a aria-label="7"></a>) <span class="sc">|&gt;</span></span>
 <span id="cb10-8"><a aria-label="8"></a>  pander<span class="sc">::</span><span class="fu">pander</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-compare-poisson-nb" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-compare-poisson-nb" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-compare-poisson-nb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Poisson vs.&nbsp;Negative Binomial regression estimates
+Table&nbsp;2: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficients</a> (Coef) and <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> (SE) of the <a href="../chapters/count-regression.html#def-poisson-reg">Poisson regression model</a> and the <a href="#/def-nb-reg">negative binomial regression model</a> (NB) of the number of shared syringes in the needle-sharing study.
 </figcaption><div aria-describedby="tbl-compare-poisson-nb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <colgroup>
 <col style="width: 37%">
 <col style="width: 18%">
@@ -928,8 +930,8 @@ Table&nbsp;2: Poisson vs.&nbsp;Negative Binomial regression estimates
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 </section><section class="slide level2"><p><a href="#/fig-needles-pois-nb" class="quarto-xref">Figure&nbsp;1</a> shows what the larger <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> mean for the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted</a> curves. Both models use the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>, but the <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb" class="cross-site-xref">negative binomial</a> bands are much wider, because that model allows for the extra variation in the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a>.</p>
 <div class="cell">
@@ -1089,7 +1091,7 @@ S_0 + S_1 &amp; S_1 \\
 S_1 &amp; S_1
 \end{bmatrix}}_{2 \times 2}
 \tag{17}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of <span class="math inline">\(\hat{\beta}_1\)</span> is the lower-right element of the <a href="https://morrison-lab.github.io/mds/#def-product" class="cross-site-xref">product</a>. It uses the second <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row of</a> <span class="math inline">\({\mathopen{}\left(\mathbf{A}\right)\mathclose{}}^{-1}\)</span> on both sides:</p>
+<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of <span class="math inline">\(\hat{\beta}_1\)</span> is the lower-right element of the product. It uses the second <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row of</a> <span class="math inline">\({\mathopen{}\left(\mathbf{A}\right)\mathclose{}}^{-1}\)</span> on both sides:</p>
 <p><span id="eq-sol-robust-two-group"><span class="math display">\[
 \begin{aligned}
 \mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}
@@ -1188,7 +1190,7 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/data.html#def-count" 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Counts in two groups of four people, with the mean of each group as a red line"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-4-1.png" alt="Counts for two groups of four people. Group 0 has counts 0, 0, 1 and 3, with a mean of 1. Group 1 has counts 0, 1, 2 and 9, with a mean of 3. The larger dot at count 0 in group 0 stands for two people. In group 1, one count of 9 lies far above the mean." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Counts in two groups of four people, with the mean of each group as a red line"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-6-1.png" alt="Counts for two groups of four people. Group 0 has counts 0, 0, 1 and 3, with a mean of 1. Group 1 has counts 0, 1, 2 and 9, with a mean of 3. The larger dot at count 0 in group 0 stands for two people. In group 1, one count of 9 lies far above the mean." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1304,7 +1306,7 @@ Figure&nbsp;3: <a href="../chapters/count-regression.html#def-rate-ratio-pattern
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Rate ratio for homelessness and its 95% confidence interval, by method"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-6-1.png" alt="Rate ratio for homelessness with a 95% confidence interval, for four methods, on a logarithmic scale. The Poisson interval is narrow, from about 4 to 8. The quasipoisson interval runs from about 1.6 to 22. The robust interval runs from just below 1 to about 37, and the negative binomial interval from about 1.3 to 44." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Rate ratio for homelessness and its 95% confidence interval, by method"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-8-1.png" alt="Rate ratio for homelessness with a 95% confidence interval, for four methods, on a logarithmic scale. The Poisson interval is narrow, from about 4 to 8. The quasipoisson interval runs from about 1.6 to 22. The robust interval runs from just below 1 to about 37, and the negative binomial interval from about 1.3 to 44." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1418,7 +1420,7 @@ Figure&nbsp;3: <a href="../chapters/count-regression.html#def-rate-ratio-pattern
 \tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-count-sample-size" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (The required sample size is larger if the counts are more dispersed)</strong></span> A trial assigns half of its <span class="math inline">\(n\)</span> people to group 0 and the other half to group 1. Every person is followed for the same length of time. Each person’s <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the others. In group <span class="math inline">\(k\)</span>, the count has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu_k\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the count is <span class="math inline">\(\theta\mu_k\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/count-regression.html#def-rate-ratio-patterns">rate ratio</a> is <span class="math inline">\(\beta_1 = {\operatorname{log}\mathopen{}\left\{\mu_1 / \mu_0\right\}\mathclose{}}\)</span>, and <span class="math inline">\(\beta_1 \neq 0\)</span>. Let <span class="math inline">\(z_q\)</span> be the <span class="math inline">\(q\)</span> <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian distribution</a>. Let <span class="math inline">\(\alpha\)</span> be the <a href="https://morrison-lab.github.io/sds/inference.html#def-significance-level" class="cross-site-xref">significance level</a> of a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald test</a> of <span class="math inline">\(\beta_1 = 0\)</span> in a <a href="#/def-quasipoisson">quasipoisson regression</a>, and let <span class="math inline">\(\gamma\)</span> be its <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-power" class="cross-site-xref">power</a>, which is larger than the significance level. In a large trial, the number of people is approximately this <a href="https://morrison-lab.github.io/mds/#def-product" class="cross-site-xref">product</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 4 (The required sample size is larger if the counts are more dispersed)</strong></span> A trial assigns half of its <span class="math inline">\(n\)</span> people to group 0 and the other half to group 1. Every person is followed for the same length of time. Each person’s <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the others. In group <span class="math inline">\(k\)</span>, the count has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu_k\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the count is <span class="math inline">\(\theta\mu_k\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/count-regression.html#def-rate-ratio-patterns">rate ratio</a> is <span class="math inline">\(\beta_1 = {\operatorname{log}\mathopen{}\left\{\mu_1 / \mu_0\right\}\mathclose{}}\)</span>, and <span class="math inline">\(\beta_1 \neq 0\)</span>. Let <span class="math inline">\(z_q\)</span> be the <span class="math inline">\(q\)</span> <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian distribution</a>. Let <span class="math inline">\(\alpha\)</span> be the <a href="https://morrison-lab.github.io/sds/inference.html#def-significance-level" class="cross-site-xref">significance level</a> of a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald test</a> of <span class="math inline">\(\beta_1 = 0\)</span> in a <a href="#/def-quasipoisson">quasipoisson regression</a>, and let <span class="math inline">\(\gamma\)</span> be its <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-power" class="cross-site-xref">power</a>, which is larger than the significance level. In a large trial, the number of people is approximately this product:</p>
 <p><span id="eq-thm-count-sample-size"><span class="math display">\[
 n\approx 2 \theta\mathopen{}\left(\frac{1}{\mu_0} + \frac{1}{\mu_1}\right)\mathclose{} \frac{\mathopen{}\left(z_{1 - \alpha/2} + z_\gamma\right)\mathclose{}^2}{\beta_1^2}
 \tag{25}\]</span></span></p>
@@ -1508,7 +1510,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Power of the trial by sample size, from Equation&nbsp;23 (line) and from simulated trials (dots)"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-10-1.png" alt="Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or close to the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Power of the trial by sample size, from Equation&nbsp;23 (line) and from simulated trials (dots)"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or close to the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1828,7 +1830,6 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 </section><section id="zero-inflated-models-for-needle-sharing" class="slide level2" data-number="2.2"><h2>
 <span class="header-section-number">2.2</span> Zero-inflated models for needle-sharing</h2>
 <p>Because many participants report zero shared syringes in the past 30 days, we fit a <a href="#/def-zip-reg">zero-inflated Poisson (ZIP) model</a> to distinguish structural non-sharers from <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> variability. <a href="#/tbl-zeroinf-poisson" class="quarto-xref">Table&nbsp;4</a> gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
-<div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">library</span>(glmmTMB)</span>
 <span id="cb24-2"><a aria-label="2"></a>zinf_pois <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(</span>
 <span id="cb24-3"><a aria-label="3"></a>  <span class="at">family =</span> <span class="st">"poisson"</span>,</span>
@@ -1844,12 +1845,13 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 <span id="cb24-13"><a aria-label="13"></a>zinf_pois <span class="sc">|&gt;</span></span>
 <span id="cb24-14"><a aria-label="14"></a>  <span class="fu">parameters</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb24-15"><a aria-label="15"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-zeroinf-poisson" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-zeroinf-poisson" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-zeroinf-poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Zero-inflated Poisson model
+Table&nbsp;4: <a href="#/def-zip-reg">Zero-inflated Poisson model</a> of the number of shared syringes in the past 30 days, in the needle-sharing study <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 8.3.1]</a></span>. The first block gives exponentiated <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> part. <!-- check-term-links: allow: a part of this table, not a block of a matrix --> The “Zero-Inflation” block gives <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> for being a <a href="#/def-structural-zero">structural zero</a>. <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
 </figcaption><div aria-describedby="tbl-zeroinf-poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Fixed Effects</caption>
 <colgroup>
 <col style="width: 41%">
@@ -1958,7 +1960,7 @@ Table&nbsp;4: Zero-inflated Poisson model
 </tr>
 </tbody>
 </table>
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Zero-Inflation</caption>
 <colgroup>
 <col style="width: 29%">
@@ -1997,8 +1999,8 @@ Table&nbsp;4: Zero-inflated Poisson model
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 <aside class="notes"><p>Another R package for zero-inflated models is <a href="https://cran.r-project.org/web/packages/pscl/index.html"><code>pscl</code></a> (<span class="citation" data-cites="pscl08">Zeileis et al. <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>).</p>
 <style type="text/css">
@@ -2014,7 +2016,6 @@ Table&nbsp;4: Zero-inflated Poisson model
       }</style></aside></section><section id="zero-inflated-negative-binomial-model" class="slide level2" data-number="2.3"><h2>
 <span class="header-section-number">2.3</span> Zero-inflated negative binomial model</h2>
 <p>To combine flexible dispersion modeling with zero-inflation, we also fit a zero-inflated negative binomial (ZINB) model. It accounts for both <a href="#/def-zip-reg">structural zeros</a> and extra <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>, because the <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb" class="cross-site-xref">negative binomial distribution</a> takes the place of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> for the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> that are not structural zeros. <a href="#/tbl-zeroinf-nb" class="quarto-xref">Table&nbsp;5</a> gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
-<div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>zinf_nb <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(</span>
 <span id="cb25-2"><a aria-label="2"></a>  <span class="at">family =</span> nbinom2,</span>
 <span id="cb25-3"><a aria-label="3"></a>  <span class="at">data =</span> needles,</span>
@@ -2027,12 +2028,13 @@ Table&nbsp;4: Zero-inflated Poisson model
 <span id="cb25-10"><a aria-label="10"></a>zinf_nb <span class="sc">|&gt;</span></span>
 <span id="cb25-11"><a aria-label="11"></a>  <span class="fu">parameters</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb25-12"><a aria-label="12"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-zeroinf-nb" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-zeroinf-nb" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-zeroinf-nb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Zero-inflated negative binomial model
+Table&nbsp;5: Zero-inflated <a href="#/def-nb-reg">negative binomial model</a> of the number of shared syringes in the past 30 days, in the needle-sharing study <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 8.3.1]</a></span>. The first block gives exponentiated <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> part. <!-- check-term-links: allow: a part of this table, not a block of a matrix --> The “Zero-Inflation” block gives <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> for being a <a href="#/def-structural-zero">structural zero</a>. <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
 </figcaption><div aria-describedby="tbl-zeroinf-nb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Fixed Effects</caption>
 <colgroup>
 <col style="width: 38%">
@@ -2141,7 +2143,7 @@ Table&nbsp;5: Zero-inflated negative binomial model
 </tr>
 </tbody>
 </table>
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Zero-Inflation</caption>
 <colgroup>
 <col style="width: 29%">
@@ -2178,7 +2180,7 @@ Table&nbsp;5: Zero-inflated negative binomial model
 </tr>
 </tbody>
 </table>
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Dispersion</caption>
 <thead><tr class="header">
 <th style="text-align: left;">Parameter</th>
@@ -2193,8 +2195,8 @@ Table&nbsp;5: Zero-inflated negative binomial model
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 <aside class="notes"><p>Both zero-inflated models keep the zero-inflation (structural-zero) submodel parsimonious — just the exposure, <code>ziformula = ~ homeless</code> — matching <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>’s <code>inflate(i.homeless)</code> [§8.3.1].</p>
 <p>A richer zero-inflation submodel is poorly identified here. With the <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb" class="cross-site-xref">negative binomial</a> in particular, the overdispersion parameter and the zero-inflation component both compete to explain the excess zeros. So adding several <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a> to the submodel makes the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic</a> fit <em>separate</em>: its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> diverge and the exponentiated estimates (<a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a>) run off to <span class="math inline">\(\pm\infty\)</span>. Keeping the submodel small avoids that.</p>
@@ -2255,7 +2257,7 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/pds/distributions.html#de
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Poisson distribution with mean 2, and the zero-truncated Poisson distribution with the same parameter"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-13-1.png" alt="Paired bars for counts 0 to 8. The Poisson distribution puts about 0.14 on zero, 0.27 on one and on two, and less on each larger count. The zero-truncated distribution has no bar at zero, and each of its other bars is about 16 percent taller than the Poisson bar beside it." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Poisson distribution with mean 2, and the zero-truncated Poisson distribution with the same parameter"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Paired bars for counts 0 to 8. The Poisson distribution puts about 0.14 on zero, 0.27 on one and on two, and less on each larger count. The zero-truncated distribution has no bar at zero, and each of its other bars is about 16 percent taller than the Poisson bar beside it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2470,7 +2472,7 @@ Figure&nbsp;6: The <a href="#/def-hurdle-reg">hurdle Poisson regression model</a
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The hurdle Poisson regression model of Example&nbsp;15, and a Poisson distribution with the same mean"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-14-1.png" alt="Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.65 and the Poisson distribution about 0.45. At one the hurdle bar is about 0.11 and the Poisson bar about 0.36. At two they are about 0.11 and 0.15. From three on the hurdle bars are the taller ones, and both are near zero by six." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The hurdle Poisson regression model of Example&nbsp;15, and a Poisson distribution with the same mean"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-18-1.png" alt="Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.65 and the Poisson distribution about 0.45. At one the hurdle bar is about 0.11 and the Poisson bar about 0.36. At two they are about 0.11 and 0.15. From three on the hurdle bars are the taller ones, and both are near zero by six." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2692,7 +2694,7 @@ Figure&nbsp;7: A <a href="#/def-hurdle-reg">hurdle Poisson regression model</a> 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: A hurdle Poisson regression model with fewer zeros than its untruncated Poisson distribution"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-16-1.png" alt="Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.05 and the Poisson distribution about 0.14. At every count from one up the hurdle bar is about 10 percent taller than the Poisson bar beside it." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: A hurdle Poisson regression model with fewer zeros than its untruncated Poisson distribution"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-20-1.png" alt="Paired bars for counts 0 to 8. At zero the hurdle model has probability 0.05 and the Poisson distribution about 0.14. At every count from one up the hurdle bar is about 10 percent taller than the Poisson bar beside it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2800,7 +2802,7 @@ Figure&nbsp;8: A <a href="#/def-zip-reg">zero-inflated Poisson regression model<
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: A zero-inflated Poisson regression model and the hurdle Poisson regression model that matches it"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Two panels of bars for counts 0 to 8, with the same total heights. In the zero-inflated panel, the bar at zero, about 0.39 tall, is stacked from 0.30 of structural zeros and about 0.09 from the Poisson part. In the hurdle panel, the same bar is one block of zeros. The bars for one and two are about 0.19 in both panels, and the later bars shrink toward zero." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-21-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: A zero-inflated Poisson regression model and the hurdle Poisson regression model that matches it"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-21-1.png" alt="Two panels of bars for counts 0 to 8, with the same total heights. In the zero-inflated panel, the bar at zero, about 0.39 tall, is stacked from 0.30 of structural zeros and about 0.09 from the Poisson part. In the hurdle panel, the same bar is one block of zeros. The bars for one and two are about 0.19 in both panels, and the later bars shrink toward zero." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2857,7 +2859,7 @@ Figure&nbsp;8: A <a href="#/def-zip-reg">zero-inflated Poisson regression model<
 <p>Express the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> as a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of one term that depends only on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}\)</span> and one that depends only on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-hurdle-loglik" class="proof solution">
-<p><span class="proof-title"><em>Solution 11</em>. </span>By <a href="#/thm-hurdle-pmf" class="quarto-xref">Theorem&nbsp;8</a>, a zero contributes <span class="math inline">\(1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\)</span> to the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>, and a positive <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> contributes <span class="math inline">\(\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}) \, \mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span>. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, so the likelihood is the <a href="https://morrison-lab.github.io/mds/#def-product" class="cross-site-xref">product</a> of these contributions:</p>
+<p><span class="proof-title"><em>Solution 11</em>. </span>By <a href="#/thm-hurdle-pmf" class="quarto-xref">Theorem&nbsp;8</a>, a zero contributes <span class="math inline">\(1 - \pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}})\)</span> to the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>, and a positive <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> contributes <span class="math inline">\(\pi_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}) \, \mathcal{L}_{+i}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span>. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, so the likelihood is the product of these contributions:</p>
 <p><span id="eq-sol-hurdle-lik"><span class="math display">\[
 \begin{aligned}
 {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
@@ -2982,7 +2984,7 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/pds/random-variables.html
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Distribution of a positive count in a hurdle negative binomial regression model and in a hurdle Poisson regression model with the same untruncated mean"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-19-1.png" alt="Paired bars for positive counts 1 to 12. The zero-truncated negative binomial distribution starts higher, at about 0.33 against 0.31 for a count of 1, is lower at 2, 3, and 4, and has a longer tail: its bars from 5 on are taller, and still visible at 12, while the Poisson bars vanish by 8." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-23-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Distribution of a positive count in a hurdle negative binomial regression model and in a hurdle Poisson regression model with the same untruncated mean"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-23-1.png" alt="Paired bars for positive counts 1 to 12. The zero-truncated negative binomial distribution starts higher, at about 0.33 against 0.31 for a count of 1, is lower at 2, 3, and 4, and has a longer tail: its bars from 5 on are taller, and still visible at 12, while the Poisson bars vanish by 8." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2992,7 +2994,6 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/pds/random-variables.html
 </div>
 </div>
 </section><section class="slide level2"><p><a href="#/tbl-hurdle-nb" class="quarto-xref">Table&nbsp;6</a> gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of a <a href="#/def-hurdle-nb-reg">hurdle negative binomial regression model</a> for the <a href="../chapters/count-regression.html#example-needle-sharing">needle-sharing study</a>. The first block of the table describes the second part of the model. The “Zero-Inflation” block describes the first part. <code>glmmTMB</code> uses that name for hurdle models too.</p>
-<div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>hurdle_nb <span class="ot">&lt;-</span> glmmTMB<span class="sc">::</span><span class="fu">glmmTMB</span>(</span>
 <span id="cb40-2"><a aria-label="2"></a>  hurdle_formula,</span>
 <span id="cb40-3"><a aria-label="3"></a>  <span class="at">ziformula =</span> <span class="sc">~</span> homeless,</span>
@@ -3004,12 +3005,13 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/pds/random-variables.html
 <span id="cb40-9"><a aria-label="9"></a>hurdle_nb <span class="sc">|&gt;</span></span>
 <span id="cb40-10"><a aria-label="10"></a>  <span class="fu">parameters</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb40-11"><a aria-label="11"></a>  <span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-hurdle-nb" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-hurdle-nb" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hurdle-nb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: Hurdle negative binomial model for the needle-sharing data
+Table&nbsp;6: <a href="#/def-hurdle-nb-reg">Hurdle negative binomial model</a> of the number of shared syringes in the past 30 days, in the needle-sharing study <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 8.3.1]</a></span>. The first block gives exponentiated <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the model for the positive <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a>. <!-- check-term-links: allow: a part of this table, not a block of a matrix --> The “Zero-Inflation” block gives <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> for a zero count. <!-- check-term-links: allow: a part of this table, not a block of a matrix -->
 </figcaption><div aria-describedby="tbl-hurdle-nb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Fixed Effects</caption>
 <colgroup>
 <col style="width: 37%">
@@ -3118,7 +3120,7 @@ Table&nbsp;6: Hurdle negative binomial model for the needle-sharing data
 </tr>
 </tbody>
 </table>
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Zero-Inflation</caption>
 <colgroup>
 <col style="width: 29%">
@@ -3155,7 +3157,7 @@ Table&nbsp;6: Hurdle negative binomial model for the needle-sharing data
 </tr>
 </tbody>
 </table>
-<table class="cell caption-top">
+<table class="caption-top">
 <caption># Dispersion</caption>
 <thead><tr class="header">
 <th style="text-align: left;">Parameter</th>
@@ -3170,8 +3172,8 @@ Table&nbsp;6: Hurdle negative binomial model for the needle-sharing data
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 <aside class="notes"><p>Only 22 participants in this fit shared any syringes, and the second part has 11 <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, so its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> are imprecise.</p>
 <style type="text/css">
@@ -3316,7 +3318,7 @@ Figure&nbsp;10: Number of participants at each number of shared syringes up to 1
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-24-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Number of participants at each number of shared syringes up to 10: observed in the needle-sharing study (gray bars), and expected under four of the models in Table&nbsp;7 (colored markers)"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-24-1.png" alt="Bars of the observed number of participants at each count from 0 to 10, on a square-root scale, with a point for each of four models. The bar at zero is 87. The Poisson model expects only about 39 zeros and too many small counts, about 25 ones and 15 twos against 4 of each observed. The negative binomial, zero-inflated negative binomial, and hurdle negative binomial points sit close together, at 87 zeros and within about 3 participants of the bars elsewhere." width="672"></a></p>
+<figure><p><a href="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-29-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Number of participants at each number of shared syringes up to 10: observed in the needle-sharing study (gray bars), and expected under four of the models in Table&nbsp;7 (colored markers)"><img data-src="overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-29-1.png" alt="Bars of the observed number of participants at each count from 0 to 10, on a square-root scale, with a point for each of four models. The bar at zero is 87. The Poisson model expects only about 39 zeros and too many small counts, about 25 ones and 15 twos against 4 of each observed. The negative binomial, zero-inflated negative binomial, and hurdle negative binomial points sit close together, at 87 zeros and within about 3 participants of the bars elsewhere." width="672"></a></p>
 </figure>
 </div>
 </div>

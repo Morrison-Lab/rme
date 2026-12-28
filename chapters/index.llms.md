@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 # Preface
 
@@ -97,33 +97,33 @@ quarto render
 
 ### Extracting LaTeX commands from the online version of the notes
 
-If you want to extract the LaTeX commands for any math expressions in the online lecture notes, you should be able to right-click and get this pop-up menu:
+To copy the LaTeX code of an equation in the online notes, right-click the equation to open the menu in [Figure 1](#fig-right-click-math).
 
 > **NOTE:**
 >
-> [![](../images/latex-popup-1.png)](../images/latex-popup-1.png "Figure 1: Pop-up menu produced by right-clicking on math in online notes")
+> [![Pop-up menu over an equation, with Show Math As open and TeX Commands selected.](../images/latex-popup-1.png)](../images/latex-popup-1.png "Figure 1: The menu that opens when you right-click an equation in the online notes.")
 >
-> Figure 1: Pop-up menu produced by right-clicking on math in online notes
+> Figure 1: The menu that opens when you right-click an equation in the online notes.
 
-If you select “TeX commands”, you will get a window with LaTeX code.[^2]
+Choose “Show Math As” and then “TeX Commands” to open the window in [Figure 2](#fig-LaTeX-source-code-popup).[^2]
 
 > **NOTE:**
 >
-> [![](../images/latex-popup-2.png)](../images/latex-popup-2.png "Figure 2: LaTeX source code window")
+> [![Window titled MathJax Original Source, with LaTeX code and a Copy to Clipboard button.](../images/latex-popup-2.png)](../images/latex-popup-2.png "Figure 2: The window with the LaTeX code of the equation.")
 >
-> Figure 2: LaTeX source code window
+> Figure 2: The window with the LaTeX code of the equation.
 
-You can also grab the TeX commands from the Quarto source files on GitHub, but those files use custom macros (maintained at <https://github.com/d-morrison/macros>), so it’s a little harder to reuse code from the source files.
+You can also grab the TeX commands from the Quarto source files on GitHub, but those files use custom macros (maintained at <https://github.com/Morrison-Lab/macros>), so it’s a little harder to reuse code from the source files.
 
 ------------------------------------------------------------------------
 
 ### Using the LaTeX macros in your own project
 
-The custom LaTeX macros used in these notes are maintained in a separate repository: <https://github.com/d-morrison/macros>. You can reuse them in your own Quarto project in two ways:
+The custom LaTeX macros used in these notes are maintained in a separate repository: <https://github.com/Morrison-Lab/macros>. You can reuse them in your own Quarto project in two ways:
 
 #### Option 1: Copy `macros.qmd` directly
 
-Download or copy `macros.qmd` from <https://github.com/d-morrison/macros/blob/main/macros.qmd> into your project directory, then include it immediately after the YAML front matter of each `.qmd` file that uses the macros:
+Download or copy `macros.qmd` from <https://github.com/Morrison-Lab/macros/blob/main/macros.qmd> into your project directory, then include it immediately after the YAML front matter of each `.qmd` file that uses the macros:
 
 ``` markdown
 {{< include ../../macros.qmd >}}
@@ -134,7 +134,7 @@ Download or copy `macros.qmd` from <https://github.com/d-morrison/macros/blob/ma
 Add the macros repository as a [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) so that your project always tracks a specific version of the macros:
 
 ``` bash
-git submodule add -b main https://github.com/d-morrison/macros.git latex-macros
+git submodule add -b main https://github.com/Morrison-Lab/macros.git latex-macros
 ```
 
 Then include the macros immediately after the YAML front matter of each `.qmd` file:
@@ -157,15 +157,9 @@ git submodule update --init --recursive
 
 ------------------------------------------------------------------------
 
-### Dark Mode
+### Color themes
 
-The online notes have two color palette themes: light and dark. You can toggle between them using the oval button near the top-left corner:
-
-> **NOTE:**
->
-> [![](../images/dark-mode.png)](../images/dark-mode.png "Figure 3: Palette toggle")
->
-> Figure 3: Palette toggle
+The online notes have four color themes: light, off-white, parchment, and dark. Off-white is the default. To change the theme, click the palette icon near the right end of the navigation bar and choose one from the menu. The site remembers your choice.
 
 ## Other resources
 

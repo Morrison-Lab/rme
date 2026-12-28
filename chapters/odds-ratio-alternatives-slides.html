@@ -1109,7 +1109,7 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 \tag{30}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Suppose that <span class="math inline">\(Z\)</span> is a <a href="https://morrison-lab.github.io/pds/#def-crv" class="cross-site-xref">continuous random variable</a>. (For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete</a> <span class="math inline">\(Z\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> replaces each <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a>.)</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Suppose that <span class="math inline">\(Z\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a>. (For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete</a> <span class="math inline">\(Z\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> replaces each <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a>.)</p>
 <p><span id="eq-observed-marginal-risk-proof"><span class="math display">\[
 \begin{aligned}
 {\pi\mathopen{}\left(a\right)\mathclose{}}
@@ -1295,7 +1295,7 @@ Figure&nbsp;6: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p>This <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> is over the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal distribution</a> of <span class="math inline">\(Z\)</span>, not its <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> <span class="math inline">\({{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}\)</span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Suppose that <span class="math inline">\(Z\)</span> is a <a href="https://morrison-lab.github.io/pds/#def-crv" class="cross-site-xref">continuous random variable</a>. (For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete</a> <span class="math inline">\(Z\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> replaces each <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a>.)</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Suppose that <span class="math inline">\(Z\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a>. (For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete</a> <span class="math inline">\(Z\)</span>, a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> replaces each <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integral</a>.)</p>
 <p><span id="eq-causal-marginal-risk-proof"><span class="math display">\[
 \begin{aligned}
 \pi_{a}
@@ -1927,10 +1927,10 @@ Figure&nbsp;12: <a href="../chapters/binary-outcome-associations.html#def-risk-e
 \begin{aligned}
 \sum_{i : A_i = a_0} (Y_i - \hat{\mu}_i)
 &amp;= \sum_{i=1}^{n} (Y_i - \hat{\mu}_i)
-- \sum_{a\neq a_0} \sum_{i : A_i = a} (Y_i - \hat{\mu}_i)
+- \sum_{a\in {\mathcal{R}(A) \setminus {\mathopen{}\left\{a_0\right\}\mathclose{}}}} \sum_{i : A_i = a} (Y_i - \hat{\mu}_i)
 &amp;&amp; \text{(split by level)}
 \\
-&amp;= 0 - \sum_{a\neq a_0} 0
+&amp;= 0 - \sum_{a\in {\mathcal{R}(A) \setminus {\mathopen{}\left\{a_0\right\}\mathclose{}}}} 0
 &amp;&amp; \text{(every sum is 0)}
 \\
 &amp;= 0
@@ -2829,7 +2829,7 @@ Figure&nbsp;19: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-cond-rrr">conditional risk ratios</a> is 2.1034. The estimated <a href="#/def-collapsibility-bias">collapsibility bias</a> is therefore -0.0006. It is very small, but it is not zero.</p>
 </div>
 </section><section class="slide level2"><div id="rem-collapsibility-average" class="proof remark">
-<p><span class="proof-title"><em>Remark 11</em> (The expectation in the definition is a weighted average). </span><a href="#/eq-def-collapsibility" class="quarto-xref">Equation&nbsp;88</a> takes a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of <span class="math inline">\(\theta(Z)\)</span> over the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal distribution</a> of <span class="math inline">\(Z\)</span>. The <a href="https://morrison-lab.github.io/pds/expectation.html#thm-lotus" class="cross-site-xref">law of the unconscious statistician</a> writes that average out for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete</a> and for a <a href="https://morrison-lab.github.io/pds/#def-crv" class="cross-site-xref">continuous</a> <span class="math inline">\(Z\)</span>:</p>
+<p><span class="proof-title"><em>Remark 11</em> (The expectation in the definition is a weighted average). </span><a href="#/eq-def-collapsibility" class="quarto-xref">Equation&nbsp;88</a> takes a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of <span class="math inline">\(\theta(Z)\)</span> over the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal" class="cross-site-xref">marginal distribution</a> of <span class="math inline">\(Z\)</span>. The <a href="https://morrison-lab.github.io/pds/expectation.html#thm-lotus" class="cross-site-xref">law of the unconscious statistician</a> writes that average out for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete</a> and for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> <span class="math inline">\(Z\)</span>:</p>
 <p><span id="eq-collapsibility-lotus"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 \begin{cases}

@@ -606,14 +606,15 @@ Figure&nbsp;1: Birthweight <a href="https://morrison-lab.github.io/pds/random-va
 </section><section id="dobson-birthweight-data" class="slide level2 smaller" data-number="2.3"><h2>
 <span class="header-section-number">2.3</span> Dobson <code>birthweight</code> data</h2>
 <h3 id="data-as-table">Data as table</h3>
-<div class="cell">
+<p><a href="#/tbl-birthweight-data1" class="quarto-xref">Table&nbsp;1</a> has separate <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a> for boys and girls.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">library</span>(dobson)</span>
 <span id="cb6-2"><a aria-label="2"></a><span class="fu">data</span>(<span class="st">"birthweight"</span>, <span class="at">package =</span> <span class="st">"dobson"</span>)</span>
 <span id="cb6-3"><a aria-label="3"></a>birthweight</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-birthweight-data1" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-birthweight-data1" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-birthweight-data1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: <code>birthweight</code> data (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> Example 2.2.2)
+Table&nbsp;1: Gestational ages (weeks) and birthweights (grams) in the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 2.2.2]</a></span>
 </figcaption><div aria-describedby="tbl-birthweight-data1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -622,37 +623,39 @@ Table&nbsp;1: <code>birthweight</code> data (<span class="citation" data-cites="
 </div>
 </div>
 </div>
+</div>
 </figure>
 </div>
-</div>
 </section><section class="slide level2"><h3 id="reshape-data-for-graphing">Reshape data for graphing</h3>
-<div class="cell">
+<p><a href="#/tbl-birthweight-data2" class="quarto-xref">Table&nbsp;2</a> has one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> for each baby.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb7-2"><a aria-label="2"></a>bw <span class="ot">&lt;-</span></span>
-<span id="cb7-3"><a aria-label="3"></a>  birthweight <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a aria-label="4"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb7-5"><a aria-label="5"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
-<span id="cb7-6"><a aria-label="6"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">"sex"</span>, <span class="st">".value"</span>),</span>
-<span id="cb7-7"><a aria-label="7"></a>    <span class="at">names_sep =</span> <span class="st">"s "</span></span>
-<span id="cb7-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-9"><a aria-label="9"></a>  <span class="fu">rename</span>(<span class="at">age =</span> <span class="st">`</span><span class="at">gestational age</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb7-11"><a aria-label="11"></a>    <span class="at">id =</span> <span class="fu">row_number</span>(),</span>
-<span id="cb7-12"><a aria-label="12"></a>    <span class="at">sex =</span> sex <span class="sc">|&gt;</span></span>
-<span id="cb7-13"><a aria-label="13"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb7-14"><a aria-label="14"></a>        <span class="st">"boy"</span> <span class="sc">~</span> <span class="st">"male"</span>,</span>
-<span id="cb7-15"><a aria-label="15"></a>        <span class="st">"girl"</span> <span class="sc">~</span> <span class="st">"female"</span></span>
-<span id="cb7-16"><a aria-label="16"></a>      ) <span class="sc">|&gt;</span></span>
-<span id="cb7-17"><a aria-label="17"></a>      <span class="fu">factor</span>(<span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>)),</span>
-<span id="cb7-18"><a aria-label="18"></a>    <span class="at">male =</span> sex <span class="sc">==</span> <span class="st">"male"</span>,</span>
-<span id="cb7-19"><a aria-label="19"></a>    <span class="at">female =</span> sex <span class="sc">==</span> <span class="st">"female"</span></span>
-<span id="cb7-20"><a aria-label="20"></a>  )</span>
-<span id="cb7-21"><a aria-label="21"></a></span>
-<span id="cb7-22"><a aria-label="22"></a>bw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-birthweight-data2" class="cell quarto-float quarto-figure quarto-figure-center">
+<span id="cb7-2"><a aria-label="2"></a>name_parts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"sex"</span>, <span class="st">".value"</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>bw <span class="ot">&lt;-</span></span>
+<span id="cb7-4"><a aria-label="4"></a>  birthweight <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a aria-label="5"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb7-6"><a aria-label="6"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="at">names_to =</span> name_parts,</span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="at">names_sep =</span> <span class="st">"s "</span></span>
+<span id="cb7-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">rename</span>(<span class="at">age =</span> <span class="st">`</span><span class="at">gestational age</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a aria-label="11"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-12"><a aria-label="12"></a>    <span class="at">id =</span> <span class="fu">row_number</span>(),</span>
+<span id="cb7-13"><a aria-label="13"></a>    <span class="at">sex =</span> sex <span class="sc">|&gt;</span></span>
+<span id="cb7-14"><a aria-label="14"></a>      <span class="fu">case_match</span>(</span>
+<span id="cb7-15"><a aria-label="15"></a>        <span class="st">"boy"</span> <span class="sc">~</span> <span class="st">"male"</span>,</span>
+<span id="cb7-16"><a aria-label="16"></a>        <span class="st">"girl"</span> <span class="sc">~</span> <span class="st">"female"</span></span>
+<span id="cb7-17"><a aria-label="17"></a>      ) <span class="sc">|&gt;</span></span>
+<span id="cb7-18"><a aria-label="18"></a>      <span class="fu">factor</span>(<span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>)),</span>
+<span id="cb7-19"><a aria-label="19"></a>    <span class="at">male =</span> sex <span class="sc">==</span> <span class="st">"male"</span>,</span>
+<span id="cb7-20"><a aria-label="20"></a>    <span class="at">female =</span> sex <span class="sc">==</span> <span class="st">"female"</span></span>
+<span id="cb7-21"><a aria-label="21"></a>  )</span>
+<span id="cb7-22"><a aria-label="22"></a></span>
+<span id="cb7-23"><a aria-label="23"></a>bw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-birthweight-data2" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-birthweight-data2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: <code>birthweight</code> data reshaped
+Table&nbsp;2: The <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 2.2.2]</a></span>, reshaped
 </figcaption><div aria-describedby="tbl-birthweight-data2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -661,8 +664,8 @@ Table&nbsp;2: <code>birthweight</code> data reshaped
 </div>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 </section><section class="slide level2"><h3 id="data-as-graph">Data as graph</h3>
 <aside class="notes"><p>In <a href="#/fig-plot-birthweight1" class="quarto-xref">Figure&nbsp;2</a>, birthweight tends to increase with gestational age for both females and males.</p>
@@ -698,7 +701,7 @@ Figure&nbsp;2: Birthweight against gestational age, by sex, in the <code>birthwe
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Birthweight against gestational age, by sex, in the birthweight data (@dobson4e Example 2.2.2)"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-2-1.png" alt="Two scatter plots of birthweight against gestational age, for 12 females and 12 males. Birthweights increase from about 2400 to 3300 grams between 36 and 42 weeks for females, and from about 2600 to 3500 grams between 35 and 41 weeks for males." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Birthweight against gestational age, by sex, in the birthweight data (@dobson4e Example 2.2.2)"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png" alt="Two scatter plots of birthweight against gestational age, for 12 females and 12 males. Birthweights increase from about 2400 to 3300 grams between 36 and 42 weeks for females, and from about 2600 to 3500 grams between 35 and 41 weeks for males." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -861,7 +864,7 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Graph of Model&nbsp;3 for birthweight data"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png" width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Graph of Model&nbsp;3 for birthweight data"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -882,149 +885,63 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exr-pred-fem-parallel" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1</strong></span> What’s the mean birthweight for a female born at 36 weeks?</p>
-<div class="cell" data-tbl-cap="Estimated coefficients for [model @eq-lm-parallel]">
-<div class="cell-output-display">
-<table class="caption-top">
-<caption>Estimated coefficients for <a href="#/eq-lm-parallel" class="quarto-xref">model&nbsp;3</a>
-</caption>
-<thead><tr class="header">
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: center;">Coefficient</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">-1773.32</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male)</td>
-<td style="text-align: center;">163.04</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">age</td>
-<td style="text-align: center;">120.89</td>
-</tr>
-</tbody>
-</table>
+<p><span class="theorem-title"><strong>Exercise 1 (Mean birthweight of females at 36 weeks)</strong></span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimate</a> the mean birthweight of females born at 36 weeks from the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> in <a href="#/tbl-lm-parallel" class="quarto-xref">Table&nbsp;3</a>.</p>
 </div>
-</div>
-</div>
-</section><section class="slide level2"><div class="smaller proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<div class="cell" data-tbl-cap="Estimated coefficients for [model @eq-lm-parallel]">
-<div class="cell-output-display">
-<table class="caption-top">
-<caption>Estimated coefficients for <a href="#/eq-lm-parallel" class="quarto-xref">model&nbsp;3</a>
-</caption>
-<thead><tr class="header">
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: center;">Coefficient</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">-1773.32</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male)</td>
-<td style="text-align: center;">163.04</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">age</td>
-<td style="text-align: center;">120.89</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em> (Estimating the mean birthweight of females at 36 weeks). </span><a href="#/tbl-lm-parallel" class="quarto-xref">Table&nbsp;3</a> gives the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>pred_female <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm1)[<span class="st">"(Intercept)"</span>] <span class="sc">+</span> <span class="fu">coef</span>(bw_lm1)[<span class="st">"age"</span>] <span class="sc">*</span> <span class="dv">36</span></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="do">## or using built-in prediction:</span></span>
-<span id="cb11-3"><a aria-label="3"></a>pred_female_alt <span class="ot">&lt;-</span> <span class="fu">predict</span>(bw_lm1, <span class="at">newdata =</span> <span class="fu">tibble</span>(<span class="at">sex =</span> <span class="st">"female"</span>, <span class="at">age =</span> <span class="dv">36</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>pred_female <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm1)[[<span class="st">"(Intercept)"</span>]] <span class="sc">+</span> <span class="fu">coef</span>(bw_lm1)[[<span class="st">"age"</span>]] <span class="sc">*</span> <span class="dv">36</span></span>
+<span id="cb11-2"><a aria-label="2"></a>pred_female</span>
+<span id="cb11-3"><a aria-label="3"></a><span class="co">#&gt; [1] 2578.87</span></span>
+<span id="cb11-4"><a aria-label="4"></a></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="co"># or, with the built-in function:</span></span>
+<span id="cb11-6"><a aria-label="6"></a>new_female <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">sex =</span> <span class="st">"female"</span>, <span class="at">age =</span> <span class="dv">36</span>)</span>
+<span id="cb11-7"><a aria-label="7"></a><span class="fu">predict</span>(bw_lm1, <span class="at">newdata =</span> new_female)</span>
+<span id="cb11-8"><a aria-label="8"></a><span class="co">#&gt;       1 </span></span>
+<span id="cb11-9"><a aria-label="9"></a><span class="co">#&gt; 2578.87</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><span id="eq-pred-parallel-female-36"><span class="math display">\[
 \begin{aligned}
-{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}
-&amp;= \beta_0 + \mathopen{}\left(\beta_M \cdot 0\right)\mathclose{}+ \mathopen{}\left(\beta_A \cdot 36\right)\mathclose{} \\
-&amp;= -1773.321839 + \mathopen{}\left(163.039303 \cdot 0\right)\mathclose{}
-+ \mathopen{}\left(120.894327 \cdot 36\right)\mathclose{} \\
-&amp;=  2578.873934
+{\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+&amp;= \hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36
+&amp;&amp; \text{(female)}
+\\
+&amp;= -1773.321839 + 163.039303 \cdot 0 + 120.894327 \cdot 36
+&amp;&amp; \text{(estimates)}
+\\
+&amp;= 2578.873934
 \end{aligned}
 \tag{4}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean birthweight is 2579 grams.</p>
 </div>
 </section><section class="slide level2"><div id="exr-pred-male-parallel" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2</strong></span> What’s the mean birthweight for a male born at 36 weeks?</p>
-<div class="cell" data-tbl-cap="Estimated coefficients for [model @eq-lm-parallel]">
-<div class="cell-output-display">
-<table class="caption-top">
-<caption>Estimated coefficients for <a href="#/eq-lm-parallel" class="quarto-xref">model&nbsp;3</a>
-</caption>
-<thead><tr class="header">
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: center;">Coefficient</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">-1773.32</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male)</td>
-<td style="text-align: center;">163.04</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">age</td>
-<td style="text-align: center;">120.89</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><span class="theorem-title"><strong>Exercise 2 (Mean birthweight of males at 36 weeks)</strong></span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimate</a> the mean birthweight of males born at 36 weeks from the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> in <a href="#/tbl-lm-parallel" class="quarto-xref">Table&nbsp;3</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<div class="cell" data-tbl-cap="Estimated coefficients for [model @eq-lm-parallel]">
-<div class="cell-output-display">
-<table class="caption-top">
-<caption>Estimated coefficients for <a href="#/eq-lm-parallel" class="quarto-xref">model&nbsp;3</a>
-</caption>
-<thead><tr class="header">
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: center;">Coefficient</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">-1773.32</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male)</td>
-<td style="text-align: center;">163.04</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">age</td>
-<td style="text-align: center;">120.89</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><span class="proof-title"><em>Solution</em> (Estimating the mean birthweight of males at 36 weeks). </span><a href="#/tbl-lm-parallel" class="quarto-xref">Table&nbsp;3</a> gives the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>pred_male <span class="ot">&lt;-</span></span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="fu">coef</span>(bw_lm1)[<span class="st">"(Intercept)"</span>] <span class="sc">+</span></span>
-<span id="cb12-3"><a aria-label="3"></a>  <span class="fu">coef</span>(bw_lm1)[<span class="st">"sexmale"</span>] <span class="sc">+</span></span>
-<span id="cb12-4"><a aria-label="4"></a>  <span class="fu">coef</span>(bw_lm1)[<span class="st">"age"</span>] <span class="sc">*</span> <span class="dv">36</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="fu">coef</span>(bw_lm1)[[<span class="st">"(Intercept)"</span>]] <span class="sc">+</span></span>
+<span id="cb12-3"><a aria-label="3"></a>  <span class="fu">coef</span>(bw_lm1)[[<span class="st">"sexmale"</span>]] <span class="sc">+</span></span>
+<span id="cb12-4"><a aria-label="4"></a>  <span class="fu">coef</span>(bw_lm1)[[<span class="st">"age"</span>]] <span class="sc">*</span> <span class="dv">36</span></span>
+<span id="cb12-5"><a aria-label="5"></a>pred_male</span>
+<span id="cb12-6"><a aria-label="6"></a><span class="co">#&gt; [1] 2741.91</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><span id="eq-pred-parallel-male-36"><span class="math display">\[
 \begin{aligned}
-{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}}
-&amp;= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 \\
-&amp;=  2741.913237
+{\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}}
+&amp;= \hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36
+&amp;&amp; \text{(male)}
+\\
+&amp;= -1773.321839 + 163.039303 \cdot 1 + 120.894327 \cdot 36
+&amp;&amp; \text{(estimates)}
+\\
+&amp;= 2741.913237
 \end{aligned}
 \tag{5}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean birthweight is 2742 grams.</p>
 </div>
 </section><section class="slide level2"><div id="exr-diff-sex-parallel-1" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3</strong></span> What’s the difference in mean birthweights between males born at 36 weeks and females born at 36 weeks?</p>
@@ -1036,23 +953,31 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
 </details>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-pred-parallel-sex-diff-36"><span class="math display">\[
+<p><span class="proof-title"><em>Solution</em> (Comparing the mean birthweights of males and females at 36 weeks). </span>Subtract the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>:</p>
+<p><span id="eq-pred-parallel-sex-diff-36"><span class="math display">\[
 \begin{aligned}
-&amp; {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
-&amp;=
-2741.913237 - 2578.873934\\
-&amp;=
-163.039303
+{\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+&amp;= 2741.913237 - 2578.873934
+\\
+&amp;= 163.039303
 \end{aligned}
 \tag{6}\]</span></span></p>
-<p>Shortcut:</p>
+<p>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> give the same answer without the two means:</p>
 <p><span id="eq-pred-parallel-sex-diff-36-short"><span class="math display">\[
 \begin{aligned}
-&amp; {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
-&amp;= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36) -
-(\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36) \\
-&amp;= \beta_M \\
-&amp;=  163.039303
+&amp; {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+\\
+&amp;= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
+&amp;&amp; \text{(substitute)}
+\\
+&amp;= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_M \cdot 1 - \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36
+&amp;&amp; \text{(regroup)}
+\\
+&amp;= \hat{\beta}_M
+&amp;&amp; \text{(cancel)}
+\\
+&amp;= 163.039303
+&amp;&amp; \text{(estimate)}
 \end{aligned}
 \tag{7}\]</span></span></p>
 </div>
@@ -1245,20 +1170,20 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div class="column smaller" style="width:40%;">
-<div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>bw_lm2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(weight <span class="sc">~</span> sex <span class="sc">+</span> age <span class="sc">+</span> sex<span class="sc">:</span>age, <span class="at">data =</span> bw)</span>
 <span id="cb14-2"><a aria-label="2"></a>bw_lm2 <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a aria-label="3"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
 <span id="cb14-4"><a aria-label="4"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>(</span>
 <span id="cb14-5"><a aria-label="5"></a>    <span class="at">include_reference =</span> include_reference_lines,</span>
 <span id="cb14-6"><a aria-label="6"></a>    <span class="at">select =</span> <span class="st">"{estimate}"</span></span>
 <span id="cb14-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-bw-model-coefs-interact" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-bw-model-coefs-interact" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bw-model-coefs-interact-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Birthweight model with interaction term
+Table&nbsp;4: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the model with an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> between sex and gestational age, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>
 </figcaption><div aria-describedby="tbl-bw-model-coefs-interact-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: left;">Parameter</th>
 <th style="text-align: center;">Coefficient</th>
@@ -1284,8 +1209,8 @@ Table&nbsp;4: Birthweight model with interaction term
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 </div><div class="column" style="width:5%;">
 
@@ -1308,7 +1233,7 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Birthweight model with an interaction between sex and gestational age"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Scatter plot of birthweight against gestational age with one fitted line for each sex. The line for males is higher at every age shown, by about 210 grams at 36 weeks and about 140 grams at 40 weeks, because the line for females is steeper." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Birthweight model with an interaction between sex and gestational age"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-9-1.png" alt="Scatter plot of birthweight against gestational age with one fitted line for each sex. The line for males is higher at every age shown, by about 210 grams at 36 weeks and about 140 grams at 40 weeks, because the line for females is steeper." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1316,7 +1241,7 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
 </div>
 </figure>
 </div>
-</div><aside class="notes"><p>Now we can see that the lines aren’t parallel.</p>
+</div><aside class="notes"><p><a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a> shows the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>. The lines in <a href="#/fig-bw-interaction" class="quarto-xref">Figure&nbsp;4</a> aren’t parallel.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1359,164 +1284,81 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="exr-pred-fem-interact" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7</strong></span> According to this model, what’s the mean birthweight for a female born at 36 weeks?</p>
-</div>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: center;">Coefficient</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">-2141.67</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male)</td>
-<td style="text-align: center;">872.99</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">age</td>
-<td style="text-align: center;">130.40</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male) × age</td>
-<td style="text-align: center;">-18.42</td>
-</tr>
-</tbody>
-</table>
-</div>
+<p><span class="theorem-title"><strong>Exercise 7 (Mean birthweight of females in the interaction model)</strong></span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimate</a> the mean birthweight of females born at 36 weeks from the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> in <a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
+<p><span class="proof-title"><em>Solution</em> (Estimating the mean birthweight of females from the interaction model). </span><a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a> gives the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
 <div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: center;">Coefficient</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">-2141.67</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male)</td>
-<td style="text-align: center;">872.99</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">age</td>
-<td style="text-align: center;">130.40</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male) × age</td>
-<td style="text-align: center;">-18.42</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>pred_female <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm2)[<span class="st">"(Intercept)"</span>] <span class="sc">+</span> <span class="fu">coef</span>(bw_lm2)[<span class="st">"age"</span>] <span class="sc">*</span> <span class="dv">36</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>pred_female <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm2)[[<span class="st">"(Intercept)"</span>]] <span class="sc">+</span> <span class="fu">coef</span>(bw_lm2)[[<span class="st">"age"</span>]] <span class="sc">*</span> <span class="dv">36</span></span>
+<span id="cb16-2"><a aria-label="2"></a>pred_female</span>
+<span id="cb16-3"><a aria-label="3"></a><span class="co">#&gt; [1] 2552.73</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><span id="eq-pred-interact-female-36"><span class="math display">\[
-{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}} =
-\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot (0 * 36)
-=  2552.733333
+\begin{aligned}
+{\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+&amp;= \hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot \mathopen{}\left(36 \cdot 0\right)\mathclose{}
+&amp;&amp; \text{(female)}
+\\
+&amp;= \hat{\beta}_0 + \hat{\beta}_A \cdot 36
+&amp;&amp; \text{(drop the zero terms)}
+\\
+&amp;= 2552.733333
+&amp;&amp; \text{(estimates)}
+\end{aligned}
 \tag{21}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean birthweight is 2553 grams.</p>
 </div>
 </section><section class="slide level2"><div id="exr-pred-interact-male_36" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8</strong></span> What’s the mean birthweight for a male born at 36 weeks?</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: center;">Coefficient</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">-2141.67</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male)</td>
-<td style="text-align: center;">872.99</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">age</td>
-<td style="text-align: center;">130.40</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male) × age</td>
-<td style="text-align: center;">-18.42</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><span class="theorem-title"><strong>Exercise 8 (Mean birthweight of males in the interaction model)</strong></span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimate</a> the mean birthweight of males born at 36 weeks from the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> in <a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead><tr class="header">
-<th style="text-align: left;">Parameter</th>
-<th style="text-align: center;">Coefficient</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: center;">-2141.67</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male)</td>
-<td style="text-align: center;">872.99</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">age</td>
-<td style="text-align: center;">130.40</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">sex (male) × age</td>
-<td style="text-align: center;">-18.42</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><span class="proof-title"><em>Solution</em> (Estimating the mean birthweight of males from the interaction model). </span><a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a> gives the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>pred_male <span class="ot">&lt;-</span></span>
-<span id="cb17-2"><a aria-label="2"></a>  <span class="fu">coef</span>(bw_lm2)[<span class="st">"(Intercept)"</span>] <span class="sc">+</span></span>
-<span id="cb17-3"><a aria-label="3"></a>  <span class="fu">coef</span>(bw_lm2)[<span class="st">"sexmale"</span>] <span class="sc">+</span></span>
-<span id="cb17-4"><a aria-label="4"></a>  <span class="fu">coef</span>(bw_lm2)[<span class="st">"age"</span>] <span class="sc">*</span> <span class="dv">36</span> <span class="sc">+</span></span>
-<span id="cb17-5"><a aria-label="5"></a>  <span class="fu">coef</span>(bw_lm2)[<span class="st">"sexmale:age"</span>] <span class="sc">*</span> <span class="dv">36</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-2"><a aria-label="2"></a>  <span class="fu">coef</span>(bw_lm2)[[<span class="st">"(Intercept)"</span>]] <span class="sc">+</span></span>
+<span id="cb17-3"><a aria-label="3"></a>  <span class="fu">coef</span>(bw_lm2)[[<span class="st">"sexmale"</span>]] <span class="sc">+</span></span>
+<span id="cb17-4"><a aria-label="4"></a>  <span class="fu">coef</span>(bw_lm2)[[<span class="st">"age"</span>]] <span class="sc">*</span> <span class="dv">36</span> <span class="sc">+</span></span>
+<span id="cb17-5"><a aria-label="5"></a>  <span class="fu">coef</span>(bw_lm2)[[<span class="st">"sexmale:age"</span>]] <span class="sc">*</span> <span class="dv">36</span></span>
+<span id="cb17-6"><a aria-label="6"></a>pred_male</span>
+<span id="cb17-7"><a aria-label="7"></a><span class="co">#&gt; [1] 2762.71</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><span id="eq-pred-interact-male-36"><span class="math display">\[
 \begin{aligned}
-{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}}
-&amp;= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36\\
+{\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}}
+&amp;= \hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot \mathopen{}\left(36 \cdot 1\right)\mathclose{}
+&amp;&amp; \text{(male)}
+\\
+&amp;= \hat{\beta}_0 + \hat{\beta}_M + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot 36
+&amp;&amp; \text{(multiply by 1)}
+\\
 &amp;= 2762.706897
+&amp;&amp; \text{(estimates)}
 \end{aligned}
 \tag{22}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean birthweight is 2763 grams.</p>
 </div>
 </section><section class="slide level2"><div id="exr-diff-gender-interact" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9</strong></span> What’s the difference in mean birthweights between males born at 36 weeks and females born at 36 weeks?</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-pred-interact-sex-diff-36"><span class="math display">\[
+<p><span class="proof-title"><em>Solution</em> (Comparing males and females at 36 weeks with the interaction model). </span>Subtract the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>:</p>
+<p><span id="eq-pred-interact-sex-diff-36"><span class="math display">\[
 \begin{aligned}
-&amp; {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
-&amp;= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36)\\
-&amp;\ \ \ \ \  -(\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot 0 \cdot 36) \\
-&amp;= \beta_M + \beta_{AM}\cdot 36\\
-&amp;=  209.973563
+&amp; {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+\\
+&amp;= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
+&amp;&amp; \text{(substitute)}
+\\
+&amp;= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36 + \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
+&amp;&amp; \text{(regroup)}
+\\
+&amp;= \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
+&amp;&amp; \text{(cancel)}
+\\
+&amp;= 209.973563
+&amp;&amp; \text{(estimates)}
 \end{aligned}
 \tag{23}\]</span></span></p>
 </div>
@@ -1832,7 +1674,7 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/sds/model-validation.html
 {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} =
 \beta_0 + \beta_A a + \beta_M m + \beta_{AM} (a \cdot m)
 \tag{39}\]</span></span></p>
-<aside class="notes"><p>In the stratified model, the intercept term <span class="math inline">\(\beta_0\)</span> has been relabeled as <span class="math inline">\(\beta_F\)</span>.</p>
+<aside class="notes"><p>In the stratified model, the intercept term <span class="math inline">\(\beta_0\)</span> has been relabeled as <span class="math inline">\(\beta_F\)</span>. <a href="#/tbl-bw-model-coefs-interact2" class="quarto-xref">Table&nbsp;6</a> and <a href="#/tbl-bw-model-coefs-strat" class="quarto-xref">Table&nbsp;7</a> show the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the two models.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1844,20 +1686,19 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/sds/model-validation.html
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div class="column" style="width:45%;">
-<div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>bw_lm2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(weight <span class="sc">~</span> sex <span class="sc">+</span> age <span class="sc">+</span> sex<span class="sc">:</span>age, <span class="at">data =</span> bw)</span>
-<span id="cb19-2"><a aria-label="2"></a>bw_lm2 <span class="sc">|&gt;</span></span>
-<span id="cb19-3"><a aria-label="3"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
-<span id="cb19-4"><a aria-label="4"></a>  <span class="fu">print_md</span>(</span>
-<span id="cb19-5"><a aria-label="5"></a>    <span class="at">include_reference =</span> include_reference_lines,</span>
-<span id="cb19-6"><a aria-label="6"></a>    <span class="at">select =</span> <span class="st">"{estimate}"</span></span>
-<span id="cb19-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-bw-model-coefs-interact2" class="cell quarto-float quarto-figure quarto-figure-center">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>bw_lm2 <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a aria-label="2"></a>  parameters<span class="sc">::</span><span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>(</span>
+<span id="cb19-4"><a aria-label="4"></a>    <span class="at">include_reference =</span> include_reference_lines,</span>
+<span id="cb19-5"><a aria-label="5"></a>    <span class="at">select =</span> <span class="st">"{estimate}"</span></span>
+<span id="cb19-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-bw-model-coefs-interact2" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bw-model-coefs-interact2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: Birthweight model with interaction term
+Table&nbsp;6: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the model with an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> between sex and gestational age, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>
 </figcaption><div aria-describedby="tbl-bw-model-coefs-interact2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: left;">Parameter</th>
 <th style="text-align: center;">Coefficient</th>
@@ -1883,13 +1724,12 @@ Table&nbsp;6: Birthweight model with interaction term
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 </div><div class="column" style="width:10%;">
 
 </div><div class="column" style="width:45%;">
-<div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>bw_lm_strat <span class="ot">&lt;-</span></span>
 <span id="cb20-2"><a aria-label="2"></a>  bw <span class="sc">|&gt;</span></span>
 <span id="cb20-3"><a aria-label="3"></a>  <span class="fu">lm</span>(</span>
@@ -1898,16 +1738,17 @@ Table&nbsp;6: Birthweight model with interaction term
 <span id="cb20-6"><a aria-label="6"></a>  )</span>
 <span id="cb20-7"><a aria-label="7"></a></span>
 <span id="cb20-8"><a aria-label="8"></a>bw_lm_strat <span class="sc">|&gt;</span></span>
-<span id="cb20-9"><a aria-label="9"></a>  <span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
-<span id="cb20-10"><a aria-label="10"></a>  <span class="fu">print_md</span>(</span>
+<span id="cb20-9"><a aria-label="9"></a>  parameters<span class="sc">::</span><span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
+<span id="cb20-10"><a aria-label="10"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>(</span>
 <span id="cb20-11"><a aria-label="11"></a>    <span class="at">select =</span> <span class="st">"{estimate}"</span></span>
 <span id="cb20-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="tbl-bw-model-coefs-strat" class="cell quarto-float quarto-figure quarto-figure-center">
+</details><div id="tbl-bw-model-coefs-strat" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bw-model-coefs-strat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7: Birthweight model - stratified betas
+Table&nbsp;7: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficient</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the model with a separate <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> and <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> for each sex, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>
 </figcaption><div aria-describedby="tbl-bw-model-coefs-strat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top">
+<table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: left;">Parameter</th>
 <th style="text-align: center;">Coefficient</th>
@@ -1933,8 +1774,8 @@ Table&nbsp;7: Birthweight model - stratified betas
 </table>
 </div>
 </div>
-</figure>
 </div>
+</figure>
 </div>
 </div></section><section id="curved-line-regression" class="slide level2" data-number="2.7"><h2>
 <span class="header-section-number">2.7</span> Curved-line regression</h2>
@@ -1974,7 +1815,7 @@ Figure&nbsp;6: <code>birthweight</code> model with the <a href="https://morrison
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: birthweight model with the log of age as the covariate, with its 95% confidence band"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-19-1.png" alt="Scatter plot of birthweight against gestational age with one fitted curve and its confidence band. The curve is almost straight. It rises from about 2550 grams at 35 weeks to about 3350 grams at 42 weeks." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: birthweight model with the log of age as the covariate, with its 95% confidence band"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Scatter plot of birthweight against gestational age with one fitted curve and its confidence band. The curve is almost straight. It rises from about 2550 grams at 35 weeks to about 3350 grams at 42 weeks." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2016,7 +1857,7 @@ Figure&nbsp;7: HDL cholesterol against triglycerides in HERS, with the <a href="
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-20-1.png" alt="Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides"><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-13-1.png" alt="Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2485,7 +2326,7 @@ Figure&nbsp;8: Two-panel comparison of the fitted <code>birthweight</code> model
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png" alt="Two scatter plots of birthweight against gestational age, without and with centering age. Each has a fitted line for each sex, inside a narrow confidence band and a wide prediction band. The two panels look identical." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Two scatter plots of birthweight against gestational age, without and with centering age. Each has a fitted line for each sex, inside a narrow confidence band and a wide prediction band. The two panels look identical." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2753,7 +2594,7 @@ Figure&nbsp;9: Fasting glucose by numeric coding of diabetes treatment: women (g
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png" alt="Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png" alt="Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2922,7 +2763,7 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-34-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-34-1.png" alt="The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/unnamed-chunk-27-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values."><img data-src="Linear-models-overview_files/figure-revealjs/unnamed-chunk-27-1.png" alt="The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills." width="672"></a></p>
 </figure>
 </div>
 </div>

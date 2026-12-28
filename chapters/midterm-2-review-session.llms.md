@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -390,7 +390,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 > **NOTE:**
 >
-> *Solution*. A complete interpretation has four parts: magnitude, [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level), adjustment, and significance. For the smoking effect in [Table 2](#tbl-wcgs):
+> *Solution*. A complete interpretation has four parts: magnitude, [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level), adjustment, and significance. For the smoking effect in [Table](../chapters/multiple-logistic-regression.llms.md#tbl-wcgs):
 >
 > > Adjusting for age, behavior pattern, overweight, and cholesterol, **light smokers** had an estimated hazard of incident CHD about **43% higher** than **nonsmokers** ($\widehat{HR} = 1.43$); this hazard ratio is statistically significant at the 0.05 level, since the 95% CI $(1.05, 1.95)$ excludes 1 ($p = 0.023$).
 > >

@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1092,7 +1092,7 @@ A third way is to let the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-o
 
 - Wood [\[2, Sec. 5.8\]](#ref-wood2017generalized) covers smooths for areas such as counties and for locations such as wells.
 - Rothman et al. [\[3, Ch. 30\]](#ref-me4) cover studies that compare groups of people in different places, and the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of those studies.
-- Bunn [\[14\]](#ref-bunn2026spatial) is a [free online textbook](https://spatial.andybunn.org/) with worked examples in R. It covers point patterns, [spatial autocorrelation](#def-spatial-autocorrelation), kriging, and spatial regression, mostly with environmental [data](https://morrison-lab.github.io/sds/#def-data).
+- Bunn [\[14\]](#ref-bunn2026spatial) is a [free online textbook](https://spatial.andybunn.org/) with worked examples in R. It covers point patterns, [spatial autocorrelation](#def-spatial-autocorrelation), kriging, and spatial regression, mostly with environmental [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 # References
 

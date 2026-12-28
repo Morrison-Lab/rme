@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -568,26 +568,38 @@ The [logistic regression](#def-logistic-regression) curve in [Figure 5](#fig-be
 > | (Intercept) |  -60.72  | 5.18 | (-71.44, -51.08) | -11.72 | \< .001 |
 > | dose        |  34.27   | 2.91 |  (28.85, 40.30)  | 11.77  | \< .001 |
 >
-> Table 2: [logistic regression model](#def-logistic-regression) for beetles data with grouped (binomial) data
+> Table 2: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](#def-logistic-regression) for beetle deaths by dose, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the [number](https://morrison-lab.github.io/sds/data.html#def-count) of deaths at each dose.
 
 #### Fitted values
 
-[Fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are provided on the probability scale ([Table 3](#tbl-beetles-model-fitted-values))
+[Fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are provided on the [probability scale](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ([Table 3](#tbl-beetles-model-fitted-values)).
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> fitted(beetles_glm_grouped)
-> #>        1        2        3        4        5        6        7        8 
-> #> 0.058601 0.164028 0.362119 0.605315 0.795172 0.903236 0.955196 0.979049
-> predict(beetles_glm_grouped, type = "response")
-> #>        1        2        3        4        5        6        7        8 
-> #> 0.058601 0.164028 0.362119 0.605315 0.795172 0.903236 0.955196 0.979049
+> beetles |>
+>   dplyr::transmute(
+>     dose,
+>     `fitted()` = fitted(beetles_glm_grouped),
+>     `predict()` = predict(beetles_glm_grouped, type = "response")
+>   ) |>
+>   knitr::kable(digits = 4)
 > ```
 >
-> Table 3
+> |   dose | fitted() | predict() |
+> |-------:|---------:|----------:|
+> | 1.6907 |   0.0586 |    0.0586 |
+> | 1.7242 |   0.1640 |    0.1640 |
+> | 1.7552 |   0.3621 |    0.3621 |
+> | 1.7842 |   0.6053 |    0.6053 |
+> | 1.8113 |   0.7952 |    0.7952 |
+> | 1.8369 |   0.9032 |    0.9032 |
+> | 1.8610 |   0.9552 |    0.9552 |
+> | 1.8839 |   0.9790 |    0.9790 |
+>
+> Table 3: [Fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death at each beetle dose, from [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) and from [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "response"`.
 
 #### Count scale
 
@@ -677,15 +689,17 @@ predict(beetles_glm_grouped, type = "link")
 
 #### Individual observations
 
-Show R code
-
-``` downlit
-beetles_long
-```
+[Table 4](#tbl-beetles-long) shows the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with one row for each beetle.
 
 > **NOTE:**
 >
-> Table 4: `beetles` data in long format
+> Show R code
+>
+> ``` downlit
+> beetles_long
+> ```
+>
+> Table 4: The beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in long format, with one row for each beetle.
 
 > **NOTE:**
 >
@@ -709,11 +723,11 @@ beetles_long
 > | (Intercept) |  -60.72  | 5.18 | (-71.44, -51.08) | -11.72 | \< .001 |
 > | dose        |  34.27   | 2.91 |  (28.85, 40.30)  | 11.77  | \< .001 |
 >
-> Table 5: [logistic regression model](#def-logistic-regression) for beetles data with individual [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) data
+> Table 5: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](#def-logistic-regression) for beetle deaths by dose, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to one [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) per beetle.
 
 > **NOTE:**
 >
-> **Exercise 7** Compare this model with the grouped-observations model ([Table 2](#tbl-beetles-model-grouped)).
+> **Exercise 7 (Compare grouped and individual fits)** Compare the model in [Table 5](#tbl-beetles-model-ungrouped) with the grouped-observations model in [Table 2](#tbl-beetles-model-grouped).
 
 > **NOTE:**
 >

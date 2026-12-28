@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -274,50 +274,55 @@ Suppose we want to learn about the distributions of birthweights (*outcome* $Y$)
 
 ### 2.3.1 Data as table
 
-Show R code
-
-``` downlit
-library(dobson)
-data("birthweight", package = "dobson")
-birthweight
-```
+[Table 1](#tbl-birthweight-data1) has separate [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for boys and girls.
 
 > **NOTE:**
 >
-> Table 1: `birthweight` data (Dobson and Barnett [\[1\]](#ref-dobson4e) Example 2.2.2)
+> Show R code
+>
+> ``` downlit
+> library(dobson)
+> data("birthweight", package = "dobson")
+> birthweight
+> ```
+>
+> Table 1: Gestational ages (weeks) and birthweights (grams) in the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1, Sec. 2.2.2\]](#ref-dobson4e)
 
 ### 2.3.2 Reshape data for graphing
 
-Show R code
-
-``` downlit
-library(tidyverse)
-bw <-
-  birthweight |>
-  pivot_longer(
-    cols = everything(),
-    names_to = c("sex", ".value"),
-    names_sep = "s "
-  ) |>
-  rename(age = `gestational age`) |>
-  mutate(
-    id = row_number(),
-    sex = sex |>
-      case_match(
-        "boy" ~ "male",
-        "girl" ~ "female"
-      ) |>
-      factor(levels = c("female", "male")),
-    male = sex == "male",
-    female = sex == "female"
-  )
-
-bw
-```
+[Table 2](#tbl-birthweight-data2) has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each baby.
 
 > **NOTE:**
 >
-> Table 2: `birthweight` data reshaped
+> Show R code
+>
+> ``` downlit
+> library(tidyverse)
+> name_parts <- c("sex", ".value")
+> bw <-
+>   birthweight |>
+>   pivot_longer(
+>     cols = everything(),
+>     names_to = name_parts,
+>     names_sep = "s "
+>   ) |>
+>   rename(age = `gestational age`) |>
+>   mutate(
+>     id = row_number(),
+>     sex = sex |>
+>       case_match(
+>         "boy" ~ "male",
+>         "girl" ~ "female"
+>       ) |>
+>       factor(levels = c("female", "male")),
+>     male = sex == "male",
+>     female = sex == "female"
+>   )
+>
+> bw
+> ```
+>
+> Table 2: The `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1, Sec. 2.2.2\]](#ref-dobson4e), reshaped
 
 ### 2.3.3 Data as graph
 
@@ -345,7 +350,7 @@ In [Figure 2](#fig-plot-birthweight1), birthweight tends to increase with gesta
 > plot1 + facet_wrap(~sex)
 > ```
 >
-> [![Two scatter plots of birthweight against gestational age, for 12 females and 12 males. Birthweights increase from about 2400 to 3300 grams between 36 and 42 weeks for females, and from about 2600 to 3500 grams between 35 and 41 weeks for males.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-2-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 2: Birthweight against gestational age, by sex, in the birthweight data (@dobson4e Example 2.2.2)")
+> [![Two scatter plots of birthweight against gestational age, for 12 females and 12 males. Birthweights increase from about 2400 to 3300 grams between 36 and 42 weeks for females, and from about 2600 to 3500 grams between 35 and 41 weeks for males.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 2: Birthweight against gestational age, by sex, in the birthweight data (@dobson4e Example 2.2.2)")
 >
 > Figure 2: Birthweight against gestational age, by sex, in the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) (Dobson and Barnett [\[1\]](#ref-dobson4e) Example 2.2.2)
 
@@ -427,7 +432,7 @@ Y|M,A &\ \sim_{\operatorname{ciid}}\ N(\mu(M,A), \sigma^2)\\
 > print(plot2)
 > ```
 >
-> [![](Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 3: Graph of Model 3 for birthweight data")
+> [![](Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 3: Graph of Model 3 for birthweight data")
 >
 > Figure 3: Graph of [Model 3](#eq-lm-parallel) for `birthweight` data
 
@@ -439,88 +444,76 @@ To learn what this model is assuming, let’s plug in a few values.
 
 > **NOTE:**
 >
-> **Exercise 1** What’s the mean birthweight for a female born at 36 weeks?
->
-> | Parameter   | Coefficient |
-> |:------------|:-----------:|
-> | (Intercept) |  -1773.32   |
-> | sex (male)  |   163.04    |
-> | age         |   120.89    |
->
-> Estimated coefficients for [model 3](#eq-lm-parallel) {.caption-top .table .table-sm .table-striped .small}
+> **Exercise 1 (Mean birthweight of females at 36 weeks)** [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean birthweight of females born at 36 weeks from the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 3](#tbl-lm-parallel).
 
 ------------------------------------------------------------------------
 
 > **NOTE:**
 >
-> *Solution*.  
->
-> | Parameter   | Coefficient |
-> |:------------|:-----------:|
-> | (Intercept) |  -1773.32   |
-> | sex (male)  |   163.04    |
-> | age         |   120.89    |
->
-> Estimated coefficients for [model 3](#eq-lm-parallel) {.caption-top .table .table-sm .table-striped .small}
+> *Solution* (Estimating the mean birthweight of females at 36 weeks). [Table 3](#tbl-lm-parallel) gives the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
 > Show R code
 >
 > ``` downlit
-> pred_female <- coef(bw_lm1)["(Intercept)"] + coef(bw_lm1)["age"] * 36
-> ## or using built-in prediction:
-> pred_female_alt <- predict(bw_lm1, newdata = tibble(sex = "female", age = 36))
+> pred_female <- coef(bw_lm1)[["(Intercept)"]] + coef(bw_lm1)[["age"]] * 36
+> pred_female
+> #> [1] 2578.87
+>
+> # or, with the built-in function:
+> new_female <- tibble(sex = "female", age = 36)
+> predict(bw_lm1, newdata = new_female)
+> #>       1 
+> #> 2578.87
 > ```
 >
 > $$\begin{aligned}
-> {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}
-> &= \beta_0 + \mathopen{}\left(\beta_M \cdot 0\right)\mathclose{}+ \mathopen{}\left(\beta_A \cdot 36\right)\mathclose{} \\
-> &= -1773.321839 + \mathopen{}\left(163.039303 \cdot 0\right)\mathclose{}
-> + \mathopen{}\left(120.894327 \cdot 36\right)\mathclose{} \\
-> &=  2578.873934
+> {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+> &= \hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36
+> && \text{(female)}
+> \\
+> &= -1773.321839 + 163.039303 \cdot 0 + 120.894327 \cdot 36
+> && \text{(estimates)}
+> \\
+> &= 2578.873934
 > \end{aligned}
 > \tag{4}$$
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean birthweight is 2579 grams.
 
 > **NOTE:**
 >
-> **Exercise 2** What’s the mean birthweight for a male born at 36 weeks?
->
-> | Parameter   | Coefficient |
-> |:------------|:-----------:|
-> | (Intercept) |  -1773.32   |
-> | sex (male)  |   163.04    |
-> | age         |   120.89    |
->
-> Estimated coefficients for [model 3](#eq-lm-parallel) {.caption-top .table .table-sm .table-striped .small}
+> **Exercise 2 (Mean birthweight of males at 36 weeks)** [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean birthweight of males born at 36 weeks from the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 3](#tbl-lm-parallel).
 
 ------------------------------------------------------------------------
 
 > **NOTE:**
 >
-> *Solution*.  
->
-> | Parameter   | Coefficient |
-> |:------------|:-----------:|
-> | (Intercept) |  -1773.32   |
-> | sex (male)  |   163.04    |
-> | age         |   120.89    |
->
-> Estimated coefficients for [model 3](#eq-lm-parallel) {.caption-top .table .table-sm .table-striped .small}
+> *Solution* (Estimating the mean birthweight of males at 36 weeks). [Table 3](#tbl-lm-parallel) gives the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
 > Show R code
 >
 > ``` downlit
 > pred_male <-
->   coef(bw_lm1)["(Intercept)"] +
->   coef(bw_lm1)["sexmale"] +
->   coef(bw_lm1)["age"] * 36
+>   coef(bw_lm1)[["(Intercept)"]] +
+>   coef(bw_lm1)[["sexmale"]] +
+>   coef(bw_lm1)[["age"]] * 36
+> pred_male
+> #> [1] 2741.91
 > ```
 >
 > $$\begin{aligned}
-> {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}}
-> &= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 \\
-> &=  2741.913237
+> {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}}
+> &= \hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36
+> && \text{(male)}
+> \\
+> &= -1773.321839 + 163.039303 \cdot 1 + 120.894327 \cdot 36
+> && \text{(estimates)}
+> \\
+> &= 2741.913237
 > \end{aligned}
 > \tag{5}$$
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean birthweight is 2742 grams.
 
 > **NOTE:**
 >
@@ -538,23 +531,32 @@ coef(bw_lm1)
 
 > **NOTE:**
 >
-> *Solution*. $$\begin{aligned}
-> & {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
-> &=
-> 2741.913237 - 2578.873934\\
-> &=
-> 163.039303
+> *Solution* (Comparing the mean birthweights of males and females at 36 weeks). Subtract the two [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+>
+> $$\begin{aligned}
+> {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+> &= 2741.913237 - 2578.873934
+> \\
+> &= 163.039303
 > \end{aligned}
 > \tag{6}$$
 >
-> Shortcut:
+> The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give the same answer without the two means:
 >
 > $$\begin{aligned}
-> & {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
-> &= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36) -
-> (\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36) \\
-> &= \beta_M \\
-> &=  163.039303
+> & {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+> \\
+> &= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
+> && \text{(substitute)}
+> \\
+> &= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_M \cdot 1 - \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36
+> && \text{(regroup)}
+> \\
+> &= \hat{\beta}_M
+> && \text{(cancel)}
+> \\
+> &= 163.039303
+> && \text{(estimate)}
 > \end{aligned}
 > \tag{7}$$
 
@@ -693,19 +695,19 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} = \beta_0 + 
 
 Now, the [slope of](#def-coef-interp-procedure) mean birthweight ${{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}}$ with respect to gestational age $A$ depends on sex, through the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $M$ for male.
 
-Show R code
-
-``` downlit
-bw_lm2 <- lm(weight ~ sex + age + sex:age, data = bw)
-bw_lm2 |>
-  parameters() |>
-  parameters::print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
-
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> bw_lm2 <- lm(weight ~ sex + age + sex:age, data = bw)
+> bw_lm2 |>
+>   parameters::parameters() |>
+>   parameters::print_md(
+>     include_reference = include_reference_lines,
+>     select = "{estimate}"
+>   )
+> ```
 >
 > | Parameter        | Coefficient |
 > |:-----------------|:-----------:|
@@ -714,7 +716,7 @@ bw_lm2 |>
 > | age              |   130.40    |
 > | sex (male) × age |   -18.42    |
 >
-> Table 4: Birthweight model with interaction term
+> Table 4: [Coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between sex and gestational age, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
 > **NOTE:**
 >
@@ -734,11 +736,11 @@ bw_lm2 |>
 > plot1_interact
 > ```
 >
-> [![Scatter plot of birthweight against gestational age with one fitted line for each sex. The line for males is higher at every age shown, by about 210 grams at 36 weeks and about 140 grams at 40 weeks, because the line for females is steeper.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 4: Birthweight model with an interaction between sex and gestational age")
+> [![Scatter plot of birthweight against gestational age with one fitted line for each sex. The line for males is higher at every age shown, by about 210 grams at 36 weeks and about 140 grams at 40 weeks, because the line for females is steeper.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-9-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-9-1.png "Figure 4: Birthweight model with an interaction between sex and gestational age")
 >
 > Figure 4: Birthweight model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between sex and gestational age
 
-Now we can see that the lines aren’t parallel.
+[Table 4](#tbl-bw-model-coefs-interact) shows the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The lines in [Figure 4](#fig-bw-interaction) aren’t parallel.
 
 ------------------------------------------------------------------------
 
@@ -761,79 +763,73 @@ To learn what this model is assuming, let’s plug in a few values.
 
 > **NOTE:**
 >
-> **Exercise 7** According to this model, what’s the mean birthweight for a female born at 36 weeks?
-
-| Parameter        | Coefficient |
-|:-----------------|:-----------:|
-| (Intercept)      |  -2141.67   |
-| sex (male)       |   872.99    |
-| age              |   130.40    |
-| sex (male) × age |   -18.42    |
+> **Exercise 7 (Mean birthweight of females in the interaction model)** [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean birthweight of females born at 36 weeks from the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 4](#tbl-bw-model-coefs-interact).
 
 ------------------------------------------------------------------------
 
 > **NOTE:**
 >
-> *Solution*.  
->
-> | Parameter        | Coefficient |
-> |:-----------------|:-----------:|
-> | (Intercept)      |  -2141.67   |
-> | sex (male)       |   872.99    |
-> | age              |   130.40    |
-> | sex (male) × age |   -18.42    |
+> *Solution* (Estimating the mean birthweight of females from the interaction model). [Table 4](#tbl-bw-model-coefs-interact) gives the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
 > Show R code
 >
 > ``` downlit
-> pred_female <- coef(bw_lm2)["(Intercept)"] + coef(bw_lm2)["age"] * 36
+> pred_female <- coef(bw_lm2)[["(Intercept)"]] + coef(bw_lm2)[["age"]] * 36
+> pred_female
+> #> [1] 2552.73
 > ```
 >
-> $${{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}} =
-> \beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot (0 * 36)
-> =  2552.733333
+> $$\begin{aligned}
+> {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+> &= \hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot \mathopen{}\left(36 \cdot 0\right)\mathclose{}
+> && \text{(female)}
+> \\
+> &= \hat{\beta}_0 + \hat{\beta}_A \cdot 36
+> && \text{(drop the zero terms)}
+> \\
+> &= 2552.733333
+> && \text{(estimates)}
+> \end{aligned}
 > \tag{21}$$
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean birthweight is 2553 grams.
 
 > **NOTE:**
 >
-> **Exercise 8** What’s the mean birthweight for a male born at 36 weeks?
->
-> | Parameter        | Coefficient |
-> |:-----------------|:-----------:|
-> | (Intercept)      |  -2141.67   |
-> | sex (male)       |   872.99    |
-> | age              |   130.40    |
-> | sex (male) × age |   -18.42    |
+> **Exercise 8 (Mean birthweight of males in the interaction model)** [Estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean birthweight of males born at 36 weeks from the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 4](#tbl-bw-model-coefs-interact).
 
 ------------------------------------------------------------------------
 
 > **NOTE:**
 >
-> *Solution*.  
->
-> | Parameter        | Coefficient |
-> |:-----------------|:-----------:|
-> | (Intercept)      |  -2141.67   |
-> | sex (male)       |   872.99    |
-> | age              |   130.40    |
-> | sex (male) × age |   -18.42    |
+> *Solution* (Estimating the mean birthweight of males from the interaction model). [Table 4](#tbl-bw-model-coefs-interact) gives the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
 > Show R code
 >
 > ``` downlit
 > pred_male <-
->   coef(bw_lm2)["(Intercept)"] +
->   coef(bw_lm2)["sexmale"] +
->   coef(bw_lm2)["age"] * 36 +
->   coef(bw_lm2)["sexmale:age"] * 36
+>   coef(bw_lm2)[["(Intercept)"]] +
+>   coef(bw_lm2)[["sexmale"]] +
+>   coef(bw_lm2)[["age"]] * 36 +
+>   coef(bw_lm2)[["sexmale:age"]] * 36
+> pred_male
+> #> [1] 2762.71
 > ```
 >
 > $$\begin{aligned}
-> {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}}
-> &= \beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36\\
+> {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}}
+> &= \hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot \mathopen{}\left(36 \cdot 1\right)\mathclose{}
+> && \text{(male)}
+> \\
+> &= \hat{\beta}_0 + \hat{\beta}_M + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot 36
+> && \text{(multiply by 1)}
+> \\
 > &= 2762.706897
+> && \text{(estimates)}
 > \end{aligned}
 > \tag{22}$$
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean birthweight is 2763 grams.
 
 > **NOTE:**
 >
@@ -843,12 +839,22 @@ To learn what this model is assuming, let’s plug in a few values.
 
 > **NOTE:**
 >
-> *Solution*. $$\begin{aligned}
-> & {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=36\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=36\right]\mathclose{}}}\\
-> &= (\beta_0 + \beta_M \cdot 1+ \beta_A \cdot 36 + \beta_{AM} \cdot 1 \cdot 36)\\
-> &\ \ \ \ \  -(\beta_0 + \beta_M \cdot 0+ \beta_A \cdot 36 + \beta_{AM} \cdot 0 \cdot 36) \\
-> &= \beta_M + \beta_{AM}\cdot 36\\
-> &=  209.973563
+> *Solution* (Comparing males and females at 36 weeks with the interaction model). Subtract the two [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+>
+> $$\begin{aligned}
+> & {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
+> \\
+> &= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
+> && \text{(substitute)}
+> \\
+> &= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36 + \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
+> && \text{(regroup)}
+> \\
+> &= \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
+> && \text{(cancel)}
+> \\
+> &= 209.973563
+> && \text{(estimates)}
 > \end{aligned}
 > \tag{23}$$
 
@@ -1125,21 +1131,20 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} =
 \beta_0 + \beta_A a + \beta_M m + \beta_{AM} (a \cdot m)
 \tag{39}$$
 
-In the stratified model, the intercept term $\beta_0$ has been relabeled as $\beta_F$.
-
-Show R code
-
-``` downlit
-bw_lm2 <- lm(weight ~ sex + age + sex:age, data = bw)
-bw_lm2 |>
-  parameters() |>
-  print_md(
-    include_reference = include_reference_lines,
-    select = "{estimate}"
-  )
-```
+In the stratified model, the intercept term $\beta_0$ has been relabeled as $\beta_F$. [Table 6](#tbl-bw-model-coefs-interact2) and [Table 7](#tbl-bw-model-coefs-strat) show the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the two models.
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> bw_lm2 |>
+>   parameters::parameters() |>
+>   parameters::print_md(
+>     include_reference = include_reference_lines,
+>     select = "{estimate}"
+>   )
+> ```
 >
 > | Parameter        | Coefficient |
 > |:-----------------|:-----------:|
@@ -1148,26 +1153,26 @@ bw_lm2 |>
 > | age              |   130.40    |
 > | sex (male) × age |   -18.42    |
 >
-> Table 6: Birthweight model with interaction term
-
-Show R code
-
-``` downlit
-bw_lm_strat <-
-  bw |>
-  lm(
-    formula = weight ~ sex + sex:age - 1,
-    data = _
-  )
-
-bw_lm_strat |>
-  parameters() |>
-  print_md(
-    select = "{estimate}"
-  )
-```
+> Table 6: [Coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between sex and gestational age, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> bw_lm_strat <-
+>   bw |>
+>   lm(
+>     formula = weight ~ sex + sex:age - 1,
+>     data = _
+>   )
+>
+> bw_lm_strat |>
+>   parameters::parameters() |>
+>   parameters::print_md(
+>     select = "{estimate}"
+>   )
+> ```
 >
 > | Parameter          | Coefficient |
 > |:-------------------|:-----------:|
@@ -1176,7 +1181,7 @@ bw_lm_strat |>
 > | sex (female) × age |   130.40    |
 > | sex (male) × age   |   111.98    |
 >
-> Table 7: Birthweight model - stratified betas
+> Table 7: [Coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the model with a separate [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for each sex, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
 ## 2.7 Curved-line regression
 
@@ -1198,7 +1203,7 @@ If we transform some of our covariates ($X$s) and plot the resulting model on th
 >   ylab("Birthweight (grams)")
 > ```
 >
-> [![Scatter plot of birthweight against gestational age with one fitted curve and its confidence band. The curve is almost straight. It rises from about 2550 grams at 35 weeks to about 3350 grams at 42 weeks.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-19-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 6: birthweight model with the log of age as the covariate, with its 95% confidence band")
+> [![Scatter plot of birthweight against gestational age with one fitted curve and its confidence band. The curve is almost straight. It rises from about 2550 grams at 35 weeks to about 3350 grams at 42 weeks.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 6: birthweight model with the log of age as the covariate, with its 95% confidence band")
 >
 > Figure 6: `birthweight` model with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of `age` as the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), with its 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
@@ -1231,7 +1236,7 @@ The figure shows two blood measurements from the start of the study: HDL cholest
 >   ylab("HDL cholesterol (mg/dL)")
 > ```
 >
-> [![Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-20-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 7: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides")
+> [![Scatterplot of HDL cholesterol against triglycerides with a falling, flattening curve. The curve drops from about 73 at the lowest triglycerides (about 30) to about 56 at 100, then slowly to about 34 at 475. The dots spread widely around the curve.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-13-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-13-1.png "Figure 7: HDL cholesterol against triglycerides in HERS, with the fitted model whose covariate is the natural logarithm of triglycerides")
 >
 > Figure 7: HDL cholesterol against triglycerides in HERS, with the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) whose [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of triglycerides
 
@@ -1575,7 +1580,7 @@ tibble::tibble(
 >   )
 > ```
 >
-> [![Two scatter plots of birthweight against gestational age, without and with centering age. Each has a fitted line for each sex, inside a narrow confidence band and a wide prediction band. The two panels look identical.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 8: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.")
+> [![Two scatter plots of birthweight against gestational age, without and with centering age. Each has a fitted line for each sex, inside a narrow confidence band and a wide prediction band. The two panels look identical.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-17-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-17-1.png "Figure 8: Two-panel comparison of the fitted birthweight model bw_lm2 with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.")
 >
 > Figure 8: Two-panel comparison of the fitted `birthweight` model `bw_lm2` with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.
 
@@ -1722,7 +1727,7 @@ Let’s see how that model looks:
 > print(hers_dm_plot1)
 > ```
 >
-> [![Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-31-1.png "Figure 9: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
+> [![Fasting glucose against the numeric code for diabetes treatment. The group means are about 139 for none (code 1), 167 for insulin (code 2) and 157 for pills (code 3). The straight line rises from about 146 to about 164, so it passes above the first and third means and below the second.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 9: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group means (red triangles), and the fitted straight line (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
 >
 > Figure 9: Fasting glucose by numeric coding of diabetes treatment: women (gray dots), group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) (red triangles), and the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line (black). The horizontal axis marks only 1, 2, and 3, because $X$ takes no other values.
 
@@ -1804,7 +1809,7 @@ In [Figure 10](#fig-hers-dm-no-intcpt), the red line connects the three [estima
 > print(hers_dm_plot2)
 > ```
 >
-> [![The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-34-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-34-1.png "Figure 10: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
+> [![The same glucose values and straight line, with a red line that joins the three estimated means of the categorical model. The red line rises from about 139 at none to about 167 at insulin, then falls to about 157 at pills.](Linear-models-overview_files/figure-revealjs/unnamed-chunk-27-1.png)](Linear-models-overview_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 10: Estimated mean fasting glucose from the model with treatment as a categorical variable (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because X takes no other values.")
 >
 > Figure 10: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean fasting glucose from the model with treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) (red) and from the numeric coding of diabetes treatment (black). The horizontal axis marks only 1, 2, and 3, because $X$ takes no other values.
 

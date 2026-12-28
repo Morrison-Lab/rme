@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -207,6 +207,8 @@ hodg2 |> print()
 
 ## 1.2 Proportional hazards model
 
+[Table 1](#tbl-summary-hodg_cox1) has the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), and [Table 2](#tbl-tests-hodg-cox1) [tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) all of the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) together.
+
 > **NOTE:**
 >
 > Show R code
@@ -216,36 +218,54 @@ hodg2 |> print()
 >   formula = surv ~ gtype * dtype + score + wtime,
 >   data = hodg2
 > )
->
-> summary(hodg_cox1)
-> #> Call:
-> #> coxph(formula = surv ~ gtype * dtype + score + wtime, data = hodg2)
-> #> 
-> #>   n= 43, number of events= 26 
-> #> 
-> #>                                  coef exp(coef) se(coef)     z Pr(>|z|)    
-> #> gtypeAutologous                0.6394    1.8953   0.5937  1.08   0.2815    
-> #> dtypeHodgkins                  2.7603   15.8050   0.9474  2.91   0.0036 ** 
-> #> score                         -0.0495    0.9517   0.0124 -3.98  6.8e-05 ***
-> #> wtime                         -0.0166    0.9836   0.0102 -1.62   0.1046    
-> #> gtypeAutologous:dtypeHodgkins -2.3709    0.0934   1.0355 -2.29   0.0220 *  
-> #> ---
-> #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-> #> 
-> #>                               exp(coef) exp(-coef) lower .95 upper .95
-> #> gtypeAutologous                  1.8953     0.5276    0.5920     6.068
-> #> dtypeHodgkins                   15.8050     0.0633    2.4682   101.207
-> #> score                            0.9517     1.0507    0.9288     0.975
-> #> wtime                            0.9836     1.0167    0.9641     1.003
-> #> gtypeAutologous:dtypeHodgkins    0.0934    10.7074    0.0123     0.711
-> #> 
-> #> Concordance= 0.776  (se = 0.059 )
-> #> Likelihood ratio test= 32.1  on 5 df,   p=6e-06
-> #> Wald test            = 27.2  on 5 df,   p=5e-05
-> #> Score (logrank) test = 37.7  on 5 df,   p=4e-07
+> hodg_cox1 |>
+>   broom::tidy(conf.int = TRUE) |>
+>   dplyr::transmute(
+>     Covariate = term,
+>     `Log hazard ratio` = estimate,
+>     `Hazard ratio` = exp(estimate),
+>     SE = std.error,
+>     `95% CI, lower` = conf.low,
+>     `95% CI, upper` = conf.high,
+>     `p-value` = scales::pvalue(p.value)
+>   ) |>
+>   knitr::kable(digits = 3)
 > ```
 >
-> Table 1: Summary of Proportional Hazards model for Hodgkins Lymphoma data
+> | Covariate | Log hazard ratio | Hazard ratio | SE | 95% CI, lower | 95% CI, upper | p-value |
+> |:---|---:|---:|---:|---:|---:|:---|
+> | gtypeAutologous | 0.639 | 1.895 | 0.594 | -0.524 | 1.803 | 0.282 |
+> | dtypeHodgkins | 2.760 | 15.805 | 0.947 | 0.903 | 4.617 | 0.004 |
+> | score | -0.049 | 0.952 | 0.012 | -0.074 | -0.025 | \<0.001 |
+> | wtime | -0.017 | 0.984 | 0.010 | -0.037 | 0.003 | 0.105 |
+> | gtypeAutologous:dtypeHodgkins | -2.371 | 0.093 | 1.035 | -4.400 | -0.341 | 0.022 |
+>
+> Table 1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log hazard ratios](../chapters/proportional-hazards-models.llms.md#def-loghaz) and [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) from a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients. The 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are for the log hazard ratios.
+
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> hodg_cox1_glance <- broom::glance(hodg_cox1)
+> tibble::tribble(
+>   ~Test, ~Statistic, ~p,
+>   "Likelihood ratio", hodg_cox1_glance$statistic.log, hodg_cox1_glance$p.value.log,
+>   "Wald", hodg_cox1_glance$statistic.wald, hodg_cox1_glance$p.value.wald,
+>   "Score (logrank)", hodg_cox1_glance$statistic.sc, hodg_cox1_glance$p.value.sc
+> ) |>
+>   dplyr::mutate(p = scales::pvalue(p)) |>
+>   dplyr::rename(`p-value` = p) |>
+>   knitr::kable(digits = 2)
+> ```
+>
+> | Test             | Statistic | p-value |
+> |:-----------------|----------:|:--------|
+> | Likelihood ratio |     32.15 | \<0.001 |
+> | Wald             |     27.19 | \<0.001 |
+> | Score (logrank)  |     37.70 | \<0.001 |
+>
+> Table 2: Three [tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that every [log hazard ratio](../chapters/proportional-hazards-models.llms.md#def-loghaz) in [Table 1](#tbl-summary-hodg_cox1) is zero.
 
 ## 1.3 Diagnostic graphs for proportional hazards assumption
 
@@ -1287,9 +1307,9 @@ In [Figure 14](#fig-cox-snell-cuhaz-hodg2), the line with [slope](https://morri
 > > | C       |      1 |      1.64 |      -0.64 |
 > > | D       |      0 |      0.64 |      -0.64 |
 > >
-> > Table 2: [Martingale residuals](#def-martingale-residual) of the four subjects in [Example 2](#exm-schoenfeld-four)
+> > Table 3: [Martingale residuals](#def-martingale-residual) of the four subjects in [Example 2](#exm-schoenfeld-four)
 >
-> In [Table 2](#tbl-martingale-four), A failed at year 2, when the model [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0.36 failures, so A has a positive [martingale residual](#def-martingale-residual). D was followed for 7 years without failing, so D has a negative one. C failed, but only after the model expected 1.64 failures, so C has a negative one too.
+> In [Table 3](#tbl-martingale-four), A failed at year 2, when the model [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0.36 failures, so A has a positive [martingale residual](#def-martingale-residual). D was followed for 7 years without failing, so D has a negative one. C failed, but only after the model expected 1.64 failures, so C has a negative one too.
 
 > **NOTE:**
 >
@@ -1357,7 +1377,7 @@ In [Figure 14](#fig-cox-snell-cuhaz-hodg2), the line with [slope](https://morri
 > stopifnot(all.equal(sum(hodg_expected), hodg_events))
 > ```
 >
-> In [Table 2](#tbl-martingale-four), the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [martingale residuals](#def-martingale-residual) is $2 \cdot 0.64 - 2 \cdot 0.64 = 0$. In the lymphoma [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 43 patients had 26 deaths or relapses, and the [Cox-Snell residuals](#def-CS-resid) of `hodg_cox1` also add up to 26. Two of the failures were on the same day, and [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) then uses Efron’s correction instead of the plain [Breslow estimator](../chapters/exam-formula-sheet.llms.md#def-breslow-baseline-cuhaz-est), but the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the same. So a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) always [expects](https://morrison-lab.github.io/pds/expectation.html#def-expectation) as many failures as we observed. We learn about its fit from which patients have positive [martingale residuals](#def-martingale-residual) and which have negative ones.
+> In [Table 3](#tbl-martingale-four), the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [martingale residuals](#def-martingale-residual) is $2 \cdot 0.64 - 2 \cdot 0.64 = 0$. In the lymphoma [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 43 patients had 26 deaths or relapses, and the [Cox-Snell residuals](#def-CS-resid) of `hodg_cox1` also add up to 26. Two of the failures were on the same day, and [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) then uses Efron’s correction instead of the plain [Breslow estimator](../chapters/exam-formula-sheet.llms.md#def-breslow-baseline-cuhaz-est), but the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the same. So a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) always [expects](https://morrison-lab.github.io/pds/expectation.html#def-expectation) as many failures as we observed. We learn about its fit from which patients have positive [martingale residuals](#def-martingale-residual) and which have negative ones.
 
 > **NOTE:**
 >
@@ -1459,21 +1479,61 @@ hodg_cox2 <-
   )
 ```
 
-Show R code
+[Table 4](#tbl-drop1-hodg-cox1) and [Table 5](#tbl-drop1-hodg-cox2) compare the two versions of the model.
 
-``` downlit
-hodg_cox1 |> drop1(test = "Chisq")
-```
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> hodg_cox1 |>
+>   drop1(test = "Chisq") |>
+>   tibble::rownames_to_column("Term left out") |>
+>   dplyr::transmute(
+>     `Term left out` = stringr::str_remove_all(`Term left out`, "[<>]"),
+>     AIC,
+>     Df,
+>     `Test statistic` = LRT,
+>     `p-value` = scales::pvalue(`Pr(>Chi)`)
+>   ) |>
+>   knitr::kable(digits = 2)
+> ```
+>
+> | Term left out |    AIC |  Df | Test statistic | p-value |
+> |:--------------|-------:|----:|---------------:|:--------|
+> | none          | 152.36 |  NA |             NA | NA      |
+> | score         | 167.60 |   1 |          17.24 | \<0.001 |
+> | wtime         | 153.64 |   1 |           3.28 | 0.070   |
+> | gtype:dtype   | 155.80 |   1 |           5.44 | 0.020   |
+>
+> Table 4: [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [likelihood ratio tests](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) for leaving each term out of the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with waiting time in months.
 
-Model summary table with waiting time on continuous scale
-
-Show R code
-
-``` downlit
-hodg_cox2 |> drop1(test = "Chisq")
-```
-
-Model summary table with dichotomized waiting time
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> hodg_cox2 |>
+>   drop1(test = "Chisq") |>
+>   tibble::rownames_to_column("Term left out") |>
+>   dplyr::transmute(
+>     `Term left out` = stringr::str_remove_all(`Term left out`, "[<>]"),
+>     AIC,
+>     Df,
+>     `Test statistic` = LRT,
+>     `p-value` = scales::pvalue(`Pr(>Chi)`)
+>   ) |>
+>   knitr::kable(digits = 2)
+> ```
+>
+> | Term left out |    AIC |  Df | Test statistic | p-value |
+> |:--------------|-------:|----:|---------------:|:--------|
+> | none          | 149.03 |  NA |             NA | NA      |
+> | score         | 168.64 |   1 |          21.60 | \<0.001 |
+> | wt2           | 153.64 |   1 |           6.61 | 0.010   |
+> | gtype:dtype   | 152.00 |   1 |           4.97 | 0.026   |
+>
+> Table 5: [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [likelihood ratio tests](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) for leaving each term out of the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with waiting time split at 80 months.
 
 The new model has better (lower) [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 
@@ -1598,7 +1658,7 @@ Deviance residuals are roughly centered on 0 with approximate [standard deviatio
 > }
 > ```
 >
-> Put the values in [Table 2](#tbl-martingale-four) into [Equation 31](#eq-deviance-residual-cox-snell). Subject A failed, with [martingale residual](#def-martingale-residual) 0.640 and [Cox-Snell residual](#def-CS-resid) 0.360:
+> Put the values in [Table 3](#tbl-martingale-four) into [Equation 31](#eq-deviance-residual-cox-snell). Subject A failed, with [martingale residual](#def-martingale-residual) 0.640 and [Cox-Snell residual](#def-CS-resid) 0.360:
 >
 > $$r^D_A
 > = +\sqrt{-2 \mathopen{}\left[0.640 + {\operatorname{log}\mathopen{}\left\{0.360\right\}\mathclose{}}\right]\mathclose{}}
@@ -1770,7 +1830,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > \end{aligned}
 > \tag{38}$$
 >
-> The [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score) without $j$ has no term for $j$’s own failure, and it uses the risk-set covariate means without $j$ in the other terms. If $j$ fails, let $t_{i(j)}$ be that failure time:
+> The [partial score](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score) without $j$ has no term for $j$’s own failure, and it uses the risk-set covariate means without $j$ in the other terms. If $j$ fails, let $t_{i(j)}$ be that failure time. Each [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) runs over the failure times $t_i$ that meet the condition under its sum sign:
 >
 > $$\begin{aligned}
 > \ell'^*_{(-j)}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})
@@ -2026,7 +2086,7 @@ The two largest values in [Figure 25](#fig-dfbeta-interaction) are [observation
 > | Waiting Time Influence     | 15, 16                  |
 > | Graft by Disease Influence | 1, 16, 35               |
 >
-> Table 3: Observations to Examine by Residuals and Influence
+> Table 6: Observations to Examine by Residuals and Influence
 
 The most important observations to examine seem to be 1, 15, 16, 18, and 29.
 
@@ -2099,32 +2159,40 @@ hodg2[c(1, 15, 16, 18, 29), ] |>
 - If hazards don’t look [proportional](../chapters/proportional-hazards-models.llms.md#def-pha), then we may need to use strata, between which the [base hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard) are permitted to be different. For this problem, the natural strata are the two diseases, because they could need to be managed differently anyway.
 - A main point that we want to be sure of is the relative risk difference by disease type and graft type.
 
-Show R code
+[Table 7](#tbl-hodg-cox2-lp) compares the four groups.
 
-``` downlit
-library(pander)
-hodg_cox2 |>
-  predict(
-    reference = "zero",
-    newdata = means |>
-      mutate(
-        wt2 = "short",
-        score = 0
-      ),
-    type = "lp"
-  ) |>
-  data.frame("linear predictor" = _) |>
-  pander()
-```
-
-|                         | linear.predictor |
-|:-----------------------:|:----------------:|
-| Non-Hodgkins,Allogenic  |        0         |
-| Non-Hodgkins,Autologous |      0.6651      |
-|   Hodgkins,Allogenic    |      2.327       |
-|   Hodgkins,Autologous   |      0.9256      |
-
-Linear Risk Predictors for Lymphoma {.caption-top .table .table-sm .table-striped .small}
+> **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> hodg_cox2_lp <- hodg_cox2 |>
+>   predict(
+>     reference = "zero",
+>     newdata = means |>
+>       mutate(
+>         wt2 = "short",
+>         score = 0
+>       ),
+>     type = "lp"
+>   )
+> means |>
+>   dplyr::transmute(
+>     Disease = dtype,
+>     Graft = gtype,
+>     `Linear predictor` = hodg_cox2_lp
+>   ) |>
+>   knitr::kable(digits = 3, row.names = FALSE)
+> ```
+>
+> | Disease      | Graft      | Linear predictor |
+> |:-------------|:-----------|-----------------:|
+> | Non-Hodgkins | Allogenic  |            0.000 |
+> | Non-Hodgkins | Autologous |            0.665 |
+> | Hodgkins     | Allogenic  |            2.327 |
+> | Hodgkins     | Autologous |            0.926 |
+>
+> Table 7: [Linear predictors](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with dichotomized waiting time for each disease and graft type, at a short waiting time and a Karnofsky score of 0.
 
 For non-Hodgkin’s, the allogenic graft has the smaller [estimated hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), but this result is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ($p =$ 0.26). For Hodgkin’s, the autologous graft has a much smaller estimated hazard.
 
@@ -2312,20 +2380,22 @@ print(hodg_cox4_zph)
 
 ### 1.8.6 Comparing models
 
-Show R code
-
-``` downlit
-list(
-  "hodg_cox2: gtype*dtype + score + wt2" = hodg_cox2_zph,
-  "hodg_cox3: gtype + score + wt2 + strata(dtype)" = hodg_cox3_zph,
-  "hodg_cox4: score + wt2 + strata(dtype, gtype)" = hodg_cox4_zph
-) |>
-  sapply(function(zph) zph$table["GLOBAL", "p"]) |>
-  tibble::enframe("Model", "Global test p-value") |>
-  knitr::kable(digits = 3)
-```
+[Table 8](#tbl-model-compare) compares the three models.
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> list(
+>   "hodg_cox2: gtype*dtype + score + wt2" = hodg_cox2_zph,
+>   "hodg_cox3: gtype + score + wt2 + strata(dtype)" = hodg_cox3_zph,
+>   "hodg_cox4: score + wt2 + strata(dtype, gtype)" = hodg_cox4_zph
+> ) |>
+>   purrr::map_dbl(\(zph) zph$table["GLOBAL", "p"]) |>
+>   tibble::enframe("Model", "Global test p-value") |>
+>   knitr::kable(digits = 3)
+> ```
 >
 > | Model                                          | Global test p-value |
 > |:-----------------------------------------------|--------------------:|
@@ -2333,11 +2403,11 @@ list(
 > | hodg_cox3: gtype + score + wt2 + strata(dtype) |               0.041 |
 > | hodg_cox4: score + wt2 + strata(dtype, gtype)  |               0.230 |
 >
-> Table 4: The global test rejects proportional hazards for every model except the one with four strata.
+> Table 8: [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from the global [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) in [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) for three [Cox models](../chapters/proportional-hazards-models.llms.md#def-ph-model) of 43 lymphoma patients.
 
 We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) from this comparison: the [partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) of a stratified model is computed within strata and excludes the between-stratum comparisons that `hodg_cox2`’s partial likelihood includes, so the AIC values of these models are not comparable.
 
-In [Table 4](#tbl-model-compare), [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) rejects [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) for every model except `hodg_cox4`. The trade-off is that `hodg_cox4` gives no [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for disease type or graft type, because their effects are absorbed into the four [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard). It also has only 26 deaths or relapses in four strata, so [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
+In [Table 8](#tbl-model-compare), [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) rejects [proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) for every model except `hodg_cox4`. The trade-off is that `hodg_cox4` gives no [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for disease type or graft type, because their effects are absorbed into the four [baseline hazards](../chapters/proportional-hazards-models.llms.md#def-base-hazard). It also has only 26 deaths or relapses in four strata, so [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
 
 ## 1.9 Stratified survival models
 
@@ -2863,7 +2933,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > >
 > > Figure 32: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for male versus female leukemia patients by week since remission. The band shows pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The model adjusts for treatment and for `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement.
 >
-> [Table 5](#tbl-anderson-zph) repeats the [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) check for both models. After the change, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for sex is 0.73. The new model also fits better: the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) for the added term is 6.3 ($p = 0.01$).
+> [Table 9](#tbl-anderson-zph) repeats the [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) check for both models. After the change, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for sex is 0.73. The new model also fits better: the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) for the added term is 6.3 ($p = 0.01$).
 >
 > > **NOTE:**
 > >
@@ -2887,7 +2957,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > > | Male x log(week) |     NA |  0.26 |
 > > | All terms        |   0.12 |  0.47 |
 > >
-> > Table 5: [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), before and after adding the [interaction](#def-ph-time-interaction) between sex and time. Small p-values suggest nonproportional [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard).
+> > Table 9: [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), before and after adding the [interaction](#def-ph-time-interaction) between sex and time. Small p-values suggest nonproportional [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard).
 
 > **NOTE:**
 >
@@ -3773,7 +3843,7 @@ The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fr
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher.](building-cox-models_files/figure-revealjs/unnamed-chunk-42-1.png)](building-cox-models_files/figure-revealjs/unnamed-chunk-42-1.png "Figure 34: Both cumulative incidences in the MrOS study rise steadily over six years. Bands show pointwise 95% confidence intervals.")
+> [![Two step curves that rise from zero over six years of follow-up, each with a shaded band. The curves for fracture and death without fracture cross near year 3. By year 6 the death curve is clearly higher.](building-cox-models_files/figure-revealjs/unnamed-chunk-39-1.png)](building-cox-models_files/figure-revealjs/unnamed-chunk-39-1.png "Figure 34: Both cumulative incidences in the MrOS study rise steadily over six years. Bands show pointwise 95% confidence intervals.")
 >
 > Figure 34: Both [cumulative incidences](#def-cumulative-incidence) in the MrOS study rise steadily over six years. Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
@@ -3823,7 +3893,7 @@ A naive approach treats competing events as censored and uses the standard Kapla
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Two step curves for fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6.](building-cox-models_files/figure-revealjs/unnamed-chunk-43-1.png)](building-cox-models_files/figure-revealjs/unnamed-chunk-43-1.png "Figure 35: The naive estimate of fracture risk in the MrOS study rises above the cumulative incidence. Bands show pointwise 95% confidence intervals.")
+> [![Two step curves for fracture that rise from zero over six years, each with a shaded band. The naive Kaplan-Meier curve separates slowly from the cumulative incidence curve and is above it by year 6.](building-cox-models_files/figure-revealjs/unnamed-chunk-40-1.png)](building-cox-models_files/figure-revealjs/unnamed-chunk-40-1.png "Figure 35: The naive estimate of fracture risk in the MrOS study rises above the cumulative incidence. Bands show pointwise 95% confidence intervals.")
 >
 > Figure 35: The naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of fracture [risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk) in the MrOS study rises above the [cumulative incidence](#def-cumulative-incidence). Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 

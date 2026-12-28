@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2370,29 +2370,45 @@ So $\lambda \approx q \cdot F$ for large $n$, and both statistics have the same 
 
 #### In R
 
-In R, the [partial F-test](#sec-partial-F-test) for two nested `lm` models is performed with [`anova()`](https://rdrr.io/r/stats/anova.html):
-
-``` downlit
-anova(bw_lm1, bw_lm2)
-```
+In R, the [partial F-test](#sec-partial-F-test) for two nested `lm` models is performed with [`anova()`](https://rdrr.io/r/stats/anova.html), as in [Table 4](#tbl-partial-F-bw).
 
 > **NOTE:**
 >
-> Table 4
+> Show R code
+>
+> ``` downlit
+> anova(bw_lm1, bw_lm2) |>
+>   knitr::kable(digits = 3)
+> ```
+>
+> | Res.Df |    RSS |  Df | Sum of Sq |     F | Pr(\>F) |
+> |-------:|-------:|----:|----------:|------:|--------:|
+> |     21 | 658771 |  NA |        NA |    NA |      NA |
+> |     20 | 652425 |   1 |   6346.23 | 0.195 |   0.664 |
+>
+> Table 4: [Partial F-test](#sec-partial-F-test) of the parallel-slopes model (row 1) against the model with a sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), for the birth weights of 24 babies. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last four cells are `NA`.
 
 `anova(bw_lm1, bw_lm2)` performs the partial F-test comparing the reduced model `bw_lm1` (parallel slopes, no interaction) against the full model `bw_lm2` (with sex-age interaction). The output shows the RSS for each model, the difference, the F-statistic, and the p-value.
 
 ------------------------------------------------------------------------
 
-For comparison, the approximate likelihood ratio test using the `lmtest` package:
-
-``` downlit
-lmtest::lrtest(bw_lm1, bw_lm2)
-```
+For comparison, [Table 5](#tbl-LRT-bw-compare) shows the approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) from the `lmtest` package.
 
 > **NOTE:**
 >
-> Table 5
+> Show R code
+>
+> ``` downlit
+> lmtest::lrtest(bw_lm1, bw_lm2) |>
+>   knitr::kable(digits = 3)
+> ```
+>
+> | \#Df |   LogLik |  Df | Chisq | Pr(\>Chisq) |
+> |-----:|---------:|----:|------:|------------:|
+> |    4 | -156.695 |  NA |    NA |          NA |
+> |    5 | -156.579 |   1 | 0.232 |        0.63 |
+>
+> Table 5: Approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) of the parallel-slopes model (row 1) against the model with a sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), for the birth weights of 24 babies. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last three cells are `NA`.
 
 Compare the p-values from [`anova()`](https://rdrr.io/r/stats/anova.html) (exact F-test) and [`lmtest::lrtest()`](https://rdrr.io/pkg/lmtest/man/lrtest.html) (approximate LRT). They are similar but not identical: the F-test uses the $F_{1, n-4}$ distribution, while the LRT uses the asymptotic $\chi^2_1$ distribution. For large $n$, these p-values converge.
 
@@ -2400,52 +2416,75 @@ Compare the p-values from [`anova()`](https://rdrr.io/r/stats/anova.html) (exact
 
 ##### Extracting F-test components by hand
 
-To understand the computation, we can replicate the F-statistic manually:
+To understand the computation, we can compute the [F-statistic](#def-partial-F-statistic) by hand, as in [Table 6](#tbl-F-manual).
 
 > **NOTE:**
+>
+> Show R code
 >
 > ``` downlit
 > rss0 <- deviance(bw_lm1)   # RSS of reduced model
 > rss1 <- deviance(bw_lm2)   # RSS of full model
 > n    <- nobs(bw_lm2)
-> p2   <- length(coef(bw_lm2))
-> q    <- length(coef(bw_lm2)) - length(coef(bw_lm1))
+> p1   <- bw_lm1 |> coef() |> length()
+> p2   <- bw_lm2 |> coef() |> length()
+> q    <- p2 - p1
 > s2   <- rss1 / (n - p2)    # residual variance estimate from full model
 >
 > F_stat <- ((rss0 - rss1) / q) / s2
 > p_val  <- pf(F_stat, df1 = q, df2 = n - p2, lower.tail = FALSE)
 >
-> cat("RSS_0 =", rss0, "\n")
-> #> RSS_0 = 658771
-> cat("RSS_1 =", rss1, "\n")
-> #> RSS_1 = 652425
-> cat("q     =", q,    "\n")
-> #> q     = 1
-> cat("s^2   =", s2,   "\n")
-> #> s^2   = 32621.2
-> cat("F     =", F_stat, "\n")
-> #> F     = 0.194543
-> cat("p-val =", p_val,  "\n")
-> #> p-val = 0.663893
+> tibble::tribble(
+>   ~Quantity, ~Value,
+>   "$\\text{RSS}_0$", rss0,
+>   "$\\text{RSS}_1$", rss1,
+>   "$q$", q,
+>   "$s^2$", s2,
+>   "$F$", F_stat,
+>   "p-value", p_val
+> ) |>
+>   knitr::kable(digits = 3)
 > ```
 >
-> Table 6
+> | Quantity       |      Value |
+> |:---------------|-----------:|
+> | $\text{RSS}_0$ | 658770.747 |
+> | $\text{RSS}_1$ | 652424.522 |
+> | $q$            |      1.000 |
+> | $s^2$          |  32621.226 |
+> | $F$            |      0.195 |
+> | p-value        |      0.664 |
+>
+> Table 6: Parts of the [partial F-statistic](#def-partial-F-statistic), computed by hand, for the sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) in the birth weights of 24 babies.
 
 The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot F$ for large $n$.
 
+[Table 7](#tbl-LRT-manual) does the same for the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
+
 > **NOTE:**
+>
+> Show R code
 >
 > ``` downlit
 > lambda <- n * log(rss0 / rss1)
-> cat("LRT statistic lambda =", lambda, "\n")
-> #> LRT statistic lambda = 0.232323
-> cat("q * F               =", q * F_stat, "\n")
-> #> q * F               = 0.194543
-> cat("LRT p-val (chi^2)   =", pchisq(lambda, df = q, lower.tail = FALSE), "\n")
-> #> LRT p-val (chi^2)   = 0.629806
+> lrt_p_val <- pchisq(lambda, df = q, lower.tail = FALSE)
+>
+> tibble::tribble(
+>   ~Quantity, ~Value,
+>   "$\\lambda$", lambda,
+>   "$q \\cdot F$", q * F_stat,
+>   "p-value of $\\lambda$ from $\\chi^2_q$", lrt_p_val
+> ) |>
+>   knitr::kable(digits = 3)
 > ```
 >
-> Table 7
+> | Quantity                             | Value |
+> |:-------------------------------------|------:|
+> | $\lambda$                            | 0.232 |
+> | $q \cdot F$                          | 0.195 |
+> | p-value of $\lambda$ from $\chi^2_q$ | 0.630 |
+>
+> Table 7: [Likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat), computed by hand, beside $q \cdot F$, for the sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) in the birth weights of 24 babies.
 
 The LRT statistic $\lambda$ and $q \cdot F$ are close in value, illustrating the asymptotic equivalence [Equation 44](#eq-F-LRT-approx).
 

@@ -6253,7 +6253,17 @@
    "kind": "cor",
    "title": "The hazard ratio does not depend on the unit of time",
    "external": false,
-   "position": 19
+   "position": 21
+  },
+  {
+   "id": "rme/parametric-survival-models#cor-weibull-accel-factor",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "cor-weibull-accel-factor",
+   "kind": "cor",
+   "title": "A Weibull proportional hazards model is an AFT model",
+   "external": false,
+   "position": 17
   },
   {
    "id": "rme/parametric-survival-models#def-acceleration-factor",
@@ -6293,7 +6303,17 @@
    "kind": "def",
    "title": "Gamma regression model",
    "external": false,
-   "position": 20
+   "position": 22
+  },
+  {
+   "id": "rme/parametric-survival-models#def-std-extreme-value",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "def-std-extreme-value",
+   "kind": "def",
+   "title": "Standard extreme value distribution",
+   "external": false,
+   "position": 18
   },
   {
    "id": "rme/parametric-survival-models#thm-aft-cuhaz",
@@ -6403,7 +6423,7 @@
    "kind": "thm",
    "title": "The standard deviation is proportional to the mean in gamma regression",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "rme/parametric-survival-models#thm-se-mle-exp",
@@ -6423,7 +6443,7 @@
    "kind": "thm",
    "title": "Changing the unit of time multiplies the hazard by the size of the new unit",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-log-linear",
@@ -6431,9 +6451,9 @@
    "page": "parametric-survival-models",
    "div": "thm-weibull-log-linear",
    "kind": "thm",
-   "title": "The Weibull model is a log-linear model for event times",
+   "title": "The log of a Weibull event time is a linear predictor plus a scaled extreme value variable",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-ph-aft",
@@ -6441,7 +6461,7 @@
    "page": "parametric-survival-models",
    "div": "thm-weibull-ph-aft",
    "kind": "thm",
-   "title": "A Weibull proportional hazards model is an AFT model",
+   "title": "A Weibull proportional hazards model rescales the time in the baseline survival function",
    "external": false,
    "position": 16
   },
@@ -12458,6 +12478,22 @@
    "rme/parametric-survival-models#thm-time-unit-hazard"
   ],
   [
+   "rme/parametric-survival-models#cor-weibull-accel-factor",
+   "rme/parametric-survival-models#def-acceleration-factor"
+  ],
+  [
+   "rme/parametric-survival-models#cor-weibull-accel-factor",
+   "rme/parametric-survival-models#def-aft"
+  ],
+  [
+   "rme/parametric-survival-models#cor-weibull-accel-factor",
+   "rme/parametric-survival-models#thm-weibull-ph-aft"
+  ],
+  [
+   "rme/parametric-survival-models#cor-weibull-accel-factor",
+   "rme/proportional-hazards-models#def-risk-score"
+  ],
+  [
    "rme/parametric-survival-models#def-acceleration-factor",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -12695,7 +12731,39 @@
   ],
   [
    "rme/parametric-survival-models#thm-weibull-log-linear",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-log-linear",
+   "rme/parametric-survival-models#def-std-extreme-value"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-log-linear",
    "rme/parametric-survival-models#thm-weibull-ph-aft"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-log-linear",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-log-linear",
+   "rme/proportional-hazards-models#def-risk-score"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-ph-aft",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-ph-aft",
+   "rme/proportional-hazards-models#def-baseline-surv"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-ph-aft",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/parametric-survival-models#thm-weibull-ph-aft",
+   "rme/proportional-hazards-models#def-risk-score"
   ],
   [
    "rme/parametric-survival-models#thm-weibull-props",

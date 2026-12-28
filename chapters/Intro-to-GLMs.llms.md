@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 # 1 Introduction
 
@@ -765,7 +765,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > - [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
 > - [Exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
 > - [Gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma)
-> - [Negative binomial](https://morrison-lab.github.io/pds/#def-neg-binomial)
+> - [Negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb)
 >
 > 2.  The **linear component** (a.k.a. the *[linear predictor](#def-linear-predictor)* or *linear functional form*) describing how the [covariates](#def-predictors) combine to define [subpopulations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
 >
@@ -787,7 +787,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > - inverse: ${\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{-1} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 > - clog-log: ${\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 >
-> Later in this chapter, [Figure 21](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
+> Later in this chapter, [Figure 22](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
 >
 > Components 2 and 3 together are sometimes called the **systematic component** of the model (for example, in Dunn and Smyth [\[17\]](#ref-dunn2018generalized)).
 
@@ -1495,7 +1495,7 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 
 > **NOTE:**
 >
-> **Example 22 (Exploring the chronic medical conditions data)** Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1 reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
+> **Example 22 (Exploring the chronic medical conditions data)** Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e) reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
 >
 > | Symbol | Meaning | Column in [`dobson::chronic`](https://rdrr.io/pkg/dobson/man/chronic.html) |
 > |----|----|----|
@@ -1515,7 +1515,7 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 >
 > 1.  The outcome $Y$ is a count, so its scale of measurement is discrete and non-negative; the predictor $x$ is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([nominal](https://morrison-lab.github.io/sds/data.html#def-nominal-var)) [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable).
 >
-> 2.  [Table 5](#tbl-chronic-counts) shows the frequency distribution of $Y$ within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.
+> 2.  [Table 5](#tbl-chronic-counts) and [Figure 19](#fig-chronic-counts) show the frequency [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.
 >
 > 3.  The mean number of conditions among all women might differ between town and country. In these data, the town women report more conditions on average ([sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 1.423) than the country women (sample mean 0.913), so residence might be associated with the outcome.
 >
@@ -1524,17 +1524,44 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 > > Show R code
 > >
 > > ``` downlit
-> > table(
-> >   residence = chronic$residence,
-> >   conditions = chronic$conditions
-> > )
-> > #>          conditions
-> > #> residence  0  1  2  3  4
-> > #>   town     6 10  4  5  1
-> > #>   country  9  8  5  1  0
+> > chronic |>
+> >   dplyr::count(residence, conditions) |>
+> >   tidyr::pivot_wider(
+> >     names_from = conditions,
+> >     values_from = n,
+> >     values_fill = 0,
+> >     names_sort = TRUE
+> >   ) |>
+> >   knitr::kable()
 > > ```
 > >
-> > Table 5: Frequency distribution of the number of chronic medical conditions, by residence [\[19, Sec. 2.2.1\]](#ref-dobson4e), Table 2.1
+> > | residence |   0 |   1 |   2 |   3 |   4 |
+> > |:----------|----:|----:|----:|----:|----:|
+> > | town      |   6 |  10 |   4 |   5 |   1 |
+> > | country   |   9 |   8 |   5 |   1 |   0 |
+> >
+> > Table 5: Frequency distribution of the number of chronic medical conditions, by residence. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > chronic |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = conditions) +
+> >   ggplot2::geom_bar() +
+> >   ggplot2::scale_y_continuous(breaks = 2 * 0:5) +
+> >   ggplot2::facet_wrap(ggplot2::vars(residence)) +
+> >   ggplot2::labs(
+> >     x = "Number of chronic medical conditions",
+> >     y = "Number of women"
+> >   )
+> > ```
+> >
+> > [![Two bar charts of the number of chronic conditions. Among town women, one condition is the most common count. Among country women, zero conditions is the most common count. Both distributions are right-skewed.](Intro-to-GLMs_files/figure-revealjs/plot-chronic-counts-1.png)](Intro-to-GLMs_files/figure-revealjs/plot-chronic-counts-1.png "Figure 19: Numbers of women who reported each number of chronic medical conditions, by residence. The data are Table 2.1 of @dobson4e [Section 2.2.1].")
+> >
+> > Figure 19: Numbers of women who reported each number of chronic medical conditions, by residence. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e).
 
 ## 9.2 Step 1: Model specification
 
@@ -1704,7 +1731,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 >
 > With ${\bar{y}}_{\text{town}} = 37/26 \approx$ 1.4231 and ${\bar{y}}_{\text{country}} = 21/23 \approx$ 0.9130, the closed-form estimates are $\hat{\beta}_0 \approx$ 0.3528 and $\hat{\beta}_1 \approx$ -0.4438, matching the coefficients that [`glm()`](https://rdrr.io/r/stats/glm.html) finds numerically. The [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) are the group sample means: $\hat{\mu}_i = {\bar{y}}_{\text{town}}$ for town women and $\hat{\mu}_i = {\bar{y}}_{\text{country}}$ for country women.
 >
-> [Figure 19](#fig-chronic-loglik) marks the two estimates on the log-likelihood surface. Its curves join the coefficient values whose log-likelihood is 1, 2, 4, or 8 below the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum). Each drop is twice the one before. A slice of the surface through its peak is close to a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola), so the width of a curve grows with the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its drop. Equal steps would therefore crowd the outer curves together.
+> [Figure 20](#fig-chronic-loglik) marks the two estimates on the log-likelihood surface. Its curves join the coefficient values whose log-likelihood is 1, 2, 4, or 8 below the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum). Each drop is twice the one before. A slice of the surface through its peak is close to a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola), so the width of a curve grows with the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its drop. Equal steps would therefore crowd the outer curves together.
 >
 > > **NOTE:**
 > >
@@ -1747,9 +1774,9 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > >   )
 > > ```
 > >
-> > [![Closed curves around one marked point, with the intercept term on the horizontal axis and the coefficient of country on the vertical axis.](Intro-to-GLMs_files/figure-revealjs/chronic-loglik-contours-1.png)](Intro-to-GLMs_files/figure-revealjs/chronic-loglik-contours-1.png "Figure 19: Contours of the log-likelihood of the chronic medical conditions model. The black dot marks the maximum likelihood estimates.")
+> > [![Closed curves around one marked point, with the intercept term on the horizontal axis and the coefficient of country on the vertical axis.](Intro-to-GLMs_files/figure-revealjs/chronic-loglik-contours-1.png)](Intro-to-GLMs_files/figure-revealjs/chronic-loglik-contours-1.png "Figure 20: Contours of the log-likelihood of the chronic medical conditions model. The black dot marks the maximum likelihood estimates.")
 > >
-> > Figure 19: Contours of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the chronic medical conditions model. The black dot marks the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+> > Figure 20: Contours of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the chronic medical conditions model. The black dot marks the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
 > **NOTE:**
 >
@@ -1855,7 +1882,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > df_resid <- df.residual(chronic_glm)
 > ```
 >
-> [Figure 20](#fig-chronic-pearson) plots all 49 Pearson residuals. The largest residual in absolute value is 2.184, and the Pearson chi-squared statistic is $X^2 \approx$ 43.66 on $49 - 2 =$ 47 residual degrees of freedom, so $X^2 / 47 \approx$ 0.929. No residual is extreme, and the ratio is below 1, so the data show no sign of more variability than the Poisson model allows.
+> [Figure 21](#fig-chronic-pearson) plots all 49 Pearson residuals. The largest residual in absolute value is 2.184, and the Pearson chi-squared statistic is $X^2 \approx$ 43.66 on $49 - 2 =$ 47 residual degrees of freedom, so $X^2 / 47 \approx$ 0.929. No residual is extreme, and the ratio is below 1, so the data show no sign of more variability than the Poisson model allows.
 >
 > > **NOTE:**
 > >
@@ -1871,9 +1898,9 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > >   theme_bw()
 > > ```
 > >
-> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 20: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
+> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 21: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
 > >
-> > Figure 20: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
+> > Figure 21: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
 
 ## 9.5 Step 4: Inference
 
@@ -2179,7 +2206,7 @@ stopifnot(
 )
 ```
 
-[Figure 21](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 9](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+[Figure 22](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 9](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 
 - *Any mean.* The `identity` link leaves the linear predictor unchanged, so the mean can be negative.
 - *A mean between 0 and 1.* All three curves stay between 0 and 1. The `logit` and `probit` curves have the same shape on both sides of their middle, where the linear predictor is 0 and the mean is 0.5. The `cloglog` curve does not: its mean at $\eta = 0$ is 0.63, and it approaches 1 faster than it approaches 0.
@@ -2205,9 +2232,9 @@ stopifnot(
 >   theme(legend.position = "none")
 > ```
 >
-> [![Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0.](Intro-to-GLMs_files/figure-revealjs/glm-links-1.png)](Intro-to-GLMs_files/figure-revealjs/glm-links-1.png "Figure 21: The inverse links available in R’s glm(), grouped by the means that they allow.")
+> [![Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0.](Intro-to-GLMs_files/figure-revealjs/glm-links-1.png)](Intro-to-GLMs_files/figure-revealjs/glm-links-1.png "Figure 22: The inverse links available in R’s glm(), grouped by the means that they allow.")
 >
-> Figure 21: The [inverse links](#def-inverse-link) available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
+> Figure 22: The [inverse links](#def-inverse-link) available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
 
 ------------------------------------------------------------------------
 

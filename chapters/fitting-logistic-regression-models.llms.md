@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1518,137 +1518,137 @@ For covariate coefficients ($k \neq 0$), $e^{\beta_k}$ is an [odds ratio](../cha
 
 ### 2.1.2 Wald tests and confidence intervals in R
 
-In R, [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html) from the `parameters` package automatically computes [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) coefficients:
-
-Show R code
-
-``` downlit
-beetles_glm_ungrouped |>
-  parameters() |>
-  print_md()
-#> Deviance = 372.714 Iterations - 1
-#> Deviance = 372.714 Iterations - 2
-#> Deviance = 373.417 Iterations - 1
-#> Deviance = 373.417 Iterations - 2
-#> Deviance = 374.544 Iterations - 1
-#> Deviance = 374.544 Iterations - 2
-#> Deviance = 376.063 Iterations - 1
-#> Deviance = 376.063 Iterations - 2
-#> Deviance = 377.943 Iterations - 1
-#> Deviance = 377.943 Iterations - 2
-#> Deviance = 380.156 Iterations - 1
-#> Deviance = 380.156 Iterations - 2
-#> Deviance = 372.727 Iterations - 1
-#> Deviance = 372.727 Iterations - 2
-#> Deviance = 373.526 Iterations - 1
-#> Deviance = 373.526 Iterations - 2
-#> Deviance = 374.912 Iterations - 1
-#> Deviance = 374.912 Iterations - 2
-#> Deviance = 376.937 Iterations - 1
-#> Deviance = 376.937 Iterations - 2
-#> Deviance = 376.937 Iterations - 3
-#> Deviance = 379.654 Iterations - 1
-#> Deviance = 379.654 Iterations - 2
-#> Deviance = 379.654 Iterations - 3
-#> Deviance = 372.727 Iterations - 1
-#> Deviance = 372.727 Iterations - 2
-#> Deviance = 373.526 Iterations - 1
-#> Deviance = 373.526 Iterations - 2
-#> Deviance = 374.913 Iterations - 1
-#> Deviance = 374.913 Iterations - 2
-#> Deviance = 376.94 Iterations - 1
-#> Deviance = 376.94 Iterations - 2
-#> Deviance = 379.66 Iterations - 1
-#> Deviance = 379.66 Iterations - 2
-#> Deviance = 379.66 Iterations - 3
-#> Deviance = 372.714 Iterations - 1
-#> Deviance = 372.714 Iterations - 2
-#> Deviance = 373.417 Iterations - 1
-#> Deviance = 373.417 Iterations - 2
-#> Deviance = 374.543 Iterations - 1
-#> Deviance = 374.543 Iterations - 2
-#> Deviance = 376.061 Iterations - 1
-#> Deviance = 376.061 Iterations - 2
-#> Deviance = 377.939 Iterations - 1
-#> Deviance = 377.939 Iterations - 2
-#> Deviance = 380.151 Iterations - 1
-#> Deviance = 380.151 Iterations - 2
-```
+In R, [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html) from the `parameters` package automatically computes [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), as in [Table 6](#tbl-beetles-wald-tests).
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> beetles_glm_ungrouped |>
+>   parameters() |>
+>   print_md()
+> #> Deviance = 372.714 Iterations - 1
+> #> Deviance = 372.714 Iterations - 2
+> #> Deviance = 373.417 Iterations - 1
+> #> Deviance = 373.417 Iterations - 2
+> #> Deviance = 374.544 Iterations - 1
+> #> Deviance = 374.544 Iterations - 2
+> #> Deviance = 376.063 Iterations - 1
+> #> Deviance = 376.063 Iterations - 2
+> #> Deviance = 377.943 Iterations - 1
+> #> Deviance = 377.943 Iterations - 2
+> #> Deviance = 380.156 Iterations - 1
+> #> Deviance = 380.156 Iterations - 2
+> #> Deviance = 372.727 Iterations - 1
+> #> Deviance = 372.727 Iterations - 2
+> #> Deviance = 373.526 Iterations - 1
+> #> Deviance = 373.526 Iterations - 2
+> #> Deviance = 374.912 Iterations - 1
+> #> Deviance = 374.912 Iterations - 2
+> #> Deviance = 376.937 Iterations - 1
+> #> Deviance = 376.937 Iterations - 2
+> #> Deviance = 376.937 Iterations - 3
+> #> Deviance = 379.654 Iterations - 1
+> #> Deviance = 379.654 Iterations - 2
+> #> Deviance = 379.654 Iterations - 3
+> #> Deviance = 372.727 Iterations - 1
+> #> Deviance = 372.727 Iterations - 2
+> #> Deviance = 373.526 Iterations - 1
+> #> Deviance = 373.526 Iterations - 2
+> #> Deviance = 374.913 Iterations - 1
+> #> Deviance = 374.913 Iterations - 2
+> #> Deviance = 376.94 Iterations - 1
+> #> Deviance = 376.94 Iterations - 2
+> #> Deviance = 379.66 Iterations - 1
+> #> Deviance = 379.66 Iterations - 2
+> #> Deviance = 379.66 Iterations - 3
+> #> Deviance = 372.714 Iterations - 1
+> #> Deviance = 372.714 Iterations - 2
+> #> Deviance = 373.417 Iterations - 1
+> #> Deviance = 373.417 Iterations - 2
+> #> Deviance = 374.543 Iterations - 1
+> #> Deviance = 374.543 Iterations - 2
+> #> Deviance = 376.061 Iterations - 1
+> #> Deviance = 376.061 Iterations - 2
+> #> Deviance = 377.939 Iterations - 1
+> #> Deviance = 377.939 Iterations - 2
+> #> Deviance = 380.151 Iterations - 1
+> #> Deviance = 380.151 Iterations - 2
+> ```
 >
 > | Parameter   | Log-Odds |  SE  |      95% CI      |   z    |    p    |
 > |:------------|:--------:|:----:|:----------------:|:------:|:-------:|
 > | (Intercept) |  -60.72  | 5.18 | (-71.44, -51.08) | -11.72 | \< .001 |
 > | dose        |  34.27   | 2.91 |  (28.85, 40.30)  | 11.77  | \< .001 |
 >
-> Table 6: Wald tests and 95% CIs for `beetles` logistic regression
+> Table 6: [Wald tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for beetle deaths by dose.
 
-Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html) to report exponentiated coefficients. The intercept is then interpreted as baseline [odds](../chapters/binary-outcome-associations.llms.md#def-odds), while the non-intercept coefficients are [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR):
-
-Show R code
-
-``` downlit
-beetles_glm_ungrouped |>
-  parameters(exponentiate = TRUE) |>
-  print_md()
-#> Deviance = 372.714 Iterations - 1
-#> Deviance = 372.714 Iterations - 2
-#> Deviance = 373.417 Iterations - 1
-#> Deviance = 373.417 Iterations - 2
-#> Deviance = 374.544 Iterations - 1
-#> Deviance = 374.544 Iterations - 2
-#> Deviance = 376.063 Iterations - 1
-#> Deviance = 376.063 Iterations - 2
-#> Deviance = 377.943 Iterations - 1
-#> Deviance = 377.943 Iterations - 2
-#> Deviance = 380.156 Iterations - 1
-#> Deviance = 380.156 Iterations - 2
-#> Deviance = 372.727 Iterations - 1
-#> Deviance = 372.727 Iterations - 2
-#> Deviance = 373.526 Iterations - 1
-#> Deviance = 373.526 Iterations - 2
-#> Deviance = 374.912 Iterations - 1
-#> Deviance = 374.912 Iterations - 2
-#> Deviance = 376.937 Iterations - 1
-#> Deviance = 376.937 Iterations - 2
-#> Deviance = 376.937 Iterations - 3
-#> Deviance = 379.654 Iterations - 1
-#> Deviance = 379.654 Iterations - 2
-#> Deviance = 379.654 Iterations - 3
-#> Deviance = 372.727 Iterations - 1
-#> Deviance = 372.727 Iterations - 2
-#> Deviance = 373.526 Iterations - 1
-#> Deviance = 373.526 Iterations - 2
-#> Deviance = 374.913 Iterations - 1
-#> Deviance = 374.913 Iterations - 2
-#> Deviance = 376.94 Iterations - 1
-#> Deviance = 376.94 Iterations - 2
-#> Deviance = 379.66 Iterations - 1
-#> Deviance = 379.66 Iterations - 2
-#> Deviance = 379.66 Iterations - 3
-#> Deviance = 372.714 Iterations - 1
-#> Deviance = 372.714 Iterations - 2
-#> Deviance = 373.417 Iterations - 1
-#> Deviance = 373.417 Iterations - 2
-#> Deviance = 374.543 Iterations - 1
-#> Deviance = 374.543 Iterations - 2
-#> Deviance = 376.061 Iterations - 1
-#> Deviance = 376.061 Iterations - 2
-#> Deviance = 377.939 Iterations - 1
-#> Deviance = 377.939 Iterations - 2
-#> Deviance = 380.151 Iterations - 1
-#> Deviance = 380.151 Iterations - 2
-```
+Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html) to report exponentiated coefficients. The intercept is then interpreted as baseline [odds](../chapters/binary-outcome-associations.llms.md#def-odds), while the non-intercept coefficients are [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) ([Table 7](#tbl-beetles-wald-tests-OR)).
 
 > **NOTE:**
+>
+> Show R code
+>
+> ``` downlit
+> beetles_glm_ungrouped |>
+>   parameters(exponentiate = TRUE) |>
+>   print_md()
+> #> Deviance = 372.714 Iterations - 1
+> #> Deviance = 372.714 Iterations - 2
+> #> Deviance = 373.417 Iterations - 1
+> #> Deviance = 373.417 Iterations - 2
+> #> Deviance = 374.544 Iterations - 1
+> #> Deviance = 374.544 Iterations - 2
+> #> Deviance = 376.063 Iterations - 1
+> #> Deviance = 376.063 Iterations - 2
+> #> Deviance = 377.943 Iterations - 1
+> #> Deviance = 377.943 Iterations - 2
+> #> Deviance = 380.156 Iterations - 1
+> #> Deviance = 380.156 Iterations - 2
+> #> Deviance = 372.727 Iterations - 1
+> #> Deviance = 372.727 Iterations - 2
+> #> Deviance = 373.526 Iterations - 1
+> #> Deviance = 373.526 Iterations - 2
+> #> Deviance = 374.912 Iterations - 1
+> #> Deviance = 374.912 Iterations - 2
+> #> Deviance = 376.937 Iterations - 1
+> #> Deviance = 376.937 Iterations - 2
+> #> Deviance = 376.937 Iterations - 3
+> #> Deviance = 379.654 Iterations - 1
+> #> Deviance = 379.654 Iterations - 2
+> #> Deviance = 379.654 Iterations - 3
+> #> Deviance = 372.727 Iterations - 1
+> #> Deviance = 372.727 Iterations - 2
+> #> Deviance = 373.526 Iterations - 1
+> #> Deviance = 373.526 Iterations - 2
+> #> Deviance = 374.913 Iterations - 1
+> #> Deviance = 374.913 Iterations - 2
+> #> Deviance = 376.94 Iterations - 1
+> #> Deviance = 376.94 Iterations - 2
+> #> Deviance = 379.66 Iterations - 1
+> #> Deviance = 379.66 Iterations - 2
+> #> Deviance = 379.66 Iterations - 3
+> #> Deviance = 372.714 Iterations - 1
+> #> Deviance = 372.714 Iterations - 2
+> #> Deviance = 373.417 Iterations - 1
+> #> Deviance = 373.417 Iterations - 2
+> #> Deviance = 374.543 Iterations - 1
+> #> Deviance = 374.543 Iterations - 2
+> #> Deviance = 376.061 Iterations - 1
+> #> Deviance = 376.061 Iterations - 2
+> #> Deviance = 377.939 Iterations - 1
+> #> Deviance = 377.939 Iterations - 2
+> #> Deviance = 380.151 Iterations - 1
+> #> Deviance = 380.151 Iterations - 2
+> ```
 >
 > | Parameter   | Odds Ratio |    SE    |        95% CI        |   z    |    p    |
 > |:------------|:----------:|:--------:|:--------------------:|:------:|:-------:|
 > | (Intercept) |  4.27e-27  | 2.21e-26 | (9.39e-32, 6.56e-23) | -11.72 | \< .001 |
 > | dose        |  7.65e+14  | 2.23e+15 | (3.40e+12, 3.18e+17) | 11.77  | \< .001 |
 >
-> Table 7: Exponentiated coefficients and 95% CIs for `beetles`
+> Table 7: Exponentiated [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and their 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), for the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for beetle deaths by dose.
 
 ## 2.2 Inference for predicted probabilities
 
@@ -1851,36 +1851,37 @@ Combining [Equation 40](#eq-var-logodds) with the invariance property of MLEs g
 >
 > The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is $(0.684823, 1.253441)$, and applying $\operatorname{expit}$ to its endpoints ([Equation 38](#eq-ci-prob-exp)) gives a 95% confidence interval for $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of $(0.664814, 0.777895)$.
 >
-> These values match the `dose = 1.8` row of [Table 8](#tbl-beetles-pred-logodds), which uses [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "link"` and `se.fit = TRUE` to compute the estimated log-odds $\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\hat{\beta}$ and its estimated standard error for each covariate pattern:
->
-> Show R code
->
-> ``` downlit
-> library(dplyr)
-> new_doses <- tibble(dose = c(1.7, 1.8, 1.9))
->
-> pred_logodds <-
->   beetles_glm_ungrouped |>
->   predict(
->     newdata = new_doses,
->     type = "link",
->     se.fit = TRUE
->   )
->
-> new_doses |>
->   mutate(
->     logodds_hat = pred_logodds$fit,
->     se = pred_logodds$se.fit,
->     ci_lower_logodds = logodds_hat - 1.96 * se,
->     ci_upper_logodds = logodds_hat + 1.96 * se,
->     pi_hat = plogis(logodds_hat),
->     ci_lower_prob = plogis(ci_lower_logodds),
->     ci_upper_prob = plogis(ci_upper_logodds)
->   ) |>
->   knitr::kable(digits = 3)
-> ```
+> These values match [Table 8](#tbl-beetles-pred-logodds) at a dose of 1.8. That table uses [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "link"` and `se.fit = TRUE`. It has the estimated log-odds and its estimated standard error for each covariate pattern.
 >
 > > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(dplyr)
+> > dose_values <- c(1.7, 1.8, 1.9)
+> > new_doses <- tibble(dose = dose_values)
+> >
+> > pred_logodds <-
+> >   beetles_glm_ungrouped |>
+> >   predict(
+> >     newdata = new_doses,
+> >     type = "link",
+> >     se.fit = TRUE
+> >   )
+> >
+> > new_doses |>
+> >   mutate(
+> >     logodds_hat = pred_logodds$fit,
+> >     se = pred_logodds$se.fit,
+> >     ci_lower_logodds = logodds_hat - 1.96 * se,
+> >     ci_upper_logodds = logodds_hat + 1.96 * se,
+> >     pi_hat = plogis(logodds_hat),
+> >     ci_lower_prob = plogis(ci_lower_logodds),
+> >     ci_upper_prob = plogis(ci_upper_logodds)
+> >   ) |>
+> >   knitr::kable(digits = 3)
+> > ```
 > >
 > > | dose | logodds_hat | se | ci_lower_logodds | ci_upper_logodds | pi_hat | ci_lower_prob | ci_upper_prob |
 > > |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -1888,7 +1889,7 @@ Combining [Equation 40](#eq-var-logodds) with the invariance property of MLEs g
 > > | 1.8 | 0.969 | 0.145 | 0.685 | 1.253 | 0.725 | 0.665 | 0.778 |
 > > | 1.9 | 4.396 | 0.377 | 3.656 | 5.136 | 0.988 | 0.975 | 0.994 |
 > >
-> > Table 8: Predicted log-odds and 95% CI for `beetles` logistic regression
+> > Table 8: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death at three beetle doses, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 2.3 Inference for odds ratios
 

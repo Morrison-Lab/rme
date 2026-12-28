@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -149,49 +149,63 @@ This chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-
 >
 > - 6-MP = 6-Mercaptopurine (Purinethol) is an anti-cancer (“antineoplastic” or “cytotoxic”) chemotherapy drug used currently for Acute lymphoblastic leukemia (ALL). It is classified as an antimetabolite.
 >
-> Show R code
->
-> ``` downlit
-> library(KMsurv)
-> data(drug6mp)
-> drug6mp <- drug6mp |> tibble::as_tibble()
-> drug6mp
-> ```
->
-> > **NOTE:**
-> >
-> > Table 1: `drug6mp` pediatric acute leukemia data
->
-> ##### Data documentation for `drug6mp`
->
-> Show R code
->
-> ``` downlit
-> # library(printr) # inserts help-file output into markdown output
-> library(KMsurv)
-> ?drug6mp
-> ```
->
-> The help page gives the times in months, but they are in weeks. Other copies of the same 42 times say so: the `gehan` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `MASS` package [\[2\]](#ref-venables2002modern) and the [`leuk2` data](https://search.r-project.org/CRAN/refmans/bpcp/html/leuk2.html) in the `bpcp` package.
->
-> ##### Descriptive Statistics
+> [Table 1](#tbl-drug6mp) shows the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
-> > summary(drug6mp)
-> > #>       pair       remstat           t1              t2          relapse     
-> > #>  Min.   : 1   Min.   :1.00   Min.   : 1.00   Min.   : 6.0   Min.   :0.000  
-> > #>  1st Qu.: 6   1st Qu.:2.00   1st Qu.: 4.00   1st Qu.: 9.0   1st Qu.:0.000  
-> > #>  Median :11   Median :2.00   Median : 8.00   Median :16.0   Median :0.000  
-> > #>  Mean   :11   Mean   :1.76   Mean   : 8.67   Mean   :17.1   Mean   :0.429  
-> > #>  3rd Qu.:16   3rd Qu.:2.00   3rd Qu.:12.00   3rd Qu.:23.0   3rd Qu.:1.000  
-> > #>  Max.   :21   Max.   :2.00   Max.   :23.00   Max.   :35.0   Max.   :1.000
+> > library(KMsurv)
+> > data(drug6mp)
+> > drug6mp <- drug6mp |> tibble::as_tibble()
+> > drug6mp
 > > ```
 > >
-> > Table 2: Summary statistics for `drug6mp` data
+> > Table 1: Times in remission of 42 children with acute leukemia, from the `drug6mp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of the `KMsurv` package.
+>
+> ##### Data documentation for `drug6mp`
+>
+> [Table 2](#tbl-drug6mp-dictionary) describes the variables, following the help page ([`?KMsurv::drug6mp`](https://rdrr.io/pkg/KMsurv/man/drug6mp.html)).
+>
+> > **NOTE:**
+> >
+> > | Variable | Meaning |
+> > |----|----|
+> > | `pair` | Number of the pair of children |
+> > | `remstat` | Remission status at randomization (1 = partial, 2 = complete) |
+> > | `t1` | Time to relapse for the placebo patient, in weeks |
+> > | `t2` | Time to relapse or [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) for the 6-MP patient, in weeks |
+> > | `relapse` | Relapse [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for the 6-MP patient (0 = censored, 1 = relapse) |
+> >
+> > Table 2: Variables in the `drug6mp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+>
+> The help page gives the times in months, but they are in weeks. Other copies of the same 42 times say so: the `gehan` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `MASS` package [\[2\]](#ref-venables2002modern) and the [`leuk2` data](https://search.r-project.org/CRAN/refmans/bpcp/html/leuk2.html) in the `bpcp` package.
+>
+> ##### Descriptive Statistics
+>
+> [Table 3](#tbl-drug6mp-summary) summarizes each variable.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > drug6mp |>
+> >   summary() |>
+> >   knitr::kable(row.names = FALSE)
+> > ```
+> >
+> > | pair       | remstat      | t1            | t2           | relapse       |
+> > |:-----------|:-------------|:--------------|:-------------|:--------------|
+> > | Min. : 1   | Min. :1.00   | Min. : 1.00   | Min. : 6.0   | Min. :0.000   |
+> > | 1st Qu.: 6 | 1st Qu.:2.00 | 1st Qu.: 4.00 | 1st Qu.: 9.0 | 1st Qu.:0.000 |
+> > | Median :11 | Median :2.00 | Median : 8.00 | Median :16.0 | Median :0.000 |
+> > | Mean :11   | Mean :1.76   | Mean : 8.67   | Mean :17.1   | Mean :0.429   |
+> > | 3rd Qu.:16 | 3rd Qu.:2.00 | 3rd Qu.:12.00 | 3rd Qu.:23.0 | 3rd Qu.:1.000 |
+> > | Max. :21   | Max. :2.00   | Max. :23.00   | Max. :35.0   | Max. :1.000   |
+> >
+> > Table 3: Summary [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) of the `drug6mp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > - The sample mean time in each group is not useful. Some of the 6-MP patients have not relapsed at the time recorded, while all of the placebo patients have relapsed.
 > - The median time is not really useful either because so many of the 6-MP patients have not relapsed (12/21).
@@ -310,7 +324,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 >
 > **Example 3 (Estimated survival function for placebo arm of 6-MP study)**
 >
-> In the `drug6mp` dataset ([Example 1](#exm-6mp-leukemia)), all of the placebo patients ($n = 21$) relapsed (exit times `t1`, no censoring), so we can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) their [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) using [Definition 1](#def-emp-surv-no-cens). [Table 3](#tbl-surv-placebo-no-cens) lists the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), and [Figure 1](#fig-surv-placebo-no-cens) shows them as a step function that reaches 0 at the last relapse time.
+> In the `drug6mp` dataset ([Example 1](#exm-6mp-leukemia)), all of the placebo patients ($n = 21$) relapsed (exit times `t1`, no censoring), so we can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) their [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) using [Definition 1](#def-emp-surv-no-cens). [Table 4](#tbl-surv-placebo-no-cens) lists the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), and [Figure 1](#fig-surv-placebo-no-cens) shows them as a step function that reaches 0 at the last relapse time.
 >
 > > **NOTE:**
 > >
@@ -334,7 +348,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > > placebo_surv
 > > ```
 > >
-> > Table 3: Empirical survival function $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ for the placebo arm of `drug6mp`
+> > Table 4: Empirical survival function $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ for the placebo arm of `drug6mp`
 >
 > > **NOTE:**
 > >
@@ -484,7 +498,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 
 > **NOTE:**
 >
-> **Example 4 (Risk set in a study of eight people)** In [Figure 2](#fig-risk-set-dropout-cartoon), [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) ends at the times in [Table 4](#tbl-risk-set-cartoon):
+> **Example 4 (Risk set in a study of eight people)** In [Figure 2](#fig-risk-set-dropout-cartoon), [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) ends at the times in [Table 5](#tbl-risk-set-cartoon):
 >
 > > **NOTE:**
 > >
@@ -492,7 +506,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > > |:---|---:|---:|---:|---:|---:|---:|---:|---:|
 > > | End of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), $\tilde{T}_i$ | 2 | 3 | 4 | 5 | 6 | 6 | 7 | 8 |
 > >
-> > Table 4: End of follow-up for the eight people in [Figure 2](#fig-risk-set-dropout-cartoon)
+> > Table 5: End of follow-up for the eight people in [Figure 2](#fig-risk-set-dropout-cartoon)
 >
 > By time 4, persons 1 and 2 have left the study. Person 3 has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at time 4, so person 3 was still in the study just before then. The [risk set](#def-risk-set) at time 4 is:
 >
@@ -589,7 +603,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > - $\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i$ is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of those $r_i$ people who have the event at $t_i$;
 > - $\hat{\kappa}_i \stackrel{\text{def}}{=}1 - \hat{{\mathbb{h}}}_i$ is the fraction of them who do not.
 >
-> The **Kaplan-Meier estimator** of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), also called the **product-limit estimator**, is the [product](https://morrison-lab.github.io/mds/#def-product) of the fractions $\hat{\kappa}_i$ over the event times up to $t$ [\[3, p. 92\]](#ref-klein2003survival), [\[4\]](#ref-wikipedia_kaplan_meier):
+> The **Kaplan-Meier estimator** of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), also called the **product-limit estimator**, is the product of the fractions $\hat{\kappa}_i$ over the event times up to $t$ [\[3, p. 92\]](#ref-klein2003survival), [\[4\]](#ref-wikipedia_kaplan_meier):
 >
 > $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i
 > \tag{13}$$
@@ -657,7 +671,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > >
 > > Figure 3: [Kaplan-Meier estimate](#def-KM-estimator) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 21 patients who received 6-MP. Crosses mark the [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) times.
 
-The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-lab.github.io/mds/#def-product) because the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) event time is a product too [\[3, pp. 101–102\]](#ref-klein2003survival).
+The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) event time is a product too [\[3, pp. 101–102\]](#ref-klein2003survival).
 
 > **NOTE:**
 >
@@ -679,7 +693,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 >
 > **Example 8 (Placebo patients between weeks 5 and 8)**
 >
-> [Table 3](#tbl-surv-placebo-no-cens) lists the relapse weeks of the 21 placebo patients in the 6-MP study. Choose one of these patients [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice), and let $T$ be the patient’s relapse week. Nobody relapsed in week 6 or 7, so weeks 5 and 8 are consecutive possible values of $T$. [Theorem 2](#thm-km-gaps) says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of reaching week 8 is the probability of surviving past week 5:
+> [Table 4](#tbl-surv-placebo-no-cens) lists the relapse weeks of the 21 placebo patients in the 6-MP study. Choose one of these patients [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice), and let $T$ be the patient’s relapse week. Nobody relapsed in week 6 or 7, so weeks 5 and 8 are consecutive possible values of $T$. [Theorem 2](#thm-km-gaps) says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of reaching week 8 is the probability of surviving past week 5:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(T \ge 8\right)\mathclose{}}
@@ -750,7 +764,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 
 > **NOTE:**
 >
-> **Example 9 (Survival past week 3 for the placebo patients)** Again choose one of the 21 placebo patients in [Table 3](#tbl-surv-placebo-no-cens) [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice), and let $T$ be the patient’s relapse week. The first three possible values of $T$ are weeks 1, 2, and 3. [Table 5](#tbl-surv-product) [counts](https://morrison-lab.github.io/sds/data.html#def-count) the patients at each of them.
+> **Example 9 (Survival past week 3 for the placebo patients)** Again choose one of the 21 placebo patients in [Table 4](#tbl-surv-placebo-no-cens) [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice), and let $T$ be the patient’s relapse week. The first three possible values of $T$ are weeks 1, 2, and 3. [Table 6](#tbl-surv-product) [counts](https://morrison-lab.github.io/sds/data.html#def-count) the patients at each of them.
 >
 > > **NOTE:**
 > >
@@ -783,9 +797,9 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > > |  2   |     19     |        17        | 0.895  |  0.810  |
 > > |  3   |     17     |        16        | 0.941  |  0.762  |
 > >
-> > Table 5: Placebo patients who reached each week and who survived past it. The factor divides the second number by the first, and the last entry multiplies the factors so far.
+> > Table 6: Placebo patients who reached each week and who survived past it. The factor divides the second number by the first, and the last entry multiplies the factors so far.
 >
-> Each factor in [Table 5](#tbl-surv-product) is a [conditional survival probability](../chapters/intro-to-survival-analysis.llms.md#def-kappa). [Theorem 3](#thm-surv-product) multiplies these three factors:
+> Each factor in [Table 6](#tbl-surv-product) is a [conditional survival probability](../chapters/intro-to-survival-analysis.llms.md#def-kappa). [Theorem 3](#thm-surv-product) multiplies these three factors:
 >
 > $$\begin{aligned}
 > {\mathbb{S}\mathopen{}\left(3\right)\mathclose{}}
@@ -854,11 +868,11 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 
 > **NOTE:**
 >
-> *Remark 2* (The Kaplan-Meier curve is constant between event times). Between two consecutive event times, the [product](https://morrison-lab.github.io/mds/#def-product) in [Equation 24](#eq-km-from-product) gains no new factor, so the [Kaplan-Meier estimate](#def-KM-estimator) stays constant. At a time when people are [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) and nobody has the event, the factor would be 1. Censoring affects the later factors, because it reduces the [number at risk](#def-number-at-risk).
+> *Remark 2* (The Kaplan-Meier curve is constant between event times). Between two consecutive event times, the product in [Equation 24](#eq-km-from-product) gains no new factor, so the [Kaplan-Meier estimate](#def-KM-estimator) stays constant. At a time when people are [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) and nobody has the event, the factor would be 1. Censoring affects the later factors, because it reduces the [number at risk](#def-number-at-risk).
 
 > **NOTE:**
 >
-> **Example 10 (Computing a Kaplan-Meier curve by hand)** This example builds the [Kaplan-Meier estimate](#def-KM-estimator) for a small simulated [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), one quantity at a time. [Table 6](#tbl-surv1) lists the nine subjects and [Figure 5](#fig-km-data) draws them, where:
+> **Example 10 (Computing a Kaplan-Meier curve by hand)** This example builds the [Kaplan-Meier estimate](#def-KM-estimator) for a small simulated [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), one quantity at a time. [Table 7](#tbl-surv1) lists the nine subjects and [Figure 5](#fig-km-data) draws them, where:
 >
 > - $Y$ is study exit time;
 > - $D$ is the reason for study exit: $D = 1$ if the event was seen, and $D = 0$ if the subject was [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor);
@@ -890,7 +904,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > > |  16 |   0 | 16+ |
 > > |  16 |   0 | 16+ |
 > >
-> > Table 6: Simulated exit times for [Example 10](#exm-km-curve-by-hand).
+> > Table 7: Simulated exit times for [Example 10](#exm-km-curve-by-hand).
 >
 > > **NOTE:**
 > >
@@ -907,9 +921,9 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > >   labs(x = "Study exit time, y", y = "Subject", shape = "Exit")
 > > ```
 > >
-> > [![One horizontal line per subject, from time 0 to study exit. Subjects exit with the event at times 1, 3, 7, 10, and 15; one subject is censored at 13, and three are censored at 16.](nonparametric-survival-analysis_files/figure-revealjs/km-data-plot-1.png)](nonparametric-survival-analysis_files/figure-revealjs/km-data-plot-1.png "Figure 5: Time to study exit for each subject in Table 6.")
+> > [![One horizontal line per subject, from time 0 to study exit. Subjects exit with the event at times 1, 3, 7, 10, and 15; one subject is censored at 13, and three are censored at 16.](nonparametric-survival-analysis_files/figure-revealjs/km-data-plot-1.png)](nonparametric-survival-analysis_files/figure-revealjs/km-data-plot-1.png "Figure 5: Time to study exit for each subject in Table 7.")
 > >
-> > Figure 5: Time to study exit for each subject in [Table 6](#tbl-surv1).
+> > Figure 5: Time to study exit for each subject in [Table 7](#tbl-surv1).
 >
 > R code can compute every quantity that the steps of [Example 10](#exm-km-curve-by-hand) define:
 >
@@ -986,7 +1000,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > - ${{\color{orange}{c(y)}}}$ be the number whose exit at $y$ is [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor);
 > - $e(y) \stackrel{\text{def}}{=}{{\color{red}{d(y)}}} + {{\color{orange}{c(y)}}}$ be the number who exit at $y$ for either reason.
 >
-> [Table 7](#tbl-km-exits) lists these numbers.
+> [Table 8](#tbl-km-exits) lists these numbers.
 >
 > > **NOTE:**
 > >
@@ -1006,14 +1020,14 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > > | ${15}$ | ${{{\color{red}{1}}}}$  | ${{{\color{orange}{0}}}}$  | ${1}$  |
 > > | ${16}$ | ${{{\color{red}{0}}}}$  | ${{{\color{orange}{3}}}}$  | ${3}$  |
 > >
-> > Table 7: Step 1: exits with the event, without it, and in all, at each exit time.
+> > Table 8: Step 1: exits with the event, without it, and in all, at each exit time.
 >
-> **Step 2: find who is left.** Let $n = 9$ be the number of subjects in [Table 6](#tbl-surv1), and let:
+> **Step 2: find who is left.** Let $n = 9$ be the number of subjects in [Table 7](#tbl-surv1), and let:
 >
 > - $E(y)$ be the number who exited before $y$, found by adding up the earlier values of $e$;
 > - ${{\color{teal}{r(y)}}} \stackrel{\text{def}}{=}n - E(y)$ be the [number at risk](#def-number-at-risk) at $y$.
 >
-> [Table 8](#tbl-km-at-risk) adds these two quantities.
+> [Table 9](#tbl-km-at-risk) adds these two quantities.
 >
 > > **NOTE:**
 > >
@@ -1033,13 +1047,13 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > > | ${15}$ | ${{{\color{red}{1}}}}$ | ${{{\color{orange}{0}}}}$ | ${1}$ | ${5}$ | ${{{\color{teal}{4}}}}$ |
 > > | ${16}$ | ${{{\color{red}{0}}}}$ | ${{{\color{orange}{3}}}}$ | ${3}$ | ${6}$ | ${{{\color{teal}{3}}}}$ |
 > >
-> > Table 8: Step 2: [number at risk](#def-number-at-risk) at each exit time.
+> > Table 9: Step 2: [number at risk](#def-number-at-risk) at each exit time.
 >
 > **Step 3: divide** ${{\color{red}{d(y)}}}$ by ${{\color{teal}{r(y)}}}$. The [Kaplan-Meier hazard estimate](#def-KM-estimator) at $y$ is the share of the ${{\color{teal}{r(y)}}}$ subjects who are counted in ${{\color{red}{d(y)}}}$:
 >
 > $$\hat{{\mathbb{h}}}(y) \stackrel{\text{def}}{=}{\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(T = y \mid T \ge y\right)\mathclose{}} = \frac{{{\color{red}{d(y)}}}}{{{\color{teal}{r(y)}}}} \tag{25}$$
 >
-> [Table 9](#tbl-km-hazard) adds this quantity. From here on, the tables leave out the quantities that are no longer needed.
+> [Table 10](#tbl-km-hazard) adds this quantity. From here on, the tables leave out the quantities that are no longer needed.
 >
 > > **NOTE:**
 > >
@@ -1059,13 +1073,13 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > > | ${15}$ | ${{{\color{red}{1}}}}$ | ${{{\color{teal}{4}}}}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ |
 > > | ${16}$ | ${{{\color{red}{0}}}}$ | ${{{\color{teal}{3}}}}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ |
 > >
-> > Table 9: Step 3: [estimated hazard](#def-KM-estimator) at each exit time.
+> > Table 10: Step 3: [estimated hazard](#def-KM-estimator) at each exit time.
 >
 > **Step 4: divide** ${{\color{magenta}{d^*(y)}}}$ by ${{\color{teal}{r(y)}}}$. Let ${{\color{magenta}{d^*(y)}}} \stackrel{\text{def}}{=}{{\color{teal}{r(y)}}} - {{\color{red}{d(y)}}}$ be the number who are counted in ${{\color{teal}{r(y)}}}$ but not in ${{\color{red}{d(y)}}}$. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [conditional survival probability](../chapters/intro-to-survival-analysis.llms.md#def-kappa) at $y$ is the share of the ${{\color{teal}{r(y)}}}$ subjects who are counted in ${{\color{magenta}{d^*(y)}}}$:
 >
 > $$\hat{\kappa}(y) \stackrel{\text{def}}{=}\frac{{{\color{magenta}{d^*(y)}}}}{{{\color{teal}{r(y)}}}} = 1 - \hat{{\mathbb{h}}}(y) \tag{26}$$
 >
-> [Table 10](#tbl-km-factor) adds these two quantities.
+> [Table 11](#tbl-km-factor) adds these two quantities.
 >
 > > **NOTE:**
 > >
@@ -1085,7 +1099,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > > | ${15}$ | ${{{\color{red}{1}}}}$ | ${{{\color{teal}{4}}}}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ | ${{{\color{magenta}{3}}}}$ | ${{{\color{magenta}{3}}} / {{\color{teal}{4}}} = 0.75}$ |
 > > | ${16}$ | ${{{\color{red}{0}}}}$ | ${{{\color{teal}{3}}}}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ | ${{{\color{magenta}{3}}}}$ | ${{{\color{magenta}{3}}} / {{\color{teal}{3}}} = 1}$ |
 > >
-> > Table 10: Step 4: the value of $\hat{\kappa}(y)$, for the [conditional survival probability](../chapters/intro-to-survival-analysis.llms.md#def-kappa) at each exit time.
+> > Table 11: Step 4: the value of $\hat{\kappa}(y)$, for the [conditional survival probability](../chapters/intro-to-survival-analysis.llms.md#def-kappa) at each exit time.
 >
 > **Step 5: multiply the factors.** The [Kaplan-Meier estimate](#def-KM-estimator) starts at 1: let $y_0 \stackrel{\text{def}}{=}0$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_0\right)\mathclose{}} \stackrel{\text{def}}{=}1$. At each exit time $y_k$, multiply the previous value by the new factor:
 >
@@ -1095,7 +1109,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 >
 > $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{k:\ y_k \le y\right\}\mathclose{}}} \hat{\kappa}(y_k) \tag{28}$$
 >
-> [Table 11](#tbl-km-curve) adds the result.
+> [Table 12](#tbl-km-curve) adds the result.
 >
 > > **NOTE:**
 > >
@@ -1115,7 +1129,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > > | ${15}$ | ${{{\color{red}{1}}}}$ | ${{{\color{teal}{4}}}}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ | ${{{\color{magenta}{3}}}}$ | ${{{\color{magenta}{3}}} / {{\color{teal}{4}}} = 0.75}$ | ${0.5556 \times ({{\color{magenta}{3}}} / {{\color{teal}{4}}}) = 0.4167}$ |
 > > | ${16}$ | ${{{\color{red}{0}}}}$ | ${{{\color{teal}{3}}}}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ | ${{{\color{magenta}{3}}}}$ | ${{{\color{magenta}{3}}} / {{\color{teal}{3}}} = 1}$ | ${0.4167 \times ({{\color{magenta}{3}}} / {{\color{teal}{3}}}) = 0.4167}$ |
 > >
-> > Table 11: Step 5: [Kaplan-Meier estimate](#def-KM-estimator) at each exit time.
+> > Table 12: Step 5: [Kaplan-Meier estimate](#def-KM-estimator) at each exit time.
 >
 > At $y = 13$ and $y = 16$ every exit is [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor). So ${{\color{red}{d(y)}}} = {{\color{red}{0}}}$, the factor is 1, and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}}$ does not change.
 
@@ -1125,7 +1139,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 
 > **NOTE:**
 >
-> *Solution 1*. See [Table 11](#tbl-km-curve) in [Example 10](#exm-km-curve-by-hand) for the manual implementation.
+> *Solution 1*. See [Table 12](#tbl-km-curve) in [Example 10](#exm-km-curve-by-hand) for the manual implementation.
 
 > **NOTE:**
 >
@@ -1154,7 +1168,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 
 > **NOTE:**
 >
-> **Exercise 3** Graph the KM estimated survival curve for the data in [Table 6](#tbl-surv1).
+> **Exercise 3** Graph the KM estimated survival curve for the data in [Table 7](#tbl-surv1).
 
 > **NOTE:**
 >
@@ -1178,9 +1192,9 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > >   scale_y_continuous(labels = scales::percent)
 > > ```
 > >
-> > [![A decreasing step curve of survival against time from 1 to 16. It starts at 89% at time 1, drops at times 3, 7, 10, and 15, and ends at 42%. Plus signs mark the censoring times 13 and 16.](nonparametric-survival-analysis_files/figure-revealjs/km-fig-1.png)](nonparametric-survival-analysis_files/figure-revealjs/km-fig-1.png "Figure 6: Kaplan-Meier curve for the nine subjects of Table 6, by ggplot(). Plus signs mark censoring times.")
+> > [![A decreasing step curve of survival against time from 1 to 16. It starts at 89% at time 1, drops at times 3, 7, 10, and 15, and ends at 42%. Plus signs mark the censoring times 13 and 16.](nonparametric-survival-analysis_files/figure-revealjs/km-fig-1.png)](nonparametric-survival-analysis_files/figure-revealjs/km-fig-1.png "Figure 6: Kaplan-Meier curve for the nine subjects of Table 7, by ggplot(). Plus signs mark censoring times.")
 > >
-> > Figure 6: [Kaplan-Meier curve](#def-KM-estimator) for the nine subjects of [Table 6](#tbl-surv1), by [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html). Plus signs mark [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) times.
+> > Figure 6: [Kaplan-Meier curve](#def-KM-estimator) for the nine subjects of [Table 7](#tbl-surv1), by [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html). Plus signs mark [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) times.
 >
 > [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) draws the curve directly from a [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) model, and adds a [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) ([Figure 7](#fig-sol-km-autoplot)):
 >
@@ -1198,9 +1212,9 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a [product](https://morrison-
 > > KM_model |> autoplot()
 > > ```
 > >
-> > [![The same decreasing step curve, from 89% at time 1 to 42% at time 16, with a wide gray band around it. The band at the end runs from about 18% to 94%.](nonparametric-survival-analysis_files/figure-revealjs/autoplot-fig-1.png)](nonparametric-survival-analysis_files/figure-revealjs/autoplot-fig-1.png "Figure 7: Kaplan-Meier curve for the nine subjects of Table 6, by autoplot(), with a 95% confidence band. Plus signs mark censoring times.")
+> > [![The same decreasing step curve, from 89% at time 1 to 42% at time 16, with a wide gray band around it. The band at the end runs from about 18% to 94%.](nonparametric-survival-analysis_files/figure-revealjs/autoplot-fig-1.png)](nonparametric-survival-analysis_files/figure-revealjs/autoplot-fig-1.png "Figure 7: Kaplan-Meier curve for the nine subjects of Table 7, by autoplot(), with a 95% confidence band. Plus signs mark censoring times.")
 > >
-> > Figure 7: [Kaplan-Meier curve](#def-KM-estimator) for the nine subjects of [Table 6](#tbl-surv1), by [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html), with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) times.
+> > Figure 7: [Kaplan-Meier curve](#def-KM-estimator) for the nine subjects of [Table 7](#tbl-surv1), by [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html), with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) times.
 
 > **NOTE:**
 >
@@ -2014,7 +2028,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 >
 > **Example 14 (A log-rank test by hand)**
 >
-> Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are $t_1 = 1$, $t_2 = 2$, and $t_3 = 3$, with the counts ([Section 3.1](#sec-logrank-notation)) in [Table 12](#tbl-logrank-hand).
+> Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are $t_1 = 1$, $t_2 = 2$, and $t_3 = 3$, with the counts ([Section 3.1](#sec-logrank-notation)) in [Table 13](#tbl-logrank-hand).
 >
 > > **NOTE:**
 > >
@@ -2024,7 +2038,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > > | 2   | 2     | 1        | 2        | 3     | 1        | 1     |
 > > | 3   | 3     | 0        | 2        | 2     | 0        | 1     |
 > >
-> > Table 12: Risk-set and failure counts for the hand-computed [log-rank test](#def-logrank-test).
+> > Table 13: Risk-set and failure counts for the hand-computed [log-rank test](#def-logrank-test).
 >
 > Using group $g = 1$, the observed count is $O_1 = 1 + 1 + 0 = 2$, and the expected count ([Equation 42](#eq-logrank-expected)) is
 >
@@ -2187,7 +2201,7 @@ Show R code
 > >
 > > Figure 11: [Kaplan-Meier curves](#def-KM-estimator) for the 6-MP and placebo patients, with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
 >
-> We can also perform something like a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test), where the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that the curves are the same. [Table 13](#tbl-logrank-6mp) shows the per-time $(d_{gi}, r_{gi})$ counts and the expected counts $e_{gi}$ from [Equation 42](#eq-logrank-expected):
+> We can also perform something like a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test), where the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that the curves are the same. [Table 14](#tbl-logrank-6mp) shows the per-time $(d_{gi}, r_{gi})$ counts and the expected counts $e_{gi}$ from [Equation 42](#eq-logrank-expected):
 >
 > > **NOTE:**
 > >
@@ -2230,9 +2244,9 @@ Show R code
 > > o_e
 > > ```
 > >
-> > Table 13: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: `exit_time` is $t_i$; `n_at_risk_placebo`/`n_at_risk_6-MP` are $r_{gi}$; `n_events_placebo`/`n_events_6-MP` are $d_{gi}$; `n_at_risk`/`n_events` are pooled $r_i$, $d_i$; `marginal_hazard` is $\hat{{\mathbb{h}}}_i = d_i / r_i$; `expected_*` are $e_{gi}$ from [Equation 42](#eq-logrank-expected); `diff_*` are the per-time contributions $d_{gi} - e_{gi}$ to $O_g - E_g$.
+> > Table 14: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: `exit_time` is $t_i$; `n_at_risk_placebo`/`n_at_risk_6-MP` are $r_{gi}$; `n_events_placebo`/`n_events_6-MP` are $d_{gi}$; `n_at_risk`/`n_events` are pooled $r_i$, $d_i$; `marginal_hazard` is $\hat{{\mathbb{h}}}_i = d_i / r_i$; `expected_*` are $e_{gi}$ from [Equation 42](#eq-logrank-expected); `diff_*` are the per-time contributions $d_{gi} - e_{gi}$ to $O_g - E_g$.
 >
-> [Table 14](#tbl-sum-obs-exp) shows $O_g$ and $E_g$ for each group:
+> [Table 15](#tbl-sum-obs-exp) shows $O_g$ and $E_g$ for each group:
 >
 > > **NOTE:**
 > >
@@ -2250,13 +2264,13 @@ Show R code
 > > |:------------:|:------------:|:-------------:|:----------------:|
 > > |    19.25     |    10.75     |       9       |        21        |
 > >
-> > Table 14: Sums of observed and expected events for the 6-MP data.
+> > Table 15: Sums of observed and expected events for the 6-MP data.
 >
 > Let group $g = 1$ be 6-MP and group $g = 2$ be placebo. The Pearson-style approximation to [Equation 43](#eq-logrank-stat-2grp) is
 >
 > $$X^2 \approx \sum_{g=1}^{2} \frac{{\mathopen{}\left(O_g - E_g\right)\mathclose{}}^2}{E_g}, \tag{52}$$
 >
-> which [Table 15](#tbl-logrank-pearson) computes from [Table 14](#tbl-sum-obs-exp):
+> which [Table 16](#tbl-logrank-pearson) computes from [Table 15](#tbl-sum-obs-exp):
 >
 > > **NOTE:**
 > >
@@ -2277,7 +2291,7 @@ Show R code
 > > |:-----:|:-------:|:-----:|
 > > | 5.458 |  9.775  | 15.23 |
 > >
-> > Table 15: Each group’s term in [Equation 52](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Table 16: Each group’s term in [Equation 52](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > R gives us both the exact and approximate results:
 >
@@ -2691,7 +2705,7 @@ Show R code
 
 > **NOTE:**
 >
-> **Theorem 8 (The Nelson-Aalen survival estimate is a product over the event times)** The [Nelson-Aalen estimator of the survival function](#def-na-surv-est) ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ is the [product](https://morrison-lab.github.io/mds/#def-product) of one factor for each [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time up to $t$:
+> **Theorem 8 (The Nelson-Aalen survival estimate is a product over the event times)** The [Nelson-Aalen estimator of the survival function](#def-na-surv-est) ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ is the product of one factor for each [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time up to $t$:
 >
 > $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = \prod_{t_i \le t}{\operatorname{exp}\mathopen{}\left\{-\frac{d_i}{r_i}\right\}\mathclose{}} % <!-- check-macro-expansions: allow: d_i counts events here -->
 > \tag{60}$$
@@ -2805,11 +2819,11 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 
 > **NOTE:**
 >
-> **Exercise 6** Compute the Nelson-Aalen (NA) estimated survival curve for the data in [Table 6](#tbl-surv1), by hand.
+> **Exercise 6** Compute the Nelson-Aalen (NA) estimated survival curve for the data in [Table 7](#tbl-surv1), by hand.
 
 > **NOTE:**
 >
-> *Solution 6*. [Example 10](#exm-km-curve-by-hand) has the same first three steps, so start from the values of $\hat{{\mathbb{h}}}(y)$ in [Table 9](#tbl-km-hazard). Steps 4 and 5 are different.
+> *Solution 6*. [Example 10](#exm-km-curve-by-hand) has the same first three steps, so start from the values of $\hat{{\mathbb{h}}}(y)$ in [Table 10](#tbl-km-hazard). Steps 4 and 5 are different.
 >
 > This code computes the new quantities:
 >
@@ -2846,7 +2860,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 >
 > $$\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{63}$$
 >
-> [Table 16](#tbl-na-cuhaz) adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at $y = 10$.
+> [Table 17](#tbl-na-cuhaz) adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at $y = 10$.
 >
 > > **NOTE:**
 > >
@@ -2866,7 +2880,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 > > | ${15}$ | ${{{\color{red}{1}}}}$ | ${{{\color{teal}{4}}}}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ | ${0.5456 + {{\color{red}{1}}} / {{\color{teal}{4}}} = 0.7956}$ |
 > > | ${16}$ | ${{{\color{red}{0}}}}$ | ${{{\color{teal}{3}}}}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ | ${0.7956 + {{\color{red}{0}}} / {{\color{teal}{3}}} = 0.7956}$ |
 > >
-> > Table 16: Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exit time.
+> > Table 17: Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exit time.
 >
 > **Step 5: convert the result.** The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) is:
 >
@@ -2876,7 +2890,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 >
 > $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{65}$$
 >
-> [Table 17](#tbl-na-curve) adds this quantity, and leaves out ${{\color{red}{d(y)}}}$ and ${{\color{teal}{r(y)}}}$.
+> [Table 18](#tbl-na-curve) adds this quantity, and leaves out ${{\color{red}{d(y)}}}$ and ${{\color{teal}{r(y)}}}$.
 >
 > > **NOTE:**
 > >
@@ -2896,7 +2910,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 > > | ${15}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ | ${0.5456 + {{\color{red}{1}}} / {{\color{teal}{4}}} = 0.7956}$ | ${0.4513}$ |
 > > | ${16}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ | ${0.7956 + {{\color{red}{0}}} / {{\color{teal}{3}}} = 0.7956}$ | ${0.4513}$ |
 > >
-> > Table 17: Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each exit time.
+> > Table 18: Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each exit time.
 
 > **NOTE:**
 >
@@ -2904,7 +2918,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 
 > **NOTE:**
 >
-> *Solution 7*. See [Table 17](#tbl-na-curve) in [Solution 6](#sol-na-curve-by-hand) for the manual implementation.
+> *Solution 7*. See [Table 18](#tbl-na-curve) in [Solution 6](#sol-na-curve-by-hand) for the manual implementation.
 
 > **NOTE:**
 >
@@ -2969,9 +2983,9 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two decreasing step curves from time 1 to 16, which drop at times 3, 7, 10, and 15. The Nelson-Aalen curve is always the higher one. The gap grows from less than 0.01 at time 1 to about 0.03 at time 15.](nonparametric-survival-analysis_files/figure-revealjs/km-na-fig-1.png)](nonparametric-survival-analysis_files/figure-revealjs/km-na-fig-1.png "Figure 19: Kaplan-Meier and Nelson-Aalen estimates of the survival function for the nine subjects of Table 6.")
+> > [![Two decreasing step curves from time 1 to 16, which drop at times 3, 7, 10, and 15. The Nelson-Aalen curve is always the higher one. The gap grows from less than 0.01 at time 1 to about 0.03 at time 15.](nonparametric-survival-analysis_files/figure-revealjs/km-na-fig-1.png)](nonparametric-survival-analysis_files/figure-revealjs/km-na-fig-1.png "Figure 19: Kaplan-Meier and Nelson-Aalen estimates of the survival function for the nine subjects of Table 7.")
 > >
-> > Figure 19: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the nine subjects of [Table 6](#tbl-surv1).
+> > Figure 19: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the nine subjects of [Table 7](#tbl-surv1).
 
 > **NOTE:**
 >
@@ -3019,7 +3033,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 
 > **NOTE:**
 >
-> **Example 21 (Empirical ISF for 6-MP patients)** Using the `drug6mp` dataset, we compute the empirical ISF for the 6-MP patients. [Table 18](#tbl-emp-surv-drug6mp) gives the KM and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each relapse time. [Figure 20](#fig-emp-surv-drug6mp) plots both curves, and [Figure 21](#fig-emp-isf-drug6mp) plots their [inverses](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function).
+> **Example 21 (Empirical ISF for 6-MP patients)** Using the `drug6mp` dataset, we compute the empirical ISF for the 6-MP patients. [Table 19](#tbl-emp-surv-drug6mp) gives the KM and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each relapse time. [Figure 20](#fig-emp-surv-drug6mp) plots both curves, and [Figure 21](#fig-emp-isf-drug6mp) plots their [inverses](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function).
 >
 > > **NOTE:**
 > >
@@ -3072,7 +3086,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > > | 22 | 7 | 1 | 0.538 | 0.557 |
 > > | 23 | 6 | 1 | 0.448 | 0.471 |
 > >
-> > Table 18: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 6-MP patients.
+> > Table 19: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 6-MP patients.
 >
 > > **NOTE:**
 > >
@@ -3157,7 +3171,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 >
 > The empirical [median survival time](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) is the smallest event time $t$ at which the estimated survival probability falls to or below 0.5.
 >
-> From [Table 18](#tbl-emp-surv-drug6mp):
+> From [Table 19](#tbl-emp-surv-drug6mp):
 >
 > - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.538 > 0.5$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.448 \le 0.5$, so $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(0.5) = 23$ weeks.
 >
@@ -3287,7 +3301,7 @@ The data have a **panel structure**: one row per participant per visit, with the
 > |        119 |      9 |              0 |
 > |        119 |     12 |              1 |
 >
-> Table 19: HSV-2 test results for three example participants in the MIRA study. For subjects 28 and 103, the seroconversion time is known only to fall in the interval (15, 18\] months. For subject 119, seroconversion occurred in (9, 12\] months.
+> Table 20: HSV-2 test results for three example participants in the MIRA study. For subjects 28 and 103, the seroconversion time is known only to fall in the interval (15, 18\] months. For subject 119, seroconversion occurred in (9, 12\] months.
 
 For participants who seroconverted, the exact time of infection is unknown, but bounded by the last negative and first positive test. This uncertainty is the defining feature of [interval censoring](#def-interval-censoring).
 
@@ -3550,7 +3564,7 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> **Example 29 (Kaplan-Meier estimates for the four patients)** [Table 20](#tbl-ignored-delayed-entry) computes both [Kaplan-Meier estimates](#def-KM-estimator) for the patients of [Example 25](#exm-delayed-entry-risk-set). Patient D is in the first two [risk sets](#def-risk-set) only if we ignore the entry times. Patient C has entered by time 4 either way.
+> **Example 29 (Kaplan-Meier estimates for the four patients)** [Table 21](#tbl-ignored-delayed-entry) computes both [Kaplan-Meier estimates](#def-KM-estimator) for the patients of [Example 25](#exm-delayed-entry-risk-set). Patient D is in the first two [risk sets](#def-risk-set) only if we ignore the entry times. Patient C has entered by time 4 either way.
 >
 > > **NOTE:**
 > >
@@ -3560,7 +3574,7 @@ Survival times are measured from some initial time, with more than one possible 
 > > | 6 | 2 (B, C) | $2/3 \cdot 1/2 \approx 0.33$ | 3 (B, C, D) | $3/4 \cdot 2/3 = 0.50$ |
 > > | 8 | 2 (B, D) | $1/3 \cdot 1/2 \approx 0.17$ | 2 (B, D) | $1/2 \cdot 1/2 = 0.25$ |
 > >
-> > Table 20: [Kaplan-Meier estimates](#def-KM-estimator) for four patients, with and without their entry times
+> > Table 21: [Kaplan-Meier estimates](#def-KM-estimator) for four patients, with and without their entry times
 >
 > As [Theorem 10](#thm-ignored-delayed-entry) says, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that ignores the entry times is never below the other one. The [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) function gives the same numbers:
 >

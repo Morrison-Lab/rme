@@ -2960,23 +2960,47 @@ Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 </div>
 </div>
 </section><section class="slide level2"><h4 id="sec-partial-F-test-R">In R</h4>
-<p>In R, the <a href="#/sec-partial-F-test">partial F-test</a> for two nested <code>lm</code> models is performed with <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a><span class="fu">anova</span>(bw_lm1, bw_lm2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-partial-F-bw" class="cell quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-partial-F-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4
+<p>In R, the <a href="#/sec-partial-F-test">partial F-test</a> for two nested <code>lm</code> models is performed with <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code>, as in <a href="#/tbl-partial-F-bw" class="quarto-xref">Table&nbsp;4</a>.</p>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a><span class="fu">anova</span>(bw_lm1, bw_lm2) <span class="sc">|&gt;</span></span>
+<span id="cb58-2"><a aria-label="2"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-partial-F-bw" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-partial-F-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: <a href="#/sec-partial-F-test">Partial F-test</a> of the parallel-slopes model (row 1) <!-- check-term-links: allow: a row of this table, not of a matrix --> against the model with a sex-by-age <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a>, for the birth weights of 24 babies. The first model has no <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">test</a>, so its last four cells are <code>NA</code>.
 </figcaption><div aria-describedby="tbl-partial-F-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<div data-pagedtable="false">
-  <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["Res.Df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["RSS"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["Df"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["Sum of Sq"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["F"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["Pr(>F)"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"21","2":"658771","3":"NA","4":"NA","5":"NA","6":"NA","_rn_":"1"},{"1":"20","2":"652425","3":"1","4":"6346.22","5":"0.194543","6":"0.663893","_rn_":"2"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
-  </script>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">Res.Df</th>
+<th style="text-align: right;">RSS</th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum of Sq</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">Pr(&gt;F)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">658771</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">652425</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6346.23</td>
+<td style="text-align: right;">0.195</td>
+<td style="text-align: right;">0.664</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
 </figure>
-</div>
 </div>
 <aside class="notes"><p><code>anova(bw_lm1, bw_lm2)</code> performs the partial F-test comparing the reduced model <code>bw_lm1</code> (parallel slopes, no interaction) against the full model <code>bw_lm2</code> (with sex-age interaction). The output shows the RSS for each model, the difference, the F-statistic, and the p-value.</p>
 <style type="text/css">
@@ -2989,23 +3013,44 @@ Table&nbsp;4
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><p>For comparison, the approximate likelihood ratio test using the <code>lmtest</code> package:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a>lmtest<span class="sc">::</span><span class="fu">lrtest</span>(bw_lm1, bw_lm2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-LRT-bw-compare" class="cell quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-LRT-bw-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5
+      }</style></aside></section><section class="slide level2"><p>For comparison, <a href="#/tbl-LRT-bw-compare" class="quarto-xref">Table&nbsp;5</a> shows the approximate <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles" class="cross-site-xref">likelihood ratio test</a> from the <code>lmtest</code> package.</p>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a>lmtest<span class="sc">::</span><span class="fu">lrtest</span>(bw_lm1, bw_lm2) <span class="sc">|&gt;</span></span>
+<span id="cb59-2"><a aria-label="2"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-LRT-bw-compare" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-LRT-bw-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Approximate <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles" class="cross-site-xref">likelihood ratio test</a> of the parallel-slopes model (row 1) <!-- check-term-links: allow: a row of this table, not of a matrix --> against the model with a sex-by-age <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a>, for the birth weights of 24 babies. The first model has no <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">test</a>, so its last three cells are <code>NA</code>.
 </figcaption><div aria-describedby="tbl-LRT-bw-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <div class="cell-output-display">
-<div data-pagedtable="false">
-  <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["#Df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["LogLik"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["Df"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["Chisq"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["Pr(>Chisq)"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"4","2":"-156.695","3":"NA","4":"NA","5":"NA","_rn_":"1"},{"1":"5","2":"-156.579","3":"1","4":"0.232323","5":"0.629806","_rn_":"2"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
-  </script>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">#Df</th>
+<th style="text-align: right;">LogLik</th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Chisq</th>
+<th style="text-align: right;">Pr(&gt;Chisq)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">-156.695</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-156.579</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">0.63</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
 </figure>
-</div>
 </div>
 <aside class="notes"><p>Compare the p-values from <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code> (exact F-test) and <code><a href="https://rdrr.io/pkg/lmtest/man/lrtest.html">lmtest::lrtest()</a></code> (approximate LRT). They are similar but not identical: the F-test uses the <span class="math inline">\(F_{1, n-4}\)</span> distribution, while the LRT uses the asymptotic <span class="math inline">\(\chi^2_1\)</span> distribution. For large <span class="math inline">\(n\)</span>, these p-values converge.</p>
 <style type="text/css">
@@ -3019,33 +3064,68 @@ Table&nbsp;5
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><h5 id="extracting-f-test-components-by-hand">Extracting F-test components by hand</h5>
-<p>To understand the computation, we can replicate the F-statistic manually:</p>
-<div id="tbl-F-manual" class="cell quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-F-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6
-</figcaption><div aria-describedby="tbl-F-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a>rss0 <span class="ot">&lt;-</span> <span class="fu">deviance</span>(bw_lm1)   <span class="co"># RSS of reduced model</span></span>
+<p>To understand the computation, we can compute the <a href="#/def-partial-F-statistic">F-statistic</a> by hand, as in <a href="#/tbl-F-manual" class="quarto-xref">Table&nbsp;6</a>.</p>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a>rss0 <span class="ot">&lt;-</span> <span class="fu">deviance</span>(bw_lm1)   <span class="co"># RSS of reduced model</span></span>
 <span id="cb60-2"><a aria-label="2"></a>rss1 <span class="ot">&lt;-</span> <span class="fu">deviance</span>(bw_lm2)   <span class="co"># RSS of full model</span></span>
 <span id="cb60-3"><a aria-label="3"></a>n    <span class="ot">&lt;-</span> <span class="fu">nobs</span>(bw_lm2)</span>
-<span id="cb60-4"><a aria-label="4"></a>p2   <span class="ot">&lt;-</span> <span class="fu">length</span>(<span class="fu">coef</span>(bw_lm2))</span>
-<span id="cb60-5"><a aria-label="5"></a>q    <span class="ot">&lt;-</span> <span class="fu">length</span>(<span class="fu">coef</span>(bw_lm2)) <span class="sc">-</span> <span class="fu">length</span>(<span class="fu">coef</span>(bw_lm1))</span>
-<span id="cb60-6"><a aria-label="6"></a>s2   <span class="ot">&lt;-</span> rss1 <span class="sc">/</span> (n <span class="sc">-</span> p2)    <span class="co"># residual variance estimate from full model</span></span>
-<span id="cb60-7"><a aria-label="7"></a></span>
-<span id="cb60-8"><a aria-label="8"></a>F_stat <span class="ot">&lt;-</span> ((rss0 <span class="sc">-</span> rss1) <span class="sc">/</span> q) <span class="sc">/</span> s2</span>
-<span id="cb60-9"><a aria-label="9"></a>p_val  <span class="ot">&lt;-</span> <span class="fu">pf</span>(F_stat, <span class="at">df1 =</span> q, <span class="at">df2 =</span> n <span class="sc">-</span> p2, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb60-10"><a aria-label="10"></a></span>
-<span id="cb60-11"><a aria-label="11"></a><span class="fu">cat</span>(<span class="st">"RSS_0 ="</span>, rss0, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb60-12"><a aria-label="12"></a><span class="co">#&gt; RSS_0 = 658771</span></span>
-<span id="cb60-13"><a aria-label="13"></a><span class="fu">cat</span>(<span class="st">"RSS_1 ="</span>, rss1, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb60-14"><a aria-label="14"></a><span class="co">#&gt; RSS_1 = 652425</span></span>
-<span id="cb60-15"><a aria-label="15"></a><span class="fu">cat</span>(<span class="st">"q     ="</span>, q,    <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb60-16"><a aria-label="16"></a><span class="co">#&gt; q     = 1</span></span>
-<span id="cb60-17"><a aria-label="17"></a><span class="fu">cat</span>(<span class="st">"s^2   ="</span>, s2,   <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb60-18"><a aria-label="18"></a><span class="co">#&gt; s^2   = 32621.2</span></span>
-<span id="cb60-19"><a aria-label="19"></a><span class="fu">cat</span>(<span class="st">"F     ="</span>, F_stat, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb60-20"><a aria-label="20"></a><span class="co">#&gt; F     = 0.194543</span></span>
-<span id="cb60-21"><a aria-label="21"></a><span class="fu">cat</span>(<span class="st">"p-val ="</span>, p_val,  <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb60-22"><a aria-label="22"></a><span class="co">#&gt; p-val = 0.663893</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb60-4"><a aria-label="4"></a>p1   <span class="ot">&lt;-</span> bw_lm1 <span class="sc">|&gt;</span> <span class="fu">coef</span>() <span class="sc">|&gt;</span> <span class="fu">length</span>()</span>
+<span id="cb60-5"><a aria-label="5"></a>p2   <span class="ot">&lt;-</span> bw_lm2 <span class="sc">|&gt;</span> <span class="fu">coef</span>() <span class="sc">|&gt;</span> <span class="fu">length</span>()</span>
+<span id="cb60-6"><a aria-label="6"></a>q    <span class="ot">&lt;-</span> p2 <span class="sc">-</span> p1</span>
+<span id="cb60-7"><a aria-label="7"></a>s2   <span class="ot">&lt;-</span> rss1 <span class="sc">/</span> (n <span class="sc">-</span> p2)    <span class="co"># residual variance estimate from full model</span></span>
+<span id="cb60-8"><a aria-label="8"></a></span>
+<span id="cb60-9"><a aria-label="9"></a>F_stat <span class="ot">&lt;-</span> ((rss0 <span class="sc">-</span> rss1) <span class="sc">/</span> q) <span class="sc">/</span> s2</span>
+<span id="cb60-10"><a aria-label="10"></a>p_val  <span class="ot">&lt;-</span> <span class="fu">pf</span>(F_stat, <span class="at">df1 =</span> q, <span class="at">df2 =</span> n <span class="sc">-</span> p2, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb60-11"><a aria-label="11"></a></span>
+<span id="cb60-12"><a aria-label="12"></a>tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb60-13"><a aria-label="13"></a>  <span class="sc">~</span>Quantity, <span class="sc">~</span>Value,</span>
+<span id="cb60-14"><a aria-label="14"></a>  <span class="st">"$</span><span class="sc">\\</span><span class="st">text{RSS}_0$"</span>, rss0,</span>
+<span id="cb60-15"><a aria-label="15"></a>  <span class="st">"$</span><span class="sc">\\</span><span class="st">text{RSS}_1$"</span>, rss1,</span>
+<span id="cb60-16"><a aria-label="16"></a>  <span class="st">"$q$"</span>, q,</span>
+<span id="cb60-17"><a aria-label="17"></a>  <span class="st">"$s^2$"</span>, s2,</span>
+<span id="cb60-18"><a aria-label="18"></a>  <span class="st">"$F$"</span>, F_stat,</span>
+<span id="cb60-19"><a aria-label="19"></a>  <span class="st">"p-value"</span>, p_val</span>
+<span id="cb60-20"><a aria-label="20"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb60-21"><a aria-label="21"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-F-manual" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-F-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Parts of the <a href="#/def-partial-F-statistic">partial F-statistic</a>, computed by hand, for the sex-by-age <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> in the birth weights of 24 babies.
+</figcaption><div aria-describedby="tbl-F-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: right;">Value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\text{RSS}_0\)</span></td>
+<td style="text-align: right;">658770.747</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\text{RSS}_1\)</span></td>
+<td style="text-align: right;">652424.522</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(q\)</span></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s^2\)</span></td>
+<td style="text-align: right;">32621.226</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: right;">0.195</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">p-value</td>
+<td style="text-align: right;">0.664</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </figure>
 </div>
@@ -3060,17 +3140,46 @@ Table&nbsp;6
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><div id="tbl-LRT-manual" class="cell quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-LRT-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7
+      }</style></aside><p><a href="#/tbl-LRT-manual" class="quarto-xref">Table&nbsp;7</a> does the same for the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles" class="cross-site-xref">likelihood ratio test</a>.</p>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a>lambda <span class="ot">&lt;-</span> n <span class="sc">*</span> <span class="fu">log</span>(rss0 <span class="sc">/</span> rss1)</span>
+<span id="cb61-2"><a aria-label="2"></a>lrt_p_val <span class="ot">&lt;-</span> <span class="fu">pchisq</span>(lambda, <span class="at">df =</span> q, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb61-3"><a aria-label="3"></a></span>
+<span id="cb61-4"><a aria-label="4"></a>tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb61-5"><a aria-label="5"></a>  <span class="sc">~</span>Quantity, <span class="sc">~</span>Value,</span>
+<span id="cb61-6"><a aria-label="6"></a>  <span class="st">"$</span><span class="sc">\\</span><span class="st">lambda$"</span>, lambda,</span>
+<span id="cb61-7"><a aria-label="7"></a>  <span class="st">"$q </span><span class="sc">\\</span><span class="st">cdot F$"</span>, q <span class="sc">*</span> F_stat,</span>
+<span id="cb61-8"><a aria-label="8"></a>  <span class="st">"p-value of $</span><span class="sc">\\</span><span class="st">lambda$ from $</span><span class="sc">\\</span><span class="st">chi^2_q$"</span>, lrt_p_val</span>
+<span id="cb61-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb61-10"><a aria-label="10"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-LRT-manual" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-LRT-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat" class="cross-site-xref">Likelihood ratio statistic</a>, computed by hand, beside <span class="math inline">\(q \cdot F\)</span>, for the sex-by-age <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> in the birth weights of 24 babies.
 </figcaption><div aria-describedby="tbl-LRT-manual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a>lambda <span class="ot">&lt;-</span> n <span class="sc">*</span> <span class="fu">log</span>(rss0 <span class="sc">/</span> rss1)</span>
-<span id="cb61-2"><a aria-label="2"></a><span class="fu">cat</span>(<span class="st">"LRT statistic lambda ="</span>, lambda, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb61-3"><a aria-label="3"></a><span class="co">#&gt; LRT statistic lambda = 0.232323</span></span>
-<span id="cb61-4"><a aria-label="4"></a><span class="fu">cat</span>(<span class="st">"q * F               ="</span>, q <span class="sc">*</span> F_stat, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb61-5"><a aria-label="5"></a><span class="co">#&gt; q * F               = 0.194543</span></span>
-<span id="cb61-6"><a aria-label="6"></a><span class="fu">cat</span>(<span class="st">"LRT p-val (chi^2)   ="</span>, <span class="fu">pchisq</span>(lambda, <span class="at">df =</span> q, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb61-7"><a aria-label="7"></a><span class="co">#&gt; LRT p-val (chi^2)   = 0.629806</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: right;">Value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: right;">0.232</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(q \cdot F\)</span></td>
+<td style="text-align: right;">0.195</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">p-value of <span class="math inline">\(\lambda\)</span> from <span class="math inline">\(\chi^2_q\)</span>
+</td>
+<td style="text-align: right;">0.630</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </figure>
 </div>

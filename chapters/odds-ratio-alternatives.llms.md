@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -832,7 +832,7 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 
 > **NOTE:**
 >
-> *Proof*. Suppose that $Z$ is a [continuous random variable](https://morrison-lab.github.io/pds/#def-crv). (For a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $Z$, a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) replaces each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral).)
+> *Proof*. Suppose that $Z$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). (For a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $Z$, a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) replaces each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral).)
 >
 > $$\begin{aligned}
 > {\pi\mathopen{}\left(a\right)\mathclose{}}
@@ -1028,7 +1028,7 @@ Under three assumptions ([consistency](../chapters/causal-inference.llms.md#def-
 
 > **NOTE:**
 >
-> *Proof*. Suppose that $Z$ is a [continuous random variable](https://morrison-lab.github.io/pds/#def-crv). (For a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $Z$, a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) replaces each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral).)
+> *Proof*. Suppose that $Z$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). (For a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $Z$, a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) replaces each [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral).)
 >
 > $$\begin{aligned}
 > \pi_{a}
@@ -1679,10 +1679,10 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 18](
 > $$\begin{aligned}
 > \sum_{i : A_i = a_0} (Y_i - \hat{\mu}_i)
 > &= \sum_{i=1}^{n} (Y_i - \hat{\mu}_i)
-> - \sum_{a\neq a_0} \sum_{i : A_i = a} (Y_i - \hat{\mu}_i)
+> - \sum_{a\in {\mathcal{R}(A) \setminus {\mathopen{}\left\{a_0\right\}\mathclose{}}}} \sum_{i : A_i = a} (Y_i - \hat{\mu}_i)
 > && \text{(split by level)}
 > \\
-> &= 0 - \sum_{a\neq a_0} 0
+> &= 0 - \sum_{a\in {\mathcal{R}(A) \setminus {\mathopen{}\left\{a_0\right\}\mathclose{}}}} 0
 > && \text{(every sum is 0)}
 > \\
 > &= 0
@@ -2536,7 +2536,7 @@ cat("95% Percentile CI: (",
 
 > **NOTE:**
 >
-> *Remark 11* (The expectation in the definition is a weighted average). [Equation 88](#eq-def-collapsibility) takes a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of $\theta(Z)$ over the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) of $Z$. The [law of the unconscious statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus) writes that average out for a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) and for a [continuous](https://morrison-lab.github.io/pds/#def-crv) $Z$:
+> *Remark 11* (The expectation in the definition is a weighted average). [Equation 88](#eq-def-collapsibility) takes a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of $\theta(Z)$ over the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) of $Z$. The [law of the unconscious statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus) writes that average out for a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) and for a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $Z$:
 >
 > $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 > \begin{cases}

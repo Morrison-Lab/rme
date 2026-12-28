@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -291,9 +291,9 @@ Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 >
 > $$\begin{aligned}
 > \sum_{k=1}^{K+1} C_k(X)
-> &= C_j(X) + \sum_{k \ne j} C_k(X)
+> &= C_j(X) + \sum_{k=1,\, k \ne j}^{K+1} C_k(X)
 > && \text{(separate the term for bin } j \text{)}
-> \\ &= 1 + \sum_{k \ne j} 0
+> \\ &= 1 + \sum_{k=1,\, k \ne j}^{K+1} 0
 > && \text{(substitute the value of each indicator)}
 > \\ &= 1
 > && \text{(add)}
@@ -314,7 +314,7 @@ Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 >
 > $$y_{i}= \beta_0 + \beta_2 C_2(x_{i}) + \beta_3 C_3(x_{i}) + \cdots + \beta_{K+1} C_{K+1}(x_{i}) + \varepsilon_i \tag{4}$$
 
-One [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) is left out because of [Theorem 1](#thm-bin-indicator-sum). All $K+1$ [bin indicators](#def-bin-indicator) together with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) would be [linearly dependent](https://morrison-lab.github.io/lads/#def-linear-dependence).
+One [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) is left out because of [Theorem 1](#thm-bin-indicator-sum). All $K+1$ [bin indicators](#def-bin-indicator) together with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) would be [linearly dependent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent).
 
 The model has $K$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the bins, one for each bin except the reference bin, plus the intercept term.
 

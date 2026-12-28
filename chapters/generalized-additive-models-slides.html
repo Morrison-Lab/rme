@@ -589,9 +589,9 @@ Figure&nbsp;1: The three <a href="#/def-bin-indicator">bin indicators</a> for th
 <p><span id="eq-prf-bin-indicator-sum"><span class="math display">\[
 \begin{aligned}
 \sum_{k=1}^{K+1} C_k(X)
-&amp;= C_j(X) + \sum_{k \ne j} C_k(X)
+&amp;= C_j(X) + \sum_{k=1,\, k \ne j}^{K+1} C_k(X)
 &amp;&amp; \text{(separate the term for bin } j \text{)}
-\\ &amp;= 1 + \sum_{k \ne j} 0
+\\ &amp;= 1 + \sum_{k=1,\, k \ne j}^{K+1} 0
 &amp;&amp; \text{(substitute the value of each indicator)}
 \\ &amp;= 1
 &amp;&amp; \text{(add)}
@@ -609,7 +609,7 @@ Figure&nbsp;1: The three <a href="#/def-bin-indicator">bin indicators</a> for th
 <p>A <strong>step-function regression</strong> model is a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a> whose <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are the <a href="#/def-bin-indicator">bin indicators</a> of one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>, except the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> of one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bin</a>, which is the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference category</a> <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 293]</a></span>. With bin 1 as the reference category, the model is:</p>
 <p><span id="eq-def-step-function-regression"><span class="math display">\[y_{i}= \beta_0 + \beta_2 C_2(x_{i}) + \beta_3 C_3(x_{i}) + \cdots + \beta_{K+1} C_{K+1}(x_{i}) + \varepsilon_i \tag{4}\]</span></span></p>
 </div>
-<aside class="notes"><p>One <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bin</a> is left out because of <a href="#/thm-bin-indicator-sum" class="quarto-xref">Theorem&nbsp;1</a>. All <span class="math inline">\(K+1\)</span> <a href="#/def-bin-indicator">bin indicators</a> together with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> would be <a href="https://morrison-lab.github.io/lads/#def-linear-dependence" class="cross-site-xref">linearly dependent</a>.</p>
+<aside class="notes"><p>One <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bin</a> is left out because of <a href="#/thm-bin-indicator-sum" class="quarto-xref">Theorem&nbsp;1</a>. All <span class="math inline">\(K+1\)</span> <a href="#/def-bin-indicator">bin indicators</a> together with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> would be <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly dependent</a>.</p>
 <p>The model has <span class="math inline">\(K\)</span> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> for the bins, one for each bin except the reference bin, plus the intercept term.</p>
 <ul>
 <li>

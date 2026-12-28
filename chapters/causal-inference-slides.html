@@ -2359,10 +2359,7 @@ Figure&nbsp;12: Directed Acyclic Graph (DAG) for the HERS study. <code>HT</code>
       }</style></aside></section><section id="sec-pred-sel-hers-adjust" class="slide level2" data-number="4.5"><h2>
 <span class="header-section-number">4.5</span> What variables should we adjust for?</h2>
 <p>Using DAG theory, we can identify the minimum adjustment set needed to estimate the total causal effect of HT on CHD.</p>
-<div id="tbl-hers-adj" class="cell quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-hers-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3
-</figcaption><div aria-describedby="tbl-hers-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">adjustmentSets</span>(</span>
 <span id="cb22-2"><a aria-label="2"></a>  hers_dag,</span>
 <span id="cb22-3"><a aria-label="3"></a>  <span class="at">exposure =</span> <span class="st">"HT"</span>,</span>
@@ -2371,8 +2368,6 @@ Table&nbsp;3
 <span id="cb22-6"><a aria-label="6"></a>)</span>
 <span id="cb22-7"><a aria-label="7"></a><span class="co">#&gt;  {}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-</div>
-</figure>
 </div>
 <aside class="notes"><p>Since HT was randomized in HERS, there are no <a href="#/def-backdoor-criterion">backdoor paths</a> from HT to CHD. The <code>adjustmentSets()</code> function confirms that no adjustment is needed to estimate the total causal effect of HT on CHD.</p>
 <p>The variables <code>LDL</code> and <code>HDL</code> are <a href="#/def-mediator">mediators</a> on the path HT → LDL/HDL → CHD, so they should <strong>not</strong> be included when estimating the <em>total</em> causal effect of HT on CHD.</p>
@@ -2413,7 +2408,7 @@ Table&nbsp;3
 <span id="cb23-13"><a aria-label="13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#/tbl-hers-ldl-full" class="quarto-xref">Table&nbsp;4</a> shows that the two groups were alike before treatment.</p>
+<p><a href="#/tbl-hers-ldl-full" class="quarto-xref">Table&nbsp;3</a> shows that the two groups were alike before treatment.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">library</span>(gtsummary)</span>
 <span id="cb24-2"><a aria-label="2"></a></span>
 <span id="cb24-3"><a aria-label="3"></a>hers_ldl <span class="sc">|&gt;</span></span>
@@ -2426,7 +2421,7 @@ Table&nbsp;3
 <span id="cb24-10"><a aria-label="10"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ldl-full" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ldl-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Baseline variables and year 1 LDL in HERS, for each assigned treatment.
+Table&nbsp;3: Baseline variables and year 1 LDL in HERS, for each assigned treatment.
 </figcaption><div aria-describedby="tbl-hers-ldl-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3012,7 +3007,7 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/exploratory-descript
 <span id="cb26-6"><a aria-label="6"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ldl-unadj" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ldl-unadj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression</a> for year 1 LDL in HERS.
+Table&nbsp;4: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression</a> for year 1 LDL in HERS.
 </figcaption><div aria-describedby="tbl-hers-ldl-unadj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3508,7 +3503,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
 </div>
 </figure>
 </div>
-<p>In <a href="#/tbl-hers-ldl-unadj" class="quarto-xref">Table&nbsp;5</a>, <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> LDL after one year is 15.4 mg/dL less on hormone therapy than on placebo. This gap is 11% of the placebo mean. It agrees with the 11% that the HERS investigators reported <span class="citation" data-cites="HulleyStephen1998RToE"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
+<p>In <a href="#/tbl-hers-ldl-unadj" class="quarto-xref">Table&nbsp;4</a>, <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> LDL after one year is 15.4 mg/dL less on hormone therapy than on placebo. This gap is 11% of the placebo mean. It agrees with the 11% that the HERS investigators reported <span class="citation" data-cites="HulleyStephen1998RToE"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </section><section class="slide level2"><h3 id="adjusted-model">Adjusted model</h3>
 <p>In a <a href="#/sec-causal-rct">randomized trial</a>, treatment assignment is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of pre-treatment <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>, so we do not need to adjust for them to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the causal effect. Adjusting for strong <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> can still improve <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precision</a>. The strongest predictor here is baseline LDL. Unlike LDL during the trial, it is not a <a href="#/def-mediator">mediator</a>, because it was measured before treatment started.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>model_ldl_adj <span class="ot">&lt;-</span></span>
@@ -3519,7 +3514,7 @@ Table&nbsp;5: Unadjusted <a href="../chapters/Linear-models-overview.html#def-lm
 <span id="cb27-6"><a aria-label="6"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ldl-adj" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Linear regression</a> for year 1 LDL in HERS, adjusted for baseline variables.
+Table&nbsp;5: <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Linear regression</a> for year 1 LDL in HERS, adjusted for baseline variables.
 </figcaption><div aria-describedby="tbl-hers-ldl-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -4069,14 +4064,14 @@ Table&nbsp;6: <a href="../chapters/Linear-models-overview.html#def-lm-general-fo
 </div>
 </figure>
 </div>
-<p>In <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;6</a>, the gap is 15.6 mg/dL, close to the unadjusted one, as we expect in a randomized trial. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> is 20% narrower.</p>
+<p>In <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;5</a>, the gap is 15.6 mg/dL, close to the unadjusted one, as we expect in a randomized trial. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> is 20% narrower.</p>
 </section><section id="sec-pred-sel-wcgs-dag" class="slide level2" data-number="4.7"><h2>
 <span class="header-section-number">4.7</span> An observational study example: WCGS</h2>
 <p>The HERS study is a randomized trial, so <a href="#/def-confounding-obs">confounding</a> of the treatment-outcome relationship is not a concern. To illustrate DAG-guided <a href="#/def-confounder">confounder</a> selection in an <strong>observational study</strong>, we use the Western Collaborative Group Study (WCGS).</p>
 <p>The WCGS was a prospective cohort study of 3,154 men employed by California companies, followed from 1960 to 1969 <span class="citation" data-cites="rosenman1975coronary"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>. The exposure of primary interest is <strong>Type A behavior pattern</strong> (a personality trait characterized by competitive drive, time urgency, and hostility), hypothesized to increase CHD <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> independently of classic cardiovascular <a href="../chapters/Intro-to-GLMs.html#def-predictors">risk factors</a>.</p>
 <div id="tbl-wcgs-data-dictionary" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-wcgs-data-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7
+Table&nbsp;6
 </figcaption><div aria-describedby="tbl-wcgs-data-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <p>Data dictionary for key WCGS variables used in the DAG and examples.</p>
 <table class="caption-top">
@@ -4604,7 +4599,7 @@ Figure&nbsp;18: <a href="../chapters/Linear-models-overview.html#def-fitted-valu
       }</style></aside></section><section id="sec-causal-hers-ldl-adj" class="slide level2" data-number="5.3"><h2>
 <span class="header-section-number">5.3</span> Example: regression adjustment for LDL in HERS</h2>
 <p>The HERS diagram in <a href="#/fig-hers-dag" class="quarto-xref">Figure&nbsp;12</a> shows that <code>LDL</code> and <code>HDL</code> during the trial are <a href="#/def-mediator">mediators</a> of the HT → CHD pathway. We should not adjust for them when we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the effect of HT on CHD through all pathways.</p>
-<p>To estimate the effect of HT on LDL itself, we use a separate <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> with year 1 LDL as the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, as in <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;6</a>. <a href="#/sec-causal-g-computation">G-computation</a> uses that model to <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> each woman’s year 1 LDL twice, once with HT and once with placebo:</p>
+<p>To estimate the effect of HT on LDL itself, we use a separate <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> with year 1 LDL as the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, as in <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;5</a>. <a href="#/sec-causal-g-computation">G-computation</a> uses that model to <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> each woman’s year 1 LDL twice, once with HT and once with placebo:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>ldl_gcomp <span class="ot">&lt;-</span> <span class="fu">sapply</span>(</span>
 <span id="cb35-2"><a aria-label="2"></a>  <span class="fu">c</span>(<span class="at">HT =</span> <span class="st">"HT"</span>, <span class="at">Placebo =</span> <span class="st">"Placebo"</span>),</span>
@@ -4620,7 +4615,7 @@ Figure&nbsp;18: <a href="../chapters/Linear-models-overview.html#def-fitted-valu
 <span id="cb35-12"><a aria-label="12"></a><span class="co">#&gt; 124.470 140.027</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Subtracting the second <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> from the first gives -15.56 mg/dL. The HT <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> in <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;6</a> is the same number, -15.56 mg/dL, because the model is linear and has no <a href="../chapters/Intro-to-GLMs.html#def-interaction">interactions</a> with treatment.</p>
+<p>Subtracting the second <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> from the first gives -15.56 mg/dL. The HT <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> in <a href="#/tbl-hers-ldl-adj" class="quarto-xref">Table&nbsp;5</a> is the same number, -15.56 mg/dL, because the model is linear and has no <a href="../chapters/Intro-to-GLMs.html#def-interaction">interactions</a> with treatment.</p>
 </section><section id="sec-causal-measurement-error" class="slide level2" data-number="5.4"><h2>
 <span class="header-section-number">5.4</span> Measurement error</h2>
 <p>Regression adjustment treats the recorded values of the exposure, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, and the <a href="#/def-confounder">confounders</a> as the true values. Many epidemiologic variables are recorded with error, such as a person’s usual blood pressure, cholesterol, or diet.</p>
@@ -5478,7 +5473,7 @@ Figure&nbsp;29: Gaps between Type A and Type B men in the WCGS study, before and
 <span id="cb54-33"><a aria-label="33"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-ps-wcgs-ipw" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ps-wcgs-ipw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8: <a href="#/def-ipw">Inverse probability weighted</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> for CHD and Type A behavior in WCGS, with four choices of <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>.
+Table&nbsp;7: <a href="#/def-ipw">Inverse probability weighted</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> for CHD and Type A behavior in WCGS, with four choices of <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>.
 </figcaption><div aria-describedby="tbl-ps-wcgs-ipw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -5516,7 +5511,7 @@ Table&nbsp;8: <a href="#/def-ipw">Inverse probability weighted</a> <a href="../c
 </div>
 </figure>
 </div>
-<p>In <a href="#/tbl-ps-wcgs-ipw" class="quarto-xref">Table&nbsp;8</a>:</p>
+<p>In <a href="#/tbl-ps-wcgs-ipw" class="quarto-xref">Table&nbsp;7</a>:</p>
 <ul>
 <li>Weighting by age, the only <a href="#/def-confounder">confounder</a> in <a href="#/fig-wcgs-dag" class="quarto-xref">Figure&nbsp;14</a>, moves the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> from 2.37 to 2.21.</li>
 <li>Adding BMI, blood pressure, and cholesterol moves it to 2.00. If the diagram is right, this number and the one for age alone both <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the effect through all pathways.</li>
@@ -5541,7 +5536,7 @@ Table&nbsp;8: <a href="#/def-ipw">Inverse probability weighted</a> <a href="../c
 <li>An unrecorded variable affects both of them. Then including blood pressure helps to block that path.</li>
 </ul>
 <p>This check cannot tell us which one is right. That choice needs knowledge about the subject, so a report should show the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> with and without blood pressure.</p>
-<aside class="notes"><p>The <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> in <a href="#/tbl-ps-wcgs-ipw" class="quarto-xref">Table&nbsp;8</a> use robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>, which allow for the <a href="#/def-ipw">weights</a> <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 12]</a></span>. The standard errors that a weighted <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> prints are for a different kind of weight, such as the number of people who share the same values.</p>
+<aside class="notes"><p>The <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> in <a href="#/tbl-ps-wcgs-ipw" class="quarto-xref">Table&nbsp;7</a> use robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>, which allow for the <a href="#/def-ipw">weights</a> <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 12]</a></span>. The standard errors that a weighted <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> prints are for a different kind of weight, such as the number of people who share the same values.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

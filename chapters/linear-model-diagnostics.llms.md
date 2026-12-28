@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 19:12:56 (UTC)
+Last modified: 2026-12-28: 20:38:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2379,25 +2379,45 @@ In [Figure 29](#fig-plos-log), the [logarithmic](https://morrison-lab.github.io
 
 ##### Model selection
 
-Show R code
-
-``` downlit
-anova(lm_PLOS_linear, lm_PLOS_quad)
-```
+[Table 5](#tbl-plos-lin-quad-anova) compares the linear and [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) fits.
 
 > **NOTE:**
 >
-> Table 5: linear vs quadratic
+> Show R code
+>
+> ``` downlit
+> anova(lm_PLOS_linear, lm_PLOS_quad) |>
+>   tibble::as_tibble() |>
+>   dplyr::mutate(`Pr(>F)` = scales::pvalue(`Pr(>F)`)) |>
+>   knitr::kable(digits = 3)
+> ```
+>
+> | Res.Df |    RSS |  Df | Sum of Sq |      F | Pr(\>F) |
+> |-------:|-------:|----:|----------:|-------:|:--------|
+> |    876 | 947502 |  NA |        NA |     NA | NA      |
+> |    875 | 880950 |   1 |   66551.6 | 66.102 | \<0.001 |
+>
+> Table 5: [Partial F-test](../chapters/linear-models-fit-and-selection.llms.md#sec-partial-F-test) of the [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) (row 1) against the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) model, for [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) title length in PLOS Medicine articles. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last four cells are `NA`.
 
-Show R code
-
-``` downlit
-anova(lm_PLOS_quad, lm_PLOS_cub)
-```
+[Table 6](#tbl-plos-quad-cub-anova) compares the quadratic and [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) fits.
 
 > **NOTE:**
 >
-> Table 6: quadratic vs cubic
+> Show R code
+>
+> ``` downlit
+> anova(lm_PLOS_quad, lm_PLOS_cub) |>
+>   tibble::as_tibble() |>
+>   dplyr::mutate(`Pr(>F)` = scales::pvalue(`Pr(>F)`)) |>
+>   knitr::kable(digits = 3)
+> ```
+>
+> | Res.Df |    RSS |  Df | Sum of Sq |      F | Pr(\>F) |
+> |-------:|-------:|----:|----------:|-------:|:--------|
+> |    875 | 880950 |  NA |        NA |     NA | NA      |
+> |    874 | 865933 |   1 |   15017.5 | 15.157 | \<0.001 |
+>
+> Table 6: [Partial F-test](../chapters/linear-models-fit-and-selection.llms.md#sec-partial-F-test) of the [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) model (row 1) against the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) model, for [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) title length in PLOS Medicine articles. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last four cells are `NA`.
 
 ------------------------------------------------------------------------
 
