@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-28: 17:26:09 (UTC)
+Last modified: 2026-12-28: 18:48:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1587,7 +1587,7 @@ Predictor selection is the process of choosing appropriate variables for inclusi
 
 - Pre-specify well-motivated candidate predictors.
 - Use [cross-validation](#def-kfold) of a target PE measure to select among models without [overfitting](#def-overfitting).
-- [Shrinkage](https://morrison-lab.github.io/lds/chapters/regularization.html) methods ([LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso), ridge) are effective when there are many candidates.
+- [Shrinkage](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-regularization) methods ([LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso), ridge) are effective when there are many candidates.
 
 **For evaluating a predictor of primary interest** (Goal 2):
 

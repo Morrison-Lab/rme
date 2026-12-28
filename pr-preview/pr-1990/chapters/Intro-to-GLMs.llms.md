@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 17:26:09 (UTC)
+Last modified: 2026-12-28: 18:48:28 (UTC)
 
 # 1 Introduction
 
@@ -1138,7 +1138,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >
 > **Definition 10 (Interaction)**
 >
-> Consider a [regression model](#def-regression-model) whose [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two [covariates](#def-predictors) $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the [difference](https://morrison-lab.github.io/mds/#def-difference) in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[19, Ch. 6\]](#ref-dobson4e), [\[25\]](#ref-wiktionary_interaction).
+> Consider a [regression model](#def-regression-model) whose [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two [covariates](#def-predictors) $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[19, Ch. 6\]](#ref-dobson4e), [\[25\]](#ref-wiktionary_interaction).
 
 [Definition 10](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 10](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
@@ -1171,7 +1171,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > $$\eta(x, z) = 1 + 2x+ 3z + 4xz
 > \tag{19}$$
 >
-> The [difference](https://morrison-lab.github.io/mds/#def-difference) in $\eta$ per unit difference in $x$, at the same value of $z$, is:
+> The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta$ per unit difference in $x$, at the same value of $z$, is:
 >
 > $$\begin{aligned}
 > \eta(x+ 1, z) - \eta(x, z)
@@ -1217,7 +1217,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > $$\eta(x, z) = 1 + 2x+ 3z
 > \tag{21}$$
 >
-> The [difference](https://morrison-lab.github.io/mds/#def-difference) in $\eta$ per unit difference in $x$, at the same value of $z$, is:
+> The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta$ per unit difference in $x$, at the same value of $z$, is:
 >
 > $$\begin{aligned}
 > \eta(x+ 1, z) - \eta(x, z)

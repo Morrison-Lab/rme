@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-28: 17:26:09 (UTC)
+Last modified: 2026-12-28: 18:48:28 (UTC)
 
 # Acknowledgements
 
@@ -285,7 +285,7 @@ In contrast with the other covariates (represented by $\mathord{\smash[b]{\under
 
 # 2 Interpreting Poisson regression models
 
-Applying the [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) to the log-rate [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ shows that $\beta_j$ is the [difference](https://morrison-lab.github.io/mds/#def-difference) in log-rates per one-unit increase in $x_j$, when every other [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) keeps the same value (its reference value, if the model has [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction)).
+Applying the [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) to the log-rate [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ shows that $\beta_j$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in log-rates per one-unit increase in $x_j$, when every other [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) keeps the same value (its reference value, if the model has [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction)).
 
 Differences on the log-rate scale become ratios on the rate scale, because exponentiating a difference yields a quotient:
 
@@ -1041,7 +1041,7 @@ irr <- exp(coef(glm1))
 > \end{aligned}
 > \tag{26}$$
 >
-> Let $\mu_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i= k} \mu_i> 0$ be group $k$’s [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) mean. Because $x_i^2 = x_i$ for $x_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, $\sum_{i=1}^nx_i^2 \mu_i= \sum_{i=1}^nx_i\mu_i= \mu_{\cdot 1}$ and $\sum_{i=1}^n\mu_i= \mu_{\cdot 0} + \mu_{\cdot 1}$, so the [Hessian](https://morrison-lab.github.io/mds/#def-hessian) of $\ell$ is
+> Let $\mu_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i= k} \mu_i> 0$ be group $k$’s [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) mean. Because $x_i^2 = x_i$ for $x_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, $\sum_{i=1}^nx_i^2 \mu_i= \sum_{i=1}^nx_i\mu_i= \mu_{\cdot 1}$ and $\sum_{i=1}^n\mu_i= \mu_{\cdot 0} + \mu_{\cdot 1}$, so the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) of $\ell$ is
 >
 > $$\underbrace{\ell''}_{2 \times 2}
 > = -\underbrace{\begin{bmatrix}
@@ -1776,7 +1776,7 @@ $$\begin{aligned}
 >   doctors$rate[doctors$smoking == "non-smoker"]
 > ```
 >
-> The [rate ratio](#def-rate-ratio-patterns) for smoking is largest in the youngest group, but few men die of coronary disease at that age. The [difference](https://morrison-lab.github.io/mds/#def-difference) between the two observed [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) grows from 50 deaths per 100,000 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) at ages 35 to 44 to 386 at ages 65 to 74. In the oldest group, the difference is -202, because the smokers’ observed rate is below the non-smokers’ rate. So whether smoking matters more at younger or at older ages depends on whether we compare groups with a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) or with a difference.
+> The [rate ratio](#def-rate-ratio-patterns) for smoking is largest in the youngest group, but few men die of coronary disease at that age. The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two observed [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) grows from 50 deaths per 100,000 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) at ages 35 to 44 to 386 at ages 65 to 74. In the oldest group, the difference is -202, because the smokers’ observed rate is below the non-smokers’ rate. So whether smoking matters more at younger or at older ages depends on whether we compare groups with a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) or with a difference.
 
 ## 5.3 Exact test for two rates
 
@@ -2080,7 +2080,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 
 > **NOTE:**
 >
-> **Definition 6 (Sign function)** The **sign function** $\operatorname{sign}$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a [real number](https://morrison-lab.github.io/mcs/#def-real-number) $x$ whose value is $1$, $0$, or $-1$ [\[12\]](#ref-wiktionary_sign_function), [\[13\]](#ref-wikipedia_sign_function):
+> **Definition 6 (Sign function)** The **sign function** $\operatorname{sign}$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$ whose value is $1$, $0$, or $-1$ [\[12\]](#ref-wiktionary_sign_function), [\[13\]](#ref-wikipedia_sign_function):
 >
 > $$\operatorname{sign}(x) \stackrel{\text{def}}{=}
 > \begin{cases}
@@ -2158,7 +2158,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > \end{aligned}
 > \tag{65}$$
 >
-> For $y_i> 0$, the [difference](https://morrison-lab.github.io/mds/#def-difference) between the saturated and [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) terms is
+> For $y_i> 0$, the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the saturated and [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) terms is
 >
 > $$\begin{aligned}
 > \ell_{\text{full}}(y_i) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; y_i)

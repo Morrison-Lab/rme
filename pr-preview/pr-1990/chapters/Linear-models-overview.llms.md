@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 17:26:09 (UTC)
+Last modified: 2026-12-28: 18:48:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -973,7 +973,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 >
 >     1.  If $x_j$ is [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), find the [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) $\frac{\partial}{\partial x_j}\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 >
->     2.  If $x_j$ is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), find the [difference](https://morrison-lab.github.io/mds/#def-difference) for one unit, $\left.{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right|_{x_j = a+1} - \left.{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right|_{x_j = a}$.
+>     2.  If $x_j$ is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), find the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) for one unit, $\left.{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right|_{x_j = a+1} - \left.{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right|_{x_j = a}$.
 >
 > 3.  Set the other covariates to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level). If the result of step 2 still contains other covariates, substitute the reference level of each one. This substitution removes the [interaction terms](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) and leaves $\beta_j$ alone.
 >
@@ -1003,7 +1003,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 >
 > No other [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is left, so step 3 changes nothing. The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) mean birthweight with respect to gestational age, for either sex.
 >
-> Sex is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), so step 2 takes a [difference](https://morrison-lab.github.io/mds/#def-difference):
+> Sex is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), so step 2 takes a [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference):
 >
 > $$\begin{aligned}
 > \eta(1,a) - \eta(0,a)
@@ -1092,7 +1092,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 
 > **NOTE:**
 >
-> *Remark 3* (An interaction coefficient takes step 2 twice). For an [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{jk}$, apply step 2 of the [general procedure](#def-coef-interp-procedure) once for each of the two [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). First [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) or [difference](https://morrison-lab.github.io/mds/#def-difference) the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with respect to $x_j$. The result is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $x_j$, as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x_k$. Then differentiate or difference that [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $x_k$. The result is the change in slopes, which equals $\beta_{jk}$.
+> *Remark 3* (An interaction coefficient takes step 2 twice). For an [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{jk}$, apply step 2 of the [general procedure](#def-coef-interp-procedure) once for each of the two [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). First [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) or [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with respect to $x_j$. The result is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $x_j$, as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $x_k$. Then differentiate or difference that [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $x_k$. The result is the change in slopes, which equals $\beta_{jk}$.
 
 > **NOTE:**
 >
@@ -1309,7 +1309,7 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 > \end{aligned}
 > \tag{43}$$
 >
-> The same steps for each sex give the [difference](https://morrison-lab.github.io/mds/#def-difference) between the two slopes:
+> The same steps for each sex give the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two slopes:
 >
 > $$\begin{aligned}
 > \gamma_{A^*M}
@@ -1329,7 +1329,7 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 > > | Symbol | Meaning in symbols | Meaning in words |
 > > |:---|:---|:---|
 > > | $\gamma_0$ | ${{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=32\right]\mathclose{}}}$ | Mean birthweight of females born at 32 weeks |
-> > | $\gamma_M$ | ${{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=32\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=32\right]\mathclose{}}}$ | [Difference](https://morrison-lab.github.io/mds/#def-difference) in mean birthweight at 32 weeks, males minus females |
+> > | $\gamma_M$ | ${{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=32\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=32\right]\mathclose{}}}$ | [Difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in mean birthweight at 32 weeks, males minus females |
 > > | $\gamma_{A^*}$ | $\frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}$ | Change in mean birthweight per week of age, for females |
 > > | $\gamma_{A^*M}$ | $\frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} - \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}$ | Difference between the two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to age, males minus females |
 > >
@@ -2500,7 +2500,7 @@ $$\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3e
 >
 > **Example 9 (Hessian of the birthweight model)**
 >
-> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), we replace $\sigma^2$ in the [Hessian](https://morrison-lab.github.io/mds/#def-hessian) by $\hat{\sigma}^2 = 32621$ g$^2$. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) divides the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $\varepsilon_i^2$ by $24 - 4 = 20$, not by 24 as in [Example 6](#exm-linreg-loglik), because R uses it for [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error):
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), we replace $\sigma^2$ in the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) by $\hat{\sigma}^2 = 32621$ g$^2$. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) divides the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $\varepsilon_i^2$ by $24 - 4 = 20$, not by 24 as in [Example 6](#exm-linreg-loglik), because R uses it for [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error):
 >
 > Show R code
 >

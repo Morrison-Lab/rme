@@ -74,6 +74,10 @@
      "title": "Alternatives to Reporting Odds Ratios"
     },
     {
+     "page": "binary-outcome-link-functions",
+     "title": "Other Link Functions for Binary Outcomes"
+    },
+    {
      "page": "count-regression",
      "title": "Models for Count Outcomes"
     },
@@ -1452,6 +1456,56 @@
    "position": 6
   },
   {
+   "id": "rme/binary-outcome-link-functions#def-additive-risk-model",
+   "site": "rme",
+   "page": "binary-outcome-link-functions",
+   "div": "def-additive-risk-model",
+   "kind": "def",
+   "title": "Additive risk model",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/binary-outcome-link-functions#def-log-binomial-model",
+   "site": "rme",
+   "page": "binary-outcome-link-functions",
+   "div": "def-log-binomial-model",
+   "kind": "def",
+   "title": "Log-binomial model",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/binary-outcome-link-functions#def-modified-poisson",
+   "site": "rme",
+   "page": "binary-outcome-link-functions",
+   "div": "def-modified-poisson",
+   "kind": "def",
+   "title": "Modified Poisson regression",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/binary-outcome-link-functions#thm-additive-risk-rd",
+   "site": "rme",
+   "page": "binary-outcome-link-functions",
+   "div": "thm-additive-risk-rd",
+   "kind": "thm",
+   "title": "In an additive risk model, coefficients are risk differences",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "rme/binary-outcome-link-functions#thm-log-binomial-rr",
+   "site": "rme",
+   "page": "binary-outcome-link-functions",
+   "div": "thm-log-binomial-rr",
+   "kind": "thm",
+   "title": "In a log-binomial model, exponentiated coefficients are risk ratios",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "rme/building-cox-models#cor-fine-gray-cif",
    "site": "rme",
    "page": "building-cox-models",
@@ -2699,7 +2753,7 @@
    "kind": "cor",
    "title": "Without covariates, the Breslow estimator is the Nelson-Aalen estimator",
    "external": false,
-   "position": 26
+   "position": 28
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-ph-first-order-interval-fail-prob",
@@ -2719,7 +2773,7 @@
    "kind": "cor",
    "title": "The log partial likelihood is concave",
    "external": false,
-   "position": 25
+   "position": 27
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
@@ -2739,7 +2793,7 @@
    "kind": "def",
    "title": "Breslow's partial likelihood for tied failures",
    "external": false,
-   "position": 30
+   "position": 32
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-efron-ties",
@@ -2749,7 +2803,7 @@
    "kind": "def",
    "title": "Efron's partial likelihood for tied failures",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-first-order-interval-fail-prob",
@@ -2799,7 +2853,7 @@
    "kind": "def",
    "title": "Risk-set covariate covariance matrix",
    "external": false,
-   "position": 23
+   "position": 25
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean",
@@ -2809,7 +2863,7 @@
    "kind": "def",
    "title": "Risk-set covariate mean",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-risk-set-score",
@@ -2857,9 +2911,9 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-ph-breslow-closes-loop",
    "kind": "lem",
-   "title": "The profile likelihood at the MLE recovers the partial likelihood",
+   "title": "The likelihood at the best jumps is a constant times the partial likelihood",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-mle",
@@ -2867,9 +2921,9 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-ph-breslow-mle",
    "kind": "lem",
-   "title": "Profile maximum likelihood estimate of each point mass",
+   "title": "The best jump is one divided by the risk-set score total",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-point-mass",
@@ -2877,9 +2931,9 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-ph-breslow-point-mass",
    "kind": "lem",
-   "title": "Point-mass optimality of the profile baseline hazard",
+   "title": "A jump between the event times lowers the likelihood or leaves it the same",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-profile-lik",
@@ -2887,9 +2941,19 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-ph-breslow-profile-lik",
    "kind": "lem",
-   "title": "Profile likelihood in terms of point masses",
+   "title": "The likelihood of a step function has one factor for each event time",
    "external": false,
-   "position": 17
+   "position": 18
+  },
+  {
+   "id": "rme/fitting-proportional-hazards-models#lem-ph-censored-lik",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "lem-ph-censored-lik",
+   "kind": "lem",
+   "title": "The censored-data likelihood is a product of baseline and covariate factors",
+   "external": false,
+   "position": 16
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-event-chain-rule",
@@ -2942,6 +3006,16 @@
    "position": 4
   },
   {
+   "id": "rme/fitting-proportional-hazards-models#thm-breslow-maximizes",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "thm-breslow-maximizes",
+   "kind": "thm",
+   "title": "The Breslow estimator maximizes the likelihood when the coefficients are given",
+   "external": false,
+   "position": 20
+  },
+  {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-factored-lik",
    "site": "rme",
    "page": "fitting-proportional-hazards-models",
@@ -2959,7 +3033,7 @@
    "kind": "thm",
    "title": "The full Hessian for the coefficients is minus a weighted sum of outer products",
    "external": false,
-   "position": 29
+   "position": 31
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-loglik",
@@ -2969,7 +3043,7 @@
    "kind": "thm",
    "title": "The full log-likelihood is a sum over the subjects",
    "external": false,
-   "position": 27
+   "position": 29
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-score",
@@ -2979,7 +3053,7 @@
    "kind": "thm",
    "title": "The full score is a sum of covariate vectors times observed minus expected events",
    "external": false,
-   "position": 28
+   "position": 30
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
@@ -2989,7 +3063,7 @@
    "kind": "thm",
    "title": "The partial Hessian is minus the sum of the risk-set covariance matrices",
    "external": false,
-   "position": 24
+   "position": 26
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik",
@@ -2999,7 +3073,7 @@
    "kind": "thm",
    "title": "The log partial likelihood is a sum over the event times",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-score",
@@ -3009,7 +3083,7 @@
    "kind": "thm",
    "title": "The partial score is a sum of observed minus expected covariates",
    "external": false,
-   "position": 22
+   "position": 24
   },
   {
    "id": "rme/generalized-additive-models#def-b-spline-basis",
@@ -5602,16 +5676,6 @@
    "position": 14
   },
   {
-   "id": "rme/odds-ratio-alternatives#def-additive-risk-model",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "def-additive-risk-model",
-   "kind": "def",
-   "title": "Additive risk model",
-   "external": false,
-   "position": 38
-  },
-  {
    "id": "rme/odds-ratio-alternatives#def-bootstrap-marginal-rd",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -5722,26 +5786,6 @@
    "position": 15
   },
   {
-   "id": "rme/odds-ratio-alternatives#def-log-binomial-model",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "def-log-binomial-model",
-   "kind": "def",
-   "title": "Log-binomial model",
-   "external": false,
-   "position": 35
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#def-modified-poisson",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "def-modified-poisson",
-   "kind": "def",
-   "title": "Modified Poisson regression",
-   "external": false,
-   "position": 37
-  },
-  {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rd",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -5812,16 +5856,6 @@
    "position": 22
   },
   {
-   "id": "rme/odds-ratio-alternatives#thm-additive-risk-rd",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "thm-additive-risk-rd",
-   "kind": "thm",
-   "title": "In an additive risk model, coefficients are risk differences",
-   "external": false,
-   "position": 39
-  },
-  {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -5870,16 +5904,6 @@
    "title": "G-computation is consistent for the causal marginal risk",
    "external": false,
    "position": 16
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#thm-log-binomial-rr",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "thm-log-binomial-rr",
-   "kind": "thm",
-   "title": "In a log-binomial model, exponentiated coefficients are risk ratios",
-   "external": false,
-   "position": 36
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
@@ -7962,6 +7986,66 @@
    "rme/binary-outcome-associations#def-RR"
   ],
   [
+   "rme/binary-outcome-link-functions#def-additive-risk-model",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-additive-risk-model",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-additive-risk-model",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-additive-risk-model",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-log-binomial-model",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-log-binomial-model",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-log-binomial-model",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-log-binomial-model",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/binary-outcome-link-functions#def-modified-poisson",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-additive-risk-rd",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-additive-risk-rd",
+   "rme/binary-outcome-associations#def-RD"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-additive-risk-rd",
+   "rme/binary-outcome-link-functions#def-additive-risk-model"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-log-binomial-rr",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-log-binomial-rr",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-log-binomial-rr",
+   "rme/binary-outcome-link-functions#def-log-binomial-model"
+  ],
+  [
    "rme/building-cox-models#cor-fine-gray-cif",
    "rme/building-cox-models#def-cumulative-incidence"
   ],
@@ -9558,8 +9642,8 @@
    "rme/fitting-proportional-hazards-models#lem-ph-breslow-profile-lik"
   ],
   [
-   "rme/fitting-proportional-hazards-models#lem-ph-breslow-closes-loop",
-   "sds/intro-MLEs#def-mle"
+   "rme/fitting-proportional-hazards-models#lem-ph-breslow-mle",
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-ph-breslow-mle",
@@ -9567,7 +9651,7 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-ph-breslow-point-mass",
-   "rme/fitting-proportional-hazards-models#lem-censored-lik"
+   "rme/proportional-hazards-models#def-base-cuhaz"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-ph-breslow-point-mass",
@@ -9579,7 +9663,19 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-ph-breslow-profile-lik",
-   "rme/fitting-proportional-hazards-models#lem-ph-breslow-point-mass"
+   "rme/proportional-hazards-models#def-base-cuhaz"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-censored-lik",
+   "rme/fitting-proportional-hazards-models#lem-censored-lik"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-censored-lik",
+   "rme/proportional-hazards-models#def-base-hazard"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-ph-censored-lik",
+   "rme/proportional-hazards-models#def-ph-model"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-ph-event-chain-rule",
@@ -9640,6 +9736,18 @@
   [
    "rme/fitting-proportional-hazards-models#lem-surv-discretized",
    "rme/nonparametric-survival-analysis#def-interval-fail-prob"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-breslow-maximizes",
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-breslow-maximizes",
+   "rme/fitting-proportional-hazards-models#lem-ph-breslow-profile-lik"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-breslow-maximizes",
+   "rme/proportional-hazards-models#def-base-cuhaz"
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-factored-lik",
@@ -11686,22 +11794,6 @@
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk"
   ],
   [
-   "rme/odds-ratio-alternatives#def-additive-risk-model",
-   "rme/Intro-to-GLMs#def-glm"
-  ],
-  [
-   "rme/odds-ratio-alternatives#def-additive-risk-model",
-   "rme/Intro-to-GLMs#def-linear-predictor"
-  ],
-  [
-   "rme/odds-ratio-alternatives#def-additive-risk-model",
-   "rme/Intro-to-GLMs#def-link-function"
-  ],
-  [
-   "rme/odds-ratio-alternatives#def-additive-risk-model",
-   "rme/binary-outcome-associations#def-risk-epi"
-  ],
-  [
    "rme/odds-ratio-alternatives#def-bootstrap-marginal-rd",
    "sds/inference#def-confidence-interval"
   ],
@@ -11796,26 +11888,6 @@
   [
    "rme/odds-ratio-alternatives#def-g-computation",
    "rme/odds-ratio-alternatives#def-cond-predicted-risk"
-  ],
-  [
-   "rme/odds-ratio-alternatives#def-log-binomial-model",
-   "rme/Intro-to-GLMs#def-glm"
-  ],
-  [
-   "rme/odds-ratio-alternatives#def-log-binomial-model",
-   "rme/Intro-to-GLMs#def-linear-predictor"
-  ],
-  [
-   "rme/odds-ratio-alternatives#def-log-binomial-model",
-   "rme/Intro-to-GLMs#def-link-function"
-  ],
-  [
-   "rme/odds-ratio-alternatives#def-log-binomial-model",
-   "rme/binary-outcome-associations#def-risk-epi"
-  ],
-  [
-   "rme/odds-ratio-alternatives#def-modified-poisson",
-   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/odds-ratio-alternatives#def-observed-marginal-rd",
@@ -11920,18 +11992,6 @@
   [
    "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
    "rme/odds-ratio-alternatives#def-subgroup-predictive-margin"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-additive-risk-rd",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-additive-risk-rd",
-   "rme/binary-outcome-associations#def-RD"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-additive-risk-rd",
-   "rme/odds-ratio-alternatives#def-additive-risk-model"
   ],
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
@@ -12056,18 +12116,6 @@
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
    "rme/odds-ratio-alternatives#thm-logistic-cond-risk"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-log-binomial-rr",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-log-binomial-rr",
-   "rme/binary-outcome-associations#def-RR"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-log-binomial-rr",
-   "rme/odds-ratio-alternatives#def-log-binomial-model"
   ],
   [
    "rme/odds-ratio-alternatives#thm-logistic-cond-risk",

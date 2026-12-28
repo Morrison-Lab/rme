@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 17:26:09 (UTC)
+Last modified: 2026-12-28: 18:48:28 (UTC)
 
 # Preface
 
@@ -339,6 +339,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - [Open Case Studies](https://www.opencasestudies.org/), by Johns Hopkins Data Science Lab. Free guides that each work through a complete data analysis in R. [An article](https://arxiv.org/abs/2301.05298) describes the project. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
 
+- [Curriculum for Urban Injury Research and Epidemiology (CUIRE)](https://injuryepi.org/). A site for students and public health practitioners interested in epidemiological methods for injuries and surgical research, with an introductory R course and injury code and abstracts.
+
 ### Software and programming
 
 - [Exploring Complex Survey Data Analysis Using R](https://tidy-survey-r.github.io/tidy-survey-book/), by Stephanie A. Zimmer, Rebecca J. Powell, and Isabella C. Velásquez. The online version of a book on the `srvyr` and `survey` packages. Its modeling chapter covers linear and logistic regression for survey data. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Models for Binary Outcomes](../chapters/logistic-regression.llms.md).
@@ -350,6 +352,10 @@ Here are some additional resources that I’ve come across; I haven’t had time
 - [SixSigma: Six Sigma Tools for Quality Control and Improvement](https://cran.r-project.org/package=SixSigma), by Emilio L. Cano and colleagues. An R package with the data sets from the book [*Six Sigma with R*](https://link.springer.com/book/10.1007/978-1-4614-3652-2) (2012).
 
 - [Intro to R for Epidemiologists](https://ucb-epi-r.github.io/), by Jade Benjamin-Chung. Online tutorials and homework that assume some epidemiology but no R. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
+
+- [An Introduction to R for Epidemiologists: Functions and Packages for Epidemiologists](https://www.columbia.edu/~cjd11/charles_dimaggio/DIRE/resources/R/packages.pdf), by Charles DiMaggio. Lecture slides (Spring 2015) that survey R functions and packages for epidemiologists, with linear, logistic and Poisson regression examples. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
+
+- [Introduction to R for Applied Epidemiology](https://courses.appliedepi.org/intror/), by Applied Epi. An online introductory R course from Applied Epi, the group behind *The Epidemiologist R Handbook*. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
 
 - [Model to Meaning: How to Interpret Statistical Models in R and Python](https://marginaleffects.com/), by Vincent Arel-Bundock. A free online book and the documentation of the `marginaleffects` package, which computes predictions, comparisons, and slopes from fitted models. The book is also [published in print](https://www.routledge.com/Model-to-Meaning-How-to-Interpret-Statistical-Models-with-R-and-Python/Arel-Bundock/p/book/9781032908724). Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Models for Binary Outcomes](../chapters/logistic-regression.llms.md), [Models for Count Outcomes](../chapters/count-regression.llms.md), [Causal Inference](../chapters/causal-inference.llms.md).
 

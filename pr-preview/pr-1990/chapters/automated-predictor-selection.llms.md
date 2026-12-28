@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-28: 17:26:09 (UTC)
+Last modified: 2026-12-28: 18:48:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -662,7 +662,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 
 ## 3.4 Mallows’s $C_p$
 
-[Mallows’s](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp) $C_p$ is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by $n$, plus a penalty of $2 \hat{\sigma}^2 / n$ for each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). Here $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) of the largest model under consideration. A smaller value is better. If the residual variance is treated as known, it [ranks linear models in the same order as AIC](https://morrison-lab.github.io/sds/model-validation.html#rem-criteria-training-error).
+[Mallows’s](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp) $C_p$ is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by $n$, plus a penalty of $2 \hat{\sigma}^2 / n$ for each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). Here $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration. A smaller value is better. If the residual variance is treated as known, it [ranks linear models in the same order as AIC](https://morrison-lab.github.io/sds/model-validation.html#rem-criteria-training-error).
 
 > **NOTE:**
 >
@@ -670,7 +670,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 >
 > $$C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{8}$$
 >
-> for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where RSS is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) of the largest model under consideration [\[6\]](#ref-mallows1973some). The two versions are related by $C_p^* = n C_p / \hat{\sigma}^2 - n + 2$. Since $n$ and $\hat{\sigma}^2$ are the same for every candidate model, both versions put the models in the same order.
+> for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where RSS is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [\[6\]](#ref-mallows1973some). The two versions are related by $C_p^* = n C_p / \hat{\sigma}^2 - n + 2$. Since $n$ and $\hat{\sigma}^2$ are the same for every candidate model, both versions put the models in the same order.
 >
 > If a model leaves out no predictor that affects the mean [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), its residual sum of squares is $n - p - 1$ times the residual variance on average, so $C_p^*$ is close to $(n - p - 1) - n + 2(p + 1) = p + 1$.
 
