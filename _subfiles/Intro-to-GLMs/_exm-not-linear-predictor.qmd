@@ -1,0 +1,11 @@
+:::{#exm-not-linear-predictor}
+#### A function that is not a linear predictor
+<!-- no-figure: the example only compares two differences of whole numbers -->
+
+The function $\lincomp(\predvar) = \b_0 + \predvar^{\b_1}$ is not a [linear predictor](#def-linear-predictor),
+because $\b_1$ enters as an exponent rather than as a multiplier of a [covariate](#def-predictors).
+For example, at $\predvar = 2$,
+increasing $\b_1$ from 1 to 2 changes $\predvar^{\b_1}$ from $2$ to $4$, an increase of 2,
+but increasing $\b_1$ from 2 to 3 changes $\predvar^{\b_1}$ from $4$ to $8$, an increase of 4.
+A linear function of $\b_1$ would change by the same amount for each equal step in $\b_1$.
+:::
