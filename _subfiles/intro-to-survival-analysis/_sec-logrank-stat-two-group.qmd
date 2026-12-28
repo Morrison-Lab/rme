@@ -21,4 +21,8 @@ $r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]$.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-to-survival-analysis/_rem-logrank-critical-value.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-to-survival-analysis/_exm-logrank-test.qmd >}}
