@@ -48,7 +48,8 @@ $$ {#eq-causal-marginal-risk-proof}
 
 - [Conditional exchangeability](#def-exchangeability) allows the added condition $\Trtvar = \trtvar$. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
 - [Consistency](#def-consistency) replaces the [potential outcome](#def-potential-outcomes) $\Outvar^{\trtvar}$ with the observed $\Outvar$. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
-- [Positivity](#def-positivity) says that $\condPr{\Trtvar = \trtvar}{Z = z} > 0$ wherever $\pf{z} > 0$. <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+- [Positivity](#def-positivity) says that $\condPr{\Trtvar = \trtvar}{Z = z} > 0$ <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term -->
+  wherever $\pf{z} > 0$.
   It guarantees that the [conditional risk](#def-cond-predicted-risk) is defined in every [stratum](@sds:def-stratum).
 
 :::

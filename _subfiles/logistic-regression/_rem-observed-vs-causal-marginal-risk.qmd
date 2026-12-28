@@ -42,7 +42,9 @@ $$ {#eq-observed-vs-causal-marginal-risk}
   so the [causal marginal risk difference](#def-causal-marginal-rd) $\potprob{1} - \potprob{0}$ compares two exposures in the same people.
 
 @thm-observed-marginal-risk and @thm-causal-marginal-risk give the second step of each part.
-The two averages can differ if $\Trtvar$ and $Z$ are associated.
-They agree if $\Trtvar$ and $Z$ are [independent](@pds:def-indpt).
+The two averages can differ
+if $\Trtvar$ and $Z$ are associated.
+They agree
+if $\Trtvar$ and $Z$ are [independent](@pds:def-indpt).
 
 :::
