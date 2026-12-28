@@ -1,0 +1,41 @@
+:::{#exm-mira-intervals}
+#### Infection intervals for three MIRA participants
+
+<!-- no-figure: three intervals, one for each participant -->
+For each participant in @tbl-mira-hsv-example,
+the infection time is after the last negative test and no later than the first positive test. <!-- check-term-links: allow: a laboratory test, not a hypothesis test -->
+So the infection time is [interval-censored](#def-interval-censoring).
+@tbl-mira-intervals shows the three [intervals](@mcs:def-interval).
+
+::: {#tbl-mira-intervals}
+
+```{r}
+#| label: mira-intervals
+#| code-fold: true
+mira_intervals <- mira_hsv_example |>
+  dplyr::summarize(
+    .by = id,
+    last_negative = max(mos[hsv2 == 0]),
+    first_positive = min(mos[hsv2 == 1])
+  ) |>
+  dplyr::mutate(
+    interval = paste0("(", last_negative, ", ", first_positive, "]")
+  )
+
+knitr::kable(
+  mira_intervals,
+  col.names = c(
+    "Subject",
+    "Last negative visit (months)",
+    "First positive visit (months)",
+    "Interval"
+  )
+)
+```
+
+Last negative visit, first positive visit, and infection [interval](@mcs:def-interval) of three participants in the MIRA study
+
+:::
+
+Each interval is 3 months wide, because the visits are 3 months apart.
+:::

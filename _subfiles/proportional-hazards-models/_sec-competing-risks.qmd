@@ -48,23 +48,16 @@ Two main approaches exist for analyzing competing risks:
 
 ## Notation for Competing Risks
 
-We denote competing risks outcome data using two variables:
+We record two variables for each participant:
+the time when [follow-up](@mds:def-follow-up) ended, and what ended it.
 
-- $Y$: time of the first observed event of any type
-- $\delta = k$: if the $k$-th event type occurs first
+{{< slidebreak >}}
 
-where each of the $K$ possible types of failure
-are denoted by a numerical code.
+{{< include _subfiles/proportional-hazards-models/_def-event-type-indicator.qmd >}}
 
-**Example coding scheme:**
+{{< slidebreak >}}
 
-- 0: loss to follow-up (censored)
-- 1: event of interest (e.g., fracture)
-- 2: competing event (e.g., death)
-
-A participant followed for 18 months who dies
-before experiencing a fracture
-would have $Y = 18$ months and $\delta = 2$.
+{{< include _subfiles/proportional-hazards-models/_exm-event-type-indicator.qmd >}}
 
 ## Summaries for Competing Risks Data
 

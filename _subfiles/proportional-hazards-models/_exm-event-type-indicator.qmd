@@ -1,0 +1,28 @@
+:::{#exm-event-type-indicator}
+#### Three men in the MrOS study
+
+<!-- no-figure: a code for each of three men -->
+We use [data](@sds:def-data-set) on older men from the Osteoporotic Fractures in Men (MrOS) study [@orwoll2005design].
+A man can die before he has a fracture, so there are $K = 2$ types of event. <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+@tbl-event-type-indicator shows the [event type indicators](#def-event-type-indicator) of three men.
+
+::: {#tbl-event-type-indicator}
+
+```{r}
+#| label: event-type-indicator
+#| code-fold: true
+three_men <- rmb::mros[c(1, 5, 7), c("months", "status")]
+endings <- c("censored", "fracture", "death without fracture")
+three_men$ending <- endings[three_men$status + 1]
+knitr::kable(
+  three_men,
+  col.names = c("Months of follow-up, $\\Outvar$", "Code, $\\event$", "What happened")
+)
+```
+
+[Follow-up](@mds:def-follow-up) time and [event type indicator](#def-event-type-indicator) of three men in the MrOS study
+
+:::
+
+The man who died has $\Outvar = `r three_men$months[2]`$ months and $\event = `r three_men$status[2]`$.
+:::
