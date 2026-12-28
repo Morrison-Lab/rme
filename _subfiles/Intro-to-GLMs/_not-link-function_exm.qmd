@@ -4,7 +4,8 @@
 Suppose that the [outcome](#def-outcome) is [Gaussian](@pds:def-normal),
 so its [mean](@pds:def-cond-expectation) $\mean$ can be any [real number](@mcs:def-real-numbers).
 The [square](@mds:def-square) function $\linkf{\mean} = \mean^2$ is then not a [link function](#def-link-function),
-because it falls for negative values of $\mean$ and rises for positive values.
+because it is not monotone:
+it falls for negative values of $\mean$ and rises for positive values.
 
 Both $\mean = -1$ and $\mean = 1$ have the square 1.
 A [linear predictor](#def-linear-predictor) value of 1 therefore does not determine the mean,
