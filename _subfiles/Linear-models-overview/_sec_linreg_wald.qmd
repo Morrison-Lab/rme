@@ -17,6 +17,8 @@ $$
 t_j \sim t_{\nobs - p}
 $$ {#eq-lm-wald-null}
 
+Here $\nobs$ is the number of [observations](@sds:def-observation) and $p$ is the number of [coefficients](#def-linear-predictor), the [intercept term](#def-linear-predictor) included.
+
 #### Confidence intervals for regression coefficients
 
 Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of that [$t$ distribution](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
