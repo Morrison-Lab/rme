@@ -11,9 +11,9 @@ which we give its own name:
 {{< slidebreak >}}
 
 Under three assumptions
-([consistency](#def-consistency), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
-[conditional exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
-and [positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+([consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[conditional exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+and [positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 the [causal marginal risk](#def-causal-marginal-risk) $\potprob{\trtvar}$
 can be expressed in terms of observed [data](@sds:def-data-set):
 

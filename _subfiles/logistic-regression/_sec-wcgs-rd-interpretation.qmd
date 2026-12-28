@@ -1,7 +1,7 @@
 Under the identification assumptions
-([Consistency](#def-consistency), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
-[Conditional Exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
-and [Positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+([Consistency](#def-consistency), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+[Conditional Exchangeability](#def-exchangeability), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
+and [Positivity](#def-positivity)), <!-- check-forward-crossrefs: allow: this passage cites a term that a later chapter defines -->
 we estimate that Type A behavioral pattern
 causally increases CHD risk by
 `r round(marginal_rd_est * 100, 2)` percentage points
