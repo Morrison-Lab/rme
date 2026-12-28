@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 8:04:07 (UTC)
+Last modified: 2026-12-28: 15:12:04 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -776,7 +776,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 
 ------------------------------------------------------------------------
 
-#### In R
+### 1.3.1 Estimated means in R
 
 In R, [`predict()`](https://rdrr.io/r/stats/predict.html) with `se.fit = TRUE` computes the estimated mean $\hat\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and its estimated standard error for each covariate pattern:
 
@@ -858,7 +858,7 @@ bw_lm2 |>
 >
 > Figure 2: [Predicted values](../chapters/Linear-models-overview.llms.md#def-predicted-value) and confidence bands for the `birthweight` model with [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term)
 
-### 1.3.1 Why are confidence bands narrower near the center of the data?
+### 1.3.2 Why are confidence bands narrower near the center of the data?
 
 The confidence bands in [Figure 2](#fig-pred-int) are visibly narrower near the center of the gestational age range. To understand why, we first look at a model with gestational age $a$ as its only [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
 

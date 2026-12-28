@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-28: 8:04:07 (UTC)
+Last modified: 2026-12-28: 15:12:04 (UTC)
 
 # Acknowledgements
 
@@ -1026,7 +1026,7 @@ irr <- exp(coef(glm1))
 > Both solutions are positive because $D_k > 0$, so the logarithm gives a unique stationary point $(\hat{\beta}_0, \hat{\beta}_1)$. That stationary point is the maximum, because $\ell$ is strictly concave. To see this concavity, let $x_{i0} \stackrel{\text{def}}{=}1$ and $x_{i1} \stackrel{\text{def}}{=}x_i$, so that both score equations read $\frac{\partial}{\partial \beta_j} \ell= \sum_{i=1}^nx_{ij} \mathopen{}\left(y_i- \mu_i\right)\mathclose{}$. Differentiating again:
 >
 > $$\begin{aligned}
-> \frac{\partial^2 \ell}{\partial \beta_j \, \partial \beta_k}
+> \frac{\partial^2 \ell}{\partial \beta_j \partial \beta_k}
 > &= \frac{\partial}{\partial \beta_k} \sum_{i=1}^nx_{ij} \mathopen{}\left(y_i- \mu_i\right)\mathclose{}
 > && \text{(differentiate the score)} \\
 > &= -\sum_{i=1}^nx_{ij} \frac{\partial}{\partial \beta_k} \mu_i

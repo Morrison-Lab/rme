@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 8:04:07 (UTC)
+Last modified: 2026-12-28: 15:12:04 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1247,88 +1247,69 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 
 > **NOTE:**
 >
-> **Exercise 12** Let $A^* = A - 32$ weeks.
+> **Exercise 12 (Coefficients after rescaling gestational age)** Let $A^* \stackrel{\text{def}}{=}A - 32$, the gestational age in weeks minus 32. Replace $A$ by $A^*$ in the model of [Equation 19](#eq-BW-lm-interact), and name the new [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\gamma$ instead of $\beta$:
 >
-> Consider a new version of [Model 19](#eq-BW-lm-interact), with $A^*$ in place of $A$:
->
-> $${\mathbb{E}\mathopen{}\left[Y|M=m, A^*=a^*\right]\mathclose{}} = \gamma_0 + \gamma_M m + \gamma_{A^*} a^* + \gamma_{A^*M} (m \cdot a^*)
+> $${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A^*=a^*\right]\mathclose{}}} = \gamma_0 + \gamma_M m + \gamma_{A^*} a^* + \gamma_{A^*M} (m \cdot a^*)
 > \tag{40}$$
 >
-> Let the coefficients of this model be $\gamma$s instead of $\beta$s.
->
-> What are the interpretations of the $\gamma$s? How do they relate to the $\beta$s in [Model 19](#eq-BW-lm-interact)? Which have the same interpretation? Which are different, and how do they differ? What is the pattern?
-
-------------------------------------------------------------------------
+> Write each $\gamma$ in terms of the $\beta$s.
 
 > **NOTE:**
 >
-> *Solution*. **Interpretation of** $\gamma_0$:
->
-> From [Model 40](#eq-BW-lm-interact-rescaled), $\gamma_0$ is the mean birthweight among females ($M = 0$) with $A^* = 0$ (i.e., $A = 32$ weeks):
->
-> $$\gamma_0 = {\mathbb{E}\mathopen{}\left[Y|M=0, A^*=0\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y|M=0, A=32\right]\mathclose{}}$$
->
-> Substituting into [Model 19](#eq-BW-lm-interact):
+> *Solution 1* (Coefficients after rescaling gestational age). Substitute $a = a^* + 32$ in [Equation 19](#eq-BW-lm-interact):
 >
 > $$\begin{aligned}
-> \gamma_0
-> &= \beta_0 + \beta_M \cdot 0 + \beta_A \cdot 32 + \beta_{AM} \cdot 0 \cdot 32\\
-> &= \beta_0 + 32\beta_A
-> \end{aligned}$$
+> &{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A^*=a^*\right]\mathclose{}}}
+> \\ &= {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a^*+32\right]\mathclose{}}}
+> \\ &\quad \text{(definition of } A^* \text{)}
+> \\ &= \beta_0 + \beta_A (a^* + 32) + \beta_M m + \beta_{AM} \mathopen{}\left((a^* + 32) \cdot m\right)\mathclose{}
+> \\ &\quad \text{(the original model)}
+> \\ &= \beta_0 + \beta_A a^* + 32\beta_A + \beta_M m + \beta_{AM} (m \cdot a^*) + 32\beta_{AM} m
+> \\ &\quad \text{(expand the products)}
+> \\ &= \mathopen{}\left(\beta_0 + 32\beta_A\right)\mathclose{} + \mathopen{}\left(\beta_M + 32\beta_{AM}\right)\mathclose{} m + \beta_A a^* + \beta_{AM} (m \cdot a^*)
+> \\ &\quad \text{(collect the terms)}
+> \end{aligned}
+> \tag{41}$$
 >
-> This centered intercept parameter differs from $\beta_0 = {\mathbb{E}\mathopen{}\left[Y|M=0, A=0\right]\mathclose{}}$, which is the mean birthweight among females at $A = 0$ weeks.
->
-> **Interpretation of** $\gamma_M$:
->
-> From [Model 40](#eq-BW-lm-interact-rescaled), $\gamma_M$ is the sex difference in mean birthweight at $A^* = 0$ (i.e., $A = 32$ weeks):
->
-> $$\begin{aligned}
-> \gamma_M
-> &= {\mathbb{E}\mathopen{}\left[Y|M=1, A^*=0\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y|M=0, A^*=0\right]\mathclose{}}\\
-> &= {\mathbb{E}\mathopen{}\left[Y|M=1, A=32\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y|M=0, A=32\right]\mathclose{}}
-> \end{aligned}$$
->
-> Substituting into [Model 19](#eq-BW-lm-interact):
+> Now match the terms with [Equation 40](#eq-BW-lm-interact-rescaled):
 >
 > $$\begin{aligned}
-> \gamma_M
-> &= (\beta_0 + \beta_M + \beta_A \cdot 32 + \beta_{AM} \cdot 32) - (\beta_0 + \beta_A \cdot 32)\\
-> &= \beta_M + 32\beta_{AM}
-> \end{aligned}$$
+> \gamma_0 &= \beta_0 + 32\beta_A
+> && \text{(constant terms)}
+> \\
+> \gamma_M &= \beta_M + 32\beta_{AM}
+> && \text{(terms in } m \text{)}
+> \\
+> \gamma_{A^*} &= \beta_A
+> && \text{(terms in } a^* \text{)}
+> \\
+> \gamma_{A^*M} &= \beta_{AM}
+> && \text{(terms in } m \cdot a^* \text{)}
+> \end{aligned}
+> \tag{42}$$
+
+> **NOTE:**
 >
-> This male main-effect parameter differs from $\beta_M$, which is the sex difference at $A = 0$ weeks.
+> **Exercise 13 (Interpretations after rescaling gestational age)** Interpret each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the rescaled model in [Equation 40](#eq-BW-lm-interact-rescaled), where $A^*$ is the gestational age in weeks minus 32.
+
+> **NOTE:**
 >
-> **Interpretation of** $\gamma_{A^*}$:
+> *Solution 2* (Interpretations after rescaling gestational age). [Table 5](#tbl-compare-coef-interps) interprets the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the original model. The rescaled model has the same form, so the same interpretations hold with $A^*$ in place of $A$. Setting $A^* = 0$ is the same as setting $A = 32$ weeks.
 >
-> From [Model 40](#eq-BW-lm-interact-rescaled), $\gamma_{A^*}$ is the slope of mean birthweight with respect to $A^*$ among females ($M = 0$):
+> The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $A^*$ is also the slope with respect to $A$. For females:
 >
 > $$\begin{aligned}
 > \gamma_{A^*}
 > &= \frac{\partial}{\partial a^*}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A^*=a^*\right]\mathclose{}}}
-> \\ &\quad \text{(slope in the rescaled model)}
+> \\ &\quad \text{(slope for females in the rescaled model)}
 > \\ &= \frac{\partial}{\partial a^*}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a^*+32\right]\mathclose{}}}
-> \\ &\quad \text{(} A = A^* + 32 \text{)}
+> \\ &\quad \text{(definition of } A^* \text{)}
 > \\ &= \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
 > \\ &\quad \text{(chain rule, with } a = a^* + 32 \text{)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{43}$$
 >
-> Substituting into [Model 19](#eq-BW-lm-interact):
->
-> $$\begin{aligned}
-> \gamma_{A^*}
-> &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_A \cdot a\right)\mathclose{}
-> \\ &\quad \text{(the model, for females)}
-> \\ &= \beta_A
-> \\ &\quad \text{(differentiate each term)}
-> \end{aligned}
-> \tag{42}$$
->
-> Since shifting $A$ by a constant does not change the slope, $\gamma_{A^*} = \beta_A$: these two coefficients have the same value and interpretation.
->
-> **Interpretation of** $\gamma_{A^*M}$:
->
-> From [Model 40](#eq-BW-lm-interact-rescaled), $\gamma_{A^*M}$ is the difference in slope with respect to $A^*$ between males and females:
+> The same steps for each sex give the [difference](https://morrison-lab.github.io/mds/#def-difference) between the two slopes:
 >
 > $$\begin{aligned}
 > \gamma_{A^*M}
@@ -1339,29 +1320,41 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 > \\ &\quad - \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
 > \\ &\quad \text{(chain rule, with } a = a^* + 32 \text{)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{44}$$
 >
-> Substituting into [Model 19](#eq-BW-lm-interact):
+> [Table 8](#tbl-rescaled-coef-interp) lists the four interpretations. [Equation 42](#eq-lm-rescaled-coefs) gives the values.
 >
-> $$\begin{aligned}
-> \gamma_{A^*M}
-> &= (\beta_A + \beta_{AM}) - \beta_A\\
-> &= \beta_{AM}
-> \end{aligned}$$
->
-> Since shifting $A$ by a constant does not change slopes, $\gamma_{A^*M} = \beta_{AM}$: these two coefficients have the same value and interpretation.
->
-> **The pattern:**
->
-> Slope coefficients ($\gamma_{A^*}$ and $\gamma_{A^*M}$) are unchanged by rescaling: they have the same values and interpretations as the corresponding $\beta$s.
->
-> Coefficients change only for variables that have interactions with the rescaled variable $A$. This set of modified coefficients includes the intercept (which can be viewed as the main effect of a variable that interacts with $A$ via $\beta_A$), and the main effect of $M$ (which interacts with $A$ via $\beta_{AM}$). Shifting $A$ by 32 weeks changes the reference point from $A = 0$ to $A = 32$, so these coefficients now represent quantities evaluated at $A = 32$ weeks rather than at $A = 0$ weeks.
+> > **NOTE:**
+> >
+> > | Symbol | Meaning in symbols | Meaning in words |
+> > |:---|:---|:---|
+> > | $\gamma_0$ | ${{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=32\right]\mathclose{}}}$ | Mean birthweight of females born at 32 weeks |
+> > | $\gamma_M$ | ${{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=32\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=32\right]\mathclose{}}}$ | [Difference](https://morrison-lab.github.io/mds/#def-difference) in mean birthweight at 32 weeks, males minus females |
+> > | $\gamma_{A^*}$ | $\frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}$ | Change in mean birthweight per week of age, for females |
+> > | $\gamma_{A^*M}$ | $\frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} - \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}$ | Difference between the two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to age, males minus females |
+> >
+> > Table 8: Interpretations of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in the rescaled model.
 
 > **NOTE:**
 >
-> **Exercise 13 (Rescaled interaction model in R)** Use R to fit the rescaled [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model, with $A^* = A - 36$ weeks in place of $A$ in [Model 19](#eq-BW-lm-interact).
+> **Exercise 14 (Coefficients that rescaling changes)** [Equation 42](#eq-lm-rescaled-coefs) shows that rescaling $A$ changes only some of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 >
-> Which [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) differ from those of the original model?
+> Explain which coefficients change, and why the others stay the same.
+
+> **NOTE:**
+>
+> *Solution 3* (Coefficients that rescaling changes). Rescaling $A$ moves the reference age from $A = 0$ weeks to $A = 32$ weeks.
+>
+> - **[Coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that change:** $\beta_0$ and $\beta_M$ describe [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) at $A = 0$. After rescaling, $\gamma_0$ and $\gamma_M$ describe the same quantities at $A = 32$.
+> - **Coefficients that stay the same:** $\beta_A$ and $\beta_{AM}$ describe [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $A$. Shifting a line sideways does not change its slope.
+>
+> In general, subtracting a constant from $A$ changes the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the coefficients of the variables that [interact](../chapters/Intro-to-GLMs.llms.md#def-interaction) with $A$. Here the variable that interacts with $A$ is $M$.
+
+> **NOTE:**
+>
+> **Exercise 15 (Rescaled interaction model in R)** Use R to fit the rescaled [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model, with $A^* = A - 36$ weeks in place of $A$ in [Model 19](#eq-BW-lm-interact).
+>
+> Compare its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with those of the original model.
 
 ------------------------------------------------------------------------
 
@@ -1628,7 +1621,7 @@ For example, consider the 731 women in HERS who had diabetes at baseline. Each o
 - “pills”: pills but no insulin
 - “insulin”: insulin, with or without pills
 
-[Table 8](#tbl-hers-dm-data) shows the first few women, and [Table 9](#tbl-hers-dm-summary) provides summary [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) for each group.
+[Table 9](#tbl-hers-dm-data) shows the first few women, and [Table 10](#tbl-hers-dm-summary) provides summary [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) for each group.
 
 > **NOTE:**
 >
@@ -1639,7 +1632,7 @@ For example, consider the 731 women in HERS who had diabetes at baseline. Each o
 >   head()
 > ```
 >
-> Table 8: Diabetes treatment, fasting glucose (mg/dL), body mass index (kg/m²), and age (years) of the first six HERS participants with diabetes
+> Table 9: Diabetes treatment, fasting glucose (mg/dL), body mass index (kg/m²), and age (years) of the first six HERS participants with diabetes
 
 > **NOTE:**
 >
@@ -1656,7 +1649,7 @@ For example, consider the 731 women in HERS who had diabetes at baseline. Each o
 >
 > [TABLE]
 >
-> Table 9: Summary [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) for the HERS participants with diabetes, by diabetes treatment
+> Table 10: Summary [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) for the HERS participants with diabetes, by diabetes treatment
 
 If we want to model `glucose` by treatment, we could create a variable $X$ that represents “none” as $X=1$, “insulin” as $X=2$, and “pills” as $X=3$. These codes are arbitrary: we could have matched the numbers to the treatments in another order. In every order, a step from 1 to 2 counts the same as a step from 2 to 3.
 
@@ -1679,7 +1672,7 @@ If we want to model `glucose` by treatment, we could create a variable $X$ that 
 >   distinct(treatment, X)
 > ```
 >
-> Table 10: Numeric coding of diabetes treatment
+> Table 11: Numeric coding of diabetes treatment
 
 Then we could fit a model like:
 
@@ -1699,7 +1692,7 @@ Then we could fit a model like:
 > | (Intercept) |   137.74    | 4.84 | (128.23, 147.24) | 28.45  | \< .001 |
 > | X           |    8.70     | 2.24 |  (4.30, 13.11)   |  3.88  | \< .001 |
 >
-> Table 11: Model of fasting glucose (mg/dL) with numeric coding of diabetes treatment
+> Table 12: Model of fasting glucose (mg/dL) with numeric coding of diabetes treatment
 
 Let’s see how that model looks:
 
@@ -1754,9 +1747,9 @@ In [Figure 9](#fig-hers-dm-numeric), the line passes above the [sample means](h
 > | treatment (pills)   |    17.60    | 4.40 |  (8.96, 26.24)   |  4.00  | \< .001 |
 > | treatment (insulin) |    28.50    | 4.23 |  (20.19, 36.82)  |  6.73  | \< .001 |
 >
-> Table 12: Model of fasting glucose (mg/dL) with diabetes treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var)
+> Table 13: Model of fasting glucose (mg/dL) with diabetes treatment as a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var)
 
-In [Table 12](#tbl-hers-dm-factor), the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean glucose of the women with no treatment, 139 mg/dL. The other two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are [differences](#def-coef-interp-procedure) from that group: estimated mean glucose is 18 mg/dL higher in the women taking pills and 29 mg/dL higher in the women taking insulin. These differences do not show that the medicines raise glucose. Diabetes treatment was not randomized in HERS, and women with more severe diabetes may have been more likely to receive medicines.
+In [Table 13](#tbl-hers-dm-factor), the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean glucose of the women with no treatment, 139 mg/dL. The other two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are [differences](#def-coef-interp-procedure) from that group: estimated mean glucose is 18 mg/dL higher in the women taking pills and 29 mg/dL higher in the women taking insulin. These differences do not show that the medicines raise glucose. Diabetes treatment was not randomized in HERS, and women with more severe diabetes may have been more likely to receive medicines.
 
 ### 2.9.4 Re-parametrize with no intercept
 
@@ -1779,7 +1772,7 @@ If you don’t want the default and offset option, you can use “-1” like we�
 > | treatment (pills)   |   156.58    | 3.09 | (150.51, 162.65) | 50.66  | \< .001 |
 > | treatment (insulin) |   167.49    | 2.85 | (161.89, 173.08) | 58.79  | \< .001 |
 >
-> Table 13: Model of fasting glucose (mg/dL) with one mean for each diabetes treatment
+> Table 14: Model of fasting glucose (mg/dL) with one mean for each diabetes treatment
 
 ### 2.9.5 Let’s see what these new models look like:
 
@@ -1829,7 +1822,7 @@ In [Figure 10](#fig-hers-dm-no-intcpt), the red line connects the three [estima
 >   unique()
 > ```
 >
-> Table 14: Distinct [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
+> Table 15: Distinct [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
 
 This format is called a “corner point parametrization” (e.g., in Dobson and Barnett [\[1\]](#ref-dobson4e)) or “treatment coding” (e.g., in Dunn and Smyth [\[2\]](#ref-dunn2018generalized)).
 
@@ -1858,7 +1851,7 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 >   unique()
 > ```
 >
-> Table 15: Distinct [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
+> Table 16: Distinct [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
 
 This format is called a “group point parametrization” (e.g., in Dobson and Barnett [\[1\]](#ref-dobson4e)).
 
@@ -1890,7 +1883,7 @@ We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#d
 > > hers |> head()
 > > ```
 > >
-> > Table 16: HERS data
+> > Table 17: HERS data
 >
 > The `physact` variable records each participant’s self-reported physical activity, relative to other women her age, on an ordered five-level scale (1 = much less active, …, 5 = much more active). We make it an ordered factor so that [`lm()`](https://rdrr.io/r/stats/lm.html) uses polynomial contrasts, which respect the ordering, instead of the default treatment contrasts:
 >
@@ -1921,7 +1914,7 @@ We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#d
 > > | physact ord (cubic)      |    0.47     | 1.74 |  (-2.94, 3.89)   |  0.27   |  0.785  |
 > > | physact ord (4th degree) |    -0.58    | 1.42 |  (-3.36, 2.21)   |  -0.40  |  0.686  |
 > >
-> > Table 17: Mean LDL by physical-activity level, using polynomial contrasts
+> > Table 18: Mean LDL by physical-activity level, using polynomial contrasts
 >
 > With polynomial contrasts, each coefficient summarizes a trend component across the ordered levels: the linear term measures the strength and direction of a straight-line (monotone) trend in mean LDL across the levels, and the quadratic and higher terms capture curvature. The contrasts are orthonormal, so the linear coefficient is scaled by the contrast normalization; it is not the raw change in mean LDL per level. Here the linear-trend coefficient is small and not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant), so these data show little evidence of a monotone association between physical-activity level and mean LDL cholesterol.
 
@@ -1951,11 +1944,11 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > $$\frac{d }{d a}\delta(a)
 > = \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 > = \beta_{AM}
-> \tag{44}$$
+> \tag{45}$$
 
 > **NOTE:**
 >
-> *Proof*. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of a [difference](#def-coef-interp-procedure) is the [difference of](#def-coef-interp-procedure) the derivatives, which gives the first equality in [Equation 44](#eq-intxn-two-readings):
+> *Proof*. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of a [difference](#def-coef-interp-procedure) is the [difference of](#def-coef-interp-procedure) the derivatives, which gives the first equality in [Equation 45](#eq-intxn-two-readings):
 >
 > $$\begin{aligned}
 > \frac{d }{d a}\delta(a)
@@ -1965,7 +1958,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > &= \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 > && \text{(linearity)}
 > \end{aligned}
-> \tag{45}$$
+> \tag{46}$$
 >
 > To show the second equality, we first simplify $\delta(a)$:
 >
@@ -1985,7 +1978,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > &= \beta_M + \beta_{AM} a
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{46}$$
+> \tag{47}$$
 >
 > Then we [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
 >
@@ -2002,7 +1995,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > \\
 > &= \beta_{AM}
 > \end{aligned}
-> \tag{47}$$
+> \tag{48}$$
 
 > **NOTE:**
 >
@@ -2026,13 +2019,13 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 >
 > $$\hat{\beta}_{AM} = 112 - 130.4 = -18.4
 > \text{ grams per week.}
-> \tag{48}$$
+> \tag{49}$$
 >
 > *[Slope of differences](#def-coef-interp-procedure)* (right panel): the gap between the lines is 210 grams at 36 weeks and 136.3 grams at 40 weeks. The gap changes at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of
 >
 > $$\hat{\beta}_{AM} = \frac{136.3 - 210}{40 - 36} = -18.4
 > \text{ grams per week.}
-> \tag{49}$$
+> \tag{50}$$
 >
 > In this model, males are heavier than females on average at both ages, and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap narrows by about 18 grams with each extra week. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) don’t settle the direction of this change: the 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\beta_{AM}$ runs from -106 to 69 grams per week, which includes 0 (parallel lines).
 >
@@ -2098,17 +2091,17 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 >
 > *Remark 7* (Choosing a reading). [Theorem 1](#thm-intxn-two-readings) gives two readings of one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and they answer different questions. The [difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) compares the association between age and birthweight across the sexes. The [slope of differences](#def-coef-interp-procedure) describes how the [difference](#def-coef-interp-procedure) between the sexes depends on age. Choose the reading that matches the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) you are studying.
 >
-> The first equality in [Equation 44](#eq-intxn-two-readings) doesn’t use the straight lines in the model, as [Equation 45](#eq-intxn-swap) shows. It holds for every [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) $\mu(m,a)$ that has a slope with respect to $a$. The straight lines are what make the common value a single number, $\beta_{AM}$, instead of a function of $a$.
+> The first equality in [Equation 45](#eq-intxn-two-readings) doesn’t use the straight lines in the model, as [Equation 46](#eq-intxn-swap) shows. It holds for every [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) $\mu(m,a)$ that has a slope with respect to $a$. The straight lines are what make the common value a single number, $\beta_{AM}$, instead of a function of $a$.
 
 > **NOTE:**
 >
-> **Exercise 14 (Finding the age with no estimated gap)** [Table 4](#tbl-bw-model-coefs-interact) shows the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+> **Exercise 16 (Finding the age with no estimated gap)** [Table 4](#tbl-bw-model-coefs-interact) shows the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 >
 > At what gestational age does the fitted model give males and females the same mean birthweight?
 
 > **NOTE:**
 >
-> *Solution 1* (Finding the age with no estimated gap).
+> *Solution 4* (Finding the age with no estimated gap).
 >
 > Show R code
 >
@@ -2116,7 +2109,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > zero_age <- -b2[["sexmale"]] / b2[["sexmale:age"]]
 > ```
 >
-> By [Equation 46](#eq-intxn-gap), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap is $\hat{\beta}_M + \hat{\beta}_{AM} a$. We set it to 0 and solve for $a$:
+> By [Equation 47](#eq-intxn-gap), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap is $\hat{\beta}_M + \hat{\beta}_{AM} a$. We set it to 0 and solve for $a$:
 >
 > $$\begin{aligned}
 > \hat{\beta}_M + \hat{\beta}_{AM} a &= 0
@@ -2132,7 +2125,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > \\
 > &= 47.4
 > \end{aligned}
-> \tag{50}$$
+> \tag{51}$$
 >
 > The [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) cross at 47.4 weeks. This age is an extrapolation: the gestational ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) run from 35 to 42 weeks.
 
@@ -2183,7 +2176,7 @@ $$\begin{aligned}
 &= \prod_{i=1}^n\mathcal{L}_i
 && \text{(product over independent observations)}
 \end{aligned}
-\tag{51}$$
+\tag{52}$$
 
 ------------------------------------------------------------------------
 
@@ -2238,7 +2231,7 @@ $$\begin{aligned}
 &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2
 && \text{(return to scalar summation form)}
 \end{aligned}
-\tag{52}$$
+\tag{53}$$
 
 > **NOTE:**
 >
@@ -2501,7 +2494,7 @@ $$\begin{aligned}
 
 Expressed as a summation, the [Hessian matrix](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is given by:
 
-$$\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{53}$$
+$$\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{54}$$
 
 > **NOTE:**
 >
@@ -2545,7 +2538,7 @@ $$\begin{aligned}
 &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2\right)\mathclose{}
 && \text{(substitute scalar sum of squares)}
 \end{aligned}
-\tag{54}$$
+\tag{55}$$
 
 ------------------------------------------------------------------------
 
@@ -2597,7 +2590,7 @@ $$\begin{aligned}
 &= -2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 && \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{55}$$
+\tag{56}$$
 
 Multiplying the sum-of-squared-deviations gradient by the scalar factor $-\frac{1}{2\sigma^2}$ yields the full log-likelihood score vector $\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 
@@ -2756,7 +2749,7 @@ $$\begin{aligned}
 > &= 3225.7
 > && \text{(add)}
 > \end{aligned}
-> \tag{56}$$
+> \tag{57}$$
 >
 > Without rounding the coefficients, the answer is 3225.5 grams.
 >
@@ -2840,7 +2833,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Exercise 15 (Likelihood for simple linear regression)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapter 6, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
+> **Exercise 17 (Likelihood for simple linear regression)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapter 6, and Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
 >
 > Suppose $y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)$, where $\mu_i = \beta_0 + \beta_1 x_i$.
 >
@@ -2851,20 +2844,20 @@ $$\begin{aligned}
 > *Solution*. $$\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-> \tag{57}$$
+> \tag{58}$$
 >
 > where $\mu_i = \beta_0 + \beta_1 x_i$.
 
 > **NOTE:**
 >
-> **Exercise 16 (Log-likelihood for simple linear regression)** Consider the model and the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of [Exercise 15](#exr-prac-linreg-lik), and let $\operatorname{RSS}= \sum_{i=1}^{n} (y_i - \mu_i)^2$. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of this model simplifies to
+> **Exercise 18 (Log-likelihood for simple linear regression)** Consider the model and the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of [Exercise 17](#exr-prac-linreg-lik), and let $\operatorname{RSS}= \sum_{i=1}^{n} (y_i - \mu_i)^2$. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of this model simplifies to
 >
 > $$\ell
 > = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-> \tag{58}$$
+> \tag{59}$$
 >
-> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 58](#eq-prac-linreg-lik-simplified).
+> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 59](#eq-prac-linreg-lik-simplified).
 
 > **NOTE:**
 >
@@ -2878,11 +2871,11 @@ $$\begin{aligned}
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{\operatorname{RSS}}{2\sigma^2}
 > \end{aligned}
-> \tag{59}$$
+> \tag{60}$$
 
 > **NOTE:**
 >
-> **Exercise 17 (Maximizing the log-likelihood over the coefficients)** Consider the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell$ of [Exercise 16](#exr-prac-linreg-lik-log), with [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$.
+> **Exercise 19 (Maximizing the log-likelihood over the coefficients)** Consider the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell$ of [Exercise 18](#exr-prac-linreg-lik-log), with [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$.
 >
 > Explain why maximizing $\ell$ over the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $(\beta_0, \beta_1)$ is equivalent to minimizing $\operatorname{RSS}$.
 
@@ -2896,60 +2889,98 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Exercise 18 (Score equations for simple linear regression)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
+> **Exercise 20 (Score equations for simple linear regression)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 6)
 >
-> Using the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from [Exercise 15](#exr-prac-linreg-lik), derive the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for $\beta_0$ and $\beta_1$. Specifically, compute $\frac{\partial \ell}{\partial \beta_0} = 0$ and $\frac{\partial \ell}{\partial \beta_1} = 0$, and show they are equivalent to the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
+> Consider the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from [Exercise 17](#exr-prac-linreg-lik).
+>
+> Show that the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\frac{\partial \ell}{\partial \beta_0} = 0$ and $\frac{\partial \ell}{\partial \beta_1} = 0$ are equivalent to the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
 > $$\begin{aligned}
-> \sum_{i=1}^n y_i &= n\hat\beta_0 + \hat\beta_1 \sum_{i=1}^n x_i
+> \sum_{i=1}^ny_i &= n\hat{\beta}_0 + \hat{\beta}_1 \sum_{i=1}^nx_i
 > \\
-> \sum_{i=1}^n x_i y_i &= \hat\beta_0 \sum_{i=1}^n x_i + \hat\beta_1 \sum_{i=1}^n x_i^2
-> \end{aligned}$$
+> \sum_{i=1}^nx_i y_i &= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
+> \end{aligned}
+> \tag{61}$$
 
 > **NOTE:**
 >
-> *Solution*. From [Exercise 15](#exr-prac-linreg-lik):
+> *Solution*. [Exercise 17](#exr-prac-linreg-lik) gives the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
 >
 > $$\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
->        - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2$$
+>        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+> \tag{62}$$
 >
 > **Score with respect to** $\beta_0$:
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \beta_0}\ell
-> &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2
+> \frac{\partial \ell}{\partial \beta_0}
+> &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+> && \text{(first term is free of } \beta_0 \text{)}
 > \\
-> &= -\frac{1}{2\sigma^2}\sum_{i=1}^n 2(y_i - \beta_0 - \beta_1 x_i)(-1)
+> &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-1)
+> && \text{(chain rule)}
 > \\
-> &= \frac{1}{\sigma^2}\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)
-> \end{aligned}$$
+> &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(cancel the 2 and the signs)}
+> \end{aligned}
+> \tag{63}$$
 >
-> Setting equal to zero:
+> Setting this score to zero gives the first [normal equation](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
 > $$\begin{aligned}
-> 0 &= \sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)
+> 0 &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(score equation)}
 > \\
-> \sum_{i=1}^n y_i &= n\beta_0 + \beta_1\sum_{i=1}^n x_i
-> \end{aligned}$$
+> 0 &= \sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(multiply by } \sigma^2\text{)}
+> \\
+> 0 &= \sum_{i=1}^ny_i - n\beta_0 - \beta_1\sum_{i=1}^nx_i
+> && \text{(split the sum)}
+> \\
+> \sum_{i=1}^ny_i &= n\beta_0 + \beta_1\sum_{i=1}^nx_i
+> && \text{(rearrange)}
+> \end{aligned}
+> \tag{64}$$
 >
 > **Score with respect to** $\beta_1$:
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \beta_1}\ell
-> &= \frac{1}{\sigma^2}\sum_{i=1}^n x_i(y_i - \beta_0 - \beta_1 x_i)
-> \end{aligned}$$
+> \frac{\partial \ell}{\partial \beta_1}
+> &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_1}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+> && \text{(first term is free of } \beta_1 \text{)}
+> \\
+> &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-x_i)
+> && \text{(chain rule)}
+> \\
+> &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(cancel the 2 and the signs)}
+> \end{aligned}
+> \tag{65}$$
 >
-> Setting equal to zero:
+> Setting this score to zero gives the second normal equation:
 >
-> $$\sum_{i=1}^n x_i y_i = \beta_0\sum_{i=1}^n x_i + \beta_1\sum_{i=1}^n x_i^2$$
+> $$\begin{aligned}
+> 0 &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(score equation)}
+> \\
+> 0 &= \sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+> && \text{(multiply by } \sigma^2\text{)}
+> \\
+> 0 &= \sum_{i=1}^nx_i y_i - \beta_0\sum_{i=1}^nx_i - \beta_1\sum_{i=1}^nx_i^2
+> && \text{(distribute and split the sum)}
+> \\
+> \sum_{i=1}^nx_i y_i &= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
+> && \text{(rearrange)}
+> \end{aligned}
+> \tag{66}$$
 >
-> These score equations are the **normal equations**, whose solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols)/MLE [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat\beta_0$ and $\hat\beta_1$.
+> Each step can be reversed, so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) and the normal equations have the same solution. That solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) and [maximum likelihood estimators](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}_0$ and $\hat{\beta}_1$.
 
 ------------------------------------------------------------------------
 
 > **NOTE:**
 >
-> **Exercise 19 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** Using the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 18](#exr-prac-linreg-score), show that the closed-form solutions are:
+> **Exercise 21 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** Using the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 20](#exr-prac-linreg-score), show that the closed-form solutions are:
 >
 > $$\begin{aligned}
 > \hat\beta_1 &= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
@@ -2960,12 +2991,12 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Solution*. Start from the two [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) in [Exercise 18](#exr-prac-linreg-score). Divide both sides of the first one by $n$:
+> *Solution*. Start from the two [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) in [Exercise 20](#exr-prac-linreg-score). Divide both sides of the first one by $n$:
 >
 > $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 > \quad \Rightarrow \quad
 > \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-> \tag{60}$$
+> \tag{67}$$
 >
 > Substituting into the second normal equation:
 >
@@ -2980,25 +3011,25 @@ $$\begin{aligned}
 > \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 > &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 > \end{aligned}
-> \tag{61}$$
+> \tag{68}$$
 >
 > Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
 >
 > $$\hat{\beta}_{1}
 > = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
 >        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-> \tag{62}$$
+> \tag{69}$$
 
 ------------------------------------------------------------------------
 
 > **NOTE:**
 >
-> **Exercise 20 (Interpreting regression coefficients)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapters 5–6, and Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4)
+> **Exercise 22 (Interpreting regression coefficients)** (adapted from Kleinbaum et al. [\[7\]](#ref-kleinbaum2014applied), Chapters 5–6, and Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4)
 >
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{63}$$
+> \tag{70}$$
 >
 > where:
 >
@@ -3020,7 +3051,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Exercise 21 (Interpreting the age coefficient)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 20](#exr-prac-coef-interp).
+> **Exercise 23 (Interpreting the age coefficient)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 22](#exr-prac-coef-interp).
 >
 > Interpret $\hat{\beta}_{A}$.
 
@@ -3030,7 +3061,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Exercise 22 (Interpreting the smoking coefficient)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 20](#exr-prac-coef-interp).
+> **Exercise 24 (Interpreting the smoking coefficient)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 22](#exr-prac-coef-interp).
 >
 > Interpret $\hat{\beta}_{C}$.
 
@@ -3040,7 +3071,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Exercise 23 (Predicting mean blood pressure)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 20](#exr-prac-coef-interp).
+> **Exercise 25 (Predicting mean blood pressure)** Use the model and [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Exercise 22](#exr-prac-coef-interp).
 >
 > [Predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) mean diastolic blood pressure for a 50-year-old smoker.
 
@@ -3053,11 +3084,11 @@ $$\begin{aligned}
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{64}$$
+> \tag{71}$$
 
 > **NOTE:**
 >
-> **Exercise 24 (Assumption about age and smoking)** Consider the model in [Exercise 20](#exr-prac-coef-interp).
+> **Exercise 26 (Assumption about age and smoking)** Consider the model in [Exercise 22](#exr-prac-coef-interp).
 >
 > What does the model assume about how the relationship between age and blood pressure differs between smokers and non-smokers?
 

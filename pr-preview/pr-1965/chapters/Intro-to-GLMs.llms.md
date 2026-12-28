@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 8:04:07 (UTC)
+Last modified: 2026-12-28: 15:12:04 (UTC)
 
 # 1 Introduction
 
@@ -775,7 +775,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > - inverse: ${\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{-1} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 > - clog-log: ${\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 >
-> Later in this chapter, [Figure 20](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
+> Later in this chapter, [Figure 21](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
 >
 > Components 2 and 3 together are sometimes called the **systematic component** of the model (for example, in Dunn and Smyth [\[16\]](#ref-dunn2018generalized)).
 
@@ -1035,12 +1035,12 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 
 > **NOTE:**
 >
-> **Example 14 (Binomial outcome distribution for a group of beetles)** Ten beetles are exposed to the same dose, $x= 1.8$. Let the [outcome](#def-outcome) $Y$ be the number that die. A model with a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, $\pi(x)$:
+> **Example 14 (Binomial outcome distribution for a group of beetles)** Ten beetles are exposed to the same dose, $x= 1.8$. Let the [outcome](#def-outcome) $Y$ be the number that die. A model with a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, ${\pi\mathopen{}\left(x\right)\mathclose{}}$:
 >
-> $$Y\mid X= x\ \sim \ {\operatorname{Bin}\mathopen{}\left(10, \pi(x)\right)\mathclose{}}
+> $$Y\mid X= x\ \sim \ {\operatorname{Bin}\mathopen{}\left(10, {\pi\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > \tag{15}$$
 >
-> By [Example 12](#exm-link-function), $\pi(1.8) \approx 0.7685$. [Figure 13](#fig-outcome-distribution-beetles) shows the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with this probability.
+> [Example 12](#exm-link-function) gives ${\pi\mathopen{}\left(1.8\right)\mathclose{}} \approx 0.7685$. [Figure 13](#fig-outcome-distribution-beetles) shows the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with this probability.
 >
 > > **NOTE:**
 > >
@@ -1526,21 +1526,27 @@ Dobson and Barnett [\[18, Sec. 2.3.1\]](#ref-dobson4e):
 
 ## 9.2 Step 1: Model specification
 
-Dobson and Barnett [\[18, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 4](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g(\cdot)$ with $g(\mu) = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
+Dobson and Barnett [\[18, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 4](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
 
 > **NOTE:**
 >
 > **Example 23 (Specifying a model for the chronic medical conditions data)** The outcome in [Example 22](#exm-chronic-eda) is a count with no fixed upper limit, so a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log [link](#def-link-function) (which is also its [canonical link](../chapters/canonical-links.llms.md#def-canonical-link)):
 >
 > $$\begin{aligned}
-> Y_i \mid x_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i), \quad i = 1, \ldots, 49
+> Y_i \mid x_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
+> && \text{(outcome distribution)}
 > \\
 > {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} &= \eta_i
+> && \text{(link function)}
 > \\
 > \eta_i &\stackrel{\text{def}}{=}\beta_0 + \beta_1 x_i
-> \end{aligned}$$
+> && \text{(linear predictor)}
+> \end{aligned}
+> \tag{25}$$
 >
-> Under this model, $\mu_{\text{town}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the mean number of conditions for town women, and $\mu_{\text{country}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}$ is the mean for country women, so the ratio of the two group means is
+> There is one such set of equations for each of the 49 women. The [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $x_i$ is 1 for country women and 0 for town women.
+>
+> Under this model, the mean number of conditions is $\mu_{\text{town}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ for town women and $\mu_{\text{country}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}$ for country women. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two group [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is
 >
 > $$\begin{aligned}
 > \frac{\mu_{\text{country}}}{\mu_{\text{town}}}
@@ -1548,11 +1554,12 @@ Dobson and Barnett [\[18, Sec. 2.3.2\]](#ref-dobson4e) describes model specifica
 > && \text{(definitions of the two group means)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}}
-> && \text{(}e^{a + b} = e^a e^b\text{)}
+> && \text{(exponential of a sum)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
 > && \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{26}$$
 
 ## 9.3 Step 2: Parameter estimation
 
@@ -1560,84 +1567,108 @@ Dobson and Barnett [\[18, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 
 > **NOTE:**
 >
-> **Example 24 (Maximum likelihood estimates for the chronic medical conditions model)** Write $n_{\text{town}} \stackrel{\text{def}}{=}26$ and $n_{\text{country}} \stackrel{\text{def}}{=}23$ for the group sizes, and $\bar{y}_{\text{town}}$ and $\bar{y}_{\text{country}}$ for the group sample means. For the model in [Example 23](#exm-chronic-spec), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+> **Example 24 (Maximum likelihood estimates for the chronic medical conditions model)** Let $n_{\text{town}} \stackrel{\text{def}}{=}26$ and $n_{\text{country}} \stackrel{\text{def}}{=}23$ be the group sizes, and let ${\bar{y}}_{\text{town}}$ and ${\bar{y}}_{\text{country}}$ be the group [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). For the model in [Example 23](#exm-chronic-spec), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
 >
 > $$\begin{aligned}
 > {\ell\mathopen{}\left(\beta_0, \beta_1\right)\mathclose{}}
-> &\stackrel{\text{def}}{=}\sum_{i=1}^{49} {\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} e^{-\mu_i}}{y_i!}\right\}\mathclose{}}
+> &\stackrel{\text{def}}{=}\sum_{i=1}^{49} {\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{{{y_i}!}}\right\}\mathclose{}}
 > && \text{(independent Poisson outcomes)}
 > \\
-> &= \sum_{i=1}^{49} \mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right]\mathclose{}
+> &= \sum_{i=1}^{49} \mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right]\mathclose{}
 > && \text{(log of a product and a quotient)}
 > \\
-> &= \sum_{i=1}^{49} \mathopen{}\left[y_i \eta_i - e^{\eta_i} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right]\mathclose{}
+> &= \sum_{i=1}^{49} \mathopen{}\left[y_i \eta_i - {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right]\mathclose{}
 > && \text{(log link: } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \eta_i \text{)}
-> \\
-> &= \sum_{i=1}^{49} \mathopen{}\left[y_i (\beta_0 + \beta_1 x_i) - e^{\beta_0 + \beta_1 x_i} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right]\mathclose{}
-> && \text{(definition of } \eta_i \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{27}$$
 >
-> Differentiating term by term gives the two components of the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score):
+> The [linear predictor](#def-linear-predictor) is $\eta_i = \beta_0 + \beta_1 x_i$. Its [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) are $\frac{\partial \eta_i}{\partial \beta_0} = 1$ and $\frac{\partial \eta_i}{\partial \beta_1} = x_i$. Differentiating [Equation 27](#eq-chronic-loglik) term by term gives the two parts of the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score). The first is
 >
 > $$\begin{aligned}
 > \frac{\partial \ell}{\partial \beta_0}
-> &= \sum_{i=1}^{49} \mathopen{}\left[y_i - e^{\beta_0 + \beta_1 x_i}\right]\mathclose{}
-> && \text{(} \partial \eta_i / \partial \beta_0 = 1 \text{)}
+> &= \sum_{i=1}^{49} \mathopen{}\left[y_i - {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}\right]\mathclose{} \frac{\partial \eta_i}{\partial \beta_0}
+> && \text{(chain rule)}
 > \\
-> &= \sum_{i=1}^{49} (y_i - \mu_i)
-> && \text{(} \mu_i = e^{\eta_i} \text{)}
+> &= \sum_{i=1}^{49} \mathopen{}\left[y_i - {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}\right]\mathclose{}
+> && \text{(} \frac{\partial \eta_i}{\partial \beta_0} = 1 \text{)}
 > \\
-> \frac{\partial \ell}{\partial \beta_1}
-> &= \sum_{i=1}^{49} x_i \mathopen{}\left[y_i - e^{\beta_0 + \beta_1 x_i}\right]\mathclose{}
-> && \text{(} \partial \eta_i / \partial \beta_1 = x_i \text{)}
-> \\
-> &= \sum_{i=1}^{49} x_i (y_i - \mu_i)
-> && \text{(} \mu_i = e^{\eta_i} \text{)}
-> \end{aligned}$$
+> &= \sum_{i=1}^{49} {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
+> && \text{(} \mu_i = {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} \text{)}
+> \end{aligned}
+> \tag{28}$$
 >
-> Since $x_i = 1$ for country women and $x_i = 0$ for town women, setting $\partial \ell/ \partial \beta_1 = 0$ gives
+> The second is
 >
 > $$\begin{aligned}
-> 0 &= \sum_{i:\, x_i = 1} \mathopen{}\left(y_i - e^{\beta_0 + \beta_1}\right)\mathclose{}
-> && \text{(drop the terms with } x_i = 0 \text{)}
+> \frac{\partial \ell}{\partial \beta_1}
+> &= \sum_{i=1}^{49} \mathopen{}\left[y_i - {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}\right]\mathclose{} \frac{\partial \eta_i}{\partial \beta_1}
+> && \text{(chain rule)}
 > \\
-> &= n_{\text{country}} \bar{y}_{\text{country}} - n_{\text{country}} e^{\beta_0 + \beta_1}
-> && \text{(sum of } n_{\text{country}} \text{ terms)}
+> &= \sum_{i=1}^{49} x_i \mathopen{}\left[y_i - {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}\right]\mathclose{}
+> && \text{(} \frac{\partial \eta_i}{\partial \beta_1} = x_i \text{)}
 > \\
-> e^{\beta_0 + \beta_1} &= \bar{y}_{\text{country}}
-> && \text{(rearrange and divide by } n_{\text{country}} \text{)}
-> \end{aligned}$$
+> &= \sum_{i=1}^{49} x_i {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
+> && \text{(} \mu_i = {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} \text{)}
+> \end{aligned}
+> \tag{29}$$
+>
+> The [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $x_i$ is 1 for country women and 0 for town women. Setting [Equation 29](#eq-chronic-score-slope) to zero gives
+>
+> $$\begin{aligned}
+> 0
+> &= \sum_{i=1}^{49} x_i {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
+> && \text{(score equation)}
+> \\
+> &= \sum_{i:\, x_i = 1} {\mathopen{}\left(y_i - {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}\right)\mathclose{}}
+> && \text{(others are 0)}
+> \\
+> &= n_{\text{country}} {\bar{y}}_{\text{country}} - n_{\text{country}} {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
+> && \text{(add the terms)}
+> \\
+> {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
+> &= {\bar{y}}_{\text{country}}
+> && \text{(rearrange)}
+> \end{aligned}
+> \tag{30}$$
 >
 > Subtracting the second [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) from the first leaves only the town women, since $1 - x_i = 1$ exactly when woman $i$ lives in the town:
 >
 > $$\begin{aligned}
-> 0 &= \sum_{i=1}^{49} (1 - x_i)(y_i - \mu_i)
-> && \text{(difference of the two score equations)}
+> 0
+> &= \sum_{i=1}^{49} (1 - x_i) {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
+> && \text{(first equation minus second)}
 > \\
-> &= \sum_{i:\, x_i = 0} \mathopen{}\left(y_i - e^{\beta_0}\right)\mathclose{}
-> && \text{(drop the terms with } x_i = 1 \text{)}
+> &= \sum_{i:\, x_i = 0} {\mathopen{}\left(y_i - {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\right)\mathclose{}}
+> && \text{(others are 0)}
 > \\
-> &= n_{\text{town}} \bar{y}_{\text{town}} - n_{\text{town}} e^{\beta_0}
-> && \text{(sum of } n_{\text{town}} \text{ terms)}
+> &= n_{\text{town}} {\bar{y}}_{\text{town}} - n_{\text{town}} {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
+> && \text{(add the terms)}
 > \\
-> e^{\beta_0} &= \bar{y}_{\text{town}}
-> && \text{(rearrange and divide by } n_{\text{town}} \text{)}
-> \end{aligned}$$
+> {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
+> &= {\bar{y}}_{\text{town}}
+> && \text{(rearrange)}
+> \end{aligned}
+> \tag{31}$$
 >
-> Taking logs of both solutions gives the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle):
+> Taking the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Equation 31](#eq-chronic-town-mean) gives the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [intercept term](#def-linear-predictor):
+>
+> $$\hat{\beta}_0 = {\operatorname{log}\mathopen{}\left\{{\bar{y}}_{\text{town}}\right\}\mathclose{}}
+> \tag{32}$$
+>
+> Taking the log of [Equation 30](#eq-chronic-country-mean) gives the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the other [coefficient](#def-linear-predictor):
 >
 > $$\begin{aligned}
-> \hat{\beta}_0 &= {\operatorname{log}\mathopen{}\left\{\bar{y}_{\text{town}}\right\}\mathclose{}}
+> \hat{\beta}_1
+> &= {\operatorname{log}\mathopen{}\left\{{\bar{y}}_{\text{country}}\right\}\mathclose{}} - \hat{\beta}_0
+> && \text{(log of both sides, then subtract } \hat{\beta}_0 \text{)}
 > \\
-> \hat{\beta}_1 &= {\operatorname{log}\mathopen{}\left\{\bar{y}_{\text{country}}\right\}\mathclose{}} - \hat{\beta}_0
-> && \text{(log of } e^{\beta_0 + \beta_1} = \bar{y}_{\text{country}} \text{)}
-> \\
-> &= {\operatorname{log}\mathopen{}\left\{\bar{y}_{\text{country}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\bar{y}_{\text{town}}\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{{\bar{y}}_{\text{country}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\bar{y}}_{\text{town}}\right\}\mathclose{}}
 > && \text{(substitute } \hat{\beta}_0 \text{)}
 > \\
-> &= {\operatorname{log}\mathopen{}\left\{\frac{\bar{y}_{\text{country}}}{\bar{y}_{\text{town}}}\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{\frac{{\bar{y}}_{\text{country}}}{{\bar{y}}_{\text{town}}}\right\}\mathclose{}}
 > && \text{(difference of logs)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{33}$$
 >
 > Show R code
 >
@@ -1647,45 +1678,116 @@ Dobson and Barnett [\[18, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > b0_hat <- log(ybar_town)
 > b1_hat <- log(ybar_country / ybar_town)
 >
+> poisson_log <- poisson(link = "log")
 > chronic_glm <- glm(
 >   conditions ~ country,
->   family = poisson(link = "log"),
+>   family = poisson_log,
 >   data = chronic
 > )
+> stopifnot(chronic_glm$converged)
 > coef(chronic_glm)
 > #> (Intercept)     country 
 > #>    0.352821   -0.443793
 > ```
 >
-> With $\bar{y}_{\text{town}} = 37/26 \approx$ 1.4231 and $\bar{y}_{\text{country}} = 21/23 \approx$ 0.9130, the closed-form estimates are $\hat{\beta}_0 \approx$ 0.3528 and $\hat{\beta}_1 \approx$ -0.4438, matching the coefficients that [`glm()`](https://rdrr.io/r/stats/glm.html) finds numerically. The [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) are the group [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean): $\hat{\mu}_i = \bar{y}_{\text{town}}$ for town women and $\hat{\mu}_i = \bar{y}_{\text{country}}$ for country women.
+> With ${\bar{y}}_{\text{town}} = 37/26 \approx$ 1.4231 and ${\bar{y}}_{\text{country}} = 21/23 \approx$ 0.9130, the closed-form estimates are $\hat{\beta}_0 \approx$ 0.3528 and $\hat{\beta}_1 \approx$ -0.4438, matching the coefficients that [`glm()`](https://rdrr.io/r/stats/glm.html) finds numerically. The [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) are the group sample means: $\hat{\mu}_i = {\bar{y}}_{\text{town}}$ for town women and $\hat{\mu}_i = {\bar{y}}_{\text{country}}$ for country women.
+>
+> [Figure 19](#fig-chronic-loglik) marks the two estimates on the log-likelihood surface. Its curves join the coefficient values whose log-likelihood is 1, 2, 4, or 8 below the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum). Each drop is twice the one before. A slice of the surface through its peak is close to a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola), so the width of a curve grows with the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its drop. Equal steps would therefore crowd the outer curves together.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > total_town <- sum(chronic$conditions[chronic$country == 0])
+> > total_country <- sum(chronic$conditions[chronic$country == 1])
+> > n_town <- sum(chronic$country == 0)
+> > n_country <- sum(chronic$country == 1)
+> >
+> > # The terms of the log-likelihood that depend on the coefficients
+> > chronic_kernel <- function(b0, b1) {
+> >   town_part <- total_town * b0 - n_town * exp(b0)
+> >   country_part <- total_country * (b0 + b1) - n_country * exp(b0 + b1)
+> >   town_part + country_part
+> > }
+> >
+> > b0_grid <- seq(-0.4, 1, length.out = 141)
+> > b1_grid <- seq(-1.7, 0.8, length.out = 141)
+> > # Each drop doubles the one before, because equal steps would crowd the edges
+> > drops <- c(-8, -4, -2, -1)
+> >
+> > chronic_surface <- expand.grid(b0 = b0_grid, b1 = b1_grid) |>
+> >   dplyr::mutate(
+> >     drop = chronic_kernel(b0, b1) - chronic_kernel(b0_hat, b1_hat)
+> >   )
+> >
+> > ggplot2::ggplot(chronic_surface) +
+> >   ggplot2::aes(x = b0, y = b1) +
+> >   ggplot2::geom_contour(
+> >     ggplot2::aes(z = drop, colour = ggplot2::after_stat(factor(level))),
+> >     breaks = drops # check-unexplained-choices: allow
+> >   ) +
+> >   ggplot2::annotate("point", x = b0_hat, y = b1_hat, size = 2) +
+> >   ggplot2::labs(
+> >     x = "Intercept term",
+> >     y = "Coefficient of country",
+> >     colour = "Log-likelihood\nminus its maximum"
+> >   )
+> > ```
+> >
+> > [![Closed curves around one marked point, with the intercept term on the horizontal axis and the coefficient of country on the vertical axis.](Intro-to-GLMs_files/figure-html/chronic-loglik-contours-1.png)](Intro-to-GLMs_files/figure-html/chronic-loglik-contours-1.png "Figure 19: Contours of the log-likelihood of the chronic medical conditions model. The black dot marks the maximum likelihood estimates.")
+> >
+> > Figure 19: Contours of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the chronic medical conditions model. The black dot marks the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
 > **NOTE:**
 >
-> **Example 25 (Checking that the chronic medical conditions estimates are a maximum)** To confirm that the estimates in [Example 24](#exm-chronic-mle) maximize the log-likelihood, differentiate the score components once more, using $\partial \mu_i / \partial \beta_0 = \mu_i$ and $\partial \mu_i / \partial \beta_1 = x_i \mu_i$ ([chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) applied to $\mu_i = e^{\beta_0 + \beta_1 x_i}$):
+> **Example 25 (Checking that the chronic medical conditions estimates are a maximum)**
+>
+> To confirm that the estimates in [Example 24](#exm-chronic-mle) [maximize](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), [differentiate](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) [Equation 28](#eq-chronic-score-intercept) and [Equation 29](#eq-chronic-score-slope) once more. The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) applied to $\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$ gives $\frac{\partial \mu_i}{\partial \beta_0} = \mu_i$ and $\frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i$. The [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are
 >
 > $$\begin{aligned}
 > \frac{\partial^2 \ell}{\partial \beta_0^2}
 > &= -\sum_{i=1}^{49} \mu_i
+> && \text{(} \frac{\partial \mu_i}{\partial \beta_0} = \mu_i \text{)}
 > \\
-> \frac{\partial^2 \ell}{\partial \beta_0 \, \partial \beta_1}
+> \frac{\partial^2 \ell}{\partial \beta_0 \partial \beta_1}
 > &= -\sum_{i=1}^{49} x_i \mu_i
+> && \text{(} \frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i \text{)}
 > \\
 > \frac{\partial^2 \ell}{\partial \beta_1^2}
 > &= -\sum_{i=1}^{49} x_i^2 \mu_i
-> \end{aligned}$$
+> && \text{(} \frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i \text{)}
+> \end{aligned}
+> \tag{34}$$
 >
-> Writing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \stackrel{\text{def}}{=}{(1, x_i)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1)}^{\top}$, these three second derivatives are the entries of the [Hessian matrix](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian)
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \stackrel{\text{def}}{=}{(1, x_i)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1)}^{\top}$. The three second derivatives are the entries of the [Hessian matrix](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian):
 >
-> $$\underbrace{{\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}}_{2 \times 2}
-> = -\sum_{i=1}^{49} \mu_i
-> \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{2 \times 1}
-> \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{1 \times 2},
-> \quad \text{since} \quad
-> \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{2 \times 1}
-> \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{1 \times 2}
-> = \underbrace{\begin{pmatrix}1 & x_i \\ x_i & x_i^2\end{pmatrix}}_{2 \times 2}.$$
+> $$\begin{aligned}
+> \underbrace{{\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}}_{2 \times 2}
+> &= -\sum_{i=1}^{49} \mu_i \underbrace{\begin{pmatrix}1 & x_i \\ x_i & x_i^2\end{pmatrix}}_{2 \times 2}
+> && \text{(collect the second derivatives)}
+> \\
+> &= -\sum_{i=1}^{49} \mu_i \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{2 \times 1} \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{1 \times 2}
+> && \text{(product of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{ and } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \text{)}
+> \end{aligned}
+> \tag{35}$$
 >
-> For any nonzero vector $\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}_{2 \times 1}$, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} {\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = -\sum_{i=1}^{49} \mu_i \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}^2 < 0$, because every $\mu_i > 0$ and both groups contain women (so ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \neq 0$ for some $i$). The log-likelihood is therefore [strictly concave](https://morrison-lab.github.io/mds/optimization.html#def-strictly-convex), and the [stationary point](https://morrison-lab.github.io/mds/optimization.html#def-stationary-point) we found is its unique maximum.
+> For any nonzero [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ with two entries,
+>
+> $$\begin{aligned}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} {\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}
+> &= -\sum_{i=1}^{49} \mu_i \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{} \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right)\mathclose{}
+> && \text{(substitute the Hessian)}
+> \\
+> &= -\sum_{i=1}^{49} \mu_i {\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}^{2}
+> && \text{(} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{)}
+> \\
+> &< 0
+> && \text{(every } \mu_i > 0 \text{, some } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \neq 0 \text{)}
+> \end{aligned}
+> \tag{36}$$
+>
+> The last step holds because both groups contain women. If ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ were 0 for a town woman and for a country woman, both entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ would be 0. The log-likelihood is therefore [strictly concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave). The [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point) that solves the two [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is its unique [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 
 ## 9.4 Step 3: Checking model adequacy
 
@@ -1703,7 +1805,7 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 > For [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [generalized linear model](#def-glm) with [variance function](../chapters/canonical-links.llms.md#def-variance-function) $V(\mu)$ and [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) $\phi = 1$, the **Pearson residual** is
 >
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
-> \tag{25}$$
+> \tag{37}$$
 >
 > [\[16, Ch. 7\]](#ref-dunn2018generalized) and 8
 
@@ -1715,12 +1817,12 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 
 > **NOTE:**
 >
-> **Example 26 (Pearson residuals for the chronic medical conditions model)** The town woman who reports 4 conditions has fitted mean $\hat{\mu}_i = \bar{y}_{\text{town}} = 37/26$ ([Example 24](#exm-chronic-mle)), so her Pearson residual is
+> **Example 26 (Pearson residuals for the chronic medical conditions model)** One town woman reports 4 conditions. Her [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) is the mean of the town women in [Example 24](#exm-chronic-mle), $\hat{\mu}_i = 37/26$. Her [Pearson residual](#def-pearson-residual-glm) is
 >
 > $$\begin{aligned}
 > r_i
 > &= \frac{4 - 37/26}{\sqrt{37/26}}
-> && \text{(Pearson residual with } V(\mu) = \mu \text{)}
+> && \text{(Pearson residual with } V(\mu) = \mu\text{)}
 > \\
 > &\approx \frac{4 - 1.4231}{1.1929}
 > && \text{(evaluate } 37/26 \text{ and its square root)}
@@ -1730,7 +1832,8 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > \\
 > &\approx 2.160
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{38}$$
 >
 > Show R code
 >
@@ -1740,7 +1843,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > df_resid <- df.residual(chronic_glm)
 > ```
 >
-> [Figure 19](#fig-chronic-pearson) plots all 49 Pearson residuals. The largest residual in absolute value is 2.184, and the Pearson chi-squared statistic is $X^2 \approx$ 43.66 on $49 - 2 =$ 47 residual degrees of freedom, so $X^2 / 47 \approx$ 0.929. No residual is extreme, and the ratio is below 1, so the data show no sign of more variability than the Poisson model allows.
+> [Figure 20](#fig-chronic-pearson) plots all 49 Pearson residuals. The largest residual in absolute value is 2.184, and the Pearson chi-squared statistic is $X^2 \approx$ 43.66 on $49 - 2 =$ 47 residual degrees of freedom, so $X^2 / 47 \approx$ 0.929. No residual is extreme, and the ratio is below 1, so the data show no sign of more variability than the Poisson model allows.
 >
 > > **NOTE:**
 > >
@@ -1756,9 +1859,9 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > >   theme_bw()
 > > ```
 > >
-> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-html/unnamed-chunk-7-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-7-1.png "Figure 19: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
+> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-html/unnamed-chunk-7-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-7-1.png "Figure 20: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
 > >
-> > Figure 19: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
+> > Figure 20: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
 
 ## 9.5 Step 4: Inference
 
@@ -1784,7 +1887,7 @@ The final step is inference: Dobson and Barnett [\[18, Sec. 2.3.5\]](#ref-dobson
 > &= \underbrace{\begin{pmatrix}58 & 21 \\ 21 & 21\end{pmatrix}}_{2 \times 2}
 > && \text{(} 37 + 21 = 58 \text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{39}$$
 >
 > Its [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant) is $58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777$, so its inverse is
 >
@@ -1812,7 +1915,7 @@ The final step is inference: Dobson and Barnett [\[18, Sec. 2.3.5\]](#ref-dobson
 > &\approx 0.0746
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{40}$$
 >
 > so ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.0746} \approx 0.2732$.
 >
@@ -2064,7 +2167,7 @@ stopifnot(
 )
 ```
 
-[Figure 20](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 9](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+[Figure 21](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 9](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 
 - *Any mean.* The `identity` link leaves the linear predictor unchanged, so the mean can be negative.
 - *A mean between 0 and 1.* All three curves stay between 0 and 1. The `logit` and `probit` curves have the same shape on both sides of their middle, where the linear predictor is 0 and the mean is 0.5. The `cloglog` curve does not: its mean at $\eta = 0$ is 0.63, and it approaches 1 faster than it approaches 0.
@@ -2090,9 +2193,9 @@ stopifnot(
 >   theme(legend.position = "none")
 > ```
 >
-> [![Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0.](Intro-to-GLMs_files/figure-html/glm-links-1.png)](Intro-to-GLMs_files/figure-html/glm-links-1.png "Figure 20: The inverse links available in R’s glm(), grouped by the means that they allow.")
+> [![Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0.](Intro-to-GLMs_files/figure-html/glm-links-1.png)](Intro-to-GLMs_files/figure-html/glm-links-1.png "Figure 21: The inverse links available in R’s glm(), grouped by the means that they allow.")
 >
-> Figure 20: The [inverse links](#def-inverse-link) available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
+> Figure 21: The [inverse links](#def-inverse-link) available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
 
 ------------------------------------------------------------------------
 

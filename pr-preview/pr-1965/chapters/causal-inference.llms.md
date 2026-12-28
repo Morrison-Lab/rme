@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-28: 8:04:07 (UTC)
+Last modified: 2026-12-28: 15:12:04 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1209,7 +1209,7 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > >
 > > [![Two panels of stacked bars that show the severity mix of the untreated and the treated patients. In the panel without randomization, 20% of the untreated and 70% of the treated patients are severe. In the panel with randomization, 40% of both groups are severe.](causal-inference_files/figure-html/rct-severity-mix-plot-1.png)](causal-inference_files/figure-html/rct-severity-mix-plot-1.png "Figure 7: Severity mix of the treatment group and the control group, in the population of Example 13 and after randomization. Randomization gives both groups the same mix.")
 > >
-> > Figure 7: Severity mix of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-cases-prospective) and the [control group](../chapters/binary-outcome-associations.llms.md#def-cases-prospective), in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 13](#exm-exchangeability-strata) and after randomization. Randomization gives both groups the same mix.
+> > Figure 7: Severity mix of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) and the [control group](../chapters/binary-outcome-associations.llms.md#def-control-group), in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 13](#exm-exchangeability-strata) and after randomization. Randomization gives both groups the same mix.
 
 > **NOTE:**
 >
@@ -2025,7 +2025,7 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 > >
 > > [![Mean outcome of the treated and the untreated patients under two sets of weights. With each group's own severity mix, the means are 17 and 10, a gap of 7. With the whole population's mix, they are 14 and 12, a gap of 2.](causal-inference_files/figure-html/standardization-plot-1.png)](causal-inference_files/figure-html/standardization-plot-1.png "Figure 15: Mean outcome of the treatment group and the control group in Example 23, weighted by each group’s own severity mix and by the whole population’s. The gap shrinks from 7 to the true ATE of 2.")
 > >
-> > Figure 15: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-cases-prospective) and the [control group](../chapters/binary-outcome-associations.llms.md#def-cases-prospective) in [Example 23](#exm-standardization), weighted by each group’s own severity mix and by the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population)’s. The gap shrinks from 7 to the true [ATE](#def-ate) of 2.
+> > Figure 15: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) and the [control group](../chapters/binary-outcome-associations.llms.md#def-control-group) in [Example 23](#exm-standardization), weighted by each group’s own severity mix and by the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population)’s. The gap shrinks from 7 to the true [ATE](#def-ate) of 2.
 
 ## 5.1 Direct standardization (G-computation)
 

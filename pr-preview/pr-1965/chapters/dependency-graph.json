@@ -572,16 +572,6 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
   },
   {
-   "id": "pds/random-variables#def-marginal",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-marginal",
-   "kind": "def",
-   "title": "marginal",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-marginal"
-  },
-  {
    "id": "pds/random-variables#def-normal",
    "site": "pds",
    "page": "random-variables",
@@ -1029,7 +1019,7 @@
    "kind": "cor",
    "title": "One plus odds in terms of non-event probability",
    "external": false,
-   "position": 26
+   "position": 25
   },
   {
    "id": "rme/binary-outcome-associations#cor-invodds-odds-inv",
@@ -1039,7 +1029,7 @@
    "kind": "cor",
    "title": "Inverse-odds function inverts the odds function",
    "external": false,
-   "position": 23
+   "position": 22
   },
   {
    "id": "rme/binary-outcome-associations#cor-invodds-pi",
@@ -1049,7 +1039,7 @@
    "kind": "cor",
    "title": "Probability via the inverse-odds function",
    "external": false,
-   "position": 22
+   "position": 21
   },
   {
    "id": "rme/binary-outcome-associations#cor-logodds-logit",
@@ -1059,7 +1049,7 @@
    "kind": "cor",
    "title": "Log-odds via the logit function",
    "external": false,
-   "position": 38
+   "position": 37
   },
   {
    "id": "rme/binary-outcome-associations#cor-odds-neg",
@@ -1069,7 +1059,7 @@
    "kind": "cor",
    "title": "Odds of a non-event",
    "external": false,
-   "position": 18
+   "position": 17
   },
   {
    "id": "rme/binary-outcome-associations#cor-oddsf-to-odds",
@@ -1079,7 +1069,7 @@
    "kind": "cor",
    "title": "Odds via the odds function",
    "external": false,
-   "position": 15
+   "position": 14
   },
   {
    "id": "rme/binary-outcome-associations#def-OR",
@@ -1089,7 +1079,7 @@
    "kind": "def",
    "title": "Odds ratio",
    "external": false,
-   "position": 27
+   "position": 26
   },
   {
    "id": "rme/binary-outcome-associations#def-RD",
@@ -1099,7 +1089,7 @@
    "kind": "def",
    "title": "Risk difference",
    "external": false,
-   "position": 4
+   "position": 3
   },
   {
    "id": "rme/binary-outcome-associations#def-RR",
@@ -1109,7 +1099,7 @@
    "kind": "def",
    "title": "Relative risk ratio (risk ratio, probability ratio)",
    "external": false,
-   "position": 5
+   "position": 4
   },
   {
    "id": "rme/binary-outcome-associations#def-RRD",
@@ -1119,7 +1109,7 @@
    "kind": "def",
    "title": "Relative risk difference",
    "external": false,
-   "position": 6
+   "position": 5
   },
   {
    "id": "rme/binary-outcome-associations#def-c-odds",
@@ -1129,37 +1119,17 @@
    "kind": "def",
    "title": "Conditional odds",
    "external": false,
-   "position": 12
+   "position": 11
   },
   {
-   "id": "rme/binary-outcome-associations#def-cases-prospective",
+   "id": "rme/binary-outcome-associations#def-control-group",
    "site": "rme",
    "page": "binary-outcome-associations",
-   "div": "def-cases-prospective",
+   "div": "def-control-group",
    "kind": "def",
-   "title": "treatment groups and control groups in prospective studies",
-   "external": false,
-   "position": 3
-  },
-  {
-   "id": "rme/binary-outcome-associations#def-cases-retrospective",
-   "site": "rme",
-   "page": "binary-outcome-associations",
-   "div": "def-cases-retrospective",
-   "kind": "def",
-   "title": "cases and controls in retrospective studies",
+   "title": "Control group",
    "external": false,
    "position": 2
-  },
-  {
-   "id": "rme/binary-outcome-associations#def-controls",
-   "site": "rme",
-   "page": "binary-outcome-associations",
-   "div": "def-controls",
-   "kind": "def",
-   "title": "Two meanings of \"controls\"",
-   "external": false,
-   "position": 1
   },
   {
    "id": "rme/binary-outcome-associations#def-disease-OR",
@@ -1169,7 +1139,7 @@
    "kind": "def",
    "title": "Disease odds ratio",
    "external": false,
-   "position": 32
+   "position": 31
   },
   {
    "id": "rme/binary-outcome-associations#def-expit",
@@ -1179,7 +1149,7 @@
    "kind": "def",
    "title": "expit function, logistic function, inverse-logit function",
    "external": false,
-   "position": 41
+   "position": 40
   },
   {
    "id": "rme/binary-outcome-associations#def-exposure-OR",
@@ -1189,7 +1159,7 @@
    "kind": "def",
    "title": "Exposure odds ratio",
    "external": false,
-   "position": 33
+   "position": 32
   },
   {
    "id": "rme/binary-outcome-associations#def-inv-odds",
@@ -1199,7 +1169,7 @@
    "kind": "def",
    "title": "inverse odds function",
    "external": false,
-   "position": 21
+   "position": 20
   },
   {
    "id": "rme/binary-outcome-associations#def-logit-fn",
@@ -1209,7 +1179,7 @@
    "kind": "def",
    "title": "logit function",
    "external": false,
-   "position": 36
+   "position": 35
   },
   {
    "id": "rme/binary-outcome-associations#def-logodds",
@@ -1219,7 +1189,7 @@
    "kind": "def",
    "title": "log-odds",
    "external": false,
-   "position": 34
+   "position": 33
   },
   {
    "id": "rme/binary-outcome-associations#def-odds",
@@ -1229,7 +1199,7 @@
    "kind": "def",
    "title": "Odds",
    "external": false,
-   "position": 11
+   "position": 10
   },
   {
    "id": "rme/binary-outcome-associations#def-odds-fn",
@@ -1239,7 +1209,7 @@
    "kind": "def",
    "title": "Odds function",
    "external": false,
-   "position": 14
+   "position": 13
   },
   {
    "id": "rme/binary-outcome-associations#def-risk-epi",
@@ -1252,6 +1222,16 @@
    "position": 0
   },
   {
+   "id": "rme/binary-outcome-associations#def-treatment-group",
+   "site": "rme",
+   "page": "binary-outcome-associations",
+   "div": "def-treatment-group",
+   "kind": "def",
+   "title": "Treatment group",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "rme/binary-outcome-associations#lem-invodds-simplified",
    "site": "rme",
    "page": "binary-outcome-associations",
@@ -1259,7 +1239,7 @@
    "kind": "lem",
    "title": "Simplified expression for inverse odds function",
    "external": false,
-   "position": 24
+   "position": 23
   },
   {
    "id": "rme/binary-outcome-associations#lem-odds-from-logodds",
@@ -1269,7 +1249,7 @@
    "kind": "lem",
    "title": "Odds from log-odds",
    "external": false,
-   "position": 39
+   "position": 38
   },
   {
    "id": "rme/binary-outcome-associations#lem-one-minus-odds-inv",
@@ -1279,7 +1259,7 @@
    "kind": "lem",
    "title": "One minus inverse-odds",
    "external": false,
-   "position": 25
+   "position": 24
   },
   {
    "id": "rme/binary-outcome-associations#thm-conditional-OR-swap",
@@ -1289,7 +1269,7 @@
    "kind": "thm",
    "title": "Conditional odds ratios are reversible",
    "external": false,
-   "position": 30
+   "position": 29
   },
   {
    "id": "rme/binary-outcome-associations#thm-est-odds",
@@ -1299,7 +1279,7 @@
    "kind": "thm",
    "title": "One-sample MLE for odds",
    "external": false,
-   "position": 16
+   "position": 15
   },
   {
    "id": "rme/binary-outcome-associations#thm-expit-expressions",
@@ -1309,7 +1289,7 @@
    "kind": "thm",
    "title": "Expressions for expit function",
    "external": false,
-   "position": 42
+   "position": 41
   },
   {
    "id": "rme/binary-outcome-associations#thm-expit-prob-logodds",
@@ -1319,7 +1299,7 @@
    "kind": "thm",
    "title": "Probability via the expit function",
    "external": false,
-   "position": 43
+   "position": 42
   },
   {
    "id": "rme/binary-outcome-associations#thm-logit-expit",
@@ -1329,7 +1309,7 @@
    "kind": "thm",
    "title": "logit and expit are each others' inverses",
    "external": false,
-   "position": 44
+   "position": 43
   },
   {
    "id": "rme/binary-outcome-associations#thm-logit-function",
@@ -1339,7 +1319,7 @@
    "kind": "thm",
    "title": "Expanded expression for logit",
    "external": false,
-   "position": 37
+   "position": 36
   },
   {
    "id": "rme/binary-outcome-associations#thm-logodds-pi",
@@ -1349,7 +1329,7 @@
    "kind": "thm",
    "title": "Log-odds as a function of probability",
    "external": false,
-   "position": 35
+   "position": 34
   },
   {
    "id": "rme/binary-outcome-associations#thm-odds-minus-probs",
@@ -1359,7 +1339,7 @@
    "kind": "thm",
    "title": "Difference between odds and probability",
    "external": false,
-   "position": 19
+   "position": 18
   },
   {
    "id": "rme/binary-outcome-associations#thm-odds-simplified",
@@ -1369,7 +1349,7 @@
    "kind": "thm",
    "title": "Simplified expressions for odds function",
    "external": false,
-   "position": 17
+   "position": 16
   },
   {
    "id": "rme/binary-outcome-associations#thm-odds-to-prob",
@@ -1379,7 +1359,7 @@
    "kind": "thm",
    "title": "Probability as a function of odds",
    "external": false,
-   "position": 20
+   "position": 19
   },
   {
    "id": "rme/binary-outcome-associations#thm-or-ratio-ratio",
@@ -1389,7 +1369,7 @@
    "kind": "thm",
    "title": "Odds ratio as a ratio of ratios",
    "external": false,
-   "position": 28
+   "position": 27
   },
   {
    "id": "rme/binary-outcome-associations#thm-or-swap",
@@ -1399,7 +1379,7 @@
    "kind": "thm",
    "title": "Odds ratios are reversible",
    "external": false,
-   "position": 29
+   "position": 28
   },
   {
    "id": "rme/binary-outcome-associations#thm-prob-from-logodds",
@@ -1409,7 +1389,7 @@
    "kind": "thm",
    "title": "Probability as a function of log-odds",
    "external": false,
-   "position": 40
+   "position": 39
   },
   {
    "id": "rme/binary-outcome-associations#thm-prob-to-odds",
@@ -1419,7 +1399,7 @@
    "kind": "thm",
    "title": "Odds as a function of probability",
    "external": false,
-   "position": 13
+   "position": 12
   },
   {
    "id": "rme/binary-outcome-associations#thm-rare-disease-or-rr",
@@ -1429,7 +1409,7 @@
    "kind": "thm",
    "title": "Odds ratio as risk ratio times a correction factor",
    "external": false,
-   "position": 31
+   "position": 30
   },
   {
    "id": "rme/binary-outcome-associations#thm-rd-switch-ref",
@@ -1439,7 +1419,7 @@
    "kind": "thm",
    "title": "Switching the reference group in a risk difference",
    "external": false,
-   "position": 8
+   "position": 7
   },
   {
    "id": "rme/binary-outcome-associations#thm-rr-switch-ref",
@@ -1449,7 +1429,7 @@
    "kind": "thm",
    "title": "Switching the reference group in a risk ratio",
    "external": false,
-   "position": 9
+   "position": 8
   },
   {
    "id": "rme/binary-outcome-associations#thm-rrd-switch-ref",
@@ -1459,7 +1439,7 @@
    "kind": "thm",
    "title": "Switching the reference group in a relative risk difference",
    "external": false,
-   "position": 10
+   "position": 9
   },
   {
    "id": "rme/binary-outcome-associations#thm-rrd-vs-rr",
@@ -1469,7 +1449,7 @@
    "kind": "thm",
    "title": "Relative risk difference equals risk ratio minus 1",
    "external": false,
-   "position": 7
+   "position": 6
   },
   {
    "id": "rme/building-cox-models#cor-fine-gray-cif",
@@ -1587,7 +1567,7 @@
    "page": "building-cox-models",
    "div": "def-schoenfeld-residual",
    "kind": "def",
-   "title": "Schoenfeld Residual",
+   "title": "Schoenfeld residual",
    "external": false,
    "position": 1
   },
@@ -2827,7 +2807,7 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-censored-lik",
    "kind": "lem",
-   "title": "Censored-data likelihood",
+   "title": "The likelihood of censored data is a product of survival and hazard values",
    "external": false,
    "position": 5
   },
@@ -2847,7 +2827,7 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-lik-by-interval",
    "kind": "lem",
-   "title": "Likelihood regrouped by interval",
+   "title": "The likelihood is approximately a product of per-interval factors",
    "external": false,
    "position": 7
   },
@@ -2937,7 +2917,7 @@
    "page": "fitting-proportional-hazards-models",
    "div": "lem-surv-discretized",
    "kind": "lem",
-   "title": "Exact discretization of the survival factor",
+   "title": "The survival function at a grid time is a product over the grid intervals",
    "external": false,
    "position": 4
   },
@@ -5239,7 +5219,7 @@
    "kind": "cor",
    "title": "With independent truncation, the people under observation have the population's hazard",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-KM-estimator",
@@ -5259,7 +5239,7 @@
    "kind": "def",
    "title": "Risk set with delayed entry",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
@@ -5269,7 +5249,7 @@
    "kind": "def",
    "title": "Empirical inverse survival function (empirical survival quantile function)",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-surv-no-cens",
@@ -5289,7 +5269,7 @@
    "kind": "def",
    "title": "Independent truncation",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-censoring",
@@ -5299,7 +5279,7 @@
    "kind": "def",
    "title": "Interval censoring",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-fail-prob",
@@ -5319,7 +5299,7 @@
    "kind": "def",
    "title": "Left truncation",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-logrank-test",
@@ -5329,7 +5309,7 @@
    "kind": "def",
    "title": "Log-rank test, Mantel-Cox test",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-na-cuhaz-est",
@@ -5339,7 +5319,7 @@
    "kind": "def",
    "title": "Nelson-Aalen estimator",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-na-surv-est",
@@ -5349,7 +5329,7 @@
    "kind": "def",
    "title": "Nelson-Aalen estimator of the survival function",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-number-at-risk",
@@ -5369,7 +5349,7 @@
    "kind": "def",
    "title": "Right truncation",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-risk-set",
@@ -5389,7 +5369,7 @@
    "kind": "def",
    "title": "Staggered entry",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
@@ -5409,7 +5389,7 @@
    "kind": "thm",
    "title": "Kaplan-Meier Estimate with No Censored Observations",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
@@ -5419,7 +5399,7 @@
    "kind": "thm",
    "title": "With independent truncation, the people under observation have the population's chance of an event",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
@@ -5439,7 +5419,7 @@
    "kind": "thm",
    "title": "Greenwood's estimator for variance of Kaplan-Meier survival estimator",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-ignored-delayed-entry",
@@ -5449,7 +5429,7 @@
    "kind": "thm",
    "title": "Ignoring delayed entry never lowers the Kaplan-Meier estimate",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-km-gaps",
@@ -5457,7 +5437,7 @@
    "page": "nonparametric-survival-analysis",
    "div": "thm-km-gaps",
    "kind": "thm",
-   "title": "Consecutive Exit-Time Identity",
+   "title": "Reaching a possible event time is equivalent to surviving past the previous one",
    "external": false,
    "position": 7
   },
@@ -5469,7 +5449,7 @@
    "kind": "thm",
    "title": "Log-rank statistic, two groups",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-na-surv-product",
@@ -5479,7 +5459,17 @@
    "kind": "thm",
    "title": "The Nelson-Aalen survival estimate is a product over the event times",
    "external": false,
-   "position": 15
+   "position": 16
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#thm-surv-product",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-surv-product",
+   "kind": "thm",
+   "title": "The survival function is a product of conditional survival probabilities",
+   "external": false,
+   "position": 8
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-var-NA-est",
@@ -5489,7 +5479,17 @@
    "kind": "thm",
    "title": "Variance of Nelson-Aalen estimator",
    "external": false,
-   "position": 13
+   "position": 14
+  },
+  {
+   "id": "rme/odds-ratio-alternatives#cor-constant-rr-collapsible",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "cor-constant-rr-collapsible",
+   "kind": "cor",
+   "title": "A constant conditional risk ratio equals the causal marginal risk ratio",
+   "external": false,
+   "position": 33
   },
   {
    "id": "rme/odds-ratio-alternatives#cor-full-sample-pm",
@@ -5527,7 +5527,7 @@
    "page": "odds-ratio-alternatives",
    "div": "cor-observed-equals-causal",
    "kind": "cor",
-   "title": "Observed and causal marginal risks coincide without confounding",
+   "title": "Observed and causal marginal risks are equal without confounding",
    "external": false,
    "position": 14
   },
@@ -5539,7 +5539,7 @@
    "kind": "def",
    "title": "Additive risk model",
    "external": false,
-   "position": 35
+   "position": 38
   },
   {
    "id": "rme/odds-ratio-alternatives#def-bootstrap-marginal-rd",
@@ -5659,7 +5659,7 @@
    "kind": "def",
    "title": "Log-binomial model",
    "external": false,
-   "position": 32
+   "position": 35
   },
   {
    "id": "rme/odds-ratio-alternatives#def-modified-poisson",
@@ -5669,7 +5669,7 @@
    "kind": "def",
    "title": "Modified Poisson regression",
    "external": false,
-   "position": 34
+   "position": 37
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rd",
@@ -5737,7 +5737,7 @@
    "page": "odds-ratio-alternatives",
    "div": "lem-subgroup-pm-proportion",
    "kind": "lem",
-   "title": "Exposed-subgroup predictive margin reproduces the observed proportion",
+   "title": "The exposed-subgroup predictive margin is the observed proportion of events",
    "external": false,
    "position": 22
   },
@@ -5749,7 +5749,7 @@
    "kind": "thm",
    "title": "In an additive risk model, coefficients are risk differences",
    "external": false,
-   "position": 36
+   "position": 39
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
@@ -5757,7 +5757,7 @@
    "page": "odds-ratio-alternatives",
    "div": "thm-causal-marginal-risk",
    "kind": "thm",
-   "title": "Causal marginal risk under identification assumptions",
+   "title": "The causal marginal risk is an expectation over the whole population",
    "external": false,
    "position": 13
   },
@@ -5772,12 +5772,22 @@
    "position": 12
   },
   {
+   "id": "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "thm-causal-rr-weighted-average",
+   "kind": "thm",
+   "title": "The causal marginal risk ratio is a weighted average of the conditional risk ratios",
+   "external": false,
+   "position": 32
+  },
+  {
    "id": "rme/odds-ratio-alternatives#thm-collapsibility",
    "site": "rme",
    "page": "odds-ratio-alternatives",
    "div": "thm-collapsibility",
    "kind": "thm",
-   "title": "Which estimands are collapsible?",
+   "title": "The causal marginal risk difference is collapsible",
    "external": false,
    "position": 30
   },
@@ -5799,7 +5809,7 @@
    "kind": "thm",
    "title": "In a log-binomial model, exponentiated coefficients are risk ratios",
    "external": false,
-   "position": 33
+   "position": 36
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
@@ -5819,7 +5829,7 @@
    "kind": "thm",
    "title": "In a logistic model, the risk ratio depends on the reference risk",
    "external": false,
-   "position": 31
+   "position": 34
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
@@ -5847,9 +5857,19 @@
    "page": "odds-ratio-alternatives",
    "div": "thm-observed-marginal-risk",
    "kind": "thm",
-   "title": "Marginal risk as a conditional expectation",
+   "title": "The observed marginal risk is a conditional expectation",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "rme/odds-ratio-alternatives#thm-observed-risk-collapsible",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "thm-observed-risk-collapsible",
+   "kind": "thm",
+   "title": "The observed marginal risk is collapsible over a covariate that is independent of the exposure",
+   "external": false,
+   "position": 31
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-subgroup-pm",
@@ -6129,7 +6149,7 @@
    "kind": "cor",
    "title": "The hazard ratio does not depend on the unit of time",
    "external": false,
-   "position": 10
+   "position": 17
   },
   {
    "id": "rme/parametric-survival-models#def-acceleration-factor",
@@ -6139,7 +6159,7 @@
    "kind": "def",
    "title": "Acceleration factor",
    "external": false,
-   "position": 4
+   "position": 8
   },
   {
    "id": "rme/parametric-survival-models#def-aft",
@@ -6149,7 +6169,7 @@
    "kind": "def",
    "title": "Accelerated failure time model, AFT model",
    "external": false,
-   "position": 5
+   "position": 9
   },
   {
    "id": "rme/parametric-survival-models#def-exp-reg",
@@ -6159,7 +6179,7 @@
    "kind": "def",
    "title": "Exponential regression model",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "rme/parametric-survival-models#def-gamma-regression",
@@ -6168,6 +6188,36 @@
    "div": "def-gamma-regression",
    "kind": "def",
    "title": "Gamma regression model",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-aft-cuhaz",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-aft-cuhaz",
+   "kind": "thm",
+   "title": "The cumulative hazard in an AFT model is the baseline one at the rescaled time",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-aft-hazard",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-aft-hazard",
+   "kind": "thm",
+   "title": "An AFT model rescales both the time and the size of the baseline hazard",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-aft-mean",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-aft-mean",
+   "kind": "thm",
+   "title": "An AFT model divides the baseline mean by the acceleration factor",
    "external": false,
    "position": 11
   },
@@ -6179,7 +6229,27 @@
    "kind": "thm",
    "title": "AFT models rescale every quantile",
    "external": false,
-   "position": 6
+   "position": 10
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-exp-cuhaz",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-exp-cuhaz",
+   "kind": "thm",
+   "title": "The cumulative hazard of the exponential distribution is its rate times the time",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-exp-mean",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-exp-mean",
+   "kind": "thm",
+   "title": "The mean of the exponential distribution is the reciprocal of its rate",
+   "external": false,
+   "position": 1
   },
   {
    "id": "rme/parametric-survival-models#thm-exp-memoryless",
@@ -6189,7 +6259,27 @@
    "kind": "thm",
    "title": "The exponential distribution is memoryless",
    "external": false,
-   "position": 0
+   "position": 2
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-exp-reg-base-haz",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-exp-reg-base-haz",
+   "kind": "thm",
+   "title": "The baseline hazard in exponential regression is constant",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-exp-reg-hr",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-exp-reg-hr",
+   "kind": "thm",
+   "title": "The hazard ratio in exponential regression is constant over time",
+   "external": false,
+   "position": 7
   },
   {
    "id": "rme/parametric-survival-models#thm-gamma-regression-sd",
@@ -6199,7 +6289,7 @@
    "kind": "thm",
    "title": "The standard deviation is proportional to the mean in gamma regression",
    "external": false,
-   "position": 12
+   "position": 19
   },
   {
    "id": "rme/parametric-survival-models#thm-se-mle-exp",
@@ -6209,7 +6299,7 @@
    "kind": "thm",
    "title": "The standard error of the estimated hazard is the estimate divided by the square root of the number of events",
    "external": false,
-   "position": 1
+   "position": 3
   },
   {
    "id": "rme/parametric-survival-models#thm-time-unit-hazard",
@@ -6219,7 +6309,7 @@
    "kind": "thm",
    "title": "Changing the unit of time multiplies the hazard by the size of the new unit",
    "external": false,
-   "position": 9
+   "position": 16
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-log-linear",
@@ -6229,7 +6319,7 @@
    "kind": "thm",
    "title": "The Weibull model is a log-linear model for event times",
    "external": false,
-   "position": 8
+   "position": 15
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-ph-aft",
@@ -6239,7 +6329,7 @@
    "kind": "thm",
    "title": "A Weibull proportional hazards model is an AFT model",
    "external": false,
-   "position": 7
+   "position": 14
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-props",
@@ -6247,9 +6337,9 @@
    "page": "parametric-survival-models",
    "div": "thm-weibull-props",
    "kind": "thm",
-   "title": "Properties of Weibull hazard functions",
+   "title": "The Weibull log cumulative hazard is linear in log time",
    "external": false,
-   "position": 2
+   "position": 4
   },
   {
    "id": "rme/predictor-selection#def-collinearity",
@@ -7022,16 +7112,6 @@
    "url": "https://morrison-lab.github.io/sds/data.html#def-binary-var"
   },
   {
-   "id": "sds/data#def-categorical-var",
-   "site": "sds",
-   "page": "data",
-   "div": "def-categorical-var",
-   "kind": "def",
-   "title": "categorical var",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/data.html#def-categorical-var"
-  },
-  {
    "id": "sds/data#def-indicator-variable",
    "site": "sds",
    "page": "data",
@@ -7040,26 +7120,6 @@
    "title": "indicator variable",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/data.html#def-indicator-variable"
-  },
-  {
-   "id": "sds/data#def-reference-level",
-   "site": "sds",
-   "page": "data",
-   "div": "def-reference-level",
-   "kind": "def",
-   "title": "reference level",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/data.html#def-reference-level"
-  },
-  {
-   "id": "sds/estimation#def-estimand",
-   "site": "sds",
-   "page": "estimation",
-   "div": "def-estimand",
-   "kind": "def",
-   "title": "estimand",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimand"
   },
   {
    "id": "sds/estimation#def-estimate",
@@ -7886,6 +7946,10 @@
   [
    "rme/building-cox-models#def-schoenfeld-residual",
    "rme/building-cox-models#def-estimated-risk-score"
+  ],
+  [
+   "rme/building-cox-models#def-schoenfeld-residual",
+   "rme/intro-to-survival-analysis#def-right-censor"
   ],
   [
    "rme/building-cox-models#def-schoenfeld-residual",
@@ -9344,6 +9408,14 @@
    "rme/intro-to-survival-analysis#def-noninformative-censoring"
   ],
   [
+   "rme/fitting-proportional-hazards-models#lem-censored-lik",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-censored-lik",
+   "rme/proportional-hazards-models#def-cond-hazard"
+  ],
+  [
    "rme/fitting-proportional-hazards-models#lem-first-order-interval-fail-approx",
    "rme/fitting-proportional-hazards-models#def-first-order-interval-fail-prob"
   ],
@@ -9362,6 +9434,14 @@
   [
    "rme/fitting-proportional-hazards-models#lem-lik-by-interval",
    "rme/fitting-proportional-hazards-models#def-interval-lik-factor"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-lik-by-interval",
+   "rme/fitting-proportional-hazards-models#lem-censored-lik"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-lik-by-interval",
+   "rme/fitting-proportional-hazards-models#lem-surv-discretized"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-ph-breslow-closes-loop",
@@ -9410,6 +9490,14 @@
   [
    "rme/fitting-proportional-hazards-models#lem-ph-which-subject",
    "rme/fitting-proportional-hazards-models#def-ph-partial-lik"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-surv-discretized",
+   "rme/intro-to-survival-analysis#def-noninformative-censoring"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#lem-surv-discretized",
+   "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
    "rme/fitting-proportional-hazards-models#lem-surv-discretized",
@@ -11208,6 +11296,22 @@
    "rme/nonparametric-survival-analysis#def-na-surv-est"
   ],
   [
+   "rme/nonparametric-survival-analysis#thm-surv-product",
+   "rme/intro-to-survival-analysis#def-kappa"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-surv-product",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-surv-product",
+   "rme/nonparametric-survival-analysis#lem-cond-surv-ratio"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-surv-product",
+   "rme/nonparametric-survival-analysis#thm-km-gaps"
+  ],
+  [
    "rme/nonparametric-survival-analysis#thm-var-NA-est",
    "rme/intro-to-survival-analysis#def-discrete-haz-risk"
   ],
@@ -11222,6 +11326,18 @@
   [
    "rme/nonparametric-survival-analysis#thm-var-NA-est",
    "rme/nonparametric-survival-analysis#thm-greenwood"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-constant-rr-collapsible",
+   "rme/odds-ratio-alternatives#def-causal-marginal-rr"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-constant-rr-collapsible",
+   "rme/odds-ratio-alternatives#def-cond-rrr"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-constant-rr-collapsible",
+   "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average"
   ],
   [
    "rme/odds-ratio-alternatives#cor-full-sample-pm",
@@ -11249,7 +11365,7 @@
   ],
   [
    "rme/odds-ratio-alternatives#cor-observed-equals-causal",
-   "pds/random-variables#def-marginal"
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/odds-ratio-alternatives#cor-observed-equals-causal",
@@ -11266,6 +11382,10 @@
   [
    "rme/odds-ratio-alternatives#cor-observed-equals-causal",
    "rme/odds-ratio-alternatives#def-causal-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-observed-equals-causal",
+   "rme/odds-ratio-alternatives#def-observed-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#cor-observed-equals-causal",
@@ -11317,7 +11437,11 @@
   ],
   [
    "rme/odds-ratio-alternatives#def-collapsibility",
-   "sds/estimation#def-estimand"
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-collapsibility-bias",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/odds-ratio-alternatives#def-collapsibility-bias",
@@ -11465,6 +11589,14 @@
   ],
   [
    "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
    "rme/Intro-to-GLMs#def-predictors"
   ],
   [
@@ -11473,23 +11605,31 @@
   ],
   [
    "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
+   "rme/binary-outcome-associations#def-logit-fn"
+  ],
+  [
+   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
    "rme/binary-outcome-associations#def-risk-epi"
   ],
   [
    "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
+   "rme/canonical-links#cor-canonical-resid-sum"
+  ],
+  [
+   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
+   "rme/canonical-links#def-canonical-link"
+  ],
+  [
+   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
    "rme/odds-ratio-alternatives#def-subgroup-predictive-margin"
-  ],
-  [
-   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
-   "sds/data#def-categorical-var"
-  ],
-  [
-   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
-   "sds/data#def-reference-level"
-  ],
-  [
-   "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
-   "sds/intro-MLEs#def-score-equation"
   ],
   [
    "rme/odds-ratio-alternatives#thm-additive-risk-rd",
@@ -11505,7 +11645,7 @@
   ],
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
-   "pds/expectation#def-expectation"
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
@@ -11522,6 +11662,10 @@
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
    "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
+   "rme/odds-ratio-alternatives#def-causal-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
@@ -11544,36 +11688,40 @@
    "rme/odds-ratio-alternatives#def-potential-mean"
   ],
   [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
-   "rme/binary-outcome-associations#def-OR"
+   "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
-   "rme/binary-outcome-associations#def-logodds"
+   "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average",
+   "rme/odds-ratio-alternatives#def-causal-marginal-rr"
   ],
   [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
-   "rme/causal-inference#def-confounding-obs"
+   "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
   ],
   [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
-   "rme/odds-ratio-alternatives#def-causal-marginal-risk"
+   "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average",
+   "rme/odds-ratio-alternatives#def-cond-rrr"
   ],
   [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
-   "rme/odds-ratio-alternatives#def-collapsibility"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
-   "rme/odds-ratio-alternatives#def-observed-marginal-risk"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-collapsibility",
+   "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average",
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-collapsibility",
-   "rme/odds-ratio-alternatives#thm-observed-marginal-risk"
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-collapsibility",
+   "rme/odds-ratio-alternatives#def-causal-marginal-rd"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-collapsibility",
+   "rme/odds-ratio-alternatives#def-cond-rd"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-collapsibility",
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
@@ -11677,7 +11825,31 @@
   ],
   [
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-observed-marginal-risk",
    "rme/odds-ratio-alternatives#def-cond-predicted-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-observed-marginal-risk",
+   "rme/odds-ratio-alternatives#def-observed-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-observed-risk-collapsible",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-observed-risk-collapsible",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-observed-risk-collapsible",
+   "rme/odds-ratio-alternatives#def-observed-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-observed-risk-collapsible",
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-subgroup-pm",
@@ -11964,8 +12136,108 @@
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
+   "rme/parametric-survival-models#thm-aft-cuhaz",
+   "rme/intro-to-survival-analysis#cor-surv-int-haz"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-cuhaz",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-cuhaz",
+   "rme/parametric-survival-models#def-acceleration-factor"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-cuhaz",
+   "rme/parametric-survival-models#def-aft"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-cuhaz",
+   "rme/proportional-hazards-models#def-base-cuhaz"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-hazard",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-hazard",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-hazard",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-hazard",
+   "rme/intro-to-survival-analysis#thm-h-logS"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-hazard",
+   "rme/parametric-survival-models#thm-aft-cuhaz"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-hazard",
+   "rme/proportional-hazards-models#def-base-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-mean",
+   "rme/intro-to-survival-analysis#thm-surv-and-mean"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-mean",
+   "rme/parametric-survival-models#def-acceleration-factor"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-mean",
+   "rme/parametric-survival-models#def-aft"
+  ],
+  [
+   "rme/parametric-survival-models#thm-aft-mean",
+   "rme/proportional-hazards-models#def-base-hazard"
+  ],
+  [
    "rme/parametric-survival-models#thm-aft-quantiles",
    "rme/parametric-survival-models#def-aft"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-cuhaz",
+   "rme/intro-to-survival-analysis#cor-surv-int-haz"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-cuhaz",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-cuhaz",
+   "rme/proportional-hazards-models#thm-exp-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-mean",
+   "rme/intro-to-survival-analysis#thm-surv-and-mean"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-reg-base-haz",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-reg-base-haz",
+   "rme/parametric-survival-models#def-exp-reg"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-reg-base-haz",
+   "rme/proportional-hazards-models#def-base-hazard"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-reg-hr",
+   "rme/intro-to-survival-analysis#def-hazard-ratio"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-reg-hr",
+   "rme/parametric-survival-models#def-exp-reg"
+  ],
+  [
+   "rme/parametric-survival-models#thm-exp-reg-hr",
+   "rme/proportional-hazards-models#def-pha"
   ],
   [
    "rme/parametric-survival-models#thm-gamma-regression-sd",
@@ -12033,15 +12305,7 @@
   ],
   [
    "rme/parametric-survival-models#thm-weibull-props",
-   "mds/algebra-exponentials#def-natural-log"
-  ],
-  [
-   "rme/parametric-survival-models#thm-weibull-props",
    "rme/intro-to-survival-analysis#def-cuhaz"
-  ],
-  [
-   "rme/parametric-survival-models#thm-weibull-props",
-   "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
    "rme/predictor-selection#def-collinearity",
