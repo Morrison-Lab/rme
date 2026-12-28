@@ -16,7 +16,9 @@ Each one holds [random](@pds:def-random-variable) numbers that have nothing to d
 #|   The line for adjusted R-squared goes up and down.
 set.seed(1)
 n_noise <- 15
-noise <- replicate(n_noise, rnorm(nrow(bw)))
+n_babies <- nrow(bw)
+noise_values <- rnorm(n_babies * n_noise)
+noise <- matrix(noise_values, ncol = n_noise)
 r2_after_noise <- function(k) {
   noise_used <- noise[, seq_len(k), drop = FALSE]
   noise_fit <- if (k == 0) {
