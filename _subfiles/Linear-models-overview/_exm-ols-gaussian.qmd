@@ -20,6 +20,7 @@ intxn_name <- "sexmale:age"
 intxn_true <- bw_beta[[intxn_name]]
 intxn_var <- diag(bw_vcov_by_hand)[[intxn_name]]
 intxn_se <- sqrt(intxn_var)
+intxn_args <- list(mean = intxn_true, sd = intxn_se)
 intxn_estimates <- bw_sims[intxn_name, ]
 tibble(estimate = intxn_estimates) |>
   ggplot() +
@@ -32,7 +33,7 @@ tibble(estimate = intxn_estimates) |>
   ) +
   stat_function(
     fun = dnorm,
-    args = list(mean = intxn_true, sd = intxn_se),
+    args = intxn_args,
     color = "#0072B2",
     linewidth = 1
   ) +
