@@ -3,7 +3,7 @@
 #### Potential mean (mean potential outcome)
 
 The **potential mean** (or **mean potential outcome**) under treatment $A = a$ is
-the [expected value](@pds:def-expectation) of the [potential outcome](#def-potential-outcomes) $Y^a$:
+the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [potential outcome](causal-inference.qmd#def-potential-outcomes) $Y^a$:
 
 $$\mu_a \eqdef \E{Y^a}$$
 :::
