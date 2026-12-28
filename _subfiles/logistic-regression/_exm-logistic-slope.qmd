@@ -3,8 +3,8 @@
 #### The slope of a logistic probability curve
 
 Suppose
-$\alpha = -2$ and $\beta = 0.5$ in the single-predictor logistic regression model of @eq-unipredictor-logreg.
-The code below approximates $\derivf{\pi}{x}$ at $x = 1$ with a central difference,
+$\alpha = -2$ and $\regcoef = 0.5$ in the one-[predictor](#def-predictors) [logistic regression model](#def-logistic-regression) of @eq-unipredictor-logreg.
+The R code approximates the [derivative](@mds:def-derivative) $\dif{\prob}{\predvar}$ at $\predvar = 1$ with a [central difference](https://en.wikipedia.org/wiki/Finite_difference),
 and compares it with the formula of @cor-logistic-slope:
 
 ```{r}
@@ -16,11 +16,58 @@ ex_pi <- function(x) plogis(ex_alpha + ex_beta * x)
 ex_h <- 1e-6
 ex_numeric <- (ex_pi(1 + ex_h) - ex_pi(1 - ex_h)) / (2 * ex_h)
 ex_formula <- ex_pi(1) * (1 - ex_pi(1)) * ex_beta
+c(central_difference = ex_numeric, formula = ex_formula)
 ```
 
-At $x = 1$, $\pi =$ `r round(ex_pi(1), 4)`.
-The central difference gives `r round(ex_numeric, 5)`
-and the formula $\pi(1-\pi)\beta$ gives `r round(ex_formula, 5)`,
+At $\predvar = 1$, $\prob =$ `r round(ex_pi(1), 4)`.
+The central difference gives `r round(ex_numeric, 5)`.
+The formula $\prob(1-\prob)\regcoef$ gives `r round(ex_formula, 5)`,
 so the two agree.
+
+@fig-logistic-slope draws the [tangent line](@mds:def-tangent-line),
+which has this [slope](@mds:def-slope) and touches the [probability](@pds:def-probability) curve at $\predvar = 1$.
+
+:::{#fig-logistic-slope}
+
+```{r}
+#| label: logistic-slope-curve
+#| code-fold: true
+#| fig-alt: >-
+#|   S-shaped curve of probability against the predictor from -6 to 14.
+#|   A dashed straight line touches the curve at a dot,
+#|   where the predictor is 1 and the probability is about 0.18.
+#|   The curve is steeper to the right of the dot,
+#|   and steepest where the predictor is 4 and the probability is 0.5.
+
+ex_grid <- seq(-6, 14, by = 0.1)
+ex_curve <-
+  tibble::tibble(x = ex_grid) |>
+  dplyr::mutate(
+    probability = ex_pi(x),
+    tangent = ex_pi(1) + ex_formula * (x - 1)
+  )
+ex_tangent <- ex_curve |>
+  dplyr::filter(tangent >= 0, tangent <= 1)
+ex_touch <- ex_curve |>
+  dplyr::filter(dplyr::near(x, 1))
+
+ggplot2::ggplot(ex_curve) +
+  ggplot2::aes(x = x, y = probability) +
+  ggplot2::geom_line() +
+  ggplot2::geom_line(
+    data = ex_tangent,
+    ggplot2::aes(y = tangent),
+    linetype = "dashed",
+    color = "darkred"
+  ) +
+  ggplot2::geom_point(data = ex_touch, size = 3, color = "darkred") +
+  ggplot2::labs(x = "Predictor (x)", y = "Probability of the outcome") +
+  ggplot2::theme_bw()
+```
+
+The [probability](@pds:def-probability) of the [outcome](#def-outcome) in a [logistic model](#def-logistic-regression) with [intercept term](@mds:def-intercept) $-2$ and [coefficient](#def-linear-predictor) $0.5$ (solid curve),
+and its [tangent line](@mds:def-tangent-line) (dashed) where the [predictor](#def-predictors) is 1 (dot).
+
+:::
 
 :::

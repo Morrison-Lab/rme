@@ -2,10 +2,11 @@
 
 #### Conditional survival probability at an event time
 
-At event time $t_i$,
-the **conditional survival probability**
-is
+<!-- wiktionary-link: no-entry: conditional survival probability -->
+The **conditional survival probability** $\cs_i$ at event time $t_i$ is <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+the [conditional probability](@pds:def-conditional-prob)
+that a person's event time $T$ is later than $t_i$, <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+given that it is not earlier than $t_i$:
 
-$$\cs_i \eqdef \p(T > t_i \mid T \ge t_i).$$
-
+$$\cs_i \eqdef \condPr{T > t_i}{T \ge t_i}$$ {#eq-conditional-survival-probability}
 :::

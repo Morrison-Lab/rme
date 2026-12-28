@@ -1,0 +1,8 @@
+::: notes
+Terminology varies across textbooks:
+some authors call condition 1 *independent censoring*
+and reserve *non-informative censoring* for condition 2
+[@kleinbaum2012survival, Chapter 1].
+In this chapter, "non-informative censoring" means both conditions together,
+since the likelihood factorization in this section uses both.
+:::
