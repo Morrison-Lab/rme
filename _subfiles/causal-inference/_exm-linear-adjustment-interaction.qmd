@@ -19,7 +19,7 @@ By @thm-linear-adjustment-interaction:
 
 $$
 \ba
-\text{ATE}
+\ATE
 &= 2 + 10 \cdot 0.4
 && \text{(coefficients and mean severity)}
 \\&= 2 + 4

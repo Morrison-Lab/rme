@@ -5,7 +5,7 @@
 
 $$
 \ba
-\text{ATE}
+\ATE
 &\eqdef \E{\Outvar(1) - \Outvar(0)}
 && \text{(definition of ATE)}
 \\&= \E{\Outvar(1)} - \E{\Outvar(0)}

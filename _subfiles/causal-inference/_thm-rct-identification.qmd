@@ -1,44 +1,50 @@
 :::{#thm-rct-identification}
 #### Identification of the ATE under randomization
 
-If [consistency](#def-consistency) and
+Suppose that [consistency](#def-consistency) and
 [unconditional exchangeability](#def-unconditional-exchangeability) hold,
-and $0 < \Pf{A = 1} < 1$,
-then for each treatment level $a \in \cb{0, 1}$,
+and that both treatment levels can [occur](@pds:def-occurs):
 
-$$\E{Y(a)} = \E{Y \mid A = a}$$
+$$\Pf{\Trtvar = 1} \in (0, 1)$$ {#eq-rct-positive}
 
-and therefore
+Then for each treatment level $\trtvar \in \cb{0, 1}$,
+the [mean potential outcome](#def-potential-mean)
+is the [mean](@pds:def-expectation) [outcome](#def-outcome) of the participants who had that treatment level:
 
-$$\text{ATE} = \E{Y \mid A = 1} - \E{Y \mid A = 0}$$ {#eq-rct-ate}
+$$\E{\Outvar(\trtvar)} = \condE{\Outvar}{\Trtvar = \trtvar}$$ {#eq-rct-mean}
+
+The [ATE](#def-ate) is the [difference](@mds:def-difference) between the two groups' mean outcomes:
+
+$$\ATE = \condE{\Outvar}{\Trtvar = 1} - \condE{\Outvar}{\Trtvar = 0}$$ {#eq-rct-ate}
 
 :::
 
 ::: proof
-For treatment level $a$:
+For treatment level $\trtvar$:
 
 $$
 \ba
-\E{Y(a)}
-&= \E{Y(a) \mid A = a}
-&& \text{(unconditional exchangeability: } Y(a) \ind A \text{)} \\
-&= \E{Y \mid A = a}
-&& \text{(consistency: } Y = Y(a) \text{ when } A = a \text{)}
+\E{\Outvar(\trtvar)}
+&= \condE{\Outvar(\trtvar)}{\Trtvar = \trtvar}
+&& \text{(unconditional exchangeability: } \Outvar(\trtvar) \ind \Trtvar \text{)} \\
+&= \condE{\Outvar}{\Trtvar = \trtvar}
+&& \text{(consistency: } \Outvar = \Outvar(\trtvar) \text{ when } \Trtvar = \trtvar \text{)}
 \ea
-$$
+$$ {#eq-rct-mean-proof}
 
-where the condition $0 < \Pf{A = 1} < 1$
-makes both conditioning events $\cb{A = 1}$ and $\cb{A = 0}$ have positive probability.
+where @eq-rct-positive
+makes both conditioning [events](@pds:def-event) $\cb{\Trtvar = 1}$ and $\cb{\Trtvar = 0}$
+have positive [probability](@pds:def-probability).
 Substituting into the [ATE](#def-ate):
 
 $$
 \ba
-\text{ATE}
-&= \E{Y(1)} - \E{Y(0)}
+\ATE
+&= \E{\Outvar(1)} - \E{\Outvar(0)}
 && \text{(definition of ATE)} \\
-&= \E{Y \mid A = 1} - \E{Y \mid A = 0}
+&= \condE{\Outvar}{\Trtvar = 1} - \condE{\Outvar}{\Trtvar = 0}
 && \text{(apply the first result with } a = 1 \text{ and } a = 0 \text{)}
 \ea
-$$
+$$ {#eq-rct-ate-proof}
 
 :::
