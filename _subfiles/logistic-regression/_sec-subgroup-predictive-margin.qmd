@@ -8,7 +8,6 @@
 
 {{< include _subfiles/logistic-regression/_thm-subgroup-pm.qmd >}}
 
-The WCGS exposed-subgroup predictive margin from @exm-subgroup-pm
-is therefore consistent for the observed marginal risk $\pi(1)$
-by @thm-subgroup-pm.
-So the agreement in @exm-subgroup-pm between that margin and the observed marginal risk is no coincidence.
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-subgroup-pm-agreement.qmd >}}
