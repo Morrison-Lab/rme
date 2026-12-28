@@ -21,7 +21,8 @@ $$ {#eq-exm-weibull-base-median}
 
 ```{r}
 #| include: false
-weibull_base_median <- sqrt(log(2)) / 0.05
+log_two <- log(2)
+weibull_base_median <- sqrt(log_two) / 0.05
 ```
 
 The baseline median is $\ef{2.8124}$, about `r round(weibull_base_median, 2)` weeks.
