@@ -5,11 +5,11 @@
 
 **G-computation**, also called the **g-formula**,
 is a [procedure](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm)
-that [estimates](@sds:def-estimate) the [causal marginal risk](#def-causal-marginal-risk) $\prob_{\trtvar}$ from observed [data](@sds:def-data-set)
+that [estimates](@sds:def-estimate) the [causal marginal risk](#def-causal-marginal-risk) $\potprob{\trtvar}$ from observed [data](@sds:def-data-set)
 by [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization)
 [@robins1986new; @hernan2020causal, Chapter 13]:
 
-1. Fit a [regression model](#def-regression-model) for the [conditional risk](#def-cond-predicted-risk) $\prob\paren{\trtvar, z}$.
+1. Fit a [regression model](#def-regression-model) for the [conditional risk](#def-cond-predicted-risk) $\probf{\trtvar, z}$.
    The [fitted model](@sds:def-fitted-model) gives a [fitted value](#def-fitted-value) $\eprobf{\trtvar, z}$
    at every $\trtvar$ and $z$.
 2. For each [observation](@sds:def-observation) $i$,
