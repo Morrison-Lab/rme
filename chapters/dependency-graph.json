@@ -442,16 +442,6 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination"
   },
   {
-   "id": "mds/vector-calculus#def-partial-derivative",
-   "site": "mds",
-   "page": "vector-calculus",
-   "div": "def-partial-derivative",
-   "kind": "def",
-   "title": "partial derivative",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative"
-  },
-  {
    "id": "pds/distributions#cor-gamma-variance",
    "site": "pds",
    "page": "distributions",
@@ -887,7 +877,7 @@
    "page": "Linear-models-overview",
    "div": "def-lm-general-form",
    "kind": "def",
-   "title": "General form of a Gaussian linear regression model",
+   "title": "Gaussian linear regression model, normal linear model",
    "external": false,
    "position": 0
   },
@@ -5469,7 +5459,7 @@
    "kind": "cor",
    "title": "Full-sample predictive margin estimates the causal marginal risk",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep",
@@ -5499,7 +5489,7 @@
    "kind": "cor",
    "title": "Observed and causal marginal risks coincide without confounding",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/odds-ratio-alternatives#def-additive-risk-model",
@@ -5509,7 +5499,7 @@
    "kind": "def",
    "title": "Additive risk model",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/odds-ratio-alternatives#def-bootstrap-marginal-rd",
@@ -5519,7 +5509,7 @@
    "kind": "def",
    "title": "Bootstrap algorithm for a marginal risk difference",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-rd",
@@ -5527,9 +5517,9 @@
    "page": "odds-ratio-alternatives",
    "div": "def-causal-marginal-rd",
    "kind": "def",
-   "title": "Causal marginal risk difference (CMRD)",
+   "title": "Causal marginal risk difference, CMRD, causal risk difference",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-risk",
@@ -5537,9 +5527,9 @@
    "page": "odds-ratio-alternatives",
    "div": "def-causal-marginal-risk",
    "kind": "def",
-   "title": "Causal marginal risk (potential probability, potential marginal risk)",
+   "title": "Causal marginal risk, counterfactual risk, potential probability, potential marginal risk",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-rr",
@@ -5547,9 +5537,9 @@
    "page": "odds-ratio-alternatives",
    "div": "def-causal-marginal-rr",
    "kind": "def",
-   "title": "Causal marginal risk ratio (CMRR)",
+   "title": "Causal marginal risk ratio, CMRR, causal risk ratio",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/odds-ratio-alternatives#def-collapsibility",
@@ -5559,7 +5549,7 @@
    "kind": "def",
    "title": "Collapsibility",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/odds-ratio-alternatives#def-collapsibility-bias",
@@ -5569,7 +5559,7 @@
    "kind": "def",
    "title": "Collapsibility bias",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/odds-ratio-alternatives#def-cond-predicted-risk",
@@ -5577,7 +5567,7 @@
    "page": "odds-ratio-alternatives",
    "div": "def-cond-predicted-risk",
    "kind": "def",
-   "title": "Conditional predicted risk (conditional risk)",
+   "title": "Conditional predicted risk, conditional risk",
    "external": false,
    "position": 4
   },
@@ -5589,7 +5579,7 @@
    "kind": "def",
    "title": "Conditional risk difference",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/odds-ratio-alternatives#def-cond-rrr",
@@ -5599,7 +5589,7 @@
    "kind": "def",
    "title": "Conditional risk ratio",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/odds-ratio-alternatives#def-full-sample-predictive-margin",
@@ -5609,7 +5599,7 @@
    "kind": "def",
    "title": "Full-sample predictive margin",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/odds-ratio-alternatives#def-g-computation",
@@ -5619,7 +5609,7 @@
    "kind": "def",
    "title": "G-computation (g-formula, standardization)",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/odds-ratio-alternatives#def-log-binomial-model",
@@ -5629,7 +5619,7 @@
    "kind": "def",
    "title": "Log-binomial model",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/odds-ratio-alternatives#def-modified-poisson",
@@ -5639,7 +5629,7 @@
    "kind": "def",
    "title": "Modified Poisson regression",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rd",
@@ -5647,9 +5637,9 @@
    "page": "odds-ratio-alternatives",
    "div": "def-observed-marginal-rd",
    "kind": "def",
-   "title": "Observed marginal risk difference (OMRD)",
+   "title": "Observed marginal risk difference, OMRD, associational risk difference",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-risk",
@@ -5659,7 +5649,7 @@
    "kind": "def",
    "title": "Observed marginal risk",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rr",
@@ -5667,9 +5657,9 @@
    "page": "odds-ratio-alternatives",
    "div": "def-observed-marginal-rr",
    "kind": "def",
-   "title": "Observed marginal risk ratio (OMRR)",
+   "title": "Observed marginal risk ratio, OMRR, associational risk ratio",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/odds-ratio-alternatives#def-potential-mean",
@@ -5677,9 +5667,9 @@
    "page": "odds-ratio-alternatives",
    "div": "def-potential-mean",
    "kind": "def",
-   "title": "Potential mean (mean potential outcome)",
+   "title": "Potential mean, mean potential outcome",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/odds-ratio-alternatives#def-predictive-margins",
@@ -5689,7 +5679,7 @@
    "kind": "def",
    "title": "Predictive margins",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/odds-ratio-alternatives#def-subgroup-predictive-margin",
@@ -5699,7 +5689,7 @@
    "kind": "def",
    "title": "Exposed-subgroup predictive margin",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
@@ -5709,7 +5699,7 @@
    "kind": "lem",
    "title": "Exposed-subgroup predictive margin reproduces the observed proportion",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-additive-risk-rd",
@@ -5719,7 +5709,7 @@
    "kind": "thm",
    "title": "In an additive risk model, coefficients are risk differences",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
@@ -5729,7 +5719,7 @@
    "kind": "thm",
    "title": "Causal marginal risk under identification assumptions",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk-equals-mean",
@@ -5737,9 +5727,9 @@
    "page": "odds-ratio-alternatives",
    "div": "thm-causal-marginal-risk-equals-mean",
    "kind": "thm",
-   "title": "Causal marginal risk equals potential mean",
+   "title": "The causal marginal risk equals the potential mean",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-collapsibility",
@@ -5749,7 +5739,7 @@
    "kind": "thm",
    "title": "Which estimands are collapsible?",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-g-computation-consistency",
@@ -5759,7 +5749,7 @@
    "kind": "thm",
    "title": "Consistency of g-computation",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-log-binomial-rr",
@@ -5769,7 +5759,17 @@
    "kind": "thm",
    "title": "In a log-binomial model, exponentiated coefficients are risk ratios",
    "external": false,
-   "position": 32
+   "position": 33
+  },
+  {
+   "id": "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "thm-logistic-cond-risk",
+   "kind": "thm",
+   "title": "Under logistic regression, the conditional risk is the expit of the linear predictor",
+   "external": false,
+   "position": 5
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
@@ -5779,7 +5779,7 @@
    "kind": "thm",
    "title": "In a logistic model, the risk ratio depends on the reference risk",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
@@ -5809,7 +5809,7 @@
    "kind": "thm",
    "title": "Marginal risk as a conditional expectation",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-subgroup-pm",
@@ -5819,7 +5819,7 @@
    "kind": "thm",
    "title": "Exposed-subgroup predictive margin estimates the observed marginal risk",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/overdispersion-excess-zeros#cor-hurdle-dispersion",
@@ -6337,7 +6337,7 @@
    "page": "proportional-hazards-models",
    "div": "def-base-cuhaz",
    "kind": "def",
-   "title": "baseline cumulative hazard (base cumulative hazard, reference cumulative hazard)",
+   "title": "Baseline cumulative hazard, base cumulative hazard, reference cumulative hazard",
    "external": false,
    "position": 4
   },
@@ -7409,7 +7409,7 @@
   ],
   [
    "rme/Linear-models-overview#def-coef-interp-procedure",
-   "mds/vector-calculus#def-partial-derivative"
+   "rme/Intro-to-GLMs#def-interaction-term"
   ],
   [
    "rme/Linear-models-overview#def-coef-interp-procedure",
@@ -7421,7 +7421,7 @@
   ],
   [
    "rme/Linear-models-overview#def-coef-interp-procedure",
-   "sds/data#def-reference-level"
+   "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
    "rme/Linear-models-overview#def-fitted-value",
@@ -7430,6 +7430,10 @@
   [
    "rme/Linear-models-overview#def-lm-general-form",
    "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#def-lm-general-form",
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/Linear-models-overview#def-lm-general-form",
@@ -11140,12 +11144,24 @@
    "sds/inference#def-confidence-interval"
   ],
   [
-   "rme/odds-ratio-alternatives#def-causal-marginal-risk",
-   "rme/odds-ratio-alternatives#def-potential-mean"
+   "rme/odds-ratio-alternatives#def-causal-marginal-rd",
+   "rme/binary-outcome-associations#def-RD"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-causal-marginal-rd",
+   "rme/odds-ratio-alternatives#def-causal-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#def-causal-marginal-risk",
-   "sds/data#def-binary-var"
+   "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-causal-marginal-rr",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-causal-marginal-rr",
+   "rme/odds-ratio-alternatives#def-causal-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#def-collapsibility",
@@ -11156,8 +11172,28 @@
    "rme/odds-ratio-alternatives#def-collapsibility"
   ],
   [
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-cond-rd",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-cond-rd",
+   "rme/binary-outcome-associations#def-RD"
+  ],
+  [
    "rme/odds-ratio-alternatives#def-cond-rd",
    "rme/odds-ratio-alternatives#def-cond-predicted-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-cond-rrr",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-cond-rrr",
+   "rme/binary-outcome-associations#def-RR"
   ],
   [
    "rme/odds-ratio-alternatives#def-cond-rrr",
@@ -11200,8 +11236,24 @@
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
-   "rme/odds-ratio-alternatives#def-potential-mean",
-   "pds/expectation#def-expectation"
+   "rme/odds-ratio-alternatives#def-observed-marginal-rd",
+   "rme/binary-outcome-associations#def-RD"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-observed-marginal-rd",
+   "rme/odds-ratio-alternatives#def-observed-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-observed-marginal-risk",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-observed-marginal-rr",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-observed-marginal-rr",
+   "rme/odds-ratio-alternatives#def-observed-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#def-potential-mean",
@@ -11309,6 +11361,14 @@
   ],
   [
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk-equals-mean",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk-equals-mean",
+   "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk-equals-mean",
    "rme/odds-ratio-alternatives#def-causal-marginal-risk"
   ],
   [
@@ -11382,6 +11442,34 @@
   [
    "rme/odds-ratio-alternatives#thm-log-binomial-rr",
    "rme/odds-ratio-alternatives#def-log-binomial-model"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
+   "rme/binary-outcome-associations#def-expit"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
+   "rme/binary-outcome-associations#def-logit-fn"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
+   "rme/binary-outcome-associations#thm-logit-expit"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
@@ -11850,6 +11938,10 @@
   [
    "rme/proportional-hazards-models#cor-diffloghaz-log-HR",
    "rme/proportional-hazards-models#thm-diff-loghaz"
+  ],
+  [
+   "rme/proportional-hazards-models#def-base-cuhaz",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/proportional-hazards-models#def-base-cuhaz",

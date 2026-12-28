@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -740,7 +740,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 >
 > **Exercise 1 (Two solutions on the same plate)** In the [crossed model](#def-crossed-re) for the penicillin assay, let $Y_{11}$ and $Y_{12}$ be the measurements of solutions 1 and 2 on plate 1.
 >
-> Find the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of $Y_{11}$ and $Y_{12}$.
+> Find the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of $Y_{11}$ and $Y_{12}$.
 
 > **NOTE:**
 >
@@ -760,11 +760,11 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > \end{aligned}
 > \tag{20}$$
 >
-> The two measurements share only the plate effect, so their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the plate effect.
+> The two measurements share only the plate effect, so their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the plate effect.
 
 > **NOTE:**
 >
-> **Theorem 4 (The covariance in the crossed model depends on which effects two measurements share)** In the [two-way crossed random-effects model](#def-crossed-re), the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
+> **Theorem 4 (The covariance in the crossed model depends on which effects two measurements share)** In the [two-way crossed random-effects model](#def-crossed-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
 >
 > $${\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{i'j'}\right)\mathclose{}} =
 > \begin{cases}
@@ -780,7 +780,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **NOTE:**
 >
-> *Proof*. Any two different [random effects](#def-random-effect) or [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is 0:
+> *Proof*. Any two different [random effects](#def-random-effect) or [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is 0:
 >
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{i'j'}\right)\mathclose{}}
@@ -1401,7 +1401,7 @@ Covariates enter a multilevel model as [fixed effects](#def-fixed-effect), and t
 > anova(radon_lmer1, radon_lmer2)
 > ```
 >
-> The varying-slope model adds two parameters (the slope variance and its [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) with the intercept), and the likelihood ratio test gives $p \approx 0.26$. Because the null value of the slope variance, zero, is on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space), this $p$-value is conservative [\[1\]](#ref-rocke2021epi204); [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) also favor the simpler model.
+> The varying-slope model adds two parameters (the slope variance and its [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) with the intercept), and the likelihood ratio test gives $p \approx 0.26$. Because the null value of the slope variance, zero, is on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space), this $p$-value is conservative [\[1\]](#ref-rocke2021epi204); [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) also favor the simpler model.
 
 > **NOTE:**
 >
@@ -1541,7 +1541,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Definition 17 (Working correlation)** A **working [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)** is an assumed [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong [\[20\]](#ref-gallis2020xtgeebcv).
+> **Definition 17 (Working correlation)** A **working [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)** is an assumed [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong [\[20\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
@@ -1587,7 +1587,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Definition 18 (Exchangeable working correlation)** An **[exchangeable](https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable) working [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)** is a [working correlation](#def-working-correlation) that gives every pair of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in a cluster the same [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) $\rho$. For [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ and $k$ of cluster $i$, with $j \ne k$:
+> **Definition 18 (Exchangeable working correlation)** An **[exchangeable](https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable) working [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)** is a [working correlation](#def-working-correlation) that gives every pair of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in a cluster the same [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) $\rho$. For [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ and $k$ of cluster $i$, with $j \ne k$:
 >
 > $${\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{37}$$
 >
@@ -1616,7 +1616,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Definition 19 (Generalized estimating equations)** Let cluster $i$ have $n_i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [outcome vector](https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i$ and mean [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i$ from a [marginal model](#def-marginal-model) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\mathbf{V}_i$ be the working [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i$, which combines the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) from the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome)’s [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) family with a [working correlation](#def-working-correlation). The **generalized estimating equations** (GEE) for $n$ clusters are the equations for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+> **Definition 19 (Generalized estimating equations)** Let cluster $i$ have $n_i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [outcome vector](https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i$ and mean [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i$ from a [marginal model](#def-marginal-model) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\mathbf{V}_i$ be the working [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i$, which combines the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) from the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome)’s [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) family with a [working correlation](#def-working-correlation). The **generalized estimating equations** (GEE) for $n$ clusters are the equations for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
 > $$\sum_{i=1}^n
 > \underbrace{{\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top}}_{p \times n_i}
@@ -1629,7 +1629,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Example 31 (Period effects averaged over herds)** We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [\[21\]](#ref-halekoh2006geepack). The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is between animals, so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal. We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows. Each row is one animal in one period.
+> **Example 31 (Period effects averaged over herds)** We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [\[21\]](#ref-halekoh2006geepack). The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is between animals, so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal. We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows. Each row is one animal in one period.
 >
 > Show R code
 >
@@ -1664,7 +1664,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > #> 0.0298793
 > ```
 >
-> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two animals in the same herd is 0.030, the value that we used in [Figure 10](#fig-exchangeable-correlation). Averaged over herds, the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of a new case in period 4 are ${\operatorname{exp}\mathopen{}\left\{-1.489\right\}\mathclose{}} = 0.23$ times the odds in period 1. Averaging the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from the [mixed model](#def-mixed-model) in [Example 28](#exm-marginal-model) gave nearly the same [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), 0.22. For a given herd, the mixed model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) an odds ratio of 0.21. [Figure 11](#fig-gee) compares the two models for every period.
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two animals in the same herd is 0.030, the value that we used in [Figure 10](#fig-exchangeable-correlation). Averaged over herds, the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of a new case in period 4 are ${\operatorname{exp}\mathopen{}\left\{-1.489\right\}\mathclose{}} = 0.23$ times the odds in period 1. Averaging the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from the [mixed model](#def-mixed-model) in [Example 28](#exm-marginal-model) gave nearly the same [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), 0.22. For a given herd, the mixed model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) an odds ratio of 0.21. [Figure 11](#fig-gee) compares the two models for every period.
 >
 > > **NOTE:**
 > >

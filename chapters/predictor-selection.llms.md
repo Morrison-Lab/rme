@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -123,7 +123,7 @@ This content is adapted from:
 In regression modeling, we often have many potential predictors available, but including too many predictors can cause problems:
 
 - **[Overfitting](#def-overfitting)**: the model fits noise in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set) and predicts poorly for new data.
-- **[Multicollinearity](#def-collinearity)**: highly [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) predictors make coefficients unstable and hard to interpret.
+- **[Multicollinearity](#def-collinearity)**: highly [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) predictors make coefficients unstable and hard to interpret.
 - **Loss of precision**: including unnecessary predictors increases [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE).
 
 On the other hand, excluding important predictors can lead to:
@@ -1444,7 +1444,7 @@ How we handle collinearity depends on the inferential goal:
 > \end{aligned}
 > \tag{24}$$
 >
-> By [Theorem 2](#thm-vif-variance), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_1$ is 10.26 times what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated), so that $R_1^2 = 0$. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\beta}_1$ is $\sqrt{10.26} \approx 3.20$ times as large. [Figure 6](#fig-vif-curve) shows that the standard error increases slowly at first, and steeply when the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is near 1.
+> By [Theorem 2](#thm-vif-variance), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_1$ is 10.26 times what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated), so that $R_1^2 = 0$. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\beta}_1$ is $\sqrt{10.26} \approx 3.20$ times as large. [Figure 6](#fig-vif-curve) shows that the standard error increases slowly at first, and steeply when the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is near 1.
 >
 > > **NOTE:**
 > >
@@ -1469,7 +1469,7 @@ How we handle collinearity depends on the inferential goal:
 > >
 > > [![Curve of the standard error multiplier against the correlation. It is 1 at correlation 0, about 1.15 at 0.5, about 2.3 at 0.9, and 3.2 at 0.95, where a dot marks the example.](predictor-selection_files/figure-revealjs/vif-curve-1.png)](predictor-selection_files/figure-revealjs/vif-curve-1.png "Figure 6: The standard error grows with the correlation between two predictors. The dot marks a correlation of 0.95.")
 > >
-> > Figure 6: The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) grows with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dot marks a correlation of 0.95.
+> > Figure 6: The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) grows with the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dot marks a correlation of 0.95.
 
 > **NOTE:**
 >

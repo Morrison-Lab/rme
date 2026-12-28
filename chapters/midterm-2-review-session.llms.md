@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -315,7 +315,7 @@ For reference, here is the fitted model from the exam. The primary exposure is b
 >
 > Table 2: Cox PH regression for the WCGS CHD data
 
-The exam also provided the estimated [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the coefficient estimates (on the $\log(HR)$ scale). The relevant entries are:
+The exam also provided the estimated [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the coefficient estimates (on the $\log(HR)$ scale). The relevant entries are:
 
 $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 \quad
@@ -429,10 +429,10 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > This mistake was the **single most consequential Part 2 error**. To test $H_0: \beta_H = \beta_L$, the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat\beta_H - \hat\beta_L$ was computed incorrectly in several ways:
 >
-> - Using a **single [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) entry** $\operatorname{Cov}(\hat\beta_L, \hat\beta_H)$ as the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
+> - Using a **single [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) entry** $\operatorname{Cov}(\hat\beta_L, \hat\beta_H)$ as the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 > - **Adding** $2\,\operatorname{Cov}$ instead of **subtracting** it.
 > - Plugging in the **hazard ratios** ($2.18$, $1.43$) instead of the **coefficients** ($0.78$, $0.36$) in the numerator.
-> - Guessing a value for $z$ because the [variance-of-a-difference formula](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom) was not on the formula sheet.
+> - Guessing a value for $z$ because the [variance-of-a-difference formula](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) was not on the formula sheet.
 
 > **NOTE:**
 >
@@ -440,7 +440,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > $$\widehat{\Delta} = \hat\beta_H - \hat\beta_L = 0.78 - 0.36 = 0.42$$
 >
-> The variance of a **difference** of two estimates uses **all three** relevant entries of the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x):
+> The variance of a **difference** of two estimates uses **all three** relevant entries of the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x):
 >
 > $${\operatorname{Var}}(\hat\beta_H - \hat\beta_L)
 > = {\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L) - 2\,\operatorname{Cov}(\hat\beta_H, \hat\beta_L)$$
@@ -470,7 +470,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > > **NOTE:**
 > >
-> > Compare with the **naive** standard error that ignores the covariance, $\sqrt{{\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L)} = 0.216$. Because $\hat\beta_H$ and $\hat\beta_L$ are *positively* [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation), subtracting $2\,\operatorname{Cov}$ makes the correct SE (0.160) **smaller**, which sharpens the test. Using a single covariance cell as the variance gave a wildly wrong SE and an absurd $z$.
+> > Compare with the **naive** standard error that ignores the covariance, $\sqrt{{\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L)} = 0.216$. Because $\hat\beta_H$ and $\hat\beta_L$ are *positively* [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation), subtracting $2\,\operatorname{Cov}$ makes the correct SE (0.160) **smaller**, which sharpens the test. Using a single covariance cell as the variance gave a wildly wrong SE and an absurd $z$.
 
 ## 3.5 A confidence interval for a hazard ratio: build it on the log scale, then exponentiate
 

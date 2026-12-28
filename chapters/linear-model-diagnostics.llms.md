@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1125,7 +1125,7 @@ $${\operatorname{Cov}\mathopen{}\left({\hat{\varepsilon}'{}}_i,{\hat{\varepsilon
 \dfrac{-h_{ij}}{\sqrt{(1-h_{ii})(1-h_{jj})}}, & i\neq j,
 \end{cases}$$
 
-In particular, for $i \neq j$, these [covariances](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) are generally nonzero.
+In particular, for $i \neq j$, these [covariances](https://morrison-lab.github.io/pds/covariance.html#def-cov) are generally nonzero.
 
 # 3 Distributions of the residuals
 

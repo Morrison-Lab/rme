@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1760,7 +1760,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > \end{aligned}
 > \tag{27}$$
 >
-> For two different people $j$ and $l$, the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is:
+> For two different people $j$ and $l$, the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is:
 >
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(F_j, F_l\right)\mathclose{}}
@@ -1810,7 +1810,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 >
 > If only one person is at risk, then that person is the one who fails, so $d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i$ is 0 for certain, and that failure time adds nothing to the variance.
 >
-> **All failure times.** Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i$ has mean 0 under $H_0$. It is therefore [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with the same quantity at every earlier failure time, so the variance of $O_g - E_g = \sum_{i=1}^{k} (d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i)$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the variances at the separate times. Each of those variances is the mean of [Equation 29](#eq-logrank-var-one-time) over the possible counts, because the mean given the counts is always 0. So the sum of [Equation 29](#eq-logrank-var-one-time) at the observed counts, which is [Equation 26](#eq-logrank-var-2grp), [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the variance of $O_g - E_g$.
+> **All failure times.** Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i$ has mean 0 under $H_0$. It is therefore [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with the same quantity at every earlier failure time, so the variance of $O_g - E_g = \sum_{i=1}^{k} (d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i)$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the variances at the separate times. Each of those variances is the mean of [Equation 29](#eq-logrank-var-one-time) over the possible counts, because the mean given the counts is always 0. So the sum of [Equation 29](#eq-logrank-var-one-time) at the observed counts, which is [Equation 26](#eq-logrank-var-2grp), [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the variance of $O_g - E_g$.
 >
 > **Large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).** $O_g - E_g$ is a sum of uncorrelated terms with mean 0. Dividing it by its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) gives approximately a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variable in large samples, by the martingale version of the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) [\[3, Sec. 3.6\]](#ref-klein2003survival), p. 85. Its proof is beyond these notes. In large samples the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) variance is close to the true one, so dividing by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the estimate gives the same approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of a standard Gaussian variable has the $\chi^2_1$ distribution.
 

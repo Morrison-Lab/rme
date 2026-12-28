@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -300,11 +300,46 @@ The baseline hazard is *somewhat* analogous to the intercept term in [linear reg
 
 > **NOTE:**
 >
-> **Definition 3 (baseline cumulative hazard (base cumulative hazard, reference cumulative hazard))**
+> **Definition 3 (Baseline cumulative hazard, base cumulative hazard, reference cumulative hazard)**
 >
-> The **baseline cumulative hazard**, **base cumulative hazard**, or **reference cumulative hazard**, denoted ${\mathbb{H}}_0(t)$ (some sources use $\Lambda_0(t)$), is the [cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) for the subpopulation of individuals whose covariates are all equal to their reference levels:
+> The **baseline cumulative hazard** (also called the **base cumulative hazard** or **reference cumulative hazard**) is the [cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) for the subpopulation of individuals whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[2, p. 283\]](#ref-klein2003survival). It is denoted ${\mathbb{H}}_0(t)$ or $\Lambda_0(t)$:
 >
 > $${\mathbb{H}}_0(t) \stackrel{\text{def}}{=}{\mathbb{H}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{8}$$
+
+> **NOTE:**
+>
+> **Example 4 (Baseline cumulative hazard for US females)** [Example 3](#exm-cond-hazard-us-sex) uses females as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). [Figure 2](#fig-base-cuhaz-us-sex) plots their [cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), which is the [baseline cumulative hazard](#def-base-cuhaz), if the 2004 [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) applied at every age.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > # rate_table comes from the figure code in @exm-cond-hazard-us-sex
+> > female_rates <- rate_table[, "female", "2004"]
+> > female_cuhaz <-
+> >   tibble(yearly = female_rates * 365.25) |>
+> >   mutate(
+> >     age = row_number(),
+> >     cumulative = cumsum(yearly)
+> >   )
+> > cuhaz_at_80 <- female_cuhaz |>
+> >   filter(age == 80) |>
+> >   pull(cumulative)
+> >
+> > female_cuhaz |>
+> >   filter(age <= 100) |>
+> >   ggplot() +
+> >   aes(x = age, y = cumulative) +
+> >   geom_line() +
+> >   labs(x = "Age (years)", y = "Cumulative hazard of death")
+> > ```
+> >
+> > [![A rising curve of the cumulative hazard of death against age. It stays below 0.1 until about age 60, then climbs more and more steeply, and passes 1 between ages 85 and 90.](proportional-hazards-models_files/figure-revealjs/base-cuhaz-us-sex-1.png)](proportional-hazards-models_files/figure-revealjs/base-cuhaz-us-sex-1.png "Figure 2: Baseline cumulative hazard of death for US females, at 2004 rates.")
+> >
+> > Figure 2: [Baseline cumulative hazard](#def-base-cuhaz) of death for US females, at 2004 [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+>
+> Each yearly rate is constant for one year. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the first 80 yearly rates is therefore the baseline cumulative hazard at age 80. It is ${\mathbb{H}}_0(80) = 0.51$.
 
 > **NOTE:**
 >
@@ -316,7 +351,7 @@ The baseline hazard is *somewhat* analogous to the intercept term in [linear reg
 
 > **NOTE:**
 >
-> **Example 4 (Baseline survival for US females)** [Example 3](#exm-cond-hazard-us-sex) uses females as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). [Figure 2](#fig-baseline-surv-us-sex) plots their [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), which is the [baseline survival function](#def-baseline-surv), if the 2004 [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) applied at every age.
+> **Example 5 (Baseline survival for US females)** [Example 3](#exm-cond-hazard-us-sex) uses females as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). [Figure 3](#fig-baseline-surv-us-sex) plots their [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), which is the [baseline survival function](#def-baseline-surv), if the 2004 [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) applied at every age.
 >
 > > **NOTE:**
 > >
@@ -344,9 +379,9 @@ The baseline hazard is *somewhat* analogous to the intercept term in [linear reg
 > >   labs(x = "Age (years)", y = "Probability of survival")
 > > ```
 > >
-> > [![A decreasing curve of the probability of survival against age. It stays above 0.9 until about age 60, drops steeply between ages 75 and 95, and is close to 0 by age 105.](proportional-hazards-models_files/figure-revealjs/baseline-surv-us-sex-1.png)](proportional-hazards-models_files/figure-revealjs/baseline-surv-us-sex-1.png "Figure 2: Baseline survival function for US females, at 2004 rates.")
+> > [![A decreasing curve of the probability of survival against age. It stays above 0.9 until about age 60, drops steeply between ages 75 and 95, and is close to 0 by age 105.](proportional-hazards-models_files/figure-revealjs/baseline-surv-us-sex-1.png)](proportional-hazards-models_files/figure-revealjs/baseline-surv-us-sex-1.png "Figure 3: Baseline survival function for US females, at 2004 rates.")
 > >
-> > Figure 2: [Baseline survival function](#def-baseline-surv) for US females, at 2004 [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+> > Figure 3: [Baseline survival function](#def-baseline-surv) for US females, at 2004 [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
 >
 > The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a woman survives to age 80 is $\mathbb{S}_0(80) = 0.6$.
 
@@ -380,7 +415,7 @@ In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\
 
 > **NOTE:**
 >
-> **Example 5 (Log-hazards of death for US males and females)** [Figure 3](#fig-loghaz-us-sex) plots the [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the two [hazards](#def-cond-hazard) in [Figure 1](#fig-cond-hazard-us-sex).
+> **Example 6 (Log-hazards of death for US males and females)** [Figure 4](#fig-loghaz-us-sex) plots the [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the two [hazards](#def-cond-hazard) in [Figure 1](#fig-cond-hazard-us-sex).
 >
 > > **NOTE:**
 > >
@@ -401,9 +436,9 @@ In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\
 > >   )
 > > ```
 > >
-> > [![Two lines of the log-hazard of death against age, from 1 to 40 years. Both lines fall to about -9 at age 10, where they meet. After age 12 the line for males is above the line for females, and the gap between them is widest in the early twenties.](proportional-hazards-models_files/figure-revealjs/loghaz-us-sex-1.png)](proportional-hazards-models_files/figure-revealjs/loghaz-us-sex-1.png "Figure 3: Conditional log-hazard functions of death for US males and females aged 1 to 40 years, at 2004 rates. Each hazard is in deaths per person-year.")
+> > [![Two lines of the log-hazard of death against age, from 1 to 40 years. Both lines fall to about -9 at age 10, where they meet. After age 12 the line for males is above the line for females, and the gap between them is widest in the early twenties.](proportional-hazards-models_files/figure-revealjs/loghaz-us-sex-1.png)](proportional-hazards-models_files/figure-revealjs/loghaz-us-sex-1.png "Figure 4: Conditional log-hazard functions of death for US males and females aged 1 to 40 years, at 2004 rates. Each hazard is in deaths per person-year.")
 > >
-> > Figure 3: [Conditional log-hazard functions](#def-cond-loghaz) of death for US males and females aged 1 to 40 years, at 2004 [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). Each [hazard](#def-cond-hazard) is in deaths per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
+> > Figure 4: [Conditional log-hazard functions](#def-cond-loghaz) of death for US males and females aged 1 to 40 years, at 2004 [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). Each [hazard](#def-cond-hazard) is in deaths per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years).
 >
 > The curve for females is the [baseline log-hazard](#def-base-loghaz). At age 22, the hazard for females is $4.71\times 10^{-4}$ deaths per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), so the [log-hazard](#def-loghaz) is:
 >
@@ -736,7 +771,7 @@ The risk score ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\under
 
 > **NOTE:**
 >
-> **Example 6 (Log-hazards of relapse with and without 6-MP)** In the [6-MP leukemia trial](../chapters/nonparametric-survival-analysis.llms.md#exm-6mp-leukemia), suppose that the time to relapse has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) in each arm. Let $x= 1$ for 6-MP and $x= 0$ for placebo. Each arm’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by its number of relapses divided by its person-weeks of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up):
+> **Example 7 (Log-hazards of relapse with and without 6-MP)** In the [6-MP leukemia trial](../chapters/nonparametric-survival-analysis.llms.md#exm-6mp-leukemia), suppose that the time to relapse has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) in each arm. Let $x= 1$ for 6-MP and $x= 0$ for placebo. Each arm’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by its number of relapses divided by its person-weeks of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up):
 >
 > Show R code
 >
@@ -762,7 +797,7 @@ The [Cox proportional hazards model](#def-ph-model) is [semi-parametric](#def-se
 
 > **NOTE:**
 >
-> **Example 7 (The Cox model is semi-parametric)** In a clinical trial, 42 children with leukemia received either 6-MP or a placebo [\[6\]](#ref-freireich1963effect). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the time to relapse. Let $x= 1$ for the 6-MP group and $x= 0$ for the placebo group. The [Cox proportional hazards model](#def-ph-model) for these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is:
+> **Example 8 (The Cox model is semi-parametric)** In a clinical trial, 42 children with leukemia received either 6-MP or a placebo [\[6\]](#ref-freireich1963effect). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the time to relapse. Let $x= 1$ for the 6-MP group and $x= 0$ for the placebo group. The [Cox proportional hazards model](#def-ph-model) for these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is:
 >
 > $${\mathbb{h}}(t|x) = {\mathbb{h}}_0(t) {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{39}$$
 >
@@ -786,7 +821,7 @@ The [Cox proportional hazards model](#def-ph-model) is [semi-parametric](#def-se
 > relapse_base <- basehaz(relapse_cox, centered = FALSE)
 > ```
 >
-> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is $\hat{\beta}= -1.57$. [Figure 4](#fig-semi-parametric-cox) shows the estimated [baseline cumulative hazard](#def-base-cuhaz). The model leaves the shape of this curve unspecified, so the shape comes from the data.
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is $\hat{\beta}= -1.57$. [Figure 5](#fig-semi-parametric-cox) shows the estimated [baseline cumulative hazard](#def-base-cuhaz). The model leaves the shape of this curve unspecified, so the shape comes from the data.
 >
 > > **NOTE:**
 > >
@@ -803,13 +838,13 @@ The [Cox proportional hazards model](#def-ph-model) is [semi-parametric](#def-se
 > > cox_step_plot
 > > ```
 > >
-> > [![Step function of the estimated baseline cumulative hazard against weeks since the start of treatment. It rises from 0 to about 3.9 in steps of unequal height and width. Its longest flat stretches are from week 17 to week 22 and from week 23 to week 35.](proportional-hazards-models_files/figure-revealjs/unnamed-chunk-1-1.png)](proportional-hazards-models_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 4: The baseline cumulative hazard estimated with the Cox model rises only at the observed relapse times.")
+> > [![Step function of the estimated baseline cumulative hazard against weeks since the start of treatment. It rises from 0 to about 3.9 in steps of unequal height and width. Its longest flat stretches are from week 17 to week 22 and from week 23 to week 35.](proportional-hazards-models_files/figure-revealjs/unnamed-chunk-1-1.png)](proportional-hazards-models_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 5: The baseline cumulative hazard estimated with the Cox model rises only at the observed relapse times.")
 > >
-> > Figure 4: The [baseline cumulative hazard](#def-base-cuhaz) [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with the [Cox model](#def-ph-model) rises only at the observed relapse times.
+> > Figure 5: The [baseline cumulative hazard](#def-base-cuhaz) [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with the [Cox model](#def-ph-model) rises only at the observed relapse times.
 
 > **NOTE:**
 >
-> **Example 8 (An exponential model is not semi-parametric (counterexample))** Suppose that the [baseline hazard](#def-base-hazard) in [Equation 39](#eq-semi-parametric-cox) is a constant, ${\lambda}_0$:
+> **Example 9 (An exponential model is not semi-parametric (counterexample))** Suppose that the [baseline hazard](#def-base-hazard) in [Equation 39](#eq-semi-parametric-cox) is a constant, ${\lambda}_0$:
 >
 > $${\mathbb{h}}(t|x) = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{40}$$
 >
@@ -831,7 +866,7 @@ The [Cox proportional hazards model](#def-ph-model) is [semi-parametric](#def-se
 > )
 > ```
 >
-> The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are $\hat{{\lambda}}_0 = 0.115$ relapses per week and $\hat{\beta}= -1.53$. In [Figure 5](#fig-semi-parametric-counterexample), the exponential model’s [baseline cumulative hazard](#def-base-cuhaz) is the straight line $\hat{{\lambda}}_0 t$.
+> The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are $\hat{{\lambda}}_0 = 0.115$ relapses per week and $\hat{\beta}= -1.53$. In [Figure 6](#fig-semi-parametric-counterexample), the exponential model’s [baseline cumulative hazard](#def-base-cuhaz) is the straight line $\hat{{\lambda}}_0 t$.
 >
 > > **NOTE:**
 > >
@@ -845,9 +880,9 @@ The [Cox proportional hazards model](#def-ph-model) is [semi-parametric](#def-se
 > >   )
 > > ```
 > >
-> > [![The step function from the Cox model, with the straight line from the exponential model added in orange. The line lies slightly above the steps for the first 8 weeks and crosses them several times after that. The largest gap is at week 23, where the steps reach 3.9 and the line is at 2.7.](proportional-hazards-models_files/figure-revealjs/unnamed-chunk-2-1.png)](proportional-hazards-models_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 5: The exponential model forces the baseline cumulative hazard to be a line, and the Cox model does not. The line is the exponential model, and the step function is the Cox model.")
+> > [![The step function from the Cox model, with the straight line from the exponential model added in orange. The line lies slightly above the steps for the first 8 weeks and crosses them several times after that. The largest gap is at week 23, where the steps reach 3.9 and the line is at 2.7.](proportional-hazards-models_files/figure-revealjs/unnamed-chunk-2-1.png)](proportional-hazards-models_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 6: The exponential model forces the baseline cumulative hazard to be a line, and the Cox model does not. The line is the exponential model, and the step function is the Cox model.")
 > >
-> > Figure 5: The [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) forces the [baseline cumulative hazard](#def-base-cuhaz) to be a line, and the [Cox model](#def-ph-model) does not. The line is the exponential model, and the step function is the Cox model.
+> > Figure 6: The [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) forces the [baseline cumulative hazard](#def-base-cuhaz) to be a line, and the [Cox model](#def-ph-model) does not. The line is the exponential model, and the step function is the Cox model.
 
 Alternatively, we could define $\beta_0(t) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_0(t)\right\}\mathclose{}}$, and then:
 
@@ -946,7 +981,7 @@ Hence on the log scale, we have:
 
 > **NOTE:**
 >
-> **Example 9 (Log hazard ratios for 6-MP and placebo)** In [Example 6](#exm-ph-also), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for 6-MP is $\hat{\beta}= -1.53$. By [Theorem 11](#thm-diff-loghaz-lincom), the estimated [log hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) are:
+> **Example 10 (Log hazard ratios for 6-MP and placebo)** In [Example 7](#exm-ph-also), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for 6-MP is $\hat{\beta}= -1.53$. By [Theorem 11](#thm-diff-loghaz-lincom), the estimated [log hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) are:
 >
 > - $(1 - 0) \cdot (-1.53) = -1.53$ for 6-MP compared with placebo
 > - $(0 - 1) \cdot (-1.53) = 1.53$ for placebo compared with 6-MP
@@ -1002,7 +1037,7 @@ See also:
 
 > **NOTE:**
 >
-> **Example 10 (Cumulative hazards of relapse with and without 6-MP)** In [Example 6](#exm-ph-also), the baseline (placebo) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is constant, so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 weeks is $10 \cdot 0.115 = 1.15$. The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor for 6-MP is ${\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217$. By [Theorem 12](#thm-ph-cuhaz), the estimated [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at 10 weeks on 6-MP is $0.217 \cdot 1.15 = 0.25$. In [Figure 6](#fig-ph-cuhaz), the height of the 6-MP line is the same [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the placebo line at every time.
+> **Example 11 (Cumulative hazards of relapse with and without 6-MP)** In [Example 7](#exm-ph-also), the baseline (placebo) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is constant, so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 weeks is $10 \cdot 0.115 = 1.15$. The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor for 6-MP is ${\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217$. By [Theorem 12](#thm-ph-cuhaz), the estimated [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at 10 weeks on 6-MP is $0.217 \cdot 1.15 = 0.25$. In [Figure 7](#fig-ph-cuhaz), the height of the 6-MP line is the same [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the placebo line at every time.
 >
 > > **NOTE:**
 > >
@@ -1042,9 +1077,9 @@ See also:
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Cumulative hazard of relapse against weeks since randomization, from 0 to 35. The straight line for placebo rises from 0 to 2.7 at 23 weeks, and its step curve runs a little below it until a last jump to 3.5. The straight line for 6-MP rises from 0 to 0.9 at 35 weeks, with its step curve close to it.](proportional-hazards-models_files/figure-revealjs/ph-6mp-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-6mp-cuhaz-plot-1.png "Figure 6: The cumulative hazard of relapse on 6-MP is a constant fraction of the cumulative hazard on placebo in the exponential model. Solid lines show that model, and dashed steps show Nelson-Aalen estimates.")
+> > [![Cumulative hazard of relapse against weeks since randomization, from 0 to 35. The straight line for placebo rises from 0 to 2.7 at 23 weeks, and its step curve runs a little below it until a last jump to 3.5. The straight line for 6-MP rises from 0 to 0.9 at 35 weeks, with its step curve close to it.](proportional-hazards-models_files/figure-revealjs/ph-6mp-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-6mp-cuhaz-plot-1.png "Figure 7: The cumulative hazard of relapse on 6-MP is a constant fraction of the cumulative hazard on placebo in the exponential model. Solid lines show that model, and dashed steps show Nelson-Aalen estimates.")
 > >
-> > Figure 6: The [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse on 6-MP is a constant [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the cumulative hazard on placebo in the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). Solid lines show that model, and dashed steps show [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est).
+> > Figure 7: The [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse on 6-MP is a constant [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the cumulative hazard on placebo in the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). Solid lines show that model, and dashed steps show [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est).
 
 > **NOTE:**
 >
@@ -1232,13 +1267,13 @@ bmt_curves <- tibble(
 > bmt_ratio_plot
 > ```
 >
-> [![Three step curves of ratios over 1000 days. All three jump between about 0.3 and 5.4 in the first 200 days. Then the curve for high-risk over low-risk AML falls slowly from about 5 to below 3, the curve for ALL over low-risk AML from above 3 to 2, and the curve for high-risk AML over ALL stays near 1.5.](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-1.png "Figure 7: Ratios of the estimated cumulative hazards of relapse or death in the bmt data. If the hazards were proportional, each curve would be level apart from chance.")
+> [![Three step curves of ratios over 1000 days. All three jump between about 0.3 and 5.4 in the first 200 days. Then the curve for high-risk over low-risk AML falls slowly from about 5 to below 3, the curve for ALL over low-risk AML from above 3 to 2, and the curve for high-risk AML over ALL stays near 1.5.](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-1.png "Figure 8: Ratios of the estimated cumulative hazards of relapse or death in the bmt data. If the hazards were proportional, each curve would be level apart from chance.")
 >
-> Figure 7: [Ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). If the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) were [proportional](#def-pha), each curve would be level apart from chance.
+> Figure 8: [Ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). If the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) were [proportional](#def-pha), each curve would be level apart from chance.
 
-In [Figure 7](#fig-HR-bmt), the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) jump up and down for the first few months, when each group has had only a few events. Then they settle, but they keep changing. The ratio of high-risk to low-risk AML is 5.1 at day 200, 3.0 at day 500, and 2.7 at day 1000.
+In [Figure 8](#fig-HR-bmt), the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) jump up and down for the first few months, when each group has had only a few events. Then they settle, but they keep changing. The ratio of high-risk to low-risk AML is 5.1 at day 200, 3.0 at day 500, and 2.7 at day 1000.
 
-[Figure 8](#fig-HR-bmt-inset) takes a closer look at the first 300 days.
+[Figure 9](#fig-HR-bmt-inset) takes a closer look at the first 300 days.
 
 > **NOTE:**
 >
@@ -1248,13 +1283,13 @@ In [Figure 7](#fig-HR-bmt), the [ratios](https://morrison-lab.github.io/mds/alg
 > bmt_ratio_plot + coord_cartesian(xlim = c(0, 300))
 > ```
 >
-> [![The three ratio curves in the first 300 days. High-risk AML over ALL peaks above 5 near day 50 and stays between 1.4 and 2 after day 130. High-risk over low-risk AML jumps between 1.2 and 3.7 in the first 60 days and then climbs in steps to about 5 near day 200. ALL over low-risk AML is below 1 for much of the first 100 days, and then is above 2 from about day 120.](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-early-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-early-1.png "Figure 8: The first 300 days of the ratios of cumulative hazards in the bmt data.")
+> [![The three ratio curves in the first 300 days. High-risk AML over ALL peaks above 5 near day 50 and stays between 1.4 and 2 after day 130. High-risk over low-risk AML jumps between 1.2 and 3.7 in the first 60 days and then climbs in steps to about 5 near day 200. ALL over low-risk AML is below 1 for much of the first 100 days, and then is above 2 from about day 120.](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-early-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-ratio-plot-early-1.png "Figure 9: The first 300 days of the ratios of cumulative hazards in the bmt data.")
 >
-> Figure 8: The first 300 days of the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> Figure 9: The first 300 days of the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 ## 3.2 Cumulative hazards on ordinary and logarithmic axes
 
-It is hard to judge by eye whether curves are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) on ordinary axes, as in [Figure 9](#fig-cuhaz-bmt).
+It is hard to judge by eye whether curves are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) on ordinary axes, as in [Figure 10](#fig-cuhaz-bmt).
 
 > **NOTE:**
 >
@@ -1278,9 +1313,9 @@ It is hard to judge by eye whether curves are [proportional](https://morrison-la
 > plot_cuhaz_bmt
 > ```
 >
-> [![Three rising step curves with shaded bands over about 2600 days. The curve for high-risk AML is highest and levels off near 1.4, the curve for ALL near 1.0, and the curve for low-risk AML near 0.6 until a last step to 0.8. The band for ALL overlaps both others. The bands for high-risk and low-risk AML are apart from about day 115 to day 2200.](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-1.png "Figure 9: Estimated cumulative hazards of relapse or death in the bmt data, with 95% confidence bands. Plus signs mark censored patients.")
+> [![Three rising step curves with shaded bands over about 2600 days. The curve for high-risk AML is highest and levels off near 1.4, the curve for ALL near 1.0, and the curve for low-risk AML near 0.6 until a last step to 0.8. The band for ALL overlaps both others. The bands for high-risk and low-risk AML are apart from about day 115 to day 2200.](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-1.png "Figure 10: Estimated cumulative hazards of relapse or death in the bmt data, with 95% confidence bands. Plus signs mark censored patients.")
 >
-> Figure 9: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
+> Figure 10: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
 
 On logarithmic axes, proportional curves have the same vertical gap at every time.
 
@@ -1294,11 +1329,11 @@ On logarithmic axes, proportional curves have the same vertical gap at every tim
 >   scale_x_log10()
 > ```
 >
-> [![The same three step curves on logarithmic axes. They cross between about day 15 and day 110. After that, high-risk AML is highest, then ALL, then low-risk AML, and the gap between the highest and the lowest curve is widest near day 200 and narrows after that.](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-loglog-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-loglog-1.png "Figure 10: The cumulative hazards in the bmt data with logarithmic axes. If the hazards were proportional, the curves would be parallel apart from chance.")
+> [![The same three step curves on logarithmic axes. They cross between about day 15 and day 110. After that, high-risk AML is highest, then ALL, then low-risk AML, and the gap between the highest and the lowest curve is widest near day 200 and narrows after that.](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-loglog-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-cuhaz-plot-loglog-1.png "Figure 11: The cumulative hazards in the bmt data with logarithmic axes. If the hazards were proportional, the curves would be parallel apart from chance.")
 >
-> Figure 10: The [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with logarithmic axes. If the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) were [proportional](#def-pha), the curves would be parallel apart from chance.
+> Figure 11: The [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with logarithmic axes. If the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) were [proportional](#def-pha), the curves would be parallel apart from chance.
 
-In [Figure 10](#fig-cuhaz-bmt-loglog), the curves cross in the first few months, where the [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are wide and overlap. After that, they are roughly parallel, although the gap between high-risk and low-risk AML narrows slowly.
+In [Figure 11](#fig-cuhaz-bmt-loglog), the curves cross in the first few months, where the [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are wide and overlap. After that, they are roughly parallel, although the gap between high-risk and low-risk AML narrows slowly.
 
 ## 3.3 Smoothed hazard functions
 
@@ -1334,11 +1369,11 @@ bmt_smooth <- lapply(levels(bmt$group), \(g) {
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Three smooth curves over about 1200 days. High-risk AML rises to a peak near day 60 and then falls steeply, ALL starts lower and falls less steeply, and low-risk AML is lowest and falls slowly. After about day 800, the curves for high-risk AML and ALL drop below the curve for low-risk AML and reach zero near day 1000.](proportional-hazards-models_files/figure-revealjs/bmt-smooth-hazard-plot-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-smooth-hazard-plot-1.png "Figure 11: Smoothed hazards of relapse or death in the bmt data.")
+> [![Three smooth curves over about 1200 days. High-risk AML rises to a peak near day 60 and then falls steeply, ALL starts lower and falls less steeply, and low-risk AML is lowest and falls slowly. After about day 800, the curves for high-risk AML and ALL drop below the curve for low-risk AML and reach zero near day 1000.](proportional-hazards-models_files/figure-revealjs/bmt-smooth-hazard-plot-1.png)](proportional-hazards-models_files/figure-revealjs/bmt-smooth-hazard-plot-1.png "Figure 12: Smoothed hazards of relapse or death in the bmt data.")
 >
-> Figure 11: Smoothed [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> Figure 12: Smoothed [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of relapse or death in the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-In [Figure 11](#fig-smoothed-hazard-bmt), all three hazards fall over time, after an early rise for high-risk AML. The groups keep the same order until about day 800. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of high-risk to low-risk AML shrinks, though: it is 3.8 at day 100 and 2.3 at day 600. After day 677, only the low-risk AML group has any events, and it has only 5, so the late drops and crossings tell us little about whether the hazards are [proportional](#def-pha).
+In [Figure 12](#fig-smoothed-hazard-bmt), all three hazards fall over time, after an early rise for high-risk AML. The groups keep the same order until about day 800. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of high-risk to low-risk AML shrinks, though: it is 3.8 at day 100 and 2.3 at day 600. After day 677, only the low-risk AML group has any events, and it has only 5, so the late drops and crossings tell us little about whether the hazards are [proportional](#def-pha).
 
 ## 3.4 Conclusion
 
@@ -1350,7 +1385,7 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 
 > **NOTE:**
 >
-> **Example 11 (Hazard ratios by year in the Women’s Health Initiative trial)**
+> **Example 12 (Hazard ratios by year in the Women’s Health Initiative trial)**
 >
 > Show R code
 >
@@ -1362,9 +1397,9 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 > whi_average <- 1.24
 > ```
 >
-> The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease. The abstract reported one [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 ([Figure 12](#fig-whi-period-hr)) [\[8\]](#ref-hernan2010hazards).
+> The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease. The abstract reported one [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 ([Figure 13](#fig-whi-period-hr)) [\[8\]](#ref-hernan2010hazards).
 >
-> The hazard ratio after year 5 is less than 1. Did hormone therapy start to protect women after five years? Not necessarily: a harmful treatment can produce the same pattern ([Example 12](#exm-depletion-susceptibles)).
+> The hazard ratio after year 5 is less than 1. Did hormone therapy start to protect women after five years? Not necessarily: a harmful treatment can produce the same pattern ([Example 13](#exm-depletion-susceptibles)).
 >
 > > **NOTE:**
 > >
@@ -1380,9 +1415,9 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 > >   theme_bw()
 > > ```
 > >
-> > [![Six points show the hazard ratio in each year of follow-up: 1.81, 1.34, 1.27, 1.25, 1.45, and, for year 6 and later, 0.70. A solid horizontal line marks 1, and a dashed horizontal line marks the average, 1.24. Only the last point is lower than 1.](proportional-hazards-models_files/figure-revealjs/whi-period-hr-1.png)](proportional-hazards-models_files/figure-revealjs/whi-period-hr-1.png "Figure 12: Hazard ratios for coronary heart disease by year of follow-up, hormone therapy versus placebo, as quoted by @hernan2010hazards. The dashed line marks the average hazard ratio.")
+> > [![Six points show the hazard ratio in each year of follow-up: 1.81, 1.34, 1.27, 1.25, 1.45, and, for year 6 and later, 0.70. A solid horizontal line marks 1, and a dashed horizontal line marks the average, 1.24. Only the last point is lower than 1.](proportional-hazards-models_files/figure-revealjs/whi-period-hr-1.png)](proportional-hazards-models_files/figure-revealjs/whi-period-hr-1.png "Figure 13: Hazard ratios for coronary heart disease by year of follow-up, hormone therapy versus placebo, as quoted by @hernan2010hazards. The dashed line marks the average hazard ratio.")
 > >
-> > Figure 12: [Hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for coronary heart disease by year of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), hormone therapy versus placebo, as quoted by Hernán [\[8\]](#ref-hernan2010hazards). The dashed line marks the average hazard ratio.
+> > Figure 13: [Hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for coronary heart disease by year of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), hormone therapy versus placebo, as quoted by Hernán [\[8\]](#ref-hernan2010hazards). The dashed line marks the average hazard ratio.
 
 > **NOTE:**
 >
@@ -1435,7 +1470,7 @@ Hernán [\[8\]](#ref-hernan2010hazards) calls the result a “built-in selection
 
 > **NOTE:**
 >
-> **Example 12 (A harmful treatment with a hazard ratio less than 1)**
+> **Example 13 (A harmful treatment with a hazard ratio less than 1)**
 >
 > Show R code
 >
@@ -1467,7 +1502,7 @@ Hernán [\[8\]](#ref-hernan2010hazards) calls the result a “built-in selection
 >
 > In a large randomized trial, half of the people have a low constant [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), 0.02 [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per year without treatment. The other half have a high constant hazard, 0.40 events per year without treatment. The treatment multiplies everyone’s hazard by 2, at every time. So the treatment harms every person throughout the trial, and [proportional hazards](#def-ph-model) hold within each [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group.
 >
-> [Figure 13](#fig-depletion-susceptibles) shows what happens in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+> [Figure 14](#fig-depletion-susceptibles) shows what happens in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
 >
 > - *High-risk share.* High-risk people have events first, and they have them faster under treatment. At 5 years, they are 2% of the treated people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) and 13% of the untreated people still at risk.
 > - *[Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio).* By [Theorem 15](#thm-population-hazard), the treated hazard is now a mean over mostly low-risk people. The population hazard ratio starts at 2, and it is 0.82 at 5 years, although the treatment helps nobody.
@@ -1513,9 +1548,9 @@ Hernán [\[8\]](#ref-hernan2010hazards) calls the result a “built-in selection
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Three panels over 10 years. In the first, the high-risk share among people still at risk falls from 50 percent in both arms, and it falls faster in the treated arm. In the second, the population hazard ratio falls from 2 to about 0.8 near year 5, then rises to about 1.4 at year 10, with a dashed line at 1. In the third, survival falls from 1 in both arms, and the treated curve is lower at every time after baseline.](proportional-hazards-models_files/figure-revealjs/depletion-susceptibles-1.png)](proportional-hazards-models_files/figure-revealjs/depletion-susceptibles-1.png "Figure 13: Depletion of susceptibles in a hypothetical trial, where treatment doubles every person’s hazard.")
+> > [![Three panels over 10 years. In the first, the high-risk share among people still at risk falls from 50 percent in both arms, and it falls faster in the treated arm. In the second, the population hazard ratio falls from 2 to about 0.8 near year 5, then rises to about 1.4 at year 10, with a dashed line at 1. In the third, survival falls from 1 in both arms, and the treated curve is lower at every time after baseline.](proportional-hazards-models_files/figure-revealjs/depletion-susceptibles-1.png)](proportional-hazards-models_files/figure-revealjs/depletion-susceptibles-1.png "Figure 14: Depletion of susceptibles in a hypothetical trial, where treatment doubles every person’s hazard.")
 > >
-> > Figure 13: [Depletion of susceptibles](#def-depletion-susceptibles) in a hypothetical trial, where treatment doubles every person’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard).
+> > Figure 14: [Depletion of susceptibles](#def-depletion-susceptibles) in a hypothetical trial, where treatment doubles every person’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard).
 >
 > If we could observe the risk group and adjust for it, the hazard ratio would be 2 at every time. In practice, we rarely know every cause of the event.
 
@@ -1557,7 +1592,7 @@ Hernán [\[8\]](#ref-hernan2010hazards) calls the result a “built-in selection
 
 > **NOTE:**
 >
-> *Remark 1* (Reporting more than a hazard ratio). [Depletion of susceptibles](#def-depletion-susceptibles) is one possible explanation for the pattern in [Figure 12](#fig-whi-period-hr). The trial [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can’t show how much of the pattern it explains, because nobody measured each woman’s susceptibility. The size of the change depends on how many people have [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event): if events are rare in every [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group, the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) stay much like the people who started.
+> *Remark 1* (Reporting more than a hazard ratio). [Depletion of susceptibles](#def-depletion-susceptibles) is one possible explanation for the pattern in [Figure 13](#fig-whi-period-hr). The trial [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can’t show how much of the pattern it explains, because nobody measured each woman’s susceptibility. The size of the change depends on how many people have [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event): if events are rare in every [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group, the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) stay much like the people who started.
 >
 > Hernán [\[8\]](#ref-hernan2010hazards) doesn’t advise against [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), but recommends reporting more than one average hazard ratio:
 >
@@ -1582,7 +1617,7 @@ The mean of all the survival times is hard to estimate, because some people are 
 
 > **NOTE:**
 >
-> **Example 13 (Five people followed for 10 years)**
+> **Example 14 (Five people followed for 10 years)**
 >
 > Show R code
 >
@@ -1599,7 +1634,7 @@ The mean of all the survival times is hard to estimate, because some people are 
 > = 6.6 \text{ years}
 > \tag{59}$$
 >
-> [Figure 14](#fig-rmst-five) draws each person as a bar. Each bar is one fifth of a unit high, so the shaded area is also 6.6. The outline of the bars is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn): at time $t$, its height is the share of people who have no event by time $t$.
+> [Figure 15](#fig-rmst-five) draws each person as a bar. Each bar is one fifth of a unit high, so the shaded area is also 6.6. The outline of the bars is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn): at time $t$, its height is the share of people who have no event by time $t$.
 >
 > > **NOTE:**
 > >
@@ -1625,9 +1660,9 @@ The mean of all the survival times is hard to estimate, because some people are 
 > >   theme_bw()
 > > ```
 > >
-> > [![Five horizontal bars are stacked with the longest at the bottom. From bottom to top, they end at 10, 10, 7, 4, and 2 years. A black step curve follows the right-hand ends of the bars: it starts at 1 and falls by one fifth at 2, 4, and 7 years. A dashed vertical line marks the horizon at 10 years, and the curve continues beyond it to 15 years without shading.](proportional-hazards-models_files/figure-revealjs/rmst-five-1.png)](proportional-hazards-models_files/figure-revealjs/rmst-five-1.png "Figure 14: Event-free time before 10 years for five hypothetical people, one bar per person. The step curve is their survival function, and the dashed line is the horizon.")
+> > [![Five horizontal bars are stacked with the longest at the bottom. From bottom to top, they end at 10, 10, 7, 4, and 2 years. A black step curve follows the right-hand ends of the bars: it starts at 1 and falls by one fifth at 2, 4, and 7 years. A dashed vertical line marks the horizon at 10 years, and the curve continues beyond it to 15 years without shading.](proportional-hazards-models_files/figure-revealjs/rmst-five-1.png)](proportional-hazards-models_files/figure-revealjs/rmst-five-1.png "Figure 15: Event-free time before 10 years for five hypothetical people, one bar per person. The step curve is their survival function, and the dashed line is the horizon.")
 > >
-> > Figure 14: Event-free time before 10 years for five hypothetical people, one bar per person. The step curve is their [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), and the dashed line is the horizon.
+> > Figure 15: Event-free time before 10 years for five hypothetical people, one bar per person. The step curve is their [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), and the dashed line is the horizon.
 
 > **NOTE:**
 >
@@ -1672,7 +1707,7 @@ The mean of all the survival times is hard to estimate, because some people are 
 
 > **NOTE:**
 >
-> **Example 14 (Disease-free time after a bone marrow transplant)**
+> **Example 15 (Disease-free time after a bone marrow transplant)**
 >
 > Show R code
 >
@@ -1705,7 +1740,7 @@ The mean of all the survival times is hard to estimate, because some people are 
 >
 > In the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), `t2` is the disease-free time in days after the transplant, and `d3` marks a relapse or a death. We compare the two acute myeloid leukemia (AML) groups with a horizon of 730 days, or two years.
 >
-> By [Theorem 16](#thm-rmst-area), we can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each [restricted mean survival time](#def-rmst) as the area under the [Kaplan-Meier curve](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) up to the horizon. The [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) summary reports this area as `rmean`. [Figure 15](#fig-rmst-bmt) shows the two areas.
+> By [Theorem 16](#thm-rmst-area), we can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each [restricted mean survival time](#def-rmst) as the area under the [Kaplan-Meier curve](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) up to the horizon. The [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) summary reports this area as `rmean`. [Figure 16](#fig-rmst-bmt) shows the two areas.
 >
 > - *Low-risk group:* an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean of 560 disease-free days out of the first 730.
 > - *High-risk group:* an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean of 325 disease-free days out of the first 730.
@@ -1740,9 +1775,9 @@ The mean of all the survival times is hard to estimate, because some people are 
 > >   theme_bw()
 > > ```
 > >
-> > [![Two panels show Kaplan-Meier step curves over the first 730 days, with the area under each curve shaded. In the low-risk group, the curve falls slowly from 1 to about 0.6. In the high-risk group, it falls quickly to about 0.5 by day 200 and then to about 0.25, so its shaded area is much smaller.](proportional-hazards-models_files/figure-revealjs/rmst-bmt-1.png)](proportional-hazards-models_files/figure-revealjs/rmst-bmt-1.png "Figure 15: Kaplan-Meier curves for disease-free survival in the two AML groups of the bmt data. Each shaded area is the group’s estimated restricted mean survival time up to 730 days.")
+> > [![Two panels show Kaplan-Meier step curves over the first 730 days, with the area under each curve shaded. In the low-risk group, the curve falls slowly from 1 to about 0.6. In the high-risk group, it falls quickly to about 0.5 by day 200 and then to about 0.25, so its shaded area is much smaller.](proportional-hazards-models_files/figure-revealjs/rmst-bmt-1.png)](proportional-hazards-models_files/figure-revealjs/rmst-bmt-1.png "Figure 16: Kaplan-Meier curves for disease-free survival in the two AML groups of the bmt data. Each shaded area is the group’s estimated restricted mean survival time up to 730 days.")
 > >
-> > Figure 15: [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) for disease-free [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) in the two AML groups of the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Each shaded area is the group’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [restricted mean survival time](#def-rmst) up to 730 days.
+> > Figure 16: [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) for disease-free [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) in the two AML groups of the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Each shaded area is the group’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [restricted mean survival time](#def-rmst) up to 730 days.
 
 > **NOTE:**
 >
@@ -1784,7 +1819,7 @@ The mean of all the survival times is hard to estimate, because some people are 
 >
 > - *Choose the horizon before the analysis.* The [restricted mean survival time](#def-rmst) depends on $\tau$, so an analyst could pick the horizon that gives the most [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) result [\[11\]](#ref-royston2013restricted).
 > - *Keep the horizon within the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time.* Beyond the last observed time, the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) don’t show the [survival curve](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
-> - *Report the horizon with the result.* In [Example 14](#exm-rmst-bmt), the comparison is in disease-free days during the first two years, not over a lifetime.
+> - *Report the horizon with the result.* In [Example 15](#exm-rmst-bmt), the comparison is in disease-free days during the first two years, not over a lifetime.
 >
 > A [restricted mean survival time](#def-rmst) describes everyone who started, so it doesn’t select survivors the way that a [hazard ratio after baseline](#sec-hr-selection) does. But one number can’t show how two groups diverge over time, so show the survival curves too.
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -272,7 +272,7 @@ $$\frac{\hat\beta_j - \beta_{j,0}}{{\mathop{\widehat{\operatorname{se}}}\nolimit
 
 #### Interpreting the layout of the covariance matrix
 
-The [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $\widehat{\operatorname{Cov}}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})$ is a $p \times p$ [symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), where $p$ is the number of regression coefficients (including the intercept, if present). Its rows and columns correspond to those $p$ coefficient estimates. When an intercept is included, the coefficients are typically written $\hat\beta_0, \hat\beta_1, \ldots$, with $\hat\beta_0$ denoting the intercept. The matrix entries themselves are still indexed by position, so matrix row/column index $1$ corresponds to the intercept term when one is included.
+The [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\widehat{\operatorname{Cov}}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})$ is a $p \times p$ [symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), where $p$ is the number of regression coefficients (including the intercept, if present). Its rows and columns correspond to those $p$ coefficient estimates. When an intercept is included, the coefficients are typically written $\hat\beta_0, \hat\beta_1, \ldots$, with $\hat\beta_0$ denoting the intercept. The matrix entries themselves are still indexed by position, so matrix row/column index $1$ corresponds to the intercept term when one is included.
 
 The general layout is:
 
@@ -289,7 +289,7 @@ $$\widehat{\operatorname{Cov}}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox
 Specifically, the matrix entries represent:
 
 - The **diagonal** entries are the **[variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)** of the individual coefficient estimates: the entry in matrix position $(j+1, j+1)$ is ${\operatorname{Var}\mathopen{}\left(\hat\beta_j\right)\mathclose{}}$, for $j = 0, 1, \ldots, p - 1$.
-- The **off-diagonal** entries are the **[covariances](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov)** between pairs of coefficient estimates: the entry in matrix position $(i+1, j+1)$ is ${\operatorname{Cov}\mathopen{}\left(\hat\beta_i, \hat\beta_j\right)\mathclose{}}$, for $i \neq j$.
+- The **off-diagonal** entries are the **[covariances](https://morrison-lab.github.io/pds/covariance.html#def-cov)** between pairs of coefficient estimates: the entry in matrix position $(i+1, j+1)$ is ${\operatorname{Cov}\mathopen{}\left(\hat\beta_i, \hat\beta_j\right)\mathclose{}}$, for $i \neq j$.
 - The matrix is **symmetric**: ${\operatorname{Cov}\mathopen{}\left(\hat\beta_i, \hat\beta_j\right)\mathclose{}} = {\operatorname{Cov}\mathopen{}\left(\hat\beta_j, \hat\beta_i\right)\mathclose{}}$.
 
 > **NOTE:**
@@ -872,7 +872,7 @@ The confidence bands in [Figure 2](#fig-pred-int) are visibly narrower near the
 
 > **NOTE:**
 >
-> *Proof*. First we write the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ from [Theorem 1](#thm-ols-mean-cov):
+> *Proof*. First we write the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, using the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ from [Theorem 1](#thm-ols-mean-cov):
 >
 > $$\begin{aligned}
 > {{\operatorname{Var}\mathopen{}\left(\hat{\mu}(a) \mid\mathbf{X}\right)\mathclose{}}}
@@ -1531,7 +1531,7 @@ See Hogg et al. [\[2\]](#ref-hoggtanis2015) §7.6 (p. 340).
 
 > **NOTE:**
 >
-> *Proof*. [Equation 24](#eq-prediction-error-split) splits the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) $Y^* - \hat{Y}^*$ into two parts. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ depends only on the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set), so it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon^*$. [Theorem 1](#thm-ols-mean-cov) gives the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+> *Proof*. [Equation 24](#eq-prediction-error-split) splits the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) $Y^* - \hat{Y}^*$ into two parts. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ depends only on the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set), so it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon^*$. [Theorem 1](#thm-ols-mean-cov) gives the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 >
 > $$\begin{aligned}
 > {{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^* \mid\mathbf{X}\right)\mathclose{}}}

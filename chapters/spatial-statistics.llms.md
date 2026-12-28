@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -130,7 +130,7 @@ The main sources are Wood [\[2\]](#ref-wood2017generalized) and Rothman et al. [
 >
 > From [Probability for Data Science](https://morrison-lab.github.io/pds/):
 >
-> - [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) and [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)
+> - [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) and [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)
 
 Show R code
 
@@ -521,13 +521,13 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 
 # 3 Positively correlated observations carry less information
 
-Methods for [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) use the wrong [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) for the mean of [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) ones.
+Methods for [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) use the wrong [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) for the mean of [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) ones.
 
 > **NOTE:**
 >
-> **Exercise 2 (The mean of three correlated measurements)** Three wells along a road are tested for arsenic. Each measurement has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) is 0.5 between neighboring wells, and 0.2 between the first and the third.
+> **Exercise 2 (The mean of three correlated measurements)** Three wells along a road are tested for arsenic. Each measurement has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is 0.5 between neighboring wells, and 0.2 between the first and the third.
 >
-> How many times as large is the variance of the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the three measurements as it would be for three [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) measurements?
+> How many times as large is the variance of the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the three measurements as it would be for three [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) measurements?
 
 > **NOTE:**
 >
@@ -548,11 +548,11 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > \end{aligned}
 > \tag{7}$$
 >
-> For [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) measurements, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the mean would be $\sigma^2/ 3$. The variance is $0.6 \sigma^2/ (\sigma^2/ 3) = 1.8$ times as large.
+> For [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) measurements, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the mean would be $\sigma^2/ 3$. The variance is $0.6 \sigma^2/ (\sigma^2/ 3) = 1.8$ times as large.
 
 > **NOTE:**
 >
-> **Theorem 2 (Positive correlation makes the variance of a mean larger)** Let $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $Y_1, \ldots, Y_n$, at least two of them, have the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let ${\bar{r}}$ be the average [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) over the $n(n-1)$ [ordered pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of different observations. The variance of the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${\bar{Y}}$ is the variance for [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) observations, $\sigma^2/ n$, times a factor. A positive average correlation makes the factor larger than 1:
+> **Theorem 2 (Positive correlation makes the variance of a mean larger)** Let $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $Y_1, \ldots, Y_n$, at least two of them, have the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let ${\bar{r}}$ be the average [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) over the $n(n-1)$ [ordered pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of different observations. The variance of the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${\bar{Y}}$ is the variance for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations, $\sigma^2/ n$, times a factor. A positive average correlation makes the factor larger than 1:
 >
 > $${\operatorname{Var}\mathopen{}\left({\bar{Y}}\right)\mathclose{}} = \frac{\sigma^2}{n} \mathopen{}\left(1 + (n- 1) {\bar{r}}\right)\mathclose{}
 > \tag{8}$$
@@ -596,7 +596,7 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > #> [1]  1.45  5.95 50.95
 > ```
 >
-> Take an average [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of only 0.05 between [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). By [Theorem 2](#thm-correlated-mean), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the mean of 100 observations is 6.0 times the variance for [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) observations. The mean of those 100 observations has the same variance as the mean of only about 17 uncorrelated ones. In [Figure 6](#fig-variance-factor), the factor keeps growing with the size of the study.
+> Take an average [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of only 0.05 between [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). By [Theorem 2](#thm-correlated-mean), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the mean of 100 observations is 6.0 times the variance for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations. The mean of those 100 observations has the same variance as the mean of only about 17 uncorrelated ones. In [Figure 6](#fig-variance-factor), the factor keeps growing with the size of the study.
 >
 > > **NOTE:**
 > >
@@ -623,17 +623,17 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > >
 > > [![Three straight lines that start at 1 and rise with the number of observations, up to 200. The line for an average correlation of 0.1 rises fastest, to about 21. The lines for 0.05 and 0.01 end at about 11 and 3.](spatial-statistics_files/figure-revealjs/variance-factor-plot-1.png)](spatial-statistics_files/figure-revealjs/variance-factor-plot-1.png "Figure 6: Variance of a mean of correlated observations, divided by the variance for the same number of uncorrelated observations.")
 > >
-> > Figure 6: [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a mean of [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), divided by the variance for the same number of [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) observations.
+> > Figure 6: [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a mean of [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), divided by the variance for the same number of [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations.
 
 # 4 Modeling the correlation
 
-One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to let the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) be [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation), more strongly for nearby places than for distant ones.
+One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to let the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) be [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation), more strongly for nearby places than for distant ones.
 
 > **NOTE:**
 >
 > **Definition 4 (Exponential correlation function)**
 >
-> The **exponential correlation function** makes the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) ${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}}$ between two [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) fall with the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) ${d_{i j}}$ between their places [\[1, Sec. 7.5\]](#ref-rms2e), [\[9\]](#ref-wikipedia_covariance_function):
+> The **exponential correlation function** makes the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) ${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}}$ between two [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) fall with the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) ${d_{i j}}$ between their places [\[1, Sec. 7.5\]](#ref-rms2e), [\[9\]](#ref-wikipedia_covariance_function):
 >
 > $${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-{d_{i j}} / \rho\right\}\mathclose{}}
 > \tag{10}$$
@@ -652,7 +652,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > #> [1] 0.8187308 0.3678794 0.0497871
 > ```
 >
-> With $\rho = 50$ km, places 10 km apart have a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.82, and places 150 km apart have a correlation of 0.05. [Figure 7](#fig-exponential-correlation) compares three values of $\rho$.
+> With $\rho = 50$ km, places 10 km apart have a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of 0.82, and places 150 km apart have a correlation of 0.05. [Figure 7](#fig-exponential-correlation) compares three values of $\rho$.
 >
 > > **NOTE:**
 > >
@@ -686,7 +686,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 >
 > **Definition 5 (Nugget)**
 >
-> The **nugget** $\nu$ of a spatial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) function is the amount by which it falls short of 1 for two places that are almost next to each other [\[10\]](#ref-wikipedia_variogram). For $\nu \in [0, 1)$, the [exponential correlation function](#def-exponential-correlation) for two different places becomes [\[11\]](#ref-pinheiro2026nlme)
+> The **nugget** $\nu$ of a spatial [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) function is the amount by which it falls short of 1 for two places that are almost next to each other [\[10\]](#ref-wikipedia_variogram). For $\nu \in [0, 1)$, the [exponential correlation function](#def-exponential-correlation) for two different places becomes [\[11\]](#ref-pinheiro2026nlme)
 >
 > $${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathopen{}\left(1 - \nu\right)\mathclose{}} {\operatorname{exp}\mathopen{}\left\{-{d_{i j}} / \rho\right\}\mathclose{}}
 > \tag{11}$$
@@ -705,7 +705,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > #> [1] 0.598801 0.491238 0.220728
 > ```
 >
-> With $\rho = 50$ km and a [nugget](#def-nugget) of 0.4, even places 100 meters apart have a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of only 0.60. A nugget fits when part of the variation is particular to each place, such as the variation from one reading to the next, and the rest is shared with the places around it. [Figure 8](#fig-nugget) compares the curves with and without this nugget.
+> With $\rho = 50$ km and a [nugget](#def-nugget) of 0.4, even places 100 meters apart have a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of only 0.60. A nugget fits when part of the variation is particular to each place, such as the variation from one reading to the next, and the rest is shared with the places around it. [Figure 8](#fig-nugget) compares the curves with and without this nugget.
 >
 > > **NOTE:**
 > >
@@ -739,7 +739,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 >
 > **Definition 6 (Generalized least squares, GLS)**
 >
-> Take [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ with mean $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, as in a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), where the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds the $p + 1$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ have any [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $\Sigma$ with an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), so they need not be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) or have equal [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). **Generalized least squares** (**GLS**) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ by [\[1, Sec. 7.4\]](#ref-rms2e), [\[12\]](#ref-wikipedia_generalized_least_squares)
+> Take [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ with mean $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, as in a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), where the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds the $p + 1$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ have any [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\Sigma$ with an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), so they need not be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) or have equal [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). **Generalized least squares** (**GLS**) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ by [\[1, Sec. 7.4\]](#ref-rms2e), [\[12\]](#ref-wikipedia_generalized_least_squares)
 >
 > $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}}_{(p+1) \times 1} \stackrel{\text{def}}{=}
 > \underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
@@ -782,7 +782,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > )
 > ```
 >
-> We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean county value by [generalized least squares](#def-gls) three times: with [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), with the [exponential correlation function](#def-exponential-correlation), and with that function and a [nugget](#def-nugget). The `gls()` function in the `nlme` package first estimates the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the errors, here by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [\[11\]](#ref-pinheiro2026nlme).
+> We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean county value by [generalized least squares](#def-gls) three times: with [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), with the [exponential correlation function](#def-exponential-correlation), and with that function and a [nugget](#def-nugget). The `gls()` function in the `nlme` package first estimates the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the errors, here by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [\[11\]](#ref-pinheiro2026nlme).
 >
 > A county’s value is a mean over its houses, so all three models make the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to 1 divided by the number of houses. That choice is a simplification, because counties also vary for reasons that more houses wouldn’t remove.
 >
@@ -824,9 +824,9 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > >
 > > Table 1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean of the county radon values, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units, with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE), the parameters of the [exponential correlation function](#def-exponential-correlation), and the model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 >
-> In [Table 1](#tbl-gls-radon), both models with [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) errors have a smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) than the model without, and the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1.6 times as large with the [exponential correlation function](#def-exponential-correlation). The mean for uncorrelated errors is 0, because weighting each county by its houses gives the average over all houses.
+> In [Table 1](#tbl-gls-radon), both models with [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) errors have a smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) than the model without, and the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1.6 times as large with the [exponential correlation function](#def-exponential-correlation). The mean for uncorrelated errors is 0, because weighting each county by its houses gives the average over all houses.
 >
-> The [nugget](#def-nugget) makes the AIC smaller still, and changes the picture. Without it, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\rho$ is 53 km. With it, the estimate is 453 km: the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) starts at a smaller value and reaches much farther. This estimate is very uncertain: much smaller and much larger values fit nearly as well. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean also moves, from -0.08 to -0.14.
+> The [nugget](#def-nugget) makes the AIC smaller still, and changes the picture. Without it, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\rho$ is 53 km. With it, the estimate is 453 km: the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) starts at a smaller value and reaches much farther. This estimate is very uncertain: much smaller and much larger values fit nearly as well. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean also moves, from -0.08 to -0.14.
 >
 > [Figure 9](#fig-gls-radon) shows what the curve without a nugget misses. Counties about 75 to 225 km apart look more alike than the curve without a nugget says.
 >
@@ -973,7 +973,7 @@ A second way is to find out why nearby places are alike, and to put the reason i
 > >
 > > Table 2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) uranium [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) over the counties of Minnesota, with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE) and the model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 >
-> In [Table 2](#tbl-uranium-gls), the three fits agree on the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error). The models with [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) have the higher [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), because they fit no better and have more parameters. Their largest [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two counties is 0.000, so they treat the counties as [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated).
+> In [Table 2](#tbl-uranium-gls), the three fits agree on the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error). The models with [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) have the higher [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), because they fit no better and have more parameters. Their largest [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two counties is 0.000, so they treat the counties as [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated).
 
 > **NOTE:**
 >
@@ -1080,9 +1080,9 @@ A third way is to let the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-o
 > >
 > > Table 3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) uranium [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE), in two models with the floor of the measurement and a [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) for the county.
 >
-> In [Table 3](#tbl-spatial-confounding), adding location changes the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) from 0.70 to 0.49, and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) grows. These two fits can’t say why. The smooth term may stand for causes of radon other than uranium, or it may take over part of the pattern that uranium itself makes: the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the counties’ uranium and the smooth term of [Example 13](#exm-location-smooth) is 0.81.
+> In [Table 3](#tbl-spatial-confounding), adding location changes the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) from 0.70 to 0.49, and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) grows. These two fits can’t say why. The smooth term may stand for causes of radon other than uranium, or it may take over part of the pattern that uranium itself makes: the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the counties’ uranium and the smooth term of [Example 13](#exm-location-smooth) is 0.81.
 >
-> The model with location also has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), 2045.9 against 2053.8. Some broad pattern therefore remains after adjusting for uranium, although neither the comparison of neighbors in [Example 11](#exm-uranium-pattern) nor the [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) in [Example 12](#exm-uranium-gls) showed it.
+> The model with location also has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), 2045.9 against 2053.8. Some broad pattern therefore remains after adjusting for uranium, although neither the comparison of neighbors in [Example 11](#exm-uranium-pattern) nor the [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) in [Example 12](#exm-uranium-gls) showed it.
 
 > **NOTE:**
 >

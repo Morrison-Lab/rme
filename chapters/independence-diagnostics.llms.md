@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -109,7 +109,7 @@ legend_text_size <- 9
 run_graphs <- TRUE
 ```
 
-The [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) assumption means that the model errors are independent, or at least [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated), across observations after conditioning on the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the model. Because those errors are unobserved, we usually assess this assumption using residual-based plots and formal tests.
+The [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) assumption means that the model errors are independent, or at least [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated), across observations after conditioning on the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the model. Because those errors are unobserved, we usually assess this assumption using residual-based plots and formal tests.
 
 For data with a natural ordering (for example, time, spatial location, or clinic visit sequence), we usually assess independence with both plots and formal tests [\[1, Ch. 12\]](#ref-kutner2005applied), [\[2, Ch. 8\]](#ref-chatterjee2015regression).
 
@@ -261,7 +261,7 @@ The [Durbin-Watson test](#def-durbin-watson-diagnostic) assumes [AR(1) errors](#
 > \end{aligned}
 > \tag{6}$$
 >
-> This value is well under 2, the value for [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) residuals, because consecutive residuals are positively [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation).
+> This value is well under 2, the value for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) residuals, because consecutive residuals are positively [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation).
 
 # 3 The Breusch-Godfrey test
 
@@ -348,13 +348,13 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 >
 > 2.  Correlograms: plot the sample autocorrelation function (ACF), and often the partial autocorrelation function (PACF), to look for serial structure [\[11\]](#ref-venables2002modern).
 >
-> 3.  [Durbin-Watson test](#def-durbin-watson-diagnostic): tests for first-order serial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) in regression residuals [\[1, Ch. 12\]](#ref-kutner2005applied), [\[2, Ch. 8\]](#ref-chatterjee2015regression).
+> 3.  [Durbin-Watson test](#def-durbin-watson-diagnostic): tests for first-order serial [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) in regression residuals [\[1, Ch. 12\]](#ref-kutner2005applied), [\[2, Ch. 8\]](#ref-chatterjee2015regression).
 >
 > 4.  [Breusch-Godfrey test](#def-breusch-godfrey-diagnostic): tests for higher-order serial correlation, and is more flexible than Durbin-Watson in many regression settings [\[8\]](#ref-breusch1978testing), [\[9\]](#ref-godfrey1978testing).
 
 > **NOTE:**
 >
-> **Example 3 (Simulated example for independence diagnostics)** The following simulation generates ordered data with positively autocorrelated errors. This serial [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) creates a setting where [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) should fail. We generate [AR(1) errors](#def-autoregressive-errors) with [coefficient](#def-autoregressive-errors) 0.7.
+> **Example 3 (Simulated example for independence diagnostics)** The following simulation generates ordered data with positively autocorrelated errors. This serial [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) creates a setting where [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) should fail. We generate [AR(1) errors](#def-autoregressive-errors) with [coefficient](#def-autoregressive-errors) 0.7.
 >
 > ``` downlit
 > set.seed(204)

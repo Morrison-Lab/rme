@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-28: 2:21:15 (UTC)
+Last modified: 2026-12-28: 3:47:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -729,7 +729,7 @@ The [complete cases](#def-complete-case) can have a different mix of [predictor]
 
 > **NOTE:**
 >
-> **Theorem 2 (The complete-case mean is off by a covariance divided by the chance of a complete case)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}} > 0$. The mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) among the complete cases, ${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}}$, differs from the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ by the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}$ between the outcome and $C$, divided by the probability ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}}$ of a complete case:
+> **Theorem 2 (The complete-case mean is off by a covariance divided by the chance of a complete case)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}} > 0$. The mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) among the complete cases, ${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}}$, differs from the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ by the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}$ between the outcome and $C$, divided by the probability ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}}$ of a complete case:
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{{\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}}{{\Pr\mathopen{}\left(C = 1\right)\mathclose{}}}
 > \tag{14}$$
@@ -765,7 +765,7 @@ The [complete cases](#def-complete-case) can have a different mix of [predictor]
 > #>   -5.71896   -5.71896
 > ```
 >
-> Under the [mechanism](#def-missing-data-mechanism) of [Example 4](#exm-mar), women with high baseline LDL are less likely to be [complete cases](#def-complete-case). They also tend to have higher year 1 LDL, so the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is negative. [Theorem 2](#thm-cc-mean-bias) gives a [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of -5.7 mg/dL, which matches the direct comparison of the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+> Under the [mechanism](#def-missing-data-mechanism) of [Example 4](#exm-mar), women with high baseline LDL are less likely to be [complete cases](#def-complete-case). They also tend to have higher year 1 LDL, so the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is negative. [Theorem 2](#thm-cc-mean-bias) gives a [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of -5.7 mg/dL, which matches the direct comparison of the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
 # 5 Checking the mechanism
 
