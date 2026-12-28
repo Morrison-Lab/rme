@@ -1,0 +1,21 @@
+:::{#exm-bw-wald-ci}
+#### Confidence interval of the interaction coefficient, by hand
+
+<!-- no-figure: the example computes the two ends of one interval. -->
+
+The 95% [confidence interval](@sds:def-confidence-interval) for the [interaction coefficient](#def-interaction-coefficient) in @exm-bw-wald-p-value needs a [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist):
+
+```{r}
+#| label: bw-wald-ci
+#| code-fold: show
+q_t_upper <- qt(0.975, df = dfresid)
+ci_radius_t <- se_hat * q_t_upper
+c(
+  quantile = q_t_upper,
+  lower = beta_hat - ci_radius_t,
+  upper = beta_hat + ci_radius_t
+)
+```
+
+The two ends match the confidence interval in @tbl-bw-wald-tests.
+:::
