@@ -276,34 +276,33 @@ Rather than multiplying the hazard rate, covariates accelerate or decelerate the
 
 {{< slidebreak >}}
 
-We derive the expected survival time under the AFT model using change-of-variables integration:
+{{< include _subfiles/parametric-survival-models/_thm-aft-mean.qmd >}}
 
-$$
-\ba
-\E{T \mid \vx} &\eqdef \int_{0}^{\infty} \surv(t \mid \vx) dt && \text{(expectation formula for non-negative random variable)} \\
-&= \int_{0}^{\infty} \surv_0\paren{ t \cdot \hazfactor(\vx) } dt && \text{(substituting AFT survival function)} \\
-&= \int_{0}^{\infty} \surv_0(u) \cdot \frac{du}{\hazfactor(\vx)} && \text{(substituting $u = t \cdot \hazfactor(\vx) \implies dt = \frac{du}{\hazfactor(\vx)}$)} \\
-&= \hazfactor(\vx)^{-1} \cdot \int_{0}^{\infty} \surv_0(u) du && \text{(factoring constant $\hazfactor(\vx)^{-1}$ out of integral)} \\
-&= \hazfactor(\vx)^{-1} \cdot \E{T \mid \vx = \vzero} && \text{(substituting baseline expectation formula)}
-\ea
-$$
+{{< include _subfiles/parametric-survival-models/_prf-aft-mean.qmd >}}
 
-Thus, the mean survival time for a subject with covariates $\vx$ equals the baseline mean survival time divided by the acceleration factor $\hazfactor(\vx) = \expf{\eta(\vx)}$.
+{{< slidebreak >}}
 
-We also derive the cumulative hazard and hazard rate functions under the AFT formulation:
+{{< include _subfiles/parametric-survival-models/_exm-aft-mean.qmd >}}
 
-$$
-\ba
-\cuhaz(t \mid \vx) &\eqdef -\logf{\surv(t \mid \vx)} && \text{(cumulative hazard function definition)} \\
-&= -\logf{\surv_0\paren{ t \cdot \hazfactor(\vx) }} && \text{(substituting AFT survival function)} \\
-&= \cuhaz_0\paren{ t \cdot \hazfactor(\vx) } && \text{(substituting baseline cumulative hazard)} \\
-\haz(t \mid \vx) &\eqdef \deriv{t} \cuhaz(t \mid \vx) && \text{(hazard function definition)} \\
-&= \deriv{t} \paren{ \cuhaz_0\paren{ t \cdot \hazfactor(\vx) } } && \text{(substituting AFT cumulative hazard)} \\
-&= \cuhaz_0'\paren{ t \cdot \hazfactor(\vx) } \cdot \deriv{t} \paren{ t \cdot \hazfactor(\vx) } && \text{(applying chain rule of differentiation)} \\
-&= \haz_0\paren{ t \cdot \hazfactor(\vx) } \cdot \hazfactor(\vx) && \text{(since $\cuhaz_0'(u) = \haz_0(u)$)} \\
-&= \hazfactor(\vx) \cdot \haz_0\paren{ t \cdot \hazfactor(\vx) } && \text{(rearranging factors)}
-\ea
-$$
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-aft-cuhaz.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-aft-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-aft-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-aft-hazard.qmd >}}
+
+{{< include _subfiles/parametric-survival-models/_prf-aft-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-aft-hazard.qmd >}}
 
 ### Relationship between PH and AFT models
 

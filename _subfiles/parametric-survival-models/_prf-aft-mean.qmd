@@ -1,0 +1,36 @@
+::: proof
+
+Let $u \eqdef t \cd \hazfactor(\vx)$ be the rescaled time.
+Its [derivative](@mds:def-derivative) in $t$ is constant:
+
+$$
+\dif{u}{t} = \hazfactor(\vx)
+$$ {#eq-prf-aft-mean-du}
+
+Substitute $u$ in the [integral](@mds:def-riemann-integral).
+The [acceleration factor](#def-acceleration-factor) is positive,
+so $u$ also runs from 0 to $\infty$.
+
+$$
+\ba
+\condE{T}{\vX = \vx}
+&= \int_{t=0}^{\infty} \survf{t \given \vx} \, dt
+&& \text{(mean from survival)}
+\\
+&= \int_{t=0}^{\infty} \surv_0\paren{t \cd \hazfactor(\vx)} \, dt
+&& \text{(AFT survival function)}
+\\
+&= \int_{u=0}^{\infty} \surv_0(u) \, \frac{du}{\hazfactor(\vx)}
+&& \text{(change of variable)}
+\\
+&= \frac{1}{\hazfactor(\vx)} \int_{u=0}^{\infty} \surv_0(u) \, du
+&& \text{(move the constant out)}
+\\
+&= \frac{\condE{T}{\vX = \vzero}}{\hazfactor(\vx)}
+&& \text{(mean from survival)}
+\ea
+$$ {#eq-prf-aft-mean}
+
+The first and last steps use the [mean as an integral of the survival function](#thm-surv-and-mean).
+
+:::
