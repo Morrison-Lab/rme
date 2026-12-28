@@ -1,22 +1,58 @@
 :::{#exm-glm}
 #### Logistic and linear regression as GLMs
 
-Let $Y \in \{0, 1\}$ indicate death of a beetle exposed to dose $x$.
-The model with
+Let the [outcome](#def-outcome) $\Outvar$ be 1 for a beetle that dies after [exposure](@pds:def-exposure) to dose $\predvar$,
+and 0 for a beetle that survives.
+[Logistic regression](#def-logistic-regression) <!-- check-forward-crossrefs: allow: names the model that a later chapter develops; the three components below state it in full --> is a [GLM](#def-glm) for this outcome,
+with these components: <!-- check-term-links: allow: the parts of a GLM, linked on the line before, not vector components -->
 
-1.  outcome distribution $Y|X=x \sim \Bernoulli\paren{\mu(x)}$,
-2.  linear predictor $\eta(x) = \b_0 + \b_1 x$,
-3.  logit link $\logit\paren{\mu(x)} = \eta(x)$
+1.  the [outcome distribution](#def-outcome-distribution) is [Bernoulli](@pds:def-bernoulli),
+    $\Outvar \given \Predvar = \predvar \sim \Bernoulli\paren{\mean(\predvar)}$;
+2.  the [linear predictor](#def-linear-predictor) is $\lincomp(\predvar) = \b_0 + \b_1 \predvar$;
+3.  the [link function](#def-link-function) is the [logit function](#def-logit-fn), <!-- check-forward-crossrefs: allow: the previous definition of a link function already uses the logit; a later chapter defines it -->
+    $\logitf{\mean(\predvar)} = \lincomp(\predvar)$.
 
-is a GLM: logistic regression.
 With $\b_0 = -60$ and $\b_1 = 34$,
-@exm-linear-predictor and @exm-link-function give
-$\eta(1.8) = 1.2$ and $\P(Y=1|X=1.8) = \mu(1.8) \approx 0.7685$.
+@exm-linear-predictor gives $\lincomp(1.8) = 1.2$,
+and @exm-link-function gives $\mean(1.8) \approx 0.7685$.
+@fig-glm-logistic-dose shows this [probability](@pds:def-probability) as the dose rises.
 
-The Gaussian linear regression model
-$Y|X=x \sim \ndist{\b_0 + \b_1 x, \sigma^2}$
-is also a GLM,
-with a Gaussian outcome distribution
-and the identity link $g(\mu) = \mu$,
-so that $\mu(x) = \eta(x)$.
+::: {#fig-glm-logistic-dose}
+
+```{r}
+#| label: glm-logistic-dose
+#| code-fold: true
+#| fig-alt: >-
+#|   An S-shaped curve of the probability of death against dose.
+#|   It rises from about 0.07 at dose 1.69 to about 0.98 at dose 1.88,
+#|   with a point at dose 1.8 and height 0.77.
+glm_doses <- tibble::tibble(dose = seq(1.69, 1.88, by = 0.01)) |>
+  dplyr::mutate(probability = plogis(-60 + 34 * dose))
+
+glm_dose_of_interest <- glm_doses |>
+  dplyr::filter(dplyr::near(dose, 1.8))
+
+glm_doses |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = dose, y = probability) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = glm_dose_of_interest, size = 3) +
+  ggplot2::ylim(0, 1) +
+  ggplot2::labs(x = "Dose", y = "Probability of death") +
+  ggplot2::theme_bw()
+```
+
+[Probability](@pds:def-probability) of death by dose in a [logistic regression model](#def-logistic-regression) <!-- check-forward-crossrefs: allow: names the model that a later chapter develops -->
+with [coefficients](#def-linear-predictor) $\b_0 = -60$ and $\b_1 = 34$.
+The [point](@lads:def-real-coordinate-space) marks dose 1.8, where the probability is about 0.77.
+
+:::
+
+The [Gaussian linear regression model](#def-lm-general-form) <!-- check-forward-crossrefs: allow: names the model that a later chapter develops; the next line writes it out -->
+$\Outvar \given \Predvar = \predvar \sim \ndist{\b_0 + \b_1 \predvar, \ss}$
+is also a GLM.
+Its outcome distribution is [Gaussian](@pds:def-normal),
+and its link function is the [identity function](https://en.wikipedia.org/wiki/Identity_function),
+$\linkf{\mean} = \mean$,
+so that $\mean(\predvar) = \lincomp(\predvar)$.
 :::
