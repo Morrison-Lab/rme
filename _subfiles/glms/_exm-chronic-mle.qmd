@@ -63,17 +63,17 @@ $$
 \ba
 0
 &= \sumto{i}{49} \predvar_i \devof{\outvar_i}{\mean_i}
-&& \text{(second score equation)}
+&& \text{(score equation)}
 \\
 &= \sumover{i:\, \predvar_i = 1} \devof{\outvar_i}{\expf{\b_0 + \b_1}}
-&& \text{(the other terms are 0)}
+&& \text{(others are 0)}
 \\
 &= \nobs_{\text{country}} \outbar_{\text{country}} - \nobs_{\text{country}} \expf{\b_0 + \b_1}
-&& \text{(sum of } \nobs_{\text{country}} \text{ terms)}
+&& \text{(add the terms)}
 \\
 \expf{\b_0 + \b_1}
 &= \outbar_{\text{country}}
-&& \text{(rearrange, then divide)}
+&& \text{(rearrange)}
 \ea
 $$ {#eq-chronic-country-mean}
 
@@ -87,14 +87,14 @@ $$
 && \text{(first equation minus second)}
 \\
 &= \sumover{i:\, \predvar_i = 0} \devof{\outvar_i}{\expf{\b_0}}
-&& \text{(the other terms are 0)}
+&& \text{(others are 0)}
 \\
 &= \nobs_{\text{town}} \outbar_{\text{town}} - \nobs_{\text{town}} \expf{\b_0}
-&& \text{(sum of } \nobs_{\text{town}} \text{ terms)}
+&& \text{(add the terms)}
 \\
 \expf{\b_0}
 &= \outbar_{\text{town}}
-&& \text{(rearrange, then divide)}
+&& \text{(rearrange)}
 \ea
 $$ {#eq-chronic-town-mean}
 
@@ -127,9 +127,10 @@ ybar_country <- mean(chronic$conditions[chronic$country == 1])
 b0_hat <- log(ybar_town)
 b1_hat <- log(ybar_country / ybar_town)
 
+poisson_log <- poisson(link = "log")
 chronic_glm <- glm(
   conditions ~ country,
-  family = poisson(link = "log"),
+  family = poisson_log,
   data = chronic
 )
 stopifnot(chronic_glm$converged)
