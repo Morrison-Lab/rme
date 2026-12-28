@@ -1,0 +1,7 @@
+::: {#fig-right-click-math}
+
+![](../images/latex-popup-1.png){fig-alt="Pop-up menu over an equation, with Show Math As open and TeX Commands selected."} <!-- check-bitmap-figures: allow: a screenshot -->
+
+The menu that opens when you right-click an equation in the online notes.
+
+:::

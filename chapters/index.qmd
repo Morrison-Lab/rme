@@ -103,12 +103,13 @@ quarto render
 
 ---
 
-### Dark Mode {.unnumbered}
+### Color themes {.unnumbered}
 
-The online notes have two color palette themes: light and dark.
-You can toggle between them using the oval button near the top-left corner:
-
-![Palette toggle](../images/dark-mode.png){#fig-palette-toggle}
+The online notes have four color themes: light, off-white, parchment, and dark.
+Off-white is the default.
+To change the theme,
+click the palette icon near the right end of the navigation bar and choose one from the menu.
+The site remembers your choice.
 
 ## Other resources {.unnumbered}
 
