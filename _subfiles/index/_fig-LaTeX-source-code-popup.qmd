@@ -1,0 +1,7 @@
+::: {#fig-LaTeX-source-code-popup}
+
+![](../images/latex-popup-2.png){fig-alt="Window titled MathJax Original Source, with LaTeX code and a Copy to Clipboard button."} <!-- check-bitmap-figures: allow: a screenshot -->
+
+The window with the LaTeX code of the equation.
+
+:::
