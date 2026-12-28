@@ -1,7 +1,7 @@
 :::{#sol-rescaled-coef-interp}
 #### Interpretations after rescaling gestational age
 
-@tbl-compare-coef-interps interprets the [coefficients](@lads:def-linear-combination) of the original model.
+@tbl-compare-coef-interps interprets the [coefficients](#def-linear-predictor) of the original model.
 The rescaled model has the same form,
 so the same interpretations hold with $A^*$ in place of $A$.
 Setting $A^* = 0$ is the same as setting $A = 32$ weeks.
@@ -11,8 +11,10 @@ For females:
 
 $$
 \ba
-\deriv{a^*}\condE{\Outvar}{M=0, A^*=a^*}
-&= \deriv{a^*}\condE{\Outvar}{M=0, A=a^*+32}
+\g_{A^*}
+&= \deriv{a^*}\condE{\Outvar}{M=0, A^*=a^*}
+\\ &\quad \text{(slope for females in the rescaled model)}
+\\ &= \deriv{a^*}\condE{\Outvar}{M=0, A=a^*+32}
 \\ &\quad \text{(definition of } A^* \text{)}
 \\ &= \deriv{a}\condE{\Outvar}{M=0, A=a}
 \\ &\quad \text{(chain rule, with } a = a^* + 32 \text{)}
@@ -34,6 +36,7 @@ $$
 $$ {#eq-lm-rescaled-age-slope-diff}
 
 @tbl-rescaled-coef-interp lists the four interpretations.
+@eq-lm-rescaled-coefs gives the values.
 
 ::: {#tbl-rescaled-coef-interp}
 
@@ -44,7 +47,7 @@ $$ {#eq-lm-rescaled-age-slope-diff}
 | $\g_{A^*}$ | $\deriv{a}\condE{\Outvar}{M=0, A=a}$ | Change in mean birthweight per week of age, for females |
 | $\g_{A^*M}$ | $\deriv{a}\condE{\Outvar}{M=1, A=a} - \deriv{a}\condE{\Outvar}{M=0, A=a}$ | Difference between the two [slopes](@mds:def-slope) with respect to age, males minus females |
 
-Interpretations of the [coefficients](@lads:def-linear-combination) in the rescaled model.
+Interpretations of the [coefficients](#def-linear-predictor) in the rescaled model.
 
 :::
 

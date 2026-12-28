@@ -1,8 +1,8 @@
 :::{#exr-rescaled-coef-pattern}
 #### Coefficients that rescaling changes
 
-Two of the four [coefficients](@lads:def-linear-combination) in @eq-lm-rescaled-coefs can differ from the original ones:
-$\g_0$ and $\g_M$.
+@eq-lm-rescaled-coefs shows that rescaling $A$ changes only some of the [coefficients](#def-linear-predictor).
 
-Explain why rescaling $A$ changes these two coefficients and not the other two.
+Explain which coefficients change,
+and why the others stay the same.
 :::
