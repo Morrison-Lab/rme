@@ -4,7 +4,8 @@
 @exm-ols-mean-cov simulated 10,000 [data sets](@sds:def-data-set) and [estimated](@sds:def-estimate) the [coefficients](#def-linear-predictor) in each one.
 @fig-ols-gaussian compares the 10,000 simulated values of the [interaction coefficient](#def-interaction-coefficient)
 with the [Gaussian density](@pds:thm-normal-density) that @eq-ols-gaussian gives for this coefficient.
-The [histogram](@sds:def-histogram) has 50 [bins](@sds:def-bin) because 10,000 values are enough to fill them:
+The [histogram](@sds:def-histogram) has 50 [bins](@sds:def-bin)
+because 10,000 values are enough to fill them:
 an average of 200 values per bin.
 Fewer bins would hide the shape of the curve.
 

@@ -16,13 +16,13 @@ $$
 \ba
 \inv{\einff{\vb}}
 &= \inv{\frac{1}{\ss}\tprod{\mX}{\mX}}
-&& \text{(theorem on the Fisher information)}
+&& \text{(Fisher information of } \vb \text{)}
 \\
 &= \ss\inv{\tprod{\mX}{\mX}}
 && \text{(inverse of a scalar times a matrix)}
 \\
 &= \Cov{\evb \given \mX}
-&& \text{(theorem on the covariance matrix)}
+&& \text{(covariance matrix of } \evb \text{)}
 \ea
 $$ {#eq-prf-ols-cov-inverse-info}
 

@@ -8,7 +8,7 @@ The [inverse](@lads:def-matrix-inverse) of the [Fisher information matrix](@sds:
 $$
 \ba
 \Cov{\evb \given \mX}
-&= \inv{\begin{matrix} 0.75 & 0.75 \\ 0.75 & 1.25 \end{matrix}}
+&= \invn{\begin{pmatrix} 0.75 & 0.75 \\ 0.75 & 1.25 \end{pmatrix}}
 && \text{(inverse of the Fisher information)}
 \\
 &= \begin{pmatrix} 10/3 & -2 \\ -2 & 2 \end{pmatrix}
