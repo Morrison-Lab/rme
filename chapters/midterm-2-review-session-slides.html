@@ -765,7 +765,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </div>
 </figure>
 </div>
-<p>The exam also provided the estimated <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of the coefficient estimates (on the <span class="math inline">\(\log(HR)\)</span> scale). The relevant entries are:</p>
+<p>The exam also provided the estimated <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of the coefficient estimates (on the <span class="math inline">\(\log(HR)\)</span> scale). The relevant entries are:</p>
 <p><span id="eqn-435898b1" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}}(\hat\beta_L) = 0.024840,
 \quad
 {\operatorname{Var}}(\hat\beta_H) = 0.021905,
@@ -889,11 +889,11 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <div class="callout-content">
 <p>This mistake was the <strong>single most consequential Part 2 error</strong>. To test <span class="math inline">\(H_0: \beta_H = \beta_L\)</span>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of <span class="math inline">\(\hat\beta_H - \hat\beta_L\)</span> was computed incorrectly in several ways:</p>
 <ul>
-<li>Using a <strong>single <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov" class="cross-site-xref">covariance</a> entry</strong> <span class="math inline">\(\operatorname{Cov}(\hat\beta_L, \hat\beta_H)\)</span> as the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>.</li>
+<li>Using a <strong>single <a href="https://morrison-lab.github.io/pds/covariance.html#def-cov" class="cross-site-xref">covariance</a> entry</strong> <span class="math inline">\(\operatorname{Cov}(\hat\beta_L, \hat\beta_H)\)</span> as the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>.</li>
 <li>
 <strong>Adding</strong> <span class="math inline">\(2\,\operatorname{Cov}\)</span> instead of <strong>subtracting</strong> it.</li>
 <li>Plugging in the <strong>hazard ratios</strong> (<span class="math inline">\(2.18\)</span>, <span class="math inline">\(1.43\)</span>) instead of the <strong>coefficients</strong> (<span class="math inline">\(0.78\)</span>, <span class="math inline">\(0.36\)</span>) in the numerator.</li>
-<li>Guessing a value for <span class="math inline">\(z\)</span> because the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom" class="cross-site-xref">variance-of-a-difference formula</a> was not on the formula sheet.</li>
+<li>Guessing a value for <span class="math inline">\(z\)</span> because the <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom" class="cross-site-xref">variance-of-a-difference formula</a> was not on the formula sheet.</li>
 </ul>
 </div>
 </div>
@@ -901,7 +901,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>Work on the <span class="math inline">\(\log(HR)\)</span> (coefficient) scale, where the estimates are approximately <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">normal</a>. The point estimate of the difference is</p>
 <p><span id="eqn-dcf05ab0" class="equation-anchor-auto"><span class="math display">\[\widehat{\Delta} = \hat\beta_H - \hat\beta_L = 0.78 - 0.36 = 0.42\]</span></span></p>
-<p>The variance of a <strong>difference</strong> of two estimates uses <strong>all three</strong> relevant entries of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a>:</p>
+<p>The variance of a <strong>difference</strong> of two estimates uses <strong>all three</strong> relevant entries of the <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a>:</p>
 <p><span id="eqn-ce8e3ea5" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Var}}(\hat\beta_H - \hat\beta_L)
 = {\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L) - 2\,\operatorname{Cov}(\hat\beta_H, \hat\beta_L)\]</span></span></p>
 <p>The <span class="math inline">\(-2\,\operatorname{Cov}\)</span> term is essential — its sign is <strong>minus</strong> for a difference. Plugging in:</p>
@@ -932,7 +932,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 <p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p>Compare with the <strong>naive</strong> standard error that ignores the covariance, <span class="math inline">\(\sqrt{{\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L)} = 0.216\)</span>. Because <span class="math inline">\(\hat\beta_H\)</span> and <span class="math inline">\(\hat\beta_L\)</span> are <em>positively</em> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation" class="cross-site-xref">correlated</a>, subtracting <span class="math inline">\(2\,\operatorname{Cov}\)</span> makes the correct SE (0.160) <strong>smaller</strong>, which sharpens the test. Using a single covariance cell as the variance gave a wildly wrong SE and an absurd <span class="math inline">\(z\)</span>.</p>
+<p>Compare with the <strong>naive</strong> standard error that ignores the covariance, <span class="math inline">\(\sqrt{{\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L)} = 0.216\)</span>. Because <span class="math inline">\(\hat\beta_H\)</span> and <span class="math inline">\(\hat\beta_L\)</span> are <em>positively</em> <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlated</a>, subtracting <span class="math inline">\(2\,\operatorname{Cov}\)</span> makes the correct SE (0.160) <strong>smaller</strong>, which sharpens the test. Using a single covariance cell as the variance gave a wildly wrong SE and an absurd <span class="math inline">\(z\)</span>.</p>
 </div>
 </div>
 </div>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 3:47:36 (UTC)
+Last modified: 2026-12-28: 5:09:31 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1251,11 +1251,12 @@ The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-
 
 > **NOTE:**
 >
-> **Definition 10 (cumulative hazard)**
+> **Definition 10 (Cumulative hazard function, cumulative hazard)**
 >
-> The **[cumulative hazard function](https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz)**, often denoted ${\mathbb{H}}(t)$ or $\Lambda(t)$,[^3] is defined as [\[20\]](#ref-wiktionary_cumulative), [\[21\]](#ref-wiktionary_hazard):
+> Let $T$ be a nonnegative [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time with [hazard function](#def-hazard) ${\mathbb{h}}(t)$. The **cumulative hazard function**, also called the **cumulative hazard**, of $T$ at time $t$ is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the hazard function from 0 to $t$ [\[20\]](#ref-wiktionary_cumulative), [\[21\]](#ref-wiktionary_hazard):[^3]
 >
-> $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}(u) du$$
+> $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}(u) \, du
+> \tag{33}$$
 
 As shown in the [section on Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#sec-nelson-aalen), ${\mathbb{H}}(t)$ is tractable to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), and we can then derive an estimate of the [hazard function](#def-hazard) using an approximate [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the estimated cumulative hazard.
 
@@ -1264,7 +1265,7 @@ As shown in the [section on Nelson-Aalen estimates](../chapters/nonparametric-su
 > **Example 17** The cumulative hazard function for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate parameter](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ is:
 >
 > $${\mathbb{H}}(t) = \mathbb{1}_{t \ge 0}\cdot {\lambda}t
-> \tag{33}$$
+> \tag{34}$$
 >
 > [Figure 15](#fig-cuhaz-exp) shows some examples of exponential cumulative hazard functions.
 
@@ -1332,7 +1333,7 @@ $$\begin{aligned}
 &= -\frac{d }{d t}\log{\mathbb{S}(t)} \\
 f(t) &= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
 \end{aligned}
-\tag{34}$$
+\tag{35}$$
 
 Some proofs (others left as exercises):
 
@@ -1344,7 +1345,7 @@ $$\begin{aligned}
 \\ &= -\mathbb{f}(t)
 \\ &\quad \text{(the CDF's derivative is the density)}
 \end{aligned}
-\tag{35}$$
+\tag{36}$$
 
 $$\begin{aligned}
 \frac{d }{d t}{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
@@ -1355,7 +1356,7 @@ $$\begin{aligned}
 \\ &= -{\mathbb{h}}(t)
 \\ &\quad \text{(hazard equals density over survival)}
 \end{aligned}
-\tag{36}$$
+\tag{37}$$
 
 $$\begin{aligned}
 {\mathbb{H}}(t)
@@ -1376,7 +1377,7 @@ $$\begin{aligned}
 \\ &= -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}
 \\ &\quad \text{(drop the 0)}
 \end{aligned}
-\tag{37}$$
+\tag{38}$$
 
 Corollary:
 
@@ -1420,7 +1421,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > **Theorem 8 (Risk in terms of discrete-time hazards)** Under [Definition 11](#def-discrete-risk) and [Definition 12](#def-discrete-haz-risk), for each $k$ with $\Pr(T \ge k) > 0$,
 >
 > $$\pi(k) = 1 - \prod_{j=1}^{k} (1 - {\mathbb{h}}_j).
-> \tag{38}$$
+> \tag{39}$$
 >
 > Since each factor $1 - {\mathbb{h}}_j$ lies in $[0, 1]$, the product can only shrink as $k$ grows, so $\pi(k)$ never decreases as $k$ grows.
 
@@ -1445,9 +1446,9 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= (1 - {\mathbb{h}}_j)\Pr(T > j - 1)
 > && \text{(definition of } {\mathbb{h}}_j\text{)}
 > \end{aligned}
-> \tag{39}$$
+> \tag{40}$$
 >
-> Applying [Equation 39](#eq-surv-recursion-haz) for $j = k, k - 1, \ldots, 1$, and using $\Pr(T > 0) = 1$:
+> Applying [Equation 40](#eq-surv-recursion-haz) for $j = k, k - 1, \ldots, 1$, and using $\Pr(T > 0) = 1$:
 >
 > $$\begin{aligned}
 > \pi(k)
@@ -1460,7 +1461,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)
 > && \text{(}\Pr(T > 0) = 1\text{)}
 > \end{aligned}
-> \tag{40}$$
+> \tag{41}$$
 
 > **NOTE:**
 >
@@ -1480,7 +1481,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= 0.25
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{42}$$
 >
 > which matches the 250 events out of 1000 people in [Example 18](#exm-haz-vs-risk).
 
@@ -1490,7 +1491,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 >
 > The **conditional survival probability** $\kappa_i$ at event time $t_i$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) that a person’s event time $T$ is later than $t_i$, given that it is not earlier than $t_i$:
 >
-> $$\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t_i \mid T \ge t_i\right)\mathclose{}}} \tag{42}$$
+> $$\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t_i \mid T \ge t_i\right)\mathclose{}}} \tag{43}$$
 
 > **NOTE:**
 >
@@ -1620,7 +1621,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > &= 1,
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{44}$$
 >
 > which overstates the true value $0.5$.
 
@@ -1798,7 +1799,7 @@ F(t) &= 1-\text{e}^{-{\lambda}t}\\
 &= -\varepsilon
 && \text{(where } \varepsilon= t - {\mathbb{E}\mathopen{}\left[t\right]\mathclose{}} \text{)}
 \end{aligned}
-\tag{44}$$
+\tag{45}$$
 
 ------------------------------------------------------------------------
 
@@ -1899,7 +1900,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > **Theorem 10 (The estimated hazard of an exponential distribution is events divided by follow-up time)** Suppose $n$ people have independent event times, all with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$, so that their [hazard](#def-hazard) is ${\mathbb{h}}(t) = {\lambda}$ at every time $t$, that censoring is [non-informative](#def-noninformative-censoring), and that at least one event is observed. Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of ${\lambda}$ is the number of observed events divided by the follow-up time of all $n$ people together:
 >
 > $$\hat{{\lambda}}= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
-> \tag{45}$$
+> \tag{46}$$
 
 > **NOTE:**
 >
@@ -1915,9 +1916,9 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ &= d_i {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}y_i % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 > \\ &\quad \text{(the logarithm undoes the exponential)}
 > \end{aligned}
-> \tag{46}$$
+> \tag{47}$$
 >
-> The people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their log-likelihoods add up, and each person’s part is [Equation 46](#eq-exp-loglik-i):
+> The people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their log-likelihoods add up, and each person’s part is [Equation 47](#eq-exp-loglik-i):
 >
 > $$\begin{aligned}
 > \ell({\lambda})
@@ -1929,7 +1930,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ &= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} \sum_{i=1}^nd_i - {\lambda}\sum_{i=1}^ny_i
 > \\ &\quad \text{(factor out what does not depend on $i$)}
 > \end{aligned}
-> \tag{47}$$
+> \tag{48}$$
 >
 > The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to ${\lambda}$:
 >
@@ -1937,7 +1938,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \ell'({\lambda}) &= \frac{1}{{\lambda}} \sum_{i=1}^nd_i - \sum_{i=1}^ny_i
 > \\ &\quad \text{(the derivative of ${\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}$ is $1/{\lambda}$)}
 > \end{aligned}
-> \tag{48}$$
+> \tag{49}$$
 >
 > Set the score to 0 and solve for $\hat{{\lambda}}$:
 >
@@ -1950,7 +1951,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ \hat{{\lambda}}&= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 > \\ &\quad \text{(divide both sides by the follow-up time)}
 > \end{aligned}
-> \tag{49}$$
+> \tag{50}$$
 >
 > The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is negative for every ${\lambda}> 0$, because at least one $d_i$ is 1:
 >
@@ -1959,7 +1960,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ &\quad \text{(the derivative of $1/{\lambda}$ is $-1/{\lambda}^2$)}
 > \\ &< 0
 > \end{aligned}
-> \tag{50}$$
+> \tag{51}$$
 >
 > So the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), and $\hat{{\lambda}}$ is its only [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 
@@ -1985,7 +1986,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ &= \frac{3}{35}
 > \\ &\approx 0.0857
 > \end{aligned}
-> \tag{51}$$
+> \tag{52}$$
 >
 > The estimated hazard is 0.0857 events per year, or about 8.6 events per 100 person-years. [Figure 17](#fig-mle-exp) shows that the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) peaks there.
 >
@@ -2013,18 +2014,18 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > **Corollary 2 (The estimated mean survival time is follow-up time divided by events)** Under the conditions of [Theorem 10](#thm-mle-exp), the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the mean [survival](#def-surv-fn) time $\mu$ is the follow-up time of all $n$ people together divided by the number of observed events:
 >
 > $$\hat{\mu}= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
-> \tag{52}$$
+> \tag{53}$$
 
 > **NOTE:**
 >
-> *Proof*. The mean of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is $\mu= 1/{\lambda}$. Each ${\lambda}> 0$ has its own $\mu$, so the value of $\mu$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the one that belongs to $\hat{{\lambda}}$ in [Equation 45](#eq-mle-exp):
+> *Proof*. The mean of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is $\mu= 1/{\lambda}$. Each ${\lambda}> 0$ has its own $\mu$, so the value of $\mu$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the one that belongs to $\hat{{\lambda}}$ in [Equation 46](#eq-mle-exp):
 >
 > $$\begin{aligned}
 > \hat{\mu}&= \frac{1}{\hat{{\lambda}}}
 > \\ &= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
 > \\ &\quad \text{(invert the ratio)}
 > \end{aligned}
-> \tag{53}$$
+> \tag{54}$$
 
 > **NOTE:**
 >
@@ -2108,7 +2109,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &\quad \text{(divide by 25)}
 > \\ &\approx 0.0277
 > \end{aligned}
-> \tag{54}$$
+> \tag{55}$$
 >
 > [The hazard follows from the survival function](#thm-h-logS):
 >
@@ -2121,7 +2122,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &\quad \text{(power rule)}
 > \\ &\approx 0.0555 \, t
 > \end{aligned}
-> \tag{55}$$
+> \tag{56}$$
 >
 > The hazard is a straight line through 0, as [Figure 18](#fig-surv-dist-weibull) shows: the longer someone has gone without the event, the higher their hazard is.
 >
@@ -2148,7 +2149,7 @@ plot_surv_dist <- function(surv, haz, name) {
 >
 > **Definition 15 (Log-normal distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-normal distribution** if its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) has a [Gaussian (normal) distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[4, Sec. 2.5\]](#ref-klein2003survival):
 >
-> $${\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{56}$$
+> $${\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{57}$$
 
 > **NOTE:**
 >
@@ -2167,7 +2168,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= 1 - \Phi\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t/5\right\}\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(difference of logarithms)}
 > \end{aligned}
-> \tag{57}$$
+> \tag{58}$$
 >
 > The [median](#def-median-survival) is 5 years, because $\mathbb{S}(5) = 1 - \Phi(0) = 1/2$. [The hazard is the density divided by the survival function](#thm-hazard-dens-surv). That [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has no simpler form here, but R can compute both parts. [Figure 19](#fig-surv-dist-lognormal) shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), those who get past the early years have a smaller and smaller hazard.
 >
@@ -2193,7 +2194,7 @@ plot_surv_dist <- function(surv, haz, name) {
 >
 > **Definition 16 (Log-logistic distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-logistic distribution** with [median](#def-median-survival) $m > 0$ and shape $\alpha > 0$ if its [survival function](#def-surv-fn) is [\[4, Sec. 2.5\]](#ref-klein2003survival):
 >
-> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{58}$$
+> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{59}$$
 
 > **NOTE:**
 >
@@ -2204,7 +2205,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{25}{25 + t^2}
 > \\ &\quad \text{(multiply the top and bottom by 25)}
 > \end{aligned}
-> \tag{59}$$
+> \tag{60}$$
 >
 > [The hazard follows from the survival function](#thm-h-logS):
 >
@@ -2218,7 +2219,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{2t}{25 + t^2}
 > \\ &\quad \text{(chain rule)}
 > \end{aligned}
-> \tag{60}$$
+> \tag{61}$$
 >
 > Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) shows where the hazard peaks:
 >
@@ -2230,7 +2231,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{50 - 2t^2}{(25 + t^2)^2}
 > \\ &\quad \text{(collect terms)}
 > \end{aligned}
-> \tag{61}$$
+> \tag{62}$$
 >
 > The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where ${\mathbb{h}}(5) = 10/50 = 0.2$ events per year, as [Figure 20](#fig-surv-dist-loglogistic) shows.
 >
@@ -2265,7 +2266,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= (1 + ct) \text{e}^{-ct}
 > \\ &\quad \text{(factor out $\text{e}^{-ct}$)}
 > \end{aligned}
-> \tag{62}$$
+> \tag{63}$$
 >
 > [The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
 >
@@ -2274,7 +2275,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{c^2 t}{1 + ct}
 > \\ &\quad \text{(cancel the exponentials)}
 > \end{aligned}
-> \tag{63}$$
+> \tag{64}$$
 >
 > A [median](#def-median-survival) of 5 years needs $(1 + 5c) \text{e}^{-5c} = 1/2$. This equation has no solution in closed form; R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$. As $t$ grows, the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less, and the hazard levels off at $c^2 t / (ct) = c$, as [Figure 21](#fig-surv-dist-gamma) shows.
 >
@@ -2474,4 +2475,4 @@ Back to top
 
 [^2]: for example, in Rothman et al. [\[15\]](#ref-me4); Kalbfleisch and Prentice [\[16\]](#ref-kalbfleisch2011statistical); Wikipedia contributors [\[17\]](#ref-wikipedia_proportional_hazards)
 
-[^3]: Wikipedia contributors [\[2\]](#ref-wikipedia_survival_analysis) gives both symbols.
+[^3]: Some sources write $\Lambda(t)$ instead of ${\mathbb{H}}(t)$. Wikipedia contributors [\[2\]](#ref-wikipedia_survival_analysis) gives both symbols. The [definition for any random variable](https://morrison-lab.github.io/pds/survival-hazard.html#def-cuhaz) [integrates](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) from $-\infty$.

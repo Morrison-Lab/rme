@@ -379,65 +379,15 @@ window.movedAnchors = {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -448,16 +398,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
   border-left-color: #4E342E;
@@ -479,15 +419,55 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-tbl.callout {
   border-left-color: #757575;
@@ -498,6 +478,26 @@ div.callout-tbl.callout-style-default .callout-header {
 div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1300,7 +1300,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-28: 3:47:36 (UTC)</p>
+      <p class="date">Last modified: 2026-12-28: 5:09:31 (UTC)</p>
     </div>
   </div>
   
@@ -1656,7 +1656,7 @@ text-align: center;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>David Rocke’s Epi 204 lecture <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4"><em>Survival Regression with the Cox Model I</em></a> (<a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf">slides</a>) builds from Kaplan-Meier and Nelson-Aalen estimates for the <code>bmt</code> data to the Cox proportional hazards model and its partial likelihood <span class="citation" data-cites="rocke2021epi204"><a href="#ref-rocke2021epi204" role="doc-biblioref">[1]</a></span>.</p>
+<p>David Rocke’s Epi 204 lecture <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4"><em>Survival Regression with the Cox Model I</em></a> (<a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf">slides</a>) builds from Kaplan-Meier and Nelson-Aalen estimates for the <code>bmt</code> data to the <a href="#def-ph-model">Cox proportional hazards model</a> and its <a href="../chapters/exam-formula-sheet.html#def-ph-partial-lik">partial likelihood</a> <!-- check-forward-crossrefs: allow: the note lists what the video covers --> <span class="citation" data-cites="rocke2021epi204"><a href="#ref-rocke2021epi204" role="doc-biblioref">[1]</a></span>.</p>
 </div>
 </div>
 <!-- {{< include _subfiles/misc/_sec_cox-bio.qmd >}} -->
@@ -2764,24 +2764,107 @@ Figure&nbsp;4: <a href="#def-cond-loghaz">Conditional log-hazard functions</a> o
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-risk-score" class="quarto-xref">Definition&nbsp;12</a> (Risk Score (hazard multiplier, partial hazard))
+<span class="screen-reader-only">Def</span><a href="#def-risk-score" class="quarto-xref">Definition&nbsp;12</a> (Risk score, hazard multiplier, partial hazard)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-51" class="callout-51-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-risk-score" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Risk Score (hazard multiplier, partial hazard))</strong></span> In a Cox proportional hazards model (see <a href="#def-ph-model" class="quarto-xref">Definition&nbsp;11</a>) with coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <strong>risk score</strong> (also called the <strong>hazard multiplier</strong> or <strong>partial hazard</strong>) for a subject with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is:</p>
-<p><span id="eqn-3563de3f" class="equation-anchor-auto"><span class="math display">\[{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 12 (Risk score, hazard multiplier, partial hazard)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- wiktionary-link: wrong-sense: risk score -->
+<!-- wiktionary-link: no-entry: hazard multiplier -->
+<!-- wiktionary-link: no-entry: partial hazard -->
+<p>Suppose that a <a href="#def-ph-model">proportional hazards model</a> holds, and that its <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The <strong>risk score</strong> of a subject, also called the <strong>hazard multiplier</strong> or the <strong>partial hazard</strong>, is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> and the subject’s <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> <span class="citation" data-cites="therneau2026survival"><a href="#ref-therneau2026survival" role="doc-biblioref">[5]</a></span>:</p>
+<p><span id="eq-risk-score"><span class="math display">\[
+{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\tag{37}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
-<div class="notes">
-<p>The risk score <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> is a theoretical quantity depending on the true (unknown) parameter <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-risk-score" class="quarto-xref">Example&nbsp;7</a> (Risk score of an exposed 70-year-old)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-52" class="callout-52-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-risk-score" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Risk score of an exposed 70-year-old)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- no-figure: the example multiplies three numbers -->
+<p>Suppose that a <a href="#def-ph-model">proportional hazards model</a> has two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>:</p>
+<ul>
+<li>
+<span class="math inline">\(x_1\)</span> is 1 for exposed subjects and 0 for unexposed subjects;</li>
+<li>
+<span class="math inline">\(x_2\)</span> is age in decades above 50.</li>
+</ul>
+<p>Suppose that <span class="math inline">\(\text{e}^{\beta_1} = 2\)</span> and <span class="math inline">\(\text{e}^{\beta_2} = 1.5\)</span>. An exposed subject aged 70 has <span class="math inline">\(x_1 = 1\)</span> and <span class="math inline">\(x_2 = 2\)</span>. The <a href="#def-risk-score">risk score</a> of this subject is:</p>
+<p><span id="eq-risk-score-example"><span class="math display">\[
+\begin{aligned}
+{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&amp;= {\operatorname{exp}\mathopen{}\left\{\beta_1 \cdot 1 + \beta_2 \cdot 2\right\}\mathclose{}}
+&amp;&amp; \text{(definition of the risk score)}
+\\
+&amp;= \text{e}^{\beta_1} \cdot\mathopen{}\left(\text{e}^{\beta_2}\right)\mathclose{}^2
+&amp;&amp; \text{(exponential of a sum)}
+\\
+&amp;= 2 \cdot 1.5^2
+&amp;&amp; \text{(substitute the two values)}
+\\
+&amp;= 4.5
+&amp;&amp; \text{(arithmetic)}
+\end{aligned}
+\tag{38}\]</span></span></p>
+<p>At every time, this subject’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is 4.5 times the <a href="#def-base-hazard">baseline hazard</a>, which is the hazard of an unexposed subject aged 50.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Remark</span><a href="#rem-risk-score-unknown" class="quarto-xref">Remark&nbsp;1</a> (The risk score is a theoretical quantity)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-53" class="callout-53-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="rem-risk-score-unknown" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The risk score is a theoretical quantity). </span>The <a href="#def-risk-score">risk score</a> <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> is a theoretical quantity depending on the true (unknown) parameter <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Remark</span><a href="#rem-risk-score-log" class="quarto-xref">Remark&nbsp;2</a> (Some sources give the name “risk score” to the linear predictor <!-- check-avoided-words: allow: reports the name that a cited source uses -->)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-54" class="callout-54-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="rem-risk-score-log" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Some sources give the name “risk score” to the linear predictor <!-- check-avoided-words: allow: reports the name that a cited source uses -->). </span>Some sources use the name <a href="#def-risk-score">risk score</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the quantity defined here <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[2, pp. 381–382]</a></span>. A negative “risk score” in a published table or figure is a value of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, since <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> is always positive.</p>
+</div>
+</div>
+</div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2790,19 +2873,19 @@ Figure&nbsp;4: <a href="#def-cond-loghaz">Conditional log-hazard functions</a> o
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-52" class="callout-52-contents callout-collapse collapse show">
+<div id="callout-55" class="callout-55-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-ph-also" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (The log-hazard is the baseline log-hazard plus a linear combination of the covariates)</strong></span> If <span class="math inline">\({\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> and <span class="math inline">\(\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span>, then the <a href="#def-loghaz">log-hazard</a> is the <a href="#def-base-loghaz">baseline log-hazard</a> plus a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>:</p>
 <p><span id="eq-ph-also"><span class="math display">\[
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \beta_1x_1+\cdots+\beta_px_p
-\tag{37}\]</span></span></p>
+\tag{39}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2811,7 +2894,7 @@ Figure&nbsp;4: <a href="#def-cond-loghaz">Conditional log-hazard functions</a> o
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-53" class="callout-53-contents callout-collapse collapse">
+<div id="callout-56" class="callout-56-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-ph-also"><span class="math display">\[
@@ -2825,25 +2908,25 @@ Figure&nbsp;4: <a href="#def-cond-loghaz">Conditional log-hazard functions</a> o
 &amp;= \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(log inverts exp)} \\
 &amp;= \eta_0(t) + \beta_1x_1+\cdots+\beta_px_p &amp;&amp; \text{(definition of dot product)}
 \end{aligned}
-\tag{38}\]</span></span></p>
+\tag{40}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-ph-also" class="quarto-xref">Example&nbsp;7</a> (Log-hazards of relapse with and without 6-MP)
+<span class="screen-reader-only">Exm</span><a href="#exm-ph-also" class="quarto-xref">Example&nbsp;8</a> (Log-hazards of relapse with and without 6-MP)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-54" class="callout-54-contents callout-collapse collapse show">
+<div id="callout-57" class="callout-57-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-ph-also" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Log-hazards of relapse with and without 6-MP)</strong></span> In the <a href="../chapters/nonparametric-survival-analysis.html#exm-6mp-leukemia">6-MP leukemia trial</a>, suppose that the time to relapse has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> in each arm. Let <span class="math inline">\(x= 1\)</span> for 6-MP and <span class="math inline">\(x= 0\)</span> for placebo. Each arm’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> by its number of relapses divided by its person-weeks of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>:</p>
+<p><span class="theorem-title"><strong>Example 8 (Log-hazards of relapse with and without 6-MP)</strong></span> In the <a href="../chapters/nonparametric-survival-analysis.html#exm-6mp-leukemia">6-MP leukemia trial</a>, suppose that the time to relapse has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> in each arm. Let <span class="math inline">\(x= 1\)</span> for 6-MP and <span class="math inline">\(x= 0\)</span> for placebo. Each arm’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> by its number of relapses divided by its person-weeks of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">drug6mp</span>, package <span class="op">=</span> <span class="st">"KMsurv"</span><span class="op">)</span></span>
 <span><span class="va">haz_placebo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">drug6mp</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">drug6mp</span><span class="op">$</span><span class="va">t1</span><span class="op">)</span> <span class="co"># all of them relapsed</span></span>
@@ -2858,7 +2941,7 @@ Figure&nbsp;4: <a href="#def-cond-loghaz">Conditional log-hazard functions</a> o
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2867,12 +2950,12 @@ Figure&nbsp;4: <a href="#def-cond-loghaz">Conditional log-hazard functions</a> o
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-55" class="callout-55-contents callout-collapse collapse show">
+<div id="callout-58" class="callout-58-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-semi-parametric-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Semi-parametric model)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- def-prose-ok: a class of models, described by its two parts -->
-<p>A <strong>semi-parametric model</strong> is a family of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">probability distributions</a> whose description has two parts <span class="citation" data-cites="wikipedia_semi-parametric_model"><a href="#ref-wikipedia_semi-parametric_model" role="doc-biblioref">[5]</a></span>:</p>
+<p>A <strong>semi-parametric model</strong> is a family of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">probability distributions</a> whose description has two parts <span class="citation" data-cites="wikipedia_semi-parametric_model"><a href="#ref-wikipedia_semi-parametric_model" role="doc-biblioref">[6]</a></span>:</p>
 <ul>
 <li>one or more parameters</li>
 <li>an unknown function, whose shape the model leaves unspecified</li>
@@ -2885,20 +2968,20 @@ Figure&nbsp;4: <a href="#def-cond-loghaz">Conditional log-hazard functions</a> o
 <p>The <a href="#def-ph-model">Cox proportional hazards model</a> is <a href="#def-semi-parametric-model">semi-parametric</a>, because the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> depends on estimated parameters but the <a href="#def-base-hazard">base hazard function</a> is unspecified. There is no constant term in <span class="math inline">\(\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, because it is absorbed in the base hazard.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-semi-parametric-cox" class="quarto-xref">Example&nbsp;8</a> (The Cox model is semi-parametric)
+<span class="screen-reader-only">Exm</span><a href="#exm-semi-parametric-cox" class="quarto-xref">Example&nbsp;9</a> (The Cox model is semi-parametric)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-56" class="callout-56-contents callout-collapse collapse show">
+<div id="callout-59" class="callout-59-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-semi-parametric-cox" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (The Cox model is semi-parametric)</strong></span> In a clinical trial, 42 children with leukemia received either 6-MP or a placebo <span class="citation" data-cites="freireich1963effect"><a href="#ref-freireich1963effect" role="doc-biblioref">[6]</a></span>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is the time to relapse. Let <span class="math inline">\(x= 1\)</span> for the 6-MP group and <span class="math inline">\(x= 0\)</span> for the placebo group. The <a href="#def-ph-model">Cox proportional hazards model</a> for these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> is:</p>
-<p><span id="eq-semi-parametric-cox"><span class="math display">\[{\mathbb{h}}(t|x) = {\mathbb{h}}_0(t) {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{39}\]</span></span></p>
+<p><span class="theorem-title"><strong>Example 9 (The Cox model is semi-parametric)</strong></span> In a clinical trial, 42 children with leukemia received either 6-MP or a placebo <span class="citation" data-cites="freireich1963effect"><a href="#ref-freireich1963effect" role="doc-biblioref">[7]</a></span>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is the time to relapse. Let <span class="math inline">\(x= 1\)</span> for the 6-MP group and <span class="math inline">\(x= 0\)</span> for the placebo group. The <a href="#def-ph-model">Cox proportional hazards model</a> for these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> is:</p>
+<p><span id="eq-semi-parametric-cox"><span class="math display">\[{\mathbb{h}}(t|x) = {\mathbb{h}}_0(t) {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{41}\]</span></span></p>
 <p>It has one parameter, <span class="math inline">\(\beta\)</span>. Its unspecified function is the <a href="#def-base-hazard">baseline hazard</a> <span class="math inline">\({\mathbb{h}}_0(t)\)</span>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/therneau/survival">survival</a></span><span class="op">)</span></span>
@@ -2954,20 +3037,20 @@ Figure&nbsp;5: The <a href="#def-base-cuhaz">baseline cumulative hazard</a> <a h
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-semi-parametric-counterexample" class="quarto-xref">Example&nbsp;9</a> (An exponential model is not semi-parametric (counterexample))
+<span class="screen-reader-only">Exm</span><a href="#exm-semi-parametric-counterexample" class="quarto-xref">Example&nbsp;10</a> (An exponential model is not semi-parametric (counterexample))
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-57" class="callout-57-contents callout-collapse collapse show">
+<div id="callout-60" class="callout-60-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-semi-parametric-counterexample" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (An exponential model is not semi-parametric (counterexample))</strong></span> Suppose that the <a href="#def-base-hazard">baseline hazard</a> in <a href="#eq-semi-parametric-cox" class="quarto-xref">Equation&nbsp;39</a> is a constant, <span class="math inline">\({\lambda}_0\)</span>:</p>
-<p><span id="eq-exponential-ph-relapse"><span class="math display">\[{\mathbb{h}}(t|x) = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{40}\]</span></span></p>
+<p><span class="theorem-title"><strong>Example 10 (An exponential model is not semi-parametric (counterexample))</strong></span> Suppose that the <a href="#def-base-hazard">baseline hazard</a> in <a href="#eq-semi-parametric-cox" class="quarto-xref">Equation&nbsp;41</a> is a constant, <span class="math inline">\({\lambda}_0\)</span>:</p>
+<p><span id="eq-exponential-ph-relapse"><span class="math display">\[{\mathbb{h}}(t|x) = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{42}\]</span></span></p>
 <p>The two parameters of this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential model</a> are <span class="math inline">\({\lambda}_0\)</span> and <span class="math inline">\(\beta\)</span>. The model leaves no function unspecified, so it is a <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model" class="cross-site-xref">parametric model</a>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">relapse_exp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/survival/man/survreg.html">survreg</a></span><span class="op">(</span></span>
@@ -3020,7 +3103,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 <p>Alternatively, we could define <span class="math inline">\(\beta_0(t) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_0(t)\right\}\mathclose{}}\)</span>, and then: <!-- check-informal-definitions: allow: local notation for one equation --></p>
 <p><span id="eq-ph-time-varying-intercept"><span class="math display">\[
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0(t) + \beta_1x_1+\cdots+\beta_px_p
-\tag{41}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p>For two different individuals with <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span>, the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is:</p>
 <p><span id="eq-ph-hazard-ratio-two-patterns"><span class="math display">\[
 \begin{aligned}
@@ -3029,12 +3112,12 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;=\frac{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} &amp;&amp; \text{(hazard decomposition)} \\
 &amp;=\frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} &amp;&amp; \text{(cancel } {\mathbb{h}}_0(t)\text{)}
 \end{aligned}
-\tag{42}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <div class="notes">
 <p>Under the proportional hazards model, this ratio (a.k.a. proportion) does not depend on <span class="math inline">\(t\)</span>. This property is a structural limitation of the model; it is called the <a href="#def-pha"><strong>proportional hazards assumption</strong></a>.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-61-contents" aria-controls="callout-61" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3043,11 +3126,11 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-58" class="callout-58-contents callout-collapse collapse show">
+<div id="callout-61" class="callout-61-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-pha" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Proportional hazards)</strong></span> The <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> of an event time <span class="math inline">\(T\)</span> given covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <!-- check-term-links: allow: a happening such as a death, not a probability event --> has <strong>proportional hazards</strong> if the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span> between any two <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span> has the same value at every time <span class="math inline">\(t\)</span> <span class="citation" data-cites="wikipedia_proportional_hazards"><a href="#ref-wikipedia_proportional_hazards" role="doc-biblioref">[7]</a></span>. That shared value is denoted <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span>:</p>
-<p><span id="eq-proportional-hazards-1"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \tag{43}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 14 (Proportional hazards)</strong></span> The <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> of an event time <span class="math inline">\(T\)</span> given covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <!-- check-term-links: allow: a happening such as a death, not a probability event --> has <strong>proportional hazards</strong> if the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span> between any two <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span> has the same value at every time <span class="math inline">\(t\)</span> <span class="citation" data-cites="wikipedia_proportional_hazards"><a href="#ref-wikipedia_proportional_hazards" role="doc-biblioref">[8]</a></span>. That shared value is denoted <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span>:</p>
+<p><span id="eq-proportional-hazards-1"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \tag{45}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3056,7 +3139,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 <p>Cox’s proportional hazards model has this property, with <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) = \frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}\)</span>.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3065,7 +3148,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-59" class="callout-59-contents callout-collapse collapse show">
+<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-haz-ratio-notations" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (Relating the hazard-ratio and hazard-factor notations)</strong></span> <span class="callouty-title-only"></span></p>
@@ -3079,7 +3162,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3088,7 +3171,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-60" class="callout-60-contents callout-collapse collapse">
+<div id="callout-63" class="callout-63-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#thm-ph-haz-decomp" class="quarto-xref">Theorem&nbsp;8</a>.</p>
@@ -3099,7 +3182,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= \frac{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} &amp;&amp; \text{(applying the PH hazard decomposition)} \\
 &amp;= \frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\theta_{{\mathbb{h}}}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} &amp;&amp; \text{(canceling baseline hazard } {\mathbb{h}}_0(t)\text{)}
 \end{aligned}
-\tag{44}\]</span></span></p>
+\tag{46}\]</span></span></p>
 <p>Setting <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> in <a href="#thm-hazard-ratio-vs-baseline-ph" class="quarto-xref">Theorem&nbsp;7</a> yields:</p>
 <p><span id="eq-relating-the-hazard-ratio-and-2"><span class="math display">\[
 \begin{aligned}
@@ -3108,7 +3191,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= {\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} &amp;&amp; \text{(dot product with the zero vector)} \\
 &amp;= 1 &amp;&amp; \text{(exponential of zero)}
 \end{aligned}
-\tag{45}\]</span></span></p>
+\tag{47}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3124,10 +3207,10 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;={\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} &amp;&amp; \text{(substituting linear predictors)} \\
 &amp;={\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} &amp;&amp; \text{(factoring out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{48}\]</span></span></p>
 <p>Hence on the log scale, we have:</p>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-61-contents" aria-controls="callout-61" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3136,19 +3219,19 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-61" class="callout-61-contents callout-collapse collapse show">
+<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-diff-loghaz-lincom" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (The log hazard ratio is a linear combination of the covariate differences)</strong></span> If <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the elements of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
 <p><span id="eq-log-hazard-ratio-lincom"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\right\}\mathclose{}} = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\tag{47}\]</span></span></p>
+\tag{49}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-65-contents" aria-controls="callout-65" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3157,7 +3240,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-62" class="callout-62-contents callout-collapse collapse">
+<div id="callout-65" class="callout-65-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof uses <a href="#lem-diffloghaz-ph" class="quarto-xref">Lemma&nbsp;2</a>.</p>
@@ -3172,25 +3255,25 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 \\
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} &amp;&amp; \text{(log-hazard difference lemma)}
 \end{aligned}
-\tag{48}\]</span></span></p>
+\tag{50}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-diff-loghaz-lincom" class="quarto-xref">Example&nbsp;10</a> (Log hazard ratios for 6-MP and placebo)
+<span class="screen-reader-only">Exm</span><a href="#exm-diff-loghaz-lincom" class="quarto-xref">Example&nbsp;11</a> (Log hazard ratios for 6-MP and placebo)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-63" class="callout-63-contents callout-collapse collapse show">
+<div id="callout-66" class="callout-66-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-diff-loghaz-lincom" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Log hazard ratios for 6-MP and placebo)</strong></span> In <a href="#exm-ph-also" class="quarto-xref">Example&nbsp;7</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> for 6-MP is <span class="math inline">\(\hat{\beta}= -1.53\)</span>. By <a href="#thm-diff-loghaz-lincom" class="quarto-xref">Theorem&nbsp;11</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratios</a> are:</p>
+<p><span class="theorem-title"><strong>Example 11 (Log hazard ratios for 6-MP and placebo)</strong></span> In <a href="#exm-ph-also" class="quarto-xref">Example&nbsp;8</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> for 6-MP is <span class="math inline">\(\hat{\beta}= -1.53\)</span>. By <a href="#thm-diff-loghaz-lincom" class="quarto-xref">Theorem&nbsp;11</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratios</a> are:</p>
 <ul>
 <li>
 <span class="math inline">\((1 - 0) \cdot (-1.53) = -1.53\)</span> for 6-MP compared with placebo</li>
@@ -3229,7 +3312,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 <span class="header-section-number">2.1</span> Additional properties of the proportional hazards model</h2>
 <!-- No slidebreak here: the heading shares its slide with the thm-ph-cuhaz div. -->
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3238,20 +3321,20 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
+<div id="callout-67" class="callout-67-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-ph-cuhaz" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (Cumulative hazards are also proportional to <span class="math inline">\({\mathbb{H}}_0(t)\)</span>)</strong></span> If <span class="math inline">\({\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= {\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, then:</p>
 <p><span id="eq-ph-cuhaz"><span class="math display">\[
 {\mathbb{H}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}){\mathbb{H}}_0(t)
-\tag{49}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <p>where <span class="math inline">\({\mathbb{H}}_0(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}_0(u)du\)</span> is the <a href="#def-base-cuhaz">baseline cumulative hazard</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-65-contents" aria-controls="callout-65" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-68-contents" aria-controls="callout-68" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3260,7 +3343,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-65" class="callout-65-contents callout-collapse collapse">
+<div id="callout-68" class="callout-68-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-ph-cuhaz"><span class="math display">\[
@@ -3271,25 +3354,25 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\int_{u=0}^t {\mathbb{h}}_0(u)du &amp;&amp; \text{(} \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{ does not depend on } u\text{)} \\
 &amp;= \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}){\mathbb{H}}_0(t) &amp;&amp; \text{(definition of } {\mathbb{H}}_0(t)\text{)}
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-69-contents" aria-controls="callout-69" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-ph-cuhaz" class="quarto-xref">Example&nbsp;11</a> (Cumulative hazards of relapse with and without 6-MP)
+<span class="screen-reader-only">Exm</span><a href="#exm-ph-cuhaz" class="quarto-xref">Example&nbsp;12</a> (Cumulative hazards of relapse with and without 6-MP)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-66" class="callout-66-contents callout-collapse collapse show">
+<div id="callout-69" class="callout-69-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-ph-cuhaz" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Cumulative hazards of relapse with and without 6-MP)</strong></span> In <a href="#exm-ph-also" class="quarto-xref">Example&nbsp;7</a>, the baseline (placebo) <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is constant, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#def-base-cuhaz">baseline cumulative hazard</a> at 10 weeks is <span class="math inline">\(10 \cdot 0.115 = 1.15\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> factor for 6-MP is <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217\)</span>. By <a href="#thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at 10 weeks on 6-MP is <span class="math inline">\(0.217 \cdot 1.15 = 0.25\)</span>. In <a href="#fig-ph-cuhaz" class="quarto-xref">Figure&nbsp;7</a>, the height of the 6-MP line is the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> of the placebo line at every time.</p>
+<p><span class="theorem-title"><strong>Example 12 (Cumulative hazards of relapse with and without 6-MP)</strong></span> In <a href="#exm-ph-also" class="quarto-xref">Example&nbsp;8</a>, the baseline (placebo) <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is constant, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#def-base-cuhaz">baseline cumulative hazard</a> at 10 weeks is <span class="math inline">\(10 \cdot 0.115 = 1.15\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> factor for 6-MP is <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217\)</span>. By <a href="#thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at 10 weeks on 6-MP is <span class="math inline">\(0.217 \cdot 1.15 = 0.25\)</span>. In <a href="#fig-ph-cuhaz" class="quarto-xref">Figure&nbsp;7</a>, the height of the 6-MP line is the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> of the placebo line at every time.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -3350,7 +3433,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-70-contents" aria-controls="callout-70" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3359,7 +3442,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-67" class="callout-67-contents callout-collapse collapse show">
+<div id="callout-70" class="callout-70-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-log-cuhaz-parallel" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 13 (The logarithms of cumulative hazard should be parallel)</strong></span> <span id="eqn-e4cf87a4" class="equation-anchor-auto"><span class="math display">\[
@@ -3370,7 +3453,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-68-contents" aria-controls="callout-68" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-71-contents" aria-controls="callout-71" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3379,7 +3462,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-68" class="callout-68-contents callout-collapse collapse">
+<div id="callout-71" class="callout-71-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a> and <a href="#thm-hazard-ratio-vs-baseline-ph" class="quarto-xref">Theorem&nbsp;7</a>.</p>
@@ -3391,13 +3474,13 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right\}\mathclose{}} &amp;&amp; \text{(hazard factor under proportional hazards)} \\
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(simplifying } \log({\operatorname{exp}\mathopen{}\left\{(\right\}\mathclose{}}\cdot))\text{)}
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{53}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-69-contents" aria-controls="callout-69" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-72-contents" aria-controls="callout-72" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3406,7 +3489,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-69" class="callout-69-contents callout-collapse collapse show">
+<div id="callout-72" class="callout-72-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-log-nlog-surv" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 4 (Linear model for log-negative-log survival)</strong></span> <span id="eqn-ccda701b" class="equation-anchor-auto"><span class="math display">\[
@@ -3418,7 +3501,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-70-contents" aria-controls="callout-70" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-73-contents" aria-controls="callout-73" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3427,7 +3510,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-70" class="callout-70-contents callout-collapse collapse">
+<div id="callout-73" class="callout-73-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#thm-log-cuhaz-parallel" class="quarto-xref">Theorem&nbsp;13</a>.</p>
@@ -3440,13 +3523,13 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(applying the parallel log-cumulative-hazard theorem)} \\
 &amp;= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}_0(t)\right\}\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(substituting baseline cumulative hazard } {\mathbb{H}}_0(t) = -\log \mathbb{S}_0(t)\text{)}
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{54}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-71-contents" aria-controls="callout-71" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-74-contents" aria-controls="callout-74" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3455,7 +3538,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-71" class="callout-71-contents callout-collapse collapse show">
+<div id="callout-74" class="callout-74-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-ph-surv" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 14 (Survival functions are exponential multiples of <span class="math inline">\(\mathbb{S}_0(t)\)</span>)</strong></span> <span id="eqn-a23e0f96" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\]</span></span></p>
@@ -3464,7 +3547,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-72-contents" aria-controls="callout-72" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-75-contents" aria-controls="callout-75" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3473,7 +3556,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-72" class="callout-72-contents callout-collapse collapse">
+<div id="callout-75" class="callout-75-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This derivation uses <a href="#thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a>.</p>
@@ -3485,7 +3568,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{- {\mathbb{H}}_0(t)\right\}\mathclose{}}\right)\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(power rule for exponents } e^{ab} = (e^a)^b\text{)} \\
 &amp;= \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(survival in terms of cumulative hazard at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{: } \mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_0(t)\right\}\mathclose{}}\text{)}
 \end{aligned}
-\tag{53}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3774,21 +3857,21 @@ Figure&nbsp;12: Smoothed <a href="../chapters/intro-to-survival-analysis.html#de
 <p>The three kinds of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph" class="cross-site-xref">graph</a> agree. The <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> are roughly <a href="#def-pha">proportional</a>, and the clearest departure is that the high-risk group’s disadvantage shrinks over time. Graphs can’t tell us whether a departure this large could be due to chance. The <a href="../chapters/building-cox-models.html#def-schoenfeld-residual">Building Cox Models</a> chapter adds a <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">hypothesis test</a> <!-- check-forward-crossrefs: allow: points ahead to the test --> and ways to change the model.</p>
 </section></section><section id="sec-hr-selection" class="level1" data-number="4"><h1 data-number="4">
 <span class="header-section-number">4</span> Hazard ratios and the people still at risk</h1>
-<p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> describes only the people who are still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at time <span class="math inline">\(t\)</span>. A treatment that causes <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> also changes who is still at risk. So even in a <a href="../chapters/causal-inference.html#sec-causal-rct">randomized experiment</a>, a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> after baseline compares two groups that may no longer be alike <span class="citation" data-cites="hernan2010hazards"><a href="#ref-hernan2010hazards" role="doc-biblioref">[8]</a></span>.</p>
+<p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> describes only the people who are still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at time <span class="math inline">\(t\)</span>. A treatment that causes <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> also changes who is still at risk. So even in a <a href="../chapters/causal-inference.html#sec-causal-rct">randomized experiment</a>, a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> after baseline compares two groups that may no longer be alike <span class="citation" data-cites="hernan2010hazards"><a href="#ref-hernan2010hazards" role="doc-biblioref">[9]</a></span>.</p>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-73-contents" aria-controls="callout-73" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-76-contents" aria-controls="callout-76" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-whi-period-hr" class="quarto-xref">Example&nbsp;12</a> (Hazard ratios by year in the Women’s Health Initiative trial)
+<span class="screen-reader-only">Exm</span><a href="#exm-whi-period-hr" class="quarto-xref">Example&nbsp;13</a> (Hazard ratios by year in the Women’s Health Initiative trial)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-73" class="callout-73-contents callout-collapse collapse show">
+<div id="callout-76" class="callout-76-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-whi-period-hr" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Hazard ratios by year in the Women’s Health Initiative trial)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 13 (Hazard ratios by year in the Women’s Health Initiative trial)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">whi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>  year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"4"</span>, <span class="st">"5"</span>, <span class="st">"6+"</span><span class="op">)</span>,</span>
@@ -3797,8 +3880,8 @@ Figure&nbsp;12: Smoothed <a href="../chapters/intro-to-survival-analysis.html#de
 <span><span class="va">whi_average</span> <span class="op">&lt;-</span> <span class="fl">1.24</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> of coronary heart disease. The abstract reported one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 (<a href="#fig-whi-period-hr" class="quarto-xref">Figure&nbsp;13</a>) <span class="citation" data-cites="hernan2010hazards"><a href="#ref-hernan2010hazards" role="doc-biblioref">[8]</a></span>.</p>
-<p>The hazard ratio after year 5 is less than 1. Did hormone therapy start to protect women after five years? Not necessarily: a harmful treatment can produce the same pattern (<a href="#exm-depletion-susceptibles" class="quarto-xref">Example&nbsp;13</a>). <!-- check-forward-crossrefs: allow: points ahead to the explanation, which this example does not rely on --></p>
+<p>The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> of coronary heart disease. The abstract reported one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 (<a href="#fig-whi-period-hr" class="quarto-xref">Figure&nbsp;13</a>) <span class="citation" data-cites="hernan2010hazards"><a href="#ref-hernan2010hazards" role="doc-biblioref">[9]</a></span>.</p>
+<p>The hazard ratio after year 5 is less than 1. Did hormone therapy start to protect women after five years? Not necessarily: a harmful treatment can produce the same pattern (<a href="#exm-depletion-susceptibles" class="quarto-xref">Example&nbsp;14</a>). <!-- check-forward-crossrefs: allow: points ahead to the explanation, which this example does not rely on --></p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -3814,7 +3897,7 @@ Figure&nbsp;12: Smoothed <a href="../chapters/intro-to-survival-analysis.html#de
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-whi-period-hr" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-whi-period-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratios</a> for coronary heart disease by year of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, hormone therapy versus placebo, as quoted by <span class="citation" data-cites="hernan2010hazards">Hernán <a href="#ref-hernan2010hazards" role="doc-biblioref">[8]</a></span>. The dashed line marks the average hazard ratio.
+Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratios</a> for coronary heart disease by year of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, hormone therapy versus placebo, as quoted by <span class="citation" data-cites="hernan2010hazards">Hernán <a href="#ref-hernan2010hazards" role="doc-biblioref">[9]</a></span>. The dashed line marks the average hazard ratio.
 </figcaption><div aria-describedby="fig-whi-period-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3835,7 +3918,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-74-contents" aria-controls="callout-74" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-77-contents" aria-controls="callout-77" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3844,7 +3927,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-74" class="callout-74-contents callout-collapse collapse show">
+<div id="callout-77" class="callout-77-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-population-hazard" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 15 (The population hazard is a mean over the people still at risk)</strong></span> <span class="callouty-title-only"></span></p>
@@ -3853,13 +3936,13 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 <p><span id="eq-population-hazard"><span class="math display">\[
 {\mathbb{h}}(t \mid a)
 = \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, A = a) \, {\mathbb{h}}(t \mid g, a)
-\tag{54}\]</span></span></p>
+\tag{56}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-75-contents" aria-controls="callout-75" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-78-contents" aria-controls="callout-78" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3868,7 +3951,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-75" class="callout-75-contents callout-collapse collapse">
+<div id="callout-78" class="callout-78-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-population-hazard-proof"><span class="math display">\[
@@ -3892,14 +3975,14 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 &amp;= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, a) \, {\mathbb{h}}(t \mid g, a)
 &amp;&amp; \text{(Bayes)}
 \end{aligned}
-\tag{55}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>The first and third lines use the relation between <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">the hazard, the density, and the survival function</a>. The second line uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob" class="cross-site-xref">law of total probability</a>, and the last line uses <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes" class="cross-site-xref">Bayes’ theorem</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-76-contents" aria-controls="callout-76" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-79-contents" aria-controls="callout-79" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3908,35 +3991,35 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-76" class="callout-76-contents callout-collapse collapse show">
+<div id="callout-79" class="callout-79-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-depletion-susceptibles" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Depletion of susceptibles)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-example-placement: allow: @exm-depletion-susceptibles, after the definition and the theorem, uses both -->
-<p>In the setting of <a href="#thm-population-hazard" class="quarto-xref">Theorem&nbsp;15</a>, suppose that the two arms of a study have the same mix of <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> groups at baseline. <strong>Depletion of susceptibles</strong> has occurred by time <span class="math inline">\(t\)</span> if the arms no longer have the same mix among the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> <span class="citation" data-cites="wiktionary_depletion wiktionary_susceptibles"><a href="#ref-wiktionary_depletion" role="doc-biblioref">[9]</a>, <a href="#ref-wiktionary_susceptibles" role="doc-biblioref">[10]</a></span>:</p>
+<p>In the setting of <a href="#thm-population-hazard" class="quarto-xref">Theorem&nbsp;15</a>, suppose that the two arms of a study have the same mix of <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> groups at baseline. <strong>Depletion of susceptibles</strong> has occurred by time <span class="math inline">\(t\)</span> if the arms no longer have the same mix among the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> <span class="citation" data-cites="wiktionary_depletion wiktionary_susceptibles"><a href="#ref-wiktionary_depletion" role="doc-biblioref">[10]</a>, <a href="#ref-wiktionary_susceptibles" role="doc-biblioref">[11]</a></span>:</p>
 <p><span id="eq-depletion-susceptibles"><span class="math display">\[
 \mathbb{P}(G = g \mid T \ge t, A = 1) \ne \mathbb{P}(G = g \mid T \ge t, A = 0)
-\tag{56}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <p>for at least one risk group <span class="math inline">\(g\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
-<p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#ref-hernan2010hazards" role="doc-biblioref">[8]</a></span> calls the result a “built-in selection bias” <!-- check-term-links: allow: a quoted name, not the bias of an estimator --> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>: a hazard ratio at time <span class="math inline">\(t\)</span> selects the people who survived to time <span class="math inline">\(t\)</span>, and the treatment affects that selection.</p>
+<p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#ref-hernan2010hazards" role="doc-biblioref">[9]</a></span> calls the result a “built-in selection bias” <!-- check-term-links: allow: a quoted name, not the bias of an estimator --> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>: a hazard ratio at time <span class="math inline">\(t\)</span> selects the people who survived to time <span class="math inline">\(t\)</span>, and the treatment affects that selection.</p>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-77-contents" aria-controls="callout-77" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-80-contents" aria-controls="callout-80" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-depletion-susceptibles" class="quarto-xref">Example&nbsp;13</a> (A harmful treatment with a hazard ratio less than 1)
+<span class="screen-reader-only">Exm</span><a href="#exm-depletion-susceptibles" class="quarto-xref">Example&nbsp;14</a> (A harmful treatment with a hazard ratio less than 1)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-77" class="callout-77-contents callout-collapse collapse show">
+<div id="callout-80" class="callout-80-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-depletion-susceptibles" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (A harmful treatment with a hazard ratio less than 1)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 14 (A harmful treatment with a hazard ratio less than 1)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">theta</span> <span class="op">&lt;-</span> <span class="fl">2</span></span>
 <span><span class="va">haz_low</span> <span class="op">&lt;-</span> <span class="fl">0.02</span></span>
@@ -4036,7 +4119,7 @@ Figure&nbsp;14: <a href="#def-depletion-susceptibles">Depletion of susceptibles<
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-78-contents" aria-controls="callout-78" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-81-contents" aria-controls="callout-81" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -4045,7 +4128,7 @@ Figure&nbsp;14: <a href="#def-depletion-susceptibles">Depletion of susceptibles<
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-78" class="callout-78-contents callout-collapse collapse show">
+<div id="callout-81" class="callout-81-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-hr-at-baseline" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (The hazard ratio at baseline)</strong></span> In a <a href="../chapters/causal-inference.html#sec-causal-rct">randomized experiment</a>, treatment multiplies the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> in every <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> group by <span class="math inline">\(\theta\)</span> at every time: <span class="math inline">\({\mathbb{h}}(t \mid g, 1) = \theta\, {\mathbb{h}}(t \mid g, 0)\)</span>.</p>
@@ -4055,7 +4138,7 @@ Figure&nbsp;14: <a href="#def-depletion-susceptibles">Depletion of susceptibles<
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-79-contents" aria-controls="callout-79" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-82-contents" aria-controls="callout-82" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4064,7 +4147,7 @@ Figure&nbsp;14: <a href="#def-depletion-susceptibles">Depletion of susceptibles<
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-79" class="callout-79-contents callout-collapse collapse">
+<div id="callout-82" class="callout-82-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-hr-at-baseline" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em> (The hazard ratio at baseline). </span><span class="callouty-title-only"></span></p>
@@ -4091,27 +4174,27 @@ Figure&nbsp;14: <a href="#def-depletion-susceptibles">Depletion of susceptibles<
 &amp;= \theta\, {\mathbb{h}}(0 \mid 0)
 &amp;&amp; \text{(theorem)}
 \end{aligned}
-\tag{57}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p>Dividing both sides by <span class="math inline">\({\mathbb{h}}(0 \mid 0)\)</span> gives a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> of <span class="math inline">\(\theta\)</span>. The first and last lines use <a href="#thm-population-hazard" class="quarto-xref">Theorem&nbsp;15</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-80-contents" aria-controls="callout-80" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-83-contents" aria-controls="callout-83" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-hr-reporting" class="quarto-xref">Remark&nbsp;1</a> (Reporting more than a hazard ratio)
+<span class="screen-reader-only">Remark</span><a href="#rem-hr-reporting" class="quarto-xref">Remark&nbsp;3</a> (Reporting more than a hazard ratio)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-80" class="callout-80-contents callout-collapse collapse show">
+<div id="callout-83" class="callout-83-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-hr-reporting" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Reporting more than a hazard ratio). </span><a href="#def-depletion-susceptibles">Depletion of susceptibles</a> is one possible explanation for the pattern in <a href="#fig-whi-period-hr" class="quarto-xref">Figure&nbsp;13</a>. The trial <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can’t show how much of the pattern it explains, because nobody measured each woman’s susceptibility. The size of the change depends on how many people have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a>: if events are rare in every <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> group, the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> stay much like the people who started.</p>
-<p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#ref-hernan2010hazards" role="doc-biblioref">[8]</a></span> doesn’t advise against <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratios</a>, but recommends reporting more than one average hazard ratio:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Reporting more than a hazard ratio). </span><a href="#def-depletion-susceptibles">Depletion of susceptibles</a> is one possible explanation for the pattern in <a href="#fig-whi-period-hr" class="quarto-xref">Figure&nbsp;13</a>. The trial <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can’t show how much of the pattern it explains, because nobody measured each woman’s susceptibility. The size of the change depends on how many people have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a>: if events are rare in every <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> group, the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> stay much like the people who started.</p>
+<p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#ref-hernan2010hazards" role="doc-biblioref">[9]</a></span> doesn’t advise against <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratios</a>, but recommends reporting more than one average hazard ratio:</p>
 <ul>
 <li>Report <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curves</a>, adjusted for <a href="../chapters/causal-inference.html#def-confounder">confounders</a> in an observational study. A survival curve describes everyone who started, so it doesn’t select survivors.</li>
 <li>If you report hazard ratios, report average hazard ratios over several lengths of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>.</li>
@@ -4123,10 +4206,10 @@ Figure&nbsp;14: <a href="#def-depletion-susceptibles">Depletion of susceptibles<
 </div>
 </section><section id="sec-rmst" class="level1" data-number="5"><h1 data-number="5">
 <span class="header-section-number">5</span> Restricted mean survival time</h1>
-<p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a>, so it doesn’t say how much more time people live without the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>. It also needs <a href="#def-ph-model">proportional hazards</a>: if the hazard ratio changes over time, its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> depends on the length of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> <span class="citation" data-cites="royston2013restricted"><a href="#ref-royston2013restricted" role="doc-biblioref">[11]</a></span>. Comparing mean <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> times gives an answer in units of time, with or without proportional hazards.</p>
+<p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a>, so it doesn’t say how much more time people live without the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>. It also needs <a href="#def-ph-model">proportional hazards</a>: if the hazard ratio changes over time, its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> depends on the length of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> <span class="citation" data-cites="royston2013restricted"><a href="#ref-royston2013restricted" role="doc-biblioref">[12]</a></span>. Comparing mean <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> times gives an answer in units of time, with or without proportional hazards.</p>
 <p>The mean of all the survival times is hard to estimate, because some people are still event-free when the study ends. The mean up to a chosen time is easier.</p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-81-contents" aria-controls="callout-81" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-84-contents" aria-controls="callout-84" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -4135,32 +4218,32 @@ Figure&nbsp;14: <a href="#def-depletion-susceptibles">Depletion of susceptibles<
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-81" class="callout-81-contents callout-collapse collapse show">
+<div id="callout-84" class="callout-84-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-rmst" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Restricted mean survival time)</strong></span> Let <span class="math inline">\(T\)</span> be a time-to-event variable, and let <span class="math inline">\(\tau &gt; 0\)</span> be a time horizon. The <strong>restricted mean survival time</strong> up to <span class="math inline">\(\tau\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> of the event-free time up to <span class="math inline">\(\tau\)</span> <span class="citation" data-cites="wiktionary_restricted wiktionary_mean_survival_time"><a href="#ref-wiktionary_restricted" role="doc-biblioref">[12]</a>, <a href="#ref-wiktionary_mean_survival_time" role="doc-biblioref">[13]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 16 (Restricted mean survival time)</strong></span> Let <span class="math inline">\(T\)</span> be a time-to-event variable, and let <span class="math inline">\(\tau &gt; 0\)</span> be a time horizon. The <strong>restricted mean survival time</strong> up to <span class="math inline">\(\tau\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> of the event-free time up to <span class="math inline">\(\tau\)</span> <span class="citation" data-cites="wiktionary_restricted wiktionary_mean_survival_time"><a href="#ref-wiktionary_restricted" role="doc-biblioref">[13]</a>, <a href="#ref-wiktionary_mean_survival_time" role="doc-biblioref">[14]</a></span>:</p>
 <p><span id="eq-def-rmst"><span class="math display">\[
 \mu(\tau) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\min\mathopen{}\left(T, \tau\right)\mathclose{}}\right]\mathclose{}}
-\tag{58}\]</span></span></p>
-<p><span class="citation" data-cites="royston2013restricted"><a href="#ref-royston2013restricted" role="doc-biblioref">[11]</a></span></p>
+\tag{60}\]</span></span></p>
+<p><span class="citation" data-cites="royston2013restricted"><a href="#ref-royston2013restricted" role="doc-biblioref">[12]</a></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-82-contents" aria-controls="callout-82" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-85-contents" aria-controls="callout-85" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-rmst-five" class="quarto-xref">Example&nbsp;14</a> (Five people followed for 10 years)
+<span class="screen-reader-only">Exm</span><a href="#exm-rmst-five" class="quarto-xref">Example&nbsp;15</a> (Five people followed for 10 years)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-82" class="callout-82-contents callout-collapse collapse show">
+<div id="callout-85" class="callout-85-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-rmst-five" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Five people followed for 10 years)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 15 (Five people followed for 10 years)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">event_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">7</span>, <span class="fl">11</span>, <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="va">horizon</span> <span class="op">&lt;-</span> <span class="fl">10</span></span>
@@ -4172,7 +4255,7 @@ Figure&nbsp;14: <a href="#def-depletion-susceptibles">Depletion of susceptibles<
 \mu(10)
 = \frac{2 + 4 + 7 + 10 + 10}{5}
 = 6.6 \text{ years}
-\tag{59}\]</span></span></p>
+\tag{61}\]</span></span></p>
 <p><a href="#fig-rmst-five" class="quarto-xref">Figure&nbsp;15</a> draws each person as a bar. Each bar is one fifth of a unit high, so the shaded area is also 6.6. The outline of the bars is the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>: at time <span class="math inline">\(t\)</span>, its height is the share of people who have no event by time <span class="math inline">\(t\)</span>.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
@@ -4220,7 +4303,7 @@ Figure&nbsp;15: Event-free time before 10 years for five hypothetical people, on
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-83-contents" aria-controls="callout-83" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-86-contents" aria-controls="callout-86" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -4229,19 +4312,19 @@ Figure&nbsp;15: Event-free time before 10 years for five hypothetical people, on
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-83" class="callout-83-contents callout-collapse collapse show">
+<div id="callout-86" class="callout-86-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-rmst-area" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 16 (The restricted mean is an area under the survival curve)</strong></span> If <span class="math inline">\(T\)</span> is a nonnegative time-to-event variable with <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span>, then its <a href="#def-rmst">restricted mean survival time</a> up to a horizon <span class="math inline">\(\tau &gt; 0\)</span> is the area under <span class="math inline">\(\mathbb{S}(t)\)</span> from 0 to <span class="math inline">\(\tau\)</span>:</p>
 <p><span id="eq-rmst-area"><span class="math display">\[
 \mu(\tau) = \int_{t=0}^{\tau} \mathbb{S}(t) \, dt
-\tag{60}\]</span></span></p>
+\tag{62}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-84-contents" aria-controls="callout-84" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-87-contents" aria-controls="callout-87" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -4250,7 +4333,7 @@ Figure&nbsp;15: Event-free time before 10 years for five hypothetical people, on
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-84" class="callout-84-contents callout-collapse collapse">
+<div id="callout-87" class="callout-87-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(T_\tau \stackrel{\text{def}}{=}{\min\mathopen{}\left(T, \tau\right)\mathclose{}}\)</span>, with <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}_{T_\tau}(t)\)</span>. If <span class="math inline">\(t &lt; \tau\)</span>, then <span class="math inline">\(T_\tau &gt; t\)</span> exactly when <span class="math inline">\(T &gt; t\)</span>. If <span class="math inline">\(t \ge \tau\)</span>, then <span class="math inline">\(T_\tau\)</span> can’t exceed <span class="math inline">\(t\)</span>, because <span class="math inline">\(T_\tau\)</span> is at most the horizon. So the survival function of <span class="math inline">\(T_\tau\)</span> matches that of <span class="math inline">\(T\)</span> until the horizon, and then it is 0:</p>
@@ -4260,7 +4343,7 @@ Figure&nbsp;15: Event-free time before 10 years for five hypothetical people, on
 \mathbb{S}(t), &amp; t &lt; \tau \\
 0, &amp; t \ge \tau
 \end{cases}
-\tag{61}\]</span></span></p>
+\tag{63}\]</span></span></p>
 <p>Therefore:</p>
 <p><span id="eq-rmst-area-proof"><span class="math display">\[
 \begin{aligned}
@@ -4280,26 +4363,26 @@ Figure&nbsp;15: Event-free time before 10 years for five hypothetical people, on
 &amp;= \int_{t=0}^{\tau} \mathbb{S}(t) \, dt
 &amp;&amp; \text{(drop zero)}
 \end{aligned}
-\tag{62}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <p>The second line applies the result that the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean is the integral of the survival function</a> to <span class="math inline">\(T_\tau\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-85-contents" aria-controls="callout-85" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-88-contents" aria-controls="callout-88" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-rmst-bmt" class="quarto-xref">Example&nbsp;15</a> (Disease-free time after a bone marrow transplant)
+<span class="screen-reader-only">Exm</span><a href="#exm-rmst-bmt" class="quarto-xref">Example&nbsp;16</a> (Disease-free time after a bone marrow transplant)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-85" class="callout-85-contents callout-collapse collapse show">
+<div id="callout-88" class="callout-88-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-rmst-bmt" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Disease-free time after a bone marrow transplant)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 16 (Disease-free time after a bone marrow transplant)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">bmt_horizon</span> <span class="op">&lt;-</span> <span class="fl">730</span></span>
 <span><span class="va">bmt_aml</span> <span class="op">&lt;-</span> <span class="va">bmt</span> <span class="op">|&gt;</span></span>
@@ -4385,7 +4468,7 @@ Figure&nbsp;16: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-86-contents" aria-controls="callout-86" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-89-contents" aria-controls="callout-89" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -4394,7 +4477,7 @@ Figure&nbsp;16: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-86" class="callout-86-contents callout-collapse collapse show">
+<div id="callout-89" class="callout-89-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-rmst-exponential" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Restricted mean of an exponential survival time)</strong></span> Let <span class="math inline">\(T\)</span> have an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> <span class="math inline">\({\mathbb{h}}&gt; 0\)</span>, so that <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-{\mathbb{h}}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>, and let <span class="math inline">\(\tau &gt; 0\)</span> be a time horizon.</p>
@@ -4404,7 +4487,7 @@ Figure&nbsp;16: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-87-contents" aria-controls="callout-87" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-90-contents" aria-controls="callout-90" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4413,7 +4496,7 @@ Figure&nbsp;16: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-87" class="callout-87-contents callout-collapse collapse">
+<div id="callout-90" class="callout-90-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-rmst-exponential" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em> (Restricted mean of an exponential survival time). </span><span class="callouty-title-only"></span></p>
@@ -4439,36 +4522,36 @@ Figure&nbsp;16: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 &amp;= \frac{1 - \text{e}^{-{\mathbb{h}}\tau}}{{\mathbb{h}}}
 &amp;&amp; \text{(combine)}
 \end{aligned}
-\tag{63}\]</span></span></p>
+\tag{65}\]</span></span></p>
 <p>The first line is <a href="#thm-rmst-area" class="quarto-xref">Theorem&nbsp;16</a>. As the horizon <span class="math inline">\(\tau\)</span> grows, <span class="math inline">\(\text{e}^{-{\mathbb{h}}\tau}\)</span> approaches 0, and <span class="math inline">\(\mu(\tau)\)</span> approaches the unrestricted mean, <span class="math inline">\(1/{\mathbb{h}}\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-88-contents" aria-controls="callout-88" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-91-contents" aria-controls="callout-91" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-rmst-horizon" class="quarto-xref">Remark&nbsp;2</a> (Choosing and reporting the horizon)
+<span class="screen-reader-only">Remark</span><a href="#rem-rmst-horizon" class="quarto-xref">Remark&nbsp;4</a> (Choosing and reporting the horizon)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-88" class="callout-88-contents callout-collapse collapse show">
+<div id="callout-91" class="callout-91-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-rmst-horizon" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Choosing and reporting the horizon). </span><span class="callouty-title-only"></span></p>
+<p><span class="proof-title"><em>Remark 4</em> (Choosing and reporting the horizon). </span><span class="callouty-title-only"></span></p>
 <ul>
 <li>
-<em>Choose the horizon before the analysis.</em> The <a href="#def-rmst">restricted mean survival time</a> depends on <span class="math inline">\(\tau\)</span>, so an analyst could pick the horizon that gives the most <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> result <span class="citation" data-cites="royston2013restricted"><a href="#ref-royston2013restricted" role="doc-biblioref">[11]</a></span>.</li>
+<em>Choose the horizon before the analysis.</em> The <a href="#def-rmst">restricted mean survival time</a> depends on <span class="math inline">\(\tau\)</span>, so an analyst could pick the horizon that gives the most <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> result <span class="citation" data-cites="royston2013restricted"><a href="#ref-royston2013restricted" role="doc-biblioref">[12]</a></span>.</li>
 <li>
 <em>Keep the horizon within the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time.</em> Beyond the last observed time, the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> don’t show the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curve</a>.</li>
 <li>
-<em>Report the horizon with the result.</em> In <a href="#exm-rmst-bmt" class="quarto-xref">Example&nbsp;15</a>, the comparison is in disease-free days during the first two years, not over a lifetime.</li>
+<em>Report the horizon with the result.</em> In <a href="#exm-rmst-bmt" class="quarto-xref">Example&nbsp;16</a>, the comparison is in disease-free days during the first two years, not over a lifetime.</li>
 </ul>
 <p>A <a href="#def-rmst">restricted mean survival time</a> describes everyone who started, so it doesn’t select survivors the way that a <a href="#sec-hr-selection">hazard ratio after baseline</a> does. But one number can’t show how two groups diverge over time, so show the survival curves too.</p>
-<p><span class="citation" data-cites="royston2013restricted">Royston and Parmar <a href="#ref-royston2013restricted" role="doc-biblioref">[11]</a></span> prefer to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the area from a smooth parametric survival curve, because they consider the area under a <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curve</a> potentially unreliable.</p>
+<p><span class="citation" data-cites="royston2013restricted">Royston and Parmar <a href="#ref-royston2013restricted" role="doc-biblioref">[12]</a></span> prefer to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the area from a smooth parametric survival curve, because they consider the area under a <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curve</a> potentially unreliable.</p>
 </div>
 </div>
 </div>
@@ -4502,46 +4585,51 @@ Figure&nbsp;16: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 <div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">D. R. Cox, <span>“Regression models and life-tables,”</span> <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, vol. 34, no. 2, pp. 187–202, 1972.</div>
 </div>
-<div id="ref-wikipedia_semi-parametric_model" class="csl-entry" role="listitem">
+<div id="ref-therneau2026survival" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">T. M. Therneau, <em>A package for survival analysis in <span>R</span></em>. 2026. Available: <a href="https://CRAN.R-project.org/package=survival">https://CRAN.R-project.org/package=survival</a>
+</div>
+</div>
+<div id="ref-wikipedia_semi-parametric_model" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Semi-parametric model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Semi-parametric_model">https://en.wikipedia.org/wiki/Semi-parametric_model</a>
 </div>
 </div>
 <div id="ref-freireich1963effect" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">
 <span class="nocase">E. J. Freireich <em>et al.</em></span>, <span>“The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,”</span> <em>Blood</em>, vol. 21, pp. 699–716, 1963.</div>
 </div>
 <div id="ref-wikipedia_proportional_hazards" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Proportional hazards model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Proportional_hazards_model">https://en.wikipedia.org/wiki/Proportional_hazards_model</a>
 </div>
 </div>
 <div id="ref-hernan2010hazards" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">M. A. Hernán, <span>“The hazards of hazard ratios,”</span> <em>Epidemiology</em>, vol. 21, no. 1, pp. 13–15, 2010, doi: <a href="https://doi.org/10.1097/EDE.0b013e3181c1ea43">10.1097/EDE.0b013e3181c1ea43</a>.</div>
 </div>
 <div id="ref-wiktionary_depletion" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Depletion — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/depletion">https://en.wiktionary.org/wiki/depletion</a>
 </div>
 </div>
 <div id="ref-wiktionary_susceptibles" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Susceptibles — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/susceptibles">https://en.wiktionary.org/wiki/susceptibles</a>
 </div>
 </div>
 <div id="ref-royston2013restricted" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">P. Royston and M. K. B. Parmar, <span>“Restricted mean survival time: An alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome,”</span> <em>BMC Medical Research Methodology</em>, vol. 13, p. 152, 2013, doi: <a href="https://doi.org/10.1186/1471-2288-13-152">10.1186/1471-2288-13-152</a>.</div>
 </div>
 <div id="ref-wiktionary_restricted" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Restricted — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/restricted">https://en.wiktionary.org/wiki/restricted</a>
 </div>
 </div>
 <div id="ref-wiktionary_mean_survival_time" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Mean survival time — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/mean_survival_time">https://en.wiktionary.org/wiki/mean_survival_time</a>
 </div>
 </div>
@@ -5815,7 +5903,7 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb32-60"><a href="#cb32-60" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Survival Regression with the Cox Model I*</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4)</span></span>
 <span id="cb32-61"><a href="#cb32-61" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">slides</span><span class="co">](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf)</span>)</span>
 <span id="cb32-62"><a href="#cb32-62" aria-hidden="true" tabindex="-1"></a>builds from Kaplan-Meier and Nelson-Aalen estimates for the <span class="in">`bmt`</span> data</span>
-<span id="cb32-63"><a href="#cb32-63" aria-hidden="true" tabindex="-1"></a>to the Cox proportional hazards model and its partial likelihood</span>
+<span id="cb32-63"><a href="#cb32-63" aria-hidden="true" tabindex="-1"></a>to the <span class="co">[</span><span class="ot">Cox proportional hazards model</span><span class="co">](#def-ph-model)</span> and its <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](#def-ph-partial-lik)</span> <span class="co">&lt;!-- check-forward-crossrefs: allow: the note lists what the video covers --&gt;</span></span>
 <span id="cb32-64"><a href="#cb32-64" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@rocke2021epi204</span><span class="co">]</span>.</span>
 <span id="cb32-65"><a href="#cb32-65" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb32-66"><a href="#cb32-66" aria-hidden="true" tabindex="-1"></a></span>
@@ -5823,41 +5911,57 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb32-68"><a href="#cb32-68" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-69"><a href="#cb32-69" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb32-70"><a href="#cb32-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-71"><a href="#cb32-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_sec-ph-properties.qmd &gt;}}</span>
+<span id="cb32-71"><a href="#cb32-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_def-risk-score.qmd &gt;}}</span>
 <span id="cb32-72"><a href="#cb32-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-73"><a href="#cb32-73" aria-hidden="true" tabindex="-1"></a><span class="fu"># Testing the proportional hazards assumption</span></span>
+<span id="cb32-73"><a href="#cb32-73" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb32-74"><a href="#cb32-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-75"><a href="#cb32-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_load-bmt.qmd &gt;}}</span>
+<span id="cb32-75"><a href="#cb32-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_exm-risk-score.qmd &gt;}}</span>
 <span id="cb32-76"><a href="#cb32-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-77"><a href="#cb32-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_sec-test-ph-assumption.qmd &gt;}}</span>
+<span id="cb32-77"><a href="#cb32-77" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb32-78"><a href="#cb32-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-79"><a href="#cb32-79" aria-hidden="true" tabindex="-1"></a><span class="fu"># Hazard ratios and the people still at risk {#sec-hr-selection}</span></span>
+<span id="cb32-79"><a href="#cb32-79" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_rem-risk-score-unknown.qmd &gt;}}</span>
 <span id="cb32-80"><a href="#cb32-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-81"><a href="#cb32-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_sec-hr-selection.qmd &gt;}}</span>
+<span id="cb32-81"><a href="#cb32-81" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb32-82"><a href="#cb32-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-83"><a href="#cb32-83" aria-hidden="true" tabindex="-1"></a><span class="fu"># Restricted mean survival time {#sec-rmst}</span></span>
+<span id="cb32-83"><a href="#cb32-83" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_rem-risk-score-log.qmd &gt;}}</span>
 <span id="cb32-84"><a href="#cb32-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-85"><a href="#cb32-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_sec-rmst.qmd &gt;}}</span>
+<span id="cb32-85"><a href="#cb32-85" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb32-86"><a href="#cb32-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-87"><a href="#cb32-87" aria-hidden="true" tabindex="-1"></a><span class="fu"># Fitting and building these models</span></span>
+<span id="cb32-87"><a href="#cb32-87" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_sec-ph-properties.qmd &gt;}}</span>
 <span id="cb32-88"><a href="#cb32-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-89"><a href="#cb32-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Fitting Proportional Hazards Models</span><span class="co">](fitting-proportional-hazards-models.qmd)</span> chapter</span>
-<span id="cb32-90"><a href="#cb32-90" aria-hidden="true" tabindex="-1"></a>  <span class="co">[</span><span class="ot">estimates</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimate)</span> the <span class="co">[</span><span class="ot">coefficients</span><span class="co">](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination)</span></span>
-<span id="cb32-91"><a href="#cb32-91" aria-hidden="true" tabindex="-1"></a>  with the <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](fitting-proportional-hazards-models.qmd#def-ph-partial-lik)</span></span>
-<span id="cb32-92"><a href="#cb32-92" aria-hidden="true" tabindex="-1"></a>  and the <span class="co">[</span><span class="ot">baseline cumulative hazard</span><span class="co">](#def-base-cuhaz)</span></span>
-<span id="cb32-93"><a href="#cb32-93" aria-hidden="true" tabindex="-1"></a>  with the <span class="co">[</span><span class="ot">Breslow estimator</span><span class="co">](fitting-proportional-hazards-models.qmd#def-breslow-baseline-cuhaz-est)</span>.</span>
-<span id="cb32-94"><a href="#cb32-94" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Building Cox Models</span><span class="co">](building-cox-models.qmd)</span> chapter covers diagnostics,</span>
-<span id="cb32-95"><a href="#cb32-95" aria-hidden="true" tabindex="-1"></a>  stratified models,</span>
-<span id="cb32-96"><a href="#cb32-96" aria-hidden="true" tabindex="-1"></a>  time-varying <span class="co">[</span><span class="ot">covariates</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span>,</span>
-<span id="cb32-97"><a href="#cb32-97" aria-hidden="true" tabindex="-1"></a>  and <span class="co">[</span><span class="ot">competing risks</span><span class="co">](building-cox-models.qmd#def-competing-risks)</span>.</span>
-<span id="cb32-98"><a href="#cb32-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Additive Hazards Models</span><span class="co">](additive-hazards-models.qmd)</span> chapter compares hazards by their difference. <span class="co">&lt;!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference --&gt;</span></span>
-<span id="cb32-99"><a href="#cb32-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Causal Effects and Hazards</span><span class="co">](causal-hazard-contrasts.qmd)</span> chapter asks</span>
-<span id="cb32-100"><a href="#cb32-100" aria-hidden="true" tabindex="-1"></a>  when a <span class="co">[</span><span class="ot">hazard ratio</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard-ratio)</span> describes the effect of a treatment.</span>
-<span id="cb32-101"><a href="#cb32-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-102"><a href="#cb32-102" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb32-103"><a href="#cb32-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-104"><a href="#cb32-104" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb32-105"><a href="#cb32-105" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb32-89"><a href="#cb32-89" aria-hidden="true" tabindex="-1"></a><span class="fu"># Testing the proportional hazards assumption</span></span>
+<span id="cb32-90"><a href="#cb32-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-91"><a href="#cb32-91" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_load-bmt.qmd &gt;}}</span>
+<span id="cb32-92"><a href="#cb32-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-93"><a href="#cb32-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_sec-test-ph-assumption.qmd &gt;}}</span>
+<span id="cb32-94"><a href="#cb32-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-95"><a href="#cb32-95" aria-hidden="true" tabindex="-1"></a><span class="fu"># Hazard ratios and the people still at risk {#sec-hr-selection}</span></span>
+<span id="cb32-96"><a href="#cb32-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-97"><a href="#cb32-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_sec-hr-selection.qmd &gt;}}</span>
+<span id="cb32-98"><a href="#cb32-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-99"><a href="#cb32-99" aria-hidden="true" tabindex="-1"></a><span class="fu"># Restricted mean survival time {#sec-rmst}</span></span>
+<span id="cb32-100"><a href="#cb32-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-101"><a href="#cb32-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/proportional-hazards-models/_sec-rmst.qmd &gt;}}</span>
+<span id="cb32-102"><a href="#cb32-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-103"><a href="#cb32-103" aria-hidden="true" tabindex="-1"></a><span class="fu"># Fitting and building these models</span></span>
+<span id="cb32-104"><a href="#cb32-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-105"><a href="#cb32-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Fitting Proportional Hazards Models</span><span class="co">](fitting-proportional-hazards-models.qmd)</span> chapter</span>
+<span id="cb32-106"><a href="#cb32-106" aria-hidden="true" tabindex="-1"></a>  <span class="co">[</span><span class="ot">estimates</span><span class="co">](https://morrison-lab.github.io/sds/estimation.html#def-estimate)</span> the <span class="co">[</span><span class="ot">coefficients</span><span class="co">](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination)</span></span>
+<span id="cb32-107"><a href="#cb32-107" aria-hidden="true" tabindex="-1"></a>  with the <span class="co">[</span><span class="ot">partial likelihood</span><span class="co">](fitting-proportional-hazards-models.qmd#def-ph-partial-lik)</span></span>
+<span id="cb32-108"><a href="#cb32-108" aria-hidden="true" tabindex="-1"></a>  and the <span class="co">[</span><span class="ot">baseline cumulative hazard</span><span class="co">](#def-base-cuhaz)</span></span>
+<span id="cb32-109"><a href="#cb32-109" aria-hidden="true" tabindex="-1"></a>  with the <span class="co">[</span><span class="ot">Breslow estimator</span><span class="co">](fitting-proportional-hazards-models.qmd#def-breslow-baseline-cuhaz-est)</span>.</span>
+<span id="cb32-110"><a href="#cb32-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Building Cox Models</span><span class="co">](building-cox-models.qmd)</span> chapter covers diagnostics,</span>
+<span id="cb32-111"><a href="#cb32-111" aria-hidden="true" tabindex="-1"></a>  stratified models,</span>
+<span id="cb32-112"><a href="#cb32-112" aria-hidden="true" tabindex="-1"></a>  time-varying <span class="co">[</span><span class="ot">covariates</span><span class="co">](Intro-to-GLMs.qmd#def-predictors)</span>,</span>
+<span id="cb32-113"><a href="#cb32-113" aria-hidden="true" tabindex="-1"></a>  and <span class="co">[</span><span class="ot">competing risks</span><span class="co">](building-cox-models.qmd#def-competing-risks)</span>.</span>
+<span id="cb32-114"><a href="#cb32-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Additive Hazards Models</span><span class="co">](additive-hazards-models.qmd)</span> chapter compares hazards by their difference. <span class="co">&lt;!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference --&gt;</span></span>
+<span id="cb32-115"><a href="#cb32-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Causal Effects and Hazards</span><span class="co">](causal-hazard-contrasts.qmd)</span> chapter asks</span>
+<span id="cb32-116"><a href="#cb32-116" aria-hidden="true" tabindex="-1"></a>  when a <span class="co">[</span><span class="ot">hazard ratio</span><span class="co">](intro-to-survival-analysis.qmd#def-hazard-ratio)</span> describes the effect of a treatment.</span>
+<span id="cb32-117"><a href="#cb32-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-118"><a href="#cb32-118" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb32-119"><a href="#cb32-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-120"><a href="#cb32-120" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb32-121"><a href="#cb32-121" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

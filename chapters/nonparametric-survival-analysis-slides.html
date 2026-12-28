@@ -872,20 +872,76 @@ Figure&nbsp;2: Cartoon risk-set view showing individual follow-up lines. Filled 
 </figure>
 </div>
 </section><section class="slide level2"><div id="def-risk-set" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Risk Set)</strong></span> For a survival study with <span class="math inline">\(n\)</span> subjects, let <span class="math inline">\(T_i\)</span> denote the true event time and <span class="math inline">\(C_i\)</span> the censoring time for subject <span class="math inline">\(i\)</span>, and let <span class="math inline">\(\tilde{T}_i \stackrel{\text{def}}{=}\min(T_i, C_i)\)</span> be the observed follow-up time. The <strong>risk set at time <span class="math inline">\(t\)</span></strong> is</p>
-<p><span id="eqn-da9c6f60" class="equation-anchor-auto"><span class="math display">\[\mathcal{R}(t) \;\stackrel{\text{def}}{=}\; \mathopen{}\left\{i \in \{1, \ldots, n\} : \tilde{T}_i \geq t\right\}\mathclose{},\]</span></span></p>
-<p>the set of subjects still under observation (neither having experienced the event nor been censored) immediately before time <span class="math inline">\(t\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Risk set, at-risk set)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: Risk set -->
+<p>Suppose that a study follows <span class="math inline">\(n\)</span> subjects. Let <span class="math inline">\(T_i\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time of subject <span class="math inline">\(i\)</span>, and let <span class="math inline">\(C_i\)</span> be the subject’s <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censoring</a> time. <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">Follow-up</a> ends at the earlier of the two, <span class="math inline">\(\tilde{T}_i= {\min\mathopen{}\left(T_i, C_i\right)\mathclose{}}\)</span>.</p>
+<p>The <strong>risk set</strong>, also called the <strong>at-risk set</strong>, at time <span class="math inline">\(t\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> of subjects whose follow-up has not ended before <span class="math inline">\(t\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, p. 253]</a></span>:</p>
+<p><span id="eq-def-risk-set"><span class="math display">\[
+{\mathcal{R}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : \tilde{T}_i\ge t\right\}\mathclose{}}}
+\tag{7}\]</span></span></p>
 </div>
-<div id="exm-risk-set-cartoon" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5</strong></span> In <a href="#/fig-risk-set-dropout-cartoon" class="quarto-xref">Figure&nbsp;2</a>, the 8-person study has <span class="math inline">\(\tilde{T}_i \in \{2, 3, 4, 5, 6, 6, 7, 8\}\)</span>. At time <span class="math inline">\(t = 4\)</span>, subjects 3, 4, 5, 6, 7, and 8 still have <span class="math inline">\(\tilde{T}_i \geq 4\)</span>, so <span class="math inline">\(\mathcal{R}(4) = \{3, 4, 5, 6, 7, 8\}\)</span>.</p>
+</section><section class="slide level2"><div id="exm-risk-set-cartoon" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Risk set in a study of eight people)</strong></span> In <a href="#/fig-risk-set-dropout-cartoon" class="quarto-xref">Figure&nbsp;2</a>, <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> ends at the times in <a href="#/tbl-risk-set-cartoon" class="quarto-xref">Table&nbsp;4</a>:</p>
+<div id="tbl-risk-set-cartoon" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-risk-set-cartoon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: End of follow-up for the eight people in <a href="#/fig-risk-set-dropout-cartoon" class="quarto-xref">Figure&nbsp;2</a>
+</figcaption><div aria-describedby="tbl-risk-set-cartoon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Person, <span class="math inline">\(i\)</span>
+</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: left;">End of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, <span class="math inline">\(\tilde{T}_i\)</span>
+</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+</tr></tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>By time 4, persons 1 and 2 have left the study. Person 3 has the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> at time 4, so person 3 was still in the study just before then. The <a href="#/def-risk-set">risk set</a> at time 4 is:</p>
+<p><span id="eq-risk-set-cartoon"><span class="math display">\[
+{\mathcal{R}\mathopen{}\left(4\right)\mathclose{}} = {\mathopen{}\left\{3, 4, 5, 6, 7, 8\right\}\mathclose{}}
+\tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-number-at-risk" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Number at Risk)</strong></span> The <strong>number at risk at time <span class="math inline">\(t\)</span></strong> is</p>
-<p><span id="eqn-f9dcdd25" class="equation-anchor-auto"><span class="math display">\[r(t) \;\stackrel{\text{def}}{=}\; \lvert \mathcal{R}(t) \rvert,\]</span></span></p>
-<p>the size of the risk set <span class="math inline">\(\mathcal{R}(t)\)</span> (<a href="#/def-risk-set" class="quarto-xref">Definition&nbsp;3</a>). At each ordered event time <span class="math inline">\(t_i\)</span>, this count is written <span class="math inline">\(r_i \stackrel{\text{def}}{=}r(t_i)\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Number at risk)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: Number at risk -->
+<p>The <strong>number at risk</strong> at time <span class="math inline">\(t\)</span> is the number of subjects in the <a href="#/def-risk-set">risk set</a> <span class="math inline">\({\mathcal{R}\mathopen{}\left(t\right)\mathclose{}}\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, pp. 91–92]</a></span>:</p>
+<p><span id="eq-def-number-at-risk"><span class="math display">\[
+r(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathcal{R}\mathopen{}\left(t\right)\mathclose{}}\right|\mathclose{}}
+\tag{9}\]</span></span></p>
+<p>At the <span class="math inline">\(i\)</span>th <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(t_i\)</span>, the number at risk is denoted <span class="math inline">\(r_i\)</span>, as a short form of <span class="math inline">\(r(t_i)\)</span>.</p>
 </div>
-<div id="exm-number-at-risk-cartoon" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6</strong></span> Continuing <a href="#/exm-risk-set-cartoon" class="quarto-xref">Example&nbsp;5</a>, at time <span class="math inline">\(t = 4\)</span> the risk set is <span class="math inline">\(\mathcal{R}(4) = \{3, 4, 5, 6, 7, 8\}\)</span>, so the number at risk is <span class="math inline">\(r(4) = \lvert \mathcal{R}(4) \rvert = 6\)</span>.</p>
+</section><section class="slide level2"><div id="exm-number-at-risk-cartoon" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Number at risk in a study of eight people)</strong></span> The <a href="#/def-risk-set">risk set</a> at time 4 in <a href="#/exm-risk-set-cartoon" class="quarto-xref">Example&nbsp;5</a> has six people in it, so the <a href="#/def-number-at-risk">number at risk at time</a> 4 is:</p>
+<p><span id="eq-number-at-risk-cartoon"><span class="math display">\[
+\begin{aligned}
+r(4)
+&amp;= {\mathopen{}\left|{\mathopen{}\left\{3, 4, 5, 6, 7, 8\right\}\mathclose{}}\right|\mathclose{}}
+&amp;&amp; \text{(the risk set at time 4)}
+\\
+&amp;= 6
+&amp;&amp; \text{(count the people)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<p><a href="#/fig-risk-set-dropout-cartoon" class="quarto-xref">Figure&nbsp;2</a> prints this number above time 4.</p>
 </div>
 </section><section class="slide level2"><div id="def-KM-estimator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Kaplan-Meier Product-Limit Estimator of Survival Function)</strong></span> If a time-to-event data set contains <span class="math inline">\(k\)</span> event times <span class="math inline">\(t_i\)</span>, (<span class="math inline">\(i \in {1:k}\)</span>), where <span class="math inline">\(r_i\)</span> is the <a href="#/def-number-at-risk">number of individuals at risk</a> at time <span class="math inline">\(t_i\)</span> and <span class="math inline">\(d_i\)</span> is the number of events at time <span class="math inline">\(t_i\)</span>, then the <strong>Kaplan-Meier Product-Limit Estimator</strong> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> is:</p>
@@ -977,7 +1033,7 @@ S_3
 <p>where <span class="math inline">\(r_k\)</span> is the number at risk at time <span class="math inline">\(y_k\)</span> and <span class="math inline">\(d_k\)</span> is the number of events (not total exits) at time <span class="math inline">\(y_k\)</span>. The empirical factor <span class="math inline">\((r_k - d_k)/r_k\)</span> estimates <span class="math inline">\(\Pr(T &gt; y_k \mid T \geq y_k)\)</span> by counting only events in the numerator, since censoring times do not provide information about the event time distribution.</p>
 <p>For any time <span class="math inline">\(t\)</span> between two consecutive exit times, the estimate stays constant, because the only additional conditional survival factors are 1.</p>
 </section><section class="slide level2"><div id="exm-km-curve-by-hand" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Computing a Kaplan-Meier curve by hand)</strong></span> This example builds the <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> for a small simulated <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a>, one quantity at a time. <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;4</a> lists the nine subjects and <a href="#/fig-km-data" class="quarto-xref">Figure&nbsp;3</a> draws them, where:</p>
+<p><span class="theorem-title"><strong>Example 7 (Computing a Kaplan-Meier curve by hand)</strong></span> This example builds the <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> for a small simulated <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a>, one quantity at a time. <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;5</a> lists the nine subjects and <a href="#/fig-km-data" class="quarto-xref">Figure&nbsp;3</a> draws them, where:</p>
 <ul>
 <li>
 <span class="math inline">\(Y\)</span> is study exit time;</li>
@@ -996,7 +1052,7 @@ S_3
 <span id="cb9-7"><a aria-label="7"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(data1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-surv1" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-surv1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Simulated exit times for <a href="#/exm-km-curve-by-hand" class="quarto-xref">Example&nbsp;7</a>.
+Table&nbsp;5: Simulated exit times for <a href="#/exm-km-curve-by-hand" class="quarto-xref">Example&nbsp;7</a>.
 </figcaption><div aria-describedby="tbl-surv1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1070,12 +1126,12 @@ Table&nbsp;4: Simulated exit times for <a href="#/exm-km-curve-by-hand" class="q
 <span id="cb10-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Study exit time, y"</span>, <span class="at">y =</span> <span class="st">"Subject"</span>, <span class="at">shape =</span> <span class="st">"Exit"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-km-data" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-km-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Time to study exit for each subject in <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;4</a>.
+Figure&nbsp;3: Time to study exit for each subject in <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;5</a>.
 </figcaption><div aria-describedby="fig-km-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/km-data-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Time to study exit for each subject in Table&nbsp;4."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/km-data-plot-1.png" alt="One horizontal line per subject, from time 0 to study exit. Subjects exit with the event at times 1, 3, 7, 10, and 15; one subject is censored at 13, and three are censored at 16." width="672"></a></p>
+<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/km-data-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Time to study exit for each subject in Table&nbsp;5."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/km-data-plot-1.png" alt="One horizontal line per subject, from time 0 to study exit. Subjects exit with the event at times 1, 3, 7, 10, and 15; one subject is censored at 13, and three are censored at 16." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1158,11 +1214,11 @@ Figure&nbsp;3: Time to study exit for each subject in <a href="#/tbl-surv1" clas
 <li>
 <span class="math inline">\(e(y) \stackrel{\text{def}}{=}{{\color{red}{d(y)}}} + {{\color{orange}{c(y)}}}\)</span> be the number who exit at <span class="math inline">\(y\)</span> for either reason.</li>
 </ul>
-<p><a href="#/tbl-km-exits" class="quarto-xref">Table&nbsp;5</a> lists these numbers.</p>
+<p><a href="#/tbl-km-exits" class="quarto-xref">Table&nbsp;6</a> lists these numbers.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(km_columns[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-km-exits" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-km-exits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Step 1: exits with the event, without it, and in all, at each exit time. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Table&nbsp;6: Step 1: exits with the event, without it, and in all, at each exit time. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 </figcaption><div aria-describedby="tbl-km-exits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1224,18 +1280,18 @@ Table&nbsp;5: Step 1: exits with the event, without it, and in all, at each exit
 </figure>
 </div>
 <hr>
-<p><strong>Step 2: find who is left.</strong> Let <span class="math inline">\(n = 9\)</span> be the number of subjects in <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;4</a>, and let:</p>
+<p><strong>Step 2: find who is left.</strong> Let <span class="math inline">\(n = 9\)</span> be the number of subjects in <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;5</a>, and let:</p>
 <ul>
 <li>
 <span class="math inline">\(E(y)\)</span> be the number who exited before <span class="math inline">\(y\)</span>, found by adding up the earlier values of <span class="math inline">\(e\)</span>;</li>
 <li>
 <span class="math inline">\({{\color{teal}{r(y)}}} \stackrel{\text{def}}{=}n - E(y)\)</span> be the <a href="#/def-number-at-risk">number at risk</a> at <span class="math inline">\(y\)</span>.</li>
 </ul>
-<p><a href="#/tbl-km-at-risk" class="quarto-xref">Table&nbsp;6</a> adds these two quantities.</p>
+<p><a href="#/tbl-km-at-risk" class="quarto-xref">Table&nbsp;7</a> adds these two quantities.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(km_columns[, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-km-at-risk" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-km-at-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: Step 2: <a href="#/def-number-at-risk">number at risk</a> at each exit time.
+Table&nbsp;7: Step 2: <a href="#/def-number-at-risk">number at risk</a> at each exit time.
 </figcaption><div aria-describedby="tbl-km-at-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1322,12 +1378,12 @@ Table&nbsp;6: Step 2: <a href="#/def-number-at-risk">number at risk</a> at each 
 </div>
 <hr>
 <p><strong>Step 3: divide <span class="math inline">\({{\color{red}{d(y)}}}\)</span> by <span class="math inline">\({{\color{teal}{r(y)}}}\)</span>.</strong> The <a href="#/def-KM-estimator">Kaplan-Meier hazard estimate</a> at <span class="math inline">\(y\)</span> is the share of the <span class="math inline">\({{\color{teal}{r(y)}}}\)</span> subjects who are counted in <span class="math inline">\({{\color{red}{d(y)}}}\)</span>:</p>
-<p><span id="eq-km-steps-hazard"><span class="math display">\[\hat{{\mathbb{h}}}(y) \stackrel{\text{def}}{=}{\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(T = y \mid T \ge y\right)\mathclose{}} = \frac{{{\color{red}{d(y)}}}}{{{\color{teal}{r(y)}}}} \tag{7}\]</span></span></p>
-<p><a href="#/tbl-km-hazard" class="quarto-xref">Table&nbsp;7</a> adds this quantity. From here on, the tables leave out the quantities that are no longer needed.</p>
+<p><span id="eq-km-steps-hazard"><span class="math display">\[\hat{{\mathbb{h}}}(y) \stackrel{\text{def}}{=}{\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(T = y \mid T \ge y\right)\mathclose{}} = \frac{{{\color{red}{d(y)}}}}{{{\color{teal}{r(y)}}}} \tag{11}\]</span></span></p>
+<p><a href="#/tbl-km-hazard" class="quarto-xref">Table&nbsp;8</a> adds this quantity. From here on, the tables leave out the quantities that are no longer needed.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(km_columns[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">8</span>)], <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-km-hazard" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-km-hazard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7: Step 3: <a href="#/def-KM-estimator">estimated hazard</a> at each exit time.
+Table&nbsp;8: Step 3: <a href="#/def-KM-estimator">estimated hazard</a> at each exit time.
 </figcaption><div aria-describedby="tbl-km-hazard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1396,12 +1452,12 @@ Table&nbsp;7: Step 3: <a href="#/def-KM-estimator">estimated hazard</a> at each 
 </div>
 <hr>
 <p><strong>Step 4: divide <span class="math inline">\({{\color{magenta}{d^*(y)}}}\)</span> by <span class="math inline">\({{\color{teal}{r(y)}}}\)</span>.</strong> Let <span class="math inline">\({{\color{magenta}{d^*(y)}}} \stackrel{\text{def}}{=}{{\color{teal}{r(y)}}} - {{\color{red}{d(y)}}}\)</span> be the number who are counted in <span class="math inline">\({{\color{teal}{r(y)}}}\)</span> but not in <span class="math inline">\({{\color{red}{d(y)}}}\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-kappa">conditional survival probability</a> at <span class="math inline">\(y\)</span> is the share of the <span class="math inline">\({{\color{teal}{r(y)}}}\)</span> subjects who are counted in <span class="math inline">\({{\color{magenta}{d^*(y)}}}\)</span>:</p>
-<p><span id="eq-km-steps-factor"><span class="math display">\[\hat{\kappa}(y) \stackrel{\text{def}}{=}\frac{{{\color{magenta}{d^*(y)}}}}{{{\color{teal}{r(y)}}}} = 1 - \hat{{\mathbb{h}}}(y) \tag{8}\]</span></span></p>
-<p><a href="#/tbl-km-factor" class="quarto-xref">Table&nbsp;8</a> adds these two quantities.</p>
+<p><span id="eq-km-steps-factor"><span class="math display">\[\hat{\kappa}(y) \stackrel{\text{def}}{=}\frac{{{\color{magenta}{d^*(y)}}}}{{{\color{teal}{r(y)}}}} = 1 - \hat{{\mathbb{h}}}(y) \tag{12}\]</span></span></p>
+<p><a href="#/tbl-km-factor" class="quarto-xref">Table&nbsp;9</a> adds these two quantities.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(km_columns[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">9</span>)], <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-km-factor" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-km-factor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8: Step 4: the value of <span class="math inline">\(\hat{\kappa}(y)\)</span>, for the <a href="../chapters/intro-to-survival-analysis.html#def-kappa">conditional survival probability</a> at each exit time.
+Table&nbsp;9: Step 4: the value of <span class="math inline">\(\hat{\kappa}(y)\)</span>, for the <a href="../chapters/intro-to-survival-analysis.html#def-kappa">conditional survival probability</a> at each exit time.
 </figcaption><div aria-describedby="tbl-km-factor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1488,14 +1544,14 @@ Table&nbsp;8: Step 4: the value of <span class="math inline">\(\hat{\kappa}(y)\)
 </div>
 <hr>
 <p><strong>Step 5: multiply the factors.</strong> The <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> starts at 1: let <span class="math inline">\(y_0 \stackrel{\text{def}}{=}0\)</span> and <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_0\right)\mathclose{}} \stackrel{\text{def}}{=}1\)</span>. At each exit time <span class="math inline">\(y_k\)</span>, multiply the previous value by the new factor:</p>
-<p><span id="eq-km-steps-survival"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_k\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_{k-1}\right)\mathclose{}} \cdot \hat{\kappa}(y_k) \tag{9}\]</span></span></p>
+<p><span id="eq-km-steps-survival"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_k\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_{k-1}\right)\mathclose{}} \cdot \hat{\kappa}(y_k) \tag{13}\]</span></span></p>
 <p>Repeating that step from <span class="math inline">\(y_0\)</span> gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> as one product, over all the exit times up to <span class="math inline">\(y\)</span>:</p>
-<p><span id="eq-km-steps-product"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{k:\ y_k \le y\right\}\mathclose{}}} \hat{\kappa}(y_k) \tag{10}\]</span></span></p>
-<p><a href="#/tbl-km-curve" class="quarto-xref">Table&nbsp;9</a> adds the result.</p>
+<p><span id="eq-km-steps-product"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{k:\ y_k \le y\right\}\mathclose{}}} \hat{\kappa}(y_k) \tag{14}\]</span></span></p>
+<p><a href="#/tbl-km-curve" class="quarto-xref">Table&nbsp;10</a> adds the result.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(km_columns[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">10</span>)], <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-km-curve" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-km-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9: Step 5: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> at each exit time.
+Table&nbsp;10: Step 5: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> at each exit time.
 </figcaption><div aria-describedby="tbl-km-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1595,7 +1651,7 @@ Table&nbsp;9: Step 5: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> at 
 <p><span class="theorem-title"><strong>Exercise 1</strong></span> Implement the <a href="#/def-KM-estimator">KM survival curve</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> in R.</p>
 </div>
 <div id="sol-km-survfit" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>See <a href="#/tbl-km-curve" class="quarto-xref">Table&nbsp;9</a> in <a href="#/exm-km-curve-by-hand" class="quarto-xref">Example&nbsp;7</a> for the manual implementation.</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>See <a href="#/tbl-km-curve" class="quarto-xref">Table&nbsp;10</a> in <a href="#/exm-km-curve-by-hand" class="quarto-xref">Example&nbsp;7</a> for the manual implementation.</p>
 </div>
 </section><section class="slide level2"><div id="exr-km-survfit-check" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2</strong></span> In the setting of <a href="#/exr-km-survfit" class="quarto-xref">Exercise&nbsp;1</a>, check the output of your implementation against the version in the <code>survival</code> package.</p>
@@ -1619,7 +1675,7 @@ Table&nbsp;9: Step 5: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> at 
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-km-graph-1" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3</strong></span> Graph the KM estimated survival curve for the data in <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;4</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> Graph the KM estimated survival curve for the data in <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;5</a>.</p>
 </div>
 <div id="sol-km-graph-1" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span><a href="#/fig-sol-km-ggplot" class="quarto-xref">Figure&nbsp;4</a> draws the curve from the table of <a href="#/def-KM-estimator">Kaplan-Meier estimates</a>:</p>
@@ -1636,12 +1692,12 @@ Table&nbsp;9: Step 5: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> at 
 <span id="cb19-11"><a aria-label="11"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-sol-km-ggplot" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sol-km-ggplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the nine subjects of <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;4</a>, by <code>ggplot()</code>. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censoring</a> times.
+Figure&nbsp;4: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the nine subjects of <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;5</a>, by <code>ggplot()</code>. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censoring</a> times.
 </figcaption><div aria-describedby="fig-sol-km-ggplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/km-fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Kaplan-Meier curve for the nine subjects of Table&nbsp;4, by ggplot(). Plus signs mark censoring times."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/km-fig-1.png" alt="A decreasing step curve of survival against time from 1 to 16. It starts at 89% at time 1, drops at times 3, 7, 10, and 15, and ends at 42%. Plus signs mark the censoring times 13 and 16." width="672"></a></p>
+<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/km-fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Kaplan-Meier curve for the nine subjects of Table&nbsp;5, by ggplot(). Plus signs mark censoring times."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/km-fig-1.png" alt="A decreasing step curve of survival against time from 1 to 16. It starts at 89% at time 1, drops at times 3, 7, 10, and 15, and ends at 42%. Plus signs mark the censoring times 13 and 16." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1659,12 +1715,12 @@ Figure&nbsp;4: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the nine 
 <span id="cb20-7"><a aria-label="7"></a>KM_model <span class="sc">|&gt;</span> <span class="fu">autoplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-sol-km-autoplot" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sol-km-autoplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the nine subjects of <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;4</a>, by <code>autoplot()</code>, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censoring</a> times.
+Figure&nbsp;5: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the nine subjects of <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;5</a>, by <code>autoplot()</code>, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censoring</a> times.
 </figcaption><div aria-describedby="fig-sol-km-autoplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/autoplot-fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Kaplan-Meier curve for the nine subjects of Table&nbsp;4, by autoplot(), with a 95% confidence band. Plus signs mark censoring times."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/autoplot-fig-1.png" alt="The same decreasing step curve, from 89% at time 1 to 42% at time 16, with a wide gray band around it. The band at the end runs from about 18% to 94%." width="672"></a></p>
+<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/autoplot-fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Kaplan-Meier curve for the nine subjects of Table&nbsp;5, by autoplot(), with a 95% confidence band. Plus signs mark censoring times."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/autoplot-fig-1.png" alt="The same decreasing step curve, from 89% at time 1 to 42% at time 16, with a wide gray band around it. The band at the end runs from about 18% to 94%." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1706,12 +1762,12 @@ Figure&nbsp;5: <a href="#/def-KM-estimator">Kaplan-Meier curve</a> for the nine 
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(t\)</span> be any time, not only a time just after the third event. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> As in <a href="#/def-KM-estimator" class="quarto-xref">Definition&nbsp;5</a>, let <span class="math inline">\(t_1, \ldots, t_k\)</span> be the distinct event times in increasing order, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> let <span class="math inline">\(d_i\)</span> be the <a href="#/def-KM-estimator">number of events</a> at time <span class="math inline">\(t_i\)</span>, and let <span class="math inline">\(r_i\)</span> be the <a href="#/def-number-at-risk">number at risk at time</a> <span class="math inline">\(t_i\)</span>. Let <span class="math inline">\(m\)</span> be the number of these times that are at most <span class="math inline">\(t\)</span>.</p>
 <p>At the first of the <span class="math inline">\(k\)</span> times, everyone is <a href="#/def-risk-set">at risk</a>:</p>
-<p><span id="eq-km-no-cens-start"><span class="math display">\[r_1 = n \tag{11}\]</span></span></p>
+<p><span id="eq-km-no-cens-start"><span class="math display">\[r_1 = n \tag{15}\]</span></span></p>
 <p>Without censoring, people leave the <a href="#/def-risk-set">risk set</a> only by having the event, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> so from each of these times to the next, the <a href="#/def-number-at-risk">number at risk</a> falls by <span class="math inline">\(d_i\)</span>:</p>
-<p><span id="eq-km-no-cens-risk"><span class="math display">\[r_{i+1} = r_i - d_i \tag{12}\]</span></span></p>
+<p><span id="eq-km-no-cens-risk"><span class="math display">\[r_{i+1} = r_i - d_i \tag{16}\]</span></span></p>
 <p>At the last of these times, <span class="math inline">\(t_k\)</span>, everyone still at risk leaves, so <span class="math inline">\(d_k = r_k\)</span>. <!-- inline-ok --> We also define <span class="math inline">\(r_{k+1}\)</span>, which comes after all <span class="math inline">\(k\)</span> times:</p>
-<p><span id="eq-km-no-cens-last"><span class="math display">\[r_{k+1} \stackrel{\text{def}}{=}0 \tag{13}\]</span></span></p>
-<p>With <a href="#/eq-km-no-cens-last" class="quarto-xref">Equation&nbsp;13</a>, <a href="#/eq-km-no-cens-risk" class="quarto-xref">Equation&nbsp;12</a> holds for every <span class="math inline">\(i\)</span> from 1 to <span class="math inline">\(k\)</span>. Applying it <span class="math inline">\(m\)</span> times, starting from <a href="#/eq-km-no-cens-start" class="quarto-xref">Equation&nbsp;11</a>, gives:</p>
+<p><span id="eq-km-no-cens-last"><span class="math display">\[r_{k+1} \stackrel{\text{def}}{=}0 \tag{17}\]</span></span></p>
+<p>With <a href="#/eq-km-no-cens-last" class="quarto-xref">Equation&nbsp;17</a>, <a href="#/eq-km-no-cens-risk" class="quarto-xref">Equation&nbsp;16</a> holds for every <span class="math inline">\(i\)</span> from 1 to <span class="math inline">\(k\)</span>. Applying it <span class="math inline">\(m\)</span> times, starting from <a href="#/eq-km-no-cens-start" class="quarto-xref">Equation&nbsp;15</a>, gives:</p>
 <p><span id="eq-km-no-cens-risk-sum"><span class="math display">\[
 \begin{aligned}
 r_2 &amp;= n- d_1
@@ -1720,7 +1776,7 @@ r_2 &amp;= n- d_1
 \\ &amp;\;\;\vdots
 \\ r_{m+1} &amp;= n- \sum_{i=1}^{m} d_i
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{18}\]</span></span></p>
 <p>At least one person has the event at each <span class="math inline">\(t_i\)</span>, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> so none of <span class="math inline">\(r_1, \ldots, r_k\)</span> is 0, and we can divide by them. In the <a href="#/def-KM-estimator">Kaplan-Meier estimate</a>, each <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> then equals the next <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a>, so all but the last numerator cancel:</p>
 <p><span id="eq-prf-km-no-cens"><span class="math display">\[
 \begin{aligned}
@@ -1746,8 +1802,8 @@ r_2 &amp;= n- d_1
 \\ &amp;= 1 - \frac{1}{n} \sum_{i=1}^{m} d_i
 \\ &amp;\quad \text{(} n/ n= 1 \text{)}
 \end{aligned}
-\tag{15}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> in <a href="#/eq-prf-km-no-cens" class="quarto-xref">Equation&nbsp;15</a> <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> the people who have had the event by time <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> Dividing it by <span class="math inline">\(n\)</span> gives the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf" class="cross-site-xref">empirical CDF</a>:</p>
+\tag{19}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> in <a href="#/eq-prf-km-no-cens" class="quarto-xref">Equation&nbsp;19</a> <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> the people who have had the event by time <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> Dividing it by <span class="math inline">\(n\)</span> gives the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf" class="cross-site-xref">empirical CDF</a>:</p>
 <p><span id="eq-prf-km-no-cens-ecdf"><span class="math display">\[
 \begin{aligned}
 \mathop{\hat{\mathbb{S}}}\nolimits(t)
@@ -1756,8 +1812,8 @@ r_2 &amp;= n- d_1
 \\ &amp;= 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t)
 \\ &amp;\quad \text{(definition of the empirical CDF)}
 \end{aligned}
-\tag{16}\]</span></span></p>
-<p>Before the first of the <span class="math inline">\(k\)</span> times, <span class="math inline">\(m\)</span> is 0 and the product is empty, so both sides of <a href="#/eq-prf-km-no-cens" class="quarto-xref">Equation&nbsp;15</a> equal 1.</p>
+\tag{20}\]</span></span></p>
+<p>Before the first of the <span class="math inline">\(k\)</span> times, <span class="math inline">\(m\)</span> is 0 and the product is empty, so both sides of <a href="#/eq-prf-km-no-cens" class="quarto-xref">Equation&nbsp;19</a> equal 1.</p>
 <p>Just after the third event time, <span class="math inline">\(m\)</span> is 3, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> and these steps give the <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expressions</a> in <a href="#/thm-KM-est-no-cens" class="quarto-xref">Theorem&nbsp;3</a>.</p>
 </div>
 </section><section id="variance-of-the-kaplan-meier-estimator" class="slide level2" data-number="1.3"><h2>
@@ -1767,7 +1823,7 @@ r_2 &amp;= n- d_1
 <p><span class="theorem-title"><strong>Theorem 4 (Greenwood’s estimator for variance of Kaplan-Meier survival estimator)</strong></span> Suppose that <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> can happen only at particular times. Call those times <span class="math inline">\(t_1, t_2, \ldots\)</span> in increasing order, and let <span class="math inline">\(\kappa_i\)</span> be the <a href="../chapters/intro-to-survival-analysis.html#def-kappa">conditional survival probability</a> at <span class="math inline">\(t_i\)</span>. As a working simplification, treat the <a href="#/def-number-at-risk">numbers at risk</a> <span class="math inline">\(r_i\)</span> as constants, and treat the numbers of people who survive past each time, <span class="math inline">\(r_i - d_i\)</span>, as <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a> variables <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(r_i, \kappa_i\right)\mathclose{}}\)</span>. Suppose also that some of the people <a href="#/def-number-at-risk">at risk</a> survive past each <span class="math inline">\(t_i\)</span> up to <span class="math inline">\(t\)</span>, so that <span class="math inline">\(d_i &lt; r_i\)</span>. Then in large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="#/def-KM-estimator">Kaplan-Meier estimator</a> <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t)\)</span> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> by the squared <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> times a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> over the event times up to <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-var-est-surv"><span class="math display">\[
 {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}} = \mathop{\hat{\mathbb{S}}}\nolimits(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
-\tag{17}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p><span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 4.2]</a>, eq. (4.2.2)</span></p>
 </div>
 <div class="proof">
@@ -1788,7 +1844,7 @@ r_2 &amp;= n- d_1
 &amp;= \frac{\kappa_i (1-\kappa_i)}{r_i}
 &amp;&amp; \text{(cancel } r_i \text{)}
 \end{aligned}
-\tag{18}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>Both the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> and the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> are products over the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> times: <!-- check-serial-comma: allow --> <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t) = \prod_{t_i \le t} \hat{\kappa}_i\)</span> and <span class="math inline">\(\mathbb{S}(t) = \prod_{t_i \le t} \kappa_i\)</span>, so their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> is:</p>
 <p><span id="eq-km-ratio-approx"><span class="math display">\[
 \begin{aligned}
@@ -1802,7 +1858,7 @@ r_2 &amp;= n- d_1
 &amp;\approx 1+\sum_{t_i \le t} \frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}
 &amp;&amp; \text{(drop products of two or more deviations)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>In large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a> each <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">deviation</a> <span class="math inline">\(\hat{\kappa}_i-\kappa_i\)</span> is small, so a product of two or more of them is much smaller than the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the ratio, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)/\mathbb{S}(t)\right)\mathclose{}}\)</span>, is then:</p>
 <p><span id="eq-var-km-ratio"><span class="math display">\[
 \begin{aligned}
@@ -1828,7 +1884,7 @@ r_2 &amp;= n- d_1
 &amp;= \sum_{t_i \le t} \frac{1-\kappa_i}{\kappa_i r_i}
 &amp;&amp; \text{(cancel } \kappa_i \text{)}
 \end{aligned}
-\tag{20}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>The estimator is the constant <span class="math inline">\(\mathbb{S}(t)\)</span> times that ratio, so its variance is <span class="math inline">\(\mathbb{S}(t)^2\)</span> times the variance of the ratio:</p>
 <p><span id="eq-var-km-approx"><span class="math display">\[
 \begin{aligned}
@@ -1842,7 +1898,7 @@ r_2 &amp;= n- d_1
 &amp;\approx \mathbb{S}(t)^2 \sum_{t_i \le t} \frac{1-\kappa_i}{\kappa_i r_i}
 &amp;&amp; \text{(variance of the ratio)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>To <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> this variance, replace <span class="math inline">\(\mathbb{S}(t)\)</span> with <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t)\)</span> and each <span class="math inline">\(\kappa_i\)</span> with <span class="math inline">\(\hat{\kappa}_i\)</span>. Each term of the sum becomes:</p>
 <p><span id="eq-greenwood-term"><span class="math display">\[
 \begin{aligned}
@@ -1856,7 +1912,7 @@ r_2 &amp;= n- d_1
 &amp;= \frac{d_i}{r_i(r_i-d_i)} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
 &amp;&amp; \text{(simplify the fraction)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{26}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-greenwood-drug6mp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Greenwood standard errors for the 6-MP patients)</strong></span> <a href="#/fig-greenwood-drug6mp" class="quarto-xref">Figure&nbsp;6</a> shows the <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> for the patients who received 6-MP, with a band of 1.96 <a href="#/thm-greenwood">Greenwood</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> on each side.</p>
@@ -1916,7 +1972,7 @@ Figure&nbsp;6: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> of the tim
 <span id="cb23-7"><a aria-label="7"></a><span class="fu">stopifnot</span>(<span class="fu">all.equal</span>(first_two<span class="sc">$</span>surv[<span class="dv">2</span>] <span class="sc">*</span> <span class="fu">sqrt</span>(greenwood_sum), first_two<span class="sc">$</span>se[<span class="dv">2</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>At week 7, two <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> times have passed. At week 6, 3 of the 21 patients <a href="#/def-number-at-risk">at risk</a> relapsed, and at week 7, 1 of 17 did. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> in <a href="#/eq-var-est-surv" class="quarto-xref">Equation&nbsp;17</a> is:</p>
+<p>At week 7, two <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> times have passed. At week 6, 3 of the 21 patients <a href="#/def-number-at-risk">at risk</a> relapsed, and at week 7, 1 of 17 did. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> in <a href="#/eq-var-est-surv" class="quarto-xref">Equation&nbsp;21</a> is:</p>
 <!-- check-tautological-equations: allow -->
 <p><span id="eq-greenwood-drug6mp-sum"><span class="math display">\[
 \begin{aligned}
@@ -1928,10 +1984,10 @@ Figure&nbsp;6: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> of the tim
 &amp;\approx 0.01161
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> at that week is <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(7) \approx 0.807\)</span>, so its standard error is about <span class="math inline">\(0.807 \cdot \sqrt{0.01161} \approx 0.087\)</span>. The <code>survfit()</code> function reports the same standard error.</p>
 </div>
-</section><section class="slide level2"><p>We can use <a href="#/eq-var-est-surv" class="quarto-xref">Equation&nbsp;17</a> for <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for a survival function or a difference of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a>.</p>
+</section><section class="slide level2"><p>We can use <a href="#/eq-var-est-surv" class="quarto-xref">Equation&nbsp;21</a> for <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for a survival function or a difference of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a>.</p>
 </section><section class="slide level2"><div id="exm-KM-drug6mp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Kaplan-Meier curve for <code>drug6mp</code> data)</strong></span> <a href="#/fig-KM-mp6" class="quarto-xref">Figure&nbsp;7</a> shows the <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curve</a> for the patients who received 6-MP in the <code>drug6mp</code> dataset (we will see code to produce figures like this one shortly):</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">library</span>(KMsurv)</span>
@@ -2651,7 +2707,7 @@ e_{gi}
 \;=\; r_{gi}\,\hat{{\mathbb{h}}}_i
 \;=\; \underbrace{\frac{r_{gi}}{r_i}}_{\text{fraction at risk}}\;\cdot\;
       \underbrace{d_i}_{\text{total failures}}
-\tag{24}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p>The <strong>summed observed minus expected score</strong> for group <span class="math inline">\(g\)</span> over all failure times is:</p>
 <p><span id="eqn-cb05ac1c" class="equation-anchor-auto"><span class="math display">\[O_g - E_g \;\stackrel{\text{def}}{=}\; \sum_{i=1}^{k} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{}.\]</span></span></p>
 </section><section id="log-rank-statistic-two-groups" class="slide level2" data-number="3.3"><h2>
@@ -2663,13 +2719,13 @@ e_{gi}
 \chi^2_{\text{LR}}
 \;=\; \frac{(O_g - E_g)^2}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_g - E_g\right)\mathclose{}}}
 \;\stackrel{H_0}{\ \dot{\sim} \ }\; \chi^2_1.
-\tag{25}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>Let <span class="math inline">\(r_{1i}\)</span> and <span class="math inline">\(r_{2i}\)</span> be the <a href="#/def-number-at-risk">numbers at risk</a> in groups 1 and 2 at time <span class="math inline">\(t_i\)</span> (i.e., <span class="math inline">\(r_{gi}\)</span> from <a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;3.1</a>). The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\({\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_g - E_g\right)\mathclose{}}\)</span>, summed over the failure times with more than one person <a href="#/def-number-at-risk">at risk</a>, is</p>
 <p><span id="eq-logrank-var-2grp"><span class="math display">\[
 {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_g - E_g\right)\mathclose{}}
 \;=\; \sum_{i=1}^{k}
    \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}. % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
-\tag{26}\]</span></span></p>
+\tag{30}\]</span></span></p>
 <p>For two groups, the variance is the same whether computed for group 1 or group 2. The <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> is an approximation for large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a> when the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> <span class="math inline">\(H_0\)</span> is true.</p>
 <p><span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[4, pp. 69–70]</a>, two-group variance formula</span></p>
 </div>
@@ -2684,8 +2740,8 @@ e_{gi}
 &amp;= \frac{d_i(r_i-d_i)}{r_i^2} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
 &amp;&amp; \text{(common denominator)}
 \end{aligned}
-\tag{27}\]</span></span></p>
-<p>For two different people <span class="math inline">\(j\)</span> and <span class="math inline">\(l\)</span>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov" class="cross-site-xref">covariance</a> is:</p>
+\tag{31}\]</span></span></p>
+<p>For two different people <span class="math inline">\(j\)</span> and <span class="math inline">\(l\)</span>, the <a href="https://morrison-lab.github.io/pds/covariance.html#def-cov" class="cross-site-xref">covariance</a> is:</p>
 <p><span id="eq-logrank-cov-indicator"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Cov}\mathopen{}\left(F_j, F_l\right)\mathclose{}}
@@ -2710,8 +2766,8 @@ e_{gi}
 &amp;= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
 &amp;&amp; \text{(factor out } -1 \text{)}
 \end{aligned}
-\tag{28}\]</span></span></p>
-<p>The number of failures in group <span class="math inline">\(g\)</span>, <span class="math inline">\(d_{gi}\)</span>, adds <span class="math inline">\(F_j\)</span> over the <span class="math inline">\(r_{gi}\)</span> people of that group at risk, <!-- check-macro-expansions: allow: d_{gi} counts failures here --> so its mean is <span class="math inline">\(r_{gi}\hat{{\mathbb{h}}}_i\)</span> with <span class="math inline">\(\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i\)</span>, the same <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> number as in <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;24</a>. Its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> adds <span class="math inline">\(r_{gi}\)</span> variances and <span class="math inline">\(r_{gi}(r_{gi}-1)\)</span> covariances:</p>
+\tag{32}\]</span></span></p>
+<p>The number of failures in group <span class="math inline">\(g\)</span>, <span class="math inline">\(d_{gi}\)</span>, adds <span class="math inline">\(F_j\)</span> over the <span class="math inline">\(r_{gi}\)</span> people of that group at risk, <!-- check-macro-expansions: allow: d_{gi} counts failures here --> so its mean is <span class="math inline">\(r_{gi}\hat{{\mathbb{h}}}_i\)</span> with <span class="math inline">\(\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i\)</span>, the same <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> number as in <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;28</a>. Its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> adds <span class="math inline">\(r_{gi}\)</span> variances and <span class="math inline">\(r_{gi}(r_{gi}-1)\)</span> covariances:</p>
 <p><span id="eq-logrank-var-one-time"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
@@ -2730,12 +2786,12 @@ e_{gi}
 &amp;= \frac{r_{1i}\, r_{2i}\, d_i (r_i-d_i)}{r_i^2 (r_i-1)}
 &amp;&amp; \text{(} r_i - r_{gi} \text{ is the other group's number at risk)}
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>If only one person is at risk, then that person is the one who fails, so <span class="math inline">\(d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i\)</span> is 0 for certain, <!-- check-macro-expansions: allow: d_{gi} counts failures here --> and that failure time adds nothing to the variance.</p>
-<p><strong>All failure times.</strong> Given everything that happened before <span class="math inline">\(t_i\)</span> and the counts at <span class="math inline">\(t_i\)</span>, <span class="math inline">\(d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i\)</span> has mean 0 under <span class="math inline">\(H_0\)</span>. <!-- check-macro-expansions: allow: d_{gi} counts failures here --> It is therefore <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a> with the same quantity at every earlier failure time, so the variance of <span class="math inline">\(O_g - E_g = \sum_{i=1}^{k} (d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i)\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the variances at the separate times. <!-- check-macro-expansions: allow: d_{gi} counts failures here --> Each of those variances is the mean of <a href="#/eq-logrank-var-one-time" class="quarto-xref">Equation&nbsp;29</a> over the possible counts, because the mean given the counts is always 0. So the sum of <a href="#/eq-logrank-var-one-time" class="quarto-xref">Equation&nbsp;29</a> at the observed counts, which is <a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;26</a>, <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the variance of <span class="math inline">\(O_g - E_g\)</span>.</p>
+<p><strong>All failure times.</strong> Given everything that happened before <span class="math inline">\(t_i\)</span> and the counts at <span class="math inline">\(t_i\)</span>, <span class="math inline">\(d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i\)</span> has mean 0 under <span class="math inline">\(H_0\)</span>. <!-- check-macro-expansions: allow: d_{gi} counts failures here --> It is therefore <a href="https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a> with the same quantity at every earlier failure time, so the variance of <span class="math inline">\(O_g - E_g = \sum_{i=1}^{k} (d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i)\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the variances at the separate times. <!-- check-macro-expansions: allow: d_{gi} counts failures here --> Each of those variances is the mean of <a href="#/eq-logrank-var-one-time" class="quarto-xref">Equation&nbsp;33</a> over the possible counts, because the mean given the counts is always 0. So the sum of <a href="#/eq-logrank-var-one-time" class="quarto-xref">Equation&nbsp;33</a> at the observed counts, which is <a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;30</a>, <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the variance of <span class="math inline">\(O_g - E_g\)</span>.</p>
 <p><strong>Large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a>.</strong> <span class="math inline">\(O_g - E_g\)</span> is a sum of uncorrelated terms with mean 0. Dividing it by its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> gives approximately a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian</a> variable in large samples, by the martingale version of the <a href="https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt" class="cross-site-xref">central limit theorem</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 3.6]</a>, p.&nbsp;85</span>. Its proof is beyond these notes. In large samples the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> variance is close to the true one, so dividing by the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the estimate gives the same approximate <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of a standard Gaussian variable has the <span class="math inline">\(\chi^2_1\)</span> distribution.</p>
 </div>
-<aside class="notes"><p><a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;26</a> is the hypergeometric variance for the count of failures from group 1 at <span class="math inline">\(t_i\)</span> conditional on <span class="math inline">\((d_i, r_{1i}, r_{2i})\)</span>, summed over failure times. Each summand has the form <span class="math inline">\(r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]\)</span>.</p>
+<aside class="notes"><p><a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;30</a> is the hypergeometric variance for the count of failures from group 1 at <span class="math inline">\(t_i\)</span> conditional on <span class="math inline">\((d_i, r_{1i}, r_{2i})\)</span>, summed over failure times. Each summand has the form <span class="math inline">\(r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2748,7 +2804,7 @@ e_{gi}
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-logrank-test" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Log-rank test, Mantel-Cox test)</strong></span> The <strong>log-rank test</strong>, also called the <strong>Mantel-Cox test</strong>, compares the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival functions</a> <span class="math inline">\(\mathbb{S}_1(t)\)</span> and <span class="math inline">\(\mathbb{S}_2(t)\)</span> of two groups <span class="citation" data-cites="wikipedia_log_rank_test wikipedia_mantel_cox_test"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> is <span class="math inline">\(H_0:\; \mathbb{S}_1(t) = \mathbb{S}_2(t)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier" class="cross-site-xref">for all</a> <span class="math inline">\(t \ge 0\)</span>. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">test statistic</a> is the log-rank <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic" class="cross-site-xref">statistic</a> <span class="math inline">\(\chi^2_{\text{LR}}\)</span>. <a href="#/thm-logrank-two-group" class="quarto-xref">Theorem&nbsp;5</a> states its equation and its approximate <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> under <span class="math inline">\(H_0\)</span>, the <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared distribution</a> <span class="math inline">\(\chi^2_1\)</span>. If <span class="math inline">\(X\sim \chi^2_1\)</span>, then the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> <span class="math inline">\(p\)</span> of the log-rank test is <span class="citation" data-cites="kleinbaum2012survival klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, Ch. 7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4, Ch. 2]</a></span>:</p>
-<p><span id="eq-logrank-p-value"><span class="math display">\[p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X\ge \chi^2_{\text{LR}}\right)\mathclose{}} \tag{30}\]</span></span></p>
+<p><span id="eq-logrank-p-value"><span class="math display">\[p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X\ge \chi^2_{\text{LR}}\right)\mathclose{}} \tag{34}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-logrank-critical-value" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The log-rank test compares its statistic with a quantile). </span>At <a href="https://morrison-lab.github.io/sds/inference.html#def-significance-level" class="cross-site-xref">significance level</a> <span class="math inline">\(\alpha\)</span>, the <a href="#/def-logrank-test">log-rank test</a> rejects <span class="math inline">\(H_0\)</span> when its <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is at most <span class="math inline">\(\alpha\)</span>. The p-value is at most <span class="math inline">\(\alpha\)</span> exactly when <span class="math inline">\(\chi^2_{\text{LR}}\)</span> is at least the <span class="math inline">\(1 - \alpha\)</span> <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> of the <span class="math inline">\(\chi^2_1\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>.</p>
@@ -2756,10 +2812,10 @@ e_{gi}
 </section><section class="slide level2"><div id="exm-logrank-test" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (A log-rank test by hand)</strong></span> &nbsp;</p>
 <!-- no-figure: the table lists the data for all four participants, and the rest is arithmetic -->
-<p>Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are <span class="math inline">\(t_1 = 1\)</span>, <span class="math inline">\(t_2 = 2\)</span>, and <span class="math inline">\(t_3 = 3\)</span>, with the counts (<a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;3.1</a>) in <a href="#/tbl-logrank-hand" class="quarto-xref">Table&nbsp;10</a>.</p>
+<p>Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are <span class="math inline">\(t_1 = 1\)</span>, <span class="math inline">\(t_2 = 2\)</span>, and <span class="math inline">\(t_3 = 3\)</span>, with the counts (<a href="#/sec-logrank-notation" class="quarto-xref">Section&nbsp;3.1</a>) in <a href="#/tbl-logrank-hand" class="quarto-xref">Table&nbsp;11</a>.</p>
 <div id="tbl-logrank-hand" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logrank-hand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;10: Risk-set and failure counts for the hand-computed <a href="#/def-logrank-test">log-rank test</a>.
+Table&nbsp;11: Risk-set and failure counts for the hand-computed <a href="#/def-logrank-test">log-rank test</a>.
 </figcaption><div aria-describedby="tbl-logrank-hand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
@@ -2804,7 +2860,7 @@ Table&nbsp;10: Risk-set and failure counts for the hand-computed <a href="#/def-
 </div>
 </figure>
 </div>
-<p>Using group <span class="math inline">\(g = 1\)</span>, the observed count is <span class="math inline">\(O_1 = 1 + 1 + 0 = 2\)</span>, and the expected count (<a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;24</a>) is</p>
+<p>Using group <span class="math inline">\(g = 1\)</span>, the observed count is <span class="math inline">\(O_1 = 1 + 1 + 0 = 2\)</span>, and the expected count (<a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;28</a>) is</p>
 <p><span id="eq-logrank-hand-expected"><span class="math display">\[
 \begin{aligned}
 E_1
@@ -2820,8 +2876,8 @@ E_1
 &amp;= \frac{5}{6},
 &amp;&amp; \text{(common denominator 6)}
 \end{aligned}
-\tag{31}\]</span></span></p>
-<p>so <span class="math inline">\(O_1 - E_1 = 2 - 5/6 = 7/6\)</span>. The variance estimate (<a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;26</a>) is</p>
+\tag{35}\]</span></span></p>
+<p>so <span class="math inline">\(O_1 - E_1 = 2 - 5/6 = 7/6\)</span>. The variance estimate (<a href="#/eq-logrank-var-2grp" class="quarto-xref">Equation&nbsp;30</a>) is</p>
 <p><span id="eq-logrank-hand-var"><span class="math display">\[
 \begin{aligned}
 {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}
@@ -2843,8 +2899,8 @@ E_1
 &amp;= \frac{17}{36}.
 &amp;&amp; \text{(common denominator 36)}
 \end{aligned}
-\tag{32}\]</span></span></p>
-<p>The log-rank statistic (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;25</a>) is then</p>
+\tag{36}\]</span></span></p>
+<p>The log-rank statistic (<a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;29</a>) is then</p>
 <p><span id="eq-logrank-hand-stat"><span class="math display">\[
 \begin{aligned}
 \chi^2_{\text{LR}}
@@ -2863,7 +2919,7 @@ E_1
 &amp;\approx 2.88.
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <p>The <span class="math inline">\(0.95\)</span> quantile of <span class="math inline">\(\chi^2_1\)</span> is approximately <span class="math inline">\(3.84\)</span>, and <span class="math inline">\(2.88 &lt; 3.84\)</span>, so the log-rank test (<a href="#/def-logrank-test" class="quarto-xref">Definition&nbsp;6</a>) does not reject <span class="math inline">\(H_0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span> (the p-value is approximately <span class="math inline">\(0.09\)</span>). With only four participants, the large-sample <span class="math inline">\(\chi^2_1\)</span> approximation is rough; this example only illustrates the arithmetic.</p>
 </div>
 </section><section id="log-rank-statistic-more-than-two-groups" class="slide level2" data-number="3.4"><h2>
@@ -2962,7 +3018,7 @@ Figure&nbsp;10: <a href="#/def-KM-estimator">Kaplan-Meier curves</a> for the 6-M
 </figure>
 </div>
 <hr>
-<p>We can also perform something like a <a href="https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test">t-test</a>, where the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a> is that the curves are the same. <a href="#/tbl-logrank-6mp" class="quarto-xref">Table&nbsp;11</a> shows the per-time <span class="math inline">\((d_{gi}, r_{gi})\)</span> counts and the expected counts <span class="math inline">\(e_{gi}\)</span> from <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;24</a>:</p>
+<p>We can also perform something like a <a href="https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test">t-test</a>, where the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a> is that the curves are the same. <a href="#/tbl-logrank-6mp" class="quarto-xref">Table&nbsp;12</a> shows the per-time <span class="math inline">\((d_{gi}, r_{gi})\)</span> counts and the expected counts <span class="math inline">\(e_{gi}\)</span> from <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;28</a>:</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>o_e <span class="ot">&lt;-</span> data_v4 <span class="sc">|&gt;</span></span>
 <span id="cb39-2"><a aria-label="2"></a>  <span class="fu">arrange</span>(exit_time) <span class="sc">|&gt;</span></span>
 <span id="cb39-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(</span>
@@ -2999,7 +3055,7 @@ Figure&nbsp;10: <a href="#/def-KM-estimator">Kaplan-Meier curves</a> for the 6-M
 <span id="cb39-34"><a aria-label="34"></a>o_e</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-logrank-6mp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logrank-6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: <code>exit_time</code> is <span class="math inline">\(t_i\)</span>; <code>n_at_risk_placebo</code>/<code>n_at_risk_6-MP</code> are <span class="math inline">\(r_{gi}\)</span>; <code>n_events_placebo</code>/<code>n_events_6-MP</code> are <span class="math inline">\(d_{gi}\)</span>; <code>n_at_risk</code>/<code>n_events</code> are pooled <span class="math inline">\(r_i\)</span>, <span class="math inline">\(d_i\)</span>; <code>marginal_hazard</code> is <span class="math inline">\(\hat{{\mathbb{h}}}_i = d_i / r_i\)</span>; <code>expected_*</code> are <span class="math inline">\(e_{gi}\)</span> from <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;24</a>; <code>diff_*</code> are the per-time contributions <span class="math inline">\(d_{gi} - e_{gi}\)</span> to <span class="math inline">\(O_g - E_g\)</span>.
+Table&nbsp;12: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: <code>exit_time</code> is <span class="math inline">\(t_i\)</span>; <code>n_at_risk_placebo</code>/<code>n_at_risk_6-MP</code> are <span class="math inline">\(r_{gi}\)</span>; <code>n_events_placebo</code>/<code>n_events_6-MP</code> are <span class="math inline">\(d_{gi}\)</span>; <code>n_at_risk</code>/<code>n_events</code> are pooled <span class="math inline">\(r_i\)</span>, <span class="math inline">\(d_i\)</span>; <code>marginal_hazard</code> is <span class="math inline">\(\hat{{\mathbb{h}}}_i = d_i / r_i\)</span>; <code>expected_*</code> are <span class="math inline">\(e_{gi}\)</span> from <a href="#/eq-logrank-expected" class="quarto-xref">Equation&nbsp;28</a>; <code>diff_*</code> are the per-time contributions <span class="math inline">\(d_{gi} - e_{gi}\)</span> to <span class="math inline">\(O_g - E_g\)</span>.
 </figcaption><div aria-describedby="tbl-logrank-6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3014,7 +3070,7 @@ Table&nbsp;11: Observed and expected event counts for the 6-MP data, for the log
 </figure>
 </div>
 <hr>
-<p><a href="#/tbl-sum-obs-exp" class="quarto-xref">Table&nbsp;12</a> shows <span class="math inline">\(O_g\)</span> and <span class="math inline">\(E_g\)</span> for each group:</p>
+<p><a href="#/tbl-sum-obs-exp" class="quarto-xref">Table&nbsp;13</a> shows <span class="math inline">\(O_g\)</span> and <span class="math inline">\(E_g\)</span> for each group:</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>o_e_summ <span class="ot">&lt;-</span> o_e <span class="sc">|&gt;</span></span>
 <span id="cb40-2"><a aria-label="2"></a>  <span class="fu">select</span>(expected_6mp, expected_plc, <span class="st">`</span><span class="at">n_events_6-MP</span><span class="st">`</span>, n_events_placebo) <span class="sc">|&gt;</span></span>
 <span id="cb40-3"><a aria-label="3"></a>  <span class="fu">colSums</span>() <span class="sc">|&gt;</span></span>
@@ -3022,7 +3078,7 @@ Table&nbsp;11: Observed and expected event counts for the 6-MP data, for the log
 <span id="cb40-5"><a aria-label="5"></a>pander<span class="sc">::</span><span class="fu">pander</span>(o_e_summ)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-sum-obs-exp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sum-obs-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;12: Sums of observed and expected events for the 6-MP data.
+Table&nbsp;13: Sums of observed and expected events for the 6-MP data.
 </figcaption><div aria-describedby="tbl-sum-obs-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3052,10 +3108,10 @@ Table&nbsp;12: Sums of observed and expected events for the 6-MP data.
 </figure>
 </div>
 <hr>
-<p>Let group <span class="math inline">\(g = 1\)</span> be 6-MP and group <span class="math inline">\(g = 2\)</span> be placebo. The Pearson-style approximation to <a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;25</a> is</p>
+<p>Let group <span class="math inline">\(g = 1\)</span> be 6-MP and group <span class="math inline">\(g = 2\)</span> be placebo. The Pearson-style approximation to <a href="#/eq-logrank-stat-2grp" class="quarto-xref">Equation&nbsp;29</a> is</p>
 <!-- check-literal-math-letters: allow -->
-<p><span id="eq-logrank-pearson-approx"><span class="math display">\[X^2 \approx \sum_{g=1}^{2} \frac{{\mathopen{}\left(O_g - E_g\right)\mathclose{}}^2}{E_g}, \tag{34}\]</span></span></p>
-<p>which <a href="#/tbl-logrank-pearson" class="quarto-xref">Table&nbsp;13</a> computes from <a href="#/tbl-sum-obs-exp" class="quarto-xref">Table&nbsp;12</a>:</p>
+<p><span id="eq-logrank-pearson-approx"><span class="math display">\[X^2 \approx \sum_{g=1}^{2} \frac{{\mathopen{}\left(O_g - E_g\right)\mathclose{}}^2}{E_g}, \tag{38}\]</span></span></p>
+<p>which <a href="#/tbl-logrank-pearson" class="quarto-xref">Table&nbsp;14</a> computes from <a href="#/tbl-sum-obs-exp" class="quarto-xref">Table&nbsp;13</a>:</p>
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>o_e_summ <span class="sc">|&gt;</span></span>
 <span id="cb41-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb41-3"><a aria-label="3"></a>    <span class="st">"6mp"</span> <span class="ot">=</span> (<span class="st">`</span><span class="at">n_events_6-MP</span><span class="st">`</span> <span class="sc">-</span> expected_6mp)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> expected_6mp,</span>
@@ -3066,7 +3122,7 @@ Table&nbsp;12: Sums of observed and expected events for the 6-MP data.
 <span id="cb41-8"><a aria-label="8"></a>  pander<span class="sc">::</span><span class="fu">pander</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-logrank-pearson" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logrank-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;13: Each group’s term in <a href="#/eq-logrank-pearson-approx" class="quarto-xref">Equation&nbsp;34</a>, and their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a>, for the 6-MP <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
+Table&nbsp;14: Each group’s term in <a href="#/eq-logrank-pearson-approx" class="quarto-xref">Equation&nbsp;38</a>, and their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a>, for the 6-MP <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
 </figcaption><div aria-describedby="tbl-logrank-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3313,7 +3369,7 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{35}\]</span></span></p>
+      }</style></aside><p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{39}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-var-NA-est" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Variance of Nelson-Aalen estimator)</strong></span> Suppose that <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> can happen only at particular times. Call those times <span class="math inline">\(t_1, t_2, \ldots\)</span> in increasing order, and let <span class="math inline">\({\mathbb{h}}_i\)</span> be the <a href="../chapters/intro-to-survival-analysis.html#def-discrete-haz-risk">discrete-time hazard</a> at <span class="math inline">\(t_i\)</span>. As in <a href="#/thm-greenwood">Greenwood’s estimator</a>, treat the <a href="#/def-number-at-risk">numbers at risk</a> <span class="math inline">\(r_i\)</span> as constants, and treat the numbers of <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> <span class="math inline">\(d_i\)</span> as <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a> variables <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(r_i, {\mathbb{h}}_i\right)\mathclose{}}\)</span>. Then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="#/def-na-cuhaz-est">Nelson-Aalen estimator</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\hat{{\mathbb{H}}}_{NA}(t)\right)\mathclose{}}\)</span>, is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> by:</p>
@@ -3323,7 +3379,7 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\ % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
 &amp;\approx \sum_{t_i \le t}\frac{d_i}{r_i^2} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
 \end{aligned}
-\tag{36}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>The second line is close to the first when few of the people <a href="#/def-number-at-risk">at risk</a> have the event at any one time.</p>
 </div>
 <div class="proof">
@@ -3346,8 +3402,8 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= \sum_{t_i \le t} \frac{{\mathbb{h}}_i (1-{\mathbb{h}}_i)}{r_i}
 &amp;&amp; \text{(cancel } r_i \text{)}
 \end{aligned}
-\tag{37}\]</span></span></p>
-<p>Replacing each unknown <span class="math inline">\({\mathbb{h}}_i\)</span> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(d_i/r_i\)</span> gives the first line of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;36</a>. When <span class="math inline">\(d_i\)</span> is small compared with <span class="math inline">\(r_i\)</span>, the factor <span class="math inline">\(1-d_i/r_i\)</span> is close to 1, and leaving it out gives the second line:</p>
+\tag{41}\]</span></span></p>
+<p>Replacing each unknown <span class="math inline">\({\mathbb{h}}_i\)</span> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(d_i/r_i\)</span> gives the first line of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;40</a>. When <span class="math inline">\(d_i\)</span> is small compared with <span class="math inline">\(r_i\)</span>, the factor <span class="math inline">\(1-d_i/r_i\)</span> is close to 1, and leaving it out gives the second line:</p>
 <p><span id="eq-var-NA-approx"><span class="math display">\[
 \begin{aligned}
 \frac{(d_i/r_i)(1-d_i/r_i)}{r_i} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
@@ -3357,10 +3413,10 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= \frac{d_i}{r_i^2} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
 &amp;&amp; \text{(simplify the fraction)}
 \end{aligned}
-\tag{38}\]</span></span></p>
+\tag{42}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-var-NA-drug6mp" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Two variance estimates for the 6-MP patients)</strong></span> <a href="#/fig-var-NA-drug6mp" class="quarto-xref">Figure&nbsp;14</a> compares the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> from the two lines of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;36</a> for the patients who received 6-MP.</p>
+<p><span class="theorem-title"><strong>Example 15 (Two variance estimates for the 6-MP patients)</strong></span> <a href="#/fig-var-NA-drug6mp" class="quarto-xref">Figure&nbsp;14</a> compares the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> from the two lines of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;40</a> for the patients who received 6-MP.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="fu">data</span>(<span class="st">"drug6mp"</span>, <span class="at">package =</span> <span class="st">"KMsurv"</span>)</span>
 <span id="cb49-2"><a aria-label="2"></a>na_drug_arm <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">survfit</span>(</span>
 <span id="cb49-3"><a aria-label="3"></a>  survival<span class="sc">::</span><span class="fu">Surv</span>(t2, relapse) <span class="sc">~</span> <span class="dv">1</span>,</span>
@@ -3403,12 +3459,12 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb49-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-var-NA-drug6mp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-var-NA-drug6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">Standard errors</a> of the <a href="#/def-na-cuhaz-est">Nelson-Aalen estimate</a> for the 6-MP patients, from the two lines of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;36</a>.
+Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">Standard errors</a> of the <a href="#/def-na-cuhaz-est">Nelson-Aalen estimate</a> for the 6-MP patients, from the two lines of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;40</a>.
 </figcaption><div aria-describedby="fig-var-NA-drug6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/var-NA-drug6mp-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;14: Standard errors of the Nelson-Aalen estimate for the 6-MP patients, from the two lines of Equation&nbsp;36."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/var-NA-drug6mp-plot-1.png" alt="Two increasing step functions of time in weeks, both starting at 0. The one for the second line of the formula lies a little higher from the first event on. Both jump most at the first event, in week 6, and then rise in smaller steps, the largest in weeks 22 and 23." width="672"></a></p>
+<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/var-NA-drug6mp-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;14: Standard errors of the Nelson-Aalen estimate for the 6-MP patients, from the two lines of Equation&nbsp;40."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/var-NA-drug6mp-plot-1.png" alt="Two increasing step functions of time in weeks, both starting at 0. The one for the second line of the formula lies a little higher from the first event on. Both jump most at the first event, in week 6, and then rise in smaller steps, the largest in weeks 22 and 23." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3500,10 +3556,10 @@ Figure&nbsp;15: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def
 </div>
 <p>In <a href="#/fig-km-na-bmt" class="quarto-xref">Figure&nbsp;15</a>, the <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> are very similar for this dataset.</p>
 </section><section class="slide level2"><div id="exr-na-curve-by-hand" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6</strong></span> Compute the Nelson-Aalen (NA) estimated survival curve for the data in <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;4</a>, by hand.</p>
+<p><span class="theorem-title"><strong>Exercise 6</strong></span> Compute the Nelson-Aalen (NA) estimated survival curve for the data in <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;5</a>, by hand.</p>
 </div>
 <div id="sol-na-curve-by-hand" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span><a href="#/exm-km-curve-by-hand" class="quarto-xref">Example&nbsp;7</a> has the same first three steps, so start from the values of <span class="math inline">\(\hat{{\mathbb{h}}}(y)\)</span> in <a href="#/tbl-km-hazard" class="quarto-xref">Table&nbsp;7</a>. Steps 4 and 5 are different.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span><a href="#/exm-km-curve-by-hand" class="quarto-xref">Example&nbsp;7</a> has the same first three steps, so start from the values of <span class="math inline">\(\hat{{\mathbb{h}}}(y)\)</span> in <a href="#/tbl-km-hazard" class="quarto-xref">Table&nbsp;8</a>. Steps 4 and 5 are different.</p>
 <p>This code computes the new quantities:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>na_curve <span class="ot">&lt;-</span></span>
@@ -3533,12 +3589,12 @@ Figure&nbsp;15: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def
 </details>
 </div>
 <p><strong>Step 4: add up the values of <span class="math inline">\(\hat{{\mathbb{h}}}(y)\)</span>.</strong> Let <span class="math inline">\(\hat{{\mathbb{H}}}_{NA}(y) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} \hat{{\mathbb{h}}}(y_j)\)</span> be the <a href="#/def-na-cuhaz-est">Nelson-Aalen cumulative hazard estimate</a>. It starts at 0: let <span class="math inline">\(y_0 \stackrel{\text{def}}{=}0\)</span> and <span class="math inline">\(\hat{{\mathbb{H}}}_{NA}(y_0) \stackrel{\text{def}}{=}0\)</span>. At each exit time <span class="math inline">\(y_k\)</span>, add the new value of <span class="math inline">\(\hat{{\mathbb{h}}}\)</span> to the previous result:</p>
-<p><span id="eq-na-steps-cuhaz"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{39}\]</span></span></p>
-<p><a href="#/tbl-na-cuhaz" class="quarto-xref">Table&nbsp;14</a> adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at <span class="math inline">\(y = 10\)</span>.</p>
+<p><span id="eq-na-steps-cuhaz"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{43}\]</span></span></p>
+<p><a href="#/tbl-na-cuhaz" class="quarto-xref">Table&nbsp;15</a> adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at <span class="math inline">\(y = 10\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">cbind</span>(km_columns[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">8</span>)], na_columns[, <span class="dv">1</span>]), <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-na-cuhaz" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-na-cuhaz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;14: Step 4: <a href="#/def-na-cuhaz-est">Nelson-Aalen cumulative hazard estimate</a> at each exit time.
+Table&nbsp;15: Step 4: <a href="#/def-na-cuhaz-est">Nelson-Aalen cumulative hazard estimate</a> at each exit time.
 </figcaption><div aria-describedby="tbl-na-cuhaz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3615,14 +3671,14 @@ Table&nbsp;14: Step 4: <a href="#/def-na-cuhaz-est">Nelson-Aalen cumulative haza
 </figure>
 </div>
 <p><strong>Step 5: convert the result.</strong> The <a href="#/def-na-cuhaz-est">Nelson-Aalen</a> version of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> is:</p>
-<p><span id="eq-na-steps-survival"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{40}\]</span></span></p>
+<p><span id="eq-na-steps-survival"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{44}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#cor-exp-sum" class="cross-site-xref">product of the exponentials</a>, so this <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> is also a product over the exit times up to <span class="math inline">\(y\)</span>:</p>
-<p><span id="eq-na-steps-product"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{41}\]</span></span></p>
-<p><a href="#/tbl-na-curve" class="quarto-xref">Table&nbsp;15</a> adds this quantity, and leaves out <span class="math inline">\({{\color{red}{d(y)}}}\)</span> and <span class="math inline">\({{\color{teal}{r(y)}}}\)</span>.</p>
+<p><span id="eq-na-steps-product"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{45}\]</span></span></p>
+<p><a href="#/tbl-na-curve" class="quarto-xref">Table&nbsp;16</a> adds this quantity, and leaves out <span class="math inline">\({{\color{red}{d(y)}}}\)</span> and <span class="math inline">\({{\color{teal}{r(y)}}}\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">cbind</span>(km_columns[, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">8</span>)], na_columns), <span class="at">align =</span> <span class="st">"c"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-na-curve" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-na-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;15: Step 5: <a href="#/def-na-cuhaz-est">Nelson-Aalen</a> version of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> at each exit time.
+Table&nbsp;16: Step 5: <a href="#/def-na-cuhaz-est">Nelson-Aalen</a> version of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> at each exit time.
 </figcaption><div aria-describedby="tbl-na-curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -3694,7 +3750,7 @@ Table&nbsp;15: Step 5: <a href="#/def-na-cuhaz-est">Nelson-Aalen</a> version of 
 <p><span class="theorem-title"><strong>Exercise 7</strong></span> Implement the NA <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curve</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> in R.</p>
 </div>
 <div id="sol-na-survfit" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>See <a href="#/tbl-na-curve" class="quarto-xref">Table&nbsp;15</a> in <a href="#/sol-na-curve-by-hand" class="quarto-xref">Solution&nbsp;6</a> for the manual implementation.</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>See <a href="#/tbl-na-curve" class="quarto-xref">Table&nbsp;16</a> in <a href="#/sol-na-curve-by-hand" class="quarto-xref">Solution&nbsp;6</a> for the manual implementation.</p>
 </div>
 </section><section class="slide level2"><div id="exr-na-survfit-check" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8</strong></span> In the setting of <a href="#/exr-na-survfit" class="quarto-xref">Exercise&nbsp;7</a>, check the output of your implementation against the version in the <code>survival</code> package.</p>
@@ -3747,12 +3803,12 @@ Table&nbsp;15: Step 5: <a href="#/def-na-cuhaz-est">Nelson-Aalen</a> version of 
 <span id="cb56-21"><a aria-label="21"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-sol-km-na" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sol-km-na-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for the nine subjects of <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;4</a>.
+Figure&nbsp;16: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for the nine subjects of <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;5</a>.
 </figcaption><div aria-describedby="fig-sol-km-na-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/km-na-fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;16: Kaplan-Meier and Nelson-Aalen estimates of the survival function for the nine subjects of Table&nbsp;4."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/km-na-fig-1.png" alt="Two decreasing step curves from time 1 to 16, which drop at times 3, 7, 10, and 15. The Nelson-Aalen curve is always the higher one. The gap grows from less than 0.01 at time 1 to about 0.03 at time 15." width="672"></a></p>
+<figure><p><a href="nonparametric-survival-analysis_files/figure-revealjs/km-na-fig-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;16: Kaplan-Meier and Nelson-Aalen estimates of the survival function for the nine subjects of Table&nbsp;5."><img data-src="nonparametric-survival-analysis_files/figure-revealjs/km-na-fig-1.png" alt="Two decreasing step curves from time 1 to 16, which drop at times 3, 7, 10, and 15. The Nelson-Aalen curve is always the higher one. The gap grows from less than 0.01 at time 1 to about 0.03 at time 15." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3803,7 +3859,7 @@ Figure&nbsp;16: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def
 \]</span></span></p>
 <p>In R, both estimators are computed from a <code>survfit()</code> object using <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code>.</p>
 </section><section class="slide level2"><div id="exm-emp-isf-drug6mp" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Empirical ISF for 6-MP patients)</strong></span> Using the <code>drug6mp</code> dataset, we compute the empirical ISF for the 6-MP patients. <a href="#/tbl-emp-surv-drug6mp" class="quarto-xref">Table&nbsp;16</a> gives the KM and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> at each relapse time. <a href="#/fig-emp-surv-drug6mp" class="quarto-xref">Figure&nbsp;17</a> plots both curves, and <a href="#/fig-emp-isf-drug6mp" class="quarto-xref">Figure&nbsp;18</a> plots their <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverses</a>.</p>
+<p><span class="theorem-title"><strong>Example 16 (Empirical ISF for 6-MP patients)</strong></span> Using the <code>drug6mp</code> dataset, we compute the empirical ISF for the 6-MP patients. <a href="#/tbl-emp-surv-drug6mp" class="quarto-xref">Table&nbsp;17</a> gives the KM and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> at each relapse time. <a href="#/fig-emp-surv-drug6mp" class="quarto-xref">Figure&nbsp;17</a> plots both curves, and <a href="#/fig-emp-isf-drug6mp" class="quarto-xref">Figure&nbsp;18</a> plots their <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverses</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a><span class="fu">library</span>(KMsurv)</span>
 <span id="cb58-2"><a aria-label="2"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb58-3"><a aria-label="3"></a><span class="fu">library</span>(survival)</span>
@@ -3840,7 +3896,7 @@ Figure&nbsp;16: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def
 <span id="cb58-34"><a aria-label="34"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-emp-surv-drug6mp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-emp-surv-drug6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;16: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for the 6-MP patients.
+Table&nbsp;17: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for the 6-MP patients.
 </figcaption><div aria-describedby="tbl-emp-surv-drug6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -4000,7 +4056,7 @@ Figure&nbsp;18: Empirical inverse survival function <span class="math inline">\(
 </div>
 <p>The rightmost step is drawn out to <span class="math inline">\(p = 1\)</span> for visual continuity only. The <a href="../chapters/intro-to-survival-analysis.html#def-inv-surv-fn">inverse survival function</a> is defined for <span class="math inline">\(0 &lt; p &lt; 1\)</span>; at the boundary, <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(1) = \inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le 1\right\}\mathclose{} = 0\)</span>, since <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(0) = 1\)</span>.</p>
 <p>The empirical <a href="../chapters/intro-to-survival-analysis.html#def-median-survival">median survival time</a> is the smallest event time <span class="math inline">\(t\)</span> at which the estimated survival probability falls to or below 0.5.</p>
-<p>From <a href="#/tbl-emp-surv-drug6mp" class="quarto-xref">Table&nbsp;16</a>:</p>
+<p>From <a href="#/tbl-emp-surv-drug6mp" class="quarto-xref">Table&nbsp;17</a>:</p>
 <ul>
 <li><p><span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.538 &gt; 0.5\)</span> and <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.448 \le 0.5\)</span>, so <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(0.5) = 23\)</span> weeks.</p></li>
 <li><p><span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.557 &gt; 0.5\)</span> and <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.471 \le 0.5\)</span>, so <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}^{-1}(0.5) = 23\)</span> weeks.</p></li>
@@ -4056,7 +4112,7 @@ Figure&nbsp;18: Empirical inverse survival function <span class="math inline">\(
 <!-- wiktionary-link: no-entry: interval censoring -->
 <p><strong>Interval censoring</strong> happens when the exact time <span class="math inline">\(T\)</span> of an event is not known, <!-- check-term-links: allow: a happening such as a death, not a probability event --> but we know that <span class="math inline">\(T\)</span> is after one time <span class="math inline">\(t_1\)</span> of the person’s <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> and no later than another time <span class="math inline">\(t_2\)</span> <span class="citation" data-cites="klein2003survival wikipedia_censoring_statistics"><a href="#/references" role="doc-biblioref" onclick="">[3, p. 71]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
 <!-- def-lhs-ok: what interval censoring tells us about the event time -->
-<p><span id="eq-interval-censoring"><span class="math display">\[T \in (t_1, t_2] \tag{42}\]</span></span></p>
+<p><span id="eq-interval-censoring"><span class="math display">\[T \in (t_1, t_2] \tag{46}\]</span></span></p>
 </div>
 </section><section id="common-examples" class="slide level2 scrollable" data-number="6.2"><h2>
 <span class="header-section-number">6.2</span> Common Examples</h2>
@@ -4094,7 +4150,7 @@ Figure&nbsp;18: Empirical inverse survival function <span class="math inline">\(
 <span id="cb63-14"><a aria-label="14"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-mira-hsv-example" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mira-hsv-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;17: HSV-2 test results for three example participants in the MIRA study. For subjects 28 and 103, the seroconversion time is known only to fall in the interval (15, 18] months. For subject 119, seroconversion occurred in (9, 12] months.
+Table&nbsp;18: HSV-2 test results for three example participants in the MIRA study. For subjects 28 and 103, the seroconversion time is known only to fall in the interval (15, 18] months. For subject 119, seroconversion occurred in (9, 12] months.
 </figcaption><div aria-describedby="tbl-mira-hsv-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -4257,7 +4313,7 @@ Table&nbsp;17: HSV-2 test results for three example participants in the MIRA stu
 <p>Let <span class="math inline">\(T\)</span> be the time of a person’s <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>, and let <span class="math inline">\(V\)</span> be the time at which the person can enter the study, both measured from the same time origin. The event times are <strong>left-truncated</strong> by the entry times if the study only includes people whose event has not happened before they enter <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>:</p>
 <p><span id="eq-left-truncation"><span class="math display">\[
 T &gt; V
-\tag{43}\]</span></span></p>
+\tag{47}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-staggered-entry" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Staggered entry)</strong></span> &nbsp;</p>
@@ -4277,7 +4333,7 @@ T &gt; V
 <p>Let <span class="math inline">\(T\)</span> be the time of a person’s <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>, and let <span class="math inline">\(W\)</span> be the time at which the study looks for people to include, both measured from the same time origin. The event times are <strong>right-truncated</strong> by the times <span class="math inline">\(W\)</span> if the study only includes people whose event has already happened by then <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>:</p>
 <p><span id="eq-right-truncation"><span class="math display">\[
 T \le W
-\tag{44}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-right-truncation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Couples who conceived)</strong></span> &nbsp;</p>
@@ -4296,7 +4352,7 @@ T \le W
 <p>Let <span class="math inline">\(V_i\)</span> be the entry time of person <span class="math inline">\(i\)</span>, and let <span class="math inline">\(\tilde{T}_i\)</span> be the time at which the person’s <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> ends, by the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> or by <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censoring</a>. The <strong>risk set with delayed entry</strong> at time <span class="math inline">\(t\)</span> is the part of the <a href="#/def-risk-set">risk set</a> that has already entered the study:</p>
 <p><span id="eq-delayed-entry-risk-set"><span class="math display">\[
 {\mathcal{R}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\mathopen{}\left\{i\in \mathopen{}\left\{1, \ldots, n\right\}\mathclose{} : t \in (V_i, \tilde{T}_i]\right\}\mathclose{}
-\tag{45}\]</span></span></p>
+\tag{49}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-delayed-entry-risk-set" class="theorem example">
 <p><span class="theorem-title"><strong>Example 20 (Four patients with different entry times)</strong></span> Four patients enter a study at different times since their diagnosis. Patients A, C, and D die, and patient B is <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>:</p>
@@ -4364,7 +4420,7 @@ Figure&nbsp;19: Time from entry to exit for four patients, with dashed lines at 
 <p><a href="#/def-left-truncation">Left truncation</a> is <strong>independent</strong> if the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(T\)</span> and the entry time <span class="math inline">\(V\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>:</p>
 <p><span id="eq-independent-truncation"><span class="math display">\[
 T \perp\!\!\!\perp V
-\tag{46}\]</span></span></p>
+\tag{50}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-independent-truncation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 21 (Two reasons for a late referral)</strong></span> &nbsp;</p>
@@ -4376,7 +4432,7 @@ T \perp\!\!\!\perp V
 <p><span class="theorem-title"><strong>Theorem 7 (With independent truncation, the people under observation have the population’s chance of an event)</strong></span> Let the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(T\)</span> be <a href="#/def-independent-truncation">independently truncated</a> by the entry time <span class="math inline">\(V\)</span>. At any time <span class="math inline">\(t\)</span> at which it is possible to be <a href="#/def-delayed-entry-risk-set">under observation</a>, so that <span class="math inline">\({\Pr\mathopen{}\left(t \in (V, T]\right)\mathclose{}} &gt; 0\)</span>, <!-- check-prose-symbols: allow: the display equation gives both conditional probabilities --> the people under observation have the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> of an event in the next <span class="math inline">\(\Delta\)</span> units of time as everyone in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> who is still event-free, for every positive length <span class="math inline">\(\Delta\)</span>:</p>
 <p><span id="eq-delayed-entry-hazard"><span class="math display">\[
 {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}} = {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}
-\tag{47}\]</span></span></p>
+\tag{51}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Everyone with <span class="math inline">\(t \in (V, T]\)</span> has <span class="math inline">\(T &gt; V\)</span>, so these people are all in the study. Then:</p>
@@ -4394,7 +4450,7 @@ T \perp\!\!\!\perp V
 \\ &amp;= {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}
 \\ &amp;\quad \text{(definition of conditional probability)}
 \end{aligned}
-\tag{48}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-delayed-entry-hazard" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (The chance of death at one year, with and without the late entries)</strong></span> &nbsp;</p>
@@ -4411,7 +4467,7 @@ T \perp\!\!\!\perp V
 \\ &amp;= 0.2
 \\ &amp;\quad \text{(cancel)}
 \end{aligned}
-\tag{49}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <p>If we ignore the entry times, we also include the patients who enter later, as if they had been <a href="#/def-number-at-risk">at risk</a> at year 1. They are the ones with <span class="math inline">\(V = 1\)</span> and <span class="math inline">\(T &gt; 1\)</span>, because the others died before they could enter:</p>
 <p><span id="eq-exm-ignored-entry-hazard"><span class="math display">\[
 \begin{aligned}
@@ -4425,17 +4481,17 @@ T \perp\!\!\!\perp V
 \\ &amp;\approx 0.13
 \\ &amp;\quad \text{(divide)}
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{54}\]</span></span></p>
 <p>This number is smaller than 0.2, the population’s chance of death at year 1.</p>
 </div>
 </section><section class="slide level2"><div id="cor-delayed-entry-hazard" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (With independent truncation, the people under observation have the population’s hazard)</strong></span> By <a href="#/thm-delayed-entry-hazard" class="quarto-xref">Theorem&nbsp;7</a>, if the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(T\)</span> is <a href="#/def-independent-truncation">independently truncated</a> by the entry time <span class="math inline">\(V\)</span>, then the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> among the people <a href="#/def-delayed-entry-risk-set">under observation</a> is the hazard <span class="math inline">\({\mathbb{h}}(t)\)</span> in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>:</p>
 <p><span id="eq-cor-delayed-entry-hazard"><span class="math display">\[
 \lim_{\Delta \to 0} \frac{{{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}}}{\Delta} = {\mathbb{h}}(t)
-\tag{51}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Divide both sides of <a href="#/eq-delayed-entry-hazard" class="quarto-xref">Equation&nbsp;47</a> by <span class="math inline">\(\Delta\)</span>, and let <span class="math inline">\(\Delta\)</span> go to 0. The right side becomes the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> <span class="math inline">\({\mathbb{h}}(t)\)</span>, by its definition.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Divide both sides of <a href="#/eq-delayed-entry-hazard" class="quarto-xref">Equation&nbsp;51</a> by <span class="math inline">\(\Delta\)</span>, and let <span class="math inline">\(\Delta\)</span> go to 0. The right side becomes the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> <span class="math inline">\({\mathbb{h}}(t)\)</span>, by its definition.</p>
 </div>
 </section><section class="slide level2"><div id="exm-dependent-truncation" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Counterexample: referral in the last year of life)</strong></span> &nbsp;</p>
@@ -4449,7 +4505,7 @@ T \perp\!\!\!\perp V
 <p><span class="theorem-title"><strong>Theorem 8 (Ignoring delayed entry never lowers the Kaplan-Meier estimate)</strong></span> In a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> with delayed entry, let <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\)</span> be the <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> from the <a href="#/def-delayed-entry-risk-set">risk sets with delayed entry</a>, and let <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^*\mathopen{}\left(t\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> that treats everyone as if they had entered at time 0. At every time <span class="math inline">\(t\)</span>, the estimate that ignores the entry times is at least as large as the one that uses them:</p>
 <p><span id="eq-ignored-delayed-entry"><span class="math display">\[
 \mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^*\mathopen{}\left(t\right)\mathclose{} \ge {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}
-\tag{52}\]</span></span></p>
+\tag{56}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(t_1, t_2, \ldots\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> times, in increasing order. Both <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> use the same event times and the same numbers of events <span class="math inline">\(d_i\)</span>. They differ in the <a href="#/def-number-at-risk">numbers at risk</a> <span class="math inline">\(r_i\)</span> and <span class="math inline">\(r^*_i\)</span>. Everyone in the <a href="#/def-delayed-entry-risk-set">risk set with delayed entry</a> at <span class="math inline">\(t_i\)</span> is also in the one that ignores the entry times, so <span class="math inline">\(r^*_i\)</span> is at least <span class="math inline">\(r_i\)</span>. The people with an event at <span class="math inline">\(t_i\)</span> are in both sets, so both numbers are at least <span class="math inline">\(d_i\)</span>, which is positive. Each factor of the <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> then satisfies</p>
@@ -4461,14 +4517,14 @@ T \perp\!\!\!\perp V
 \\ &amp;\ge 0
 \\ &amp;\quad \text{(} d_i \le r_i \text{)}
 \end{aligned}
-\tag{53}\]</span></span></p>
-<p>A product of nonnegative factors does not get smaller if some of the factors get larger. The products over the event times <span class="math inline">\(t_i \le t\)</span> then give <a href="#/eq-ignored-delayed-entry" class="quarto-xref">Equation&nbsp;52</a>.</p>
+\tag{57}\]</span></span></p>
+<p>A product of nonnegative factors does not get smaller if some of the factors get larger. The products over the event times <span class="math inline">\(t_i \le t\)</span> then give <a href="#/eq-ignored-delayed-entry" class="quarto-xref">Equation&nbsp;56</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-ignored-delayed-entry" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (Kaplan-Meier estimates for the four patients)</strong></span> <a href="#/tbl-ignored-delayed-entry" class="quarto-xref">Table&nbsp;18</a> computes both <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> for the patients of <a href="#/exm-delayed-entry-risk-set" class="quarto-xref">Example&nbsp;20</a>. Patient D is in the first two <a href="#/def-risk-set">risk sets</a> only if we ignore the entry times. Patient C has entered by time 4 either way.</p>
+<p><span class="theorem-title"><strong>Example 24 (Kaplan-Meier estimates for the four patients)</strong></span> <a href="#/tbl-ignored-delayed-entry" class="quarto-xref">Table&nbsp;19</a> computes both <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> for the patients of <a href="#/exm-delayed-entry-risk-set" class="quarto-xref">Example&nbsp;20</a>. Patient D is in the first two <a href="#/def-risk-set">risk sets</a> only if we ignore the entry times. Patient C has entered by time 4 either way.</p>
 <div id="tbl-ignored-delayed-entry" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ignored-delayed-entry-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;18: <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> for four patients, with and without their entry times
+Table&nbsp;19: <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> for four patients, with and without their entry times
 </figcaption><div aria-describedby="tbl-ignored-delayed-entry-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>

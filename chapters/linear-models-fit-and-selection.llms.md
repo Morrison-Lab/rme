@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 3:47:36 (UTC)
+Last modified: 2026-12-28: 5:09:31 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2432,7 +2432,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 This exact distribution is non-asymptotic: it holds for any [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size $n> p_2$ when the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$.
 
-The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) assumption in [Lemma 1](#lem-rotated-errors): for [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with other [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), the rotated errors are [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated), but they need not be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) assumption in [Lemma 1](#lem-rotated-errors): for [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) with other [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), the rotated errors are [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated), but they need not be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
 > **NOTE:**
 >

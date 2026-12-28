@@ -599,22 +599,94 @@ Figure&nbsp;1: Diagram of <a href="../chapters/logistic-regression.html#def-logi
 </div>
 </section><section id="marginal-risks-from-logistic-regression" class="slide level2 unnumbered"><h2>Marginal risks from logistic regression</h2>
 <div style="column-count: 2; column-gap: 2em;">
-<p><strong>Conditional predicted risk</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-cond-predicted-risk">def</a>) <span id="eqn-56dac1d0" class="equation-anchor-auto"><span class="math display">\[\pi(a, z) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a, Z = z)\]</span></span></p>
-<p><strong>Conditional RD and RR</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-cond-rd">def</a>, <a href="../chapters/odds-ratio-alternatives.html#def-cond-rrr">def</a>) <span id="eqn-bd132bb5" class="equation-anchor-auto"><span class="math display">\[\text{RD}(z) \stackrel{\text{def}}{=}\pi(1, z) - \pi(0, z),
-\qquad \text{RR}(z) \stackrel{\text{def}}{=}\frac{\pi(1, z)}{\pi(0, z)}\]</span></span></p>
-<p><strong>Observed marginal risk</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-risk">def</a>; standardization form by <a href="../chapters/odds-ratio-alternatives.html#thm-observed-marginal-risk">thm</a>) <span id="eqn-0be35eb2" class="equation-anchor-auto"><span class="math display">\[\pi(a) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a) = {\mathbb{E}\mathopen{}\left[\pi(a, Z) \mid A = a\right]\mathclose{}}\]</span></span></p>
-<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-potential-mean">Potential mean</a> and <a href="../chapters/odds-ratio-alternatives.html#def-causal-marginal-risk">causal marginal risk</a></strong> (identification form by <a href="../chapters/odds-ratio-alternatives.html#thm-causal-marginal-risk">thm</a>) <span id="eqn-33867e68" class="equation-anchor-auto"><span class="math display">\[\mu_a \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y^a\right]\mathclose{}},
-\qquad \pi_a \stackrel{\text{def}}{=}\Pr(Y^a = 1) = {\mathbb{E}\mathopen{}\left[\pi(a, Z)\right]\mathclose{}}\]</span></span></p>
-<p><strong>No confounding: observed = causal</strong> (<a href="../chapters/odds-ratio-alternatives.html#cor-observed-equals-causal">cor</a>; the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimands</a> are contrasted in <a href="../chapters/odds-ratio-alternatives.html#rem-observed-vs-causal-marginal-risk">rem</a>) <span id="eqn-9ea10381" class="equation-anchor-auto"><span class="math display">\[Z \perp\!\!\!\perp A \implies \pi(a) = \pi_a\]</span></span></p>
-<p><strong>G-computation estimator</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-g-computation">def</a>; consistent for <span class="math inline">\(\pi_a\)</span> by <a href="../chapters/odds-ratio-alternatives.html#thm-g-computation-consistency">thm</a>) <span id="eqn-36962ff7" class="equation-anchor-auto"><span class="math display">\[\hat\pi_a \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i},
-\qquad \hat\pi_{a,i} \stackrel{\text{def}}{=}\hat\pi(a, z_i)\]</span></span></p>
-<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-predictive-margins">Predictive margins</a></strong> (full-sample form <a href="../chapters/odds-ratio-alternatives.html#def-full-sample-predictive-margin">def</a> is consistent for <span class="math inline">\(\pi_a\)</span> by <a href="../chapters/odds-ratio-alternatives.html#cor-full-sample-pm">cor</a>) <span id="eqn-07dd00a0" class="equation-anchor-auto"><span class="math display">\[\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i},
-\qquad \widehat{\text{PM}}(a) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i} = \hat\pi_a\]</span></span></p>
-<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\(\pi(a)\)</span> by <a href="../chapters/odds-ratio-alternatives.html#thm-subgroup-pm">thm</a>; exactly <span class="math inline">\(\bar Y_a\)</span> by <a href="../chapters/odds-ratio-alternatives.html#lem-subgroup-pm-proportion">lem</a>) <span id="eqn-7183a034" class="equation-anchor-auto"><span class="math display">\[\hat\pi_a(a) \stackrel{\text{def}}{=}\frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a\]</span></span></p>
-<p><strong>Observed marginal RD and RR</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-rd">def</a>, <a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-rr">def</a>) <span id="eqn-d072a447" class="equation-anchor-auto"><span class="math display">\[\text{OMRD} \stackrel{\text{def}}{=}\pi(1) - \pi(0),
-\qquad \text{OMRR} \stackrel{\text{def}}{=}\frac{\pi(1)}{\pi(0)}\]</span></span></p>
-<p><strong>Causal marginal RD and RR</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-causal-marginal-rd">def</a>, <a href="../chapters/odds-ratio-alternatives.html#def-causal-marginal-rr">def</a>) <span id="eqn-f28e507b" class="equation-anchor-auto"><span class="math display">\[\text{CMRD} \stackrel{\text{def}}{=}\pi_1 - \pi_0,
-\qquad \text{CMRR} \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_0}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-cond-predicted-risk">Conditional risk</a></strong></p>
+<p><span id="eq-summary-cond-risk"><span class="math display">\[
+\begin{aligned}
+&amp;{\pi\mathopen{}\left(a, z\right)\mathclose{}}
+\\
+&amp;\quad = {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-cond-rd">Conditional risk difference</a></strong> and <strong><a href="../chapters/odds-ratio-alternatives.html#def-cond-rrr">conditional risk ratio</a></strong></p>
+<p><span id="eq-summary-cond-contrasts"><span class="math display">\[
+\begin{aligned}
+\operatorname{RD}\mathopen{}\left(z\right)\mathclose{} &amp;= {\pi\mathopen{}\left(1, z\right)\mathclose{}} - {\pi\mathopen{}\left(0, z\right)\mathclose{}}
+\\
+\operatorname{RR}\mathopen{}\left(z\right)\mathclose{} &amp;= \frac{{\pi\mathopen{}\left(1, z\right)\mathclose{}}}{{\pi\mathopen{}\left(0, z\right)\mathclose{}}}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-risk">Observed marginal risk</a></strong> (the second form is <a href="../chapters/odds-ratio-alternatives.html#thm-observed-marginal-risk">Theorem: Marginal risk as a conditional expectation</a>)</p>
+<p><span id="eq-summary-observed-risk"><span class="math display">\[
+\begin{aligned}
+{\pi\mathopen{}\left(a\right)\mathclose{}}
+&amp;= {{\Pr\mathopen{}\left(Y= 1 \mid A= a\right)\mathclose{}}}
+\\
+&amp;= {{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}} \mid A= a\right]\mathclose{}}}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-potential-mean">Potential mean</a></strong></p>
+<p><span id="eq-summary-potential-mean"><span class="math display">\[
+\mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
+\tag{6}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-causal-marginal-risk">Causal marginal risk</a></strong> (the second form is <a href="../chapters/odds-ratio-alternatives.html#thm-causal-marginal-risk">Theorem: Causal marginal risk under identification assumptions</a>)</p>
+<p><span id="eq-summary-causal-risk"><span class="math display">\[
+\begin{aligned}
+\pi_{a}
+&amp;= \Pr(Y^{a} = 1)
+\\
+&amp;= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p><strong>No confounding: observed = causal</strong> (<a href="../chapters/odds-ratio-alternatives.html#cor-observed-equals-causal">cor</a>; the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimands</a> are contrasted in <a href="../chapters/odds-ratio-alternatives.html#rem-observed-vs-causal-marginal-risk">rem</a>)</p>
+<p><span id="eq-summary-no-confounding"><span class="math display">\[
+\mathopen{}\left(Z \perp\!\!\!\perp A\right)\mathclose{} \implies \mathopen{}\left({\pi\mathopen{}\left(a\right)\mathclose{}} = \pi_{a}\right)\mathclose{}
+\tag{8}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-g-computation">G-computation</a></strong> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> (<a href="https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent" class="cross-site-xref">consistent</a> for <span class="math inline">\(\pi_{a}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#thm-g-computation-consistency">Theorem: G-computation is consistent for the causal marginal risk</a>)</p>
+<p><span id="eq-summary-g-computation"><span class="math display">\[
+\begin{aligned}
+\hat{\pi}_{a} &amp;= \frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
+\\
+\hat{\pi}_{a, i} &amp;= {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-predictive-margins">Predictive margin</a></strong> over a set <span class="math inline">\(S\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a></p>
+<p><span id="eq-summary-predictive-margin"><span class="math display">\[
+\widehat{\text{PM}}(a\mid S) = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
+\tag{10}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-full-sample-predictive-margin">Full-sample predictive margin</a></strong> (consistent for <span class="math inline">\(\pi_{a}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#cor-full-sample-pm">Corollary: Full-sample predictive margin estimates the causal marginal risk</a>)</p>
+<p><span id="eq-summary-full-sample-margin"><span class="math display">\[
+\begin{aligned}
+\widehat{\text{PM}}(a)
+&amp;= \frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
+\\
+&amp;= \hat{\pi}_{a}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\({\pi\mathopen{}\left(a\right)\mathclose{}}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#thm-subgroup-pm">Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk</a>; exactly <span class="math inline">\(\bar{Y}_{a}\)</span> by <a href="../chapters/odds-ratio-alternatives.html#lem-subgroup-pm-proportion">Lemma: Exposed-subgroup predictive margin reproduces the observed proportion</a>)</p>
+<p><span id="eq-summary-subgroup-margin"><span class="math display">\[
+\begin{aligned}
+\hat{\pi}_{a}(a)
+&amp;= \frac{1}{{n_{a}}} \sum_{i : A_i = a} \hat{\pi}_{a, i}
+\\
+&amp;= \bar{Y}_{a}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-rd">Observed marginal risk difference</a></strong> and <strong><a href="../chapters/odds-ratio-alternatives.html#def-observed-marginal-rr">observed marginal risk ratio</a></strong></p>
+<p><span id="eq-summary-observed-contrasts"><span class="math display">\[
+\begin{aligned}
+\operatorname{OMRD}&amp;= {\pi\mathopen{}\left(1\right)\mathclose{}} - {\pi\mathopen{}\left(0\right)\mathclose{}}
+\\
+\operatorname{OMRR}&amp;= \frac{{\pi\mathopen{}\left(1\right)\mathclose{}}}{{\pi\mathopen{}\left(0\right)\mathclose{}}}
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p><strong><a href="../chapters/odds-ratio-alternatives.html#def-causal-marginal-rd">Causal marginal risk difference</a></strong> and <strong><a href="../chapters/odds-ratio-alternatives.html#def-causal-marginal-rr">causal marginal risk ratio</a></strong></p>
+<p><span id="eq-summary-causal-contrasts"><span class="math display">\[
+\begin{aligned}
+\operatorname{CMRD}&amp;= \pi_{1} - \pi_{0}
+\\
+\operatorname{CMRR}&amp;= \frac{\pi_{1}}{\pi_{0}}
+\end{aligned}
+\tag{14}\]</span></span></p>
 </div>
 <p><strong>Bootstrap SE and CI for marginal contrasts</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-bootstrap-marginal-rd">def</a>; see <a href="https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci" class="cross-site-xref">Bootstrap Confidence Intervals</a> and <a href="../chapters/odds-ratio-alternatives.html#exm-wcgs-marginal-rd">exm</a>): resample the data with replacement <span class="math inline">\(B\)</span> times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of the <span class="math inline">\(B\)</span> estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.</p>
 <p><strong>Collapsibility</strong> (<a href="../chapters/odds-ratio-alternatives.html#def-collapsibility">def</a>): an estimand <span class="math inline">\(\theta\)</span> is collapsible with respect to <span class="math inline">\(Z\)</span> if <span id="eqn-b79ab0d1" class="equation-anchor-auto"><span class="math display">\[\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}\]</span></span> <a href="../chapters/binary-outcome-associations.html#def-RD">Risk differences</a> are collapsible; <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a> and <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> are not collapsible in general (<a href="../chapters/odds-ratio-alternatives.html#thm-collapsibility">thm</a>; counterexample in <a href="../chapters/odds-ratio-alternatives.html#exm-collapsibility">exm</a>).</p>
@@ -703,7 +775,7 @@ Table&nbsp;1: Probability distribution functions
 <p><span id="eqn-e56cc617" class="equation-anchor-auto"><span class="math display">\[\hat{{\mathbb{h}}}_i = \frac{d_i}{r_i}\]</span></span></p>
 <p><span id="eqn-9c46464b" class="equation-anchor-auto"><span class="math display">\[\hat{\kappa}_i = 1 - \hat{{\mathbb{h}}}_i = \frac{r_i - d_i}{r_i}\]</span></span></p>
 <p><span id="eqn-aa706302" class="equation-anchor-auto"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i\]</span></span></p>
-<p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{3}\]</span></span></p>
+<p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{15}\]</span></span></p>
 <h3 id="proportional-hazards-model-structure">Proportional hazards model structure</h3>
 <table class="caption-top">
 <thead><tr class="header">
@@ -742,46 +814,54 @@ Table&nbsp;1: Probability distribution functions
 </tbody>
 </table>
 <h3 id="proportional-hazards-model-partial-likelihood-formula">Proportional hazards model partial likelihood formula:</h3>
-<div id="def-ph-partial-lik" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Cox PH partial likelihood)</strong></span> <span id="eqn-d9ce2acd" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;\stackrel{\text{def}}{=}\frac{{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}}{\sum_{k \in R(t_i)} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)}}}}
-\\
-\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;\stackrel{\text{def}}{=}
-\prod_{{\mathopen{}\left\{i:\ d_i = 1\right\}\mathclose{}}} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-\end{aligned}
-\]</span></span></p>
-<p>where, for the distinct event times <span class="math inline">\(t_1 &lt; \cdots &lt; t_K\)</span> of the data set:</p>
+<div id="def-ph-partial-lik-contribution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Partial likelihood contribution)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: partial likelihood contribution -->
+<!-- check-example-placement: allow: exm-ph-partial-lik-contribution follows it in the chapter; the exam formula sheet lists formulas only -->
+<p>Suppose that a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> holds, and that its <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. Suppose also that no two subjects in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> at the same time. Let <span class="math inline">\(t_1, \dots, t_K\)</span> be the times of the events, in increasing order. For each time <span class="math inline">\(t_i\)</span>:</p>
 <ul>
 <li>
-<span class="math inline">\((i)\)</span> is the subject who fails at <span class="math inline">\(t_i\)</span> (unique under the no-ties assumption);</li>
+<span class="math inline">\((i)\)</span> is the subject who has the event at <span class="math inline">\(t_i\)</span>;</li>
 <li>
-<span class="math inline">\(R(t_i) \stackrel{\text{def}}{=}{\mathopen{}\left\{j : Y_j \ge t_i\right\}\mathclose{}}\)</span> is the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> at <span class="math inline">\(t_i\)</span> (where <span class="math inline">\(Y_j = \min(T_j, C_j)\)</span> is subject <span class="math inline">\(j\)</span>’s observed follow-up time) — the subjects still under observation just before <span class="math inline">\(t_i\)</span>;</li>
+<span class="math inline">\({\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\)</span> is the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> at <span class="math inline">\(t_i\)</span>;</li>
 <li>
-<span class="math inline">\(d_i\)</span> is the number of events at <span class="math inline">\(t_i\)</span> (so <span class="math inline">\(d_i = 1\)</span> when there are no ties);</li>
-<li>
-<span class="math inline">\(\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> is the hazard ratio (<a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a>) for covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</li>
+<span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> of subject <span class="math inline">\(k\)</span>.</li>
 </ul>
+<p>The <strong>partial likelihood contribution</strong> of time <span class="math inline">\(t_i\)</span> is the risk score of the subject who has the event then, divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> risk score of the risk set <span class="citation" data-cites="klein2003survival"><a href="#/survival-analysis" role="doc-biblioref" onclick="">[3, p. 257]</a></span>:</p>
+<p><span id="eq-ph-partial-lik-contribution"><span class="math display">\[
+\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}
+\frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
+\tag{16}\]</span></span></p>
+</div>
+<div id="def-ph-partial-lik" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Partial likelihood, Cox partial likelihood)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: partial likelihood -->
+<!-- check-example-placement: allow: exm-ph-partial-lik follows it in the chapter; the exam formula sheet lists formulas only -->
+<p>Suppose that a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> holds, and that <span class="math inline">\(K\)</span> subjects have the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>, all at different times. The <strong>partial likelihood</strong>, also called the <strong>Cox partial likelihood</strong>, is the <a href="https://morrison-lab.github.io/mds/#def-product" class="cross-site-xref">product</a> of the <a href="#/def-ph-partial-lik-contribution">partial likelihood contributions</a> <span class="math inline">\(\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span> of the <span class="math inline">\(K\)</span> times <span class="citation" data-cites="klein2003survival"><a href="#/survival-analysis" role="doc-biblioref" onclick="">[3, p. 253]</a></span>:</p>
+<p><span id="eq-ph-partial-lik"><span class="math display">\[
+\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+\tag{17}\]</span></span></p>
 </div>
 <h3 id="proportional-hazards-model-baseline-cumulative-hazard-estimator">Proportional hazards model baseline cumulative hazard estimator:</h3>
 <div id="def-breslow-baseline-cuhaz-est" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Breslow estimator of the baseline cumulative hazard)</strong></span> <span id="eqn-10ca1fc3" class="equation-anchor-auto"><span class="math display">\[\hat {\mathbb{H}}_0(t) \stackrel{\text{def}}{=}
-\sum_{t_i \le t} \frac{d_i}{\sum_{k\in R(t_i)} \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)}\]</span></span></p>
-<p>where, for the distinct event times <span class="math inline">\(t_1 &lt; \cdots &lt; t_K\)</span> of the data set:</p>
+<p><span class="theorem-title"><strong>Definition 3 (Breslow estimator of the baseline cumulative hazard, Breslow’s estimator)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: Breslow estimator -->
+<!-- check-example-placement: allow: exm-breslow-baseline-cuhaz-est follows it in the chapter; the exam formula sheet lists formulas only -->
+<p>Let <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> be the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> of a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>. For each distinct <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time <span class="math inline">\(t_i\)</span> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>:</p>
 <ul>
 <li>
-<span class="math inline">\(d_i\)</span> is the number of events at <span class="math inline">\(t_i\)</span>;</li>
+<span class="math inline">\(d_i\)</span> is the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a> at <span class="math inline">\(t_i\)</span>; <!-- check-macro-expansions: allow: d_i counts events here, not a gene -->
+</li>
 <li>
-<span class="math inline">\(R(t_i) \stackrel{\text{def}}{=}{\mathopen{}\left\{j : Y_j \ge t_i\right\}\mathclose{}}\)</span> is the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> at <span class="math inline">\(t_i\)</span> (where <span class="math inline">\(Y_j = \min(T_j, C_j)\)</span> is subject <span class="math inline">\(j\)</span>’s observed follow-up time) — the subjects still under observation just before <span class="math inline">\(t_i\)</span>;</li>
+<span class="math inline">\({\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\)</span> is the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> at <span class="math inline">\(t_i\)</span>, the subjects still <a href="../chapters/nonparametric-survival-analysis.html#def-delayed-entry-risk-set">under observation</a> just before <span class="math inline">\(t_i\)</span>;</li>
 <li>
-<span class="math inline">\(\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> is the hazard ratio (<a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a>) for covariate pattern <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</li>
+<span class="math inline">\({\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> of subject <span class="math inline">\(k\)</span> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>.</li>
 </ul>
-</div>
-<div id="exm-breslow-baseline-cuhaz-est" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Breslow estimator with two event times)</strong></span> Suppose there are two distinct event times <span class="math inline">\(t_1 = 2\)</span> and <span class="math inline">\(t_2 = 4\)</span> (no ties, <span class="math inline">\(d_1 = d_2 = 1\)</span>), with risk-set-weighted totals <span class="math inline">\(\sum_{k \in R(2)} \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) = 10\)</span> and <span class="math inline">\(\sum_{k \in R(4)} \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) = 6\)</span>. Then</p>
-<p><span id="eqn-b36d9d1f" class="equation-anchor-auto"><span class="math display">\[
-\hat{\mathbb{H}}_0(4) = \frac{1}{10} + \frac{1}{6} \approx 0.267 .
-\]</span></span></p>
+<p>The <strong>Breslow estimator</strong>, also called <strong>Breslow’s estimator</strong>, is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> of the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> <span class="math inline">\({\mathbb{H}}_0(t)\)</span> that adds up, over the event times up to and including <span class="math inline">\(t\)</span>, the number of events divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> risk score of the risk set <span class="citation" data-cites="klein2003survival"><a href="#/survival-analysis" role="doc-biblioref" onclick="">[3, p. 283]</a></span>:</p>
+<p><span id="eq-breslow-baseline-cuhaz-est"><span class="math display">\[
+{{\color{blue}{\hat{{\mathbb{H}}}_0(t)}}} \stackrel{\text{def}}{=}
+\sum_{t_i \le t} \frac{d_i}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}}
+\tag{18}\]</span></span></p>
 </div>
 
 
@@ -1181,6 +1261,11 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div id="ref-schwarz1978estimating" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">G. Schwarz, <span>“Estimating the dimension of a model,”</span> <em>The Annals of Statistics</em>, vol. 6, no. 2, pp. 461–464, 1978, Available: <a href="https://doi.org/10.1214/aos/1176344136">https://doi.org/10.1214/aos/1176344136</a>
+</div>
+</div>
+<div id="ref-klein2003survival" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">J. P. Klein and M. L. Moeschberger, <em>Survival analysis: Techniques for censored and truncated data</em>, vol. 1230. Springer, 2003. Available: <a href="https://link.springer.com/book/10.1007/b97377">https://link.springer.com/book/10.1007/b97377</a>
 </div>
 </div>
 </div>

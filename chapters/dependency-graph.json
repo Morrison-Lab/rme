@@ -552,16 +552,6 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli"
   },
   {
-   "id": "pds/random-variables#def-cuhaz",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-cuhaz",
-   "kind": "def",
-   "title": "cuhaz",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cuhaz"
-  },
-  {
    "id": "pds/random-variables#def-discrete-hazard",
    "site": "pds",
    "page": "random-variables",
@@ -1547,7 +1537,7 @@
    "page": "building-cox-models",
    "div": "def-estimated-risk-score",
    "kind": "def",
-   "title": "Estimated Risk Score",
+   "title": "Estimated risk score",
    "external": false,
    "position": 0
   },
@@ -2477,9 +2467,9 @@
    "page": "exam-formula-sheet",
    "div": "def-breslow-baseline-cuhaz-est",
    "kind": "def",
-   "title": "Breslow estimator of the baseline cumulative hazard",
+   "title": "Breslow estimator of the baseline cumulative hazard, Breslow's estimator",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/exam-formula-sheet#def-ph-partial-lik",
@@ -2487,7 +2477,17 @@
    "page": "exam-formula-sheet",
    "div": "def-ph-partial-lik",
    "kind": "def",
-   "title": "Cox PH partial likelihood",
+   "title": "Partial likelihood, Cox partial likelihood",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/exam-formula-sheet#def-ph-partial-lik-contribution",
+   "site": "rme",
+   "page": "exam-formula-sheet",
+   "div": "def-ph-partial-lik-contribution",
+   "kind": "def",
+   "title": "Partial likelihood contribution",
    "external": false,
    "position": 0
   },
@@ -2699,7 +2699,7 @@
    "kind": "cor",
    "title": "Without covariates, the Breslow estimator is the Nelson-Aalen estimator",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-ph-partial-loglik-concave",
@@ -2709,7 +2709,7 @@
    "kind": "cor",
    "title": "The log partial likelihood is concave",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
@@ -2717,9 +2717,9 @@
    "page": "fitting-proportional-hazards-models",
    "div": "def-breslow-baseline-cuhaz-est",
    "kind": "def",
-   "title": "Breslow estimator of the baseline cumulative hazard",
+   "title": "Breslow estimator of the baseline cumulative hazard, Breslow's estimator",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-breslow-ties",
@@ -2729,7 +2729,7 @@
    "kind": "def",
    "title": "Breslow's partial likelihood for tied failures",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-efron-ties",
@@ -2739,7 +2739,7 @@
    "kind": "def",
    "title": "Efron's partial likelihood for tied failures",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-first-order-interval-fail-prob",
@@ -2749,7 +2749,7 @@
    "kind": "def",
    "title": "First-order interval failure probability",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-interval-lik-factor",
@@ -2759,7 +2759,7 @@
    "kind": "def",
    "title": "Per-interval likelihood factor",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-first-order-interval-fail-prob",
@@ -2769,7 +2769,7 @@
    "kind": "def",
    "title": "Proportional-hazards first-order interval failure probability",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-partial-lik",
@@ -2777,7 +2777,17 @@
    "page": "fitting-proportional-hazards-models",
    "div": "def-ph-partial-lik",
    "kind": "def",
-   "title": "Cox PH partial likelihood",
+   "title": "Partial likelihood, Cox partial likelihood",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/fitting-proportional-hazards-models#def-ph-partial-lik-contribution",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "def-ph-partial-lik-contribution",
+   "kind": "def",
+   "title": "Partial likelihood contribution",
    "external": false,
    "position": 0
   },
@@ -2789,7 +2799,7 @@
    "kind": "def",
    "title": "Risk-set covariate covariance matrix",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean",
@@ -2799,7 +2809,7 @@
    "kind": "def",
    "title": "Risk-set covariate mean",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-risk-set-score",
@@ -2809,7 +2819,7 @@
    "kind": "def",
    "title": "Risk-set score total",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-censored-lik",
@@ -2819,7 +2829,7 @@
    "kind": "lem",
    "title": "Censored-data likelihood",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-lik-by-interval",
@@ -2829,7 +2839,7 @@
    "kind": "lem",
    "title": "Likelihood regrouped by interval",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-closes-loop",
@@ -2839,7 +2849,7 @@
    "kind": "lem",
    "title": "The profile likelihood at the MLE recovers the partial likelihood",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-mle",
@@ -2849,7 +2859,7 @@
    "kind": "lem",
    "title": "Profile maximum likelihood estimate of each point mass",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-point-mass",
@@ -2859,7 +2869,7 @@
    "kind": "lem",
    "title": "Point-mass optimality of the profile baseline hazard",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-profile-lik",
@@ -2869,7 +2879,7 @@
    "kind": "lem",
    "title": "Profile likelihood in terms of point masses",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-event-chain-rule",
@@ -2879,7 +2889,7 @@
    "kind": "lem",
    "title": "Chain-rule split of an event factor",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-single-subj-fail",
@@ -2889,7 +2899,7 @@
    "kind": "lem",
    "title": "Single-subject failure probability in a risk set",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-whether-failure",
@@ -2899,7 +2909,7 @@
    "kind": "lem",
    "title": "The whether-a-failure-occurs factor",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-which-subject",
@@ -2909,7 +2919,7 @@
    "kind": "lem",
    "title": "The which-subject-fails factor",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-surv-discretized",
@@ -2919,7 +2929,7 @@
    "kind": "lem",
    "title": "Exact discretization of the survival factor",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
@@ -2929,7 +2939,7 @@
    "kind": "thm",
    "title": "The full Hessian for the coefficients is minus a weighted sum of outer products",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-loglik",
@@ -2939,7 +2949,7 @@
    "kind": "thm",
    "title": "The full log-likelihood is a sum over the subjects",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-score",
@@ -2949,7 +2959,7 @@
    "kind": "thm",
    "title": "The full score is a sum of covariate vectors times observed minus expected events",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
@@ -2959,7 +2969,7 @@
    "kind": "thm",
    "title": "The partial Hessian is minus the sum of the risk-set covariance matrices",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik",
@@ -2969,7 +2979,7 @@
    "kind": "thm",
    "title": "The log partial likelihood is a sum over the event times",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-score",
@@ -2979,7 +2989,7 @@
    "kind": "thm",
    "title": "The partial score is a sum of observed minus expected covariates",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/generalized-additive-models#def-b-spline-basis",
@@ -3877,7 +3887,7 @@
    "page": "intro-to-survival-analysis",
    "div": "def-cuhaz",
    "kind": "def",
-   "title": "cumulative hazard",
+   "title": "Cumulative hazard function, cumulative hazard",
    "external": false,
    "position": 18
   },
@@ -5327,7 +5337,7 @@
    "page": "nonparametric-survival-analysis",
    "div": "def-number-at-risk",
    "kind": "def",
-   "title": "Number at Risk",
+   "title": "Number at risk",
    "external": false,
    "position": 5
   },
@@ -5347,7 +5357,7 @@
    "page": "nonparametric-survival-analysis",
    "div": "def-risk-set",
    "kind": "def",
-   "title": "Risk Set",
+   "title": "Risk set, at-risk set",
    "external": false,
    "position": 4
   },
@@ -5607,7 +5617,7 @@
    "page": "odds-ratio-alternatives",
    "div": "def-g-computation",
    "kind": "def",
-   "title": "G-computation (g-formula, standardization)",
+   "title": "G-computation, g-formula",
    "external": false,
    "position": 15
   },
@@ -5747,7 +5757,7 @@
    "page": "odds-ratio-alternatives",
    "div": "thm-g-computation-consistency",
    "kind": "thm",
-   "title": "Consistency of g-computation",
+   "title": "G-computation is consistent for the causal marginal risk",
    "external": false,
    "position": 16
   },
@@ -6467,7 +6477,7 @@
    "page": "proportional-hazards-models",
    "div": "def-risk-score",
    "kind": "def",
-   "title": "Risk Score (hazard multiplier, partial hazard)",
+   "title": "Risk score, hazard multiplier, partial hazard",
    "external": false,
    "position": 25
   },
@@ -7801,6 +7811,10 @@
   ],
   [
    "rme/building-cox-models#def-estimated-risk-score",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/building-cox-models#def-estimated-risk-score",
    "rme/proportional-hazards-models#def-risk-score"
   ],
   [
@@ -8949,7 +8963,19 @@
   ],
   [
    "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set"
+  ],
+  [
+   "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
    "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
+   "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
+   "rme/proportional-hazards-models#def-base-cuhaz"
+  ],
+  [
+   "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
+   "rme/proportional-hazards-models#def-ph-model"
   ],
   [
    "rme/exam-formula-sheet#def-breslow-baseline-cuhaz-est",
@@ -8957,10 +8983,22 @@
   ],
   [
    "rme/exam-formula-sheet#def-ph-partial-lik",
-   "rme/nonparametric-survival-analysis#def-risk-set"
+   "rme/exam-formula-sheet#def-ph-partial-lik-contribution"
   ],
   [
    "rme/exam-formula-sheet#def-ph-partial-lik",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/exam-formula-sheet#def-ph-partial-lik-contribution",
+   "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
+   "rme/exam-formula-sheet#def-ph-partial-lik-contribution",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/exam-formula-sheet#def-ph-partial-lik-contribution",
    "rme/proportional-hazards-models#def-risk-score"
   ],
   [
@@ -9165,7 +9203,19 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
+   "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
    "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
+   "rme/proportional-hazards-models#def-base-cuhaz"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
+   "rme/proportional-hazards-models#def-ph-model"
   ],
   [
    "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
@@ -9201,10 +9251,22 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#def-ph-partial-lik",
-   "rme/nonparametric-survival-analysis#def-risk-set"
+   "rme/fitting-proportional-hazards-models#def-ph-partial-lik-contribution"
   ],
   [
    "rme/fitting-proportional-hazards-models#def-ph-partial-lik",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-ph-partial-lik-contribution",
+   "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-ph-partial-lik-contribution",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-ph-partial-lik-contribution",
    "rme/proportional-hazards-models#def-risk-score"
   ],
   [
@@ -9222,6 +9284,10 @@
   [
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean",
    "rme/proportional-hazards-models#def-risk-score"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score",
+   "rme/nonparametric-survival-analysis#def-risk-set"
   ],
   [
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-score",
@@ -9997,7 +10063,7 @@
   ],
   [
    "rme/intro-to-survival-analysis#def-cuhaz",
-   "pds/random-variables#def-cuhaz"
+   "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
    "rme/intro-to-survival-analysis#def-discrete-haz-risk",
@@ -10996,6 +11062,10 @@
    "rme/nonparametric-survival-analysis#def-risk-set"
   ],
   [
+   "rme/nonparametric-survival-analysis#def-risk-set",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
    "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
@@ -11213,7 +11283,23 @@
   ],
   [
    "rme/odds-ratio-alternatives#def-g-computation",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-g-computation",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-g-computation",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-g-computation",
    "rme/odds-ratio-alternatives#def-causal-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#def-g-computation",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
   ],
   [
    "rme/odds-ratio-alternatives#def-log-binomial-model",
@@ -11409,7 +11495,15 @@
   ],
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
    "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
@@ -11417,11 +11511,19 @@
   ],
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
-   "rme/binary-outcome-associations#def-risk-epi"
+   "rme/logistic-regression#cor-deriv-expit"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
    "rme/odds-ratio-alternatives#def-causal-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
@@ -11430,6 +11532,10 @@
   [
    "rme/odds-ratio-alternatives#thm-g-computation-consistency",
    "rme/odds-ratio-alternatives#thm-causal-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-g-computation-consistency",
+   "rme/odds-ratio-alternatives#thm-logistic-cond-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-log-binomial-rr",

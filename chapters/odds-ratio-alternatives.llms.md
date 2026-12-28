@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 3:47:36 (UTC)
+Last modified: 2026-12-28: 5:09:31 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -475,9 +475,9 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 >
 > **Definition 1 (Conditional predicted risk, conditional risk)**
 >
-> The **conditional predicted risk** or **conditional risk** of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y$ at level $a$ of an [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ and value $z$ of a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $Z$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) that $Y= 1$, given that the exposure is $a$ and the covariate is $z$. It is denoted $\pi\mathopen{}\left(a, z\right)\mathclose{}$:
+> The **conditional predicted risk** or **conditional risk** of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y$ at level $a$ of an [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ and value $z$ of a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $Z$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) that $Y= 1$, given that the exposure is $a$ and the covariate is $z$. It is denoted ${\pi\mathopen{}\left(a, z\right)\mathclose{}}$:
 >
-> $$\pi\mathopen{}\left(a, z\right)\mathclose{} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
+> $${\pi\mathopen{}\left(a, z\right)\mathclose{}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
 > \tag{17}$$
 
 > **NOTE:**
@@ -511,7 +511,7 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 > risks_at_50
 > ```
 >
-> The [conditional risk](#def-cond-predicted-risk) for Type A men aged 50 is $\pi\mathopen{}\left(1, 50\right)\mathclose{}$. One [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of it is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of those men who developed CHD:
+> The [conditional risk](#def-cond-predicted-risk) for Type A men aged 50 is ${\pi\mathopen{}\left(1, 50\right)\mathclose{}}$. One [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of it is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of those men who developed CHD:
 >
 > $$\begin{aligned}
 > {\hat{\pi}\mathopen{}\left(1, 50\right)\mathclose{}}
@@ -553,12 +553,12 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 >
 > **Theorem 3 (Under logistic regression, the conditional risk is the expit of the linear predictor)** If a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) has a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ and a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $Z$,
 >
-> $${\operatorname{logit}\mathopen{}\left\{\pi\mathopen{}\left(a, z\right)\mathclose{}\right\}\mathclose{}} = \beta_0 + \beta_{A} a+ \beta_Z z
+> $${\operatorname{logit}\mathopen{}\left\{{\pi\mathopen{}\left(a, z\right)\mathclose{}}\right\}\mathclose{}} = \beta_0 + \beta_{A} a+ \beta_Z z
 > \tag{19}$$
 >
-> then the [conditional risk](#def-cond-predicted-risk) $\pi\mathopen{}\left(a, z\right)\mathclose{}$ is the [expit](../chapters/binary-outcome-associations.llms.md#def-expit) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+> then the [conditional risk](#def-cond-predicted-risk) ${\pi\mathopen{}\left(a, z\right)\mathclose{}}$ is the [expit](../chapters/binary-outcome-associations.llms.md#def-expit) of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 >
-> $$\pi\mathopen{}\left(a, z\right)\mathclose{} = {\operatorname{expit}\mathopen{}\left\{\beta_0 + \beta_{A} a+ \beta_Z z\right\}\mathclose{}}
+> $${\pi\mathopen{}\left(a, z\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\beta_0 + \beta_{A} a+ \beta_Z z\right\}\mathclose{}}
 > \tag{20}$$
 
 > **NOTE:**
@@ -566,8 +566,8 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 > *Proof*. The [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) is the [inverse](../chapters/binary-outcome-associations.llms.md#thm-logit-expit) of the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn), so:
 >
 > $$\begin{aligned}
-> \pi\mathopen{}\left(a, z\right)\mathclose{}
-> &= {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\mathopen{}\left(a, z\right)\mathclose{}\right\}\mathclose{}}\right\}\mathclose{}}
+> {\pi\mathopen{}\left(a, z\right)\mathclose{}}
+> &= {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{{\pi\mathopen{}\left(a, z\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
 > && \text{(expit undoes logit)}
 > \\
 > &= {\operatorname{expit}\mathopen{}\left\{\beta_0 + \beta_{A} a+ \beta_Z z\right\}\mathclose{}}
@@ -642,7 +642,7 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 >
 > The **conditional risk difference** at value $z$ of a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) levels 1 and 0, computed from the two [conditional risks](#def-cond-predicted-risk) at $z$. It is denoted $\operatorname{RD}\mathopen{}\left(z\right)\mathclose{}$:
 >
-> $$\operatorname{RD}\mathopen{}\left(z\right)\mathclose{} \stackrel{\text{def}}{=}\pi\mathopen{}\left(1, z\right)\mathclose{} - \pi\mathopen{}\left(0, z\right)\mathclose{}
+> $$\operatorname{RD}\mathopen{}\left(z\right)\mathclose{} \stackrel{\text{def}}{=}{\pi\mathopen{}\left(1, z\right)\mathclose{}} - {\pi\mathopen{}\left(0, z\right)\mathclose{}}
 > \tag{24}$$
 
 > **NOTE:**
@@ -699,7 +699,7 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 >
 > The **conditional risk ratio** at value $z$ of a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) that compares [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level 1 with level 0, computed from the two [conditional risks](#def-cond-predicted-risk) at $z$. It is denoted $\operatorname{RR}\mathopen{}\left(z\right)\mathclose{}$:
 >
-> $$\operatorname{RR}\mathopen{}\left(z\right)\mathclose{} \stackrel{\text{def}}{=}\frac{\pi\mathopen{}\left(1, z\right)\mathclose{}}{\pi\mathopen{}\left(0, z\right)\mathclose{}}
+> $$\operatorname{RR}\mathopen{}\left(z\right)\mathclose{} \stackrel{\text{def}}{=}\frac{{\pi\mathopen{}\left(1, z\right)\mathclose{}}}{{\pi\mathopen{}\left(0, z\right)\mathclose{}}}
 > \tag{26}$$
 
 > **NOTE:**
@@ -772,9 +772,9 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 >
 > **Definition 4 (Observed marginal risk)**
 >
-> The **observed marginal risk** at level $a$ of an [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ is the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y$ among the people whose exposure is $a$ [\[6, Sec. 1.5\]](#ref-hernan2020causal). It is denoted $\pi\mathopen{}\left(a\right)\mathclose{}$:
+> The **observed marginal risk** at level $a$ of an [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ is the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y$ among the people whose exposure is $a$ [\[6, Sec. 1.5\]](#ref-hernan2020causal). It is denoted ${\pi\mathopen{}\left(a\right)\mathclose{}}$:
 >
-> $$\pi\mathopen{}\left(a\right)\mathclose{} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= 1 \mid A= a\right)\mathclose{}}}
+> $${\pi\mathopen{}\left(a\right)\mathclose{}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= 1 \mid A= a\right)\mathclose{}}}
 > \tag{28}$$
 
 > **NOTE:**
@@ -790,7 +790,7 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 > #> [1] 0.112
 > ```
 >
-> The [observed marginal risk](#def-observed-marginal-risk) for Type A men is $\pi\mathopen{}\left(1\right)\mathclose{} = {{\Pr\mathopen{}\left(Y= 1 \mid A= 1\right)\mathclose{}}}$. Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the Type A men who developed CHD:
+> The [observed marginal risk](#def-observed-marginal-risk) for Type A men is ${\pi\mathopen{}\left(1\right)\mathclose{}} = {{\Pr\mathopen{}\left(Y= 1 \mid A= 1\right)\mathclose{}}}$. Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the Type A men who developed CHD:
 >
 > $${\hat{\pi}\mathopen{}\left(1\right)\mathclose{}} = 0.112
 > \tag{29}$$
@@ -821,7 +821,7 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 
 > **NOTE:**
 >
-> *Remark 3* (An average over the covariates). [Definition 4](#def-observed-marginal-risk) [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) over every [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in one step. When a model also conditions on covariates $Z$, the [observed marginal risk](#def-observed-marginal-risk) $\pi\mathopen{}\left(a\right)\mathclose{}$ is an average of the [conditional risks](#def-cond-predicted-risk) $\pi\mathopen{}\left(a, z\right)\mathclose{}$. That average uses the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Z$ among the people with $A= a$.
+> *Remark 3* (An average over the covariates). [Definition 4](#def-observed-marginal-risk) [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) over every [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in one step. When a model also conditions on covariates $Z$, the [observed marginal risk](#def-observed-marginal-risk) ${\pi\mathopen{}\left(a\right)\mathclose{}}$ is an average of the [conditional risks](#def-cond-predicted-risk) ${\pi\mathopen{}\left(a, z\right)\mathclose{}}$. That average uses the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Z$ among the people with $A= a$.
 
 > **NOTE:**
 >
@@ -962,7 +962,7 @@ For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-v
 >
 > [Example 11](#exm-potential-mean) supposes a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the WCGS cohort who would have developed CHD if every man in it had shown Type A behavior. That proportion is the [causal marginal risk](#def-causal-marginal-risk) for Type A behavior:
 >
-> $$\pi_1 = 0.112
+> $$\pi_{1} = 0.112
 > \tag{37}$$
 
 > **NOTE:**
@@ -998,7 +998,7 @@ For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-v
 >
 > **Example 13 (The two values for Type A behavior agree)**
 >
-> [Example 12](#exm-causal-marginal-risk-illustration) supposes a [causal marginal risk](#def-causal-marginal-risk) of $\pi_1 = 0.112$. The [potential mean](#def-potential-mean) computed from it is:
+> [Example 12](#exm-causal-marginal-risk-illustration) supposes a [causal marginal risk](#def-causal-marginal-risk) of $\pi_{1} = 0.112$. The [potential mean](#def-potential-mean) computed from it is:
 >
 > $$\begin{aligned}
 > \mu_1
@@ -1010,7 +1010,7 @@ For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-v
 > \end{aligned}
 > \tag{40}$$
 >
-> The result is equal to $\pi_1$, as [Theorem 5](#thm-causal-marginal-risk-equals-mean) says.
+> The result is equal to $\pi_{1}$, as [Theorem 5](#thm-causal-marginal-risk-equals-mean) says.
 
 Under causal identification assumptions (see [Consistency](../chapters/causal-inference.llms.md#def-consistency), [Conditional Exchangeability](../chapters/causal-inference.llms.md#def-exchangeability), and [Positivity](../chapters/causal-inference.llms.md#def-positivity)), the causal marginal risk $\pi_a$ ([Definition 6](#def-causal-marginal-risk)) can be expressed in terms of observed data:
 
@@ -1159,15 +1159,16 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 
 > **NOTE:**
 >
-> **Definition 7 (G-computation (g-formula, standardization))** **G-computation** (also called the **g-formula** or **[standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization)**) is a [procedure](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm) for estimating the [causal marginal risk](#def-causal-marginal-risk) $\pi_a$ ([Definition 6](#def-causal-marginal-risk)) from observed data [\[7\]](#ref-robins1986new), see also [\[6, Ch. 13\]](#ref-hernan2020causal):
+> **Definition 7 (G-computation, g-formula)**
 >
-> 1.  Fit a regression model for $\hat\pi(a, z) = \widehat{\Pr}(Y = 1 \mid A = a, Z = z)$
-> 2.  For each observation $i$, predict the risk under exposure level $a$, writing $\hat\pi_{a,i} \stackrel{\text{def}}{=}\hat\pi(a, z_i)$ for short
-> 3.  Average these predicted risks over the observed covariate distribution:
+> **G-computation**, also called the **g-formula**, is a [procedure](https://morrison-lab.github.io/win/chapters/13-standardization-parametric-g-formula.html#def-g-formula-algorithm) that [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [causal marginal risk](#def-causal-marginal-risk) $\pi_{a}$ from observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) [\[6, Ch. 13\]](#ref-hernan2020causal), [\[7\]](#ref-robins1986new):
 >
-> $$\hat\pi_a \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i}$$
-
-The following example carries out this procedure on the WCGS data.
+> 1.  Fit a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the [conditional risk](#def-cond-predicted-risk) $\pi\mathopen{}\left(a, z\right)\mathclose{}$. The [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) gives a [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) ${\hat{\pi}\mathopen{}\left(a, z\right)\mathclose{}}$ at every $a$ and $z$.
+> 2.  For each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, compute the fitted value at [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a$ and at the observation’s own [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) value $z_i$. This fitted value is denoted $\hat{\pi}_{a, i}$, as a short form of ${\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}$.
+> 3.  Average these fitted values over all $n$ observations:
+>
+> $$\hat{\pi}_{a} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
+> \tag{43}$$
 
 > **NOTE:**
 >
@@ -1176,7 +1177,7 @@ The following example carries out this procedure on the WCGS data.
 > [G-computation](#def-g-computation) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each [causal marginal risk](#def-causal-marginal-risk) by averaging the [conditional risks](#def-cond-predicted-risk) ${\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}$ over the ages $z_i$ of all $n$ men:
 >
 > $$\hat{\pi}_{a} = \frac{1}{n} \sum_{i=1}^n{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
-> \tag{43}$$
+> \tag{44}$$
 >
 > Show R code
 >
@@ -1208,12 +1209,12 @@ The following example carries out this procedure on the WCGS data.
 > The estimate for Type A behavior is:
 >
 > $$\hat{\pi}_1 = 0.109
-> \tag{44}$$
+> \tag{45}$$
 >
 > The estimate for Type B behavior is:
 >
 > $$\hat{\pi}_0 = 0.052
-> \tag{45}$$
+> \tag{46}$$
 >
 > [Figure 7](#fig-wcgs-causal-marginal-risks) compares them.
 >
@@ -1233,97 +1234,146 @@ The following example carries out this procedure on the WCGS data.
 > >
 > > Figure 7: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [causal marginal risks](#def-causal-marginal-risk) of CHD by 1969 for the two behavior patterns in the WCGS.
 
-Under the identification assumptions of [Theorem 6](#thm-causal-marginal-risk), this procedure consistently estimates the causal marginal risk:
+> **NOTE:**
+>
+> **Theorem 7 (G-computation is consistent for the causal marginal risk)** Suppose:
+>
+> - the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $(Y_i, A_i, Z_i)$, $i = 1, \dots, n$, are drawn [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid) from the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population);
+> - the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for the [conditional risk](#def-cond-predicted-risk) $\pi\mathopen{}\left(a, z\right)\mathclose{}$ is correctly specified, with true [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*$;
+> - the identification assumptions of [Theorem 6](#thm-causal-marginal-risk) hold;
+> - the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of every [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) vector is at most some constant $B$: $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}\right\rVert\mathclose{} \le B$ for every $i$, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}$ is the predictor vector of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ with its [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) set to $a$.
+>
+> Then the [g-computation](#def-g-computation) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\pi}_{a}$ is [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for the [causal marginal risk](#def-causal-marginal-risk) $\pi_{a}$:
+>
+> $$\hat{\pi}_{a} \overset{\scriptstyle p}{\longrightarrow}\pi_{a}
+> \tag{47}$$
 
 > **NOTE:**
 >
-> **Theorem 7 (Consistency of g-computation)** Suppose:
+> *Proof*. Let $\bar{\pi}_{a}$ denote the average of the true [conditional risks](#def-cond-predicted-risk) in the sample:
 >
-> - the data $(Y_i, A_i, Z_i)$, $i = 1, \dots, n$, are [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid) draws from the population;
-> - the outcome regression is correctly specified, so the fitted coefficients are consistent, $\hat\beta \overset{p}{\to} \beta^*$ (standard [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) consistency for a correctly specified GLM; see Agresti [\[8\]](#ref-agresti2015foundations), Chapter 4);
-> - the identification assumptions of [Theorem 6](#thm-causal-marginal-risk) hold;
-> - the predictor vectors are uniformly bounded, $\|x_{a,i}\| \le B < \infty$ (as holds when covariates are bounded).
+> $$\bar{\pi}_{a} = \frac{1}{n} \sum_{i=1}^n{{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}
+> \tag{48}$$
 >
-> Then the g-computation [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) ([Definition 7](#def-g-computation)) is consistent for the causal marginal risk $\pi_a$ ([Definition 6](#def-causal-marginal-risk)):
+> The proof shows that the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\pi}_{a}$ approaches this average, and that the average approaches the [causal marginal risk](#def-causal-marginal-risk).
 >
-> $$\hat\pi_a \overset{p}{\to} \pi_a$$
+> First, consider one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). The [maximum likelihood estimator](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ of a correctly specified [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) is [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) [\[8, Ch. 4\]](#ref-agresti2015foundations):
+>
+> $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\overset{\scriptstyle p}{\longrightarrow}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*
+> \tag{49}$$
+>
+> [Theorem 3](#thm-logistic-cond-risk) gives each conditional risk as the [expit](../chapters/binary-outcome-associations.llms.md#def-expit) of a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). [Corollary: Derivative of expit](../chapters/logistic-regression.llms.md#cor-deriv-expit) gives the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit), which is at most $\tfrac{1}{4}$. By the [mean value theorem](https://en.wikipedia.org/wiki/Mean_value_theorem), the expits of two numbers differ by at most a quarter of the [difference](https://morrison-lab.github.io/mds/#def-difference) between the numbers:
+>
+> $$\begin{aligned}
+> \mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right|\mathclose{}
+> &= \mathopen{}\left|{\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}} - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\}\mathclose{}}\right|\mathclose{}
+> && \text{(both as expits)}
+> \\
+> &\le \tfrac{1}{4} \mathopen{}\left|{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right|\mathclose{}
+> && \text{(mean value theorem)}
+> \\
+> &= \tfrac{1}{4} \mathopen{}\left|{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} {\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right)\mathclose{}}\right|\mathclose{}
+> && \text{(factor out the predictors)}
+> \\
+> &\le \tfrac{1}{4} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}\right\rVert\mathclose{} \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\rVert\mathclose{}
+> && \text{(Cauchy-Schwarz)}
+> \\
+> &\le \tfrac{B}{4} \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\rVert\mathclose{}
+> && \text{(bounded predictors)}
+> \end{aligned}
+> \tag{50}$$
+>
+> The fourth line uses the [Cauchy-Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz).
+>
+> Next, average over all $n$ observations. The last line of [Equation 50](#eq-g-computation-bound) is the same for every $i$. The average is therefore no larger than that line:
+>
+> $$\begin{aligned}
+> \mathopen{}\left|\hat{\pi}_{a} - \bar{\pi}_{a}\right|\mathclose{}
+> &= \mathopen{}\left|\frac{1}{n} \sum_{i=1}^n{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - \frac{1}{n} \sum_{i=1}^n{{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right|\mathclose{}
+> && \text{(definitions)}
+> \\
+> &= \mathopen{}\left|\frac{1}{n} \sum_{i=1}^n{\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right)\mathclose{}}\right|\mathclose{}
+> && \text{(combine the sums)}
+> \\
+> &\le \frac{1}{n} \sum_{i=1}^n\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right|\mathclose{}
+> && \text{(triangle inequality)}
+> \\
+> &\le \tfrac{B}{4} \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\rVert\mathclose{}
+> && \text{(same for every } i \text{)}
+> \\
+> &\overset{\scriptstyle p}{\longrightarrow}0
+> && \text{(consistency of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+> \end{aligned}
+> \tag{51}$$
+>
+> It would not be enough for the terms to [converge](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) one at a time, because the number of terms grows with $n$.
+>
+> Then consider the average of the true risks. The values $z_1, \dots, z_{n}$ are [i.i.d.](https://morrison-lab.github.io/pds/independence.html#def-iid), and each $\pi\mathopen{}\left(a, z_i\right)\mathclose{}$ lies between 0 and 1. So the [weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln) applies:
+>
+> $$\bar{\pi}_{a} \overset{\scriptstyle p}{\longrightarrow}{\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}\right]\mathclose{}}
+> \tag{52}$$
+>
+> The [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is over the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) of $Z$, and [Theorem 6](#thm-causal-marginal-risk) says that it is equal to the causal marginal risk:
+>
+> $${\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}\right]\mathclose{}} = \pi_{a}
+> \tag{53}$$
+>
+> Finally, $\hat{\pi}_{a}$ and $\bar{\pi}_{a}$ get arbitrarily close by [Equation 51](#eq-g-computation-error), and $\bar{\pi}_{a}$ [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to $\pi_{a}$ by [Equation 52](#eq-g-computation-wlln) and [Equation 53](#eq-g-computation-identify). By [Slutsky’s theorem](https://en.wikipedia.org/wiki/Slutsky%27s_theorem), $\hat{\pi}_{a}$ converges in probability to $\pi_{a}$ too, which is [Equation 47](#eq-g-computation-consistent).
+
+> **NOTE:**
+>
+> **Example 17 (G-computation estimates settle down as the sample grows)** Treat the men in the WCGS as a whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), and draw [random samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) from it with replacement. From each of them, compute the [g-computation](#def-g-computation) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\pi}_1$ for Type A behavior. As the number of men drawn grows, the estimates approach the value that all the men in the WCGS give ([Example 16](#exm-wcgs-causal-marginal-risks)):
+>
+> $$\hat{\pi}_1 = 0.109
+> \tag{54}$$
+>
+> [Figure 8](#fig-g-computation-consistency) shows 20 [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of each size. The sizes start at 400 and double each time, because halving the spread takes about four times as many men. The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) close in on the dashed line, as [Theorem 7](#thm-g-computation-consistency) says. The figure illustrates only this narrowing. It cannot show whether the identification assumptions hold for the WCGS.
 >
 > > **NOTE:**
 > >
-> > *Proof*. Split the estimator into the average of the **true** conditional risks plus an estimation-error term:
+> > Show R code
 > >
-> > $$\begin{aligned}
-> > \hat\pi_a
-> > &= \frac{1}{n}\sum_{i=1}^n\hat\pi(a, z_i)
-> > && \text{[definition of the estimator]}
-> > \\
-> > &= \frac{1}{n}\sum_{i=1}^n{{\color{teal}{\pi(a, z_i)}}}
-> > + \frac{1}{n}\sum_{i=1}^n\mathopen{}\left(\hat\pi(a, z_i) - {{\color{teal}{\pi(a, z_i)}}}\right)\mathclose{}
-> > && \text{[add and subtract the true risks]}
-> > \end{aligned}$$
+> > ``` downlit
+> > estimate_type_a_risk <- function(n_men) {
+> >   men <- slice_sample(wcgs_clean, n = n_men, replace = TRUE)
+> >   sample_fit <- glm(
+> >     chd69_binary ~ dibpat + age,
+> >     data = men,
+> >     family = "binomial"
+> >   )
+> >   stopifnot(sample_fit$converged)
+> >   all_type_a <- mutate(men, dibpat = "Type A")
+> >   risks <- predict(sample_fit, newdata = all_type_a, type = "response")
+> >   mean(risks)
+> > }
 > >
-> > The estimation-error term converges to zero in probability. By assumption, the fitted coefficients are consistent, $\hat\beta \overset{p}{\to} \beta^*$. Express the fitted and true [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) as the [logistic](../chapters/binary-outcome-associations.llms.md#def-expit) link of the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $\hat\pi(a, z_i) \stackrel{\text{def}}{=}{\operatorname{expit}\mathopen{}\left\{x_{a,i}'\hat\beta\right\}\mathclose{}}$ and ${{\color{teal}{\pi(a, z_i)}}} \stackrel{\text{def}}{=}{\operatorname{expit}\mathopen{}\left\{x_{a,i}'\beta^*\right\}\mathclose{}}$, and recall that $\operatorname{expit}$ is Lipschitz with constant $\tfrac{1}{4}$ (its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) ${\operatorname{expit}\mathopen{}\left\{u\right\}\mathclose{}}\,(1 - {\operatorname{expit}\mathopen{}\left\{u\right\}\mathclose{}})$ is at most $\tfrac{1}{4}$). Then
+> > set.seed(20261228)
+> > sample_sizes <- 400 * 2^(0:5)
+> > sampled_estimates <- tidyr::expand_grid(n_men = sample_sizes, draw = 1:20)
+> > sampled_estimates$estimate <- purrr::map_dbl(
+> >   sampled_estimates$n_men,
+> >   estimate_type_a_risk
+> > )
 > >
-> > $$\begin{aligned}
-> > \mathopen{}\left|\hat\pi(a, z_i) - {{\color{teal}{\pi(a, z_i)}}}\right|\mathclose{}
-> > &= \mathopen{}\left|{\operatorname{expit}\mathopen{}\left\{x_{a,i}'\hat\beta\right\}\mathclose{}} - {\operatorname{expit}\mathopen{}\left\{x_{a,i}'\beta^*\right\}\mathclose{}}\right|\mathclose{}
-> > && \text{[risk as logistic link of the linear predictor]}
-> > \\
-> > &\le \tfrac{1}{4}\mathopen{}\left|x_{a,i}'\hat\beta - x_{a,i}'\beta^*\right|\mathclose{}
-> > && \text{[$\operatorname{expit}$ is $\tfrac{1}{4}$-Lipschitz, by the mean value theorem]}
-> > \\
-> > &= \tfrac{1}{4}\mathopen{}\left|x_{a,i}'(\hat\beta - \beta^*)\right|\mathclose{}
-> > && \text{[factor out $x_{a,i}'$]}
-> > \\
-> > &\le \tfrac{1}{4}\,\|x_{a,i}\|\,\|\hat\beta - \beta^*\|
-> > && \text{[Cauchy-Schwarz]}
-> > \\
-> > &\le \tfrac{B}{4}\,\|\hat\beta - \beta^*\|
-> > && \text{[boundedness condition $\|x_{a,i}\| \le B$]}
-> > \end{aligned}$$
+> > ggplot2::ggplot(sampled_estimates) +
+> >   ggplot2::aes(x = n_men, y = estimate) +
+> >   ggplot2::geom_hline(yintercept = pi1_hat, linetype = "dashed") +
+> >   ggplot2::geom_point(alpha = 0.5) +
+> >   ggplot2::scale_x_log10(breaks = sample_sizes) + # because sizes double
+> >   ggplot2::labs(x = "Number of men in the sample", y = "Estimate for Type A") +
+> >   ggplot2::theme_bw()
+> > ```
 > >
-> > uniformly in $i$, giving
+> > [![Scatter plot of g-computation estimates against sample size, from 400 to 12,800 men on a log scale, with 20 dots at each size. A dashed line marks the value from the whole WCGS, about 0.11. At 400 men the dots spread from about 0.07 to 0.15. At 12,800 men they all lie within about 0.01 of the line.](odds-ratio-alternatives_files/figure-revealjs/g-computation-consistency-1.png)](odds-ratio-alternatives_files/figure-revealjs/g-computation-consistency-1.png "Figure 8: G-computation estimates of the causal marginal risk of CHD for Type A behavior, from random samples of the men in the WCGS. The dashed line marks the estimate from all of them.")
 > >
-> > $$\frac{1}{n}\sum_{i=1}^n\mathopen{}\left|\hat\pi(a, z_i) - {{\color{teal}{\pi(a, z_i)}}}\right|\mathclose{}
-> > \le \tfrac{B}{4}\,\|\hat\beta - \beta^*\| \overset{p}{\to} 0$$
-> >
-> > (a uniform bound that pointwise convergence of the individual terms, correlated through the shared $\hat\beta$, would not provide on its own). The remaining term averages the true risks over an i.i.d. sample $z_1, \dots, z_n$ from the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) $f_Z$, so the weak law of large numbers gives
-> >
-> > $$\frac{1}{n}\sum_{i=1}^n{{\color{teal}{\pi(a, z_i)}}}
-> > \overset{p}{\to} {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}}.
-> > \qquad \text{[weak law of large numbers]}$$
-> >
-> > Finally, [Theorem 6](#thm-causal-marginal-risk) identifies this [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) with the [causal marginal risk](#def-causal-marginal-risk):
-> >
-> > $${\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}} = \pi_a.
-> > \qquad \text{[causal marginal risk identification]}$$
-> >
-> > Combining the three steps:
-> >
-> > $$\begin{aligned}
-> > \hat\pi_a
-> > &= \frac{1}{n}\sum_{i=1}^n{{\color{teal}{\pi(a, z_i)}}}
-> > + \frac{1}{n}\sum_{i=1}^n\mathopen{}\left(\hat\pi(a, z_i) - {{\color{teal}{\pi(a, z_i)}}}\right)\mathclose{}
-> > && \text{[add-and-subtract decomposition]}
-> > \\
-> > &\overset{p}{\to} {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}} + 0
-> > && \text{[Slutsky's theorem]}
-> > \\
-> > &= {\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi(a, Z)}}}\right]\mathclose{}}
-> > && \text{[additive identity]}
-> > \\
-> > &= \pi_a.
-> > && \text{[causal marginal risk identification]}
-> > \end{aligned}$$
-
-The WCGS estimate $\hat\pi_1$ computed in [Example 16](#exm-wcgs-causal-marginal-risks) is a realization of the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) that [Theorem 7](#thm-g-computation-consistency) covers: as the sample grows, that estimate is guaranteed to converge to the causal marginal risk $\pi_1$.
+> > Figure 8: [G-computation](#def-g-computation) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [causal marginal risk](#def-causal-marginal-risk) of CHD for Type A behavior, from [random samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the men in the WCGS. The dashed line marks the estimate from all of them.
 
 > **NOTE:**
 >
 > **Definition 8 (Predictive margins)** A **predictive margin** is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) that a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value) at one [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a$ for a chosen set $S$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[9\]](#ref-graubard1999predictive):
 >
 > $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a,i}
-> \tag{46}$$
+> \tag{55}$$
 >
 > Here $\hat{\pi}_{a,i}$ is ${\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}$, as in [g-computation](#def-g-computation), and $\mathopen{}\left|S\right|\mathclose{}$ is the number of observations in $S$. The choice of the set $S$ determines the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) of the margin.
 >
@@ -1335,7 +1385,7 @@ The WCGS estimate $\hat\pi_1$ computed in [Example 16](#exm-wcgs-causal-margina
 
 > **NOTE:**
 >
-> *Remark 8* (Two standard sets to average over). Two standard choices of the set $S$ in [Equation 46](#eq-predictive-margin) have names of their own, defined next with one example each:
+> *Remark 8* (Two standard sets to average over). Two standard choices of the set $S$ in [Equation 55](#eq-predictive-margin) have names of their own, defined next with one example each:
 >
 > - the [full-sample predictive margin](#def-full-sample-predictive-margin) [averages](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) over the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)
 > - the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) averages over the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a$
@@ -1345,13 +1395,13 @@ The WCGS estimate $\hat\pi_1$ computed in [Example 16](#exm-wcgs-causal-margina
 > **Definition 9 (Full-sample predictive margin)** The **full-sample predictive margin** is the [predictive margin](#def-predictive-margins) over the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), $S = {\mathopen{}\left\{1, \dots, n\right\}\mathclose{}}$:
 >
 > $$\widehat{\text{PM}}(a) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}
-> \tag{47}$$
+> \tag{56}$$
 >
 > This average is also the [g-computation](#def-g-computation) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\pi}_a$.
 
 > **NOTE:**
 >
-> **Example 17 (Illustration: full-sample predictive margin)** In the WCGS example ([Example 16](#exm-wcgs-causal-marginal-risks)), the [g-computation](#def-g-computation) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\pi}_1$ is simultaneously the [full-sample predictive margin](#def-full-sample-predictive-margin) $\widehat{\text{PM}}(1)$: both are the same average $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{1,i}$ of the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) under Type A over the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). [Figure 8](#fig-full-sample-pm) shows those fitted risks and their average. The [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) has one [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) per [percentage point](https://en.wikipedia.org/wiki/Percentage_point), because its values lie between 6% and 22%.
+> **Example 18 (Illustration: full-sample predictive margin)** In the WCGS example ([Example 16](#exm-wcgs-causal-marginal-risks)), the [g-computation](#def-g-computation) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\pi}_1$ is simultaneously the [full-sample predictive margin](#def-full-sample-predictive-margin) $\widehat{\text{PM}}(1)$: both are the same average $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{1,i}$ of the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) under Type A over the whole [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). [Figure 9](#fig-full-sample-pm) shows those fitted risks and their average. The [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) has one [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) per [percentage point](https://en.wikipedia.org/wiki/Percentage_point), because its values lie between 6% and 22%.
 >
 > > **NOTE:**
 > >
@@ -1370,24 +1420,24 @@ The WCGS estimate $\hat\pi_1$ computed in [Example 16](#exm-wcgs-causal-margina
 > >   theme_bw()
 > > ```
 > >
-> > [![Histogram of the fitted risks of CHD for all men if each were Type A. The bars run from about 0.06 to 0.22. They are tallest at the lowest risks and shrink toward the highest ones. A red vertical line marks the average, about 0.11.](odds-ratio-alternatives_files/figure-revealjs/full-sample-pm-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/full-sample-pm-plot-1.png "Figure 8: Fitted risks of coronary heart disease if every man in the Western Collaborative Group Study were Type A. The red line marks their average, the full-sample predictive margin.")
+> > [![Histogram of the fitted risks of CHD for all men if each were Type A. The bars run from about 0.06 to 0.22. They are tallest at the lowest risks and shrink toward the highest ones. A red vertical line marks the average, about 0.11.](odds-ratio-alternatives_files/figure-revealjs/full-sample-pm-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/full-sample-pm-plot-1.png "Figure 9: Fitted risks of coronary heart disease if every man in the Western Collaborative Group Study were Type A. The red line marks their average, the full-sample predictive margin.")
 > >
-> > Figure 8: [Fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease if every man in the Western Collaborative Group Study were Type A. The red line marks their average, the [full-sample predictive margin](#def-full-sample-predictive-margin).
+> > Figure 9: [Fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease if every man in the Western Collaborative Group Study were Type A. The red line marks their average, the [full-sample predictive margin](#def-full-sample-predictive-margin).
 
-Because the [full-sample predictive margin](#def-full-sample-predictive-margin) is defined identically to the g-computation [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) ([Example 17](#exm-full-sample-pm)), it inherits the same consistency guarantee:
+Because the [full-sample predictive margin](#def-full-sample-predictive-margin) is defined identically to the g-computation [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) ([Example 18](#exm-full-sample-pm)), it inherits the same consistency guarantee:
 
 > **NOTE:**
 >
-> **Corollary 4 (Full-sample predictive margin estimates the causal marginal risk)** The [full-sample predictive margin](#def-full-sample-predictive-margin) is [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for the [causal marginal risk](#def-causal-marginal-risk) $\pi_a$, under the conditions of [Theorem 7](#thm-g-computation-consistency):
+> **Corollary 4 (Full-sample predictive margin estimates the causal marginal risk)** The [full-sample predictive margin](#def-full-sample-predictive-margin) is [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for the [causal marginal risk](#def-causal-marginal-risk) $\pi_{a}$, under the conditions of [Theorem 7](#thm-g-computation-consistency):
 >
-> $$\widehat{\text{PM}}(a) \overset{\scriptstyle p}{\longrightarrow}\pi_a
-> \tag{48}$$
+> $$\widehat{\text{PM}}(a) \overset{\scriptstyle p}{\longrightarrow}\pi_{a}
+> \tag{57}$$
 >
 > > **NOTE:**
 > >
-> > *Proof*. The [full-sample predictive margin](#def-full-sample-predictive-margin) $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}$ is, term for term, the [g-computation](#def-g-computation) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\pi}_a$. So its [consistency](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_a$ is exactly [Theorem 7](#thm-g-computation-consistency).
+> > *Proof*. The [full-sample predictive margin](#def-full-sample-predictive-margin) $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}$ is, term for term, the [g-computation](#def-g-computation) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\pi}_a$. So its [consistency](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_{a}$ is exactly [Theorem 7](#thm-g-computation-consistency).
 
-The WCGS [predictive margin](#def-predictive-margins) computed in [Example 17](#exm-full-sample-pm) is therefore consistent for the [causal marginal risk](#def-causal-marginal-risk) $\pi_1$ by [Corollary 4](#cor-full-sample-pm).
+The WCGS [predictive margin](#def-predictive-margins) computed in [Example 18](#exm-full-sample-pm) is therefore consistent for the [causal marginal risk](#def-causal-marginal-risk) $\pi_1$ by [Corollary 4](#cor-full-sample-pm).
 
 > **NOTE:**
 >
@@ -1396,13 +1446,13 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 17](
 > The **exposed-subgroup predictive margin** is the [predictive margin](#def-predictive-margins) over only the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose observed [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is $A= a$, $S = {{\mathopen{}\left\{i : A_i = a\right\}\mathclose{}}}$. It is denoted $\hat{\pi}_a(a)$:
 >
 > $$\hat{\pi}_a(a) \stackrel{\text{def}}{=}\frac{1}{{n_{a}}} \sum_{i : A_i = a} \hat{\pi}_{a,i}
-> \tag{49}$$
+> \tag{58}$$
 >
 > Here ${n_{a}}$ is the number of observations with $A_i = a$. The subscript records the exposure level at which the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value) the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi), and the [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) records the subgroup over which the margin [averages](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) them. The [full-sample predictive margin](#def-full-sample-predictive-margin) $\hat{\pi}_a$ averages over every observation instead.
 
 > **NOTE:**
 >
-> **Example 18 (Illustration: exposed-subgroup predictive margin)** Continuing [Example 10](#exm-observed-marginal-risk), where the exposed ($A = 1$) have $\Pr(Z = 1 \mid A = 1) = 0.329$ and age-specific risks $\pi(1, 0) = 0.089$ and $\pi(1, 1) = 0.159$, averaging the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over the exposed subgroup gives:
+> **Example 19 (Illustration: exposed-subgroup predictive margin)** Continuing [Example 10](#exm-observed-marginal-risk), where the exposed ($A = 1$) have $\Pr(Z = 1 \mid A = 1) = 0.329$ and age-specific risks $\pi(1, 0) = 0.089$ and $\pi(1, 1) = 0.159$, averaging the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over the exposed subgroup gives:
 >
 > $$\begin{aligned}
 > \hat{\pi}_1(1)
@@ -1413,11 +1463,11 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 17](
 > &= 0.112
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{50}$$
+> \tag{59}$$
 >
 > This margin coincides with the [observed marginal risk](#def-observed-marginal-risk) $\pi(1) = 0.112$ ([Example 10](#exm-observed-marginal-risk)), not the [causal marginal risk](#def-causal-marginal-risk) $\pi_1 = 0.109$ ([Example 14](#exm-causal-marginal-risk)).
 >
-> [Figure 9](#fig-subgroup-pm) draws this margin as the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) area of two bars.
+> [Figure 10](#fig-subgroup-pm) draws this margin as the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) area of two bars.
 >
 > > **NOTE:**
 > >
@@ -1440,9 +1490,9 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 17](
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two bars side by side whose widths add up to 1. Men under 50 are about two thirds of the width, with risk about 0.09. Men 50 or older are the other third, with risk about 0.16. A red horizontal line marks the average risk, about 0.11.](odds-ratio-alternatives_files/figure-revealjs/subgroup-pm-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/subgroup-pm-plot-1.png "Figure 9: Risk of coronary heart disease among the Type A men, by age group. Each bar’s width is the group’s share of the Type A men. The red line marks the average risk, the exposed-subgroup predictive margin.")
+> > [![Two bars side by side whose widths add up to 1. Men under 50 are about two thirds of the width, with risk about 0.09. Men 50 or older are the other third, with risk about 0.16. A red horizontal line marks the average risk, about 0.11.](odds-ratio-alternatives_files/figure-revealjs/subgroup-pm-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/subgroup-pm-plot-1.png "Figure 10: Risk of coronary heart disease among the Type A men, by age group. Each bar’s width is the group’s share of the Type A men. The red line marks the average risk, the exposed-subgroup predictive margin.")
 > >
-> > Figure 9: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease among the Type A men, by age group. Each bar’s width is the group’s share of the Type A men. The red line marks the average risk, the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin).
+> > Figure 10: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease among the Type A men, by age group. Each bar’s width is the group’s share of the Type A men. The red line marks the average risk, the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin).
 
 > **NOTE:**
 >
@@ -1452,10 +1502,10 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 17](
 > - the outcome regression is correctly specified,
 > - and, as in [Theorem 7](#thm-g-computation-consistency), the [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of every [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is at most some constant $B$: $\mathopen{}\left\lVert x_{a,i}\right\rVert\mathclose{} \le B$ for every $i$.
 >
-> Then the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) is [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for the [observed marginal risk](#def-observed-marginal-risk) $\pi\mathopen{}\left(a\right)\mathclose{}$:
+> Then the [exposed-subgroup predictive margin](#def-subgroup-predictive-margin) is [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for the [observed marginal risk](#def-observed-marginal-risk) ${\pi\mathopen{}\left(a\right)\mathclose{}}$:
 >
-> $$\hat{\pi}_a(a) \overset{\scriptstyle p}{\longrightarrow}\pi\mathopen{}\left(a\right)\mathclose{}
-> \tag{51}$$
+> $$\hat{\pi}_a(a) \overset{\scriptstyle p}{\longrightarrow}{\pi\mathopen{}\left(a\right)\mathclose{}}
+> \tag{60}$$
 >
 > > **NOTE:**
 > >
@@ -1466,38 +1516,38 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 17](
 > > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
 > > && \text{[definition]}
 > > \\
-> > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}
-> > + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right)\mathclose{}}
+> > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
+> > + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
 > > && \text{[split each fitted risk]}
 > > \end{aligned}
-> > \tag{52}$$
+> > \tag{61}$$
 > >
 > > The estimation-error term converges to zero in probability by the same bounded-predictor Lipschitz bound as in [Theorem 7](#thm-g-computation-consistency):
 > >
 > > $$\begin{aligned}
-> > \frac{1}{{n_{a}}}\sum_{i : A_i = a}\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}\right|\mathclose{}
+> > \frac{1}{{n_{a}}}\sum_{i : A_i = a}\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
 > > &\le \tfrac{B}{4}\,\mathopen{}\left\lVert\hat{\beta}- \beta^*\right\rVert\mathclose{}
 > > && \text{[Lipschitz bound]}
 > > \\
 > > &\overset{\scriptstyle p}{\longrightarrow}0
 > > && \text{[consistency of } \hat{\beta}\text{]}
 > > \end{aligned}
-> > \tag{53}$$
+> > \tag{62}$$
 > >
 > > The [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with $A_i = a$ are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $Z$ in the exposed subgroup. So the weak law of large numbers gives:
 > >
-> > $$\frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}
-> > \overset{\scriptstyle p}{\longrightarrow}{{\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}} \mid A= a\right]\mathclose{}}}
-> > \tag{54}$$
+> > $$\frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
+> > \overset{\scriptstyle p}{\longrightarrow}{{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid A= a\right]\mathclose{}}}
+> > \tag{63}$$
 > >
 > > Finally, [Theorem 4](#thm-observed-marginal-risk) identifies this [conditional expectation](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) with the observed marginal risk:
 > >
-> > $${{\mathbb{E}\mathopen{}\left[{{\color{teal}{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}} \mid A= a\right]\mathclose{}}} = \pi\mathopen{}\left(a\right)\mathclose{}
-> > \tag{55}$$
+> > $${{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid A= a\right]\mathclose{}}} = {\pi\mathopen{}\left(a\right)\mathclose{}}
+> > \tag{64}$$
 > >
-> > Combining the three steps gives [Equation 51](#eq-subgroup-pm-consistent).
+> > Combining the three steps gives [Equation 60](#eq-subgroup-pm-consistent).
 
-The WCGS exposed-subgroup predictive margin from [Example 18](#exm-subgroup-pm) is therefore consistent for the observed marginal risk $\pi(1)$ by [Theorem 8](#thm-subgroup-pm). So the agreement in [Example 18](#exm-subgroup-pm) between that margin and the observed marginal risk is no coincidence.
+The WCGS exposed-subgroup predictive margin from [Example 19](#exm-subgroup-pm) is therefore consistent for the observed marginal risk $\pi(1)$ by [Theorem 8](#thm-subgroup-pm). So the agreement in [Example 19](#exm-subgroup-pm) between that margin and the observed marginal risk is no coincidence.
 
 > **NOTE:**
 >
@@ -1513,7 +1563,7 @@ The WCGS exposed-subgroup predictive margin from [Example 18](#exm-subgroup-pm)
 > > $$\sum_{i : A_i = a} (Y_i - \hat{\mu}_i) = 0,
 > > \quad\text{i.e.}\quad
 > > \sum_{i : A_i = a} \hat{\mu}_i = \sum_{i : A_i = a} Y_i.
-> > \tag{56}$$
+> > \tag{65}$$
 > >
 > > (For the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), which has no indicator column of its own, the same identity follows by subtracting the non-reference indicator score equations from the intercept score equation $\sum_{i=1}^{n} (Y_i - \hat{\mu}_i) = 0$.)
 > >
@@ -1524,7 +1574,7 @@ The following example applies these [predictive margins](#def-predictive-margins
 
 > **NOTE:**
 >
-> **Example 19 (Estimated observed marginal risks (WCGS))** Continuing the WCGS example ([Example 16](#exm-wcgs-causal-marginal-risks)), the **[observed marginal risks](#def-observed-marginal-risk)** $\pi(a) = \Pr(Y=1 \mid A=a)$ can be estimated in two equivalent ways.
+> **Example 20 (Estimated observed marginal risks (WCGS))** Continuing the WCGS example ([Example 16](#exm-wcgs-causal-marginal-risks)), the **[observed marginal risks](#def-observed-marginal-risk)** $\pi(a) = \Pr(Y=1 \mid A=a)$ can be estimated in two equivalent ways.
 >
 > Directly, as the [sample proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of events within each exposure group:
 >
@@ -1561,14 +1611,14 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 >
 > **Definition 11 (Observed marginal risk difference, OMRD, associational risk difference)**
 >
-> The **observed marginal risk difference**, also called the **OMRD** or the **associational risk difference**, is the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) levels 1 and 0, computed from the two [observed marginal risks](#def-observed-marginal-risk) [\[6, Sec. 1.5\]](#ref-hernan2020causal). It is denoted $\text{OMRD}$:
+> The **observed marginal risk difference**, also called the **OMRD** or the **associational risk difference**, is the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) levels 1 and 0, computed from the two [observed marginal risks](#def-observed-marginal-risk) [\[6, Sec. 1.5\]](#ref-hernan2020causal). It is denoted $\operatorname{OMRD}$:
 >
-> $$\text{OMRD} \stackrel{\text{def}}{=}\pi\mathopen{}\left(1\right)\mathclose{} - \pi\mathopen{}\left(0\right)\mathclose{}
-> \tag{57}$$
+> $$\operatorname{OMRD}\stackrel{\text{def}}{=}{\pi\mathopen{}\left(1\right)\mathclose{}} - {\pi\mathopen{}\left(0\right)\mathclose{}}
+> \tag{66}$$
 
 > **NOTE:**
 >
-> **Example 20 (Estimated observed marginal risk difference in the WCGS)** [Example 19](#exm-wcgs-observed-marginal-risks) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the two [observed marginal risks](#def-observed-marginal-risk) of CHD, ${\hat{\pi}\mathopen{}\left(1\right)\mathclose{}}$ for Type A men and ${\hat{\pi}\mathopen{}\left(0\right)\mathclose{}}$ for Type B men. The [observed marginal risk difference](#def-observed-marginal-rd) is estimated by their difference:
+> **Example 21 (Estimated observed marginal risk difference in the WCGS)** [Example 20](#exm-wcgs-observed-marginal-risks) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the two [observed marginal risks](#def-observed-marginal-risk) of CHD, ${\hat{\pi}\mathopen{}\left(1\right)\mathclose{}}$ for Type A men and ${\hat{\pi}\mathopen{}\left(0\right)\mathclose{}}$ for Type B men. The [observed marginal risk difference](#def-observed-marginal-rd) is estimated by their difference:
 >
 > Show R code
 >
@@ -1579,7 +1629,7 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 > ```
 >
 > $$\begin{aligned}
-> \widehat{\text{OMRD}}
+> \widehat{\operatorname{OMRD}}
 > &= {\hat{\pi}\mathopen{}\left(1\right)\mathclose{}} - {\hat{\pi}\mathopen{}\left(0\right)\mathclose{}}
 > && \text{(definition)}
 > \\
@@ -1589,9 +1639,9 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 > &\approx 0.0615
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{58}$$
+> \tag{67}$$
 >
-> [Figure 10](#fig-observed-marginal-rd) draws the estimate as the length of the line between the two observed marginal risks.
+> [Figure 11](#fig-observed-marginal-rd) draws the estimate as the length of the line between the two observed marginal risks.
 >
 > > **NOTE:**
 > >
@@ -1613,22 +1663,22 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two dots on a horizontal axis for the estimated risk of CHD, joined by a line. The dot for Type B men is at about 0.05. The dot for Type A men is at about 0.11. The line between them is about 0.06 long.](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rd-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rd-plot-1.png "Figure 10: Estimated observed marginal risks of CHD in the WCGS. The line between them shows the observed marginal risk difference.")
+> > [![Two dots on a horizontal axis for the estimated risk of CHD, joined by a line. The dot for Type B men is at about 0.05. The dot for Type A men is at about 0.11. The line between them is about 0.06 long.](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rd-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rd-plot-1.png "Figure 11: Estimated observed marginal risks of CHD in the WCGS. The line between them shows the observed marginal risk difference.")
 > >
-> > Figure 10: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD in the WCGS. The line between them shows the [observed marginal risk difference](#def-observed-marginal-rd).
+> > Figure 11: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD in the WCGS. The line between them shows the [observed marginal risk difference](#def-observed-marginal-rd).
 
 > **NOTE:**
 >
 > **Definition 12 (Causal marginal risk difference, CMRD, causal risk difference)**
 >
-> The **causal marginal risk difference**, also called the **CMRD** or the **causal risk difference**, is the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) levels 1 and 0, computed from the two [causal marginal risks](#def-causal-marginal-risk) [\[6, Sec. 1.3\]](#ref-hernan2020causal). It is denoted $\text{CMRD}$:
+> The **causal marginal risk difference**, also called the **CMRD** or the **causal risk difference**, is the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) levels 1 and 0, computed from the two [causal marginal risks](#def-causal-marginal-risk) [\[6, Sec. 1.3\]](#ref-hernan2020causal). It is denoted $\operatorname{CMRD}$:
 >
-> $$\text{CMRD} \stackrel{\text{def}}{=}\pi_1 - \pi_0
-> \tag{59}$$
+> $$\operatorname{CMRD}\stackrel{\text{def}}{=}\pi_{1} - \pi_{0}
+> \tag{68}$$
 
 > **NOTE:**
 >
-> **Example 21 (Estimated causal marginal risk difference in the WCGS)** [Example 16](#exm-wcgs-causal-marginal-risks) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the two [causal marginal risks](#def-causal-marginal-risk) of CHD, $\hat{\pi}_1$ for Type A behavior and $\hat{\pi}_0$ for Type B behavior. The [causal marginal risk difference](#def-causal-marginal-rd) is estimated by their difference:
+> **Example 22 (Estimated causal marginal risk difference in the WCGS)** [Example 16](#exm-wcgs-causal-marginal-risks) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the two [causal marginal risks](#def-causal-marginal-risk) of CHD, $\hat{\pi}_1$ for Type A behavior and $\hat{\pi}_0$ for Type B behavior. The [causal marginal risk difference](#def-causal-marginal-rd) is estimated by their difference:
 >
 > Show R code
 >
@@ -1639,7 +1689,7 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 > ```
 >
 > $$\begin{aligned}
-> \widehat{\text{CMRD}}
+> \widehat{\operatorname{CMRD}}
 > &= \hat{\pi}_1 - \hat{\pi}_0
 > && \text{(definition)}
 > \\
@@ -1649,9 +1699,9 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 > &\approx 0.0562
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{60}$$
+> \tag{69}$$
 >
-> [Figure 11](#fig-causal-marginal-rd) compares this estimate with the [observed marginal risk difference](#def-observed-marginal-rd) from [Example 20](#exm-observed-marginal-rd). The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) causal marginal risk difference is smaller, since [g-computation](#def-g-computation) adjusts for age, and Type A men are older on average:
+> [Figure 12](#fig-causal-marginal-rd) compares this estimate with the [observed marginal risk difference](#def-observed-marginal-rd) from [Example 21](#exm-observed-marginal-rd). The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) causal marginal risk difference is smaller, since [g-computation](#def-g-computation) adjusts for age, and Type A men are older on average:
 >
 > Show R code
 >
@@ -1679,9 +1729,9 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two bars of estimated risk differences between Type A and Type B behavior. The bar for the observed marginal risk difference is at about 0.062. The bar for the causal marginal risk difference is lower, at about 0.056.](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rd-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rd-plot-1.png "Figure 11: Estimated observed marginal risk difference and causal marginal risk difference of CHD, Type A minus Type B.")
+> > [![Two bars of estimated risk differences between Type A and Type B behavior. The bar for the observed marginal risk difference is at about 0.062. The bar for the causal marginal risk difference is lower, at about 0.056.](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rd-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rd-plot-1.png "Figure 12: Estimated observed marginal risk difference and causal marginal risk difference of CHD, Type A minus Type B.")
 > >
-> > Figure 11: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [observed marginal risk difference](#def-observed-marginal-rd) and [causal marginal risk difference](#def-causal-marginal-rd) of CHD, Type A minus Type B.
+> > Figure 12: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [observed marginal risk difference](#def-observed-marginal-rd) and [causal marginal risk difference](#def-causal-marginal-rd) of CHD, Type A minus Type B.
 
 #### Standard errors and confidence intervals
 
@@ -1708,7 +1758,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 
 > **NOTE:**
 >
-> **Example 22 (Example: CHD risk and behavioral pattern)** We’ll use the Western Collaborative Group Study (WCGS) data to illustrate computing marginal risk differences from a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression).
+> **Example 23 (Example: CHD risk and behavioral pattern)** We’ll use the Western Collaborative Group Study (WCGS) data to illustrate computing marginal risk differences from a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression).
 >
 > The research question is: what is the marginal effect of Type A behavioral pattern on CHD risk, adjusting for age?
 >
@@ -1731,7 +1781,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 >
 > ##### Compute the point estimate
 >
-> We define helper functions for [g-computation](#def-g-computation) — these helper functions are reused in the bootstrap loop of [Section 2.1.2.0.3](#sec-wcgs-rd-bootstrap-ci) — and extract the point estimate already computed in [Example 21](#exm-causal-marginal-rd) for the contrast comparing Type A to Type B behavioral patterns:
+> We define helper functions for [g-computation](#def-g-computation) — these helper functions are reused in the bootstrap loop of [Section 2.1.2.0.3](#sec-wcgs-rd-bootstrap-ci) — and extract the point estimate already computed in [Example 22](#exm-causal-marginal-rd) for the contrast comparing Type A to Type B behavioral patterns:
 >
 > Show R code
 >
@@ -1882,7 +1932,7 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 >
 > ##### Visualize the bootstrap distribution
 >
-> We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) to assess the [sampling distribution](https://morrison-lab.github.io/sds/estimation.html#def-sampling-distribution) of our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ([Figure 12](#fig-bootstrap-dist)):
+> We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) to assess the [sampling distribution](https://morrison-lab.github.io/sds/estimation.html#def-sampling-distribution) of our [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ([Figure 13](#fig-bootstrap-dist)):
 >
 > > **NOTE:**
 > >
@@ -1924,9 +1974,9 @@ The bootstrap is a resampling method that allows us to estimate the sampling dis
 > >   theme_minimal()
 > > ```
 > >
-> > [![Histogram of 300 bootstrap estimates of the marginal risk difference, from about 0.03 to 0.08, with most between 0.045 and 0.07. A dashed red line marks the point estimate, about 0.056. Dotted green lines mark the 95% confidence limits, about 0.037 and 0.073.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-5-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 12: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.")
+> > [![Histogram of 300 bootstrap estimates of the marginal risk difference, from about 0.03 to 0.08, with most between 0.045 and 0.07. A dashed red line marks the point estimate, about 0.056. Dotted green lines mark the 95% confidence limits, about 0.037 and 0.073.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-5-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 13: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.")
 > >
-> > Figure 12: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.
+> > Figure 13: Bootstrap distribution of the marginal risk difference (Type A vs Type B behavioral pattern, adjusted for age). Red dashed line: point estimate. Green dotted lines: 95% CI bounds.
 >
 > ##### Interpretation
 >
@@ -1986,14 +2036,14 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 >
 > **Definition 14 (Observed marginal risk ratio, OMRR, associational risk ratio)**
 >
-> The **observed marginal risk ratio**, also called the **OMRR** or the **associational risk ratio**, is the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) that compares [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level 1 with level 0, computed from the two [observed marginal risks](#def-observed-marginal-risk) [\[6, Sec. 1.5\]](#ref-hernan2020causal). It is denoted $\text{OMRR}$:
+> The **observed marginal risk ratio**, also called the **OMRR** or the **associational risk ratio**, is the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) that compares [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level 1 with level 0, computed from the two [observed marginal risks](#def-observed-marginal-risk) [\[6, Sec. 1.5\]](#ref-hernan2020causal). It is denoted $\operatorname{OMRR}$:
 >
-> $$\text{OMRR} \stackrel{\text{def}}{=}\frac{\pi\mathopen{}\left(1\right)\mathclose{}}{\pi\mathopen{}\left(0\right)\mathclose{}}
-> \tag{61}$$
+> $$\operatorname{OMRR}\stackrel{\text{def}}{=}\frac{{\pi\mathopen{}\left(1\right)\mathclose{}}}{{\pi\mathopen{}\left(0\right)\mathclose{}}}
+> \tag{70}$$
 
 > **NOTE:**
 >
-> **Example 23 (Estimated observed marginal risk ratio in the WCGS)** [Example 19](#exm-wcgs-observed-marginal-risks) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the two [observed marginal risks](#def-observed-marginal-risk) of CHD, ${\hat{\pi}\mathopen{}\left(1\right)\mathclose{}}$ for Type A men and ${\hat{\pi}\mathopen{}\left(0\right)\mathclose{}}$ for Type B men. The [observed marginal risk ratio](#def-observed-marginal-rr) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by dividing them:
+> **Example 24 (Estimated observed marginal risk ratio in the WCGS)** [Example 20](#exm-wcgs-observed-marginal-risks) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the two [observed marginal risks](#def-observed-marginal-risk) of CHD, ${\hat{\pi}\mathopen{}\left(1\right)\mathclose{}}$ for Type A men and ${\hat{\pi}\mathopen{}\left(0\right)\mathclose{}}$ for Type B men. The [observed marginal risk ratio](#def-observed-marginal-rr) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by dividing them:
 >
 > Show R code
 >
@@ -2004,7 +2054,7 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 > ```
 >
 > $$\begin{aligned}
-> \widehat{\text{OMRR}}
+> \widehat{\operatorname{OMRR}}
 > &= \frac{{\hat{\pi}\mathopen{}\left(1\right)\mathclose{}}}{{\hat{\pi}\mathopen{}\left(0\right)\mathclose{}}}
 > && \text{(definition)}
 > \\
@@ -2014,9 +2064,9 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 > &\approx 2.22
 > && \text{(divide)}
 > \end{aligned}
-> \tag{62}$$
+> \tag{71}$$
 >
-> [Figure 13](#fig-observed-marginal-rr) draws each observed marginal risk as a multiple of the one for Type B men, so the height of the Type A bar is the estimated ratio.
+> [Figure 14](#fig-observed-marginal-rr) draws each observed marginal risk as a multiple of the one for Type B men, so the height of the Type A bar is the estimated ratio.
 >
 > > **NOTE:**
 > >
@@ -2036,22 +2086,22 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two bars of estimated risk of CHD, relative to Type B men. The bar for Type A men is at about 2.2. The bar for Type B men is at 1, where a dashed line crosses the plot.](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rr-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rr-plot-1.png "Figure 13: Estimated observed marginal risks of CHD in the WCGS, each divided by the one for Type B men.")
+> > [![Two bars of estimated risk of CHD, relative to Type B men. The bar for Type A men is at about 2.2. The bar for Type B men is at 1, where a dashed line crosses the plot.](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rr-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rr-plot-1.png "Figure 14: Estimated observed marginal risks of CHD in the WCGS, each divided by the one for Type B men.")
 > >
-> > Figure 13: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD in the WCGS, each divided by the one for Type B men.
+> > Figure 14: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD in the WCGS, each divided by the one for Type B men.
 
 > **NOTE:**
 >
 > **Definition 15 (Causal marginal risk ratio, CMRR, causal risk ratio)**
 >
-> The **causal marginal risk ratio**, also called the **CMRR** or the **causal risk ratio**, is the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) that compares [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level 1 with level 0, computed from the two [causal marginal risks](#def-causal-marginal-risk) [\[6, Sec. 1.3\]](#ref-hernan2020causal). It is denoted $\text{CMRR}$:
+> The **causal marginal risk ratio**, also called the **CMRR** or the **causal risk ratio**, is the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) that compares [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level 1 with level 0, computed from the two [causal marginal risks](#def-causal-marginal-risk) [\[6, Sec. 1.3\]](#ref-hernan2020causal). It is denoted $\operatorname{CMRR}$:
 >
-> $$\text{CMRR} \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_0}
-> \tag{63}$$
+> $$\operatorname{CMRR}\stackrel{\text{def}}{=}\frac{\pi_{1}}{\pi_{0}}
+> \tag{72}$$
 
 > **NOTE:**
 >
-> **Example 24 (Estimated causal marginal risk ratio in the WCGS)** [Example 16](#exm-wcgs-causal-marginal-risks) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the two [causal marginal risks](#def-causal-marginal-risk) of CHD, $\hat{\pi}_1$ for Type A behavior and $\hat{\pi}_0$ for Type B behavior. The [causal marginal risk ratio](#def-causal-marginal-rr) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by dividing them:
+> **Example 25 (Estimated causal marginal risk ratio in the WCGS)** [Example 16](#exm-wcgs-causal-marginal-risks) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the two [causal marginal risks](#def-causal-marginal-risk) of CHD, $\hat{\pi}_1$ for Type A behavior and $\hat{\pi}_0$ for Type B behavior. The [causal marginal risk ratio](#def-causal-marginal-rr) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by dividing them:
 >
 > Show R code
 >
@@ -2062,7 +2112,7 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 > ```
 >
 > $$\begin{aligned}
-> \widehat{\text{CMRR}}
+> \widehat{\operatorname{CMRR}}
 > &= \frac{\hat{\pi}_1}{\hat{\pi}_0}
 > && \text{(definition)}
 > \\
@@ -2072,9 +2122,9 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 > &\approx 2.07
 > && \text{(divide)}
 > \end{aligned}
-> \tag{64}$$
+> \tag{73}$$
 >
-> [Figure 14](#fig-causal-marginal-rr) compares this estimate with the [observed marginal risk ratio](#def-observed-marginal-rr) from [Example 23](#exm-observed-marginal-rr). Adjusting for age by [g-computation](#def-g-computation) moves the estimate closer to 1.
+> [Figure 15](#fig-causal-marginal-rr) compares this estimate with the [observed marginal risk ratio](#def-observed-marginal-rr) from [Example 24](#exm-observed-marginal-rr). Adjusting for age by [g-computation](#def-g-computation) moves the estimate closer to 1.
 >
 > > **NOTE:**
 > >
@@ -2095,11 +2145,11 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two bars of estimated risk ratios of Type A to Type B behavior. The bar for the observed marginal risk ratio is at about 2.2. The bar for the causal marginal risk ratio is lower, at about 2.1. A dashed line marks the ratio 1.](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rr-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rr-plot-1.png "Figure 14: Estimated observed marginal risk ratio and causal marginal risk ratio of CHD, Type A over Type B.")
+> > [![Two bars of estimated risk ratios of Type A to Type B behavior. The bar for the observed marginal risk ratio is at about 2.2. The bar for the causal marginal risk ratio is lower, at about 2.1. A dashed line marks the ratio 1.](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rr-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rr-plot-1.png "Figure 15: Estimated observed marginal risk ratio and causal marginal risk ratio of CHD, Type A over Type B.")
 > >
-> > Figure 14: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [observed marginal risk ratio](#def-observed-marginal-rr) and [causal marginal risk ratio](#def-causal-marginal-rr) of CHD, Type A over Type B.
+> > Figure 15: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [observed marginal risk ratio](#def-observed-marginal-rr) and [causal marginal risk ratio](#def-causal-marginal-rr) of CHD, Type A over Type B.
 
-The point estimates in [Example 23](#exm-observed-marginal-rr) and [Example 24](#exm-causal-marginal-rr) use the same fitted model as [Example 21](#exm-causal-marginal-rd). To quantify their uncertainty, we bootstrap the marginal risk ratio, modifying the statistic function to compute ratios instead of differences:
+The point estimates in [Example 24](#exm-observed-marginal-rr) and [Example 25](#exm-causal-marginal-rr) use the same fitted model as [Example 22](#exm-causal-marginal-rd). To quantify their uncertainty, we bootstrap the marginal risk ratio, modifying the statistic function to compute ratios instead of differences:
 
 Show R code
 
@@ -2177,13 +2227,13 @@ cat("95% Percentile CI: (",
 > **Definition 16 (Collapsibility)** An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is **collapsible** with respect to a covariate $Z$ if the population-level estimand equals the marginal-distribution-weighted average of stratum-specific estimands:
 >
 > $$\theta \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}.
-> \tag{65}$$
+> \tag{74}$$
 
 > **NOTE:**
 >
 > **Definition 17 (Collapsibility bias)** In the setting of [Definition 16](#def-collapsibility), **collapsibility bias** is the discrepancy that arises when $\theta \neq {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}$.
 
-By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus)), [Equation 65](#eq-def-collapsibility) expands into a weighted sum or integral over $Z$’s distribution, depending on whether $Z$ is discrete or continuous:
+By LOTUS (the [Law of the Unconscious Statistician](https://morrison-lab.github.io/pds/expectation.html#thm-lotus)), [Equation 74](#eq-def-collapsibility) expands into a weighted sum or integral over $Z$’s distribution, depending on whether $Z$ is discrete or continuous:
 
 $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 \begin{cases}
@@ -2191,7 +2241,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 \\
 \int_{z \in \mathcal{R}(Z)} \theta(z)\, f_Z(z)\, dz, & Z \text{ continuous}.
 \end{cases}
-\tag{66}$$
+\tag{75}$$
 
 > **NOTE:**
 >
@@ -2212,7 +2262,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 > > && \text{[linearity of expectation]}
 > > \end{aligned}$$
 > >
-> > Ratio and log-odds measures are not collapsible in general: [Example 25](#exm-collapsibility) gives a counterexample in which the marginal risk ratio and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) differ from the marginal-distribution-weighted average of their stratum-specific values, and [Equation 68](#eq-rr-not-collapsible) derives the discrepancy algebraically for the risk-ratio case.
+> > Ratio and log-odds measures are not collapsible in general: [Example 26](#exm-collapsibility) gives a counterexample in which the marginal risk ratio and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) differ from the marginal-distribution-weighted average of their stratum-specific values, and [Equation 77](#eq-rr-not-collapsible) derives the discrepancy algebraically for the risk-ratio case.
 > >
 > > For the **observational** case, when $Z \perp\!\!\!\perp A$ the conditional weights coincide with the marginal ones, $f_{Z \mid A}(z \mid a) = f_Z(z)$, so by [Theorem 4](#thm-observed-marginal-risk):
 > >
@@ -2229,7 +2279,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 
 > **NOTE:**
 >
-> **Example 25 (Collapsibility: numerical illustration)**
+> **Example 26 (Collapsibility: numerical illustration)**
 >
 > Continuing the WCGS example with `dibpat` as the exposure, `chd69` as the outcome, and age 50 or older as $Z$ ([Example 10](#exm-observed-marginal-risk)): the causal marginal risk ([Definition 6](#def-causal-marginal-risk)) standardizes **both** exposure groups’ stratum-specific risks to the same population age distribution $f_Z(z)$ ([Remark 6](#rem-observed-vs-causal-marginal-risk)), so this standardization is exactly the common weighting [Definition 16](#def-collapsibility) requires – no simplifying assumptions needed:
 >
@@ -2286,7 +2336,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
 
 1.  **Target population**: The marginal effect is specific to the covariate distribution in your sample. If your sample is not representative of your target population, you may want to use standardization or weighting.
 
-2.  **Collapsibility** (see [Definition 16](#def-collapsibility)): [Equation 67](#eq-rd-collapsible) and [Equation 68](#eq-rr-not-collapsible) re-derive [Theorem 9](#thm-collapsibility) concretely for the risk-difference and risk-ratio/odds-ratio cases. [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are **[collapsible](#def-collapsibility)**: the causal marginal RD ($\pi_1 - \pi_0$) equals the average of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$) weighted by the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) $f_Z$,
+2.  **Collapsibility** (see [Definition 16](#def-collapsibility)): [Equation 76](#eq-rd-collapsible) and [Equation 77](#eq-rr-not-collapsible) re-derive [Theorem 9](#thm-collapsibility) concretely for the risk-difference and risk-ratio/odds-ratio cases. [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are **[collapsible](#def-collapsibility)**: the causal marginal RD ($\pi_1 - \pi_0$) equals the average of stratum-specific causal RDs ($\pi(1,z) - \pi(0,z)$) weighted by the [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) $f_Z$,
 
     $$\begin{aligned}
     \pi_1 - \pi_0
@@ -2299,7 +2349,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
     &= {\mathbb{E}\mathopen{}\left[\text{RD}(Z)\right]\mathclose{}},
     && \text{[definition of conditional risk difference]}
     \end{aligned}
-    \tag{67}$$
+    \tag{76}$$
 
     so there is no collapsibility bias from averaging over a covariate $Z$. [Risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) are **not** collapsible in general: when the conditional RR varies across strata, the marginal RR does not equal the marginal-distribution-weighted average of conditional RRs, ${\mathbb{E}\mathopen{}\left[\text{RR}(Z)\right]\mathclose{}}$, because a ratio of [expectations](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is not the same as an expectation of ratios:
 
@@ -2314,7 +2364,7 @@ $${\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}} =
     &= {\mathbb{E}\mathopen{}\left[\text{RR}(Z)\right]\mathclose{}}.
     && \text{[definition of conditional risk ratio]}
     \end{aligned}
-    \tag{68}$$
+    \tag{77}$$
 
     Unlike the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), though, this discrepancy is entirely a consequence of the conditional RR *varying* across strata: when the [conditional risk ratio](#def-cond-rrr) is instead **constant**, $\text{RR}(z) = r$ for every $z$, the marginal RR reproduces it exactly:
 
@@ -2371,7 +2421,7 @@ Counterparts in the lab’s other notes:
 > **Theorem 10 (In a logistic model, the risk ratio depends on the reference risk)** Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be the reference pattern, and let $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ be the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) that compares them. Then the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is:
 >
 > $$\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> \tag{69}$$
+> \tag{78}$$
 
 > **NOTE:**
 >
@@ -2391,7 +2441,7 @@ Counterparts in the lab’s other notes:
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
 > && \text{(multiply by } \tfrac{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \text{)}
 > \end{aligned}
-> \tag{70}$$
+> \tag{79}$$
 >
 > Dividing by $\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ gives the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR):
 >
@@ -2406,11 +2456,11 @@ Counterparts in the lab’s other notes:
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
 > && \text{(cancel } \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \text{)}
 > \end{aligned}
-> \tag{71}$$
+> \tag{80}$$
 
 > **NOTE:**
 >
-> **Example 26 (One odds ratio, many risk ratios)** Suppose that an exposure has an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of 3 at every age. In [Figure 15](#fig-logistic-rr-reference-risk), its [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 2.94 where the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.
+> **Example 27 (One odds ratio, many risk ratios)** Suppose that an exposure has an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of 3 at every age. In [Figure 16](#fig-logistic-rr-reference-risk), its [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 2.94 where the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.
 >
 > > **NOTE:**
 > >
@@ -2440,9 +2490,9 @@ Counterparts in the lab’s other notes:
 > >   theme_bw(base_size = 14)
 > > ```
 > >
-> > [![Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 15: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1.")
+> > [![Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 16: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1.")
 > >
-> > Figure 15: [Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) by the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at the reference pattern, one curve for each [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). Each curve starts at the odds ratio and ends at 1.
+> > Figure 16: [Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) by the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at the reference pattern, one curve for each [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). Each curve starts at the odds ratio and ends at 1.
 
 > **NOTE:**
 >
@@ -2463,14 +2513,14 @@ Counterparts in the lab’s other notes:
 > A **log-binomial model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) ${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[20, Sec. 7.9\]](#ref-dobson4e), p. 172:
 >
 > $${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \tag{72}$$
+> \tag{81}$$
 
 > **NOTE:**
 >
 > **Theorem 11 (In a log-binomial model, exponentiated coefficients are risk ratios)** In a [log-binomial model](#def-log-binomial-model), the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) that compares [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
 >
 > $$\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{73}$$
+> \tag{82}$$
 
 > **NOTE:**
 >
@@ -2488,13 +2538,13 @@ Counterparts in the lab’s other notes:
 > &= {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 > \end{aligned}
-> \tag{74}$$
+> \tag{83}$$
 >
 > If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ differ only by one unit of [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x_j$, the last line is ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 27 (Storage condition and embryogenic anthers)** The `anthers` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold the number of *Datura innoxia* anthers that became embryogenic under two storage conditions: an untreated [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) condition, and 48 hours at 3°C [\[20, Sec. 7.4.1\]](#ref-dobson4e), p. 159. As in Dobson and Barnett [\[20, Sec. 7.9\]](#ref-dobson4e), p. 173, we ignore the centrifuging force.
+> **Example 28 (Storage condition and embryogenic anthers)** The `anthers` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold the number of *Datura innoxia* anthers that became embryogenic under two storage conditions: an untreated [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) condition, and 48 hours at 3°C [\[20, Sec. 7.4.1\]](#ref-dobson4e), p. 159. As in Dobson and Barnett [\[20, Sec. 7.9\]](#ref-dobson4e), p. 173, we ignore the centrifuging force.
 >
 > Show R code
 >
@@ -2584,9 +2634,9 @@ Counterparts in the lab’s other notes:
 > By [Theorem 11](#thm-log-binomial-rr), the exponentiated [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [log-binomial model](#def-log-binomial-model) in [Table 4](#tbl-anthers-links) is a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR). It agrees with the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) in [Table 3](#tbl-anthers-sum):
 >
 > $$\hat{\text{ϙ}}_{\pi}\approx \frac{0.628}{0.531} \approx 1.182
-> \tag{75}$$
+> \tag{84}$$
 >
-> The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) gives the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the same two proportions, 1.490, which is farther from 1 ([Figure 16](#fig-anthers-links)). Both models fit the two proportions exactly, because each has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for two groups.
+> The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) gives the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the same two proportions, 1.490, which is farther from 1 ([Figure 17](#fig-anthers-links)). Both models fit the two proportions exactly, because each has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for two groups.
 >
 > > **NOTE:**
 > >
@@ -2602,9 +2652,9 @@ Counterparts in the lab’s other notes:
 > >   theme_bw(base_size = 14)
 > > ```
 > >
-> > [![Two points with horizontal 95% confidence intervals, to the right of a dashed line at 1. The risk ratio from the log-binomial model is about 1.2, and the odds ratio from the logistic model is about 1.5 with a wider interval.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-12-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 16: Risk ratio and odds ratio for treatment against control storage, with 95% confidence intervals.")
+> > [![Two points with horizontal 95% confidence intervals, to the right of a dashed line at 1. The risk ratio from the log-binomial model is about 1.2, and the odds ratio from the logistic model is about 1.5 with a wider interval.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-12-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 17: Risk ratio and odds ratio for treatment against control storage, with 95% confidence intervals.")
 > >
-> > Figure 16: [Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for treatment against [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) storage, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 17: [Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for treatment against [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) storage, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 > **NOTE:**
 >
@@ -2632,7 +2682,7 @@ Counterparts in the lab’s other notes:
 
 > **NOTE:**
 >
-> **Example 28 (Risk ratios for behavior pattern in the WCGS)** We fit three models of coronary heart disease on behavior pattern and age to the `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), all with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). [`geepack::geeglm()`](https://rdrr.io/pkg/geepack/man/geeglm.html) reports robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) when each person is their own cluster.
+> **Example 29 (Risk ratios for behavior pattern in the WCGS)** We fit three models of coronary heart disease on behavior pattern and age to the `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), all with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). [`geepack::geeglm()`](https://rdrr.io/pkg/geepack/man/geeglm.html) reports robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) when each person is their own cluster.
 >
 > Show R code
 >
@@ -2683,7 +2733,7 @@ Counterparts in the lab’s other notes:
 > rr_models
 > ```
 >
-> In [Figure 17](#fig-modified-poisson-wcgs), the three [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) agree to two digits. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) risk ratio is 0.136 from the [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression), and 0.130 from the modified Poisson model. The log-binomial model gives 0.130.
+> In [Figure 18](#fig-modified-poisson-wcgs), the three [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) agree to two digits. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) risk ratio is 0.136 from the [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression), and 0.130 from the modified Poisson model. The log-binomial model gives 0.130.
 >
 > > **NOTE:**
 > >
@@ -2701,9 +2751,9 @@ Counterparts in the lab’s other notes:
 > >   theme_bw(base_size = 14)
 > > ```
 > >
-> > [![Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-14-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 17: Age-adjusted risk ratios of coronary heart disease for Type A against Type B behavior, with 95% confidence intervals. The horizontal axis is logarithmic, so that each estimate sits in the middle of its interval,  and its tick marks are half a unit apart, which keeps the numbers from crowding.")
+> > [![Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-14-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-14-1.png "Figure 18: Age-adjusted risk ratios of coronary heart disease for Type A against Type B behavior, with 95% confidence intervals. The horizontal axis is logarithmic, so that each estimate sits in the middle of its interval,  and its tick marks are half a unit apart, which keeps the numbers from crowding.")
 > >
-> > Figure 17: Age-adjusted [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) of coronary heart disease for Type A against Type B behavior, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The horizontal axis is [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so that each estimate sits in the middle of its interval, and its tick marks are half a unit apart, which keeps the numbers from crowding.
+> > Figure 18: Age-adjusted [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) of coronary heart disease for Type A against Type B behavior, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The horizontal axis is [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so that each estimate sits in the middle of its interval, and its tick marks are half a unit apart, which keeps the numbers from crowding.
 
 ### 2.3.3 Estimating risk differences with an identity link
 
@@ -2714,14 +2764,14 @@ Counterparts in the lab’s other notes:
 > An **additive risk model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with an [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[12, Sec. 5.5.3\]](#ref-vittinghoff2e), p. 186:
 >
 > $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \tag{76}$$
+> \tag{85}$$
 
 > **NOTE:**
 >
 > **Theorem 12 (In an additive risk model, coefficients are risk differences)** In an [additive risk model](#def-additive-risk-model), the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
 >
 > $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \tag{77}$$
+> \tag{86}$$
 
 > **NOTE:**
 >
@@ -2733,13 +2783,13 @@ Counterparts in the lab’s other notes:
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 > \end{aligned}
-> \tag{78}$$
+> \tag{87}$$
 >
 > If $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ differ only by one unit of [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x_j$, the last line is $\beta_j$.
 
 > **NOTE:**
 >
-> **Example 29 (Risk differences for behavior pattern in the WCGS)** We fit a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) and an [additive risk model](#def-additive-risk-model) to the grouped `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), each with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between behavior pattern and age:
+> **Example 30 (Risk differences for behavior pattern in the WCGS)** We fit a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) and an [additive risk model](#def-additive-risk-model) to the grouped `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), each with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between behavior pattern and age:
 >
 > Show R code
 >
@@ -2781,9 +2831,9 @@ Counterparts in the lab’s other notes:
 > By [Theorem 12](#thm-additive-risk-rd) and [Table 5](#tbl-wcgs-identity), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) between Type A and Type B behavior at age $a$ is:
 >
 > $$\hat{\pi}(\text{Type A}, a) - \hat{\pi}(\text{Type B}, a) = -0.1374 + 0.0042 \cdot a
-> \tag{79}$$
+> \tag{88}$$
 >
-> This [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) is 3.0 [percentage points](https://en.wikipedia.org/wiki/Percentage_point) at age 40, and 9.3 at age 55. [Figure 18](#fig-wcgs-links) shows that the two models give nearly the same [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over the ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> This [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) is 3.0 [percentage points](https://en.wikipedia.org/wiki/Percentage_point) at age 40, and 9.3 at age 55. [Figure 19](#fig-wcgs-links) shows that the two models give nearly the same [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over the ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > > **NOTE:**
 > >
@@ -2811,11 +2861,11 @@ Counterparts in the lab’s other notes:
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Risk of coronary heart disease by age, 39 to 59, in two panels. Type B risk rises from about 3 to 9 percent and Type A risk from about 5 to 20 percent. In each panel the straight line of the additive risk model and the slight curve of the logistic model nearly overlap, and the observed proportions scatter around both.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-18-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-18-1.png "Figure 18: Fitted risk of coronary heart disease by age and behavior pattern from the two models, with the observed proportions as points.")
+> > [![Risk of coronary heart disease by age, 39 to 59, in two panels. Type B risk rises from about 3 to 9 percent and Type A risk from about 5 to 20 percent. In each panel the straight line of the additive risk model and the slight curve of the logistic model nearly overlap, and the observed proportions scatter around both.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-18-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-18-1.png "Figure 19: Fitted risk of coronary heart disease by age and behavior pattern from the two models, with the observed proportions as points.")
 > >
-> > Figure 18: [Fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease by age and behavior pattern from the two models, with the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) as points.
+> > Figure 19: [Fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of coronary heart disease by age and behavior pattern from the two models, with the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) as points.
 >
-> The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the two models also look alike in [Figure 19](#fig-diagnostics-glm1): compare [Figure 19 (a)](#fig-diagnostics-glm1-logit) with [Figure 19 (b)](#fig-diagnostics-glm1-identity).
+> The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the two models also look alike in [Figure 20](#fig-diagnostics-glm1): compare [Figure 20 (a)](#fig-diagnostics-glm1-logit) with [Figure 20 (b)](#fig-diagnostics-glm1-identity).
 >
 > > **NOTE:**
 > >
@@ -2828,7 +2878,7 @@ Counterparts in the lab’s other notes:
 > >   facet_wrap(~dibpat)
 > > ```
 > >
-> > [![Residuals against predicted log odds, one panel for each behavior pattern. The points scatter around zero, mostly between -2 and 2, with no clear trend.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-19-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 19 (a): Logit link")
+> > [![Residuals against predicted log odds, one panel for each behavior pattern. The points scatter around zero, mostly between -2 and 2, with no clear trend.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-19-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 20 (a): Logit link")
 > >
 > > \(a\) [Logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) [link](../chapters/Intro-to-GLMs.llms.md#def-link-function)
 > >
@@ -2840,15 +2890,15 @@ Counterparts in the lab’s other notes:
 > >   facet_wrap(~dibpat)
 > > ```
 > >
-> > [![Residuals against predicted risk, one panel for each behavior pattern. The points scatter around zero in nearly the same arrangement as in the logit panel.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-20-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 19 (b): Identity link")
+> > [![Residuals against predicted risk, one panel for each behavior pattern. The points scatter around zero in nearly the same arrangement as in the logit panel.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-20-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 20 (b): Identity link")
 > >
 > > \(b\) [Identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function)
 > >
-> > Figure 19: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) against [predicted values](../chapters/Linear-models-overview.llms.md#def-predicted-value) for the two `wcgs` models.
+> > Figure 20: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) against [predicted values](../chapters/Linear-models-overview.llms.md#def-predicted-value) for the two `wcgs` models.
 
 > **NOTE:**
 >
-> **Example 30 (A straight line that passes 100% (counterexample))** The [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) in the flour beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) run from 10% to 100%, so a straight line fits them badly. [`glm()`](https://rdrr.io/r/stats/glm.html) finds no valid starting values for the [additive risk model](#def-additive-risk-model) here, so we fit the line with [`lm()`](https://rdrr.io/r/stats/lm.html) instead. Each dose is weighted by its number of beetles:
+> **Example 31 (A straight line that passes 100% (counterexample))** The [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) in the flour beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) run from 10% to 100%, so a straight line fits them badly. [`glm()`](https://rdrr.io/r/stats/glm.html) finds no valid starting values for the [additive risk model](#def-additive-risk-model) here, so we fit the line with [`lm()`](https://rdrr.io/r/stats/lm.html) instead. Each dose is weighted by its number of beetles:
 >
 > Show R code
 >
@@ -2861,7 +2911,7 @@ Counterparts in the lab’s other notes:
 > beetles_line <- lm(pct ~ dose, data = beetles, weights = n)
 > ```
 >
-> At the highest dose, the line gives a [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of 109%, which is impossible. The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) stays below 100%. It is closer to the observed [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) at 5 of the 8 doses ([Figure 20](#fig-diagnostics-beetles)).
+> At the highest dose, the line gives a [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of 109%, which is impossible. The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) stays below 100%. It is closer to the observed [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) at 5 of the 8 doses ([Figure 21](#fig-diagnostics-beetles)).
 >
 > > **NOTE:**
 > >
@@ -2892,9 +2942,9 @@ Counterparts in the lab’s other notes:
 > >   theme_bw(base_size = 14)
 > > ```
 > >
-> > [![Observed minus fitted mortality at eight doses, for the logistic model and the straight line. The straight line's residuals are negative at the second to fourth doses, positive at the next three, up to 13 percentage points, and about -9 percentage points at the highest dose.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-23-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 20: Residuals of the two models for the flour beetle mortality proportions.")
+> > [![Observed minus fitted mortality at eight doses, for the logistic model and the straight line. The straight line's residuals are negative at the second to fourth doses, positive at the next three, up to 13 percentage points, and about -9 percentage points at the highest dose.](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-23-1.png)](odds-ratio-alternatives_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 21: Residuals of the two models for the flour beetle mortality proportions.")
 > >
-> > Figure 20: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the two models for the flour beetle mortality [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion).
+> > Figure 21: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the two models for the flour beetle mortality [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion).
 
 # 3 Quasibinomial
 
@@ -2912,31 +2962,105 @@ See [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes](https://ucla-bio
 
 ## Marginal risks from logistic regression
 
-**Conditional predicted risk** ([def](#def-cond-predicted-risk)) $$\pi(a, z) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a, Z = z)$$
+**[Conditional risk](#def-cond-predicted-risk)**
 
-**Conditional RD and RR** ([def](#def-cond-rd), [def](#def-cond-rrr)) $$\text{RD}(z) \stackrel{\text{def}}{=}\pi(1, z) - \pi(0, z),
-\qquad \text{RR}(z) \stackrel{\text{def}}{=}\frac{\pi(1, z)}{\pi(0, z)}$$
+$$\begin{aligned}
+&{\pi\mathopen{}\left(a, z\right)\mathclose{}}
+\\
+&\quad = {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
+\end{aligned}
+\tag{89}$$
 
-**Observed marginal risk** ([def](#def-observed-marginal-risk); standardization form by [thm](#thm-observed-marginal-risk)) $$\pi(a) \stackrel{\text{def}}{=}\Pr(Y = 1 \mid A = a) = {\mathbb{E}\mathopen{}\left[\pi(a, Z) \mid A = a\right]\mathclose{}}$$
+**[Conditional risk difference](#def-cond-rd)** and **[conditional risk ratio](#def-cond-rrr)**
 
-**[Potential mean](#def-potential-mean) and [causal marginal risk](#def-causal-marginal-risk)** (identification form by [thm](#thm-causal-marginal-risk)) $$\mu_a \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y^a\right]\mathclose{}},
-\qquad \pi_a \stackrel{\text{def}}{=}\Pr(Y^a = 1) = {\mathbb{E}\mathopen{}\left[\pi(a, Z)\right]\mathclose{}}$$
+$$\begin{aligned}
+\operatorname{RD}\mathopen{}\left(z\right)\mathclose{} &= {\pi\mathopen{}\left(1, z\right)\mathclose{}} - {\pi\mathopen{}\left(0, z\right)\mathclose{}}
+\\
+\operatorname{RR}\mathopen{}\left(z\right)\mathclose{} &= \frac{{\pi\mathopen{}\left(1, z\right)\mathclose{}}}{{\pi\mathopen{}\left(0, z\right)\mathclose{}}}
+\end{aligned}
+\tag{90}$$
 
-**No confounding: observed = causal** ([cor](#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk)) $$Z \perp\!\!\!\perp A \implies \pi(a) = \pi_a$$
+**[Observed marginal risk](#def-observed-marginal-risk)** (the second form is [Theorem 4](#thm-observed-marginal-risk))
 
-**G-computation estimator** ([def](#def-g-computation); consistent for $\pi_a$ by [thm](#thm-g-computation-consistency)) $$\hat\pi_a \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i},
-\qquad \hat\pi_{a,i} \stackrel{\text{def}}{=}\hat\pi(a, z_i)$$
+$$\begin{aligned}
+{\pi\mathopen{}\left(a\right)\mathclose{}}
+&= {{\Pr\mathopen{}\left(Y= 1 \mid A= a\right)\mathclose{}}}
+\\
+&= {{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}} \mid A= a\right]\mathclose{}}}
+\end{aligned}
+\tag{91}$$
 
-**[Predictive margins](#def-predictive-margins)** (full-sample form [def](#def-full-sample-predictive-margin) is consistent for $\pi_a$ by [cor](#cor-full-sample-pm)) $$\widehat{\text{PM}}(a \mid S) \stackrel{\text{def}}{=}\frac{1}{|S|} \sum_{i \in S} \hat\pi_{a,i},
-\qquad \widehat{\text{PM}}(a) \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\hat\pi_{a,i} = \hat\pi_a$$
+**[Potential mean](#def-potential-mean)**
 
-**[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)** (consistent for $\pi(a)$ by [thm](#thm-subgroup-pm); exactly $\bar Y_a$ by [lem](#lem-subgroup-pm-proportion)) $$\hat\pi_a(a) \stackrel{\text{def}}{=}\frac{1}{n_a} \sum_{i : A_i = a} \hat\pi_{a,i} = \bar Y_a$$
+$$\mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
+\tag{92}$$
 
-**Observed marginal RD and RR** ([def](#def-observed-marginal-rd), [def](#def-observed-marginal-rr)) $$\text{OMRD} \stackrel{\text{def}}{=}\pi(1) - \pi(0),
-\qquad \text{OMRR} \stackrel{\text{def}}{=}\frac{\pi(1)}{\pi(0)}$$
+**[Causal marginal risk](#def-causal-marginal-risk)** (the second form is [Theorem 6](#thm-causal-marginal-risk))
 
-**Causal marginal RD and RR** ([def](#def-causal-marginal-rd), [def](#def-causal-marginal-rr)) $$\text{CMRD} \stackrel{\text{def}}{=}\pi_1 - \pi_0,
-\qquad \text{CMRR} \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_0}$$
+$$\begin{aligned}
+\pi_{a}
+&= \Pr(Y^{a} = 1)
+\\
+&= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
+\end{aligned}
+\tag{93}$$
+
+**No confounding: observed = causal** ([cor](#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk))
+
+$$\mathopen{}\left(Z \perp\!\!\!\perp A\right)\mathclose{} \implies \mathopen{}\left({\pi\mathopen{}\left(a\right)\mathclose{}} = \pi_{a}\right)\mathclose{}
+\tag{94}$$
+
+**[G-computation](#def-g-computation)** [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) ([consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_{a}$ by [Theorem 7](#thm-g-computation-consistency))
+
+$$\begin{aligned}
+\hat{\pi}_{a} &= \frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
+\\
+\hat{\pi}_{a, i} &= {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
+\end{aligned}
+\tag{95}$$
+
+**[Predictive margin](#def-predictive-margins)** over a set $S$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+
+$$\widehat{\text{PM}}(a\mid S) = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
+\tag{96}$$
+
+**[Full-sample predictive margin](#def-full-sample-predictive-margin)** (consistent for $\pi_{a}$ by [Corollary 4](#cor-full-sample-pm))
+
+$$\begin{aligned}
+\widehat{\text{PM}}(a)
+&= \frac{1}{n} \sum_{i=1}^n\hat{\pi}_{a, i}
+\\
+&= \hat{\pi}_{a}
+\end{aligned}
+\tag{97}$$
+
+**[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem 8](#thm-subgroup-pm); exactly $\bar{Y}_{a}$ by [Lemma 1](#lem-subgroup-pm-proportion))
+
+$$\begin{aligned}
+\hat{\pi}_{a}(a)
+&= \frac{1}{{n_{a}}} \sum_{i : A_i = a} \hat{\pi}_{a, i}
+\\
+&= \bar{Y}_{a}
+\end{aligned}
+\tag{98}$$
+
+**[Observed marginal risk difference](#def-observed-marginal-rd)** and **[observed marginal risk ratio](#def-observed-marginal-rr)**
+
+$$\begin{aligned}
+\operatorname{OMRD}&= {\pi\mathopen{}\left(1\right)\mathclose{}} - {\pi\mathopen{}\left(0\right)\mathclose{}}
+\\
+\operatorname{OMRR}&= \frac{{\pi\mathopen{}\left(1\right)\mathclose{}}}{{\pi\mathopen{}\left(0\right)\mathclose{}}}
+\end{aligned}
+\tag{99}$$
+
+**[Causal marginal risk difference](#def-causal-marginal-rd)** and **[causal marginal risk ratio](#def-causal-marginal-rr)**
+
+$$\begin{aligned}
+\operatorname{CMRD}&= \pi_{1} - \pi_{0}
+\\
+\operatorname{CMRR}&= \frac{\pi_{1}}{\pi_{0}}
+\end{aligned}
+\tag{100}$$
 
 **Bootstrap SE and CI for marginal contrasts** ([def](#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 

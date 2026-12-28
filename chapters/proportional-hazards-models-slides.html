@@ -513,7 +513,7 @@ text-align: center;
 <p><strong>Video lecture</strong></p>
 </div>
 <div class="callout-content">
-<p>David Rocke’s Epi 204 lecture <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4"><em>Survival Regression with the Cox Model I</em></a> (<a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf">slides</a>) builds from Kaplan-Meier and Nelson-Aalen estimates for the <code>bmt</code> data to the Cox proportional hazards model and its partial likelihood <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
+<p>David Rocke’s Epi 204 lecture <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4"><em>Survival Regression with the Cox Model I</em></a> (<a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf">slides</a>) builds from Kaplan-Meier and Nelson-Aalen estimates for the <code>bmt</code> data to the <a href="#/def-ph-model">Cox proportional hazards model</a> and its <a href="../chapters/exam-formula-sheet.html#def-ph-partial-lik">partial likelihood</a> <!-- check-forward-crossrefs: allow: the note lists what the video covers --> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1044,25 +1044,55 @@ Figure&nbsp;4: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \tag{36}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-risk-score" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 12 (Risk Score (hazard multiplier, partial hazard))</strong></span> In a Cox proportional hazards model (see <a href="#/def-ph-model" class="quarto-xref">Definition&nbsp;11</a>) with coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <strong>risk score</strong> (also called the <strong>hazard multiplier</strong> or <strong>partial hazard</strong>) for a subject with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is:</p>
-<p><span id="eqn-3563de3f" class="equation-anchor-auto"><span class="math display">\[{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 12 (Risk score, hazard multiplier, partial hazard)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: risk score -->
+<!-- wiktionary-link: no-entry: hazard multiplier -->
+<!-- wiktionary-link: no-entry: partial hazard -->
+<p>Suppose that a <a href="#/def-ph-model">proportional hazards model</a> holds, and that its <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The <strong>risk score</strong> of a subject, also called the <strong>hazard multiplier</strong> or the <strong>partial hazard</strong>, is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> and the subject’s <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> <span class="citation" data-cites="therneau2026survival"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
+<p><span id="eq-risk-score"><span class="math display">\[
+{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\tag{37}\]</span></span></p>
 </div>
-<aside class="notes"><p>The risk score <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> is a theoretical quantity depending on the true (unknown) parameter <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section class="slide level2"></section><section class="slide level2"><div id="thm-ph-also" class="theorem">
+</section><section class="slide level2"><div id="exm-risk-score" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Risk score of an exposed 70-year-old)</strong></span> &nbsp;</p>
+<!-- no-figure: the example multiplies three numbers -->
+<p>Suppose that a <a href="#/def-ph-model">proportional hazards model</a> has two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>:</p>
+<ul>
+<li>
+<span class="math inline">\(x_1\)</span> is 1 for exposed subjects and 0 for unexposed subjects;</li>
+<li>
+<span class="math inline">\(x_2\)</span> is age in decades above 50.</li>
+</ul>
+<p>Suppose that <span class="math inline">\(\text{e}^{\beta_1} = 2\)</span> and <span class="math inline">\(\text{e}^{\beta_2} = 1.5\)</span>. An exposed subject aged 70 has <span class="math inline">\(x_1 = 1\)</span> and <span class="math inline">\(x_2 = 2\)</span>. The <a href="#/def-risk-score">risk score</a> of this subject is:</p>
+<p><span id="eq-risk-score-example"><span class="math display">\[
+\begin{aligned}
+{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&amp;= {\operatorname{exp}\mathopen{}\left\{\beta_1 \cdot 1 + \beta_2 \cdot 2\right\}\mathclose{}}
+&amp;&amp; \text{(definition of the risk score)}
+\\
+&amp;= \text{e}^{\beta_1} \cdot\mathopen{}\left(\text{e}^{\beta_2}\right)\mathclose{}^2
+&amp;&amp; \text{(exponential of a sum)}
+\\
+&amp;= 2 \cdot 1.5^2
+&amp;&amp; \text{(substitute the two values)}
+\\
+&amp;= 4.5
+&amp;&amp; \text{(arithmetic)}
+\end{aligned}
+\tag{38}\]</span></span></p>
+<p>At every time, this subject’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is 4.5 times the <a href="#/def-base-hazard">baseline hazard</a>, which is the hazard of an unexposed subject aged 50.</p>
+</div>
+</section><section class="slide level2"><div id="rem-risk-score-unknown" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The risk score is a theoretical quantity). </span>The <a href="#/def-risk-score">risk score</a> <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> is a theoretical quantity depending on the true (unknown) parameter <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-risk-score-log" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Some sources give the name “risk score” to the linear predictor <!-- check-avoided-words: allow: reports the name that a cited source uses -->). </span>Some sources use the name <a href="#/def-risk-score">risk score</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the quantity defined here <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, pp. 381–382]</a></span>. A negative “risk score” in a published table or figure is a value of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, since <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> is always positive.</p>
+</div>
+</section><section class="slide level2"><div id="thm-ph-also" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (The log-hazard is the baseline log-hazard plus a linear combination of the covariates)</strong></span> If <span class="math inline">\({\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> and <span class="math inline">\(\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span>, then the <a href="#/def-loghaz">log-hazard</a> is the <a href="#/def-base-loghaz">baseline log-hazard</a> plus a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>:</p>
 <p><span id="eq-ph-also"><span class="math display">\[
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \beta_1x_1+\cdots+\beta_px_p
-\tag{37}\]</span></span></p>
+\tag{39}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-ph-also"><span class="math display">\[
@@ -1076,10 +1106,10 @@ Figure&nbsp;4: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 &amp;= \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(log inverts exp)} \\
 &amp;= \eta_0(t) + \beta_1x_1+\cdots+\beta_px_p &amp;&amp; \text{(definition of dot product)}
 \end{aligned}
-\tag{38}\]</span></span></p>
+\tag{40}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-ph-also" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Log-hazards of relapse with and without 6-MP)</strong></span> In the <a href="../chapters/nonparametric-survival-analysis.html#exm-6mp-leukemia">6-MP leukemia trial</a>, suppose that the time to relapse has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> in each arm. Let <span class="math inline">\(x= 1\)</span> for 6-MP and <span class="math inline">\(x= 0\)</span> for placebo. Each arm’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> by its number of relapses divided by its person-weeks of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>:</p>
+<p><span class="theorem-title"><strong>Example 8 (Log-hazards of relapse with and without 6-MP)</strong></span> In the <a href="../chapters/nonparametric-survival-analysis.html#exm-6mp-leukemia">6-MP leukemia trial</a>, suppose that the time to relapse has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> in each arm. Let <span class="math inline">\(x= 1\)</span> for 6-MP and <span class="math inline">\(x= 0\)</span> for placebo. Each arm’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> by its number of relapses divided by its person-weeks of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">data</span>(drug6mp, <span class="at">package =</span> <span class="st">"KMsurv"</span>)</span>
 <span id="cb9-2"><a aria-label="2"></a>haz_placebo <span class="ot">&lt;-</span> <span class="fu">nrow</span>(drug6mp) <span class="sc">/</span> <span class="fu">sum</span>(drug6mp<span class="sc">$</span>t1) <span class="co"># all of them relapsed</span></span>
@@ -1093,7 +1123,7 @@ Figure&nbsp;4: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 </section><section class="slide level2"><div id="def-semi-parametric-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Semi-parametric model)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a class of models, described by its two parts -->
-<p>A <strong>semi-parametric model</strong> is a family of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">probability distributions</a> whose description has two parts <span class="citation" data-cites="wikipedia_semi-parametric_model"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
+<p>A <strong>semi-parametric model</strong> is a family of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">probability distributions</a> whose description has two parts <span class="citation" data-cites="wikipedia_semi-parametric_model"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <ul>
 <li>one or more parameters</li>
 <li>an unknown function, whose shape the model leaves unspecified</li>
@@ -1111,8 +1141,8 @@ Figure&nbsp;4: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-semi-parametric-cox" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (The Cox model is semi-parametric)</strong></span> In a clinical trial, 42 children with leukemia received either 6-MP or a placebo <span class="citation" data-cites="freireich1963effect"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is the time to relapse. Let <span class="math inline">\(x= 1\)</span> for the 6-MP group and <span class="math inline">\(x= 0\)</span> for the placebo group. The <a href="#/def-ph-model">Cox proportional hazards model</a> for these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> is:</p>
-<p><span id="eq-semi-parametric-cox"><span class="math display">\[{\mathbb{h}}(t|x) = {\mathbb{h}}_0(t) {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{39}\]</span></span></p>
+<p><span class="theorem-title"><strong>Example 9 (The Cox model is semi-parametric)</strong></span> In a clinical trial, 42 children with leukemia received either 6-MP or a placebo <span class="citation" data-cites="freireich1963effect"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is the time to relapse. Let <span class="math inline">\(x= 1\)</span> for the 6-MP group and <span class="math inline">\(x= 0\)</span> for the placebo group. The <a href="#/def-ph-model">Cox proportional hazards model</a> for these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> is:</p>
+<p><span id="eq-semi-parametric-cox"><span class="math display">\[{\mathbb{h}}(t|x) = {\mathbb{h}}_0(t) {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{41}\]</span></span></p>
 <p>It has one parameter, <span class="math inline">\(\beta\)</span>. Its unspecified function is the <a href="#/def-base-hazard">baseline hazard</a> <span class="math inline">\({\mathbb{h}}_0(t)\)</span>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">library</span>(survival)</span>
@@ -1156,8 +1186,8 @@ Figure&nbsp;5: The <a href="#/def-base-cuhaz">baseline cumulative hazard</a> <a 
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-semi-parametric-counterexample" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (An exponential model is not semi-parametric (counterexample))</strong></span> Suppose that the <a href="#/def-base-hazard">baseline hazard</a> in <a href="#/eq-semi-parametric-cox" class="quarto-xref">Equation&nbsp;39</a> is a constant, <span class="math inline">\({\lambda}_0\)</span>:</p>
-<p><span id="eq-exponential-ph-relapse"><span class="math display">\[{\mathbb{h}}(t|x) = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{40}\]</span></span></p>
+<p><span class="theorem-title"><strong>Example 10 (An exponential model is not semi-parametric (counterexample))</strong></span> Suppose that the <a href="#/def-base-hazard">baseline hazard</a> in <a href="#/eq-semi-parametric-cox" class="quarto-xref">Equation&nbsp;41</a> is a constant, <span class="math inline">\({\lambda}_0\)</span>:</p>
+<p><span id="eq-exponential-ph-relapse"><span class="math display">\[{\mathbb{h}}(t|x) = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{42}\]</span></span></p>
 <p>The two parameters of this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential model</a> are <span class="math inline">\({\lambda}_0\)</span> and <span class="math inline">\(\beta\)</span>. The model leaves no function unspecified, so it is a <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model" class="cross-site-xref">parametric model</a>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>relapse_exp <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
@@ -1198,7 +1228,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 </section><section class="slide level2"><p>Alternatively, we could define <span class="math inline">\(\beta_0(t) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_0(t)\right\}\mathclose{}}\)</span>, and then: <!-- check-informal-definitions: allow: local notation for one equation --></p>
 <p><span id="eq-ph-time-varying-intercept"><span class="math display">\[
 \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0(t) + \beta_1x_1+\cdots+\beta_px_p
-\tag{41}\]</span></span></p>
+\tag{43}\]</span></span></p>
 </section><section class="slide level2"><p>For two different individuals with <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span>, the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is:</p>
 <p><span id="eq-ph-hazard-ratio-two-patterns"><span class="math display">\[
 \begin{aligned}
@@ -1207,7 +1237,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;=\frac{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} &amp;&amp; \text{(hazard decomposition)} \\
 &amp;=\frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)} &amp;&amp; \text{(cancel } {\mathbb{h}}_0(t)\text{)}
 \end{aligned}
-\tag{42}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <aside class="notes"><p>Under the proportional hazards model, this ratio (a.k.a. proportion) does not depend on <span class="math inline">\(t\)</span>. This property is a structural limitation of the model; it is called the <a href="#/def-pha"><strong>proportional hazards assumption</strong></a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1220,8 +1250,8 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-pha" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 14 (Proportional hazards)</strong></span> The <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> of an event time <span class="math inline">\(T\)</span> given covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <!-- check-term-links: allow: a happening such as a death, not a probability event --> has <strong>proportional hazards</strong> if the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span> between any two <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span> has the same value at every time <span class="math inline">\(t\)</span> <span class="citation" data-cites="wikipedia_proportional_hazards"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. That shared value is denoted <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span>:</p>
-<p><span id="eq-proportional-hazards-1"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \tag{43}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 14 (Proportional hazards)</strong></span> The <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> of an event time <span class="math inline">\(T\)</span> given covariates <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\)</span> <!-- check-term-links: allow: a happening such as a death, not a probability event --> has <strong>proportional hazards</strong> if the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span> between any two <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\)</span> has the same value at every time <span class="math inline">\(t\)</span> <span class="citation" data-cites="wikipedia_proportional_hazards"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. That shared value is denoted <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)\)</span>:</p>
+<p><span id="eq-proportional-hazards-1"><span class="math display">\[\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) \tag{45}\]</span></span></p>
 </div>
 <aside class="notes"><p>Cox’s proportional hazards model has this property, with <span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2) = \frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}\)</span>.</p>
 <style type="text/css">
@@ -1259,7 +1289,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= \frac{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} &amp;&amp; \text{(applying the PH hazard decomposition)} \\
 &amp;= \frac{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\theta_{{\mathbb{h}}}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} &amp;&amp; \text{(canceling baseline hazard } {\mathbb{h}}_0(t)\text{)}
 \end{aligned}
-\tag{44}\]</span></span></p>
+\tag{46}\]</span></span></p>
 <p>Setting <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> in <a href="#/thm-hazard-ratio-vs-baseline-ph" class="quarto-xref">Theorem&nbsp;7</a> yields:</p>
 <p><span id="eq-relating-the-hazard-ratio-and-2"><span class="math display">\[
 \begin{aligned}
@@ -1268,7 +1298,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= {\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} &amp;&amp; \text{(dot product with the zero vector)} \\
 &amp;= 1 &amp;&amp; \text{(exponential of zero)}
 \end{aligned}
-\tag{45}\]</span></span></p>
+\tag{47}\]</span></span></p>
 </div>
 </section><section class="slide level2"><p>The proportional hazards model also has additional notable properties, which follow from <a href="#/thm-ph-haz-decomp" class="quarto-xref">Theorem&nbsp;8</a> and <a href="#/thm-hazard-ratio-vs-baseline-ph" class="quarto-xref">Theorem&nbsp;7</a>:</p>
 <p><span id="eq-relating-the-hazard-ratio-and-3"><span class="math display">\[
@@ -1281,13 +1311,13 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;={\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} &amp;&amp; \text{(substituting linear predictors)} \\
 &amp;={\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} &amp;&amp; \text{(factoring out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </section><section class="slide level2"><p>Hence on the log scale, we have:</p>
 <div id="thm-diff-loghaz-lincom" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (The log hazard ratio is a linear combination of the covariate differences)</strong></span> If <span class="math inline">\(\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the elements of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span>:</p>
 <p><span id="eq-log-hazard-ratio-lincom"><span class="math display">\[
 {\operatorname{log}\mathopen{}\left\{\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\right\}\mathclose{}} = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\tag{47}\]</span></span></p>
+\tag{49}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This proof uses <a href="#/lem-diffloghaz-ph" class="quarto-xref">Lemma&nbsp;2</a>.</p>
@@ -1302,10 +1332,10 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 \\
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} &amp;&amp; \text{(log-hazard difference lemma)}
 \end{aligned}
-\tag{48}\]</span></span></p>
+\tag{50}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-diff-loghaz-lincom" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Log hazard ratios for 6-MP and placebo)</strong></span> In <a href="#/exm-ph-also" class="quarto-xref">Example&nbsp;7</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> for 6-MP is <span class="math inline">\(\hat{\beta}= -1.53\)</span>. By <a href="#/thm-diff-loghaz-lincom" class="quarto-xref">Theorem&nbsp;11</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratios</a> are:</p>
+<p><span class="theorem-title"><strong>Example 11 (Log hazard ratios for 6-MP and placebo)</strong></span> In <a href="#/exm-ph-also" class="quarto-xref">Example&nbsp;8</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> for 6-MP is <span class="math inline">\(\hat{\beta}= -1.53\)</span>. By <a href="#/thm-diff-loghaz-lincom" class="quarto-xref">Theorem&nbsp;11</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratios</a> are:</p>
 <ul>
 <li>
 <span class="math inline">\((1 - 0) \cdot (-1.53) = -1.53\)</span> for 6-MP compared with placebo</li>
@@ -1352,7 +1382,7 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 <p><span class="theorem-title"><strong>Theorem 12 (Cumulative hazards are also proportional to <span class="math inline">\({\mathbb{H}}_0(t)\)</span>)</strong></span> If <span class="math inline">\({\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})= {\mathbb{h}}_0(t)\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, then:</p>
 <p><span id="eq-ph-cuhaz"><span class="math display">\[
 {\mathbb{H}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}){\mathbb{H}}_0(t)
-\tag{49}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <p>where <span class="math inline">\({\mathbb{H}}_0(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}_0(u)du\)</span> is the <a href="#/def-base-cuhaz">baseline cumulative hazard</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof">
@@ -1364,10 +1394,10 @@ Figure&nbsp;6: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;= \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\int_{u=0}^t {\mathbb{h}}_0(u)du &amp;&amp; \text{(} \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{ does not depend on } u\text{)} \\
 &amp;= \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}){\mathbb{H}}_0(t) &amp;&amp; \text{(definition of } {\mathbb{H}}_0(t)\text{)}
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-ph-cuhaz" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Cumulative hazards of relapse with and without 6-MP)</strong></span> In <a href="#/exm-ph-also" class="quarto-xref">Example&nbsp;7</a>, the baseline (placebo) <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is constant, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-base-cuhaz">baseline cumulative hazard</a> at 10 weeks is <span class="math inline">\(10 \cdot 0.115 = 1.15\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> factor for 6-MP is <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217\)</span>. By <a href="#/thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at 10 weeks on 6-MP is <span class="math inline">\(0.217 \cdot 1.15 = 0.25\)</span>. In <a href="#/fig-ph-cuhaz" class="quarto-xref">Figure&nbsp;7</a>, the height of the 6-MP line is the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> of the placebo line at every time.</p>
+<p><span class="theorem-title"><strong>Example 12 (Cumulative hazards of relapse with and without 6-MP)</strong></span> In <a href="#/exm-ph-also" class="quarto-xref">Example&nbsp;8</a>, the baseline (placebo) <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is constant, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-base-cuhaz">baseline cumulative hazard</a> at 10 weeks is <span class="math inline">\(10 \cdot 0.115 = 1.15\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> factor for 6-MP is <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217\)</span>. By <a href="#/thm-ph-cuhaz" class="quarto-xref">Theorem&nbsp;12</a>, the estimated <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at 10 weeks on 6-MP is <span class="math inline">\(0.217 \cdot 1.15 = 0.25\)</span>. In <a href="#/fig-ph-cuhaz" class="quarto-xref">Figure&nbsp;7</a>, the height of the 6-MP line is the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> of the placebo line at every time.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>arms <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"6-MP"</span>)</span>
 <span id="cb14-2"><a aria-label="2"></a>relapse_times <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
 <span id="cb14-3"><a aria-label="3"></a>  <span class="at">time =</span> <span class="fu">c</span>(drug6mp<span class="sc">$</span>t1, drug6mp<span class="sc">$</span>t2),</span>
@@ -1430,7 +1460,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right\}\mathclose{}} &amp;&amp; \text{(hazard factor under proportional hazards)} \\
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(simplifying } \log({\operatorname{exp}\mathopen{}\left\{(\right\}\mathclose{}}\cdot))\text{)}
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{53}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-log-nlog-surv" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 4 (Linear model for log-negative-log survival)</strong></span> <span id="eqn-ccda701b" class="equation-anchor-auto"><span class="math display">\[
@@ -1449,7 +1479,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{H}}_0(t)\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(applying the parallel log-cumulative-hazard theorem)} \\
 &amp;= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}_0(t)\right\}\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&amp;&amp; \text{(substituting baseline cumulative hazard } {\mathbb{H}}_0(t) = -\log \mathbb{S}_0(t)\text{)}
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{54}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-ph-surv" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 14 (Survival functions are exponential multiples of <span class="math inline">\(\mathbb{S}_0(t)\)</span>)</strong></span> <span id="eqn-a23e0f96" class="equation-anchor-auto"><span class="math display">\[\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\]</span></span></p>
@@ -1464,7 +1494,7 @@ Figure&nbsp;7: The <a href="../chapters/intro-to-survival-analysis.html#def-cuha
 &amp;= \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{- {\mathbb{H}}_0(t)\right\}\mathclose{}}\right)\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(power rule for exponents } e^{ab} = (e^a)^b\text{)} \\
 &amp;= \mathopen{}\left[\mathbb{S}_0(t)\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} &amp;&amp; \text{(survival in terms of cumulative hazard at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{: } \mathbb{S}_0(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_0(t)\right\}\mathclose{}}\text{)}
 \end{aligned}
-\tag{53}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </div>
 </section><section id="summary-of-proportional-hazards-model-structure-and-assumptions" class="slide level2" data-number="2.2"><h2>
 <span class="header-section-number">2.2</span> Summary of proportional hazards model structure and assumptions</h2>
@@ -1706,9 +1736,9 @@ Figure&nbsp;12: Smoothed <a href="../chapters/intro-to-survival-analysis.html#de
 </section></section><section><section id="sec-hr-selection" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Hazard ratios and the people still at risk</h1>
 
-</section><section class="slide level2"><p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> describes only the people who are still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at time <span class="math inline">\(t\)</span>. A treatment that causes <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> also changes who is still at risk. So even in a <a href="../chapters/causal-inference.html#sec-causal-rct">randomized experiment</a>, a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> after baseline compares two groups that may no longer be alike <span class="citation" data-cites="hernan2010hazards"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+</section><section class="slide level2"><p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> describes only the people who are still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at time <span class="math inline">\(t\)</span>. A treatment that causes <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> also changes who is still at risk. So even in a <a href="../chapters/causal-inference.html#sec-causal-rct">randomized experiment</a>, a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> after baseline compares two groups that may no longer be alike <span class="citation" data-cites="hernan2010hazards"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
 </section><section class="slide level2"><div id="exm-whi-period-hr" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Hazard ratios by year in the Women’s Health Initiative trial)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (Hazard ratios by year in the Women’s Health Initiative trial)</strong></span> &nbsp;</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>whi <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb23-2"><a aria-label="2"></a>  <span class="at">year =</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"4"</span>, <span class="st">"5"</span>, <span class="st">"6+"</span>),</span>
@@ -1717,8 +1747,8 @@ Figure&nbsp;12: Smoothed <a href="../chapters/intro-to-survival-analysis.html#de
 <span id="cb23-5"><a aria-label="5"></a>whi_average <span class="ot">&lt;-</span> <span class="fl">1.24</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> of coronary heart disease. The abstract reported one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 (<a href="#/fig-whi-period-hr" class="quarto-xref">Figure&nbsp;13</a>) <span class="citation" data-cites="hernan2010hazards"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
-<p>The hazard ratio after year 5 is less than 1. Did hormone therapy start to protect women after five years? Not necessarily: a harmful treatment can produce the same pattern (<a href="#/exm-depletion-susceptibles" class="quarto-xref">Example&nbsp;13</a>). <!-- check-forward-crossrefs: allow: points ahead to the explanation, which this example does not rely on --></p>
+<p>The Women’s Health Initiative randomized more than 16,000 women to hormone therapy (estrogen plus progestin) or placebo, and compared their <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> of coronary heart disease. The abstract reported one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, 1.24. The paper also reported a hazard ratio for each year, from 1.81 in year 1 to 0.70 after year 5 (<a href="#/fig-whi-period-hr" class="quarto-xref">Figure&nbsp;13</a>) <span class="citation" data-cites="hernan2010hazards"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+<p>The hazard ratio after year 5 is less than 1. Did hormone therapy start to protect women after five years? Not necessarily: a harmful treatment can produce the same pattern (<a href="#/exm-depletion-susceptibles" class="quarto-xref">Example&nbsp;14</a>). <!-- check-forward-crossrefs: allow: points ahead to the explanation, which this example does not rely on --></p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">ggplot</span>(whi) <span class="sc">+</span></span>
 <span id="cb24-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> hr) <span class="sc">+</span></span>
 <span id="cb24-3"><a aria-label="3"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
@@ -1728,7 +1758,7 @@ Figure&nbsp;12: Smoothed <a href="../chapters/intro-to-survival-analysis.html#de
 <span id="cb24-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-whi-period-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-whi-period-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratios</a> for coronary heart disease by year of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, hormone therapy versus placebo, as quoted by <span class="citation" data-cites="hernan2010hazards">Hernán <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. The dashed line marks the average hazard ratio.
+Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratios</a> for coronary heart disease by year of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, hormone therapy versus placebo, as quoted by <span class="citation" data-cites="hernan2010hazards">Hernán <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. The dashed line marks the average hazard ratio.
 </figcaption><div aria-describedby="fig-whi-period-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1749,7 +1779,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 <p><span id="eq-population-hazard"><span class="math display">\[
 {\mathbb{h}}(t \mid a)
 = \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, A = a) \, {\mathbb{h}}(t \mid g, a)
-\tag{54}\]</span></span></p>
+\tag{56}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-population-hazard-proof"><span class="math display">\[
@@ -1773,21 +1803,21 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 &amp;= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, a) \, {\mathbb{h}}(t \mid g, a)
 &amp;&amp; \text{(Bayes)}
 \end{aligned}
-\tag{55}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>The first and third lines use the relation between <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">the hazard, the density, and the survival function</a>. The second line uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob" class="cross-site-xref">law of total probability</a>, and the last line uses <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes" class="cross-site-xref">Bayes’ theorem</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-depletion-susceptibles" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Depletion of susceptibles)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: @exm-depletion-susceptibles, after the definition and the theorem, uses both -->
-<p>In the setting of <a href="#/thm-population-hazard" class="quarto-xref">Theorem&nbsp;15</a>, suppose that the two arms of a study have the same mix of <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> groups at baseline. <strong>Depletion of susceptibles</strong> has occurred by time <span class="math inline">\(t\)</span> if the arms no longer have the same mix among the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> <span class="citation" data-cites="wiktionary_depletion wiktionary_susceptibles"><a href="#/references" role="doc-biblioref" onclick="">[9]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
+<p>In the setting of <a href="#/thm-population-hazard" class="quarto-xref">Theorem&nbsp;15</a>, suppose that the two arms of a study have the same mix of <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> groups at baseline. <strong>Depletion of susceptibles</strong> has occurred by time <span class="math inline">\(t\)</span> if the arms no longer have the same mix among the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> <span class="citation" data-cites="wiktionary_depletion wiktionary_susceptibles"><a href="#/references" role="doc-biblioref" onclick="">[10]</a>, <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>:</p>
 <p><span id="eq-depletion-susceptibles"><span class="math display">\[
 \mathbb{P}(G = g \mid T \ge t, A = 1) \ne \mathbb{P}(G = g \mid T \ge t, A = 0)
-\tag{56}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <p>for at least one risk group <span class="math inline">\(g\)</span>.</p>
 </div>
-<p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> calls the result a “built-in selection bias” <!-- check-term-links: allow: a quoted name, not the bias of an estimator --> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>: a hazard ratio at time <span class="math inline">\(t\)</span> selects the people who survived to time <span class="math inline">\(t\)</span>, and the treatment affects that selection.</p>
+<p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> calls the result a “built-in selection bias” <!-- check-term-links: allow: a quoted name, not the bias of an estimator --> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>: a hazard ratio at time <span class="math inline">\(t\)</span> selects the people who survived to time <span class="math inline">\(t\)</span>, and the treatment affects that selection.</p>
 </section><section class="slide level2"><div id="exm-depletion-susceptibles" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (A harmful treatment with a hazard ratio less than 1)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (A harmful treatment with a hazard ratio less than 1)</strong></span> &nbsp;</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>theta <span class="ot">&lt;-</span> <span class="dv">2</span></span>
 <span id="cb25-2"><a aria-label="2"></a>haz_low <span class="ot">&lt;-</span> <span class="fl">0.02</span></span>
@@ -1903,12 +1933,12 @@ Figure&nbsp;14: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 &amp;= \theta\, {\mathbb{h}}(0 \mid 0)
 &amp;&amp; \text{(theorem)}
 \end{aligned}
-\tag{57}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p>Dividing both sides by <span class="math inline">\({\mathbb{h}}(0 \mid 0)\)</span> gives a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> of <span class="math inline">\(\theta\)</span>. The first and last lines use <a href="#/thm-population-hazard" class="quarto-xref">Theorem&nbsp;15</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-hr-reporting" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Reporting more than a hazard ratio). </span><a href="#/def-depletion-susceptibles">Depletion of susceptibles</a> is one possible explanation for the pattern in <a href="#/fig-whi-period-hr" class="quarto-xref">Figure&nbsp;13</a>. The trial <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can’t show how much of the pattern it explains, because nobody measured each woman’s susceptibility. The size of the change depends on how many people have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a>: if events are rare in every <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> group, the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> stay much like the people who started.</p>
-<p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> doesn’t advise against <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratios</a>, but recommends reporting more than one average hazard ratio:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Reporting more than a hazard ratio). </span><a href="#/def-depletion-susceptibles">Depletion of susceptibles</a> is one possible explanation for the pattern in <a href="#/fig-whi-period-hr" class="quarto-xref">Figure&nbsp;13</a>. The trial <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> can’t show how much of the pattern it explains, because nobody measured each woman’s susceptibility. The size of the change depends on how many people have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a>: if events are rare in every <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> group, the people still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> stay much like the people who started.</p>
+<p><span class="citation" data-cites="hernan2010hazards">Hernán <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> doesn’t advise against <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratios</a>, but recommends reporting more than one average hazard ratio:</p>
 <ul>
 <li>Report <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curves</a>, adjusted for <a href="../chapters/causal-inference.html#def-confounder">confounders</a> in an observational study. A survival curve describes everyone who started, so it doesn’t select survivors.</li>
 <li>If you report hazard ratios, report average hazard ratios over several lengths of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>.</li>
@@ -1918,17 +1948,17 @@ Figure&nbsp;14: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 </section></section><section><section id="sec-rmst" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Restricted mean survival time</h1>
 
-</section><section class="slide level2"><p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a>, so it doesn’t say how much more time people live without the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>. It also needs <a href="#/def-ph-model">proportional hazards</a>: if the hazard ratio changes over time, its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> depends on the length of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> <span class="citation" data-cites="royston2013restricted"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>. Comparing mean <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> times gives an answer in units of time, with or without proportional hazards.</p>
+</section><section class="slide level2"><p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a>, so it doesn’t say how much more time people live without the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>. It also needs <a href="#/def-ph-model">proportional hazards</a>: if the hazard ratio changes over time, its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> depends on the length of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> <span class="citation" data-cites="royston2013restricted"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>. Comparing mean <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> times gives an answer in units of time, with or without proportional hazards.</p>
 <p>The mean of all the survival times is hard to estimate, because some people are still event-free when the study ends. The mean up to a chosen time is easier.</p>
 </section><section class="slide level2"><div id="def-rmst" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Restricted mean survival time)</strong></span> Let <span class="math inline">\(T\)</span> be a time-to-event variable, and let <span class="math inline">\(\tau &gt; 0\)</span> be a time horizon. The <strong>restricted mean survival time</strong> up to <span class="math inline">\(\tau\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> of the event-free time up to <span class="math inline">\(\tau\)</span> <span class="citation" data-cites="wiktionary_restricted wiktionary_mean_survival_time"><a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 16 (Restricted mean survival time)</strong></span> Let <span class="math inline">\(T\)</span> be a time-to-event variable, and let <span class="math inline">\(\tau &gt; 0\)</span> be a time horizon. The <strong>restricted mean survival time</strong> up to <span class="math inline">\(\tau\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> of the event-free time up to <span class="math inline">\(\tau\)</span> <span class="citation" data-cites="wiktionary_restricted wiktionary_mean_survival_time"><a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>:</p>
 <p><span id="eq-def-rmst"><span class="math display">\[
 \mu(\tau) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\min\mathopen{}\left(T, \tau\right)\mathclose{}}\right]\mathclose{}}
-\tag{58}\]</span></span></p>
-<p><span class="citation" data-cites="royston2013restricted"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span></p>
+\tag{60}\]</span></span></p>
+<p><span class="citation" data-cites="royston2013restricted"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-rmst-five" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Five people followed for 10 years)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 15 (Five people followed for 10 years)</strong></span> &nbsp;</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>event_time <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">11</span>, <span class="dv">15</span>)</span>
 <span id="cb27-2"><a aria-label="2"></a>horizon <span class="ot">&lt;-</span> <span class="dv">10</span></span>
@@ -1940,7 +1970,7 @@ Figure&nbsp;14: <a href="#/def-depletion-susceptibles">Depletion of susceptibles
 \mu(10)
 = \frac{2 + 4 + 7 + 10 + 10}{5}
 = 6.6 \text{ years}
-\tag{59}\]</span></span></p>
+\tag{61}\]</span></span></p>
 <p><a href="#/fig-rmst-five" class="quarto-xref">Figure&nbsp;15</a> draws each person as a bar. Each bar is one fifth of a unit high, so the shaded area is also 6.6. The outline of the bars is the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>: at time <span class="math inline">\(t\)</span>, its height is the share of people who have no event by time <span class="math inline">\(t\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>bars <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb28-2"><a aria-label="2"></a>  <span class="at">end =</span> restricted,</span>
@@ -1979,7 +2009,7 @@ Figure&nbsp;15: Event-free time before 10 years for five hypothetical people, on
 <p><span class="theorem-title"><strong>Theorem 16 (The restricted mean is an area under the survival curve)</strong></span> If <span class="math inline">\(T\)</span> is a nonnegative time-to-event variable with <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span>, then its <a href="#/def-rmst">restricted mean survival time</a> up to a horizon <span class="math inline">\(\tau &gt; 0\)</span> is the area under <span class="math inline">\(\mathbb{S}(t)\)</span> from 0 to <span class="math inline">\(\tau\)</span>:</p>
 <p><span id="eq-rmst-area"><span class="math display">\[
 \mu(\tau) = \int_{t=0}^{\tau} \mathbb{S}(t) \, dt
-\tag{60}\]</span></span></p>
+\tag{62}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(T_\tau \stackrel{\text{def}}{=}{\min\mathopen{}\left(T, \tau\right)\mathclose{}}\)</span>, with <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}_{T_\tau}(t)\)</span>. If <span class="math inline">\(t &lt; \tau\)</span>, then <span class="math inline">\(T_\tau &gt; t\)</span> exactly when <span class="math inline">\(T &gt; t\)</span>. If <span class="math inline">\(t \ge \tau\)</span>, then <span class="math inline">\(T_\tau\)</span> can’t exceed <span class="math inline">\(t\)</span>, because <span class="math inline">\(T_\tau\)</span> is at most the horizon. So the survival function of <span class="math inline">\(T_\tau\)</span> matches that of <span class="math inline">\(T\)</span> until the horizon, and then it is 0:</p>
@@ -1989,7 +2019,7 @@ Figure&nbsp;15: Event-free time before 10 years for five hypothetical people, on
 \mathbb{S}(t), &amp; t &lt; \tau \\
 0, &amp; t \ge \tau
 \end{cases}
-\tag{61}\]</span></span></p>
+\tag{63}\]</span></span></p>
 <p>Therefore:</p>
 <p><span id="eq-rmst-area-proof"><span class="math display">\[
 \begin{aligned}
@@ -2009,11 +2039,11 @@ Figure&nbsp;15: Event-free time before 10 years for five hypothetical people, on
 &amp;= \int_{t=0}^{\tau} \mathbb{S}(t) \, dt
 &amp;&amp; \text{(drop zero)}
 \end{aligned}
-\tag{62}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <p>The second line applies the result that the <a href="../chapters/intro-to-survival-analysis.html#thm-surv-and-mean">mean is the integral of the survival function</a> to <span class="math inline">\(T_\tau\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-rmst-bmt" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Disease-free time after a bone marrow transplant)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 16 (Disease-free time after a bone marrow transplant)</strong></span> &nbsp;</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>bmt_horizon <span class="ot">&lt;-</span> <span class="dv">730</span></span>
 <span id="cb29-2"><a aria-label="2"></a>bmt_aml <span class="ot">&lt;-</span> bmt <span class="sc">|&gt;</span></span>
@@ -2114,21 +2144,21 @@ Figure&nbsp;16: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 &amp;= \frac{1 - \text{e}^{-{\mathbb{h}}\tau}}{{\mathbb{h}}}
 &amp;&amp; \text{(combine)}
 \end{aligned}
-\tag{63}\]</span></span></p>
+\tag{65}\]</span></span></p>
 <p>The first line is <a href="#/thm-rmst-area" class="quarto-xref">Theorem&nbsp;16</a>. As the horizon <span class="math inline">\(\tau\)</span> grows, <span class="math inline">\(\text{e}^{-{\mathbb{h}}\tau}\)</span> approaches 0, and <span class="math inline">\(\mu(\tau)\)</span> approaches the unrestricted mean, <span class="math inline">\(1/{\mathbb{h}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-rmst-horizon" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Choosing and reporting the horizon). </span></p>
+<p><span class="proof-title"><em>Remark 4</em> (Choosing and reporting the horizon). </span></p>
 <ul>
 <li>
-<em>Choose the horizon before the analysis.</em> The <a href="#/def-rmst">restricted mean survival time</a> depends on <span class="math inline">\(\tau\)</span>, so an analyst could pick the horizon that gives the most <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> result <span class="citation" data-cites="royston2013restricted"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</li>
+<em>Choose the horizon before the analysis.</em> The <a href="#/def-rmst">restricted mean survival time</a> depends on <span class="math inline">\(\tau\)</span>, so an analyst could pick the horizon that gives the most <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> result <span class="citation" data-cites="royston2013restricted"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</li>
 <li>
 <em>Keep the horizon within the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time.</em> Beyond the last observed time, the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> don’t show the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curve</a>.</li>
 <li>
-<em>Report the horizon with the result.</em> In <a href="#/exm-rmst-bmt" class="quarto-xref">Example&nbsp;15</a>, the comparison is in disease-free days during the first two years, not over a lifetime.</li>
+<em>Report the horizon with the result.</em> In <a href="#/exm-rmst-bmt" class="quarto-xref">Example&nbsp;16</a>, the comparison is in disease-free days during the first two years, not over a lifetime.</li>
 </ul>
 <p>A <a href="#/def-rmst">restricted mean survival time</a> describes everyone who started, so it doesn’t select survivors the way that a <a href="#/sec-hr-selection">hazard ratio after baseline</a> does. But one number can’t show how two groups diverge over time, so show the survival curves too.</p>
-<p><span class="citation" data-cites="royston2013restricted">Royston and Parmar <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span> prefer to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the area from a smooth parametric survival curve, because they consider the area under a <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curve</a> potentially unreliable.</p>
+<p><span class="citation" data-cites="royston2013restricted">Royston and Parmar <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> prefer to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the area from a smooth parametric survival curve, because they consider the area under a <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curve</a> potentially unreliable.</p>
 </div>
 </section></section><section><section id="fitting-and-building-these-models" class="title-slide slide level1 center" data-number="6"><h1>
 <span class="header-section-number">6</span> Fitting and building these models</h1>
@@ -2161,46 +2191,51 @@ Figure&nbsp;16: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 <div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">D. R. Cox, <span>“Regression models and life-tables,”</span> <em>Journal of the Royal Statistical Society: Series B (Methodological)</em>, vol. 34, no. 2, pp. 187–202, 1972.</div>
 </div>
-<div id="ref-wikipedia_semi-parametric_model" class="csl-entry" role="listitem">
+<div id="ref-therneau2026survival" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">T. M. Therneau, <em>A package for survival analysis in <span>R</span></em>. 2026. Available: <a href="https://CRAN.R-project.org/package=survival">https://CRAN.R-project.org/package=survival</a>
+</div>
+</div>
+<div id="ref-wikipedia_semi-parametric_model" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Semi-parametric model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Semi-parametric_model">https://en.wikipedia.org/wiki/Semi-parametric_model</a>
 </div>
 </div>
 <div id="ref-freireich1963effect" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">
 <span class="nocase">E. J. Freireich <em>et al.</em></span>, <span>“The effect of 6-mercaptopurine on the duration of steroid-induced remissions in acute leukemia,”</span> <em>Blood</em>, vol. 21, pp. 699–716, 1963.</div>
 </div>
 <div id="ref-wikipedia_proportional_hazards" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Proportional hazards model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Proportional_hazards_model">https://en.wikipedia.org/wiki/Proportional_hazards_model</a>
 </div>
 </div>
 <div id="ref-hernan2010hazards" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">M. A. Hernán, <span>“The hazards of hazard ratios,”</span> <em>Epidemiology</em>, vol. 21, no. 1, pp. 13–15, 2010, doi: <a href="https://doi.org/10.1097/EDE.0b013e3181c1ea43">10.1097/EDE.0b013e3181c1ea43</a>.</div>
 </div>
 <div id="ref-wiktionary_depletion" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Depletion — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/depletion">https://en.wiktionary.org/wiki/depletion</a>
 </div>
 </div>
 <div id="ref-wiktionary_susceptibles" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Susceptibles — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/susceptibles">https://en.wiktionary.org/wiki/susceptibles</a>
 </div>
 </div>
 <div id="ref-royston2013restricted" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">P. Royston and M. K. B. Parmar, <span>“Restricted mean survival time: An alternative to the hazard ratio for the design and analysis of randomized trials with a time-to-event outcome,”</span> <em>BMC Medical Research Methodology</em>, vol. 13, p. 152, 2013, doi: <a href="https://doi.org/10.1186/1471-2288-13-152">10.1186/1471-2288-13-152</a>.</div>
 </div>
 <div id="ref-wiktionary_restricted" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Restricted — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/restricted">https://en.wiktionary.org/wiki/restricted</a>
 </div>
 </div>
 <div id="ref-wiktionary_mean_survival_time" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Mean survival time — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/mean_survival_time">https://en.wiktionary.org/wiki/mean_survival_time</a>
 </div>
 </div>

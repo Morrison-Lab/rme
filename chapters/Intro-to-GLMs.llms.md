@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 3:47:36 (UTC)
+Last modified: 2026-12-28: 5:09:31 (UTC)
 
 # 1 Introduction
 
@@ -138,7 +138,7 @@ Epi 204 is a course on **regression modeling**.
 ------------------------------------------------------------------------
 
 - Characteristics of samples
-  - [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt), dependence, [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov), [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)
+  - [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt), dependence, [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov), [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)
   - ranks, [order statistics](https://morrison-lab.github.io/sds/nonparametric-models.html#def-order-statistics)
   - [identical](https://morrison-lab.github.io/pds/independence.html#def-ident) vs nonidentical distribution (homogeneity vs heterogeneity)
   - Laws of Large Numbers
