@@ -1,0 +1,22 @@
+:::{#rem-rr-not-collapsible}
+
+#### The average conditional risk ratio is not the causal marginal risk ratio
+
+A [ratio](@mds:def-ratio) of [expectations](@pds:def-expectation) is not, in general, the [expectation of](@pds:def-expectation) the ratios.
+So the [risk ratio](#def-RR) is not [collapsible](#def-collapsibility) in general:
+
+$$
+\ba
+\frac{\potprob{1}}{\potprob{0}}
+&= \frac{\E{\probf{1, Z}}}{\E{\probf{0, Z}}}
+&& \text{(causal marginal risk theorem)}
+\\
+&\neq \E{\frac{\probf{1, Z}}{\probf{0, Z}}}
+&& \text{(ratio of expectations, not expectation of ratios)}
+\\
+&= \E{\RR\paren{Z}}
+&& \text{(definition of } \RR\paren{Z} \text{)}
+\ea
+$$ {#eq-rr-not-collapsible}
+
+:::

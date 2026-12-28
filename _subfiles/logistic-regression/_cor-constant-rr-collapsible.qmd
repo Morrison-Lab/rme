@@ -1,0 +1,34 @@
+:::{#cor-constant-rr-collapsible}
+
+#### A constant conditional risk ratio equals the causal marginal risk ratio
+
+Suppose, under the assumptions of @thm-causal-rr-weighted-average,
+that the [conditional risk ratio](#def-cond-rrr) has the same value $\RR\paren{z} = r$ at every $z$.
+Then the [causal marginal risk ratio](#def-causal-marginal-rr) $\CMRR$ has that value too:
+
+$$
+\CMRR = r
+$$ {#eq-constant-rr-collapsible}
+
+:::
+
+::: {.proof}
+
+$$
+\ba
+\CMRR
+&= \frac{\E{\RR\paren{Z} \cd \probf{0, Z}}}{\E{\probf{0, Z}}}
+&& \text{(weighted average of the conditional risk ratios)}
+\\
+&= \frac{\E{r \cd \probf{0, Z}}}{\E{\probf{0, Z}}}
+&& \text{(constant conditional risk ratio)}
+\\
+&= \frac{r \cd \E{\probf{0, Z}}}{\E{\probf{0, Z}}}
+&& \text{(linearity of expectation)}
+\\
+&= r
+&& \text{(cancel the common factor)}
+\ea
+$$ {#eq-constant-rr-collapsible-proof}
+
+:::
