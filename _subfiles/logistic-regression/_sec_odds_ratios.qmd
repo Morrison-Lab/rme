@@ -10,8 +10,9 @@ Now that we have defined [odds](#def-odds), we can introduce another way of comp
 
 {{< slidebreak >}}
 
-Two [covariate patterns](@sds:def-covariate-pattern) have the same [odds](#def-odds) of an [event](@pds:def-event) exactly when they have the same [probability](@pds:def-probability) of that event.
-The reason is that no two probabilities share the same odds:
+Two [covariate patterns](@sds:def-covariate-pattern) have the same [odds](#def-odds) of an [event](@pds:def-event)
+exactly when they have the same [probability](@pds:def-probability) of that event.
+The reason is that no two probabilities share the same odds.
 
 {{< slidebreak >}}
 
