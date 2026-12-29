@@ -55,7 +55,7 @@ local MAX_AGE = 3600
 -- The lab sites searched for an id that the named site lacks.
 local FALLBACK_SITES = {
   "mcs", "dsc", "ifp", "acc", "mds", "lads", "vcods", "pds", "sds", "lds",
-  "rme", "ids", "csci201",
+  "rme", "itds", "csci201",
 }
 
 local url_template = URL

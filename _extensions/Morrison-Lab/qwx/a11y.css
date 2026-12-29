@@ -3,15 +3,16 @@
 
 /* 1.4.1 Use of Color: a link inside running text needs a cue besides its
  * colour, since the lab's link colours are 2.4:1 or less against body text
- * (axe rule link-in-text-block). Citations count too. */
-main.content :is(p, li, td, dd, figcaption) a:not(.btn):not(.nav-link):not(.anchorjs-link) {
+ * (axe rule link-in-text-block). Citations count too. The hover marks of
+ * Quarto's headings and of the div-anchors extension are no part of a sentence. */
+main.content :is(p, li, td, dd, figcaption) a:not(.btn):not(.nav-link):not(.anchorjs-link):not(.div-anchor) {
   text-decoration: underline;
 }
 
 /* 1.4.3 Contrast: a link in a callout title sits on the callout's tinted
  * header, where Bootstrap's default link blue is 3.2:1. Use the title's own
  * colour, and underline it so it still reads as a link. */
-.callout-header .callout-title-container a {
+.callout-header .callout-title-container a:not(.div-anchor) {
   color: inherit;
   text-decoration: underline;
 }

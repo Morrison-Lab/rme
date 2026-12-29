@@ -87,6 +87,27 @@ SOLO_SIDEBAR = """website:
         href: chapters/b.qmd
 """
 
+# Sections with a page of their own (a): the first lists a page, and the second lists only a section.
+OWN_PAGE_SIDEBAR = """website:
+  sidebar:
+    contents:
+      - section: M1
+        href: chapters/a.qmd
+        contents:
+          - chapters/b.qmd
+"""
+OWN_PAGE_NESTED_SIDEBAR = """website:
+  sidebar:
+    contents:
+      - section: Part
+        href: chapters/a.qmd
+        contents:
+          - section: M1
+            contents:
+              - chapters/b.qmd
+              - chapters/c.qmd
+"""
+
 # A proof right after its result belongs to it; a proof after other text does not.
 PAGE_C = """::: {#thm-c}
 Statement without references.
@@ -168,6 +189,10 @@ def main() -> int:
         bad_mods = bdg.modules(root, "chapters")
         (root / "_quarto-website.yml").write_text(SOLO_SIDEBAR)
         solo_mods = bdg.modules(root, "chapters")
+        (root / "_quarto-website.yml").write_text(OWN_PAGE_SIDEBAR)
+        own_mods = bdg.modules(root, "chapters")
+        (root / "_quarto-website.yml").write_text(OWN_PAGE_NESTED_SIDEBAR)
+        own_nested_mods = bdg.modules(root, "chapters")
         (root / "chapters" / "a.qmd").rename(root / "a.qmd")
         (root / "chapters" / "b.qmd").rename(root / "b.qmd")
         (root / "chapters" / "c.qmd").rename(root / "c.qmd")
@@ -212,6 +237,11 @@ def main() -> int:
     check("a page listed beside the sections is a one-page module, titled by its sidebar text or else its page",
           solo_mods == [{"title": "A", "pages": [{"page": "a", "title": "A"}]},
                         {"title": "Bee", "pages": [{"page": "b", "title": "b"}]}])
+    check("a section with a page of its own keeps the pages it lists, its own page first",
+          own_mods == [{"title": "M1", "pages": [{"page": "a", "title": "A"}, {"page": "b", "title": "b"}]}])
+    check("a section with a page of its own that lists only sections gives a one-page module, then their modules",
+          own_nested_mods == [{"title": "Part", "pages": [{"page": "a", "title": "A"}]},
+                              {"title": "M1", "pages": [{"page": "b", "title": "b"}, {"page": "c", "title": "c"}]}])
     check("a horizontal rule is not front matter", ruled_title == "ruled")
     check("subfile div found with its title", nodes["t/a#def-one"]["title"] == "One")
     check("@id edge", ("t/a#def-two", "t/a#def-one") in edge_set)

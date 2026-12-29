@@ -12,18 +12,18 @@
     {
       "path": "tools/build_dependency_graph.py",
       "source_path": "build-dependency-graph/build_dependency_graph.py",
-      "commit": "b26c5a32ecb3ed8812e49087350b15a4d7f25b2e",
-      "sha256": "3b0ad443bc6100a3d50ff491cc2ce18648493ff463cda12767573b93c1029888",
-      "source_url": "https://github.com/Morrison-Lab/gha/blob/b26c5a32ecb3ed8812e49087350b15a4d7f25b2e/build-dependency-graph/build_dependency_graph.py",
+      "commit": "e0d4d01bd31debd0d3e6d2d986d615863e4813ab",
+      "sha256": "ae281f4067f16e02ca9bc7e90fe06efe5dbb82bdb9f50de36e38262f9ebf3681",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/e0d4d01bd31debd0d3e6d2d986d615863e4813ab/build-dependency-graph/build_dependency_graph.py",
       "source_repo": "Morrison-Lab/gha",
       "source_ref": "main"
     },
     {
       "path": "tools/tests/test_build_dependency_graph.py",
       "source_path": "build-dependency-graph/tests/test_build_dependency_graph.py",
-      "commit": "b26c5a32ecb3ed8812e49087350b15a4d7f25b2e",
-      "sha256": "abfd8cb949abfd3b9e95cabadc8e459fb7d4247582075a552f0401ea8336c8c0",
-      "source_url": "https://github.com/Morrison-Lab/gha/blob/b26c5a32ecb3ed8812e49087350b15a4d7f25b2e/build-dependency-graph/tests/test_build_dependency_graph.py",
+      "commit": "e0d4d01bd31debd0d3e6d2d986d615863e4813ab",
+      "sha256": "9886ee0479b74058cc0996d806d0b32a62787dcf90006c0a55da823f27adba16",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/e0d4d01bd31debd0d3e6d2d986d615863e4813ab/build-dependency-graph/tests/test_build_dependency_graph.py",
       "source_repo": "Morrison-Lab/gha",
       "source_ref": "main"
     },
@@ -34,6 +34,249 @@
       "sha256": "7f64c038903f2e5b8fac6f9ef73900e368bde73d34f2119844e60ccc9984dcd5",
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/83a0ac020f0bbbc77da838f81c9dff515d241c17/fit-slide-math.html",
       "source_repo": "Morrison-Lab/qwt",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/_extension.yml",
+      "source_path": "_extensions/qwx/_extension.yml",
+      "commit": "eea2cc0d7b962ca7ee70722995086222ce745744",
+      "sha256": "c1b634c70b9fc59590b28889dd7805050cce29acea32ce030ffc80f2a1c47ece",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/eea2cc0d7b962ca7ee70722995086222ce745744/_extensions/qwx/_extension.yml",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/a11y.css",
+      "source_path": "_extensions/qwx/a11y.css",
+      "commit": "eea2cc0d7b962ca7ee70722995086222ce745744",
+      "sha256": "1a3b3e08ba2a99acb84116ff4c921133316129f4df71d03059d558154db4f664",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/eea2cc0d7b962ca7ee70722995086222ce745744/_extensions/qwx/a11y.css",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/a11y.js",
+      "source_path": "_extensions/qwx/a11y.js",
+      "commit": "9e38fd3e651b54acfb3b1defaed25d17a92df9ea",
+      "sha256": "9bc26d978ee7e11a20da13b773464f8ddb73e344b83bb274b93cb020aec16ae0",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/9e38fd3e651b54acfb3b1defaed25d17a92df9ea/_extensions/qwx/a11y.js",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/a11y.lua",
+      "source_path": "_extensions/qwx/a11y.lua",
+      "commit": "cbe1207f0bb5c285e767b3fca94e32b44d57378c",
+      "sha256": "45abffc7ed6840a73dea53757f4128e8d678505923c6e5a73ae959e7af9c5481",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/cbe1207f0bb5c285e767b3fca94e32b44d57378c/_extensions/qwx/a11y.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/apostrophes.lua",
+      "source_path": "_extensions/qwx/apostrophes.lua",
+      "commit": "9e38fd3e651b54acfb3b1defaed25d17a92df9ea",
+      "sha256": "ec87761351c3d9d0485ff76785c97bcd0c4f2b29becc031e24ab277ffdf7263f",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/9e38fd3e651b54acfb3b1defaed25d17a92df9ea/_extensions/qwx/apostrophes.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/breakable-code-figures.lua",
+      "source_path": "_extensions/qwx/breakable-code-figures.lua",
+      "commit": "8bc6184480925f18e0a4b303e4fa0f0357e71dfd",
+      "sha256": "72cf6dea4683915a9bbef9c4983a931b827f295d49c3253531c94ab0647dd458",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/8bc6184480925f18e0a4b303e4fa0f0357e71dfd/_extensions/qwx/breakable-code-figures.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/collapse-all.css",
+      "source_path": "_extensions/qwx/collapse-all.css",
+      "commit": "e170d5fe24ca09ef5dabfafa98ca2559b40ca591",
+      "sha256": "562c67163e9216d88bf750b781686b6de70f9177c9745af4587654ba129ecf58",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/e170d5fe24ca09ef5dabfafa98ca2559b40ca591/_extensions/qwx/collapse-all.css",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/collapse-all.js",
+      "source_path": "_extensions/qwx/collapse-all.js",
+      "commit": "da2b6cabfbc1bc77fdeb39ca10cc8158e17c7cd4",
+      "sha256": "a2af35a4c40819bd100d460668e251e77edbb67d5669ba8a85b66b49f00c5e22",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/da2b6cabfbc1bc77fdeb39ca10cc8158e17c7cd4/_extensions/qwx/collapse-all.js",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/collapse-all.lua",
+      "source_path": "_extensions/qwx/collapse-all.lua",
+      "commit": "ae55aacd493aaeceee679dbe7342c61aa45337ad",
+      "sha256": "1176eed1717608bb797d4eb9132939183230c1dbefe27e327efbc4a01a38921c",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/ae55aacd493aaeceee679dbe7342c61aa45337ad/_extensions/qwx/collapse-all.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/cross-page-refs.lua",
+      "source_path": "_extensions/qwx/cross-page-refs.lua",
+      "commit": "f992ad0e313ee5e0a777229e91e799ae2e6e29af",
+      "sha256": "442a338a566ada27406358b863865b5c1d480cc56a211542e04ac286fb43b4fe",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/f992ad0e313ee5e0a777229e91e799ae2e6e29af/_extensions/qwx/cross-page-refs.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/cross-site-xrefs.lua",
+      "source_path": "_extensions/qwx/cross-site-xrefs.lua",
+      "commit": "6f4e170aec2f4541fe506abf996e9d79eb23de2e",
+      "sha256": "d16133913f00a001d2e33257d95d3f9101c6cc2d5a5486b3116caec502c475a4",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/6f4e170aec2f4541fe506abf996e9d79eb23de2e/_extensions/qwx/cross-site-xrefs.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/drop-blank-slides.lua",
+      "source_path": "_extensions/qwx/drop-blank-slides.lua",
+      "commit": "5ce9be07f050d563fbe2e9297d3fd8d7745756d8",
+      "sha256": "d072753e8e4bcaadac1b42f867938a1a0ad6b032d5214249f6cb7238dc633ffb",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/5ce9be07f050d563fbe2e9297d3fd8d7745756d8/_extensions/qwx/drop-blank-slides.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/fit-equations.lua",
+      "source_path": "_extensions/qwx/fit-equations.lua",
+      "commit": "a3c1443b83973da7189c71f23f493688f92846d2",
+      "sha256": "29e9e38312aec8871f1db5ec15d820a2031ab8a74d99ec848b4d01fd10d11151",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/a3c1443b83973da7189c71f23f493688f92846d2/_extensions/qwx/fit-equations.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/handout-numbers.lua",
+      "source_path": "_extensions/qwx/handout-numbers.lua",
+      "commit": "60422a2b96c42b644fc60e419e44e21faf8aeea4",
+      "sha256": "f224267e15a0a68e37bdd6a95e0d0ce3e5939d11422715e7d1a74fbf382c512c",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/60422a2b96c42b644fc60e419e44e21faf8aeea4/_extensions/qwx/handout-numbers.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/handout-symbols.lua",
+      "source_path": "_extensions/qwx/handout-symbols.lua",
+      "commit": "5a849e3a42bad2618b6f0ee14ffa867fd8abb61e",
+      "sha256": "789ce9cd7e888f7bc8022f8009b97754252846002c9611231ee01037358e50c9",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/5a849e3a42bad2618b6f0ee14ffa867fd8abb61e/_extensions/qwx/handout-symbols.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/label-first.lua",
+      "source_path": "_extensions/qwx/label-first.lua",
+      "commit": "c1b7b415fa3633ffaf17834d2a2343b60eb3667d",
+      "sha256": "e847e28a69f36ca6c4e0355361c5386411366b832bfbc939a39e75d27267f0be",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/c1b7b415fa3633ffaf17834d2a2343b60eb3667d/_extensions/qwx/label-first.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/math-xrefs.lua",
+      "source_path": "_extensions/qwx/math-xrefs.lua",
+      "commit": "edc12509ac45bfc17592e86828d977f69042fcbd",
+      "sha256": "71e80ea16ba12c7f4ed5103a69599de09c982dd6f32b2603b4fd7a8735635707",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/edc12509ac45bfc17592e86828d977f69042fcbd/_extensions/qwx/math-xrefs.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/slide-room.js",
+      "source_path": "_extensions/qwx/slide-room.js",
+      "commit": "dc828f85e86b56670ec64f2f8f10a042ecc7771b",
+      "sha256": "a2aab991ec12bb451908a03ef6cb41af5e08d8eaab9c9cf0504ea9127ba2ed81",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/dc828f85e86b56670ec64f2f8f10a042ecc7771b/_extensions/qwx/slide-room.js",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/slide-room.lua",
+      "source_path": "_extensions/qwx/slide-room.lua",
+      "commit": "dc828f85e86b56670ec64f2f8f10a042ecc7771b",
+      "sha256": "a4f8a905ad23dfcc7639ca6a1cdf91b37269492f08b71b36756f0efa45fa1545",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/dc828f85e86b56670ec64f2f8f10a042ecc7771b/_extensions/qwx/slide-room.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/watch-callouts.lua",
+      "source_path": "_extensions/qwx/watch-callouts.lua",
+      "commit": "0795165ad66950d01c32b05587923c8b6b217f24",
+      "sha256": "641033279a2cfd54981870522da02dc1e5c258190036d67b12f63566e2295975",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/0795165ad66950d01c32b05587923c8b6b217f24/_extensions/qwx/watch-callouts.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/zoom-equations.css",
+      "source_path": "_extensions/qwx/zoom-equations.css",
+      "commit": "e93bff2e8547d0b0f7cbef56fec738866bb0ad31",
+      "sha256": "116505082f1b2a8810eb41d92cdf108b6c839a4b36132f923ae79a648613f23c",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/e93bff2e8547d0b0f7cbef56fec738866bb0ad31/_extensions/qwx/zoom-equations.css",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/zoom-equations.js",
+      "source_path": "_extensions/qwx/zoom-equations.js",
+      "commit": "e462eb7da63b6bc0e765117f7326fc9d288892f0",
+      "sha256": "0e2702ae4519e5ea4c77a7bb6bd941c1db04411538aae3d946813f6901288693",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/e462eb7da63b6bc0e765117f7326fc9d288892f0/_extensions/qwx/zoom-equations.js",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/zoom-equations.lua",
+      "source_path": "_extensions/qwx/zoom-equations.lua",
+      "commit": "e93bff2e8547d0b0f7cbef56fec738866bb0ad31",
+      "sha256": "26f82617a5b7d31618a6c9021c55969c383ac40cce49a83f62e483867e95cc18",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/e93bff2e8547d0b0f7cbef56fec738866bb0ad31/_extensions/qwx/zoom-equations.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/d-morrison/code-language-labels/LICENSE",
+      "source_path": "_extensions/code-language-labels/LICENSE",
+      "commit": "1bdeb7fe184bac9c3917471a34bcaa1e081a7a3a",
+      "sha256": "e2f042829522eea4ab1cdbd90a9c8d981e89a57af8d59013feaecccfe1574c2b",
+      "source_url": "https://github.com/d-morrison/code-language-labels/blob/1bdeb7fe184bac9c3917471a34bcaa1e081a7a3a/_extensions/code-language-labels/LICENSE",
+      "source_repo": "d-morrison/code-language-labels",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/d-morrison/code-language-labels/_extension.yml",
+      "source_path": "_extensions/code-language-labels/_extension.yml",
+      "commit": "3affb1c0b9d79d37748fe63cc28e59416b810848",
+      "sha256": "bf12eaa61858645eec318259c465098d8b4cc4ff670adbfeb007ff8fa1727a02",
+      "source_url": "https://github.com/d-morrison/code-language-labels/blob/3affb1c0b9d79d37748fe63cc28e59416b810848/_extensions/code-language-labels/_extension.yml",
+      "source_repo": "d-morrison/code-language-labels",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/d-morrison/code-language-labels/code-language-labels.css",
+      "source_path": "_extensions/code-language-labels/code-language-labels.css",
+      "commit": "3affb1c0b9d79d37748fe63cc28e59416b810848",
+      "sha256": "8f0374d110d195f8b4050d0fefbeead256c34f0128891c825188e9afa655c52f",
+      "source_url": "https://github.com/d-morrison/code-language-labels/blob/3affb1c0b9d79d37748fe63cc28e59416b810848/_extensions/code-language-labels/code-language-labels.css",
+      "source_repo": "d-morrison/code-language-labels",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/d-morrison/code-language-labels/code-language-labels.lua",
+      "source_path": "_extensions/code-language-labels/code-language-labels.lua",
+      "commit": "3affb1c0b9d79d37748fe63cc28e59416b810848",
+      "sha256": "455366ffe0199c76c4ad766aaa111c66ea4989457d30e5c42c2e6e95cc3f6207",
+      "source_url": "https://github.com/d-morrison/code-language-labels/blob/3affb1c0b9d79d37748fe63cc28e59416b810848/_extensions/code-language-labels/code-language-labels.lua",
+      "source_repo": "d-morrison/code-language-labels",
       "source_ref": "main"
     }
   ]

@@ -30,6 +30,10 @@
 --     fallbacks: [mcs, mds]
 --
 -- Without that key the only fallback is `mds`, as in mcs.
+--
+-- In a PDF or Word handout, a link to another page or file of this site,
+-- `[text](page.qmd#id)` or `[text](data/x.csv)`, gets its full address under the
+-- `site-url`, since a handout is read away from the site.
 
 local path = pandoc.path
 
@@ -51,6 +55,13 @@ local PREFIXES = {
   fig = "Figure",
   tbl = "Table",
 }
+
+-- The prefixes that `scan` sees wherever they are defined, so a link to an
+-- unknown id that starts with one is dead. A chunk label can define the others.
+local WARN_WHEN_DEAD = {}
+for prefix in pairs(PREFIXES) do
+  WARN_WHEN_DEAD[prefix] = prefix ~= "fig" and prefix ~= "tbl"
+end
 
 local function warn(message)
   quarto.log.warning("cross-page-refs: " .. message)
@@ -127,14 +138,42 @@ local function alias_list(value)
   return out
 end
 
+-- `line` without its code spans. A run of backticks opens a code span that
+-- the next run of the same length closes.
+local function without_code(line)
+  local out = {}
+  local at = 1
+  while true do
+    local from, to = line:find("`+", at)
+    if not from then
+      break
+    end
+    local width = to - from + 1
+    local close_from, close_to = line:find("`+", to + 1)
+    while close_from and close_to - close_from + 1 ~= width do
+      close_from, close_to = line:find("`+", close_to + 1)
+    end
+    table.insert(out, line:sub(at, from - 1))
+    if close_from then
+      at = close_to + 1
+    else
+      table.insert(out, line:sub(from, to))
+      at = to + 1
+    end
+  end
+  table.insert(out, line:sub(at))
+  return table.concat(out)
+end
+
 -- Record each id that `file` defines, with its title, as found on `page`,
+-- in `inline` each id on inline text, such as `[A **gap**]{#def-gap}`,
 -- and in `aliases` each other id that names the same div.
 -- Includes are followed relative to the file that holds them, or else
 -- relative to the page, which is how the mds pages write theirs
 -- (`mds/_subfiles/...`, through mds's `mds -> .` link). An include that
 -- starts with "/" is relative to `site_root`, the root of the site whose
 -- page this is, as Quarto reads it (mds writes `/mds/_subfiles/...`).
-local function scan(file, page, found, seen, page_dir, site_root, aliases)
+local function scan(file, page, found, inline, seen, page_dir, site_root, aliases)
   page_dir = page_dir or path.directory(file)
   if seen[file] then
     return
@@ -180,7 +219,7 @@ local function scan(file, page, found, seen, page_dir, site_root, aliases)
       if not exists(target) then
         target = path.normalize(path.join({ page_dir, include }))
       end
-      scan(target, page, found, seen, page_dir, site_root, aliases)
+      scan(target, page, found, inline, seen, page_dir, site_root, aliases)
     end
     -- A class or another attribute may come before the id. Quoted values are
     -- emptied first, so a "#" or "}" in one is not taken for the id or the end.
@@ -212,6 +251,12 @@ local function scan(file, page, found, seen, page_dir, site_root, aliases)
     if id and not found[id] then
       found[id] = title or ""
     end
+    -- An id inside inline code or a quoted value is an example, not a label.
+    -- Only a value after "=" is emptied, because prose may quote a label.
+    local prose = without_code(line):gsub('="[^"]*"', '=""')
+    for span_id in prose:gmatch("%]{[^}#]-#(%a+%-[%w%-_]+)") do
+      inline[span_id] = true
+    end
     ::continue::
   end
 end
@@ -233,8 +278,11 @@ end
 -- Index every rendered page in `dirs` under `root`. An id defined on more
 -- than one page maps to all of them, so a citation can say so. The second
 -- result maps each alias to the id of the div that names it.
+-- An id on inline text counts only when no div, section or alias has it:
+-- a page keeps an empty `[]{#def-foo}` for old links to a div that moved.
 local function build_index(root, dirs)
   local index = {}
+  local inline_index = {}
   local aliases = {}
   local skip = excluded_pages(root)
   for _, dir in ipairs(dirs) do
@@ -247,15 +295,19 @@ local function build_index(root, dirs)
     for _, name in ipairs(entries) do
       local page = dir == "" and name or (dir .. "/" .. name)
       if name:match("%.qmd$") and not name:match("^_") and not skip[page] then
-        local found = {}
+        local found, inline = {}, {}
         local file = path.normalize(path.join({ root, page }))
-        scan(file, page, found, {}, nil, root, aliases)
+        scan(file, page, found, inline, {}, nil, root, aliases)
         -- A page may name its own output file in its front matter.
         local front = (read_file(file) or ""):match("^%-%-%-\n(.-)\n%-%-%-")
         local out = front and html_output_file(front)
         for id, title in pairs(found) do
           index[id] = index[id] or {}
           table.insert(index[id], { page = page, title = title, out = out })
+        end
+        for id in pairs(inline) do
+          inline_index[id] = inline_index[id] or {}
+          table.insert(inline_index[id], { page = page, title = "", out = out })
         end
       end
     end
@@ -265,6 +317,11 @@ local function build_index(root, dirs)
     if index[alias] then
       warn(alias .. " is both an alias of " .. aliases[alias] .. " and an id; keeping the id")
       aliases[alias] = nil
+    end
+  end
+  for id, pages in pairs(inline_index) do
+    if not index[id] and not aliases[id] then
+      index[id] = pages
     end
   end
   return index, aliases
@@ -328,7 +385,22 @@ function Pandoc(doc)
       here[el.identifier] = true
     end
   end
-  doc:walk({ Div = note, Header = note, Span = note, Image = note })
+  -- An empty label such as `[]{#def-foo}` keeps old links to a div that moved.
+  -- When the index has the id, the index says whether this page is its home.
+  local function note_span(el)
+    if #el.content > 0 or not index[el.identifier] then
+      note(el)
+    end
+  end
+  local function note_raw(el)
+    for id in el.text:gmatch("%sid%s*=%s*[\"']([^\"']+)") do
+      here[id] = true
+    end
+  end
+  doc:walk({
+    Div = note, Header = note, Span = note_span, Image = note,
+    RawBlock = note_raw, RawInline = note_raw,
+  })
 
   -- `here` misses theorem-type divs, which Quarto has already made custom
   -- nodes, so also ask the index whether this page has the id.
@@ -599,9 +671,10 @@ function Pandoc(doc)
     -- `page.qmd` does not exist beside the current page: in practice both
     -- come from another site's text included here. A link to a `page.qmd` that
     -- does exist changes only when other pages of this site define the id and
-    -- that one does not: the id moved. An unresolved `#id` is left alone
-    -- without a warning, since the scan does not see every kind of anchor
-    -- (`#refs`, a chunk label).
+    -- that one does not: the id moved. An unresolved `#id` is left alone,
+    -- with a warning when its prefix is one that a div, a section or inline
+    -- text carries. The scan does not see every other kind of anchor
+    -- (`#refs`, a figure's or table's chunk label).
     Link = function(link)
       local file, id = link.target:match("^([^#]*)#(.+)$")
       if not id then
@@ -642,6 +715,9 @@ function Pandoc(doc)
         if file ~= "" then
           warn("cannot resolve the link to " .. link.target
             .. " on any page of this site or of the sites it includes")
+        elseif WARN_WHEN_DEAD[id:match("^(%a+)%-")] then
+          warn("the link to #" .. id .. " goes nowhere: no page of this site,"
+            .. " or of the sites it includes, defines that id")
         end
         return nil
       end
@@ -651,6 +727,43 @@ function Pandoc(doc)
   })
   if next(math_targets) then
     doc.meta["qwx-math-targets"] = math_targets
+  end
+
+  -- Quarto turns `page.qmd` into `page.html` only on a web page, so a handout
+  -- would print the source path and link to nothing. Give each link to a page
+  -- or file of this site its full address.
+  if not html and site then
+    local skip = excluded_pages(root)
+    doc = doc:walk({
+      Link = function(link)
+        local file, rest = link.target:match("^([^#?]*)(.*)$")
+        if file == "" or file:match("^%a[%w+.-]*:") or file:match("^//") then
+          return nil
+        end
+        local named = from_root(file, current)
+        if not named then
+          return nil
+        end
+        if named == current and on_this_page(rest:sub(2)) then
+          link.target = rest
+          return link
+        end
+        if named:match("%.qmd$") then
+          local text = not skip[named] and read_file(path.join({ root, named }))
+          if not text then
+            return nil
+          end
+          local front = text:match("^%-%-%-\n(.-)\n%-%-%-")
+          local out = front and html_output_file(front)
+          named = out and (named:match("^(.*/)") or "") .. out
+            or named:gsub("%.qmd$", ".html")
+        elseif file:match("/$") and named ~= "" then
+          named = named .. "/"
+        end
+        link.target = site .. named .. rest
+        return link
+      end,
+    })
   end
   return doc
 end
