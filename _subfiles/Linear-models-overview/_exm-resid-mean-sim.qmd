@@ -10,7 +10,6 @@ and compute the [residuals](#def-resid-fitted) each time:
 #| code-fold: show
 set.seed(1)
 sim_sd <- sigma(bw_lm2)
-sim_h <- hatvalues(bw_lm2)
 sim_x <- model.matrix(bw_lm2)
 sim_mean <- fitted(bw_lm2)
 sim_n <- nrow(bw)
@@ -32,8 +31,8 @@ the simulated [mean](@sds:def-sample-mean) is `r round(sim_resid_mean[[1]], 1)` 
 close to the 0 g that @eq-mean-resid-unbiased gives.
 The `r nrow(bw)` simulated [means](@sds:def-sample-mean) are all between `r resid_mean_range[[1]]` g and `r resid_mean_range[[2]]` g.
 
-@fig-resid-mean-sim shows that the single residuals are often far from 0,
-although their means are not.
+@fig-resid-mean-sim shows that single residuals are often far from 0,
+while each baby's mean is close to 0.
 
 :::{#fig-resid-mean-sim}
 

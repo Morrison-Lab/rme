@@ -50,7 +50,7 @@ $$
 &= \Cov{\matr{M}\vY \given \mX}
 && \text{(substitute } \vresid \text{)}
 \\ &= \matr{M} \Cov{\vY \given \mX} \tp{\matr{M}}
-&& \text{(covariance of a linear transformation)}
+&& \text{(linear transformation)}
 \\ &= \matr{M} \paren{\ss \idmat_{\nobs}} \tp{\matr{M}}
 && \text{(substitute } \Cov{\vY \given \mX} \text{)}
 \\ &= \ss \matr{M} \tp{\matr{M}}

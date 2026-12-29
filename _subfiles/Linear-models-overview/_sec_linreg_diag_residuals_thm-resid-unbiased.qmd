@@ -40,7 +40,7 @@ $$
 &= \mX\inv{\stprod{\mX}}\stprod{\mX}
 && \text{(definition of } \hatmat \text{)}
 \\ &= \mX\idmat_{p}
-&& \text{(a matrix inverse times the matrix is the identity)}
+&& \text{(a matrix inverse times the matrix)}
 \\ &= \mX
 && \text{(identity matrix)}
 \ea

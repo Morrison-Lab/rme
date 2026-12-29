@@ -6,7 +6,8 @@ We compute the [standard deviation](@pds:def-sd) of each baby's 10,000 simulated
 ```{r}
 #| label: exm-resid-moments-sim-calc
 #| code-fold: show
-# sim_resid, sim_sd and sim_h come from _exm-resid-mean-sim.qmd
+# sim_resid and sim_sd come from _exm-resid-mean-sim.qmd
+sim_h <- hatvalues(bw_lm2)
 sim_resid_sd <- apply(sim_resid, 1, sd)
 sim_resid_sd |>
   range() |>
