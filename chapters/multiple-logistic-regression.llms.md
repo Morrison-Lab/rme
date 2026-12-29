@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -139,11 +139,11 @@ Let’s use the data from the Western Collaborative Group Study (WCGS) (Rosenman
 
 > **NOTE:**
 >
-> **Exercise 1** What is “type A” behavior?
+> **Exercise 1.1** What is “type A” behavior?
 
 > **NOTE:**
 >
-> *Solution 1*. *From Wikipedia, “Type A and Type B personality theory”:*
+> *Solution 1.1*. *From Wikipedia, “Type A and Type B personality theory”:*
 >
 > “The hypothesis describes Type A individuals as outgoing, ambitious, rigidly organized, highly status-conscious, impatient, anxious, proactive, and concerned with time management….
 >
@@ -215,7 +215,7 @@ wcgs <- haven::read_dta(url)
 
 A copy is also available on [Kaggle](https://www.kaggle.com/datasets/nmd2104/wcgs-data).
 
-[Table 1](#tbl-wcgs) shows the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) before any cleaning.
+[Table 1.1](#tbl-wcgs) shows the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) before any cleaning.
 
 > **NOTE:**
 >
@@ -225,7 +225,7 @@ A copy is also available on [Kaggle](https://www.kaggle.com/datasets/nmd2104/wcg
 > wcgs
 > ```
 >
-> Table 1: [Data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the Western Collaborative Group Study (WCGS).
+> Table 1.1: [Data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the Western Collaborative Group Study (WCGS).
 
 ### 1.1.4 Data cleaning
 
@@ -274,7 +274,7 @@ wcgs <- wcgs |>
 
 ### 1.1.5 What’s in the data
 
-[Table 2](#tbl-wcgs-demos) summarizes the data.
+[Table 1.2](#tbl-wcgs-demos) summarizes the data.
 
 > **NOTE:**
 >
@@ -298,7 +298,7 @@ wcgs <- wcgs |>
 >
 > [TABLE]
 >
-> Table 2: Baseline characteristics by CHD status at end of follow-up
+> Table 1.2: Baseline characteristics by CHD status at end of follow-up
 
 ### 1.1.6 Data by age and personality type
 
@@ -329,7 +329,7 @@ chd_grouped_data
 
 ### 1.1.7 Graphical exploration
 
-[Figure 1](#fig-chd-graph-prob-scale) shows the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of men who had coronary heart disease (CHD) by 1969, at each age.
+[Figure 1.1](#fig-chd-graph-prob-scale) shows the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of men who had coronary heart disease (CHD) by 1969, at each age.
 
 > **NOTE:**
 >
@@ -361,13 +361,13 @@ chd_grouped_data
 > print(chd_plot_probs)
 > ```
 >
-> [![Two jagged lines of the rate of heart disease against age, from 39 to 59 years, one for each behavior pattern. The rate for Type A rises from about 9% at age 39 to 23% at age 59. The rate for Type B is lower at nearly every age, mostly under 10%, and jumps to 24% at age 59. The points for the older ages are smaller.](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-7-1.png)](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 1: Proportion of men in the WCGS who had CHD by 1969, by age and behavior pattern. Larger marks stand for more men. The right axis gives the matching odds.")
+> [![Two jagged lines of the rate of heart disease against age, from 39 to 59 years, one for each behavior pattern. The rate for Type A rises from about 9% at age 39 to 23% at age 59. The rate for Type B is lower at nearly every age, mostly under 10%, and jumps to 24% at age 59. The points for the older ages are smaller.](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-7-1.png)](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 1.1: Proportion of men in the WCGS who had CHD by 1969, by age and behavior pattern. Larger marks stand for more men. The right axis gives the matching odds.")
 >
-> Figure 1: [Proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of men in the WCGS who had CHD by 1969, by age and behavior pattern. Larger marks stand for more men. The right axis gives the matching [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
+> Figure 1.1: [Proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of men in the WCGS who had CHD by 1969, by age and behavior pattern. Larger marks stand for more men. The right axis gives the matching [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
 
 ## 1.2 Odds scale
 
-[Figure 2](#fig-chd-odds-scale) shows the same [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) with the vertical axis spaced evenly in the [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
+[Figure 1.2](#fig-chd-odds-scale) shows the same [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) with the vertical axis spaced evenly in the [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
 
 > **NOTE:**
 >
@@ -392,13 +392,13 @@ chd_grouped_data
 > print(chd_plot_odds)
 > ```
 >
-> [![The same two lines of the rate of heart disease against age. The ticks for the odds on the right axis are evenly spaced, and the ticks for the rate on the left axis get slightly farther apart toward the top. The shape of the lines hardly changes.](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-8-1.png)](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-8-1.png "Figure 2: The proportions from Figure 1, with the vertical axis spaced evenly in the odds.")
+> [![The same two lines of the rate of heart disease against age. The ticks for the odds on the right axis are evenly spaced, and the ticks for the rate on the left axis get slightly farther apart toward the top. The shape of the lines hardly changes.](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-8-1.png)](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-8-1.png "Figure 1.2: The proportions from Figure 1.1, with the vertical axis spaced evenly in the odds.")
 >
-> Figure 2: The [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) from [Figure 1](#fig-chd-graph-prob-scale), with the vertical axis spaced evenly in the [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
+> Figure 1.2: The [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) from [Figure 1.1](#fig-chd-graph-prob-scale), with the vertical axis spaced evenly in the [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
 
 ## 1.3 Log-odds (logit) scale
 
-In [Figure 3](#fig-chd_plot_logit), the vertical axis is spaced evenly in the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds).
+In [Figure 1.3](#fig-chd_plot_logit), the vertical axis is spaced evenly in the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds).
 
 > **NOTE:**
 >
@@ -430,9 +430,9 @@ In [Figure 3](#fig-chd_plot_logit), the vertical axis is spaced evenly in the [
 > print(chd_plot_logit)
 > ```
 >
-> [![The same two lines of the rate of heart disease against age. The ticks for the log-odds on the right axis are evenly spaced, so the low rates are spread out and the high rates are closer together. The line for Type B dips to 0.8% at age 42 and runs off the bottom of the plot at age 56.](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-9-1.png)](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-9-1.png "Figure 3: The proportions from Figure 1, with the vertical axis spaced evenly in the log-odds. The left axis marks every 1% up to 10%, because most of the values are that low. None of the 27 Type B men aged 56 had CHD by 1969, so their log-odds is -\infty and the line leaves the plot there.")
+> [![The same two lines of the rate of heart disease against age. The ticks for the log-odds on the right axis are evenly spaced, so the low rates are spread out and the high rates are closer together. The line for Type B dips to 0.8% at age 42 and runs off the bottom of the plot at age 56.](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-9-1.png)](multiple-logistic-regression_files/figure-revealjs/unnamed-chunk-9-1.png "Figure 1.3: The proportions from Figure 1.1, with the vertical axis spaced evenly in the log-odds. The left axis marks every 1% up to 10%, because most of the values are that low. None of the 27 Type B men aged 56 had CHD by 1969, so their log-odds is -\infty and the line leaves the plot there.")
 >
-> Figure 3: The [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) from [Figure 1](#fig-chd-graph-prob-scale), with the vertical axis spaced evenly in the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds). The left axis marks every 1% up to 10%, because most of the values are that low. None of the 27 Type B men aged 56 had CHD by 1969, so their log-odds is $-\infty$ and the line leaves the plot there.
+> Figure 1.3: The [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) from [Figure 1.1](#fig-chd-graph-prob-scale), with the vertical axis spaced evenly in the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds). The left axis marks every 1% up to 10%, because most of the values are that low. None of the 27 Type B men aged 56 had CHD by 1969, so their log-odds is $-\infty$ and the line leaves the plot there.
 
 ### 1.3.1 Logistic regression models for CHD data
 
@@ -476,7 +476,7 @@ Y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vpha
 \\
 \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa
 \end{aligned}
-\tag{1}$$
+\tag{1.1}$$
 
 ### 1.3.2 Models superimposed on data
 
@@ -526,7 +526,7 @@ chd_fit_layers <- list(
 
 #### probability scale
 
-[Figure 4](#fig-fitted-probs-chd) shows the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi). Both bands are widest at the oldest ages, where the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) are highest and the men are fewest.
+[Figure 1.4](#fig-fitted-probs-chd) shows the [fitted risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi). Both bands are widest at the oldest ages, where the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) are highest and the men are fewest.
 
 > **NOTE:**
 >
@@ -536,13 +536,13 @@ chd_fit_layers <- list(
 > print(chd_plot_probs + chd_fit_layers)
 > ```
 >
-> [![Line plot of the probability of a CHD event against age, from 39 to 59 years. The fitted Type A curve lies over the fitted Type B curve at every age. Each curve rises with age and has a shaded band, and the Type A band is the wider one at older ages. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-revealjs/fitted-probs-chd-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/fitted-probs-chd-plot-1.png "Figure 4: Fitted CHD risk by age and behavior pattern, on the probability scale, with pointwise 95% confidence bands")
+> [![Line plot of the probability of a CHD event against age, from 39 to 59 years. The fitted Type A curve lies over the fitted Type B curve at every age. Each curve rises with age and has a shaded band, and the Type A band is the wider one at older ages. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-revealjs/fitted-probs-chd-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/fitted-probs-chd-plot-1.png "Figure 1.4: Fitted CHD risk by age and behavior pattern, on the probability scale, with pointwise 95% confidence bands")
 >
-> Figure 4: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by age and behavior pattern, on the [probability scale](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+> Figure 1.4: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by age and behavior pattern, on the [probability scale](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 #### odds scale
 
-[Figure 5](#fig-fitted-odds-chd) shows the same curves and bands on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds).
+[Figure 1.5](#fig-fitted-odds-chd) shows the same curves and bands on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds).
 
 > **NOTE:**
 >
@@ -552,13 +552,13 @@ chd_fit_layers <- list(
 > print(chd_plot_odds + chd_fit_layers)
 > ```
 >
-> [![Line plot of the probability of a CHD event against age, with the vertical axis spaced in proportion to the odds. The fitted Type A curve and its shaded band rise faster than the fitted Type B curve and its band. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-revealjs/fitted-odds-chd-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/fitted-odds-chd-plot-1.png "Figure 5: Fitted CHD odds by age and behavior pattern, on the odds scale, with pointwise 95% confidence bands")
+> [![Line plot of the probability of a CHD event against age, with the vertical axis spaced in proportion to the odds. The fitted Type A curve and its shaded band rise faster than the fitted Type B curve and its band. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-revealjs/fitted-odds-chd-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/fitted-odds-chd-plot-1.png "Figure 1.5: Fitted CHD odds by age and behavior pattern, on the odds scale, with pointwise 95% confidence bands")
 >
-> Figure 5: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [odds](../chapters/binary-outcome-associations.llms.md#def-odds) by age and behavior pattern, on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+> Figure 1.5: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [odds](../chapters/binary-outcome-associations.llms.md#def-odds) by age and behavior pattern, on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 #### log-odds (logit) scale
 
-[Figure 6](#fig-fitted-log-odds) shows them on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds), where the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) is a pair of straight lines.
+[Figure 1.6](#fig-fitted-log-odds) shows them on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds), where the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) is a pair of straight lines.
 
 > **NOTE:**
 >
@@ -568,23 +568,23 @@ chd_fit_layers <- list(
 > print(chd_plot_logit + chd_fit_layers)
 > ```
 >
-> [![Line plot of the probability of a CHD event against age, with the vertical axis spaced in proportion to the log-odds. The two fitted curves are straight lines. Each shaded band is narrowest near the middle ages and widens toward both ends. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-revealjs/fitted-log-odds-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/fitted-log-odds-plot-1.png "Figure 6: Fitted CHD log-odds by age and behavior pattern, on the log-odds scale, with pointwise 95% confidence bands")
+> [![Line plot of the probability of a CHD event against age, with the vertical axis spaced in proportion to the log-odds. The two fitted curves are straight lines. Each shaded band is narrowest near the middle ages and widens toward both ends. Jagged thin lines and points show the observed proportions.](multiple-logistic-regression_files/figure-revealjs/fitted-log-odds-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/fitted-log-odds-plot-1.png "Figure 1.6: Fitted CHD log-odds by age and behavior pattern, on the log-odds scale, with pointwise 95% confidence bands")
 >
-> Figure 6: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) by age and behavior pattern, on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+> Figure 1.6: [Fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) CHD [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) by age and behavior pattern, on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds), with [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 
 ### 1.3.3 Interpreting the model parameters
 
 > **NOTE:**
 >
-> **Exercise 2 (Interpret the coefficients of the WCGS interaction model)** The [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1) has the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} p a$ on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds). Its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) variable is the product $p a$. The [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) applies to this function.
+> **Exercise 1.2 (Interpret the coefficients of the WCGS interaction model)** The [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1) has the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} p a$ on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds). Its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) variable is the product $p a$. The [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) applies to this function.
 >
 > Interpret each of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$, $\beta_P$, $\beta_A$, and $\beta_{PA}$ on the log-odds scale and on the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds), in math and in words.
 
 > **NOTE:**
 >
-> *Solution 2* (Interpretations of the coefficients of the WCGS interaction model). The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD at [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values $(p, a)$ are denoted
+> *Solution 1.2* (Interpretations of the coefficients of the WCGS interaction model). The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD at [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values $(p, a)$ are denoted
 >
-> $$\omega(p, a) \stackrel{\text{def}}{=}\operatorname{odds}(Y= 1 \mid P = p, A = a) \tag{2}$$
+> $$\omega(p, a) \stackrel{\text{def}}{=}\operatorname{odds}(Y= 1 \mid P = p, A = a) \tag{1.2}$$
 >
 > These odds are the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds): $\omega(p, a) = {\operatorname{exp}\mathopen{}\left\{\eta(p, a)\right\}\mathclose{}}$.
 >
@@ -600,7 +600,7 @@ chd_fit_layers <- list(
 > &= \beta_0
 > && \text{(add zeros)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{1.3}$$
 >
 > $\beta_0$ is the log-odds of CHD for a 0-year-old person with a type B personality.
 >
@@ -622,11 +622,11 @@ chd_fit_layers <- list(
 > &= \frac{{{\Pr\mathopen{}\left(Y= 1 \mid P = 0, A = 0\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid P = 0, A = 0\right)\mathclose{}}}}
 > && \text{(complement rule)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{1.4}$$
 >
 > ${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$ is the odds of CHD for a 0-year-old person with a type B personality.
 >
-> The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in [Equation 4](#eq-wcgs-exp-beta0) are also evaluated at age 0, outside the cohort’s ages of 39 to 59 years. Centering age before fitting gives an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) whose odds are evaluated at the mean age instead.
+> The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in [Equation 1.4](#eq-wcgs-exp-beta0) are also evaluated at age 0, outside the cohort’s ages of 39 to 59 years. Centering age before fitting gives an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) whose odds are evaluated at the mean age instead.
 >
 > **Age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).** At $p = 0$, the [derivative of](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) the log-odds with respect to age is
 >
@@ -650,7 +650,7 @@ chd_fit_layers <- list(
 > &= \beta_A
 > && \text{(add zero)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{1.5}$$
 >
 > $\beta_A$ is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) the log-odds of CHD over age, among people with type B personalities.
 >
@@ -671,13 +671,13 @@ chd_fit_layers <- list(
 > &= \beta_A
 > && \text{(cancel } \beta_0 \text{ and } \beta_A a \text{)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{1.6}$$
 >
 > $\beta_A$ is the difference in log-odds of CHD per one-year [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in age, between two people with type B personalities.
 >
 > The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for a one-year difference in age, among people with personality type $p$, is denoted
 >
-> $$\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p) \stackrel{\text{def}}{=}\frac{\omega(p, a + 1)}{\omega(p, a)} \tag{7}$$
+> $$\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p) \stackrel{\text{def}}{=}\frac{\omega(p, a + 1)}{\omega(p, a)} \tag{1.7}$$
 >
 > At $p = 0$ this odds ratio is ${\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}}$:
 >
@@ -695,7 +695,7 @@ chd_fit_layers <- list(
 > &= \text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)
 > && \text{(definition of this odds ratio)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{1.8}$$
 >
 > Among people with type B personalities, the odds of CHD are multiplied by ${\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}}$ per one-year difference in age.
 >
@@ -713,7 +713,7 @@ chd_fit_layers <- list(
 > &= \beta_P
 > && \text{(cancel } \beta_0 \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{1.9}$$
 >
 > $\beta_P$ is the difference in log-odds of CHD between a 0-year-old person with a type A personality and a 0-year-old person with a type B personality.
 >
@@ -730,7 +730,7 @@ chd_fit_layers <- list(
 > &= \frac{\omega(1, 0)}{\omega(0, 0)}
 > && \text{(exponential of log-odds)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{1.10}$$
 >
 > ${\operatorname{exp}\mathopen{}\left\{\beta_P\right\}\mathclose{}}$ is the odds ratio of CHD for a 0-year-old person with a type A personality versus a 0-year-old person with a type B personality.
 >
@@ -753,9 +753,9 @@ chd_fit_layers <- list(
 > &= {{\color{red}{\beta_A + \beta_{PA}}}}
 > && \text{(add zeros)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{1.11}$$
 >
-> The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at $p = 0$ is ${{\color{teal}{\beta_A}}}$, by [Equation 5](#eq-wcgs-intxn-betaA). The difference between the two slopes is
+> The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at $p = 0$ is ${{\color{teal}{\beta_A}}}$, by [Equation 1.5](#eq-wcgs-intxn-betaA). The difference between the two slopes is
 >
 > $$\begin{aligned}
 > \frac{\partial \eta(1, a)}{\partial a} - \frac{\partial \eta(0, a)}{\partial a}
@@ -765,7 +765,7 @@ chd_fit_layers <- list(
 > &= \beta_{PA}
 > && \text{(cancel } \beta_A \text{)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{1.12}$$
 >
 > $\beta_{PA}$ is the difference in the slopes of log-odds over age between people with type A personalities and people with type B personalities.
 >
@@ -783,7 +783,7 @@ chd_fit_layers <- list(
 > &= \beta_A + \beta_{PA}
 > && \text{(factor)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{1.13}$$
 >
 > The odds ratio in this group is
 >
@@ -805,7 +805,7 @@ chd_fit_layers <- list(
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_{PA}\right\}\mathclose{}} \cdot\text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)
 > && \text{(} {\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}} \text{ as an odds ratio)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{1.14}$$
 >
 > Dividing both sides by $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)$ gives
 >
@@ -813,39 +813,39 @@ chd_fit_layers <- list(
 > \frac
 > {\text{ϙ}_{\omega}(\Delta a = 1 \mid P = 1)}
 > {\text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)}
-> \tag{15}$$
+> \tag{1.15}$$
 >
 > ${\operatorname{exp}\mathopen{}\left\{\beta_{PA}\right\}\mathclose{}}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two odds ratios per one-year difference in age: the one for people with type A personalities over the one for people with type B personalities.
 
 > **NOTE:**
 >
-> **Theorem 1 (The intercept term is the log-odds of CHD at age 0 for type B personalities)**
+> **Theorem 1.1 (The intercept term is the log-odds of CHD at age 0 for type B personalities)**
 >
-> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$ is the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD for a person of age 0 with a type B personality ($P = 0$):
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$ is the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD for a person of age 0 with a type B personality ($P = 0$):
 >
 > $$\beta_0 = \eta(0, 0)
-> \tag{16}$$
+> \tag{1.16}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 3](#eq-wcgs-intxn-beta0), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+> *Proof*. [Equation 1.3](#eq-wcgs-intxn-beta0), in the solution to [Exercise 1.2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Corollary 1 (The exponential of the intercept term is the odds of CHD at age 0 for type B personalities)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega(p, a)$ of [Equation 2](#eq-wcgs-odds-pa), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$ is the odds of CHD for a person of age 0 with a type B personality ($P = 0$):
+> **Corollary 1.1 (The exponential of the intercept term is the odds of CHD at age 0 for type B personalities)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1), with the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega(p, a)$ of [Equation 1.2](#eq-wcgs-odds-pa), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$ is the odds of CHD for a person of age 0 with a type B personality ($P = 0$):
 >
 > $${\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} = \omega(0, 0)
-> \tag{17}$$
+> \tag{1.17}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 1](#thm-wcgs-intercept) gives $\beta_0$ as a [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds). The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of these log-odds. [Equation 4](#eq-wcgs-exp-beta0), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+> *Proof*. [Theorem 1.1](#thm-wcgs-intercept) gives $\beta_0$ as a [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds). The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of these log-odds. [Equation 1.4](#eq-wcgs-exp-beta0), in the solution to [Exercise 1.2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Example 1 (The fitted intercept term matches the predicted log-odds at age 0)**
+> **Example 1.1 (The fitted intercept term matches the predicted log-odds at age 0)**
 >
-> [Table 3](#tbl-wcgs-intercept) takes the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) for a person of age 0 with a type B personality.
+> [Table 1.3](#tbl-wcgs-intercept) takes the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) for a person of age 0 with a type B personality.
 >
 > > **NOTE:**
 > >
@@ -877,15 +877,15 @@ chd_fit_layers <- list(
 > > | Log-odds |            -5.803000 |            -5.803000 |
 > > | Odds     |             0.003018 |             0.003018 |
 > >
-> > Table 3: The [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [predicted](../chapters/Linear-models-overview.llms.md#def-predicted-value) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD at age 0 with a type B personality.
+> > Table 1.3: The [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [predicted](../chapters/Linear-models-overview.llms.md#def-predicted-value) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD at age 0 with a type B personality.
 >
 > The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers. The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are tiny. Age 0 is far outside the ages in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). This [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is an extrapolation.
 
 > **NOTE:**
 >
-> **Theorem 2 (The age coefficient is the slope of the log-odds of CHD over age for type B personalities)**
+> **Theorem 1.2 (The age coefficient is the slope of the log-odds of CHD over age for type B personalities)**
 >
-> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD over age, among people with type B personalities ($P = 0$). At every age $a$, it is also the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) for one more year of age:
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD over age, among people with type B personalities ($P = 0$). At every age $a$, it is also the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) for one more year of age:
 >
 > $$\begin{aligned}
 > \beta_A
@@ -895,28 +895,28 @@ chd_fit_layers <- list(
 > &= \eta(0, a + 1) - \eta(0, a)
 > && \text{(one-year difference)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{1.18}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 5](#eq-wcgs-intxn-betaA) and [Equation 6](#eq-wcgs-betaA-difference), in the solution to [Exercise 2](#exr-logistic-coef-interp), derive the two equalities.
+> *Proof*. [Equation 1.5](#eq-wcgs-intxn-betaA) and [Equation 1.6](#eq-wcgs-betaA-difference), in the solution to [Exercise 1.2](#exr-logistic-coef-interp), derive the two equalities.
 
 > **NOTE:**
 >
-> **Corollary 2 (The exponential of the age coefficient is the odds ratio per year of age for type B personalities)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is this odds ratio for a one-year [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in age, among people with type B personalities ($P = 0$):
+> **Corollary 1.2 (The exponential of the age coefficient is the odds ratio per year of age for type B personalities)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 1.7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is this odds ratio for a one-year [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in age, among people with type B personalities ($P = 0$):
 >
 > $${\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}} = \text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)
-> \tag{19}$$
+> \tag{1.19}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 2](#thm-wcgs-age-slope) gives $\beta_A$ as a [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds). The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference in log-odds. [Equation 8](#eq-wcgs-exp-betaA), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+> *Proof*. [Theorem 1.2](#thm-wcgs-age-slope) gives $\beta_A$ as a [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds). The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference in log-odds. [Equation 1.8](#eq-wcgs-exp-betaA), in the solution to [Exercise 1.2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Example 2 (The fitted age coefficient matches the change in predicted log-odds from age 50 to 51)**
+> **Example 1.2 (The fitted age coefficient matches the change in predicted log-odds from age 50 to 51)**
 >
-> [Table 4](#tbl-wcgs-age-slope) takes the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of ages 50 and 51 with type B personalities.
+> [Table 1.4](#tbl-wcgs-age-slope) takes the age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of ages 50 and 51 with type B personalities.
 >
 > > **NOTE:**
 > >
@@ -951,39 +951,39 @@ chd_fit_layers <- list(
 > > | Difference in log-odds |              0.06156 |              0.06156 |
 > > | Odds ratio             |              1.06300 |              1.06300 |
 > >
-> > Table 4: The age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD between ages 51 and 50 with a type B personality.
+> > Table 1.4: The age [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD between ages 51 and 50 with a type B personality.
 >
 > The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers.
 
 > **NOTE:**
 >
-> **Theorem 3 (The personality coefficient is a difference in log-odds of CHD at age 0)**
+> **Theorem 1.3 (The personality coefficient is a difference in log-odds of CHD at age 0)**
 >
-> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_P$ is the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) of CHD between type A ($P = 1$) and type B ($P = 0$) personalities at age 0:
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_P$ is the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) of CHD between type A ($P = 1$) and type B ($P = 0$) personalities at age 0:
 >
 > $$\beta_P = \eta(1, 0) - \eta(0, 0)
-> \tag{20}$$
+> \tag{1.20}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 9](#eq-wcgs-intxn-betaP), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+> *Proof*. [Equation 1.9](#eq-wcgs-intxn-betaP), in the solution to [Exercise 1.2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Corollary 3 (The exponential of the personality coefficient is the odds ratio of CHD at age 0)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega(p, a)$ of [Equation 2](#eq-wcgs-odds-pa), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_P$ is the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD that compares type A ($P = 1$) with type B ($P = 0$) personalities at age 0:
+> **Corollary 1.3 (The exponential of the personality coefficient is the odds ratio of CHD at age 0)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1), with the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega(p, a)$ of [Equation 1.2](#eq-wcgs-odds-pa), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_P$ is the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD that compares type A ($P = 1$) with type B ($P = 0$) personalities at age 0:
 >
 > $${\operatorname{exp}\mathopen{}\left\{\beta_P\right\}\mathclose{}} = \frac{\omega(1, 0)}{\omega(0, 0)}
-> \tag{21}$$
+> \tag{1.21}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 3](#thm-wcgs-personality) gives $\beta_P$ as a [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds). The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference in log-odds. [Equation 10](#eq-wcgs-exp-betaP), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+> *Proof*. [Theorem 1.3](#thm-wcgs-personality) gives $\beta_P$ as a [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds). The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference in log-odds. [Equation 1.10](#eq-wcgs-exp-betaP), in the solution to [Exercise 1.2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Example 3 (The fitted personality coefficient matches a difference in predicted log-odds at age 0)**
+> **Example 1.3 (The fitted personality coefficient matches a difference in predicted log-odds at age 0)**
 >
-> [Table 5](#tbl-wcgs-personality) takes the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of age 0 with each personality type.
+> [Table 1.5](#tbl-wcgs-personality) takes the personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of age 0 with each personality type.
 >
 > > **NOTE:**
 > >
@@ -1018,42 +1018,42 @@ chd_fit_layers <- list(
 > > | Difference in log-odds |               0.3044 |               0.3044 |
 > > | Odds ratio             |               1.3560 |               1.3560 |
 > >
-> > Table 5: The personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD between type A and type B personalities at age 0.
+> > Table 1.5: The personality [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) and [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD between type A and type B personalities at age 0.
 >
 > The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers.
 
 > **NOTE:**
 >
-> **Theorem 4 (The interaction coefficient is a difference between two slopes of the log-odds over age)**
+> **Theorem 1.4 (The interaction coefficient is a difference between two slopes of the log-odds over age)**
 >
-> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\frac{\partial \eta(p, a)}{\partial a}$ of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) over age, type A personalities ($P = 1$) minus type B personalities ($P = 0$):
+> In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1), with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(p, a)$, the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\frac{\partial \eta(p, a)}{\partial a}$ of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) over age, type A personalities ($P = 1$) minus type B personalities ($P = 0$):
 >
 > $$\beta_{PA} = \frac{\partial \eta(1, a)}{\partial a} - \frac{\partial \eta(0, a)}{\partial a}
-> \tag{22}$$
+> \tag{1.22}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 12](#eq-wcgs-intxn-betaPA), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+> *Proof*. [Equation 1.12](#eq-wcgs-intxn-betaPA), in the solution to [Exercise 1.2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Corollary 4 (The exponential of the interaction coefficient is a ratio of two odds ratios)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two odds ratios for a one-year [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in age: the one for type A personalities ($P = 1$) over the one for type B personalities ($P = 0$):
+> **Corollary 1.4 (The exponential of the interaction coefficient is a ratio of two odds ratios)** In the [model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Equation 1.1](#eq-wcgs-model-1), with the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\Delta a = 1 \mid P = p)$ of [Equation 1.7](#eq-wcgs-or-age), the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{PA}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two odds ratios for a one-year [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in age: the one for type A personalities ($P = 1$) over the one for type B personalities ($P = 0$):
 >
 > $${\operatorname{exp}\mathopen{}\left\{\beta_{PA}\right\}\mathclose{}} =
 > \frac
 > {\text{ϙ}_{\omega}(\Delta a = 1 \mid P = 1)}
 > {\text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)}
-> \tag{23}$$
+> \tag{1.23}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 4](#thm-wcgs-interaction) gives $\beta_{PA}$ as a [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope). The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference. [Equation 15](#eq-wcgs-exp-betaPA), in the solution to [Exercise 2](#exr-logistic-coef-interp), derives this equation.
+> *Proof*. [Theorem 1.4](#thm-wcgs-interaction) gives $\beta_{PA}$ as a [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between two [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope). The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of this difference. [Equation 1.15](#eq-wcgs-exp-betaPA), in the solution to [Exercise 1.2](#exr-logistic-coef-interp), derives this equation.
 
 > **NOTE:**
 >
-> **Example 4 (The fitted interaction coefficient matches a difference between two changes in log-odds)**
+> **Example 1.4 (The fitted interaction coefficient matches a difference between two changes in log-odds)**
 >
-> [Table 6](#tbl-wcgs-interaction) takes the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of ages 50 and 51 with each personality type.
+> [Table 1.6](#tbl-wcgs-interaction) takes the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model (`chd_glm_contrasts`) and compares it with the model’s [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) for people of ages 50 and 51 with each personality type.
 >
 > > **NOTE:**
 > >
@@ -1097,15 +1097,15 @@ chd_fit_layers <- list(
 > > | Difference between changes in log-odds | 0.01034 | 0.01034 |
 > > | Ratio of odds ratios | 1.01000 | 1.01000 |
 > >
-> > Table 6: The [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the matching comparisons of [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and of [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD per year of age, type A minus type B or type A over type B.
+> > Table 1.6: The [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) WCGS model, and the matching comparisons of [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) and of [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) of CHD per year of age, type A minus type B or type A over type B.
 >
-> The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) per year of age is 1.0746 for type A personalities and 1.0635 for type B personalities. The first of these divided by the second is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of odds ratios in [Table 6](#tbl-wcgs-interaction).
+> The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) give the same numbers. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) per year of age is 1.0746 for type A personalities and 1.0635 for type B personalities. The first of these divided by the second is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of odds ratios in [Table 1.6](#tbl-wcgs-interaction).
 
 See [Section 5.1.1](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_5#Sec2_5) of Vittinghoff et al. [\[2\]](#ref-vittinghoff2e) for another perspective, also using the `wcgs` data as an example.
 
 ### 1.3.4 Interpreting the model parameter estimates
 
-[Table 7](#tbl-model-corner-point) shows the fitted model.
+[Table 1.7](#tbl-model-corner-point) shows the fitted model.
 
 > **NOTE:**
 >
@@ -1125,9 +1125,9 @@ See [Section 5.1.1](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_
 > | age                   |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.01   | 0.02 | (-0.04, 0.06)  | 0.42  |  0.674  |
 >
-> Table 7: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with type B personality as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
+> Table 1.7: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with type B personality as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
 
-We can get the corresponding [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ($\text{e}^{\hat{\beta}}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html), as in [Table 8](#tbl-chd-glm-contrasts-OR).
+We can get the corresponding [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ($\text{e}^{\hat{\beta}}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html), as in [Table 1.8](#tbl-chd-glm-contrasts-OR).
 
 > **NOTE:**
 >
@@ -1146,7 +1146,7 @@ We can get the corresponding [odds ratio](../chapters/binary-outcome-association
 > | age                   |    1.06    |   0.02   |   (1.02, 1.11)   | 3.01  |  0.003  |
 > | dibpat (Type A) × age |    1.01    |   0.02   |   (0.96, 1.06)   | 0.42  |  0.674  |
 >
-> Table 8: Exponentiated [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with type B personality as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
+> Table 1.8: Exponentiated [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with type B personality as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
 
 ### 1.3.5 Stratified parametrization
 
@@ -1154,9 +1154,9 @@ We could instead use a stratified parametrization, which gives each personality 
 
 $$\eta(p, a) \stackrel{\text{def}}{=}
 \gamma_B (1 - p) + \gamma_A p + \delta_B (1 - p) a + \delta_A p a
-\tag{24}$$
+\tag{1.24}$$
 
-In [Equation 24](#eq-wcgs-model-strat), $\gamma_B$ and $\gamma_A$ are the stratum-specific [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), and $\delta_B$ and $\delta_A$ are the stratum-specific age slopes.
+In [Equation 1.24](#eq-wcgs-model-strat), $\gamma_B$ and $\gamma_A$ are the stratum-specific [intercept terms](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), and $\delta_B$ and $\delta_A$ are the stratum-specific age slopes.
 
 Show R code
 
@@ -1168,7 +1168,7 @@ chd_glm_strat <- glm(
 )
 ```
 
-[Table 9](#tbl-chd-strat) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+[Table 1.9](#tbl-chd-strat) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 
 > **NOTE:**
 >
@@ -1187,9 +1187,9 @@ chd_glm_strat <- glm(
 > | dibpat (Type B) × age |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.07   | 0.01 |  (0.05, 0.10)  | 5.24  | \< .001 |
 >
-> Table 9: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with a separate [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and age [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for each personality type.
+> Table 1.9: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with a separate [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and age [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for each personality type.
 
-Again, we can get the corresponding [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) ($\text{e}^{\beta}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html), as in [Table 10](#tbl-chd-glm-strat-OR).
+Again, we can get the corresponding [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) ($\text{e}^{\beta}$s) by passing `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/parameters/reference/model_parameters.html), as in [Table 1.10](#tbl-chd-glm-strat-OR).
 
 > **NOTE:**
 >
@@ -1208,27 +1208,27 @@ Again, we can get the corresponding [odds ratios](../chapters/binary-outcome-ass
 > | dibpat (Type B) × age |    1.06    |   0.02   |   (1.02, 1.11)   | 3.01  |  0.003  |
 > | dibpat (Type A) × age |    1.07    |   0.01   |   (1.05, 1.10)   | 5.24  | \< .001 |
 >
-> Table 10: Exponentiated [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with a separate [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and age [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for each personality type.
+> Table 1.10: Exponentiated [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), with a separate [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and age [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for each personality type.
 
-Compare with [Table 7](#tbl-model-corner-point).
-
-> **NOTE:**
->
-> **Exercise 3** How would you compute the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the stratified parametrization ([Equation 24](#eq-wcgs-model-strat)) from the coefficients of the corner-point parametrization ([Equation 1](#eq-wcgs-model-1))?
+Compare with [Table 1.7](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> *Solution 3*. Model 1 is the corner-point (reference/contrast) parametrization fitted in `chd_glm_contrasts`, with linear predictor ([Equation 1](#eq-wcgs-model-1)):
+> **Exercise 1.3** How would you compute the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the stratified parametrization ([Equation 1.24](#eq-wcgs-model-strat)) from the coefficients of the corner-point parametrization ([Equation 1.1](#eq-wcgs-model-1))?
+
+> **NOTE:**
+>
+> *Solution 1.3*. Model 1 is the corner-point (reference/contrast) parametrization fitted in `chd_glm_contrasts`, with linear predictor ([Equation 1.1](#eq-wcgs-model-1)):
 >
 > $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa$$
 >
-> Model 2 is the stratified parametrization fitted in `chd_glm_strat`, with linear predictor [Equation 24](#eq-wcgs-model-strat).
+> Model 2 is the stratified parametrization fitted in `chd_glm_strat`, with linear predictor [Equation 1.24](#eq-wcgs-model-strat).
 >
 > The two parametrizations span the same set of linear-predictor functions, so both models have the same fitted linear predictor $\eta(p, a)$. We can therefore recover the model 2 coefficients by equating the two expressions for $\eta(p, a)$ within each personality-type stratum.
 >
 > **Type B stratum (**$p = 0$):
 >
-> In model 1 ([Equation 1](#eq-wcgs-model-1)):
+> In model 1 ([Equation 1.1](#eq-wcgs-model-1)):
 >
 > $$\begin{aligned}
 > \eta(0, a)
@@ -1242,7 +1242,7 @@ Compare with [Table 7](#tbl-model-corner-point).
 > && \text{(drop the zero terms)}
 > \end{aligned}$$
 >
-> In model 2 ([Equation 24](#eq-wcgs-model-strat)):
+> In model 2 ([Equation 1.24](#eq-wcgs-model-strat)):
 >
 > $$\begin{aligned}
 > \eta(0, a)
@@ -1262,9 +1262,9 @@ Compare with [Table 7](#tbl-model-corner-point).
 > Equating the two expressions for $\eta(0, a)$, for all ages $a$:
 >
 > $$\gamma_B + \delta_B a = \beta_0 + \beta_A a
-> \tag{25}$$
+> \tag{1.25}$$
 >
-> Setting $a = 0$ in [Equation 25](#eq-wcgs-strat-match-b):
+> Setting $a = 0$ in [Equation 1.25](#eq-wcgs-strat-match-b):
 >
 > $$\begin{aligned}
 > \gamma_B + \delta_B \cdot 0
@@ -1280,7 +1280,7 @@ Compare with [Table 7](#tbl-model-corner-point).
 > && \text{(drop the zero terms)}
 > \end{aligned}$$
 >
-> Subtracting $\gamma_B = \beta_0$ from both sides of [Equation 25](#eq-wcgs-strat-match-b) and then setting $a = 1$:
+> Subtracting $\gamma_B = \beta_0$ from both sides of [Equation 1.25](#eq-wcgs-strat-match-b) and then setting $a = 1$:
 >
 > $$\begin{aligned}
 > \delta_B a
@@ -1298,7 +1298,7 @@ Compare with [Table 7](#tbl-model-corner-point).
 >
 > **Type A stratum (**$p = 1$):
 >
-> In model 1 ([Equation 1](#eq-wcgs-model-1)):
+> In model 1 ([Equation 1.1](#eq-wcgs-model-1)):
 >
 > $$\begin{aligned}
 > \eta(1, a)
@@ -1312,7 +1312,7 @@ Compare with [Table 7](#tbl-model-corner-point).
 > && \text{(group the constant terms; factor out } a \text{)}
 > \end{aligned}$$
 >
-> In model 2 ([Equation 24](#eq-wcgs-model-strat)):
+> In model 2 ([Equation 1.24](#eq-wcgs-model-strat)):
 >
 > $$\begin{aligned}
 > \eta(1, a)
@@ -1348,9 +1348,9 @@ Compare with [Table 7](#tbl-model-corner-point).
 > \\
 > \delta_A &= \beta_A + \beta_{PA}
 > \end{aligned}
-> \tag{26}$$
+> \tag{1.26}$$
 >
-> Solving [Equation 26](#eq-wcgs-strat-from-contrast) for the model 1 coefficients inverts the conversion, so either parametrization determines the other:
+> Solving [Equation 1.26](#eq-wcgs-strat-from-contrast) for the model 1 coefficients inverts the conversion, so either parametrization determines the other:
 >
 > $$\begin{aligned}
 > \beta_0 &= \gamma_B
@@ -1366,7 +1366,7 @@ Compare with [Table 7](#tbl-model-corner-point).
 > && \text{(subtract the third equation from the fourth)}
 > \end{aligned}$$
 >
-> **Numerical check:** applying [Equation 26](#eq-wcgs-strat-from-contrast) to the fitted model 1 coefficients ([Table 7](#tbl-model-corner-point)) reproduces the fitted model 2 coefficients ([Table 9](#tbl-chd-strat)):
+> **Numerical check:** applying [Equation 1.26](#eq-wcgs-strat-from-contrast) to the fitted model 1 coefficients ([Table 1.7](#tbl-model-corner-point)) reproduces the fitted model 2 coefficients ([Table 1.9](#tbl-chd-strat)):
 >
 > Show R code
 >
@@ -1393,7 +1393,7 @@ Compare with [Table 7](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> **Theorem 5 (Converting between the corner-point and stratified parametrizations)** Let $\beta_0$, $\beta_P$, $\beta_A$ and $\beta_{PA}$ be the coefficients of the corner-point parametrization ([Equation 1](#eq-wcgs-model-1)). Let $\gamma_B$ and $\gamma_A$ be the stratum-specific intercepts, and $\delta_B$ and $\delta_A$ the stratum-specific age slopes, of the stratified parametrization of the same linear predictor ([Equation 24](#eq-wcgs-model-strat)). Then:
+> **Theorem 1.5 (Converting between the corner-point and stratified parametrizations)** Let $\beta_0$, $\beta_P$, $\beta_A$ and $\beta_{PA}$ be the coefficients of the corner-point parametrization ([Equation 1.1](#eq-wcgs-model-1)). Let $\gamma_B$ and $\gamma_A$ be the stratum-specific intercepts, and $\delta_B$ and $\delta_A$ the stratum-specific age slopes, of the stratified parametrization of the same linear predictor ([Equation 1.24](#eq-wcgs-model-strat)). Then:
 >
 > $$\begin{aligned}
 > \gamma_B &= \beta_0
@@ -1419,11 +1419,11 @@ Compare with [Table 7](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 3](#exr-strat-to-contrast), worked in [Solution 3](#sol-strat-to-contrast).
+> *Proof*. This proof is the solution to [Exercise 1.3](#exr-strat-to-contrast), worked in [Solution 1.3](#sol-strat-to-contrast).
 
 > **NOTE:**
 >
-> **Example 5 (Converting the fitted WCGS coefficients)** The code below applies [Theorem 5](#thm-wcgs-strat-from-contrast) to the coefficients of the fitted corner-point model (`chd_glm_contrasts`), and compares the result with the coefficients of the model fitted directly with the stratified parametrization (`chd_glm_strat`):
+> **Example 1.5 (Converting the fitted WCGS coefficients)** The code below applies [Theorem 1.5](#thm-wcgs-strat-from-contrast) to the coefficients of the fitted corner-point model (`chd_glm_contrasts`), and compares the result with the coefficients of the model fitted directly with the stratified parametrization (`chd_glm_strat`):
 >
 > Show R code
 >
@@ -1459,17 +1459,17 @@ Compare with [Table 7](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> **Definition 1 (Deviance goodness-of-fit test (deviance test))**
+> **Definition 2.1 (Deviance goodness-of-fit test (deviance test))**
 >
-> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and our model has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of our model, and let $\ell_{\text{full}}$ be the maximized log-likelihood of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model), which has one parameter per covariate pattern. The **deviance goodness-of-fit test**, also called the **deviance test**, uses the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of our model as its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) [\[5\]](#ref-wikipedia_deviance_statistics):
+> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and our model has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of our model, and let $\ell_{\mathrm{sat}}$ be the maximized log-likelihood of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model), which has one parameter per covariate pattern. The **deviance goodness-of-fit test**, also called the **deviance test**, uses the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of our model as its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) [\[5\]](#ref-wikipedia_deviance_statistics):
 >
-> $$D \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}} - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} \tag{27}$$
+> $$D \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\mathrm{sat}} - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} \tag{2.1}$$
 >
 > If our model is correct and there are enough data, then $D \ \dot{\sim} \ \chi^2(q - p)$. We compare $D$ to that $\chi^2$ distribution, and a large $D$ suggests that our model is wrong.
 
 > **NOTE:**
 >
-> *Remark 1* (Interpreting the deviance test). A significant [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for this deviance statistic indicates that there’s some detectable pattern in the data that our model isn’t flexible enough to catch.
+> *Remark 2.1* (Interpreting the deviance test). A significant [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for this deviance statistic indicates that there’s some detectable pattern in the data that our model isn’t flexible enough to catch.
 
 > **CAUTION:**
 >
@@ -1479,7 +1479,7 @@ If you have covariates measured on a continuous scale, you may not be able to us
 
 > **NOTE:**
 >
-> **Example 6 (Deviance test for the WCGS CHD model)** Our CHD model `chd_glm_contrasts` was fit to individual-level observations, but its covariate patterns are just the combinations of personality type (`dibpat`) and whole-year `age`, so we can refit the same model to the grouped data and perform the [deviance test](#def-deviance-test):
+> **Example 2.1 (Deviance test for the WCGS CHD model)** Our CHD model `chd_glm_contrasts` was fit to individual-level observations, but its covariate patterns are just the combinations of personality type (`dibpat`) and whole-year `age`, so we can refit the same model to the grouped data and perform the [deviance test](#def-deviance-test):
 >
 > Show R code
 >
@@ -1538,11 +1538,11 @@ If you have covariates measured on a continuous scale, you may not be able to us
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two panels, one for each personality type, showing the risk of coronary heart disease against age from 39 to 59. Dots of different sizes scatter around a rising curve in each panel. The Type A curve is higher than the Type B curve at every age.](multiple-logistic-regression_files/figure-revealjs/deviance-test-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/deviance-test-wcgs-plot-1.png "Figure 7: Risk of coronary heart disease in the WCGS data, by age and personality type. Each dot is the observed proportion for one covariate pattern, and the curves are the fitted values of the model.")
+> > [![Two panels, one for each personality type, showing the risk of coronary heart disease against age from 39 to 59. Dots of different sizes scatter around a rising curve in each panel. The Type A curve is higher than the Type B curve at every age.](multiple-logistic-regression_files/figure-revealjs/deviance-test-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/deviance-test-wcgs-plot-1.png "Figure 2.1: Risk of coronary heart disease in the WCGS data, by age and personality type. Each dot is the observed proportion for one covariate pattern, and the curves are the fitted values of the model.")
 > >
-> > Figure 7: [Risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of coronary heart disease in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), by age and personality type. Each dot is the observed [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) for one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and the curves are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of the model.
+> > Figure 2.1: [Risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of coronary heart disease in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), by age and personality type. Each dot is the observed [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) for one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and the curves are the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of the model.
 >
-> [Figure 7](#fig-deviance-test-wcgs) compares the grouped data with the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model). The [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) $D$ is large when the dots are far from the curves, and the larger dots matter more.
+> [Figure 2.1](#fig-deviance-test-wcgs) compares the grouped data with the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model). The [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) $D$ is large when the dots are far from the curves, and the larger dots matter more.
 >
 > The smallest expected event frequency across the covariate patterns is $\min_k {\mathopen{}\left\{ n_k \cdot \hat{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \right\}\mathclose{}} = 1.74$, which is at least 1, so these grouped data meet the minimum-expected-frequency guideline from Dobson and Barnett [\[6, Ch. 5\]](#ref-dobson4e) for using the $\chi^2$ approximation.
 >
@@ -1554,7 +1554,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 
 > **NOTE:**
 >
-> **Definition 2 (Hosmer-Lemeshow statistic)**
+> **Definition 2.2 (Hosmer-Lemeshow statistic)**
 >
 > Hosmer and Lemeshow [\[7\]](#ref-hosmer1980goodness) proposed that we group the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) by their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) according to the model of interest. Typically, we make about $g = 10$ groups of approximately equal size [\[6, Sec. 7.5\]](#ref-dobson4e), pp. 163–164. For each group $c$, let:
 >
@@ -1564,21 +1564,21 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 >
 > The **Hosmer-Lemeshow statistic** compares the observed and expected numbers of both the events and the non-events [\[8\]](#ref-wiktionary_statistic):
 >
-> $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{28}$$
+> $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{2.2}$$
 >
 > In Dobson and Barnett [\[6, Sec. 7.8\]](#ref-dobson4e), p. 169, the observed frequencies are $o$ and the expected frequencies are $e$.
 
 > **NOTE:**
 >
-> **Definition 3 (Hosmer-Lemeshow test)** If each group has enough [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in it, the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat) approximately follows a $\chi^2$ distribution. Simulations found that it has approximately $g-2$ degrees of freedom [\[6, Sec. 7.5\]](#ref-dobson4e), p. 164. The **Hosmer-Lemeshow test** compares the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) to that distribution, using a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $V$ that has it [\[9\]](#ref-wikipedia_hosmer-lemeshow_test). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is:
+> **Definition 2.3 (Hosmer-Lemeshow test)** If each group has enough [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in it, the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat) approximately follows a $\chi^2$ distribution. Simulations found that it has approximately $g-2$ degrees of freedom [\[6, Sec. 7.5\]](#ref-dobson4e), p. 164. The **Hosmer-Lemeshow test** compares the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) to that distribution, using a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $V$ that has it [\[9\]](#ref-wikipedia_hosmer-lemeshow_test). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is:
 >
-> $$\text{p-value} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(V\ge X^2\right)\mathclose{}} \tag{29}$$
+> $$\text{p-value} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(V\ge X^2\right)\mathclose{}} \tag{2.3}$$
 >
 > A small p-value indicates a lack of fit.
 
 > **NOTE:**
 >
-> *Remark 2* (Leaving out the non-events makes the statistic too small).
+> *Remark 2.2* (Leaving out the non-events makes the statistic too small).
 >
 > In each group of the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat), the events and the non-events miss their expected numbers by the same amount, in opposite directions:
 >
@@ -1591,9 +1591,9 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > \\ &= -(s_c - \hat{s}_c)
 > && \text{(factor out } -1 \text{)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{2.4}$$
 >
-> So we can combine the two terms for group $c$ in [Equation 28](#eq-hosmer-lemeshow):
+> So we can combine the two terms for group $c$ in [Equation 2.2](#eq-hosmer-lemeshow):
 >
 > $$\begin{aligned}
 > &\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}
@@ -1612,13 +1612,13 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > \\ &\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c (1 - \hat{s}_c / n_c)}
 > && \text{(divide by } n_c \text{)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{2.5}$$
 >
 > Some books and software give the [statistic](#def-hosmer-lemeshow-stat) with this single term per group. The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is smaller than $\hat{s}_c$, so adding up $(s_c - \hat{s}_c)^2 / \hat{s}_c$ without the non-events gives a smaller number than the statistic unless $s_c = \hat{s}_c$ in every group.
 
 > **NOTE:**
 >
-> **Example 7 (Hosmer-Lemeshow test for the WCGS CHD model)** To run a [Hosmer-Lemeshow test](#def-hosmer-lemeshow) of our CHD model, we have to choose how to group the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) by their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability):
+> **Example 2.2 (Hosmer-Lemeshow test for the WCGS CHD model)** To run a [Hosmer-Lemeshow test](#def-hosmer-lemeshow) of our CHD model, we have to choose how to group the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) by their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability):
 >
 > Show R code
 >
@@ -1707,7 +1707,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > > | (0.114,0.147\] | 275 | 48 | 36.8 | 227 | 238.2 | 3.93 |
 > > | (0.147,0.222\] | 314 | 51 | 57.2 | 263 | 256.8 | 0.82 |
 > >
-> > Table 11: Observed and expected CHD events and non-events in the WCGS study, by decile of [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability)
+> > Table 2.1: Observed and expected CHD events and non-events in the WCGS study, by decile of [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability)
 >
 > Show R code
 >
@@ -1722,11 +1722,11 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > #>  7.642395  0.469158
 > ```
 >
-> Adding up the last set of values in [Table 11](#tbl-hosmer-lemeshow-wcgs) gives $X^2 = 7.64$. With $g = 10$ groups, we compare it to a $\chi^2(8)$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is $p(\chi^2(8) > 7.64) = 0.47$, so we find no [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) lack of fit. The events alone would add up to only $6.78$.
+> Adding up the last set of values in [Table 2.1](#tbl-hosmer-lemeshow-wcgs) gives $X^2 = 7.64$. With $g = 10$ groups, we compare it to a $\chi^2(8)$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is $p(\chi^2(8) > 7.64) = 0.47$, so we find no [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) lack of fit. The events alone would add up to only $6.78$.
 >
 > The `performance_hosmer()` function from the [{performance}](https://easystats.github.io/performance/) package does the same calculation.
 >
-> [Figure 8](#fig-hosmer-lemeshow-wcgs) compares the observed and expected events graphically.
+> [Figure 2.2](#fig-hosmer-lemeshow-wcgs) compares the observed and expected events graphically.
 >
 > > **NOTE:**
 > >
@@ -1750,13 +1750,13 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > >   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 > > ```
 > >
-> > [![Line chart of the number of CHD events in ten groups ordered by predicted probability. The observed and expected counts both rise from about 15 events in the lowest group to over 50 in the highest. The two lines stay close, except in the ninth group, where 48 events were observed and about 37 were expected.](multiple-logistic-regression_files/figure-revealjs/hosmer-lemeshow-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/hosmer-lemeshow-plot-1.png "Figure 8: Observed and expected numbers of CHD events in the WCGS study,  by decile of predicted probability")
+> > [![Line chart of the number of CHD events in ten groups ordered by predicted probability. The observed and expected counts both rise from about 15 events in the lowest group to over 50 in the highest. The two lines stay close, except in the ninth group, where 48 events were observed and about 37 were expected.](multiple-logistic-regression_files/figure-revealjs/hosmer-lemeshow-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/hosmer-lemeshow-plot-1.png "Figure 2.2: Observed and expected numbers of CHD events in the WCGS study,  by decile of predicted probability")
 > >
-> > Figure 8: Observed and expected numbers of CHD events in the WCGS study, by decile of [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability)
+> > Figure 2.2: Observed and expected numbers of CHD events in the WCGS study, by decile of [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability)
 
 > **NOTE:**
 >
-> *Remark 3* (Limitations of the Hosmer-Lemeshow test). Vittinghoff et al. [\[2, Sec. 5.4.3.2\]](#ref-vittinghoff2e), p. 178 list several limitations of the [Hosmer-Lemeshow test](#def-hosmer-lemeshow):
+> *Remark 2.3* (Limitations of the Hosmer-Lemeshow test). Vittinghoff et al. [\[2, Sec. 5.4.3.2\]](#ref-vittinghoff2e), p. 178 list several limitations of the [Hosmer-Lemeshow test](#def-hosmer-lemeshow):
 >
 > - **Low [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power)**: it often misses a misspecified model, so a large [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) does not show that the model fits well.
 > - **Dependence on the grouping**: changing the number of groups $g$, or the values that separate them, can change the [statistic](#def-hosmer-lemeshow-stat) and its p-value for the same [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model). An analyst could pick the grouping that gives the most favorable p-value, so ten groups are generally recommended.
@@ -1766,9 +1766,9 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 
 > **NOTE:**
 >
-> **Example 8 (Changing the number of groups for the WCGS CHD model)**
+> **Example 2.3 (Changing the number of groups for the WCGS CHD model)**
 >
-> To see how much the grouping matters, we repeat the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) for our CHD model with 5, 8, 10, and 20 groups. These numbers of groups are arbitrary choices on both sides of the usual ten. Each time, we cut at evenly spaced [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) of the [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), so that the groups are about equal in size. [Table 12](#tbl-hosmer-lemeshow-groups) compares the four tests.
+> To see how much the grouping matters, we repeat the [Hosmer-Lemeshow test](#def-hosmer-lemeshow) for our CHD model with 5, 8, 10, and 20 groups. These numbers of groups are arbitrary choices on both sides of the usual ten. Each time, we cut at evenly spaced [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) of the [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), so that the groups are about equal in size. [Table 2.2](#tbl-hosmer-lemeshow-groups) compares the four tests.
 >
 > > **NOTE:**
 > >
@@ -1805,13 +1805,13 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > > |     10 |      7.64 |                  8 |    0.47 |
 > > |     20 |     18.16 |                 18 |    0.45 |
 > >
-> > Table 12: [Hosmer-Lemeshow tests](#def-hosmer-lemeshow) of the WCGS CHD model with different numbers of groups
+> > Table 2.2: [Hosmer-Lemeshow tests](#def-hosmer-lemeshow) of the WCGS CHD model with different numbers of groups
 >
 > All four use the same model and the same participants, but the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) changes from $0.21$ to $0.76$.
 
 ## 2.3 Comparing models
 
-The deviance test ([Definition 1](#def-deviance-test)) and the Hosmer-Lemeshow test ([Definition 3](#def-hosmer-lemeshow)) assess the fit of a single model in absolute terms. To choose between two competing models, we can instead compare their fits against each other, using criteria that trade off fit against complexity:
+The deviance test ([Definition 2.1](#def-deviance-test)) and the Hosmer-Lemeshow test ([Definition 2.3](#def-hosmer-lemeshow)) assess the fit of a single model in absolute terms. To choose between two competing models, we can instead compare their fits against each other, using criteria that trade off fit against complexity:
 
 - AIC = $-2 * \ell(\hat\theta) + 2 * p$ \[lower is better\] [\[11\]](#ref-akaike1974new) (see [the AIC definition](https://morrison-lab.github.io/sds/model-validation.html#def-aic))
 - BIC = $-2 * \ell(\hat\theta) + p * \text{log}(n)$ \[lower is better\] [\[12\]](#ref-schwarz1978estimating) (see [the BIC definition](https://morrison-lab.github.io/sds/model-validation.html#def-bic))
@@ -1820,43 +1820,43 @@ The next comparison needs two models of a particular kind.
 
 > **NOTE:**
 >
-> **Definition 4 (Nested regression models)**
+> **Definition 2.4 (Nested regression models)**
 >
 > Two [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the same [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) are **nested** if constraining the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of one of them turns it into the other [\[13\]](#ref-wikipedia_statistical_model). The constrained one is the [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model), and it is nested in the other one, the [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model), as for [nested linear models](../chapters/linear-models-fit-and-selection.llms.md#def-nested-lm).
 
 > **NOTE:**
 >
-> **Example 9 (Nested and non-nested models of coronary heart disease)**
+> **Example 2.4 (Nested and non-nested models of coronary heart disease)**
 >
-> The model in [Equation 1](#eq-wcgs-model-1) has this [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for personality type $p$ and age $a$:
+> The model in [Equation 1.1](#eq-wcgs-model-1) has this [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for personality type $p$ and age $a$:
 >
-> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa \tag{32}$$
+> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa \tag{2.6}$$
 >
 > Setting $\beta_{PA} = 0$ removes the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction):
 >
-> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a \tag{33}$$
+> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a \tag{2.7}$$
 >
-> So the model in [Equation 33](#eq-nested-wcgs-reduced) is [nested](#def-nested-regression) in the model in [Equation 32](#eq-nested-wcgs-full).
+> So the model in [Equation 2.7](#eq-nested-wcgs-reduced) is [nested](#def-nested-regression) in the model in [Equation 2.6](#eq-nested-wcgs-full).
 >
 > Now replace age with height $h$:
 >
-> $$\eta(p, h) = \beta_0 + \beta_P p + \beta_H h \tag{34}$$
+> $$\eta(p, h) = \beta_0 + \beta_P p + \beta_H h \tag{2.8}$$
 >
-> The models in [Equation 33](#eq-nested-wcgs-reduced) and [Equation 34](#eq-nested-wcgs-height) are not nested. A constraint on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a model never adds a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) to it. Each of these models has a predictor that the other one lacks, so no constraint on either model gives the other.
+> The models in [Equation 2.7](#eq-nested-wcgs-reduced) and [Equation 2.8](#eq-nested-wcgs-height) are not nested. A constraint on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a model never adds a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) to it. Each of these models has a predictor that the other one lacks, so no constraint on either model gives the other.
 
 A larger maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is not, by itself, evidence that one model is better than another: adding parameters to a model can never decrease its maximized log-likelihood, so the more complex of two nested models always fits at least as well. For [nested models](#def-nested-regression), the [likelihood ratio test](#def-lrt) accounts for this complexity difference by testing whether the improvement in fit is larger than chance alone would produce:
 
 > **NOTE:**
 >
-> **Definition 5 (Likelihood ratio test statistic)**
+> **Definition 2.5 (Likelihood ratio test statistic)**
 >
 > Suppose a [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) with $p_{\text{red}}$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is [nested](#def-nested-regression) in a [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) with $p_{\text{full}} > p_{\text{red}}$ coefficients. Let $\hat{\theta}_{\text{full}}$ and $\hat{\theta}_{\text{red}}$ be the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the full and reduced models, respectively. The **likelihood ratio test statistic** is twice the gap between the two maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) [\[14\]](#ref-wikipedia_likelihood_ratio_test):
 >
-> $$\Lambda\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}} \tag{35}$$
+> $$\Lambda\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}} \tag{2.9}$$
 
 > **NOTE:**
 >
-> **Definition 6 (Likelihood ratio test (LRT))**
+> **Definition 2.6 (Likelihood ratio test (LRT))**
 >
 > The **likelihood ratio test (LRT)** checks the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) is adequate [\[14\]](#ref-wikipedia_likelihood_ratio_test). Under that hypothesis, the [likelihood ratio test statistic](#def-lrt-statistic) satisfies $\Lambda\ \dot{\sim} \ \chi^2(p_{\text{full}} - p_{\text{red}})$ by [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks). It rejects the reduced model when $\Lambda$ is large relative to that $\chi^2$ distribution.
 
@@ -1864,7 +1864,7 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 
 > **NOTE:**
 >
-> **Example 10 (Testing the WCGS interaction term with a likelihood ratio test)** Our CHD model `chd_glm_contrasts` includes a `dibpat:age` [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term). Does that interaction term improve the fit enough to justify its extra parameter? Let’s fit the nested model without the interaction term and compare the two models with a [likelihood ratio test](#def-lrt).
+> **Example 2.5 (Testing the WCGS interaction term with a likelihood ratio test)** Our CHD model `chd_glm_contrasts` includes a `dibpat:age` [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term). Does that interaction term improve the fit enough to justify its extra parameter? Let’s fit the nested model without the interaction term and compare the two models with a [likelihood ratio test](#def-lrt).
 >
 > Show R code
 >
@@ -1930,11 +1930,11 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 > >   theme(legend.position = "bottom", legend.box = "vertical")
 > > ```
 > >
-> > [![Predicted risk of coronary heart disease against age from 39 to 59, with a solid and a dashed curve for each personality type. All four curves rise with age, and the Type A pair is higher than the Type B pair. Within each pair, the solid and dashed curves stay close together.](multiple-logistic-regression_files/figure-revealjs/lrt-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/lrt-wcgs-plot-1.png "Figure 9: Risk of coronary heart disease by age and personality type in the WCGS data, predicted by the full model and the reduced model.")
+> > [![Predicted risk of coronary heart disease against age from 39 to 59, with a solid and a dashed curve for each personality type. All four curves rise with age, and the Type A pair is higher than the Type B pair. Within each pair, the solid and dashed curves stay close together.](multiple-logistic-regression_files/figure-revealjs/lrt-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/lrt-wcgs-plot-1.png "Figure 2.3: Risk of coronary heart disease by age and personality type in the WCGS data, predicted by the full model and the reduced model.")
 > >
-> > Figure 9: [Risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of coronary heart disease by age and personality type in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), [predicted](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) by the [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) and the [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model).
+> > Figure 2.3: [Risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of coronary heart disease by age and personality type in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), [predicted](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) by the [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) and the [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model).
 >
-> In [Figure 9](#fig-lrt-wcgs), the two models give nearly the same curve for each personality type.
+> In [Figure 2.3](#fig-lrt-wcgs), the two models give nearly the same curve for each personality type.
 >
 > Here the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) is:
 >
@@ -1949,7 +1949,7 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 > \\ &= 0.18
 > && \text{(multiplication)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{2.10}$$
 >
 > The [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) has $p_{\text{full}} = 4$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) has $p_{\text{red}} = 3$, so the null distribution is $\chi^2(p_{\text{full}} - p_{\text{red}}) = \chi^2(1)$, and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is $p(\chi^2(1) > 0.18) = 0.674$. The LRT finds no significant evidence that the interaction term improves the fit.
 >
@@ -2014,7 +2014,7 @@ chd_glm_contrasts <-
   )
 ```
 
-[Figure 10](#fig-resid-dx-wcgs-ungrouped) shows the diagnostic plots that [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws for this model. The dots form two groups in each panel, one for each value of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome):
+[Figure 3.1](#fig-resid-dx-wcgs-ungrouped) shows the diagnostic plots that [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws for this model. The dots form two groups in each panel, one for each value of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome):
 
 > **NOTE:**
 >
@@ -2026,9 +2026,9 @@ chd_glm_contrasts <-
 > plot(chd_glm_contrasts)
 > ```
 >
-> [![Four panels: Pearson residuals against predicted values, Q-Q plot, scale-location, and residuals against leverage. In every panel the points fall into two separate groups. In the first panel, one band falls from about 5.5 to 1.9, and the other falls from about -0.2 to -0.5.](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-ungrouped-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-ungrouped-plot-1.png "Figure 10: Diagnostic plots for the CHD model, fitted to individual-level data")
+> [![Four panels: Pearson residuals against predicted values, Q-Q plot, scale-location, and residuals against leverage. In every panel the points fall into two separate groups. In the first panel, one band falls from about 5.5 to 1.9, and the other falls from about -0.2 to -0.5.](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-ungrouped-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-ungrouped-plot-1.png "Figure 3.1: Diagnostic plots for the CHD model, fitted to individual-level data")
 >
-> Figure 10: Diagnostic plots for the CHD model, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to individual-level [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+> Figure 3.1: Diagnostic plots for the CHD model, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to individual-level [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
 Residuals only work if there is more than one observation for most covariate patterns.
 
@@ -2058,7 +2058,7 @@ chd_glm_contrasts_grouped |> equatiomatic::extract_eq()
 
 $$\log\left[ \frac { P( \operatorname{chd} ) }{ 1 - P( \operatorname{chd} ) } \right] = \alpha + \beta_{1}(\operatorname{dibpat}_{\operatorname{Type\ A}}) + \beta_{2}(\operatorname{age}) + \beta_{3}(\operatorname{dibpat}_{\operatorname{Type\ A}} \times \operatorname{age})$$
 
-[Table 13](#tbl-chd-model-wcgs-grouped-data) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+[Table 3.1](#tbl-chd-model-wcgs-grouped-data) shows the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 
 > **NOTE:**
 >
@@ -2078,9 +2078,9 @@ $$\log\left[ \frac { P( \operatorname{chd} ) }{ 1 - P( \operatorname{chd} ) } \r
 > | age                   |   0.06   | 0.02 |  (0.02, 0.10)  | 3.01  |  0.003  |
 > | dibpat (Type A) × age |   0.01   | 0.02 | (-0.04, 0.06)  | 0.42  |  0.674  |
 >
-> Table 13: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to [counts](https://morrison-lab.github.io/sds/data.html#def-count) grouped by personality type and age.
+> Table 3.1: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the Western Collaborative Group Study (WCGS), [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to [counts](https://morrison-lab.github.io/sds/data.html#def-count) grouped by personality type and age.
 
-[Figure 11](#fig-wcgs-model-grouped-data) draws the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion):
+[Figure 3.2](#fig-wcgs-model-grouped-data) draws the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion):
 
 > **NOTE:**
 >
@@ -2094,11 +2094,11 @@ $$\log\left[ \frac { P( \operatorname{chd} ) }{ 1 - P( \operatorname{chd} ) } \r
 >   geom_point(data = wcgs_grouped_points, aes(x = age, y = p_chd))
 > ```
 >
-> [![Fitted probability of CHD against age, from 38 to 60 years, for two behavioral patterns. The Type A curve rises from about 6% to 23%, and the Type B curve rises from about 3% to 11%. Shaded confidence bands widen at older ages, and the observed proportions scatter around the curves.](multiple-logistic-regression_files/figure-revealjs/wcgs-model-grouped-data-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/wcgs-model-grouped-data-plot-1.png "Figure 11: Predicted probabilities of CHD from the grouped wcgs data, with 95% confidence bands, and the observed proportions as dots")
+> [![Fitted probability of CHD against age, from 38 to 60 years, for two behavioral patterns. The Type A curve rises from about 6% to 23%, and the Type B curve rises from about 3% to 11%. Shaded confidence bands widen at older ages, and the observed proportions scatter around the curves.](multiple-logistic-regression_files/figure-revealjs/wcgs-model-grouped-data-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/wcgs-model-grouped-data-plot-1.png "Figure 3.2: Predicted probabilities of CHD from the grouped wcgs data, with 95% confidence bands, and the observed proportions as dots")
 >
-> Figure 11: [Predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of CHD from the grouped `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), and the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) as dots
+> Figure 3.2: [Predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of CHD from the grouped `wcgs` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), and the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) as dots
 
-[Figure 12](#fig-resid-dx-wcgs-grouped) shows the same diagnostics as [Figure 10](#fig-resid-dx-wcgs-ungrouped), for the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+[Figure 3.3](#fig-resid-dx-wcgs-grouped) shows the same diagnostics as [Figure 3.1](#fig-resid-dx-wcgs-ungrouped), for the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
 
 > **NOTE:**
 >
@@ -2110,27 +2110,36 @@ $$\log\left[ \frac { P( \operatorname{chd} ) }{ 1 - P( \operatorname{chd} ) } \r
 > plot(chd_glm_contrasts_grouped)
 > ```
 >
-> [![Four panels: Pearson residuals against predicted values, Q-Q plot, scale-location, and residuals against leverage. In the first panel the residuals scatter between about -1.7 and 2.9 around a nearly flat smooth curve. In the Q-Q panel the points lie close to the reference line.](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-grouped-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-grouped-plot-1.png "Figure 12: Diagnostic plots for the CHD model, fitted to data grouped by covariate pattern")
+> [![Four panels: Pearson residuals against predicted values, Q-Q plot, scale-location, and residuals against leverage. In the first panel the residuals scatter between about -1.7 and 2.9 around a nearly flat smooth curve. In the Q-Q panel the points lie close to the reference line.](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-grouped-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/resid-dx-wcgs-grouped-plot-1.png "Figure 3.3: Diagnostic plots for the CHD model, fitted to data grouped by covariate pattern")
 >
-> Figure 12: Diagnostic plots for the CHD model, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) grouped by [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern)
+> Figure 3.3: Diagnostic plots for the CHD model, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) grouped by [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern)
 
 ## 3.2 (Response) residuals
 
-> **NOTE:**
->
-> **Definition 7**
->
-> #### Response residual
->
-> The **response residual** for covariate pattern $k$ is
->
-> $$e_k \stackrel{\text{def}}{=}\bar y_k - \hat{\pi}(x_k)$$
->
-> where $k$ indexes the covariate patterns, $\bar y_k$ is the observed proportion of events in pattern $k$, and $\hat\pi(x_k)$ is the fitted probability for pattern $k$.
+For [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$, with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k$, in a model with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) $\hat{\pi}_k$ of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) is
+
+$$\begin{aligned}
+\hat{\pi}_k
+&= {\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}
+&& \text{(meaning of the predicted probability)}
+\\ &= {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}
+&& \text{(logistic regression model)}
+\\ &= {\operatorname{expit}\mathopen{}\left\{\hat{\beta}_0 + \sum_{j=1}^{p-1} \hat{\beta}_j x_{kj}\right\}\mathclose{}}
+&& \text{(write out the linear predictor)}
+\end{aligned}
+\tag{3.1}$$
 
 > **NOTE:**
 >
-> **Example 11 (Response residuals for the WCGS CHD model)** We can graph these residuals $e_k$ ([Definition 7](#def-response-residual-logistic)) against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat\pi(x_k)$:
+> **Definition 3.1 (Response residual)**
+>
+> Let ${\bar{y}}_k$ be the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$, and let $\hat{\pi}_k$ be the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) in [Equation 3.1](#eq-pattern-fitted-prob). The **response residual** $\hat{\varepsilon}_k$ for pattern $k$ is their [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference):
+>
+> $$\hat{\varepsilon}_k \stackrel{\text{def}}{=}{\bar{y}}_k - \hat{\pi}_k \tag{3.2}$$
+
+> **NOTE:**
+>
+> **Example 3.1 (Response residuals for the WCGS CHD model)** We can plot these [response residuals](#def-response-residual-logistic) $\hat{\varepsilon}_k$ against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\pi}_k$:
 >
 > Show R code
 >
@@ -2180,11 +2189,11 @@ $$\log\left[ \frac { P( \operatorname{chd} ) }{ 1 - P( \operatorname{chd} ) } \r
 > > wcgs_response_resid_plot
 > > ```
 > >
-> > [![Response residuals against fitted probabilities from about 0.03 to 0.22, with points colored by behavioral pattern. The residuals lie between about -0.09 and 0.13, and they are closest to zero at the smallest fitted probabilities. The smooth curve stays near zero, inside a gray band.](multiple-logistic-regression_files/figure-revealjs/wcgs-resid-manual-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/wcgs-resid-manual-plot-1.png "Figure 13: Response residuals of the CHD model against its fitted values, with a smooth curve and its 95% confidence band")
+> > [![Response residuals against fitted probabilities from about 0.03 to 0.22, with points colored by behavioral pattern. The residuals lie between about -0.09 and 0.13, and they are closest to zero at the smallest fitted probabilities. The smooth curve stays near zero, inside a gray band.](multiple-logistic-regression_files/figure-revealjs/wcgs-resid-manual-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/wcgs-resid-manual-plot-1.png "Figure 3.4: Response residuals of the CHD model against its fitted values, with a smooth curve and its 95% confidence band")
 > >
-> > Figure 13: [Response residuals](#def-response-residual-logistic) of the CHD model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value), with a smooth curve and its 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+> > Figure 3.4: [Response residuals](#def-response-residual-logistic) of the CHD model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value), with a smooth curve and its 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
 >
-> We can see a slight fan-shape in [Figure 13](#fig-wcgs-resid-manual): [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) on the right have larger [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) (as expected since $var(\bar y) = \pi(1-\pi)/n$ is maximized when $\pi = 0.5$).
+> We can see a slight fan-shape in [Figure 3.4](#fig-wcgs-resid-manual): [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) on the right have larger [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) (as expected since $var(\bar y) = \pi(1-\pi)/n$ is maximized when $\pi = 0.5$).
 
 ## 3.3 Pearson residuals
 
@@ -2194,21 +2203,20 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 
 > **NOTE:**
 >
-> **Definition 8 (Pearson residual)** The Pearson (chi-squared) residual for covariate pattern $k$ is: $$\begin{aligned}
-> X_k &\stackrel{\text{def}}{=}\frac{\bar y_k - \hat\pi_k}{\sqrt{\hat \pi_k (1-\hat\pi_k)/n_k}}
-> \end{aligned}$$
+> **Definition 3.2 (Pearson residual, chi-squared residual)**
 >
-> where $$\begin{aligned}
-> \hat\pi_k
-> &\stackrel{\text{def}}{=}\hat\pi(x_k)\\
-> &\stackrel{\text{def}}{=}\hat P(Y=1|X=x_k)\\
-> &\stackrel{\text{def}}{=}\operatorname{expit}(x_i'\hat \beta)\\
-> &\stackrel{\text{def}}{=}\operatorname{expit}(\hat \beta_0 + \sum_{j=1}^p \hat \beta_j x_{ij})
-> \end{aligned}$$
+> The **Pearson residual** $X_k$ for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$, also called the **chi-squared residual**, is the pattern’s [response residual](#def-response-residual-logistic) ${\bar{y}}_k - \hat{\pi}_k$, divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}$ of the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) ${\bar{y}}_k$ [\[6, p. 166\]](#ref-dobson4e):
+>
+> $$X_k \stackrel{\text{def}}{=}\frac{{\bar{y}}_k - \hat{\pi}_k}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}},
+> \qquad
+> {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}} = \sqrt{\frac{\hat{\pi}_k {\mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}}{n_k}}
+> \tag{3.3}$$
+>
+> where $n_k$ is the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with pattern $k$.
 
 > **NOTE:**
 >
-> **Example 12 (Pearson residuals for the WCGS CHD model)** Let’s take a look at the Pearson residuals ([Definition 8](#def-pearson-residual)) for our CHD model from the WCGS data (graphed against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) scale):
+> **Example 3.2 (Pearson residuals for the WCGS CHD model)** Let’s take a look at the Pearson residuals ([Definition 3.2](#def-pearson-residual)) for our CHD model from the WCGS data (graphed against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) scale):
 >
 > > **NOTE:**
 > >
@@ -2218,15 +2226,15 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 > > plot(chd_glm_contrasts_grouped, which = 1)
 > > ```
 > >
-> > [![Pearson residuals against predicted values on the logit scale, from about -3.4 to -1.3. The residuals scatter between about -1.7 and 2.9 with similar spread throughout, and the smooth curve stays near zero.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-plot-1.png "Figure 14: Pearson residuals of the CHD model against its fitted values on the logit scale, with one dot per covariate pattern")
+> > [![Pearson residuals against predicted values on the logit scale, from about -3.4 to -1.3. The residuals scatter between about -1.7 and 2.9 with similar spread throughout, and the smooth curve stays near zero.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-plot-1.png "Figure 3.5: Pearson residuals of the CHD model against its fitted values on the logit scale, with one dot per covariate pattern")
 > >
-> > Figure 14: [Pearson residuals](#def-pearson-residual) of the CHD model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn), with one dot per [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern)
+> > Figure 3.5: [Pearson residuals](#def-pearson-residual) of the CHD model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn), with one dot per [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern)
 >
-> In [Figure 14](#fig-pearson-resid-wcgs), the fan-shape is gone, and these [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) don’t show any obvious signs of model fit issues.
+> In [Figure 3.5](#fig-pearson-resid-wcgs), the fan-shape is gone, and these [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) don’t show any obvious signs of model fit issues.
 
 > **NOTE:**
 >
-> **Example 13 (Counterexample: Pearson residuals for the beetles model)** If we create the same plot for the `beetles` model, we see some strong evidence of a lack of fit; this plot is a **counterexample** to a well-fitting model:
+> **Example 3.3 (Counterexample: Pearson residuals for the beetles model)** If we create the same plot for the `beetles` model, we see some strong evidence of a lack of fit; this plot is a **counterexample** to a well-fitting model:
 >
 > Show R code
 >
@@ -2255,11 +2263,11 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 > > plot(beetles_glm_grouped, which = 1)
 > > ```
 > >
-> > [![Pearson residuals against predicted values for eight dose groups. The smooth curve is U-shaped: the residuals are above 1 at both ends and fall to about -1.6 in the middle.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-beetles-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-beetles-plot-1.png "Figure 15: Pearson residuals of the beetles model against its fitted values on the logit scale")
+> > [![Pearson residuals against predicted values for eight dose groups. The smooth curve is U-shaped: the residuals are above 1 at both ends and fall to about -1.6 in the middle.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-beetles-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-beetles-plot-1.png "Figure 3.6: Pearson residuals of the beetles model against its fitted values on the logit scale")
 > >
-> > Figure 15: [Pearson residuals](#def-pearson-residual) of the `beetles` model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn)
+> > Figure 3.6: [Pearson residuals](#def-pearson-residual) of the `beetles` model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn)
 >
-> The clear pattern in [Figure 15](#fig-pearson-resid-beetles) signals that the straight-line [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) model does not fit the beetle-mortality data well.
+> The clear pattern in [Figure 3.6](#fig-pearson-resid-beetles) signals that the straight-line [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) model does not fit the beetle-mortality data well.
 
 ### 3.3.1 Pearson residuals with individual (ungrouped) data
 
@@ -2283,11 +2291,11 @@ chd_glm_strat <- glm(
 > plot(chd_glm_strat, which = 1)
 > ```
 >
-> [![Pearson residuals against predicted values on the logit scale. The points form two smooth bands: one falls from about 5.5 to 1.9, and the other falls from about -0.2 to -0.5. No points lie between the bands.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-ungrouped-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-ungrouped-plot-1.png "Figure 16: Pearson residuals against fitted values on the logit scale, for the CHD model with one dot per person")
+> [![Pearson residuals against predicted values on the logit scale. The points form two smooth bands: one falls from about 5.5 to 1.9, and the other falls from about -0.2 to -0.5. No points lie between the bands.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-ungrouped-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-wcgs-ungrouped-plot-1.png "Figure 3.7: Pearson residuals against fitted values on the logit scale, for the CHD model with one dot per person")
 >
-> Figure 16: [Pearson residuals](#def-pearson-residual) against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn), for the CHD model with one dot per person
+> Figure 3.7: [Pearson residuals](#def-pearson-residual) against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn), for the CHD model with one dot per person
 
-The plot in [Figure 16](#fig-pearson-resid-wcgs-ungrouped) is meaningless: with ungrouped (individual-level) data, each covariate pattern contains only one observation ($n_k = 1$), so each residual can take only one of two possible values, both determined by the fitted probability $\hat\pi(x_k)$ (one value when $y_k = 1$ and another when $y_k = 0$). With a single binary observation per covariate pattern, the residuals have no meaningful reference distribution to assess the model fit against. This lack of a reference distribution is why [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) residuals only work for grouped data, with multiple observations per covariate pattern.
+The plot in [Figure 3.7](#fig-pearson-resid-wcgs-ungrouped) is meaningless: with ungrouped (individual-level) data, R treats each person as a separate group ($n_k = 1$), so each residual can take only one of two possible values, both determined by the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) $\hat{\pi}_k$ (one value when $y_k = 1$ and another when $y_k = 0$). With a single binary [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) per group, the residuals have no meaningful reference distribution to assess the model fit against. This lack of a reference distribution is why [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) residuals only work for grouped data, with multiple observations per covariate pattern.
 
 ### 3.3.2 Residuals plot by hand
 
@@ -2332,7 +2340,7 @@ wcgs_resid_plot1 <-
 # see https://support.bioconductor.org/p/2323/
 ```
 
-[Figure 17](#fig-pearson-resid-by-hand) shows the result:
+[Figure 3.8](#fig-pearson-resid-by-hand) shows the result:
 
 > **NOTE:**
 >
@@ -2342,72 +2350,103 @@ wcgs_resid_plot1 <-
 > wcgs_resid_plot1
 > ```
 >
-> [![Pearson residuals against fitted logits from about -3.4 to -1.3, with points colored by behavioral pattern. The residuals scatter between about -1.7 and 2.9, and the smooth curve stays near zero.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-by-hand-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-by-hand-plot-1.png "Figure 17: Pearson residuals of the CHD model against its fitted values on the logit scale, drawn with ggplot()")
+> [![Pearson residuals against fitted logits from about -3.4 to -1.3, with points colored by behavioral pattern. The residuals scatter between about -1.7 and 2.9, and the smooth curve stays near zero.](multiple-logistic-regression_files/figure-revealjs/pearson-resid-by-hand-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/pearson-resid-by-hand-plot-1.png "Figure 3.8: Pearson residuals of the CHD model against its fitted values on the logit scale, drawn with ggplot()")
 >
-> Figure 17: [Pearson residuals](#def-pearson-residual) of the CHD model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn), drawn with [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html)
+> Figure 3.8: [Pearson residuals](#def-pearson-residual) of the CHD model against its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn), drawn with [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html)
 
 ### 3.3.3 Pearson chi-squared goodness of fit test
 
-The Pearson chi-squared goodness of fit statistic is: $$X^2 = \sum_{k=1}^q X_k^2$$
+> **NOTE:**
+>
+> **Definition 3.3 (Pearson chi-squared statistic for covariate patterns)**
+>
+> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The **Pearson chi-squared statistic** $X^2$ is a [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) for goodness of fit. It is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the patterns’ [Pearson residuals](#def-pearson-residual) $X_k$ [\[6, p. 166\]](#ref-dobson4e):
+>
+> $$X^2 \stackrel{\text{def}}{=}\sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \tag{3.4}$$
 
-Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the model in question is correct (i.e., sufficiently complex), $X^2\ \dot \sim\ \chi^2(q-p)$.
+Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the model in question is correct (i.e., sufficiently complex), the [Pearson statistic](#def-pearson-chisq-logistic) approximately follows a $\chi^2$ distribution:
 
-Show R code
+$$X^2 \ \dot{\sim} \ \chi^2(q - p) \tag{3.5}$$
 
-``` downlit
-x_pearson <- chd_glm_contrasts_grouped |>
-  resid(type = "pearson")
-
-chisq_stat <- sum(x_pearson^2)
-
-pval <- pchisq(
-  chisq_stat,
-  lower = FALSE,
-  df = length(x_pearson) - length(coef(chd_glm_contrasts_grouped))
-)
-```
-
-For our CHD model, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for this test is 0.265236; no significant evidence of a lack of fit at the 0.05 level.
+where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The approximation needs enough [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
 
 > **NOTE:**
 >
-> **Definition 9 (Weighted hat matrix for a GLM)** For a logistic (or other) generalized linear model fit to $q$ covariate patterns with $p$ parameters, the **weighted hat matrix** is
+> **Example 3.4 (Pearson goodness-of-fit test of the CHD model)**
+>
+> We compute the [Pearson statistic](#def-pearson-chisq-logistic) for our CHD model and compare it with the $\chi^2(q - p)$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist):
+>
+> Show R code
+>
+> ``` downlit
+> x_pearson <- chd_glm_contrasts_grouped |>
+>   resid(type = "pearson")
+> chisq_stat <- sum(x_pearson^2)
+> chisq_df <- df.residual(chd_glm_contrasts_grouped)
+> pval <- pchisq(chisq_stat, lower.tail = FALSE, df = chisq_df)
+>
+> expected_chd <- wcgs_grouped$n * fitted(chd_glm_contrasts_grouped)
+> smallest_expected_chd <- min(expected_chd)
+>
+> c(
+>   statistic = chisq_stat,
+>   df = chisq_df,
+>   p_value = pval,
+>   smallest_expected = smallest_expected_chd
+> )
+> #>         statistic                df           p_value smallest_expected 
+> #>         43.012965         38.000000          0.265236          1.740525
+> ```
+>
+> The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is 0.27, so the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) finds no [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) lack of fit at the 0.05 level. The $\chi^2$ approximation is likely to be poor if some [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) are less than 1 [\[6, p. 163\]](#ref-dobson4e). The smallest expected count of CHD [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in a pattern is 1.7, so our CHD model meets that condition.
+
+> **NOTE:**
+>
+> **Definition 3.4 (Weighted hat matrix for a GLM)**
+>
+> Consider a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) that is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to $q$ [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) and has $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\mathbf{X}$ be its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each pattern, and let $\mathbf{W}$ be a [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with one weight for each pattern. For [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), the weights are the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $n_k \hat{\pi}_k {\mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}$ of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count):
+>
+> $$\underbrace{\mathbf{W}}_{q \times q} \stackrel{\text{def}}{=}{\operatorname{diag}\mathopen{}\left(n_k \hat{\pi}_k {\mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}\right)\mathclose{}}
+> \tag{3.6}$$
+>
+> The **weighted hat matrix** is
 >
 > $$\underbrace{\mathbf{H}}_{q \times q}
 > \stackrel{\text{def}}{=}
 > \underbrace{\mathbf{W}^{1/2}}_{q \times q}
 > \underbrace{\mathbf{X}}_{q \times p}
-> \mathopen{}\left(\underbrace{{\mathbf{X}}^{\top}\,\mathbf{W}\,\mathbf{X}}_{p \times p}\right)\mathclose{}^{-1}
-> \underbrace{{\mathbf{X}}^{\top}}_{p \times q}
-> \underbrace{\mathbf{W}^{1/2}}_{q \times q}$$
->
-> where $\underbrace{\mathbf{W}}_{q \times q} \stackrel{\text{def}}{=}\text{diag}\mathopen{}\left(n_k \, \hat\pi_k \, (1 - \hat\pi_k)\right)\mathclose{}$ is the [diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) of binomial weights.
+> {\mathopen{}\left(\underbrace{{\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}}_{p \times p}\right)\mathclose{}}^{-1}
+> \underbrace{{{\mathbf{X}}^{\top}}}_{p \times q} % <!-- check-macro-expansions: allow: this transpose is one factor of the hat matrix, not an inner product -->
+> \underbrace{\mathbf{W}^{1/2}}_{q \times q}
+> \tag{3.7}$$
 
 > **NOTE:**
 >
-> **Definition 10 (Leverage for a GLM)**
+> **Definition 3.5 (Leverage for a GLM)**
 >
-> Let $\mathbf{H}$ be the weighted hat matrix ([Definition 9](#def-weighted-hat-matrix-glm)). The **leverage** $h_k$ of covariate pattern $k$ is the $k$-th diagonal element of $\mathbf{H}$:
+> Let $\mathbf{H}$ be the [weighted hat matrix](#def-weighted-hat-matrix-glm). The **leverage** $h_{k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is the $k$-th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of $\mathbf{H}$:
 >
-> $$h_k \stackrel{\text{def}}{=}H_{kk} \tag{37}$$
+> $$h_{k} \stackrel{\text{def}}{=}\mathbf{H}_{kk} \tag{3.8}$$
 >
 > This definition generalizes the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) of a linear model to the weighted hat matrix.
 
 > **NOTE:**
 >
-> *Remark 4* (The weighted hat matrix as the GLM analog of the linear-model hat matrix). This weighted hat matrix is the GLM analog of [the linear-model hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix); the weight matrix $\mathbf{W}$ reduces to the identity in the ordinary-least-squares case.
+> *Remark 3.1* (The weighted hat matrix as the GLM analog of the linear-model hat matrix). This weighted hat matrix is the GLM analog of [the linear-model hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix); the weight matrix $\mathbf{W}$ reduces to the identity in the ordinary-least-squares case.
+
+Especially for small [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), we might want to adjust our [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for [leverage](#def-leverage-glm), since [outliers](../chapters/linear-model-diagnostics.llms.md#def-lm-outlier) in the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) change the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the residuals.
 
 > **NOTE:**
 >
-> **Definition 11 (Standardized Pearson residual)** Especially for small data sets, we might want to adjust our residuals for [leverage](#def-leverage-glm) (since outliers in $X$ add extra [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) to the residuals):
+> **Definition 3.6 (Standardized Pearson residual)**
 >
-> $$r_{P_k} \stackrel{\text{def}}{=}\frac{X_k}{\sqrt{1-h_k}}$$
+> The **standardized Pearson residual** $r_{P_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is its [Pearson residual](#def-pearson-residual) $X_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
 >
-> where $X_k$ is the Pearson residual ([Definition 8](#def-pearson-residual)) and $h_k$ is the leverage of covariate pattern $k$ ([Definition 10](#def-leverage-glm)).
+> $$r_{P_k} \stackrel{\text{def}}{=}\frac{X_k}{\sqrt{1 - h_{k}}} \tag{3.9}$$
 
 > **NOTE:**
 >
-> *Remark 5* (Standardized Pearson residuals in R diagnostic plots). The functions [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) and `plot.lm()` use these for some of their graphs.
+> *Remark 3.2* (Standardized Pearson residuals in R diagnostic plots). The functions [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) and `plot.lm()` use these for some of their graphs.
 
 ## 3.4 Deviance residuals
 
@@ -2417,46 +2456,100 @@ For large sample sizes, the Pearson and [deviance residuals](#def-deviance-resid
 
 > **NOTE:**
 >
-> **Definition 12 (Deviance residual)**
+> **Definition 3.7 (Deviance residual)**
 >
-> Here $\ell_{\text{full}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)$ is the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) contribution from [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$. Summing over the $q$ covariate patterns gives that model’s log-likelihood:
+> Let $\ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)$ be the part of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell_{\mathrm{sat}}$ that comes from [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$. Summing over the $q$ covariate patterns gives the whole log-likelihood:
 >
-> $$\ell_{\text{full}} \stackrel{\text{def}}{=}\sum_{k=1}^{q} \ell_{\text{full}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \tag{38}$$
+> $$\ell_{\mathrm{sat}}\stackrel{\text{def}}{=}\sum_{k=1}^{q} \ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \tag{3.10}$$
 >
 > The **deviance residual** for covariate pattern $k$ is [\[16\]](#ref-wiktionary_deviance), [\[17\]](#ref-wiktionary_residual)
 >
 > $$d_k \stackrel{\text{def}}{=}\operatorname{sign}(y_k - n_k \hat{\pi}_k)
-> {\mathopen{}\left\{\sqrt{2[\ell_{\text{full}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)]}\right\}\mathclose{}} \tag{39}$$
+> \sqrt{2 \mathopen{}\left[\ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)\right]\mathclose{}} \tag{3.11}$$
 
 ### 3.4.2 Standardized deviance residuals
 
-Analogously to the standardized Pearson residual ([Definition 11](#def-standardized-pearson-residual)), we can adjust the [deviance residual](#def-deviance-residual-logistic) for [leverage](#def-leverage-glm):
+We can adjust the [deviance residual](#def-deviance-residual-logistic) for [leverage](#def-leverage-glm) in the same way as the [Pearson residual](#def-standardized-pearson-residual).
 
-$$r_{D_k} \stackrel{\text{def}}{=}\frac{d_k}{\sqrt{1-h_k}}$$
+> **NOTE:**
+>
+> **Definition 3.8 (Standardized deviance residual)**
+>
+> The **standardized deviance residual** $r_{D_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is its [deviance residual](#def-deviance-residual-logistic) $d_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
+>
+> $$r_{D_k} \stackrel{\text{def}}{=}\frac{d_k}{\sqrt{1 - h_{k}}} \tag{3.12}$$
 
-where $h_k$ is the leverage of covariate pattern $k$ ([Definition 10](#def-leverage-glm)).
+> **NOTE:**
+>
+> **Example 3.5 (Standardized residuals for the CHD model)**
+>
+> [Table 3.2](#tbl-standardized-resids-wcgs) lists the three [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) with the largest [leverage](#def-leverage-glm) in our CHD model:
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > chd_leverage <- hatvalues(chd_glm_contrasts_grouped)
+> > chd_pearson <- resid(chd_glm_contrasts_grouped, type = "pearson")
+> > chd_deviance <- resid(chd_glm_contrasts_grouped, type = "deviance")
+> > adjustment <- sqrt(1 - chd_leverage)
+> > chd_std_pearson <- chd_pearson / adjustment
+> > chd_std_deviance <- chd_deviance / adjustment
+> >
+> > r_std_pearson <- rstandard(chd_glm_contrasts_grouped, type = "pearson")
+> > gaps <- abs(chd_std_pearson - r_std_pearson)
+> > largest_gap <- max(gaps)
+> > stopifnot(largest_gap < 1e-8)
+> >
+> > resid_columns <- c(
+> >   "Behavior pattern", "Age", "Leverage",
+> >   "Pearson", "Standardized Pearson", "Deviance", "Standardized deviance"
+> > )
+> > chd_resid_table <- wcgs_grouped |>
+> >   dplyr::transmute(
+> >     dibpat,
+> >     age,
+> >     leverage = chd_leverage,
+> >     pearson = chd_pearson,
+> >     std_pearson = chd_std_pearson,
+> >     deviance = chd_deviance,
+> >     std_deviance = chd_std_deviance
+> >   ) |>
+> >   dplyr::slice_max(leverage, n = 3)
+> > chd_resid_table |>
+> >   knitr::kable(digits = 3, col.names = resid_columns)
+> > ```
+> >
+> > | Behavior pattern | Age | Leverage | Pearson | Standardized Pearson | Deviance | Standardized deviance |
+> > |:---|---:|---:|---:|---:|---:|---:|
+> > | Type B | 39 | 0.186 | 1.713 | 1.898 | 1.544 | 1.711 |
+> > | Type A | 39 | 0.181 | 1.052 | 1.162 | 1.001 | 1.106 |
+> > | Type B | 40 | 0.174 | -0.883 | -0.971 | -0.950 | -1.045 |
+> >
+> > Table 3.2: [Leverages](#def-leverage-glm) and [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the three [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) with the largest leverage in the CHD model.
+>
+> The [leverages](#def-leverage-glm) are at most 0.19, so the correction makes a [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) at most 10.8% larger in size.
 
 ## 3.5 Diagnostic plots
 
-> **NOTE:**
->
-> **Definition 13**
->
-> #### Cook’s distance for a GLM
->
-> Some of the [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) diagnostic panels display **Cook’s distance**, which measures how influential each covariate pattern is on the fit. For a generalized linear model, the Cook’s distance for covariate pattern $k$ combines the standardized Pearson residual ([Definition 11](#def-standardized-pearson-residual)) and the leverage ([Definition 10](#def-leverage-glm)):
->
-> $$D_k \stackrel{\text{def}}{=}\frac{(r_{P_k})^2}{p} \cdot \frac{h_k}{1 - h_k}$$
->
-> where $p$ is the number of parameters.
+Some of the [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html) diagnostic panels display [Cook’s distance](#def-cooks-distance-glm).
 
 > **NOTE:**
 >
-> *Remark 6* (Relation to Cook’s distance for linear models). This diagnostic is the GLM analog of [Cook’s distance](../chapters/linear-model-diagnostics.llms.md#def-cooks-distance) for linear models, and shares its closed-form structure.
+> **Definition 3.9 (Cook’s distance for a GLM)**
+>
+> For a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), the **Cook’s distance** $D_k$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ measures how much that pattern influences the fit. It combines the pattern’s [standardized Pearson residual](#def-standardized-pearson-residual) $r_{P_k}$ and its [leverage](#def-leverage-glm) $h_{k}$:
+>
+> $$D_k \stackrel{\text{def}}{=}\frac{{\mathopen{}\left(r_{P_k}\right)\mathclose{}}^{2}}{p} \cdot \frac{h_{k}}{1 - h_{k}} \tag{3.13}$$
 
 > **NOTE:**
 >
-> **Example 14 (Diagnostics for the WCGS CHD model)** [Figure 18](#fig-chd-model-diagnostics) shows all six diagnostic plots that [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws for our `CHD` model:
+> *Remark 3.3* (Relation to Cook’s distance for linear models). This diagnostic is the GLM analog of [Cook’s distance](../chapters/linear-model-diagnostics.llms.md#def-cooks-distance) for linear models, and shares its closed-form structure.
+
+> **NOTE:**
+>
+> **Example 3.6 (Diagnostics for the WCGS CHD model)** [Figure 3.9](#fig-chd-model-diagnostics) shows all six diagnostic plots that [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws for our `CHD` model:
 >
 > > **NOTE:**
 > >
@@ -2468,9 +2561,9 @@ where $h_k$ is the leverage of covariate pattern $k$ ([Definition 10](#def-leve
 > > plot(chd_glm_contrasts_grouped, which = 1:6)
 > > ```
 > >
-> > [![Six panels: Pearson residuals against predicted values, Q-Q plot, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage. The residuals show no trend, the Q-Q points lie close to the line, and observation 25 has the largest Cook's distance, about 0.2.](multiple-logistic-regression_files/figure-revealjs/chd-model-diagnostics-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/chd-model-diagnostics-plot-1.png "Figure 18: Diagnostic plots for the CHD model with grouped data, including Cook’s distance and leverage")
+> > [![Six panels: Pearson residuals against predicted values, Q-Q plot, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage. The residuals show no trend, the Q-Q points lie close to the line, and observation 25 has the largest Cook's distance, about 0.2.](multiple-logistic-regression_files/figure-revealjs/chd-model-diagnostics-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/chd-model-diagnostics-plot-1.png "Figure 3.9: Diagnostic plots for the CHD model with grouped data, including Cook’s distance and leverage")
 > >
-> > Figure 18: Diagnostic plots for the CHD model with grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), including [Cook’s distance](#def-cooks-distance-glm) and [leverage](#def-leverage-glm)
+> > Figure 3.9: Diagnostic plots for the CHD model with grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), including [Cook’s distance](#def-cooks-distance-glm) and [leverage](#def-leverage-glm)
 >
 > Things look pretty good here. The QQ plot is still usable: when the number of observations at each covariate pattern is large, the grouped residuals should be approximately Gaussian.
 >
@@ -2480,7 +2573,7 @@ where $h_k$ is the leverage of covariate pattern $k$ ([Definition 10](#def-leve
 
 > **NOTE:**
 >
-> **Example 15 (Diagnostics for the beetles model)** [Figure 19](#fig-beetles-glm-diag) shows the same plots for the beetles model:
+> **Example 3.7 (Diagnostics for the beetles model)** [Figure 3.10](#fig-beetles-glm-diag) shows the same plots for the beetles model:
 >
 > > **NOTE:**
 > >
@@ -2492,9 +2585,9 @@ where $h_k$ is the leverage of covariate pattern $k$ ([Definition 10](#def-leve
 > > plot(beetles_glm_grouped, which = 1:6)
 > > ```
 > >
-> > [![Six panels: Pearson residuals against predicted values, Q-Q plot, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage. The smooth curve in the first panel is U-shaped, the two smallest values in the Q-Q panel lie far below the line, and four of the eight observations have Cook's distances between about 0.45 and 0.5.](multiple-logistic-regression_files/figure-revealjs/beetles-glm-diag-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/beetles-glm-diag-plot-1.png "Figure 19: Diagnostic plots for the logistic model of the BeetleMortality data, including Cook’s distance and leverage")
+> > [![Six panels: Pearson residuals against predicted values, Q-Q plot, scale-location, Cook's distance by observation, residuals against leverage, and Cook's distance against leverage. The smooth curve in the first panel is U-shaped, the two smallest values in the Q-Q panel lie far below the line, and four of the eight observations have Cook's distances between about 0.45 and 0.5.](multiple-logistic-regression_files/figure-revealjs/beetles-glm-diag-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/beetles-glm-diag-plot-1.png "Figure 3.10: Diagnostic plots for the logistic model of the BeetleMortality data, including Cook’s distance and leverage")
 > >
-> > Figure 19: Diagnostic plots for the [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) of the `BeetleMortality` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), including [Cook’s distance](#def-cooks-distance-glm) and [leverage](#def-leverage-glm)
+> > Figure 3.10: Diagnostic plots for the [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) of the `BeetleMortality` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), including [Cook’s distance](#def-cooks-distance-glm) and [leverage](#def-leverage-glm)
 >
 > Hard to tell much from so little data, but there might be some issues here.
 
@@ -2519,24 +2612,24 @@ stopifnot(chd_individual$converged)
 
 > **NOTE:**
 >
-> **Definition 14 (Binned residual)**
+> **Definition 4.1 (Binned residual)**
 >
 > Sort the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) by their [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) or by a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), and cut the sorted list into [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin). A **binned residual** ${\bar{\hat{\varepsilon}}}$ is the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [response residuals](#def-response-residual-logistic) $\hat{\varepsilon}_i$ in one bin [\[3\]](#ref-rocke2021epi204), [\[18\]](#ref-gelman2026arm). For a bin with $m$ observations, numbered 1 to $m$,
 >
 > $${\bar{\hat{\varepsilon}}} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{i=1}^{m} \hat{\varepsilon}_i
-> \tag{40}$$
+> \tag{4.1}$$
 >
 > With one observation per person, $\hat{\varepsilon}_i = {\mathopen{}\left(y_i - \hat{\pi}_i\right)\mathclose{}}$, where $y_i$ is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) (coded 0 for no and 1 for yes) and $\hat{\pi}_i$ is the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability).
 
 > **NOTE:**
 >
-> **Exercise 4 (Two people in a bin)** Two people have [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1$ and $Y_2$, with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.1 and 0.3.
+> **Exercise 4.1 (Two people in a bin)** Two people have [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1$ and $Y_2$, with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.1 and 0.3.
 >
 > Find the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $Y_1 - 0.1$ and $Y_2 - 0.3$.
 
 > **NOTE:**
 >
-> *Solution 4* (Two people in a bin). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
+> *Solution 4.1* (Two people in a bin). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\frac{{\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}}{2}\right)\mathclose{}}
@@ -2553,14 +2646,14 @@ stopifnot(chd_individual$converged)
 > \\ &= 0.075
 > \\ &\quad \text{(multiply)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{4.2}$$
 
 > **NOTE:**
 >
-> **Theorem 6 (The variance of a binned residual is the sum of the outcomes’ variances over the squared bin size)** Let $Y_1, \ldots, Y_m$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1, \ldots, \pi_m$. Let ${\bar{\Delta}} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{i=1}^{m} {\mathopen{}\left(Y_i - \pi_i\right)\mathclose{}}$ be the [binned residual](#def-binned-residual) with the true probabilities in place of the predicted ones. Its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({\bar{\Delta}}\right)\mathclose{}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the outcomes’ variances divided by the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $m$:
+> **Theorem 4.1 (The variance of a binned residual is the sum of the outcomes’ variances over the squared bin size)** Let $Y_1, \ldots, Y_m$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi_1, \ldots, \pi_m$. Let ${\bar{\Delta}} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{i=1}^{m} {\mathopen{}\left(Y_i - \pi_i\right)\mathclose{}}$ be the [binned residual](#def-binned-residual) with the true probabilities in place of the predicted ones. Its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({\bar{\Delta}}\right)\mathclose{}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the outcomes’ variances divided by the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $m$:
 >
 > $${\operatorname{Var}\mathopen{}\left({\bar{\Delta}}\right)\mathclose{}} = \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} \sum_{i=1}^{m} \pi_i {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}
-> \tag{42}$$
+> \tag{4.3}$$
 
 > **NOTE:**
 >
@@ -2577,11 +2670,11 @@ stopifnot(chd_individual$converged)
 > \\ &= \frac{1}{{\mathopen{}\left(m\right)\mathclose{}}^{2}} \sum_{i=1}^{m} \pi_i {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}
 > \\ &\quad \text{(variance of a Bernoulli outcome)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{4.4}$$
 
 > **NOTE:**
 >
-> **Example 16 (Binned residuals for heart disease)**
+> **Example 4.1 (Binned residuals for heart disease)**
 >
 > Show R code
 >
@@ -2614,7 +2707,7 @@ stopifnot(chd_individual$converged)
 > run_observed <- run_expected + sum(run$size * run$residual)
 > ```
 >
-> The model `chd_individual` has 6 [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and 3142 men, and no two of them share a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). [Figure 20](#fig-binned-residuals-wcgs) sorts the men by [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), and shows the [binned residuals](#def-binned-residual). We chose 40 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of about equal size, nearly 80 men each, because fewer bins could hide a trend and more would make each dot noisier.
+> The model `chd_individual` has 6 [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and 3142 men, and no two of them share a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). [Figure 4.1](#fig-binned-residuals-wcgs) sorts the men by [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), and shows the [binned residuals](#def-binned-residual). We chose 40 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of about equal size, nearly 80 men each, because fewer bins could hide a trend and more would make each dot noisier.
 >
 > > **NOTE:**
 > >
@@ -2640,11 +2733,11 @@ stopifnot(chd_individual$converged)
 > > plot_binned(chd_binned, "Mean fitted probability in the bin")
 > > ```
 > >
-> > [![Dots for 40 bins of mean residual against mean fitted probability, from 0.01 to 0.38. Two dashed lines mark two standard errors on each side of zero, and widen as the probability grows. Nearly all dots lie between them. The first six dots lie under zero, and ten dots in a row lie over it, between about 0.08 and 0.15.](multiple-logistic-regression_files/figure-revealjs/binned-residuals-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/binned-residuals-wcgs-plot-1.png "Figure 20: Binned residuals of the chd_individual model, with the men sorted by predicted probability. The dashed lines are 2 standard errors from 0.")
+> > [![Dots for 40 bins of mean residual against mean fitted probability, from 0.01 to 0.38. Two dashed lines mark two standard errors on each side of zero, and widen as the probability grows. Nearly all dots lie between them. The first six dots lie under zero, and ten dots in a row lie over it, between about 0.08 and 0.15.](multiple-logistic-regression_files/figure-revealjs/binned-residuals-wcgs-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/binned-residuals-wcgs-plot-1.png "Figure 4.1: Binned residuals of the chd_individual model, with the men sorted by predicted probability. The dashed lines are 2 standard errors from 0.")
 > >
-> > Figure 20: [Binned residuals](#def-binned-residual) of the `chd_individual` model, with the men sorted by [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability). The dashed lines are 2 [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) from 0.
+> > Figure 4.1: [Binned residuals](#def-binned-residual) of the `chd_individual` model, with the men sorted by [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability). The dashed lines are 2 [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) from 0.
 >
-> If the model is right, each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) has its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation), so a [binned residual](#def-binned-residual) should be near 0. The [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) come from [Theorem 6](#thm-binned-residual-variance), with each [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) in place of the true one. About 95% of the dots should then lie between the dashed lines, although that percentage is rough for bins with little heart disease. Here 1 of the 40 dots lies outside.
+> If the model is right, each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) has its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation), so a [binned residual](#def-binned-residual) should be near 0. The [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) come from [Theorem 4.1](#thm-binned-residual-variance), with each [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) in place of the true one. About 95% of the dots should then lie between the dashed lines, although that percentage is rough for bins with little heart disease. Here 1 of the 40 dots lies outside.
 >
 > Look at the pattern as well as the lines. A run of 10 neighboring dots lies over 0, at predicted probabilities from 0.08 to 0.15. The model expects 85 of those men to develop heart disease, and 103 did. Such a run is a hint of a poor fit there, but not proof.
 >
@@ -2652,7 +2745,7 @@ stopifnot(chd_individual$converged)
 
 > **NOTE:**
 >
-> **Example 17 (Counterexample: a model without age)**
+> **Example 4.2 (Counterexample: a model without age)**
 >
 > Show R code
 >
@@ -2664,7 +2757,7 @@ stopifnot(chd_individual$converged)
 > )
 > ```
 >
-> This model leaves out age. [Figure 21](#fig-binned-residuals-age) sorts the men by age instead. We chose 10 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin), because age is in whole years and with 20 bins some would be empty. For the same reason, the bins differ in size.
+> This model leaves out age. [Figure 4.2](#fig-binned-residuals-age) sorts the men by age instead. We chose 10 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin), because age is in whole years and with 20 bins some would be empty. For the same reason, the bins differ in size.
 >
 > > **NOTE:**
 > >
@@ -2674,9 +2767,9 @@ stopifnot(chd_individual$converged)
 > > plot_binned(age_binned, "Mean age in the bin (years)")
 > > ```
 > >
-> > [![Dots for bins of mean residual against mean age, from 39 to 57. The dots under age 47 lie under zero, and the dots over age 48 lie over it. Dashed lines mark two standard errors on each side of zero.](multiple-logistic-regression_files/figure-revealjs/binned-residuals-age-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/binned-residuals-age-plot-1.png "Figure 21: Binned residuals of a model without age, with the men sorted by age. The dashed lines are 2 standard errors from 0.")
+> > [![Dots for bins of mean residual against mean age, from 39 to 57. The dots under age 47 lie under zero, and the dots over age 48 lie over it. Dashed lines mark two standard errors on each side of zero.](multiple-logistic-regression_files/figure-revealjs/binned-residuals-age-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/binned-residuals-age-plot-1.png "Figure 4.2: Binned residuals of a model without age, with the men sorted by age. The dashed lines are 2 standard errors from 0.")
 > >
-> > Figure 21: [Binned residuals](#def-binned-residual) of a model without age, with the men sorted by age. The dashed lines are 2 [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) from 0.
+> > Figure 4.2: [Binned residuals](#def-binned-residual) of a model without age, with the men sorted by age. The dashed lines are 2 [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) from 0.
 >
 > The [binned residual](#def-binned-residual) rises with age, from negative for the youngest men to positive for the oldest. The model gives the young men too high a [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of heart disease and the old men too low a one, so age belongs in the model.
 
@@ -2684,18 +2777,18 @@ stopifnot(chd_individual$converged)
 
 > **NOTE:**
 >
-> **Definition 15 (Partial residual)**
+> **Definition 4.2 (Partial residual)**
 >
 > The **partial residual** of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) is [\[3\]](#ref-rocke2021epi204), [\[19, Sec. 10.4\]](#ref-rms2e)
 >
 > $$\hat{\varepsilon}_{ij}^{\text{partial}} \stackrel{\text{def}}{=}\hat{\beta}_j x_{ij} + \frac{{\mathopen{}\left(y_i - \hat{\pi}_i\right)\mathclose{}}}{\hat{\pi}_i {\mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}}}
-> \tag{44}$$
+> \tag{4.5}$$
 >
 > where $\hat{\beta}_j$ is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $x_{ij}$ is the value of the predictor, $y_i$ is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) (coded 0 for no and 1 for yes), and $\hat{\pi}_i$ is the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability).
 
 > **NOTE:**
 >
-> **Example 18 (The cholesterol term can stay straight)**
+> **Example 4.3 (The cholesterol term can stay straight)**
 >
 > Show R code
 >
@@ -2711,7 +2804,7 @@ stopifnot(chd_individual$converged)
 > )
 > ```
 >
-> A plot of [partial residuals](#def-partial-residual) against a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) shows what shape the predictor’s term should have, given the other terms in the model. With yes-or-no [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) the single dots are hard to read, so [Figure 22](#fig-partial-residual-cholesterol) shows a smooth curve through them. Men with a larger $\hat{\pi}_i {\mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}}$ have more pull on the curve, because partial residuals vary most where this product is small. We left the `span` of the curve at 0.75, its default.
+> A plot of [partial residuals](#def-partial-residual) against a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) shows what shape the predictor’s term should have, given the other terms in the model. With yes-or-no [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) the single dots are hard to read, so [Figure 4.3](#fig-partial-residual-cholesterol) shows a smooth curve through them. Men with a larger $\hat{\pi}_i {\mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}}$ have more pull on the curve, because partial residuals vary most where this product is small. We left the `span` of the curve at 0.75, its default.
 >
 > > **NOTE:**
 > >
@@ -2732,15 +2825,15 @@ stopifnot(chd_individual$converged)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![A smooth curve of partial residuals against cholesterol from 150 to 330, with a grey band. A dashed straight line with the slope of the model stays inside the band over the whole range.](multiple-logistic-regression_files/figure-revealjs/partial-residual-cholesterol-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/partial-residual-cholesterol-plot-1.png "Figure 22: Loess curve through the partial residuals for cholesterol, with a 95% confidence interval at each cholesterol value. The dashed line is the straight term in the model.")
+> > [![A smooth curve of partial residuals against cholesterol from 150 to 330, with a grey band. A dashed straight line with the slope of the model stays inside the band over the whole range.](multiple-logistic-regression_files/figure-revealjs/partial-residual-cholesterol-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/partial-residual-cholesterol-plot-1.png "Figure 4.3: Loess curve through the partial residuals for cholesterol, with a 95% confidence interval at each cholesterol value. The dashed line is the straight term in the model.")
 > >
-> > Figure 22: Loess curve through the [partial residuals](#def-partial-residual) for cholesterol, with a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) at each cholesterol value. The dashed line is the straight term in the model.
+> > Figure 4.3: Loess curve through the [partial residuals](#def-partial-residual) for cholesterol, with a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) at each cholesterol value. The dashed line is the straight term in the model.
 >
 > The curve stays close to the straight line, so the plot gives no reason to bend the cholesterol term.
 
 > **NOTE:**
 >
-> **Example 19 (Counterexample: the beetles need a curve)**
+> **Example 4.4 (Counterexample: the beetles need a curve)**
 >
 > Show R code
 >
@@ -2757,7 +2850,7 @@ stopifnot(chd_individual$converged)
 > )
 > ```
 >
-> The beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have several beetles at each dose. For such groups, the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of deaths at a dose takes the place of the yes-or-no [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in [Definition 15](#def-partial-residual).
+> The beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have several beetles at each dose. For such groups, the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of deaths at a dose takes the place of the yes-or-no [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in [Definition 4.2](#def-partial-residual).
 >
 > > **NOTE:**
 > >
@@ -2776,39 +2869,39 @@ stopifnot(chd_individual$converged)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Eight dots of partial residual against dose, joined by a line. The dots lie over the dashed straight line at the two lowest doses, under it at the next two, close to it at the fifth and sixth, and over it at the two highest.](multiple-logistic-regression_files/figure-revealjs/partial-residual-beetles-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/partial-residual-beetles-plot-1.png "Figure 23: Partial residuals for dose, one dot per dose given to the beetles. The dashed line is the straight term in the model.")
+> > [![Eight dots of partial residual against dose, joined by a line. The dots lie over the dashed straight line at the two lowest doses, under it at the next two, close to it at the fifth and sixth, and over it at the two highest.](multiple-logistic-regression_files/figure-revealjs/partial-residual-beetles-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/partial-residual-beetles-plot-1.png "Figure 4.4: Partial residuals for dose, one dot per dose given to the beetles. The dashed line is the straight term in the model.")
 > >
-> > Figure 23: [Partial residuals](#def-partial-residual) for dose, one dot per dose given to the beetles. The dashed line is the straight term in the model.
+> > Figure 4.4: [Partial residuals](#def-partial-residual) for dose, one dot per dose given to the beetles. The dashed line is the straight term in the model.
 >
-> In [Figure 23](#fig-partial-residual-beetles), the dots bend around the line. The [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death doesn’t look like a straight function of dose, as [Example 13](#exm-beetles-pearson-resid) also found. A [likelihood ratio test](#def-lrt) agrees: adding the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of dose to the model gives $p = 0.005$.
+> In [Figure 4.4](#fig-partial-residual-beetles), the dots bend around the line. The [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death doesn’t look like a straight function of dose, as [Example 3.3](#exm-beetles-pearson-resid) also found. A [likelihood ratio test](#def-lrt) agrees: adding the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of dose to the model gives $p = 0.005$.
 
 ## 4.3 Influence on each coefficient
 
 > **NOTE:**
 >
-> **Definition 16 (dfbeta)**
+> **Definition 4.3 (dfbeta)**
 >
 > The **dfbeta** of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the change in its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ when the model is refitted without observation $i$ [\[19\]](#ref-rms2e), Equation 20.29, [\[3\]](#ref-rocke2021epi204):
 >
 > $$\text{dfbeta}_{ij} \stackrel{\text{def}}{=}{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}
-> \tag{45}$$
+> \tag{4.6}$$
 >
 > where $\hat{\beta}_{j(-i)}$ is the estimate from the other observations.
 
 > **NOTE:**
 >
-> **Definition 17 (Standardized dfbeta, dfbetas)**
+> **Definition 4.4 (Standardized dfbeta, dfbetas)**
 >
 > The **standardized dfbeta** (**dfbetas**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the [dfbeta](#def-dfbeta) divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ from the fit to all observations [\[19\]](#ref-rms2e), Equation 20.29:
 >
 > $$\text{dfbetas}_{ij} \stackrel{\text{def}}{=}\frac{{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
-> \tag{46}$$
+> \tag{4.7}$$
 >
 > The division lets us compare coefficients that have different units.
 
 > **NOTE:**
 >
-> **Example 20 (One man and the BMI coefficient)**
+> **Example 4.5 (One man and the BMI coefficient)**
 >
 > Show R code
 >
@@ -2852,15 +2945,15 @@ stopifnot(chd_individual$converged)
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Values of dfbetas for the BMI coefficient against BMI, one dot per man. Most dots for men without heart disease lie near zero, and they spread down to -0.1 at high BMI. Dots for men with heart disease rise with BMI, from about -0.14 at a BMI near 20 to 0.31 for one man with a BMI near 39.](multiple-logistic-regression_files/figure-revealjs/dfbetas-bmi-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/dfbetas-bmi-plot-1.png "Figure 24: The dfbetas for the BMI coefficient of the chd_individual model, one dot per man.")
+> > [![Values of dfbetas for the BMI coefficient against BMI, one dot per man. Most dots for men without heart disease lie near zero, and they spread down to -0.1 at high BMI. Dots for men with heart disease rise with BMI, from about -0.14 at a BMI near 20 to 0.31 for one man with a BMI near 39.](multiple-logistic-regression_files/figure-revealjs/dfbetas-bmi-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/dfbetas-bmi-plot-1.png "Figure 4.5: The dfbetas for the BMI coefficient of the chd_individual model, one dot per man.")
 > >
-> > Figure 24: The [dfbetas](#def-dfbetas) for the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the `chd_individual` model, one dot per man.
+> > Figure 4.5: The [dfbetas](#def-dfbetas) for the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the `chd_individual` model, one dot per man.
 >
-> In [Figure 24](#fig-dfbetas-bmi), one man stands out. He has the largest BMI of all the men, 38.9, and he developed heart disease. With him, the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is 0.053, and without him it is 0.045. His [dfbeta](#def-dfbeta) from [`dfbeta()`](https://rdrr.io/r/stats/influence.measures.html) is 0.008, about the same as this change. One of 3142 men accounts for 15% of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+> In [Figure 4.5](#fig-dfbetas-bmi), one man stands out. He has the largest BMI of all the men, 38.9, and he developed heart disease. With him, the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is 0.053, and without him it is 0.045. His [dfbeta](#def-dfbeta) from [`dfbeta()`](https://rdrr.io/r/stats/influence.measures.html) is 0.008, about the same as this change. One of 3142 men accounts for 15% of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
 > **NOTE:**
 >
-> **Example 21 (Counterexample: extreme but not influential)**
+> **Example 4.6 (Counterexample: extreme but not influential)**
 >
 > Show R code
 >
@@ -2883,50 +2976,88 @@ stopifnot(chd_individual$converged)
 
 > **NOTE:**
 >
-> *Remark 7* (Check an influential observation, don’t delete it). A large [dfbetas](#def-dfbetas) is a reason to look, not a reason to delete. First check the record for mistakes. If the values are correct, keep the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and report how the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes without it.
+> *Remark 4.1* (Check an influential observation, don’t delete it). A large [dfbetas](#def-dfbetas) is a reason to look, not a reason to delete. First check the record for mistakes. If the values are correct, keep the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and report how the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes without it.
 
 # Summary of definitions and results
 
 ## Model fit and comparison
 
-Details in [sec](../chapters/multiple-logistic-regression.llms.md#sec-gof); here $q$ is the number of distinct covariate patterns, $p$ is the number of $\beta$ parameters, and $\ell_{\text{full}}$ is the saturated-model log-likelihood.
+The [goodness of fit](#sec-gof) section has the details. The symbols are:
 
-**Deviance test** ([def](#def-deviance-test)) $$D \stackrel{\text{def}}{=}2(\ell_{\text{full}} - \ell(\hat{\beta}; \mathbf x)),
-\qquad D \ \dot{\sim} \ \chi^2(q - p)$$
+- $q$ is the number of distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+- $p$ is the number of $\beta$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+- $\ell_{\mathrm{sat}}$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model).
 
-**Hosmer-Lemeshow test** ([def](#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 = \sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \ \dot{\sim} \ \chi^2(g-2) \tag{47}$$
+**Deviance test** ([def](#def-deviance-test))
 
-**Pearson chi-squared GOF test** (sum of squared Pearson residuals, [def](#def-pearson-residual)) $$X^2 = \sum_{k=1}^q X_k^2 \ \dot{\sim} \ \chi^2(q-p)$$
+$$D = 2{\mathopen{}\left(\ell_{\mathrm{sat}} - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} \ \dot{\sim} \ \chi^2(q - p) \tag{4.8}$$
 
-**AIC and BIC** \[lower is better\] ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [\[11\]](#ref-akaike1974new); [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [\[12\]](#ref-schwarz1978estimating)) $$\text{AIC} = -2 \ell(\hat{\theta}) + 2p,
-\qquad \text{BIC} = -2 \ell(\hat{\theta}) + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$$
+**Hosmer-Lemeshow test** ([def](#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 = \sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \ \dot{\sim} \ \chi^2(g-2) \tag{4.9}$$
 
-**Likelihood ratio test** ([def](#def-lrt); for nested models with $p_0 < p_1$ parameters — here $\ell_1$ and $\ell_0$ are the two fitted models’ [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), not the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s) $$\Lambda \stackrel{\text{def}}{=}2(\ell_1(\hat{\theta}_1) - \ell_0(\hat{\theta}_0)),
-\qquad \Lambda \ \dot{\sim} \ \chi^2(p_1 - p_0) \text{ under } H_0$$ by [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks).
+**[Pearson chi-squared goodness-of-fit test](#def-pearson-chisq-logistic)**
+
+$$X^2 = \sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \ \dot{\sim} \ \chi^2(q - p) \tag{4.10}$$
+
+**AIC and BIC** \[lower is better\] ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [\[11\]](#ref-akaike1974new); [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [\[12\]](#ref-schwarz1978estimating))
+
+$$\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\theta}\right)\mathclose{}} + 2p \tag{4.11}$$
+
+$$\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\theta}\right)\mathclose{}} + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{4.12}$$
+
+**Likelihood ratio test** ([def](#def-lrt); for a [nested model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) with $p_0$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and a larger one with $p_1$ — here $\ell_1$ and $\ell_0$ are the two fitted models’ [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), not the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s)
+
+$$\Lambda= 2{\mathopen{}\left(\ell_1(\hat{\theta}_1) - \ell_0(\hat{\theta}_0)\right)\mathclose{}} \tag{4.13}$$
+
+Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the smaller model is correct,
+
+$$\Lambda\ \dot{\sim} \ \chi^2(p_1 - p_0) \tag{4.14}$$
+
+by [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks).
 
 ## Residual-based diagnostics
 
-Residuals are computed per covariate pattern $k$ (grouped data); $h_k$ denotes the leverage of pattern $k$ ([def](#def-leverage-glm)).
+We compute one [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ in the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [leverage](#def-leverage-glm) of pattern $k$ is $h_{k}$.
 
-**Response residual** ([def](#def-response-residual-logistic)) $$e_k \stackrel{\text{def}}{=}\bar y_k - \hat{\pi}(x_k)$$
+**[Response residual](#def-response-residual-logistic)**
 
-**Pearson residual (and standardized version)** ([def](#def-pearson-residual), [def](#def-standardized-pearson-residual)) $$X_k \stackrel{\text{def}}{=}\frac{\bar y_k - \hat\pi_k}{\sqrt{\hat \pi_k (1-\hat\pi_k)/n_k}},
-\qquad r_{P_k} \stackrel{\text{def}}{=}\frac{X_k}{\sqrt{1-h_k}}$$
+$$\hat{\varepsilon}_k = {\bar{y}}_k - \hat{\pi}_k \tag{4.15}$$
 
-**Deviance residual (and standardized version)** ([def](#def-deviance-residual-logistic)) $$d_k \stackrel{\text{def}}{=}\operatorname{sign}(y_k - n_k \hat \pi_k)
-{\mathopen{}\left\{\sqrt{2[\ell_{\text{full}}(x_k) - \ell(\hat{\beta}; x_k)]}\right\}\mathclose{}},
-\qquad r_{D_k} \stackrel{\text{def}}{=}\frac{d_k}{\sqrt{1-h_k}}$$
+**[Pearson residual](#def-pearson-residual)**
 
-**Cook’s distance** ([def](#def-cooks-distance-glm)) $$D_k \stackrel{\text{def}}{=}\frac{(r_{P_k})^2}{p} \cdot \frac{h_k}{1 - h_k}$$
+$$X_k = \frac{{\bar{y}}_k - \hat{\pi}_k}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}} \tag{4.16}$$
 
-**Leverage** ([def](#def-leverage-glm)): $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix) (with $\mathbf{X}$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of covariate patterns): $$\underbrace{\mathbf{H}}_{q \times q}
-\stackrel{\text{def}}{=}
+**[Standardized Pearson residual](#def-standardized-pearson-residual)**
+
+$$r_{P_k} = \frac{X_k}{\sqrt{1 - h_{k}}} \tag{4.17}$$
+
+**[Deviance residual](#def-deviance-residual-logistic)**
+
+$$d_k = \operatorname{sign}(y_k - n_k \hat{\pi}_k)
+\sqrt{2 \mathopen{}\left[\ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)\right]\mathclose{}}
+\tag{4.18}$$
+
+**[Standardized deviance residual](#def-standardized-deviance-residual)**
+
+$$r_{D_k} = \frac{d_k}{\sqrt{1 - h_{k}}} \tag{4.19}$$
+
+**[Cook’s distance](#def-cooks-distance-glm)**
+
+$$D_k = \frac{{\mathopen{}\left(r_{P_k}\right)\mathclose{}}^{2}}{p} \cdot \frac{h_{k}}{1 - h_{k}} \tag{4.20}$$
+
+**[Leverage](#def-leverage-glm)**: $h_{k}$ is the $k$-th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of the [weighted hat matrix](#def-weighted-hat-matrix-glm):
+
+$$\mathbf{H}
+=
 \underbrace{\mathbf{W}^{1/2}}_{q \times q}
 \underbrace{\mathbf{X}}_{q \times p}
-\mathopen{}\left(\underbrace{{\mathbf{X}}^{\top}\,\mathbf{W}\,\mathbf{X}}_{p \times p}\right)\mathclose{}^{-1}
-\underbrace{{\mathbf{X}}^{\top}}_{p \times q}
-\underbrace{\mathbf{W}^{1/2}}_{q \times q},
-\qquad \underbrace{\mathbf{W}}_{q \times q} \stackrel{\text{def}}{=}\text{diag}\mathopen{}\left(n_k \, \hat\pi_k \, (1 - \hat\pi_k)\right)\mathclose{}$$
+{\mathopen{}\left(\underbrace{{\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}}_{p \times p}\right)\mathclose{}}^{-1}
+\underbrace{{{\mathbf{X}}^{\top}}}_{p \times q} % <!-- check-macro-expansions: allow: this transpose is one factor of the hat matrix, not an inner product -->
+\underbrace{\mathbf{W}^{1/2}}_{q \times q}
+\tag{4.21}$$
+
+Here $\mathbf{X}$ is the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the covariate patterns, and:
+
+$$\underbrace{\mathbf{W}}_{q \times q} = {\operatorname{diag}\mathopen{}\left(n_k \hat{\pi}_k {\mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}\right)\mathclose{}} \tag{4.22}$$
 
 # References
 

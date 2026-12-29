@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 # 1 Introduction
 
@@ -202,7 +202,7 @@ For all of these prerequisite concepts and quantities, and especially for confid
 
 We will start where Epi 203 left off: with linear regression models.
 
-The type of the outcome variable $Y$ largely determines which regression model we use ([Table 1](#tbl-outcome-types)).
+The type of the outcome variable $Y$ largely determines which regression model we use ([Table 4.1](#tbl-outcome-types)).
 
 > **NOTE:**
 >
@@ -213,7 +213,7 @@ The type of the outcome variable $Y$ largely determines which regression model w
 > | time to event | time from exposure until disease onset; time from onset until recurrence; time from disease onset until disease progression; time from onset until death | survival analysis |
 > | [ordered levels](https://morrison-lab.github.io/sds/data.html#def-ordinal-var)[^1] | pain level (0 to 10 scale); approval rating (0 to 5 stars) | ordinal regression |
 >
-> Table 1: Outcome types, examples, and the regression analyses that match them
+> Table 4.1: Outcome types, examples, and the regression analyses that match them
 
 # 5 The scientific method and models
 
@@ -234,11 +234,11 @@ Regression models are the family of models we use for these steps.
 
 > **NOTE:**
 >
-> **Exercise 1** Why do we need regression models?
+> **Exercise 6.1** Why do we need regression models?
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 6.1*.
 >
 > - when there’s not enough data to analyze every subgroup of interest individually
 >
@@ -290,7 +290,7 @@ The two lists use different levels of granularity to describe the same landscape
 > | Isolating the Effect of a Single Predictor | Application 8 (adjusted coefficient estimation) |
 > | Understanding Multiple Predictors | Application 1 (characterize association), Application 3 (controlled description), Application 4 (variable selection), Application 5 (model selection), Application 6 (comparing regression relationships), Application 7 (interaction) |
 >
-> Table 2: Comparing the categorizations of regression model uses in Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[4, Sec. 4.1\]](#ref-kleinbaum2014applied)
+> Table 6.1: Comparing the categorizations of regression model uses in Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[4, Sec. 4.1\]](#ref-kleinbaum2014applied)
 
 Applications 6 and 7 are related but distinct: Application 6 asks whether a derived regression relationship (e.g., a coefficient or the overall model) differs across pre-defined groups, typically by comparing models fit separately for each group. Application 7 asks whether two predictors interact within a single model — that is, whether the effect of one predictor on the outcome depends on the value of another predictor. In that sense, Application 6 can be viewed as a special case of Application 7 where the grouping variable is the effect modifier.
 
@@ -302,7 +302,7 @@ The goal of **[prediction](https://morrison-lab.github.io/pds/loss-risk.html#def
 
 > **NOTE:**
 >
-> **Example 1** For example, a clinical prediction model might identify which patients are at highest risk of hospital readmission, using demographics, diagnoses, and laboratory values, without requiring that each predictor be causally related to readmission.
+> **Example 6.1** For example, a clinical prediction model might identify which patients are at highest risk of hospital readmission, using demographics, diagnoses, and laboratory values, without requiring that each predictor be causally related to readmission.
 
 At its core, prediction aspires to minimize uncertainty: the goal is that, by including enough informative predictors and combining them flexibly, we can reduce as much as possible the residual randomness in our forecasts.
 
@@ -310,7 +310,7 @@ At its core, prediction aspires to minimize uncertainty: the goal is that, by in
 
 > **NOTE:**
 >
-> **Example 2** For example, a cohort study might estimate the association between smoking and lung cancer incidence, along with a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) quantifying uncertainty about the magnitude of that association.
+> **Example 6.2** For example, a cohort study might estimate the association between smoking and lung cancer incidence, along with a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) quantifying uncertainty about the magnitude of that association.
 
 Unlike prediction, statistical inference treats the uncertainty in outcomes as a meaningful quantity to characterize, not merely residual noise to be minimized.
 
@@ -318,7 +318,7 @@ Unlike prediction, statistical inference treats the uncertainty in outcomes as a
 
 > **NOTE:**
 >
-> **Example 3** For example, even if smoking is strongly associated with lung cancer in observational data, causal inference asks whether reducing smoking rates would *cause* a reduction in lung cancer incidence — a question that requires additional assumptions about the data-generating process.
+> **Example 6.3** For example, even if smoking is strongly associated with lung cancer in observational data, causal inference asks whether reducing smoking rates would *cause* a reduction in lung cancer incidence — a question that requires additional assumptions about the data-generating process.
 
 One useful framing of causal inference is as a prediction problem in **counterfactual** worlds: predicting what outcomes would have occurred under treatment conditions that were not actually administered. Under the **[potential outcomes](../chapters/causal-inference.llms.md#def-potential-outcomes) framework** [\[3, Ch. 12\]](#ref-vittinghoff2e), [\[6\]](#ref-neyman1923application), [\[7, pp. 688–701\]](#ref-rubin1974estimating), [individual causal effects](../chapters/causal-inference.llms.md#def-individual-causal-effect) are treated as deterministic in principle — each person has a fixed potential outcome under each treatment condition — and uncertainty arises from the fact that we can observe only one potential outcome per person, and from heterogeneity in effects across individuals.
 
@@ -330,17 +330,17 @@ For an accessible introduction to the distinction between prediction and statist
 
 ## 6.2 Example: Adelie penguins
 
-[Figure 1](#fig-palmer-1) shows the body mass and bill length of Adelie penguins. Heavier penguins tend to have longer bills.
+[Figure 6.1](#fig-palmer-1) shows the body mass and bill length of Adelie penguins. Heavier penguins tend to have longer bills.
 
 > **NOTE:**
 >
-> [![Scatterplot of body mass against bill length for Adelie penguins. Bill length runs from about 32 to 46 millimeters, and body mass from about 2,850 to 4,775 grams. The dots rise from left to right with a wide spread.](Intro-to-GLMs_files/figure-revealjs/palmer-scatter-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-scatter-1.png "Figure 1: Body mass and bill length of Adelie penguins that were measured in Antarctica [@palmerpenguins].")
+> [![Scatterplot of body mass against bill length for Adelie penguins. Bill length runs from about 32 to 46 millimeters, and body mass from about 2,850 to 4,775 grams. The dots rise from left to right with a wide spread.](Intro-to-GLMs_files/figure-revealjs/palmer-scatter-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-scatter-1.png "Figure 6.1: Body mass and bill length of Adelie penguins that were measured in Antarctica [@palmerpenguins].")
 >
-> Figure 1: Body mass and bill length of Adelie penguins that were measured in Antarctica [\[9\]](#ref-palmerpenguins).
+> Figure 6.1: Body mass and bill length of Adelie penguins that were measured in Antarctica [\[9\]](#ref-palmerpenguins).
 
 ## 6.3 Linear regression
 
-[Figure 2](#fig-palmer-2) adds a straight line, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
+[Figure 6.2](#fig-palmer-2) adds a straight line, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
 
 > **NOTE:**
 >
@@ -359,13 +359,13 @@ For an accessible introduction to the distinction between prediction and statist
 > ggpenguins2 |> print()
 > ```
 >
-> [![The scatterplot of body mass against bill length for Adelie penguins, with a straight line that rises from about 3,070 grams at a bill length of 32 millimeters to about 4,380 grams at 46 millimeters. A gray band around the line is narrowest in the middle.](Intro-to-GLMs_files/figure-revealjs/palmer-line-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-line-1.png "Figure 2: Body mass and bill length of Adelie penguins [@palmerpenguins], with a fitted straight line and its pointwise 95% confidence band.")
+> [![The scatterplot of body mass against bill length for Adelie penguins, with a straight line that rises from about 3,070 grams at a bill length of 32 millimeters to about 4,380 grams at 46 millimeters. A gray band around the line is narrowest in the middle.](Intro-to-GLMs_files/figure-revealjs/palmer-line-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-line-1.png "Figure 6.2: Body mass and bill length of Adelie penguins [@palmerpenguins], with a fitted straight line and its pointwise 95% confidence band.")
 >
-> Figure 2: Body mass and bill length of Adelie penguins [\[9\]](#ref-palmerpenguins), with a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 6.2: Body mass and bill length of Adelie penguins [\[9\]](#ref-palmerpenguins), with a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.4 Curved regression lines
 
-A regression line can also be curved. [Figure 3](#fig-palmer-3) uses the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of bill length in place of bill length. For the bill lengths in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the curve is close to the straight line in [Figure 2](#fig-palmer-2).
+A regression line can also be curved. [Figure 6.3](#fig-palmer-3) uses the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of bill length in place of bill length. For the bill lengths in these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the curve is close to the straight line in [Figure 6.2](#fig-palmer-2).
 
 > **NOTE:**
 >
@@ -382,13 +382,13 @@ A regression line can also be curved. [Figure 3](#fig-palmer-3) uses the [logar
 > ggpenguins2
 > ```
 >
-> [![The scatterplot of body mass against bill length for Adelie penguins, with a curve that rises from about 3,020 grams at a bill length of 32 millimeters to about 4,330 grams at 46 millimeters. The curve bends down slightly and is close to a straight line.](Intro-to-GLMs_files/figure-revealjs/palmer-curve-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-curve-1.png "Figure 3: Body mass and bill length of Adelie penguins [@palmerpenguins], with the fitted regression curve that is linear in the logarithm of bill length and its pointwise 95% confidence band.")
+> [![The scatterplot of body mass against bill length for Adelie penguins, with a curve that rises from about 3,020 grams at a bill length of 32 millimeters to about 4,330 grams at 46 millimeters. The curve bends down slightly and is close to a straight line.](Intro-to-GLMs_files/figure-revealjs/palmer-curve-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-curve-1.png "Figure 6.3: Body mass and bill length of Adelie penguins [@palmerpenguins], with the fitted regression curve that is linear in the logarithm of bill length and its pointwise 95% confidence band.")
 >
-> Figure 3: Body mass and bill length of Adelie penguins [\[9\]](#ref-palmerpenguins), with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) regression curve that is linear in the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of bill length and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 6.3: Body mass and bill length of Adelie penguins [\[9\]](#ref-palmerpenguins), with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) regression curve that is linear in the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of bill length and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.5 Multiple regression
 
-A regression can use more than one [predictor](#def-predictors). [Figure 4](#fig-palmer-4) uses bill length and species, and each species gets its own line.
+A regression can use more than one [predictor](#def-predictors). [Figure 6.4](#fig-palmer-4) uses bill length and species, and each species gets its own line.
 
 > **NOTE:**
 >
@@ -419,13 +419,13 @@ A regression can use more than one [predictor](#def-predictors). [Figure 4](#fi
 > ggpenguins |> print()
 > ```
 >
-> [![Scatterplot of body mass against bill length for three penguin species, each in its own color with its own rising straight line and gray band. Adelie penguins have the shortest bills. Gentoo penguins are the heaviest, and their line is well above the Chinstrap line at the same bill lengths.](Intro-to-GLMs_files/figure-revealjs/palmer-species-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-species-1.png "Figure 4: Body mass and bill length of three penguin species [@palmerpenguins], with a fitted straight line for each species and its pointwise 95% confidence band.")
+> [![Scatterplot of body mass against bill length for three penguin species, each in its own color with its own rising straight line and gray band. Adelie penguins have the shortest bills. Gentoo penguins are the heaviest, and their line is well above the Chinstrap line at the same bill lengths.](Intro-to-GLMs_files/figure-revealjs/palmer-species-1.png)](Intro-to-GLMs_files/figure-revealjs/palmer-species-1.png "Figure 6.4: Body mass and bill length of three penguin species [@palmerpenguins], with a fitted straight line for each species and its pointwise 95% confidence band.")
 >
-> Figure 4: Body mass and bill length of three penguin species [\[9\]](#ref-palmerpenguins), with a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line for each species and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 6.4: Body mass and bill length of three penguin species [\[9\]](#ref-palmerpenguins), with a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) straight line for each species and its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.6 Modeling non-Gaussian outcomes
 
-[Figure 5](#fig-beetles-mortality) shows an [outcome](#def-outcome) that a straight line fits badly: the share of beetles that died rises in an S shape with the dose, and cannot pass 100%.
+[Figure 6.5](#fig-beetles-mortality) shows an [outcome](#def-outcome) that a straight line fits badly: the share of beetles that died rises in an S shape with the dose, and cannot pass 100%.
 
 > **NOTE:**
 >
@@ -453,13 +453,13 @@ A regression can use more than one [predictor](#def-predictors). [Figure 4](#fi
 > print(plot1)
 > ```
 >
-> [![Eight points of beetle mortality rate against dose, on a log-spaced axis. Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L, and rises fastest between 57 and 65 mg/L.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]. The dose column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.")
+> [![Eight points of beetle mortality rate against dose, on a log-spaced axis. Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L, and rises fastest between 57 and 65 mg/L.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 6.5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]. The dose column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.")
 >
-> Figure 5: Mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[10\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
+> Figure 6.5: Mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[10\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
 
 ## 6.7 Why don’t we use linear regression?
 
-In [Figure 6](#fig-beetles-plot1), the observed percentages follow an S shape around the straight line.
+In [Figure 6.6](#fig-beetles-plot1), the observed percentages follow an S shape around the straight line.
 
 > **NOTE:**
 >
@@ -514,13 +514,13 @@ In [Figure 6](#fig-beetles-plot1), the observed percentages follow an S shape a
 > plot2 + coord_cartesian(xlim = study_doses, ylim = shown_risks)
 > ```
 >
-> [![Percent of beetles that died against dose, for doses of 49 to 77 mg/L, with a rising straight line and a narrow shaded band around it. The eight points follow an S shape around the line: above it at the lowest dose, below it at the third and fourth doses, above it at the fifth to seventh doses, and below it at the highest dose, where the line is above 100%.](Intro-to-GLMs_files/figure-revealjs/beetles-straight-line-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-straight-line-1.png "Figure 6: Straight-line model for the mortality of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles], with a pointwise 95% confidence band.")
+> [![Percent of beetles that died against dose, for doses of 49 to 77 mg/L, with a rising straight line and a narrow shaded band around it. The eight points follow an S shape around the line: above it at the lowest dose, below it at the third and fourth doses, above it at the fifth to seventh doses, and below it at the highest dose, where the line is above 100%.](Intro-to-GLMs_files/figure-revealjs/beetles-straight-line-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-straight-line-1.png "Figure 6.6: Straight-line model for the mortality of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles], with a pointwise 95% confidence band.")
 >
-> Figure 6: Straight-line model for the mortality of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[10\]](#ref-bliss1935beetles), with a pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 6.6: Straight-line model for the mortality of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[10\]](#ref-bliss1935beetles), with a pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.8 Zoom out
 
-In [Figure 7](#fig-beetles2), the line is below 0% at low doses and above 100% at high doses.
+In [Figure 6.7](#fig-beetles2), the line is below 0% at low doses and above 100% at high doses.
 
 > **NOTE:**
 >
@@ -530,13 +530,13 @@ In [Figure 7](#fig-beetles2), the line is below 0% at low doses and above 100% 
 > plot2
 > ```
 >
-> [![The same straight line and band, drawn for doses of 40 to 100 mg/L. At 40 mg/L the whole band is below 0%, near minus 40%. At 100 mg/L the whole band is above 100%, near 170%.](Intro-to-GLMs_files/figure-revealjs/beetles-zoom-out-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-zoom-out-1.png "Figure 7: The straight-line model of beetle mortality [@bliss1935beetles] in Figure 6, drawn for doses from 40 to 100 mg/L, with its pointwise 95% confidence band.")
+> [![The same straight line and band, drawn for doses of 40 to 100 mg/L. At 40 mg/L the whole band is below 0%, near minus 40%. At 100 mg/L the whole band is above 100%, near 170%.](Intro-to-GLMs_files/figure-revealjs/beetles-zoom-out-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-zoom-out-1.png "Figure 6.7: The straight-line model of beetle mortality [@bliss1935beetles] in Figure 6.6, drawn for doses from 40 to 100 mg/L, with its pointwise 95% confidence band.")
 >
-> Figure 7: The straight-line model of beetle mortality [\[10\]](#ref-bliss1935beetles) in [Figure 6](#fig-beetles-plot1), drawn for doses from 40 to 100 mg/L, with its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 6.7: The straight-line model of beetle mortality [\[10\]](#ref-bliss1935beetles) in [Figure 6.6](#fig-beetles-plot1), drawn for doses from 40 to 100 mg/L, with its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.9 log transformation of dose?
 
-The two curves in [Figure 8](#fig-beetles3) are almost the same.
+The two curves in [Figure 6.8](#fig-beetles3) are almost the same.
 
 > **NOTE:**
 >
@@ -554,13 +554,13 @@ The two curves in [Figure 8](#fig-beetles3) are almost the same.
 > plot3
 > ```
 >
-> [![Two fitted curves with shaded bands for doses of 40 to 100 mg/L. The curve for the log-transformed dose lies almost on top of the straight line, and both bands leave the range from 0% to 100% at both ends.](Intro-to-GLMs_files/figure-revealjs/beetles-log-dose-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-log-dose-1.png "Figure 8: Models of beetle mortality [@bliss1935beetles] that are linear in the dose variable and in its logarithm, with pointwise 95% confidence bands.")
+> [![Two fitted curves with shaded bands for doses of 40 to 100 mg/L. The curve for the log-transformed dose lies almost on top of the straight line, and both bands leave the range from 0% to 100% at both ends.](Intro-to-GLMs_files/figure-revealjs/beetles-log-dose-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-log-dose-1.png "Figure 6.8: Models of beetle mortality [@bliss1935beetles] that are linear in the dose variable and in its logarithm, with pointwise 95% confidence bands.")
 >
-> Figure 8: Models of beetle mortality [\[10\]](#ref-bliss1935beetles) that are linear in the dose variable and in its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 6.8: Models of beetle mortality [\[10\]](#ref-bliss1935beetles) that are linear in the dose variable and in its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 6.10 Logistic regression
 
-The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S shape, and its band stays between 0% and 100%.
+The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S shape, and its band stays between 0% and 100%.
 
 > **NOTE:**
 >
@@ -588,40 +588,40 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > plot4
 > ```
 >
-> [![The two nearly straight curves of the linear models, and an S-shaped logistic regression curve, each with a shaded band. The logistic curve starts near 0% at 40 mg/L, rises steeply between 50 and 70 mg/L, and levels off near 100%. Its band stays between 0% and 100%, and narrows to almost nothing at both ends.](Intro-to-GLMs_files/figure-revealjs/beetles-logistic-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-logistic-1.png "Figure 9: S-shaped model of beetle mortality [@bliss1935beetles] beside the two linear models from Figure 8, with pointwise 95% confidence bands.")
+> [![The two nearly straight curves of the linear models, and an S-shaped logistic regression curve, each with a shaded band. The logistic curve starts near 0% at 40 mg/L, rises steeply between 50 and 70 mg/L, and levels off near 100%. Its band stays between 0% and 100%, and narrows to almost nothing at both ends.](Intro-to-GLMs_files/figure-revealjs/beetles-logistic-1.png)](Intro-to-GLMs_files/figure-revealjs/beetles-logistic-1.png "Figure 6.9: S-shaped model of beetle mortality [@bliss1935beetles] beside the two linear models from Figure 6.8, with pointwise 95% confidence bands.")
 >
-> Figure 9: S-shaped model of beetle mortality [\[10\]](#ref-bliss1935beetles) beside the two linear models from [Figure 8](#fig-beetles3), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 6.9: S-shaped model of beetle mortality [\[10\]](#ref-bliss1935beetles) beside the two linear models from [Figure 6.8](#fig-beetles3), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 # 7 Structure of regression models
 
 > **NOTE:**
 >
-> **Exercise 2** What is a regression model?
+> **Exercise 7.1** What is a regression model?
 
 > **NOTE:**
 >
-> **Definition 1 (Regression model)**
+> **Definition 7.1 (Regression model)**
 >
 > A **regression model** is a model for the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), denoted $Y$, given the values of other variables, denoted $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ [\[11\]](#ref-wikipedia_regression_analysis):
 >
 > $${{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}
-> \tag{1}$$
+> \tag{7.1}$$
 
 > **NOTE:**
 >
-> **Example 4 (Body mass given bill length)**
+> **Example 7.1 (Body mass given bill length)**
 >
-> Let $Y$ be the body mass of an Adelie penguin in grams, and let $X$ be its bill length in millimeters. One [regression model](#def-regression-model) says that among penguins with bill length $x$, body mass has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is on a straight line in $x$. [Figure 2](#fig-palmer-2) shows that line, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> Let $Y$ be the body mass of an Adelie penguin in grams, and let $X$ be its bill length in millimeters. One [regression model](#def-regression-model) says that among penguins with bill length $x$, body mass has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is on a straight line in $x$. [Figure 6.2](#fig-palmer-2) shows that line, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > A model for the body mass of all Adelie penguins together is not a regression model, because it does not condition on another variable.
 
 > **NOTE:**
 >
-> **Exercise 3 (Names for the variables)** What are some of the names used for the variables $Y$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ in a [regression model](#def-regression-model) ${{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}$?
+> **Exercise 7.2 (Names for the variables)** What are some of the names used for the variables $Y$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ in a [regression model](#def-regression-model) ${{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}$?
 
 > **NOTE:**
 >
-> **Definition 2 (Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label))**
+> **Definition 7.2 (Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label))**
 >
 > The **outcome variable** in a regression model is the variable whose [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is being described. It is the variable on the left-hand side of the “\|” (“pipe”) symbol.
 >
@@ -629,13 +629,13 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 
 > **NOTE:**
 >
-> **Definition 3 (Outcome event)**
+> **Definition 7.3 (Outcome event)**
 >
 > An **outcome event** is something that can happen to a person (or to another unit) during a study, such as a diagnosis, an injury, or a death, and whose occurrence, number, or timing we record in an [outcome variable](#def-outcome) [\[12\]](#ref-wiktionary_outcome), [\[13\]](#ref-wiktionary_event).
 
 > **NOTE:**
 >
-> **Example 5 (Three outcome variables from one outcome event)**
+> **Example 7.2 (Three outcome variables from one outcome event)**
 >
 > Show R code
 >
@@ -652,7 +652,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > - `typchd69`, a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var): which type of event happened, if any
 > - `time169`, a number of days: the time until the event, or until the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) for a man without one
 >
-> [Table 3](#tbl-outcome-event-wcgs) shows three of the men. The method that we need depends on which outcome variable we choose. For instance, we could use:
+> [Table 7.1](#tbl-outcome-event-wcgs) shows three of the men. The method that we need depends on which outcome variable we choose. For instance, we could use:
 >
 > - [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) for `chd69`
 > - [survival analysis](../chapters/intro-to-survival-analysis.llms.md) for `time169`, with `chd69` to say whether each time ends in an event
@@ -682,11 +682,11 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > > | 12191 | Yes   | heart attack or CHD death |    2550 |
 > > |  2014 | Yes   | angina                    |    1528 |
 > >
-> > Table 3: Three [outcome variables](#def-outcome) that record one [outcome event](#def-outcome-event), CHD, for three men in the Western Collaborative Group Study.
+> > Table 7.1: Three [outcome variables](#def-outcome) that record one [outcome event](#def-outcome-event), CHD, for three men in the Western Collaborative Group Study.
 
 > **NOTE:**
 >
-> **Example 6 (An outcome variable with no outcome event (counterexample))**
+> **Example 7.3 (An outcome variable with no outcome event (counterexample))**
 >
 > In a study of birthweight, the [outcome variable](#def-outcome) is the weight of each baby in grams. This variable records how heavy a baby is, not whether, how often, or when something happened, so the study has no [outcome event](#def-outcome-event).
 >
@@ -694,7 +694,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 
 > **NOTE:**
 >
-> *Remark 1* (“Outcome” can mean the variable or the event).
+> *Remark 7.1* (“Outcome” can mean the variable or the event).
 >
 > An [outcome event](#def-outcome-event) happens to a person. An [outcome variable](#def-outcome) takes a value for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) records those values. People use “outcome” alone for both:
 >
@@ -707,7 +707,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 
 > **NOTE:**
 >
-> **Definition 4 (Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features))**
+> **Definition 7.4 (Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features))**
 >
 > The **predictor variables** in a [regression model](#def-regression-model) are the conditioning variables defining [subpopulations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) among which the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [outcome](#def-outcome) might vary [\[15\]](#ref-wiktionary_predictor_variable), [\[16\]](#ref-wikipedia_dependent_independent_variables). They are the variables on the right-hand side of the “\|” (“pipe”) symbol.
 >
@@ -715,7 +715,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 
 > **NOTE:**
 >
-> **Example 7 (Predictors of coronary heart disease)**
+> **Example 7.4 (Predictors of coronary heart disease)**
 >
 > Investigators in the [Western Collaborative Group Study](#exm-outcome-event-wcgs) recorded each man’s behavior pattern (`dibpat`), age (`age`), and cholesterol level (`chol`) at the start of the study, and whether he later had coronary heart disease (`chd69`) [\[14\]](#ref-rosenman1975coronary).
 >
@@ -739,15 +739,15 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > | exposure | outcome | epidemiology |
 > | feature | label or target | machine learning |
 >
-> Table 4: Common pairings of names for the variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $Y$ in a [regression model](#def-regression-model) ${{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}$, adapted from Wikipedia contributors [\[16\]](#ref-wikipedia_dependent_independent_variables)
+> Table 7.2: Common pairings of names for the variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ and $Y$ in a [regression model](#def-regression-model) ${{\Pr\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}}$, adapted from Wikipedia contributors [\[16\]](#ref-wikipedia_dependent_independent_variables)
 
 > **NOTE:**
 >
-> **Exercise 4** What is the general structure of a generalized linear model?
+> **Exercise 7.3** What is the general structure of a generalized linear model?
 
 > **NOTE:**
 >
-> *Solution 2*. Generalized linear models have three components:
+> *Solution 7.1*. Generalized linear models have three components:
 >
 > 1.  The **[outcome distribution](#def-outcome-distribution)** family, [conditional on](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) the [covariates](#def-predictors): ${{\mathbb{p}\mathopen{}\left(y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$, with mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$
 >
@@ -776,7 +776,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > &= \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
 > && \text{(write out the sum)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{7.2}$$
 >
 > 3.  The **link function** relating the outcome distribution to the linear component, typically through the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation-function) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
 >
@@ -786,20 +786,20 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > - inverse: ${\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{-1} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 > - clog-log: ${\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 >
-> Later in this chapter, [Figure 22](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
+> Later in this chapter, [Figure 10.1](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
 >
 > Components 2 and 3 together are sometimes called the **systematic component** of the model (for example, in Dunn and Smyth [\[17\]](#ref-dunn2018generalized)).
 
 > **NOTE:**
 >
-> **Definition 5 (Linear predictor (linear component))** Consider a [regression model](#def-regression-model) with [covariates](#def-predictors) $x_1, \ldots, x_p$ and coefficients $\beta_0, \beta_1, \ldots, \beta_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), with a leading 1 for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **linear predictor** (also called the **linear component**) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the numbers in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[18\]](#ref-wikipedia_linear_predictor_function), [\[19, p. 36\]](#ref-dobson4e):
+> **Definition 7.5 (Linear predictor (linear component))** Consider a [regression model](#def-regression-model) with [covariates](#def-predictors) $x_1, \ldots, x_p$ and coefficients $\beta_0, \beta_1, \ldots, \beta_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), with a leading 1 for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **linear predictor** (also called the **linear component**) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the numbers in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[18\]](#ref-wikipedia_linear_predictor_function), [\[19, p. 36\]](#ref-dobson4e):
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
-> \tag{3}$$
+> \tag{7.3}$$
 
 > **NOTE:**
 >
-> **Example 8 (Computing a linear predictor)** Suppose a [regression model](#def-regression-model) has one [covariate](#def-predictors), dose $x$, with [coefficients](#def-linear-predictor) $\beta_0 = -60$ and $\beta_1 = 34$. At dose $x= 1.8$:
+> **Example 7.5 (Computing a linear predictor)** Suppose a [regression model](#def-regression-model) has one [covariate](#def-predictors), dose $x$, with [coefficients](#def-linear-predictor) $\beta_0 = -60$ and $\beta_1 = 34$. At dose $x= 1.8$:
 >
 > $$\begin{aligned}
 > \eta(1.8)
@@ -812,9 +812,9 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > \\ &= 1.2
 > && \text{(add)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{7.4}$$
 >
-> [Figure 10](#fig-linear-predictor-dose) shows this [linear predictor](#def-linear-predictor) as the dose rises.
+> [Figure 7.1](#fig-linear-predictor-dose) shows this [linear predictor](#def-linear-predictor) as the dose rises.
 >
 > > **NOTE:**
 > >
@@ -833,20 +833,19 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > >   ggplot2::aes(x = dose, y = eta) +
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_point(data = dose_of_interest, size = 3) +
-> >   ggplot2::labs(x = "Dose", y = "Linear predictor") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Dose", y = "Linear predictor")
 > > ```
 > >
-> > [![A straight line rising from about -2.5 at dose 1.69 to about 4 at dose 1.88, with a point at dose 1.8 and height 1.2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-2-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 10: The linear predictor with coefficients \beta_0 = -60 and \beta_1 = 34. The point marks dose 1.8, where the linear predictor is 1.2.")
+> > [![A straight line rising from about -2.5 at dose 1.69 to about 4 at dose 1.88, with a point at dose 1.8 and height 1.2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-2-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 7.1: The linear predictor with coefficients \beta_0 = -60 and \beta_1 = 34. The point marks dose 1.8, where the linear predictor is 1.2.")
 > >
-> > Figure 10: The [linear predictor](#def-linear-predictor) with [coefficients](#def-linear-predictor) $\beta_0 = -60$ and $\beta_1 = 34$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) marks dose 1.8, where the linear predictor is 1.2.
+> > Figure 7.1: The [linear predictor](#def-linear-predictor) with [coefficients](#def-linear-predictor) $\beta_0 = -60$ and $\beta_1 = 34$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) marks dose 1.8, where the linear predictor is 1.2.
 
 > **NOTE:**
 >
-> **Theorem 1 (The linear predictor is a product of two vectors)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be a [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1, \ldots, \beta_p)}^{\top}$ be the [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [coefficients](#def-linear-predictor). Then the [linear predictor](#def-linear-predictor) is the product of the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}$ and the [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+> **Theorem 7.1 (The linear predictor is a product of two vectors)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be a [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1, \ldots, \beta_p)}^{\top}$ be the [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [coefficients](#def-linear-predictor). Then the [linear predictor](#def-linear-predictor) is the product of the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}$ and the [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times (p+1)} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(p+1) \times 1}
-> \tag{5}$$
+> \tag{7.5}$$
 
 > **NOTE:**
 >
@@ -859,13 +858,13 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > \\ &= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > && \text{(definition of the linear predictor)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{7.6}$$
 
 > **NOTE:**
 >
-> **Example 9 (The same linear predictor as a product)**
+> **Example 7.6 (The same linear predictor as a product)**
 >
-> In [Example 8](#exm-linear-predictor), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(-60, 34)}^{\top}$. By [Theorem 1](#thm-linear-predictor-product):
+> In [Example 7.5](#exm-linear-predictor), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(-60, 34)}^{\top}$. By [Theorem 7.1](#thm-linear-predictor-product):
 >
 > $$\begin{aligned}
 > \eta(1.8)
@@ -878,43 +877,43 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > \\ &= 1.2
 > && \text{(add)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{7.7}$$
 
 > **NOTE:**
 >
-> *Remark 2* (Linear in the coefficients, not in the covariates). The [linear predictor](#def-linear-predictor) must be linear in the [**coefficients**](#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. It need not be linear in the original [covariates](#def-predictors), because each $x_j$ can itself be a transformation of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), such as ${\operatorname{log}\mathopen{}\left\{\text{dose}\right\}\mathclose{}}$, $\text{age}^2$, or a product of two covariates.
+> *Remark 7.2* (Linear in the coefficients, not in the covariates). The [linear predictor](#def-linear-predictor) must be linear in the [**coefficients**](#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. It need not be linear in the original [covariates](#def-predictors), because each $x_j$ can itself be a transformation of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), such as ${\operatorname{log}\mathopen{}\left\{\text{dose}\right\}\mathclose{}}$, $\text{age}^2$, or a product of two covariates.
 
 > **NOTE:**
 >
-> **Example 10 (A linear predictor with transformed covariates)**
+> **Example 7.7 (A linear predictor with transformed covariates)**
 >
 > The [regression model](#def-regression-model) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 {\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}} + \beta_2 x^2$ has a [linear predictor](#def-linear-predictor) with [covariates](#def-predictors) $x_1 \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{x\right\}\mathclose{}}$ and $x_2 \stackrel{\text{def}}{=}x^2$: it is a weighted sum of covariates with weights $\beta_0, \beta_1, \beta_2$.
 
 > **NOTE:**
 >
-> **Example 11 (A function that is not a linear predictor)**
+> **Example 7.8 (A function that is not a linear predictor)**
 >
 > The function $\eta(x) = \beta_0 + x^{\beta_1}$ is not a [linear predictor](#def-linear-predictor), because $\beta_1$ enters as an exponent rather than as a multiplier of a [covariate](#def-predictors). For example, at $x= 2$, increasing $\beta_1$ from 1 to 2 changes $x^{\beta_1}$ from $2$ to $4$, an increase of 2, but increasing $\beta_1$ from 2 to 3 changes $x^{\beta_1}$ from $4$ to $8$, an increase of 4. A linear function of $\beta_1$ would change by the same amount for each equal step in $\beta_1$.
 
 > **NOTE:**
 >
-> **Definition 6 (Link function)**
+> **Definition 7.6 (Link function)**
 >
 > Consider a [regression model](#def-regression-model) with [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$ be the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [outcome](#def-outcome). A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) that takes this conditional mean to the linear predictor [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[19, p. 57\]](#ref-dobson4e), [\[20\]](#ref-wikipedia_link_function). It is denoted $g$:
 >
 > $${g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> \tag{8}$$
+> \tag{7.8}$$
 
 > **NOTE:**
 >
-> **Definition 7 (Inverse link, inverse link function)** Let $g$ be a [link function](#def-link-function) that is strictly monotone on the set of possible [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The **inverse link** (also called the **inverse link function**) is the [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) of $g$ [\[21\]](#ref-wiktionary_inverse), [\[22\]](#ref-wiktionary_link). It is denoted ${g^{-1}}$, and it takes the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ back to the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
+> **Definition 7.7 (Inverse link, inverse link function)** Let $g$ be a [link function](#def-link-function) that is strictly monotone on the set of possible [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The **inverse link** (also called the **inverse link function**) is the [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) of $g$ [\[21\]](#ref-wiktionary_inverse), [\[22\]](#ref-wiktionary_link). It is denoted ${g^{-1}}$, and it takes the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ back to the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
 >
 > $$\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{g^{-1}}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
-> \tag{9}$$
+> \tag{7.9}$$
 
 > **NOTE:**
 >
-> **Example 12 (Logit and log links)** Take the [linear predictor](#def-linear-predictor) value $\eta= 1.2$ from [Example 8](#exm-linear-predictor).
+> **Example 7.9 (Logit and log links)** Take the [linear predictor](#def-linear-predictor) value $\eta= 1.2$ from [Example 7.5](#exm-linear-predictor).
 >
 > The [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) is a [link function](#def-link-function) for a [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$ between 0 and 1:
 >
@@ -922,7 +921,7 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > {g\mathopen{}\left(\mu\right)\mathclose{}} &= {\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}}
 > \\ &= {\operatorname{log}\mathopen{}\left\{\frac{\mu}{1-\mu}\right\}\mathclose{}}
 > \end{aligned}
-> \tag{10}$$
+> \tag{7.10}$$
 >
 > Its [inverse link](#def-inverse-link) is the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit):
 >
@@ -930,9 +929,9 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > {{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}} &= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
 > \\ &= \frac{1}{1 + \text{e}^{-\eta}}
 > \end{aligned}
-> \tag{11}$$
+> \tag{7.11}$$
 >
-> By [Equation 11](#eq-exm-inverse-logit-link), the mean is:
+> By [Equation 7.11](#eq-exm-inverse-logit-link), the mean is:
 >
 > $$\begin{aligned}
 > \mu
@@ -947,9 +946,9 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > \\ &\approx 0.7685
 > && \text{(divide)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{7.12}$$
 >
-> Applying [Equation 10](#eq-exm-logit-link) to the mean in [Equation 12](#eq-exm-logit-link-mean) recovers the linear predictor. First find the mean divided by one minus the mean:
+> Applying [Equation 7.10](#eq-exm-logit-link) to the mean in [Equation 7.12](#eq-exm-logit-link-mean) recovers the linear predictor. First find the mean divided by one minus the mean:
 >
 > $$\begin{aligned}
 > \frac{\mu}{1-\mu}
@@ -960,9 +959,9 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > \\ &= \text{e}^{1.2}
 > && \text{(reciprocal of an exponential)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{7.13}$$
 >
-> Then take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) in [Equation 13](#eq-exm-logit-link-ratio):
+> Then take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) in [Equation 7.13](#eq-exm-logit-link-ratio):
 >
 > $$\begin{aligned}
 > {g\mathopen{}\left(\mu\right)\mathclose{}}
@@ -971,11 +970,11 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > \\ &= 1.2
 > && \text{(the logarithm inverts the exponential function)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{7.14}$$
 >
 > With the [log link](#def-link-function) ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$ instead, the inverse link is ${{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$. The same linear predictor then gives the mean $\text{e}^{1.2} \approx 3.320$.
 >
-> [Figure 11](#fig-exm-inverse-links) draws both inverse links.
+> [Figure 7.2](#fig-exm-inverse-links) draws both inverse links.
 >
 > > **NOTE:**
 > >
@@ -998,19 +997,18 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_point(data = link_points, size = 3) +
 > >   ggplot2::facet_wrap("link", scales = "free_y") +
-> >   ggplot2::labs(x = "Linear predictor", y = "Mean of the outcome") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Linear predictor", y = "Mean of the outcome")
 > > ```
 > >
-> > [![Two panels of the mean against the linear predictor from -3 to 3. Left, with the log link, an exponential curve rises to about 20, with a point at linear predictor 1.2 and mean 3.32. Right, with the logit link, an S-shaped curve stays between 0 and 1, with a point at linear predictor 1.2 and mean 0.77.](Intro-to-GLMs_files/figure-revealjs/exm-inverse-links-1.png)](Intro-to-GLMs_files/figure-revealjs/exm-inverse-links-1.png "Figure 11: Inverse links of the log link (left) and the logit link (right). The points mark the linear predictor value 1.2.")
+> > [![Two panels of the mean against the linear predictor from -3 to 3. Left, with the log link, an exponential curve rises to about 20, with a point at linear predictor 1.2 and mean 3.32. Right, with the logit link, an S-shaped curve stays between 0 and 1, with a point at linear predictor 1.2 and mean 0.77.](Intro-to-GLMs_files/figure-revealjs/exm-inverse-links-1.png)](Intro-to-GLMs_files/figure-revealjs/exm-inverse-links-1.png "Figure 7.2: Inverse links of the log link (left) and the logit link (right). The points mark the linear predictor value 1.2.")
 > >
-> > Figure 11: [Inverse links](#def-inverse-link) of the [log link](#def-link-function) (left) and the [logit link](#def-link-function) (right). The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) mark the [linear predictor](#def-linear-predictor) value 1.2.
+> > Figure 7.2: [Inverse links](#def-inverse-link) of the [log link](#def-link-function) (left) and the [logit link](#def-link-function) (right). The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) mark the [linear predictor](#def-linear-predictor) value 1.2.
 
 > **NOTE:**
 >
-> **Example 13 (A function that is not a link function)** Suppose that the [outcome](#def-outcome) is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), so its [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$ can be any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) function ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu^2$ is then not a [link function](#def-link-function), because it is not monotone: it falls for negative values of $\mu$ and rises for positive values.
+> **Example 7.10 (A function that is not a link function)** Suppose that the [outcome](#def-outcome) is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), so its [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$ can be any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) function ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu^2$ is then not a [link function](#def-link-function), because it is not monotone: it falls for negative values of $\mu$ and rises for positive values.
 >
-> Both $\mu= -1$ and $\mu= 1$ have the square 1. A [linear predictor](#def-linear-predictor) value of 1 therefore does not determine the mean, and the square function has no [inverse link](#def-inverse-link). [Figure 12](#fig-not-link-function) marks these two values.
+> Both $\mu= -1$ and $\mu= 1$ have the square 1. A [linear predictor](#def-linear-predictor) value of 1 therefore does not determine the mean, and the square function has no [inverse link](#def-inverse-link). [Figure 7.3](#fig-not-link-function) marks these two values.
 >
 > > **NOTE:**
 > >
@@ -1030,28 +1028,27 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
 > >   ggplot2::geom_point(data = square_points, size = 3) +
-> >   ggplot2::labs(x = "Mean of the outcome", y = "Square of the mean") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Mean of the outcome", y = "Square of the mean")
 > > ```
 > >
-> > [![A U-shaped curve of the square of the mean, for means from -2 to 2. A dashed horizontal line at height 1 crosses the curve at two points, where the mean is -1 and 1.](Intro-to-GLMs_files/figure-revealjs/not-link-function-1.png)](Intro-to-GLMs_files/figure-revealjs/not-link-function-1.png "Figure 12: The square of the mean. The points mark the two values of the mean whose square is 1.")
+> > [![A U-shaped curve of the square of the mean, for means from -2 to 2. A dashed horizontal line at height 1 crosses the curve at two points, where the mean is -1 and 1.](Intro-to-GLMs_files/figure-revealjs/not-link-function-1.png)](Intro-to-GLMs_files/figure-revealjs/not-link-function-1.png "Figure 7.3: The square of the mean. The points mark the two values of the mean whose square is 1.")
 > >
-> > Figure 12: The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation). The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) mark the two values of the mean whose square is 1.
+> > Figure 7.3: The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation). The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) mark the two values of the mean whose square is 1.
 
 > **NOTE:**
 >
-> **Definition 8 (Outcome distribution, random component)**
+> **Definition 7.8 (Outcome distribution, random component)**
 >
 > In a [regression model](#def-regression-model), the **outcome distribution** (also called the **random component**) is the family of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that the model allows for the [outcome](#def-outcome) $Y$ given the [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[19, p. 57\]](#ref-dobson4e), [\[23\]](#ref-wikipedia_generalized_linear_model). Examples are the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) families. Each distribution has a [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$. [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their covariates.
 
 > **NOTE:**
 >
-> **Example 14 (Binomial outcome distribution for a group of beetles)** Ten beetles are exposed to the same dose, $x= 1.8$. Let the [outcome](#def-outcome) $Y$ be the number that die. A model with a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, ${\pi\mathopen{}\left(x\right)\mathclose{}}$:
+> **Example 7.11 (Binomial outcome distribution for a group of beetles)** Ten beetles are exposed to the same dose, $x= 1.8$. Let the [outcome](#def-outcome) $Y$ be the number that die. A model with a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, ${\pi\mathopen{}\left(x\right)\mathclose{}}$:
 >
 > $$Y\mid X= x\ \sim \ {\operatorname{Bin}\mathopen{}\left(10, {\pi\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
-> \tag{15}$$
+> \tag{7.15}$$
 >
-> [Example 12](#exm-link-function) gives ${\pi\mathopen{}\left(1.8\right)\mathclose{}} \approx 0.7685$. [Figure 13](#fig-outcome-distribution-beetles) shows the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with this probability.
+> [Example 7.9](#exm-link-function) gives ${\pi\mathopen{}\left(1.8\right)\mathclose{}} \approx 0.7685$. [Figure 7.4](#fig-outcome-distribution-beetles) shows the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with this probability.
 >
 > > **NOTE:**
 > >
@@ -1066,17 +1063,16 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > >   ggplot2::aes(x = deaths, y = probability) +
 > >   ggplot2::geom_col() +
 > >   ggplot2::scale_x_continuous(breaks = 0:10) +
-> >   ggplot2::labs(x = "Deaths", y = "Probability") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Deaths", y = "Probability")
 > > ```
 > >
-> > [![Bars for 0 to 10 deaths. The bars are close to zero up to 4 deaths, rise to a peak at 8 deaths, and fall again at 9 and 10 deaths.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-3-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 13: The binomial outcome distribution for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the outcome is a count.")
+> > [![Bars for 0 to 10 deaths. The bars are close to zero up to 4 deaths, rise to a peak at 8 deaths, and fall again at 9 and 10 deaths.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-3-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 7.4: The binomial outcome distribution for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the outcome is a count.")
 > >
-> > Figure 13: The [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the [outcome](#def-outcome) is a [count](https://morrison-lab.github.io/sds/data.html#def-count).
+> > Figure 7.4: The [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the [outcome](#def-outcome) is a [count](https://morrison-lab.github.io/sds/data.html#def-count).
 
 > **NOTE:**
 >
-> **Definition 9 (Generalized linear model, GLM)**
+> **Definition 7.9 (Generalized linear model, GLM)**
 >
 > A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm)** (**GLM**) is a [regression model](#def-regression-model) for an [outcome](#def-outcome) $Y$ given [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[19, p. 57\]](#ref-dobson4e), [\[23\]](#ref-wikipedia_generalized_linear_model), [\[24\]](#ref-wiktionary_glm):
 >
@@ -1087,19 +1083,19 @@ The curve that this section adds in [Figure 9](#fig-beetles4b) follows the S sh
 > 3.  a [link function](#def-link-function) $g$ that connects the two:
 >
 > $${g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> \tag{16}$$
+> \tag{7.16}$$
 
 A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ can be estimated by maximum likelihood, by Bayesian methods, or by other inference methods.
 
 > **NOTE:**
 >
-> **Example 15 (Logistic and linear regression as GLMs)** Let the [outcome](#def-outcome) $Y$ be 1 for a beetle that dies after [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to dose $x$, and 0 for a beetle that survives. [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) is a [GLM](#def-glm) for this outcome, with these components:
+> **Example 7.12 (Logistic and linear regression as GLMs)** Let the [outcome](#def-outcome) $Y$ be 1 for a beetle that dies after [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to dose $x$, and 0 for a beetle that survives. [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) is a [GLM](#def-glm) for this outcome, with these components:
 >
 > 1.  the [outcome distribution](#def-outcome-distribution) is [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), $Y\mid X= x\sim \operatorname{Bernoulli}\mathopen{}\left(\mu(x)\right)\mathclose{}$;
 > 2.  the [linear predictor](#def-linear-predictor) is $\eta(x) = \beta_0 + \beta_1 x$;
 > 3.  the [link function](#def-link-function) is the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn), ${\operatorname{logit}\mathopen{}\left\{\mu(x)\right\}\mathclose{}} = \eta(x)$.
 >
-> With $\beta_0 = -60$ and $\beta_1 = 34$, [Example 8](#exm-linear-predictor) gives $\eta(1.8) = 1.2$, and [Example 12](#exm-link-function) gives $\mu(1.8) \approx 0.7685$. [Figure 14](#fig-glm-logistic-dose) shows this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as the dose rises.
+> With $\beta_0 = -60$ and $\beta_1 = 34$, [Example 7.5](#exm-linear-predictor) gives $\eta(1.8) = 1.2$, and [Example 7.9](#exm-link-function) gives $\mu(1.8) \approx 0.7685$. [Figure 7.5](#fig-glm-logistic-dose) shows this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as the dose rises.
 >
 > > **NOTE:**
 > >
@@ -1123,57 +1119,57 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_point(data = glm_dose_of_interest, size = 3) +
 > >   ggplot2::ylim(0, 1) +
-> >   ggplot2::labs(x = "Dose", y = "Probability of death") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Dose", y = "Probability of death")
 > > ```
 > >
-> > [![An S-shaped curve of the probability of death against dose. It rises from about 0.07 at dose 1.69 to about 0.98 at dose 1.88, with a point at dose 1.8 and height 0.77.](Intro-to-GLMs_files/figure-revealjs/glm-logistic-dose-1.png)](Intro-to-GLMs_files/figure-revealjs/glm-logistic-dose-1.png "Figure 14: Probability of death by dose in a logistic regression model  with coefficients \beta_0 = -60 and \beta_1 = 34. The point marks dose 1.8, where the probability is about 0.77.")
+> > [![An S-shaped curve of the probability of death against dose. It rises from about 0.07 at dose 1.69 to about 0.98 at dose 1.88, with a point at dose 1.8 and height 0.77.](Intro-to-GLMs_files/figure-revealjs/glm-logistic-dose-1.png)](Intro-to-GLMs_files/figure-revealjs/glm-logistic-dose-1.png "Figure 7.5: Probability of death by dose in a logistic regression model  with coefficients \beta_0 = -60 and \beta_1 = 34. The point marks dose 1.8, where the probability is about 0.77.")
 > >
-> > Figure 14: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death by dose in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with [coefficients](#def-linear-predictor) $\beta_0 = -60$ and $\beta_1 = 34$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) marks dose 1.8, where the probability is about 0.77.
+> > Figure 7.5: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death by dose in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with [coefficients](#def-linear-predictor) $\beta_0 = -60$ and $\beta_1 = 34$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) marks dose 1.8, where the probability is about 0.77.
 >
 > The [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) $Y\mid X= x\sim {\operatorname{N}\mathopen{}\left(\beta_0 + \beta_1 x, \sigma^2\right)\mathclose{}}$ is also a GLM. Its outcome distribution is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), and its link function is the [identity function](https://en.wikipedia.org/wiki/Identity_function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu$, so that $\mu(x) = \eta(x)$.
 
 > **NOTE:**
 >
-> **Definition 10 (Interaction)**
+> **Definition 7.10 (Interaction)**
 >
 > Consider a [regression model](#def-regression-model) whose [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two [covariates](#def-predictors) $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[19, Ch. 6\]](#ref-dobson4e), [\[25\]](#ref-wiktionary_interaction).
 
-[Definition 10](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 10](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
+[Definition 7.10](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 7.10](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
 > **NOTE:**
 >
-> **Definition 11 (Interaction term)**
+> **Definition 7.11 (Interaction term)**
 >
 > An **[interaction term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term)** is a term in a [linear predictor](#def-linear-predictor) that multiplies a [coefficient](#def-linear-predictor) $\beta_{jk}$ by two or more [covariates](#def-predictors), such as $x_j$ and $x_k$ [\[26\]](#ref-wikipedia_interaction_term). The interaction term is then $\beta_{jk} x_j x_k$. A linear predictor with two covariates and their interaction term has the form:
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k
-> \tag{17}$$
+> \tag{7.17}$$
 
 > **NOTE:**
 >
-> **Definition 12 (Interaction coefficient)**
+> **Definition 7.12 (Interaction coefficient)**
 >
 > The **interaction coefficient** of an [interaction term](#def-interaction-term) $\beta_{jk} x_j x_k$ is its [coefficient](#def-linear-predictor) $\beta_{jk}$, the number multiplied by the product $x_j x_k$ [\[25\]](#ref-wiktionary_interaction), [\[27\]](#ref-wiktionary_coefficient).
 
 > **NOTE:**
 >
-> **Example 16 (An interaction coefficient of 0.25)**
+> **Example 7.13 (An interaction coefficient of 0.25)**
 >
 > In the [linear predictor](#def-linear-predictor) $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + 1 x_k + 0.25 x_j x_k,
-> \tag{18}$$ the [interaction term](#def-interaction-term) is $0.25 x_j x_k$, so the [interaction coefficient](#def-interaction-coefficient) is $\beta_{jk} = 0.25$. Collecting the terms in $x_k$ gives $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + (1 + 0.25 x_j) x_k$, so the $x_k$ [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $1 + 0.25 x_j$: it grows by $0.25$ for each one-unit increase in $x_j$.
+> \tag{7.18}$$ the [interaction term](#def-interaction-term) is $0.25 x_j x_k$, so the [interaction coefficient](#def-interaction-coefficient) is $\beta_{jk} = 0.25$. Collecting the terms in $x_k$ gives $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + (1 + 0.25 x_j) x_k$, so the $x_k$ [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $1 + 0.25 x_j$: it grows by $0.25$ for each one-unit increase in $x_j$.
 
 > **NOTE:**
 >
-> **Example 17 (A linear predictor with an interaction term)** Suppose that a [regression model](#def-regression-model) has a numeric [covariate](#def-predictors) $x$ and a [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) $z$ with values 0 and 1. Its [linear predictor](#def-linear-predictor) is:
+> **Example 7.14 (A linear predictor with an interaction term)** Suppose that a [regression model](#def-regression-model) has a numeric [covariate](#def-predictors) $x$ and a [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) $z$ with values 0 and 1. Its [linear predictor](#def-linear-predictor) is:
 >
 > $$\eta(x, z) = 1 + 2x+ 3z + 4xz
-> \tag{19}$$
+> \tag{7.19}$$
 >
 > The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta$ per unit difference in $x$, at the same value of $z$, is:
 >
 > $$\begin{aligned}
-> \eta(x+ 1, z) - \eta(x, z)
+> &\eta(x+ 1, z) - \eta(x, z)
+> \\
 > &= \mathopen{}\left[1 + 2(x+ 1) + 3z + 4(x+ 1)z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z + 4xz\right]\mathclose{}
 > && \text{(substitute into } \eta\text{)}
 > \\
@@ -1183,12 +1179,12 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > &= 2 + 4z
 > && \text{(cancel shared terms)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{7.20}$$
 >
 > - At $z = 0$, the difference is $2 + 4 \cdot 0$, or 2.
 > - At $z = 1$, the difference is $2 + 4 \cdot 1$, or 6.
 >
-> The difference depends on $z$, so this model includes an [interaction](#def-interaction) between $x$ and $z$. Its [interaction term](#def-interaction-term) is $4xz$, and its [interaction coefficient](#def-interaction-coefficient) is 4. [Figure 15](#fig-interaction-one-unit) shows the two lines. The gap between the lines grows with $x$.
+> The difference depends on $z$, so this model includes an [interaction](#def-interaction) between $x$ and $z$. Its [interaction term](#def-interaction-term) is $4xz$, and its [interaction coefficient](#def-interaction-coefficient) is 4. [Figure 7.6](#fig-interaction-one-unit) shows the two lines. The gap between the lines grows with $x$.
 >
 > > **NOTE:**
 > >
@@ -1205,16 +1201,16 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >   ggplot2::labs(x = "Covariate, x", y = "Linear predictor")
 > > ```
 > >
-> > [![Two straight lines of the linear predictor against x, from x = 0 to 3. The line for z = 0 rises from 1 to 7. The line for z = 1 rises from 4 to 22. The gap between the lines grows from 3 to 15. ](Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png)](Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png "Figure 15: The linear predictor 1 + 2x+ 3z + 4xz at the two values of z.")
+> > [![Two straight lines of the linear predictor against x, from x = 0 to 3. The line for z = 0 rises from 1 to 7. The line for z = 1 rises from 4 to 22. The gap between the lines grows from 3 to 15. ](Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png)](Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png "Figure 7.6: The linear predictor 1 + 2x+ 3z + 4xz at the two values of z.")
 > >
-> > Figure 15: The [linear predictor](#def-linear-predictor) $1 + 2x+ 3z + 4xz$ at the two values of $z$.
+> > Figure 7.6: The [linear predictor](#def-linear-predictor) $1 + 2x+ 3z + 4xz$ at the two values of $z$.
 
 > **NOTE:**
 >
-> **Example 18 (A linear predictor without an interaction term (counterexample))** Now drop the [interaction term](#def-interaction-term) from the [linear predictor](#def-linear-predictor):
+> **Example 7.15 (A linear predictor without an interaction term (counterexample))** Now drop the [interaction term](#def-interaction-term) from the [linear predictor](#def-linear-predictor):
 >
 > $$\eta(x, z) = 1 + 2x+ 3z
-> \tag{21}$$
+> \tag{7.21}$$
 >
 > The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta$ per unit difference in $x$, at the same value of $z$, is:
 >
@@ -1229,11 +1225,11 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > &= 2
 > && \text{(cancel shared terms)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{7.22}$$
 >
 > The difference is 2 at both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$. The lines for $z = 0$ and $z = 1$ are parallel on the scale of $\eta$.
 >
-> When the [linear predictor](#def-linear-predictor) is a straight line in $x$, that line’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the difference in $\eta$ per unit difference in $x$: the rise divided by the run. [Figure 16](#fig-interaction-slopes) draws this linear predictor beside the one from [Example 17](#exm-interaction-one-unit). Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$, so they are parallel. With it, one line rises by $2$ and the other by $6$, so they are not parallel.
+> When the [linear predictor](#def-linear-predictor) is a straight line in $x$, that line’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the difference in $\eta$ per unit difference in $x$: the rise divided by the run. [Figure 7.7](#fig-interaction-slopes) draws this linear predictor beside the one from [Example 7.14](#exm-interaction-one-unit). Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$, so they are parallel. With it, one line rises by $2$ and the other by $6$, so they are not parallel.
 >
 > Show R code
 >
@@ -1303,20 +1299,20 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > > slope_plot
 > > ```
 > >
-> > [![Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x.](Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png)](Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png "Figure 16: Linear predictors without and with an interaction term. The dashed steps show the rise in \eta over a run of 1.")
+> > [![Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x.](Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png)](Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png "Figure 7.7: Linear predictors without and with an interaction term. The dashed steps show the rise in \eta over a run of 1.")
 > >
-> > Figure 16: [Linear predictors](#def-linear-predictor) without and with an [interaction term](#def-interaction-term). The dashed steps show the rise in $\eta$ over a run of $1$.
+> > Figure 7.7: [Linear predictors](#def-linear-predictor) without and with an [interaction term](#def-interaction-term). The dashed steps show the rise in $\eta$ over a run of $1$.
 
 > **NOTE:**
 >
-> **Example 19 (Curves that are parallel at only one point)** The [linear predictor](#def-linear-predictor) can also be a curve in $x$. Suppose $z \in \{0, 1\}$ and
+> **Example 7.16 (Curves that are parallel at only one point)** The [linear predictor](#def-linear-predictor) can also be a curve in $x$. Suppose $z \in \{0, 1\}$ and
 >
-> $$\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2) \tag{23}$$
+> $$\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2) \tag{7.23}$$
 >
 > - When $z = 0$, this curve is the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) $x^2$, whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $2x$.
 > - When $z = 1$, it is the straight line $3 + 4x$, whose derivative is $4$.
 >
-> A curve’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at a given value of $x$ is its derivative there, so two curves are parallel at that value when their derivatives there are equal. Here $2x = 4$ only at $x = 2$. At $x = 2$ the two curves in [Figure 17](#fig-parallel-at-one-point) have the same slope, and at every other $x$ they do not.
+> A curve’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at a given value of $x$ is its derivative there, so two curves are parallel at that value when their derivatives there are equal. Here $2x = 4$ only at $x = 2$. At $x = 2$ the two curves in [Figure 7.8](#fig-parallel-at-one-point) have the same slope, and at every other $x$ they do not.
 >
 > Being parallel at one point is therefore not enough to rule out an [interaction](#def-interaction). Without an interaction between $x$ and $z$, the two curves have equal slopes at every $x$, so the gap between them never changes.
 >
@@ -1380,27 +1376,27 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > > parallel_plot
 > > ```
 > >
-> > [![A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2.](Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png)](Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png "Figure 17: The two curves from Equation 23, with tangent lines to the parabola (dashed) at x = 1, 2, and 3")
+> > [![A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2.](Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png)](Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png "Figure 7.8: The two curves from Equation 7.23, with tangent lines to the parabola (dashed) at x = 1, 2, and 3")
 > >
-> > Figure 17: The two curves from [Equation 23](#eq-parallel-at-one-point), with [tangent lines](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) to the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) (dashed) at $x = 1$, $2$, and $3$
+> > Figure 7.8: The two curves from [Equation 7.23](#eq-parallel-at-one-point), with [tangent lines](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) to the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) (dashed) at $x = 1$, $2$, and $3$
 >
 > For a straight line, the rise over the run is the same for every run, and it is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative). For a curve, it depends on the run: on the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola), the rise from $x = 2$ to $x = 3$ is $9 - 4 = 5$, although the derivative at $x = 2$ is $4$. The derivative is what the rise over the run approaches as the run shrinks to zero.
 
 > **NOTE:**
 >
-> *Remark 3* (An interaction is not the same as an interaction term). An [interaction term](#def-interaction-term) is a part of the [linear predictor](#def-linear-predictor): a product of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with its own coefficient.
+> *Remark 7.3* (An interaction is not the same as an interaction term). An [interaction term](#def-interaction-term) is a part of the [linear predictor](#def-linear-predictor): a product of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with its own coefficient.
 >
-> An [interaction](#def-interaction), as defined here, is a property of how $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ changes: it is present when the change in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit change in $x_j$ depends on $x_k$. With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, so the two ideas coincide. With any other [link function](#def-link-function), the outcome mean is the [inverse link](#def-inverse-link) applied to $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and the change in that mean per unit change in $x_j$ can depend on $x_k$ even when the linear predictor has no interaction term (see [Example 20](#exm-interaction-mean-scale)).
+> An [interaction](#def-interaction), as defined here, is a property of how $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ changes: it is present when the change in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit change in $x_j$ depends on $x_k$. With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, so the two ideas coincide. With any other [link function](#def-link-function), the outcome mean is the [inverse link](#def-inverse-link) applied to $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and the change in that mean per unit change in $x_j$ can depend on $x_k$ even when the linear predictor has no interaction term (see [Example 7.17](#exm-interaction-mean-scale)).
 
 > **NOTE:**
 >
-> **Example 20 (Differences in the mean without an interaction term)** Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate. Suppose a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) has [linear predictor](#def-linear-predictor)
+> **Example 7.17 (Differences in the mean without an interaction term)** Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate. Suppose a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) has [linear predictor](#def-linear-predictor)
 >
-> $$\eta(x, z) = -2 + x + z, \tag{24}$$
+> $$\eta(x, z) = -2 + x + z, \tag{7.24}$$
 >
 > with no [interaction term](#def-interaction-term), so that the [outcome](#def-outcome) mean is $\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}$, the [inverse](#def-inverse-link) of the [logit](../chapters/binary-outcome-associations.llms.md#def-logodds) link applied to $\eta(x, z)$.
 >
-> The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. The difference in the mean per unit difference in $x$ is not the same for both values of $z$: it is 0.150 when $z = 0$ (from 0.119 to 0.269) and 0.231 when $z = 1$ (from 0.269 to 0.500). On the scale of the mean, then, the curves for $z = 0$ and $z = 1$ in [Figure 18](#fig-interaction-mean-scale) are not parallel, although the linear predictor has no interaction term.
+> The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. The difference in the mean per unit difference in $x$ is not the same for both values of $z$: it is 0.150 when $z = 0$ (from 0.119 to 0.269) and 0.231 when $z = 1$ (from 0.269 to 0.500). On the scale of the mean, then, the curves for $z = 0$ and $z = 1$ in [Figure 7.9](#fig-interaction-mean-scale) are not parallel, although the linear predictor has no interaction term.
 >
 > > **NOTE:**
 > >
@@ -1415,9 +1411,9 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >   ggplot2::labs(x = "Covariate x", y = "Mean of the outcome")
 > > ```
 > >
-> > [![Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 18: Mean of the outcome against x for each value of z")
+> > [![Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 7.9: Mean of the outcome against x for each value of z")
 > >
-> > Figure 18: Mean of the [outcome](#def-outcome) against $x$ for each value of $z$
+> > Figure 7.9: Mean of the [outcome](#def-outcome) against $x$ for each value of $z$
 
 # 8 Why link functions?
 
@@ -1425,11 +1421,11 @@ So far, we have seen models for Gaussian distributions that vary across subpopul
 
 > **NOTE:**
 >
-> **Exercise 5** Suppose the outcome is a count or a binary variable. Why not model the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a linear function of the covariates, as in a Gaussian model?
+> **Exercise 8.1** Suppose the outcome is a count or a binary variable. Why not model the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a linear function of the covariates, as in a Gaussian model?
 
 > **NOTE:**
 >
-> *Solution 3*. A straight line for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms ([Definition 10](#def-interaction)) until the fitted curve stays in range, but that is hard to get right.
+> *Solution 8.1*. A straight line for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms ([Definition 7.10](#def-interaction)) until the fitted curve stays in range, but that is hard to get right.
 >
 > The link function offers a simpler route. We add all the covariate terms together first, to get the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and then transform once, with the inverse link $g^{-1}$. The link $g$ relates the mean to the linear predictor: $g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Applying $g^{-1}$ to both sides gives:
 >
@@ -1442,11 +1438,11 @@ So far, we have seen models for Gaussian distributions that vary across subpopul
 
 > **NOTE:**
 >
-> *Remark 4* (Slopes under a non-identity link). With a non-identity link, interpreting a slope gets harder. A coefficient $\beta_j$ is the change in $g(\mu)$ per unit change in $x_j$, not the change in $\mu$. Even without any interaction terms ([Definition 10](#def-interaction)), the change in $\mu$ per unit change in $x_j$ depends on the values of the other covariates, because $g^{-1}$ is not linear.
+> *Remark 8.1* (Slopes under a non-identity link). With a non-identity link, interpreting a slope gets harder. A coefficient $\beta_j$ is the change in $g(\mu)$ per unit change in $x_j$, not the change in $\mu$. Even without any interaction terms ([Definition 7.10](#def-interaction)), the change in $\mu$ per unit change in $x_j$ depends on the values of the other covariates, because $g^{-1}$ is not linear.
 
 > **NOTE:**
 >
-> **Example 21 (A logistic model with no interaction)** Suppose the mean $\mu$ of a binary outcome, which is its probability, satisfies $\operatorname{logit}(\mu) = -2 + 1 \cdot x + 1.5 \cdot z$, with $z \in \{0, 1\}$. The coefficient of $x$ is the same at both values of $z$, so the odds ratio for a one-unit increase in $x$ is $e^1$ at both values of $z$. The code below computes the change in probability for the same increase in $x$, from $x = 0$ to $x = 1$.
+> **Example 8.1 (A logistic model with no interaction)** Suppose the mean $\mu$ of a binary outcome, which is its probability, satisfies $\operatorname{logit}(\mu) = -2 + 1 \cdot x + 1.5 \cdot z$, with $z \in \{0, 1\}$. The coefficient of $x$ is the same at both values of $z$, so the odds ratio for a one-unit increase in $x$ is $e^1$ at both values of $z$. The code below computes the change in probability for the same increase in $x$, from $x = 0$ to $x = 1$.
 >
 > Show R code
 >
@@ -1494,9 +1490,9 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 
 > **NOTE:**
 >
-> **Example 22 (Exploring the chronic medical conditions data)** Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e) reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
+> **Example 9.1 (Exploring the chronic medical conditions data)** Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e) reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
 >
-> [Table 5](#tbl-chronic-variables) lists the variables.
+> [Table 9.1](#tbl-chronic-variables) lists the variables.
 >
 > > **NOTE:**
 > >
@@ -1505,7 +1501,7 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 > > | $Y_i$ | number of chronic medical conditions reported by woman $i$ | `number` (copied to `conditions`) |
 > > | $x_{i}$ | [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) that woman $i$ lives in the country ($1$) rather than the town ($0$) | derived from `place` (stored as `country`) |
 > >
-> > Table 5: Variables in the chronic medical conditions [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Table 9.1: Variables in the chronic medical conditions [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > Show R code
 >
@@ -1520,7 +1516,7 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 >
 > 1.  The [outcome](#def-outcome) $Y$ is a [count](https://morrison-lab.github.io/sds/data.html#def-count), so it is [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) and non-negative. The [predictor](#def-predictors) $x$ is an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable), which is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) and [nominal variable](https://morrison-lab.github.io/sds/data.html#def-nominal-var).
 >
-> 2.  [Table 6](#tbl-chronic-counts) and [Figure 19](#fig-chronic-counts) show the frequency [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.
+> 2.  [Table 9.2](#tbl-chronic-counts) and [Figure 9.1](#fig-chronic-counts) show the frequency [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.
 >
 > 3.  The mean number of conditions among all women might differ between town and country. In these data, the town women report more conditions on average ([sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 1.423) than the country women (sample mean 0.913), so residence might be associated with the outcome.
 >
@@ -1545,7 +1541,7 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 > > | town      |   6 |  10 |   4 |   5 |   1 |
 > > | country   |   9 |   8 |   5 |   1 |   0 |
 > >
-> > Table 6: Frequency distribution of the number of chronic medical conditions, by residence. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e).
+> > Table 9.2: Frequency distribution of the number of chronic medical conditions, by residence. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e).
 >
 > > **NOTE:**
 > >
@@ -1564,17 +1560,17 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 > >   )
 > > ```
 > >
-> > [![Two bar charts of the number of chronic conditions. Among town women, one condition is the most common count. Among country women, zero conditions is the most common count. Both distributions are right-skewed.](Intro-to-GLMs_files/figure-revealjs/plot-chronic-counts-1.png)](Intro-to-GLMs_files/figure-revealjs/plot-chronic-counts-1.png "Figure 19: Numbers of women who reported each number of chronic medical conditions, by residence. The data are Table 2.1 of @dobson4e [Section 2.2.1].")
+> > [![Two bar charts of the number of chronic conditions. Among town women, one condition is the most common count. Among country women, zero conditions is the most common count. Both distributions are right-skewed.](Intro-to-GLMs_files/figure-revealjs/plot-chronic-counts-1.png)](Intro-to-GLMs_files/figure-revealjs/plot-chronic-counts-1.png "Figure 9.1: Numbers of women who reported each number of chronic medical conditions, by residence. The data are Table 2.1 of @dobson4e [Section 2.2.1].")
 > >
-> > Figure 19: Numbers of women who reported each number of chronic medical conditions, by residence. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e).
+> > Figure 9.1: Numbers of women who reported each number of chronic medical conditions, by residence. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e).
 
 ## 9.2 Step 1: Model specification
 
-Dobson and Barnett [\[19, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 4](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
+Dobson and Barnett [\[19, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 7.3](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
 
 > **NOTE:**
 >
-> **Example 23 (Specifying a model for the chronic medical conditions data)** The outcome in [Example 22](#exm-chronic-eda) is a count with no fixed upper limit, so a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log [link](#def-link-function) (which is also its [canonical link](../chapters/canonical-links.llms.md#def-canonical-link)):
+> **Example 9.2 (Specifying a model for the chronic medical conditions data)** The outcome in [Example 9.1](#exm-chronic-eda) is a count with no fixed upper limit, so a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log [link](#def-link-function) (which is also its [canonical link](../chapters/canonical-links.llms.md#def-canonical-link)):
 >
 > $$\begin{aligned}
 > Y_i \mid x_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
@@ -1586,7 +1582,7 @@ Dobson and Barnett [\[19, Sec. 2.3.2\]](#ref-dobson4e) describes model specifica
 > \eta_i &\stackrel{\text{def}}{=}\beta_0 + \beta_1 x_i
 > && \text{(linear predictor)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{9.1}$$
 >
 > There is one such set of equations for each of the 49 women. The [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $x_i$ is 1 for country women and 0 for town women.
 >
@@ -1603,7 +1599,7 @@ Dobson and Barnett [\[19, Sec. 2.3.2\]](#ref-dobson4e) describes model specifica
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
 > && \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{9.2}$$
 
 ## 9.3 Step 2: Parameter estimation
 
@@ -1611,7 +1607,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 
 > **NOTE:**
 >
-> **Example 24 (Maximum likelihood estimates for the chronic medical conditions model)** Let $n_{\text{town}} \stackrel{\text{def}}{=}26$ and $n_{\text{country}} \stackrel{\text{def}}{=}23$ be the group sizes, and let ${\bar{y}}_{\text{town}}$ and ${\bar{y}}_{\text{country}}$ be the group [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). For the model in [Example 23](#exm-chronic-spec), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+> **Example 9.3 (Maximum likelihood estimates for the chronic medical conditions model)** Let $n_{\text{town}} \stackrel{\text{def}}{=}26$ and $n_{\text{country}} \stackrel{\text{def}}{=}23$ be the group sizes, and let ${\bar{y}}_{\text{town}}$ and ${\bar{y}}_{\text{country}}$ be the group [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). For the model in [Example 9.2](#exm-chronic-spec), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
 >
 > $$\begin{aligned}
 > {\ell\mathopen{}\left(\beta_0, \beta_1\right)\mathclose{}}
@@ -1624,9 +1620,9 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &= \sum_{i=1}^{49} \mathopen{}\left[y_i \eta_i - {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right]\mathclose{}
 > && \text{(log link: } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \eta_i \text{)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{9.3}$$
 >
-> The [linear predictor](#def-linear-predictor) is $\eta_i = \beta_0 + \beta_1 x_i$. Its [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) are $\frac{\partial \eta_i}{\partial \beta_0} = 1$ and $\frac{\partial \eta_i}{\partial \beta_1} = x_i$. Differentiating [Equation 27](#eq-chronic-loglik) term by term gives the two parts of the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score). The first is
+> The [linear predictor](#def-linear-predictor) is $\eta_i = \beta_0 + \beta_1 x_i$. Its [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) are $\frac{\partial \eta_i}{\partial \beta_0} = 1$ and $\frac{\partial \eta_i}{\partial \beta_1} = x_i$. Differentiating [Equation 9.3](#eq-chronic-loglik) term by term gives the two parts of the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score). The first is
 >
 > $$\begin{aligned}
 > \frac{\partial \ell}{\partial \beta_0}
@@ -1639,7 +1635,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &= \sum_{i=1}^{49} {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
 > && \text{(} \mu_i = {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{9.4}$$
 >
 > The second is
 >
@@ -1654,9 +1650,9 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &= \sum_{i=1}^{49} x_i {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
 > && \text{(} \mu_i = {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{9.5}$$
 >
-> The [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $x_i$ is 1 for country women and 0 for town women. Setting [Equation 29](#eq-chronic-score-slope) to zero gives
+> The [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $x_i$ is 1 for country women and 0 for town women. Setting [Equation 9.5](#eq-chronic-score-slope) to zero gives
 >
 > $$\begin{aligned}
 > 0
@@ -1673,7 +1669,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &= {\bar{y}}_{\text{country}}
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{9.6}$$
 >
 > Subtracting the second [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) from the first leaves only the town women, since $1 - x_i = 1$ exactly when woman $i$ lives in the town:
 >
@@ -1692,14 +1688,14 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &= {\bar{y}}_{\text{town}}
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{9.7}$$
 >
-> Taking the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Equation 31](#eq-chronic-town-mean) gives the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [intercept term](#def-linear-predictor):
+> Taking the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Equation 9.7](#eq-chronic-town-mean) gives the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [intercept term](#def-linear-predictor):
 >
 > $$\hat{\beta}_0 = {\operatorname{log}\mathopen{}\left\{{\bar{y}}_{\text{town}}\right\}\mathclose{}}
-> \tag{32}$$
+> \tag{9.8}$$
 >
-> Taking the log of [Equation 30](#eq-chronic-country-mean) gives the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the other [coefficient](#def-linear-predictor):
+> Taking the log of [Equation 9.6](#eq-chronic-country-mean) gives the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the other [coefficient](#def-linear-predictor):
 >
 > $$\begin{aligned}
 > \hat{\beta}_1
@@ -1712,7 +1708,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &= {\operatorname{log}\mathopen{}\left\{\frac{{\bar{y}}_{\text{country}}}{{\bar{y}}_{\text{town}}}\right\}\mathclose{}}
 > && \text{(difference of logs)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{9.9}$$
 >
 > Show R code
 >
@@ -1736,7 +1732,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 >
 > With ${\bar{y}}_{\text{town}} = 37/26 \approx$ 1.4231 and ${\bar{y}}_{\text{country}} = 21/23 \approx$ 0.9130, the closed-form estimates are $\hat{\beta}_0 \approx$ 0.3528 and $\hat{\beta}_1 \approx$ -0.4438, matching the coefficients that [`glm()`](https://rdrr.io/r/stats/glm.html) finds numerically. The [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) are the group sample means: $\hat{\mu}_i = {\bar{y}}_{\text{town}}$ for town women and $\hat{\mu}_i = {\bar{y}}_{\text{country}}$ for country women.
 >
-> [Figure 20](#fig-chronic-loglik) marks the two estimates on the log-likelihood surface. Its curves join the coefficient values whose log-likelihood is 1, 2, 4, or 8 below the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum). Each drop is twice the one before. A slice of the surface through its peak is close to a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola), so the width of a curve grows with the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its drop. Equal steps would therefore crowd the outer curves together.
+> [Figure 9.2](#fig-chronic-loglik) marks the two estimates on the log-likelihood surface. Its curves join the coefficient values whose log-likelihood is 1, 2, 4, or 8 below the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum). Each drop is twice the one before. A slice of the surface through its peak is close to a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola), so the width of a curve grows with the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its drop. Equal steps would therefore crowd the outer curves together.
 >
 > > **NOTE:**
 > >
@@ -1779,15 +1775,15 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > >   )
 > > ```
 > >
-> > [![Closed curves around one marked point, with the intercept term on the horizontal axis and the coefficient of country on the vertical axis.](Intro-to-GLMs_files/figure-revealjs/chronic-loglik-contours-1.png)](Intro-to-GLMs_files/figure-revealjs/chronic-loglik-contours-1.png "Figure 20: Contours of the log-likelihood of the chronic medical conditions model. The black dot marks the maximum likelihood estimates.")
+> > [![Closed curves around one marked point, with the intercept term on the horizontal axis and the coefficient of country on the vertical axis.](Intro-to-GLMs_files/figure-revealjs/chronic-loglik-contours-1.png)](Intro-to-GLMs_files/figure-revealjs/chronic-loglik-contours-1.png "Figure 9.2: Contours of the log-likelihood of the chronic medical conditions model. The black dot marks the maximum likelihood estimates.")
 > >
-> > Figure 20: Contours of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the chronic medical conditions model. The black dot marks the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+> > Figure 9.2: Contours of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the chronic medical conditions model. The black dot marks the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
 > **NOTE:**
 >
-> **Example 25 (Checking that the chronic medical conditions estimates are a maximum)**
+> **Example 9.4 (Checking that the chronic medical conditions estimates are a maximum)**
 >
-> To confirm that the estimates in [Example 24](#exm-chronic-mle) [maximize](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), [differentiate](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) [Equation 28](#eq-chronic-score-intercept) and [Equation 29](#eq-chronic-score-slope) once more. The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) applied to $\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$ gives $\frac{\partial \mu_i}{\partial \beta_0} = \mu_i$ and $\frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i$. The [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are
+> To confirm that the estimates in [Example 9.3](#exm-chronic-mle) [maximize](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), [differentiate](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) [Equation 9.4](#eq-chronic-score-intercept) and [Equation 9.5](#eq-chronic-score-slope) once more. The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) applied to $\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$ gives $\frac{\partial \mu_i}{\partial \beta_0} = \mu_i$ and $\frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i$. The [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are
 >
 > $$\begin{aligned}
 > \frac{\partial^2 \ell}{\partial \beta_0^2}
@@ -1802,7 +1798,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &= -\sum_{i=1}^{49} x_i^2 \mu_i
 > && \text{(} \frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i \text{)}
 > \end{aligned}
-> \tag{34}$$
+> \tag{9.10}$$
 >
 > Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \stackrel{\text{def}}{=}{(1, x_i)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1)}^{\top}$. The three second derivatives are the entries of the [Hessian matrix](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian):
 >
@@ -1814,7 +1810,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &= -\sum_{i=1}^{49} \mu_i \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{2 \times 1} \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{1 \times 2}
 > && \text{(product of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{ and } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \text{)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{9.11}$$
 >
 > For any nonzero [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ with two entries,
 >
@@ -1829,7 +1825,7 @@ Dobson and Barnett [\[19, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 > &< 0
 > && \text{(every } \mu_i > 0 \text{, some } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \neq 0 \text{)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{9.12}$$
 >
 > The last step holds because both groups contain women. If ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ were 0 for a town woman and for a country woman, both entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ would be 0. The log-likelihood is therefore [strictly concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave). The [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point) that solves the two [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is its unique [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 
@@ -1844,24 +1840,24 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Definition 13 (Pearson residual)**
+> **Definition 9.1 (Pearson residual)**
 >
 > For [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [generalized linear model](#def-glm) with [variance function](../chapters/canonical-links.llms.md#def-variance-function) $V(\mu)$ and [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) $\phi = 1$, the **Pearson residual** is
 >
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
-> \tag{37}$$
+> \tag{9.13}$$
 >
 > [\[17, Ch. 7\]](#ref-dunn2018generalized) and 8
 
 > **NOTE:**
 >
-> **Definition 14 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 13](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[17, Ch. 7\]](#ref-dunn2018generalized) and 8.
+> **Definition 9.2 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 9.1](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[17, Ch. 7\]](#ref-dunn2018generalized) and 8.
 
 If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1. A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) well above 1 suggests [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[17, Ch. 7\]](#ref-dunn2018generalized). The [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md) page returns to overdispersion.
 
 > **NOTE:**
 >
-> **Example 26 (Pearson residuals for the chronic medical conditions model)** One town woman reports 4 conditions. Her [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) is the mean of the town women in [Example 24](#exm-chronic-mle), $\hat{\mu}_i = 37/26$. Her [Pearson residual](#def-pearson-residual-glm) is
+> **Example 9.5 (Pearson residuals for the chronic medical conditions model)** One town woman reports 4 conditions. Her [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) is the mean of the town women in [Example 9.3](#exm-chronic-mle), $\hat{\mu}_i = 37/26$. Her [Pearson residual](#def-pearson-residual-glm) is
 >
 > $$\begin{aligned}
 > r_i
@@ -1877,7 +1873,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > &\approx 2.160
 > && \text{(divide)}
 > \end{aligned}
-> \tag{38}$$
+> \tag{9.14}$$
 >
 > Show R code
 >
@@ -1887,7 +1883,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > df_resid <- df.residual(chronic_glm)
 > ```
 >
-> [Figure 21](#fig-chronic-pearson) plots all 49 Pearson residuals. The largest residual in absolute value is 2.184, and the Pearson chi-squared statistic is $X^2 \approx$ 43.66 on $49 - 2 =$ 47 residual degrees of freedom, so $X^2 / 47 \approx$ 0.929. No residual is extreme, and the ratio is below 1, so the data show no sign of more variability than the Poisson model allows.
+> [Figure 9.3](#fig-chronic-pearson) plots all 49 Pearson residuals. The largest residual in absolute value is 2.184, and the Pearson chi-squared statistic is $X^2 \approx$ 43.66 on $49 - 2 =$ 47 residual degrees of freedom, so $X^2 / 47 \approx$ 0.929. No residual is extreme, and the ratio is below 1, so the data show no sign of more variability than the Poisson model allows.
 >
 > > **NOTE:**
 > >
@@ -1903,9 +1899,9 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > >   theme_bw()
 > > ```
 > >
-> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 21: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
+> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
 > >
-> > Figure 21: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
+> > Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
 
 ## 9.5 Step 4: Inference
 
@@ -1913,9 +1909,9 @@ The final step is inference: Dobson and Barnett [\[19, Sec. 2.3.5\]](#ref-dobson
 
 > **NOTE:**
 >
-> **Example 27 (Comparing town and country women)**
+> **Example 9.6 (Comparing town and country women)**
 >
-> In [Example 24](#exm-chronic-mle), the fitted means sum to $\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} {\bar{y}}_{\text{town}} = 37$ for the town women and $\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} {\bar{y}}_{\text{country}} = 21$ for the country women. Substituting into the Hessian from [Example 25](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
+> In [Example 9.3](#exm-chronic-mle), the fitted means sum to $\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} {\bar{y}}_{\text{town}} = 37$ for the town women and $\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} {\bar{y}}_{\text{country}} = 21$ for the country women. Substituting into the Hessian from [Example 9.4](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
 >
 > $$\begin{aligned}
 > \underbrace{-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}}_{2 \times 2}
@@ -1931,7 +1927,7 @@ The final step is inference: Dobson and Barnett [\[19, Sec. 2.3.5\]](#ref-dobson
 > &= \underbrace{\begin{pmatrix}58 & 21 \\ 21 & 21\end{pmatrix}}_{2 \times 2}
 > && \text{(} 37 + 21 = 58 \text{)}
 > \end{aligned}
-> \tag{39}$$
+> \tag{9.15}$$
 >
 > Its [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant) is $58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777$, so its inverse is
 >
@@ -1959,7 +1955,7 @@ The final step is inference: Dobson and Barnett [\[19, Sec. 2.3.5\]](#ref-dobson
 > &\approx 0.0746
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{40}$$
+> \tag{9.16}$$
 >
 > so ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.0746} \approx 0.2732$.
 >
@@ -1984,7 +1980,7 @@ The final step is inference: Dobson and Barnett [\[19, Sec. 2.3.5\]](#ref-dobson
 
 ## 9.6 The parts of an analysis
 
-Every statistical analysis combines several separate choices. [Table 7](#tbl-analysis-parts) lists the main ones, from the scientific question down to the arithmetic.
+Every statistical analysis combines several separate choices. [Table 9.3](#tbl-analysis-parts) lists the main ones, from the scientific question down to the arithmetic.
 
 > **NOTE:**
 >
@@ -1999,7 +1995,7 @@ Every statistical analysis combines several separate choices. [Table 7](#tbl-an
 > | computation | Which steps produce the estimate? | [Newton-Raphson](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson), [Gibbs sampler](https://morrison-lab.github.io/sds/mcmc.html#def-gibbs-sampler) |
 > | numerical implementation | How does the computer do each step? | [QR](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr) or [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization |
 >
-> Table 7: The parts of a statistical analysis
+> Table 9.3: The parts of a statistical analysis
 
 The two choices that are easiest to confuse are the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) and the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework. The model says how the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) depend on the parameters. The estimation framework says how we use the data to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) those parameters. We can fit one model by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or with [Bayesian](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) methods, and we can use either framework for many models.
 
@@ -2007,9 +2003,9 @@ When two analyses of the same data disagree, comparing them part by part shows w
 
 > **NOTE:**
 >
-> **Example 28 (The parts of the beetle analysis)**
+> **Example 9.7 (The parts of the beetle analysis)**
 >
-> Here are the parts of the [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) analysis in [Figure 9](#fig-beetles4b), which uses [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from Bliss [\[10\]](#ref-bliss1935beetles):
+> Here are the parts of the [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) analysis in [Figure 6.9](#fig-beetles4b), which uses [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from Bliss [\[10\]](#ref-bliss1935beetles):
 >
 > - **[Estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand)**: the dose that kills half of the beetles.
 > - **Study design**: an experiment in which each of 8 groups of beetles got one dose of carbon disulphide for five hours.
@@ -2022,9 +2018,9 @@ When two analyses of the same data disagree, comparing them part by part shows w
 
 > **NOTE:**
 >
-> **Example 29 (Changing one part of the beetle analysis at a time)**
+> **Example 9.8 (Changing one part of the beetle analysis at a time)**
 >
-> We start from the analysis in [Example 28](#exm-analysis-parts) and change one part at a time.
+> We start from the analysis in [Example 9.7](#exm-analysis-parts) and change one part at a time.
 >
 > If the [link function](#def-link-function) is $g$, then the dose that kills a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) $p$ of the beetles is $10^x$ mg/L, where $x$ solves $g(p) = \beta_0 + \beta_1 x$:
 >
@@ -2098,12 +2094,12 @@ When two analyses of the same data disagree, comparing them part by part shows w
 > > | numerical implementation | [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization | 59.12 |
 > > | computation | general-purpose optimizer, [`optim()`](https://rdrr.io/r/stats/optim.html) | 59.12 |
 > > | [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | 59.73 |
-> > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log [link](#def-link-function) ([Table 10](#tbl-glm-links)) | 60.08 |
+> > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log [link](#def-link-function) ([Table 10.2](#tbl-glm-links)) | 60.08 |
 > > | [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | dose that kills 90% of the beetles | 68.52 |
 > >
-> > Table 8: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
+> > Table 9.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
 >
-> In [Table 8](#tbl-change-analysis-part), changing how we compute the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) does not change its first two decimal places. Changing the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework or the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) does. Changing the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) answers a different question.
+> In [Table 9.4](#tbl-change-analysis-part), changing how we compute the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) does not change its first two decimal places. Changing the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework or the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) does. Changing the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) answers a different question.
 
 # 10 Choosing a model
 
@@ -2133,7 +2129,7 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 
 - An alternative to fitting a generalized linear model with a log link is to apply a log transformation directly to the outcome. While log-transforming the outcome works well for positive continuous measurements, it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.
 
-[Table 9](#tbl-glm-families) lists the outcome families available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html) function, together with the link functions each family accepts (the default link for each family is in bold), and [Table 10](#tbl-glm-links) defines each link function.
+[Table 10.1](#tbl-glm-families) lists the outcome families available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html) function, together with the link functions each family accepts (the default link for each family is in bold), and [Table 10.2](#tbl-glm-links) defines each link function.
 
 > **NOTE:**
 >
@@ -2148,7 +2144,7 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 > | quasibinomial | **logit**, probit, identity, cloglog, inverse, log, 1/mu^2 and sqrt |
 > | quasipoisson | **log**, identity, logit, probit, cloglog, inverse, 1/mu^2 and sqrt |
 >
-> Table 9: Families and link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html)
+> Table 10.1: Families and link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html)
 
 > **NOTE:**
 >
@@ -2163,13 +2159,13 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 > | 1/mu^2 | $(0,\infty)$ | $(0, \infty)$ | $\eta = 1/\mu^2$ | $\mu = 1/\sqrt{\eta}$ |
 > | sqrt | $(0,\infty)$ | $(0,\infty)$ | $\eta = \sqrt{\mu}$ | $\mu = \eta^2$ |
 >
-> Table 10: Link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), where $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)$
+> Table 10.2: Link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), where $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)$
 
 > **NOTE:**
 >
-> **Example 30 (Matching outcomes to families and links)**
+> **Example 10.1 (Matching outcomes to families and links)**
 >
-> Each [outcome](#def-outcome) in [Table 11](#tbl-choose-family) calls for a different choice of family and [link](#def-link-function).
+> Each [outcome](#def-outcome) in [Table 10.3](#tbl-choose-family) calls for a different choice of family and [link](#def-link-function).
 >
 > > **NOTE:**
 > >
@@ -2177,12 +2173,12 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 > > |:---|:---|:---|:---|
 > > | systolic blood pressure (mmHg) | continuous, unbounded in practice | Gaussian | identity |
 > > | whether a participant develops diabetes during follow-up | binary | binomial | logit |
-> > | number of chronic medical conditions ([Example 23](#exm-chronic-spec)) | count | Poisson | log |
+> > | number of chronic medical conditions ([Example 9.2](#exm-chronic-spec)) | count | Poisson | log |
 > > | hospital length of stay (days), measured continuously | positive and right-skewed | gamma | log |
 > >
-> > Table 11: Four [outcomes](#def-outcome), with a suitable family and [link](#def-link-function) for each.
+> > Table 10.3: Four [outcomes](#def-outcome), with a suitable family and [link](#def-link-function) for each.
 >
-> For the last outcome, [`glm()`](https://rdrr.io/r/stats/glm.html) also accepts the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) [link](#def-link-function), `"inverse"`, which is the [canonical link](../chapters/canonical-links.llms.md#def-canonical-link) of the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) family. But the [log link](#def-link-function) keeps the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) positive for every value of the [linear predictor](#def-linear-predictor) and makes ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), as in [Example 23](#exm-chronic-spec).
+> For the last outcome, [`glm()`](https://rdrr.io/r/stats/glm.html) also accepts the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) [link](#def-link-function), `"inverse"`, which is the [canonical link](../chapters/canonical-links.llms.md#def-canonical-link) of the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) family. But the [log link](#def-link-function) keeps the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) positive for every value of the [linear predictor](#def-linear-predictor) and makes ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), as in [Example 9.2](#exm-chronic-spec).
 
 Show R code
 
@@ -2217,11 +2213,11 @@ stopifnot(
 )
 ```
 
-[Figure 22](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 10](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+[Figure 10.1](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 10.2](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 
 - *Any mean.* The `identity` link leaves the linear predictor unchanged, so the mean can be negative.
 - *A mean between 0 and 1.* All three curves stay between 0 and 1. The `logit` and `probit` curves have the same shape on both sides of their middle, where the linear predictor is 0 and the mean is 0.5. The `cloglog` curve does not: its mean at $\eta = 0$ is 0.63, and it approaches 1 faster than it approaches 0.
-- *A positive mean.* The `log` link allows every value of $\eta$, including negative ones. The other three curves are drawn only for $\eta > 0$, as [Table 10](#tbl-glm-links) requires. The `inverse` and `1/mu^2` curves fall as $\eta$ increases, so a larger linear predictor gives a smaller mean.
+- *A positive mean.* The `log` link allows every value of $\eta$, including negative ones. The other three curves are drawn only for $\eta > 0$, as [Table 10.2](#tbl-glm-links) requires. The `inverse` and `1/mu^2` curves fall as $\eta$ increases, so a larger linear predictor gives a smaller mean.
 
 > **NOTE:**
 >
@@ -2243,9 +2239,9 @@ stopifnot(
 >   theme(legend.position = "none")
 > ```
 >
-> [![Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0.](Intro-to-GLMs_files/figure-revealjs/glm-links-1.png)](Intro-to-GLMs_files/figure-revealjs/glm-links-1.png "Figure 22: The inverse links available in R’s glm(), grouped by the means that they allow.")
+> [![Three panels plot the mean against the linear predictor from -4 to 4. In the first, the identity link is a straight line through the origin. In the second, the logit, probit, and cloglog curves are S-shaped and rise from near 0 to near 1; logit and probit cross at a mean of 0.5 where the linear predictor is 0, and cloglog is higher there. In the third, the log curve rises for all values of the linear predictor, the sqrt curve rises from 0, and the inverse and 1/mu^2 curves fall toward 0.](Intro-to-GLMs_files/figure-revealjs/glm-links-1.png)](Intro-to-GLMs_files/figure-revealjs/glm-links-1.png "Figure 10.1: The inverse links available in R’s glm(), grouped by the means that they allow.")
 >
-> Figure 22: The [inverse links](#def-inverse-link) available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
+> Figure 10.1: The [inverse links](#def-inverse-link) available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
 
 ------------------------------------------------------------------------
 
@@ -2253,7 +2249,7 @@ stopifnot(
 
 > **NOTE:**
 >
-> **Exercise 6 (Identifying GLM components)** (adapted from Dobson and Barnett [\[19\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[17\]](#ref-dunn2018generalized), Chapter 5)
+> **Exercise 10.1 (Identifying GLM components)** (adapted from Dobson and Barnett [\[19\]](#ref-dobson4e), Chapter 4, and Dunn and Smyth [\[17\]](#ref-dunn2018generalized), Chapter 5)
 >
 > A [GLM](#def-glm) has three components: the [outcome distribution](#def-outcome-distribution), the [link function](#def-link-function) $g$, and the [linear predictor](#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 >
@@ -2273,9 +2269,9 @@ stopifnot(
 
 > **NOTE:**
 >
-> **Exercise 7 (Identifying GLM components for count data)** Consider modeling [count data](https://morrison-lab.github.io/sds/data.html#def-count) ([number of events](https://morrison-lab.github.io/sds/data.html#def-count) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years)) as a function of continuous predictors, using the log link.
+> **Exercise 10.2 (Identifying GLM components for count data)** Consider modeling [count data](https://morrison-lab.github.io/sds/data.html#def-count) ([number of events](https://morrison-lab.github.io/sds/data.html#def-count) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years)) as a function of continuous predictors, using the log link.
 >
-> Identify the three components of the [GLM](#def-glm), as in [Exercise 6](#exr-prac-glm-components).
+> Identify the three components of the [GLM](#def-glm), as in [Exercise 10.1](#exr-prac-glm-components).
 
 > **NOTE:**
 >
@@ -2289,9 +2285,9 @@ stopifnot(
 
 > **NOTE:**
 >
-> **Exercise 8 (Identifying GLM components for a positive outcome)** Consider modeling a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), strictly positive [outcome](#def-outcome) using a gamma distribution and [log link](#def-link-function).
+> **Exercise 10.3 (Identifying GLM components for a positive outcome)** Consider modeling a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), strictly positive [outcome](#def-outcome) using a gamma distribution and [log link](#def-link-function).
 >
-> Identify the three components of the [GLM](#def-glm), as in [Exercise 6](#exr-prac-glm-components).
+> Identify the three components of the [GLM](#def-glm), as in [Exercise 10.1](#exr-prac-glm-components).
 
 > **NOTE:**
 >

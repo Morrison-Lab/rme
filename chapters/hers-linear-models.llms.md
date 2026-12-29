@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -160,7 +160,7 @@ hers <- rmb::hers |>
 > hers |> head()
 > ```
 >
-> Table 1: `hers` data
+> Table 1.1: `hers` data
 
 ### 1.1.2 Data as graph
 
@@ -182,7 +182,7 @@ add_alt_text <- function(widget) {
 }
 ```
 
-In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cover similar [ranges](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) of age and BMI, and neither shows an obvious trend in LDL.
+In [Figure 1.1](#fig-hers-scatter), each point is one patient. The two groups cover similar [ranges](https://morrison-lab.github.io/mds/algebra-sums.html#def-range-of-variable) of age and BMI, and neither shows an obvious trend in LDL.
 
 > **NOTE:**
 >
@@ -262,11 +262,11 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 >   add_alt_text()
 > ```
 >
-> Figure 1: `hers` data (Vittinghoff et al. [\[1\]](#ref-vittinghoff2e)): age (years) and BMI (kg/m²) vs. baseline LDL (mg/dL), split by statin use (top: no statins; bottom: statins).
+> Figure 1.1: `hers` data (Vittinghoff et al. [\[1\]](#ref-vittinghoff2e)): age (years) and BMI (kg/m²) vs. baseline LDL (mg/dL), split by statin use (top: no statins; bottom: statins).
 
 ### 1.1.3 Key variables
 
-[Figure 2](#fig-hers-key-vars) plots each pair of key variables, colored by statin use. LDL tends to be lower among patients taking statins, and its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is similar in the two hormone therapy groups. LDL is only weakly [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) with BMI and with age.
+[Figure 1.2](#fig-hers-key-vars) plots each pair of key variables, colored by statin use. LDL tends to be lower among patients taking statins, and its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is similar in the two hormone therapy groups. LDL is only weakly [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) with BMI and with age.
 
 > **NOTE:**
 >
@@ -291,9 +291,9 @@ In [Figure 1](#fig-hers-scatter), each point is one patient. The two groups cov
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![Grid of plots for each pair of LDL, hormone therapy, BMI, statin use and age, colored by statin use. LDL is right-skewed, and its box plots lie lower for patients taking statins than for the others. The two hormone therapy groups look alike for every variable. LDL has correlations of 0.06 with BMI and -0.05 with age, and BMI and age have a correlation of -0.16.](hers-linear-models_files/figure-revealjs/unnamed-chunk-5-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 2: Key variables in hers data: outcome (LDL), treatment (HT), and covariates (BMI, statins, age)")
+> [![Grid of plots for each pair of LDL, hormone therapy, BMI, statin use and age, colored by statin use. LDL is right-skewed, and its box plots lie lower for patients taking statins than for the others. The two hormone therapy groups look alike for every variable. LDL has correlations of 0.06 with BMI and -0.05 with age, and BMI and age have a correlation of -0.16.](hers-linear-models_files/figure-revealjs/unnamed-chunk-5-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 1.2: Key variables in hers data: outcome (LDL), treatment (HT), and covariates (BMI, statins, age)")
 >
-> Figure 2: Key variables in `hers` data: outcome (LDL), treatment (HT), and [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) (BMI, statins, age)
+> Figure 1.2: Key variables in `hers` data: outcome (LDL), treatment (HT), and [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) (BMI, statins, age)
 
 ### 1.1.4 Data notation
 
@@ -325,7 +325,7 @@ $$\begin{aligned}
 Y|A,B &\ \sim_{\operatorname{ciid}}\ N(\mu(A,B), \sigma^2)\\
 \mu(a,b) &= \beta_0 + \beta_A a + \beta_B b
 \end{aligned}
-\tag{1}$$
+\tag{1.1}$$
 
 > **NOTE:**
 >
@@ -353,7 +353,7 @@ Y|A,B &\ \sim_{\operatorname{ciid}}\ N(\mu(A,B), \sigma^2)\\
 > | age         |    -0.25    |
 > | BMI         |    0.37     |
 >
-> Table 2: Regression parameter estimates for [Model 1](#eq-hers-parallel)
+> Table 1.2: Regression parameter estimates for [Model 1.1](#eq-hers-parallel)
 
 Show R code
 
@@ -401,7 +401,7 @@ hers_ranges <- lapply(hers_plot_data[c("age", "BMI", "LDL")], extendrange)
 >   add_alt_text()
 > ```
 >
-> \(a\) Fitted regression surface from [Model 1](#eq-hers-parallel) (patients not taking statins)
+> \(a\) Fitted regression surface from [Model 1.1](#eq-hers-parallel) (patients not taking statins)
 >
 > Show R code
 >
@@ -440,11 +440,11 @@ hers_ranges <- lapply(hers_plot_data[c("age", "BMI", "LDL")], extendrange)
 >   add_alt_text()
 > ```
 >
-> \(b\) Fitted regression surface from [Model 1](#eq-hers-parallel) (patients taking statins)
+> \(b\) Fitted regression surface from [Model 1.1](#eq-hers-parallel) (patients taking statins)
 >
-> Figure 3: Regression surface [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [Model 1](#eq-hers-parallel), drawn over the patients in each statin group. The surface is the same in both panels.
+> Figure 1.3: Regression surface [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [Model 1.1](#eq-hers-parallel), drawn over the patients in each statin group. The surface is the same in both panels.
 
-The coefficient estimates in [Table 2](#tbl-hers-lm1) quantify the shape of these surfaces. In [Figure 3](#fig-hers-parallel-fit), both panels ([Figure 3 (a)](#fig-hers-parallel-fit-no) and [Figure 3 (b)](#fig-hers-parallel-fit-yes)) display the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) flat plane: the parallel-planes model constrains the age and BMI [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) to be the same regardless of statin use. Patients taking statins ([Figure 3 (b)](#fig-hers-parallel-fit-yes)) tend to have lower LDL values on average — a shift the parallel-planes model cannot capture, because it does not include statin use as a predictor.
+The coefficient estimates in [Table 1.2](#tbl-hers-lm1) quantify the shape of these surfaces. In [Figure 1.3](#fig-hers-parallel-fit), both panels ([Figure 1.3 (a)](#fig-hers-parallel-fit-no) and [Figure 1.3 (b)](#fig-hers-parallel-fit-yes)) display the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) flat plane: the parallel-planes model constrains the age and BMI [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) to be the same regardless of statin use. Patients taking statins ([Figure 1.3 (b)](#fig-hers-parallel-fit-yes)) tend to have lower LDL values on average — a shift the parallel-planes model cannot capture, because it does not include statin use as a predictor.
 
 ## 1.3 Interaction model
 
@@ -456,7 +456,7 @@ $$\begin{aligned}
 Y|A,B &\ \sim_{\operatorname{ciid}}\ N(\mu(A,B), \sigma^2)\\
 \mu(a,b) &= \beta_0 + \beta_A a + \beta_B b + \beta_{AB}(a \cdot b)
 \end{aligned}
-\tag{2}$$
+\tag{1.2}$$
 
 The slope of mean LDL with respect to BMI now depends on age:
 
@@ -492,7 +492,7 @@ So the slope of LDL with respect to BMI changes by $\beta_{AB}$ for each one-yea
 > | BMI         |    -1.13    |
 > | age × BMI   |    0.02     |
 >
-> Table 3: Regression parameter estimates for [Model 2](#eq-hers-interact)
+> Table 1.3: Regression parameter estimates for [Model 1.2](#eq-hers-interact)
 
 > **NOTE:**
 >
@@ -531,7 +531,7 @@ So the slope of LDL with respect to BMI changes by $\beta_{AB}$ for each one-yea
 >   add_alt_text()
 > ```
 >
-> \(a\) Fitted regression surface from [Model 2](#eq-hers-interact) (patients not taking statins)
+> \(a\) Fitted regression surface from [Model 1.2](#eq-hers-interact) (patients not taking statins)
 >
 > Show R code
 >
@@ -568,20 +568,20 @@ So the slope of LDL with respect to BMI changes by $\beta_{AB}$ for each one-yea
 >   add_alt_text()
 > ```
 >
-> \(b\) Fitted regression surface from [Model 2](#eq-hers-interact) (patients taking statins)
+> \(b\) Fitted regression surface from [Model 1.2](#eq-hers-interact) (patients taking statins)
 >
-> Figure 4: Regression surface [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [Model 2](#eq-hers-interact), drawn over the patients in each statin group. The surface is the same in both panels.
+> Figure 1.4: Regression surface [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [Model 1.2](#eq-hers-interact), drawn over the patients in each statin group. The surface is the same in both panels.
 
-Unlike the flat parallel-planes surface, the interaction model produces a twisted regression surface. The BMI slope changes with age: at any given age, the BMI slope equals the base BMI coefficient plus the interaction coefficient times that age. In [Figure 4](#fig-hers-interact-fit), both panels ([Figure 4 (a)](#fig-hers-interact-fit-no) and [Figure 4 (b)](#fig-hers-interact-fit-yes)) plot the same interaction-model surface. Statin use is used only to partition the observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) points for visual clarity.
+Unlike the flat parallel-planes surface, the interaction model produces a twisted regression surface. The BMI slope changes with age: at any given age, the BMI slope equals the base BMI coefficient plus the interaction coefficient times that age. In [Figure 1.4](#fig-hers-interact-fit), both panels ([Figure 1.4 (a)](#fig-hers-interact-fit-no) and [Figure 1.4 (b)](#fig-hers-interact-fit-yes)) plot the same interaction-model surface. Statin use is used only to partition the observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) points for visual clarity.
 
 ### 1.3.2 Inference for a sum of coefficients
 
 > **NOTE:**
 >
-> **Example 1 (Effect of hormone therapy among statin users)** HERS randomly assigned participants to hormone therapy or placebo. We model LDL cholesterol after one year ($Y$) as a function of hormone therapy ($H$) and statin use at baseline ($V$):
+> **Example 1.1 (Effect of hormone therapy among statin users)** HERS randomly assigned participants to hormone therapy or placebo. We model LDL cholesterol after one year ($Y$) as a function of hormone therapy ($H$) and statin use at baseline ($V$):
 >
 > $$\mu(h, v) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid H=h, V=v\right]\mathclose{}}} = \beta_0 + \beta_H h + \beta_V v + \beta_{HV} (h \cdot v)
-> \tag{3}$$
+> \tag{1.3}$$
 >
 > Among statin users, the difference in mean LDL cholesterol between hormone therapy and placebo is:
 >
@@ -596,7 +596,7 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 > &= \beta_H + \beta_{HV}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{1.4}$$
 >
 > This effect is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), so no single line of the regression table shows its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE). We compute the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by the [formula for a difference in means](../chapters/linear-models-inference.llms.md#thm-ci-diff-means), with $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 1, 0, 1)$:
 >
@@ -630,7 +630,7 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 > #> -16.27327  -6.69461
 > ```
 >
-> [Figure 5](#fig-hers-lincom) shows the estimates for both groups.
+> [Figure 1.5](#fig-hers-lincom) shows the estimates for both groups.
 >
 > > **NOTE:**
 > >
@@ -652,15 +652,15 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 > >   )
 > > ```
 > >
-> > [![Two point estimates with confidence interval bars, both below a dashed line at zero. The estimate for participants who do not use statins is farther below zero than the estimate for statin users, and its interval is narrower.](hers-linear-models_files/figure-revealjs/hers-lincom-plot-1.png)](hers-linear-models_files/figure-revealjs/hers-lincom-plot-1.png "Figure 5: Hormone therapy reduces mean LDL cholesterol more among participants who do not use statins. Each dot is the mean year 1 LDL cholesterol on hormone therapy minus the mean on placebo. Bars are 95% confidence intervals.")
+> > [![Two point estimates with confidence interval bars, both below a dashed line at zero. The estimate for participants who do not use statins is farther below zero than the estimate for statin users, and its interval is narrower.](hers-linear-models_files/figure-revealjs/hers-lincom-plot-1.png)](hers-linear-models_files/figure-revealjs/hers-lincom-plot-1.png "Figure 1.5: Hormone therapy reduces mean LDL cholesterol more among participants who do not use statins. Each dot is the mean year 1 LDL cholesterol on hormone therapy minus the mean on placebo. Bars are 95% confidence intervals.")
 > >
-> > Figure 5: Hormone therapy reduces mean LDL cholesterol more among participants who do not use statins. Each dot is the mean year 1 LDL cholesterol on hormone therapy minus the mean on placebo. Bars are 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 1.5: Hormone therapy reduces mean LDL cholesterol more among participants who do not use statins. Each dot is the mean year 1 LDL cholesterol on hormone therapy minus the mean on placebo. Bars are 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 > **NOTE:**
 >
-> *Remark 1* (Package functions for sums of coefficients).
+> *Remark 1.1* (Package functions for sums of coefficients).
 >
-> Stata’s `lincom` command does the calculation in [Example 1](#exm-hers-lincom). In R, [`marginaleffects::hypotheses()`](https://marginaleffects.com/bonus/hypothesis.html) takes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) as text, where `b2` is the second [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and `b4` is the fourth:
+> Stata’s `lincom` command does the calculation in [Example 1.1](#exm-hers-lincom). In R, [`marginaleffects::hypotheses()`](https://marginaleffects.com/bonus/hypothesis.html) takes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) as text, where `b2` is the second [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and `b4` is the fourth:
 >
 > Show R code
 >
@@ -676,9 +676,9 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 
 > **NOTE:**
 >
-> *Remark 2* (A package function for the effect in each group).
+> *Remark 1.2* (A package function for the effect in each group).
 >
-> [Example 1](#exm-hers-lincom) gives the effect of hormone therapy among statin users. The function [`interactions::sim_slopes()`](https://interactions.jacob-long.com/) gives that effect at every level of a second, [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) in one call, where `pred` is the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) whose effect we want and `modx` is the second covariate:
+> [Example 1.1](#exm-hers-lincom) gives the effect of hormone therapy among statin users. The function [`interactions::sim_slopes()`](https://interactions.jacob-long.com/) gives that effect at every level of a second, [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) in one call, where `pred` is the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) whose effect we want and `modx` is the second covariate:
 >
 > Show R code
 >
@@ -686,7 +686,7 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 > interactions::sim_slopes(hers_ht, pred = HT, modx = statins, confint = TRUE)
 > ```
 >
-> The output has one [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and one [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for each statin group, and the result for `statins = yes` agrees with [Example 1](#exm-hers-lincom). The package calls these estimates “simple [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope)”.
+> The output has one [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and one [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for each statin group, and the result for `statins = yes` agrees with [Example 1.1](#exm-hers-lincom). The package calls these estimates “simple [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope)”.
 
 ## 1.4 Stratified model
 
@@ -697,13 +697,13 @@ As an alternative to the age–BMI models fit previously, we can model LDL as a 
 $${\mathbb{E}\mathopen{}\left[LDL|B=b, V=v\right]\mathclose{}} =
 \beta_{no} (1-v) + \beta_{no,B}\, b(1-v) +
 \beta_{yes} v + \beta_{yes,B}\, bv
-\tag{5}$$
+\tag{1.5}$$
 
 Equivalently, we can fit the same model using reference (indicator) coding, with an overall intercept, a main effect for statin use, a BMI slope, and a statin–BMI [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction):
 
 $${\mathbb{E}\mathopen{}\left[LDL|B=b, V=v\right]\mathclose{}} =
 \beta_0 + \beta_V\, v + \beta_B\, b + \beta_{VB}\, (v \cdot b)
-\tag{6}$$
+\tag{1.6}$$
 
 > **NOTE:**
 >
@@ -732,7 +732,7 @@ $${\mathbb{E}\mathopen{}\left[LDL|B=b, V=v\right]\mathclose{}} =
 > | statins (no) × BMI  |    0.64     |
 > | statins (yes) × BMI |    -0.08    |
 >
-> Table 4: Stratified regression estimates for `hers` data ([Model 5](#eq-hers-strat))
+> Table 1.4: Stratified regression estimates for `hers` data ([Model 1.5](#eq-hers-strat))
 
 > **NOTE:**
 >
@@ -759,7 +759,7 @@ $${\mathbb{E}\mathopen{}\left[LDL|B=b, V=v\right]\mathclose{}} =
 > | BMI                 |    0.64     |
 > | statins (yes) × BMI |    -0.72    |
 >
-> Table 5: Regression parameter estimates for [Model 6](#eq-hers-strat-interact)
+> Table 1.5: Regression parameter estimates for [Model 1.6](#eq-hers-strat-interact)
 
 # 2 Comparing and checking the models
 
@@ -790,9 +790,9 @@ We compare the parallel-planes model (`hers_lm1`: `LDL ~ age + BMI`) and the [in
 > | hers_lm1 |   4 | 27744.4 | 27768.0 |
 > | hers_lm2 |   5 | 27745.0 | 27774.6 |
 >
-> Table 6: AIC and BIC for the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
+> Table 2.1: AIC and BIC for the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
 
-Both AIC and BIC are slightly lower for the parallel-planes model ([Table 6](#tbl-hers-aic-bic)): adding the age-BMI interaction does not improve either criterion, so both favor the simpler parallel-planes specification — BIC, which penalizes extra parameters more heavily, by the wider margin.
+Both AIC and BIC are slightly lower for the parallel-planes model ([Table 2.1](#tbl-hers-aic-bic)): adding the age-BMI interaction does not improve either criterion, so both favor the simpler parallel-planes specification — BIC, which penalizes extra parameters more heavily, by the wider margin.
 
 ### 2.1.2 Deviance for `hers` models
 
@@ -813,15 +813,15 @@ Both AIC and BIC are slightly lower for the parallel-planes model ([Table 6](#t
 > | hers_lm1 |  3903361 |
 > | hers_lm2 |  3901412 |
 >
-> Table 7: Deviance for the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
+> Table 2.2: Deviance for the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
 
-The interaction model has marginally lower deviance ([Table 7](#tbl-hers-deviance)) — as it must, since adding a parameter can only reduce the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) — but the reduction is tiny relative to the total. The [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) in [Table 8](#tbl-hers-lrt) formally tests whether that improvement is larger than we would expect by chance from one extra parameter.
+The interaction model has marginally lower deviance ([Table 2.2](#tbl-hers-deviance)) — as it must, since adding a parameter can only reduce the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) — but the reduction is tiny relative to the total. The [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) in [Table 2.3](#tbl-hers-lrt) formally tests whether that improvement is larger than we would expect by chance from one extra parameter.
 
 ## 2.2 Diagnostics
 
 ### 2.2.1 Parallel-planes model
 
-We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equation 1](#eq-hers-parallel), fitted in [Table 2](#tbl-hers-lm1)) hold by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) vs. fitted values (to assess linearity and [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked)) and a [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) (to assess normality of residuals). Plots are faceted by statin use to check for group-level residual patterns.
+We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equation 1.1](#eq-hers-parallel), fitted in [Table 1.2](#tbl-hers-lm1)) hold by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) vs. fitted values (to assess linearity and [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked)) and a [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) (to assess normality of residuals). Plots are faceted by statin use to check for group-level residual patterns.
 
 #### Residuals vs fitted for `hers_lm1`
 
@@ -845,9 +845,9 @@ We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equa
 >   theme_bw()
 > ```
 >
-> [![Residuals against fitted values, in one panel for patients not taking statins and one for patients taking statins. In both panels the points form a wide band with no curve. The band is centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-revealjs/unnamed-chunk-19-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 6: Residuals vs fitted values for hers_lm1 (parallel planes model)")
+> [![Residuals against fitted values, in one panel for patients not taking statins and one for patients taking statins. In both panels the points form a wide band with no curve. The band is centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-revealjs/unnamed-chunk-19-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 2.1: Residuals vs fitted values for hers_lm1 (parallel planes model)")
 >
-> Figure 6: Residuals vs fitted values for `hers_lm1` (parallel planes model)
+> Figure 2.1: Residuals vs fitted values for `hers_lm1` (parallel planes model)
 
 #### QQ plot for `hers_lm1`
 
@@ -863,9 +863,9 @@ We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equa
 >   theme_bw()
 > ```
 >
-> [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-revealjs/unnamed-chunk-20-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 7: QQ plot of residuals for hers_lm1 (parallel planes model)")
+> [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-revealjs/unnamed-chunk-20-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 2.2: QQ plot of residuals for hers_lm1 (parallel planes model)")
 >
-> Figure 7: QQ plot of residuals for `hers_lm1` (parallel planes model)
+> Figure 2.2: QQ plot of residuals for `hers_lm1` (parallel planes model)
 
 Show R code
 
@@ -893,13 +893,13 @@ hers_resid_skew
 #> 0.720717 1.425689
 ```
 
-Within each statin group, the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) show no clear curve ([Figure 6](#fig-hers-resid-fitted)), so the linearity assumption looks reasonable for age and BMI. The spread of the residuals grows only slightly at higher [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value), indicating at most mild non-constant [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). The QQ plot ([Figure 7](#fig-hers-qq)) bends above the reference line in the upper tail, reflecting the right skew of LDL. With several thousand observations, the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) makes inference about the model [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) robust to this non-normality. Both statin groups are right-skewed: the skewness of the residuals (the mean of their cubed [standardized values](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization)) is 0.7 without statins and 1.4 with statins.
+Within each statin group, the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) show no clear curve ([Figure 2.1](#fig-hers-resid-fitted)), so the linearity assumption looks reasonable for age and BMI. The spread of the residuals grows only slightly at higher [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value), indicating at most mild non-constant [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). The QQ plot ([Figure 2.2](#fig-hers-qq)) bends above the reference line in the upper tail, reflecting the right skew of LDL. With several thousand observations, the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) makes inference about the model [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) robust to this non-normality. Both statin groups are right-skewed: the skewness of the residuals (the mean of their cubed [standardized values](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization)) is 0.7 without statins and 1.4 with statins.
 
 The two groups differ in their centers. The mean residual is 6 mg/dL among patients not taking statins and -10.6 mg/dL among patients taking them. If the model were correct, both [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) would be close to zero. The model leaves out statin use, so it [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value) LDL values that are too low for the first group and too high for the second.
 
 ### 2.2.2 Interaction model
 
-We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model (`hers_lm2`, [Equation 2](#eq-hers-interact), fitted in [Table 3](#tbl-hers-lm2)).
+We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model (`hers_lm2`, [Equation 1.2](#eq-hers-interact), fitted in [Table 1.3](#tbl-hers-lm2)).
 
 #### Residuals vs fitted for `hers_lm2`
 
@@ -923,9 +923,9 @@ We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.m
 >   theme_bw()
 > ```
 >
-> [![Residuals against fitted values, by statin use, for the interaction model. The points form a wide band with no curve, centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-revealjs/unnamed-chunk-22-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 8: Residuals vs fitted values for hers_lm2 (interaction model)")
+> [![Residuals against fitted values, by statin use, for the interaction model. The points form a wide band with no curve, centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-revealjs/unnamed-chunk-22-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 2.3: Residuals vs fitted values for hers_lm2 (interaction model)")
 >
-> Figure 8: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) vs [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) for `hers_lm2` (interaction model)
+> Figure 2.3: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) vs [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) for `hers_lm2` (interaction model)
 
 #### QQ plot for `hers_lm2`
 
@@ -941,11 +941,11 @@ We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.m
 >   theme_bw()
 > ```
 >
-> [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-revealjs/unnamed-chunk-23-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 9: QQ plot of residuals for hers_lm2 (interaction model)")
+> [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-revealjs/unnamed-chunk-23-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 2.4: QQ plot of residuals for hers_lm2 (interaction model)")
 >
-> Figure 9: [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of residuals for `hers_lm2` (interaction model)
+> Figure 2.4: [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of residuals for `hers_lm2` (interaction model)
 
-The residual and QQ plots for the interaction model ([Figure 8](#fig-hers-resid-fitted-lm2), [Figure 9](#fig-hers-qq-lm2)) look essentially identical to those for the parallel-planes model: adding the age-BMI interaction barely changes the residual structure, and it leaves the gap between the statin groups in place. This similarity previews the model-selection result — the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) ([Table 8](#tbl-hers-lrt)) shows the interaction does not improve the fit enough to justify the extra parameter.
+The residual and QQ plots for the interaction model ([Figure 2.3](#fig-hers-resid-fitted-lm2), [Figure 2.4](#fig-hers-qq-lm2)) look essentially identical to those for the parallel-planes model: adding the age-BMI interaction barely changes the residual structure, and it leaves the gap between the statin groups in place. This similarity previews the model-selection result — the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) ([Table 2.3](#tbl-hers-lrt)) shows the interaction does not improve the fit enough to justify the extra parameter.
 
 ## 2.3 Model selection
 
@@ -962,19 +962,19 @@ We compare the parallel-planes model (`hers_lm1`: `LDL ~ age + BMI`) and the [in
 > hers_lrt
 > ```
 >
-> Table 8: Likelihood ratio test comparing the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
+> Table 2.3: Likelihood ratio test comparing the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
 
-Here, the likelihood ratio test is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ([Table 8](#tbl-hers-lrt): $\chi^2_1 \approx 1.4$, $p \approx 0.24$): the age-BMI interaction does not fit the data meaningfully better than we would expect from adding one parameter by chance. So of these two models, we prefer the simpler parallel-planes model (`hers_lm1`, [Equation 1](#eq-hers-parallel)) on parsimony grounds, consistent with the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) comparison in [Table 6](#tbl-hers-aic-bic).
+Here, the likelihood ratio test is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ([Table 2.3](#tbl-hers-lrt): $\chi^2_1 \approx 1.4$, $p \approx 0.24$): the age-BMI interaction does not fit the data meaningfully better than we would expect from adding one parameter by chance. So of these two models, we prefer the simpler parallel-planes model (`hers_lm1`, [Equation 1.1](#eq-hers-parallel)) on parsimony grounds, consistent with the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) comparison in [Table 2.1](#tbl-hers-aic-bic).
 
 ### 2.3.2 Adding statin use to the model
 
-The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the parallel-planes model have different [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) in the two statin groups ([Figure 6](#fig-hers-resid-fitted)). We therefore add statin use ($V$) to the model, together with its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) with BMI from [Equation 6](#eq-hers-strat-interact):
+The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the parallel-planes model have different [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) in the two statin groups ([Figure 2.1](#fig-hers-resid-fitted)). We therefore add statin use ($V$) to the model, together with its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) with BMI from [Equation 1.6](#eq-hers-strat-interact):
 
 $${{\mathbb{E}\mathopen{}\left[Y \mid A=a, B=b, V=v\right]\mathclose{}}}
 = \beta_0 + \beta_A a + \beta_B b + \beta_V v + \beta_{BV} (b \cdot v)
-\tag{7}$$
+\tag{2.1}$$
 
-[Table 9](#tbl-hers-statin-models) compares this model with the parallel-planes model and with a model that has no interaction ($\beta_{BV} = 0$).
+[Table 2.4](#tbl-hers-statin-models) compares this model with the parallel-planes model and with a model that has no interaction ($\beta_{BV} = 0$).
 
 > **NOTE:**
 >
@@ -1006,9 +1006,9 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid A=a, B=b, V=v\right]\mathclose{}}}
 > | Age, BMI, statins                |                36.9 | 27620.4 | 27650.0 |
 > | Age, BMI, statins, BMI x statins |                36.8 | 27615.4 | 27650.9 |
 >
-> Table 9: Adding statin use improves the `hers` parallel-planes model much more than adding the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) does.
+> Table 2.4: Adding statin use improves the `hers` parallel-planes model much more than adding the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) does.
 
-Adding statin use reduces the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) by 124. The interaction reduces it by only 5 more, and the [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) rises by 1. The [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) of the interaction gives a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.008. We prefer [Equation 7](#eq-hers-age-bmi-statins), because the AIC and this [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) both favor keeping the interaction, although the BIC slightly favors leaving it out.
+Adding statin use reduces the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) by 124. The interaction reduces it by only 5 more, and the [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) rises by 1. The [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) of the interaction gives a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.008. We prefer [Equation 2.1](#eq-hers-age-bmi-statins), because the AIC and this [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) both favor keeping the interaction, although the BIC slightly favors leaving it out.
 
 Even this model leaves most of the variation in LDL unexplained: its $R^2$ is 0.05.
 
@@ -1020,13 +1020,13 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 
 > **NOTE:**
 >
-> **Definition 1 (Reference grid)**
+> **Definition 3.1 (Reference grid)**
 >
 > The **reference grid** of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) is a set of [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) [\[3\]](#ref-wiktionary_reference), [\[4\]](#ref-wiktionary_grid). It has one pattern for each combination of the levels of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var), and every [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is set to its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [\[5\]](#ref-emmeans).
 
 > **NOTE:**
 >
-> **Example 2 (Reference grid for hormone therapy and statins in HERS)**
+> **Example 3.1 (Reference grid for hormone therapy and statins in HERS)**
 >
 > We model LDL cholesterol after one year in the HERS [data](#tbl-hers-ch4), with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between hormone therapy and statin use:
 >
@@ -1036,7 +1036,7 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 > hers_ht_lm <- lm(LDL1 ~ HT * statins + age, data = hers)
 > ```
 >
-> [Table 10](#tbl-hers-reference-grid) shows the [reference grid](#def-reference-grid), with the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) for each pattern.
+> [Table 3.1](#tbl-hers-reference-grid) shows the [reference grid](#def-reference-grid), with the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) for each pattern.
 >
 > > **NOTE:**
 > >
@@ -1065,24 +1065,24 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 > > | placebo         | yes     | 66.6 |                     131.5 |
 > > | hormone therapy | yes     | 66.6 |                     119.8 |
 > >
-> > Table 10: [Reference grid](#def-reference-grid) for the HERS model
+> > Table 3.1: [Reference grid](#def-reference-grid) for the HERS model
 
 > **NOTE:**
 >
-> **Definition 2 (Estimated marginal mean, least-squares mean)** Suppose that level $a$ of a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) appears in $K$ patterns of the [reference grid](#def-reference-grid): $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1(a), \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_K(a)$. The **estimated marginal mean** for level $a$, also called the **least-squares mean**, is the average of the [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) for those patterns [\[5\]](#ref-emmeans), [\[6\]](#ref-searle1980population), [\[7\]](#ref-wikipedia_least-squares), [\[8\]](#ref-wiktionary_mean), [\[9\]](#ref-wiktionary_estimated), [\[10\]](#ref-wiktionary_marginal):
+> **Definition 3.2 (Estimated marginal mean, least-squares mean)** Suppose that level $a$ of a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var) appears in $K$ patterns of the [reference grid](#def-reference-grid): $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1(a), \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_K(a)$. The **estimated marginal mean** for level $a$, also called the **least-squares mean**, is the average of the [fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) for those patterns [\[5\]](#ref-emmeans), [\[6\]](#ref-searle1980population), [\[7\]](#ref-wikipedia_least-squares), [\[8\]](#ref-wiktionary_mean), [\[9\]](#ref-wiktionary_estimated), [\[10\]](#ref-wiktionary_marginal):
 >
 > $$\bar{\hat{\mu}}(a) \stackrel{\text{def}}{=}\frac{1}{K}\sum_{k=1}^{K} {\hat{\mu}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k(a)\right)\mathclose{}}
-> \tag{8}$$
+> \tag{3.1}$$
 
 > **NOTE:**
 >
-> **Example 3 (Mean LDL after one year by hormone therapy group in HERS)**
+> **Example 3.2 (Mean LDL after one year by hormone therapy group in HERS)**
 >
-> In [Table 10](#tbl-hers-reference-grid), the placebo group appears in two patterns: with and without statins. Its [estimated marginal mean](#def-emmean) is:
+> In [Table 3.1](#tbl-hers-reference-grid), the placebo group appears in two patterns: with and without statins. Its [estimated marginal mean](#def-emmean) is:
 >
 > $$\frac{145.14 + 131.51}{2}
 > \approx 138.32 \text{ mg/dL}
-> \tag{9}$$
+> \tag{3.2}$$
 >
 > The `emmeans()` function in the [`emmeans` package](https://rvlenth.github.io/emmeans/) does this calculation for every group:
 >
@@ -1100,10 +1100,10 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 
 > **NOTE:**
 >
-> **Theorem 1 (An estimated marginal mean is the fitted mean at the average covariate pattern)** In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), let $\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}(a) \stackrel{\text{def}}{=}\frac{1}{K}\sum_{k=1}^{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k(a)$ be the average of the [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in [Definition 2](#def-emmean). Then the [estimated marginal mean](#def-emmean) is the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) at that average pattern:
+> **Theorem 3.1 (An estimated marginal mean is the fitted mean at the average covariate pattern)** In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), let $\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}(a) \stackrel{\text{def}}{=}\frac{1}{K}\sum_{k=1}^{K} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k(a)$ be the average of the [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in [Definition 3.2](#def-emmean). Then the [estimated marginal mean](#def-emmean) is the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) at that average pattern:
 >
 > $$\bar{\hat{\mu}}(a) = \bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}(a) \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-> \tag{10}$$
+> \tag{3.3}$$
 
 > **NOTE:**
 >
@@ -1120,13 +1120,13 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 > \\ &= \bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}(a) \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > && \text{(definition of } \bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}(a)\text{)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{3.4}$$
 
 > **NOTE:**
 >
-> **Example 4 (Standard error of an estimated marginal mean)**
+> **Example 3.3 (Standard error of an estimated marginal mean)**
 >
-> [Theorem 1](#thm-emmean-lincom) lets us use the [standard error of an estimated mean](../chapters/linear-models-inference.llms.md#thm-est-se-mean) to find the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of an [estimated marginal mean](#def-emmean). For the placebo group in HERS:
+> [Theorem 3.1](#thm-emmean-lincom) lets us use the [standard error of an estimated mean](../chapters/linear-models-inference.llms.md#thm-est-se-mean) to find the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of an [estimated marginal mean](#def-emmean). For the placebo group in HERS:
 >
 > Show R code
 >
@@ -1152,11 +1152,11 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 > #> 138.32475   1.07528
 > ```
 >
-> The average pattern has a statin [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of 0.5. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its standard error match the `emmeans()` output in [Example 3](#exm-emmean).
+> The average pattern has a statin [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of 0.5. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its standard error match the `emmeans()` output in [Example 3.2](#exm-emmean).
 
 > **NOTE:**
 >
-> **Example 5 (Equal weights and sample weights give different means)** An [estimated marginal mean](#def-emmean) gives equal weight to women with and without statins, but only 37% of the women in the model were taking statins. We can average the two patterns using those [sample proportions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) instead:
+> **Example 3.4 (Equal weights and sample weights give different means)** An [estimated marginal mean](#def-emmean) gives equal weight to women with and without statins, but only 37% of the women in the model were taking statins. We can average the two patterns using those [sample proportions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) instead:
 >
 > Show R code
 >
@@ -1170,7 +1170,7 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 > #> Confidence level used: 0.95
 > ```
 >
-> [Figure 10](#fig-hers-emm-weights) compares the two sets of [estimated marginal means](#def-emmean).
+> [Figure 3.1](#fig-hers-emm-weights) compares the two sets of [estimated marginal means](#def-emmean).
 >
 > > **NOTE:**
 > >
@@ -1190,15 +1190,15 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 > >   )
 > > ```
 > >
-> > [![Estimated mean LDL for the hormone therapy and placebo groups, each with two points and 95% confidence intervals. In both groups the mean with proportional weights is slightly higher than the mean with equal weights. The mean is about 124 to 125 in the hormone therapy group and about 138 to 140 in the placebo group, and the intervals of the two groups do not overlap.](hers-linear-models_files/figure-revealjs/hers-emm-weights-plot-1.png)](hers-linear-models_files/figure-revealjs/hers-emm-weights-plot-1.png "Figure 10: Estimated mean LDL after one year by hormone therapy group in HERS, with equal weights  and with weights proportional to the sample ")
+> > [![Estimated mean LDL for the hormone therapy and placebo groups, each with two points and 95% confidence intervals. In both groups the mean with proportional weights is slightly higher than the mean with equal weights. The mean is about 124 to 125 in the hormone therapy group and about 138 to 140 in the placebo group, and the intervals of the two groups do not overlap.](hers-linear-models_files/figure-revealjs/hers-emm-weights-plot-1.png)](hers-linear-models_files/figure-revealjs/hers-emm-weights-plot-1.png "Figure 3.1: Estimated mean LDL after one year by hormone therapy group in HERS, with equal weights  and with weights proportional to the sample ")
 > >
-> > Figure 10: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean LDL after one year by hormone therapy group in HERS, with equal weights and with weights [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)
+> > Figure 3.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean LDL after one year by hormone therapy group in HERS, with equal weights and with weights [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)
 >
 > Women who took statins had less LDL after one year on average, so giving them more weight reduces the mean. With [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) weights, the placebo mean (140.1 mg/dL) is close to the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the placebo group (139.9 mg/dL).
 
 > **NOTE:**
 >
-> *Remark 3* (Choosing the weights).
+> *Remark 3.1* (Choosing the weights).
 >
 > In an [estimated marginal mean](#def-emmean), the weights decide which [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) the mean describes. Equal weights describe a population in which every combination of the [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) is equally common. That population suits a balanced experiment [\[5\]](#ref-emmeans). In an observational study, shares that match the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) or a population of interest are usually easier to interpret.
 >
@@ -1206,9 +1206,9 @@ A model with several [covariates](../chapters/Intro-to-GLMs.llms.md#def-predicto
 
 > **NOTE:**
 >
-> *Remark 4* (Other packages for estimated marginal means).
+> *Remark 3.2* (Other packages for estimated marginal means).
 >
-> Two other packages compute the [estimated marginal means](#def-emmean) of [Example 3](#exm-emmean):
+> Two other packages compute the [estimated marginal means](#def-emmean) of [Example 3.2](#exm-emmean):
 >
 > Show R code
 >

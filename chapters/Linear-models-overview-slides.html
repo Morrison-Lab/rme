@@ -1376,81 +1376,172 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
           display:block!important;
       }</style></aside></section><section class="slide level2"><h3 id="coefficient-interpretation-1">Coefficient Interpretation</h3>
 <div id="exr-male-coef-intxn-model" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10</strong></span> What is the interpretation of <span class="math inline">\(\beta_{M}\)</span> in <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>?</p>
+<p><span class="theorem-title"><strong>Exercise 10</strong></span> <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> birthweight <span class="math inline">\(\mu(m,a)\)</span> of babies with sex <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(m\)</span> (<span class="math inline">\(m = 1\)</span> for males) and gestational age <span class="math inline">\(a\)</span> weeks.</p>
+<p>Interpret the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_M\)</span>.</p>
 </div>
-</section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>Mean birthweight among males with gestational age 0 weeks: <span id="eq-lm-interact-mean-males-0"><span class="math display">\[
+</section><section class="slide level2"><div id="sol-male-coef-intxn-model" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em> (The male coefficient is the sex difference at gestational age 0). </span><span class="math inline">\(\beta_M\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> in <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.</p>
+<p>For males with gestational age 0 weeks:</p>
+<p><span id="eq-lm-interact-mean-males-0"><span class="math display">\[
 \begin{aligned}
-\mu(1,0) &amp;= {\mathbb{E}\mathopen{}\left[Y|M = 1,A = 0\right]\mathclose{}}\\
-&amp;= \beta_0 + {{\color{red}{\beta_M}}} \cdot 1 + \beta_A \cdot 0 + \beta_{AM}\cdot 1 \cdot 0\\
+\mu(1,0)
+&amp;= {{\mathbb{E}\mathopen{}\left[Y \mid M = 1, A = 0\right]\mathclose{}}}
+\\ &amp;\quad \text{(definition of } \mu(m,a) \text{)}
+\\
+&amp;= \beta_0 + {{\color{red}{\beta_M}}} \cdot 1 + \beta_A \cdot 0 + \beta_{AM} \cdot 1 \cdot 0
+\\ &amp;\quad \text{(substitute into the model)}
+\\
 &amp;= \beta_0 + {{\color{red}{\beta_M}}}
+\\ &amp;\quad \text{(drop the zeros)}
 \end{aligned}
-\tag{24}\]</span></span> Mean birthweight among females with gestational age 0 weeks: <span id="eq-lm-interact-mean-females-0"><span class="math display">\[
+\tag{24}\]</span></span></p>
+<p>For females with gestational age 0 weeks:</p>
+<p><span id="eq-lm-interact-mean-females-0"><span class="math display">\[
 \begin{aligned}
-\mu(0,0) &amp;= {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}}\\
-&amp;= \beta_0 + {{\color{red}{\beta_M}}} \cdot 0 + \beta_A \cdot 0 + \beta_{AM}\cdot 0 \cdot 0\\
+\mu(0,0)
+&amp;= {{\mathbb{E}\mathopen{}\left[Y \mid M = 0, A = 0\right]\mathclose{}}}
+\\ &amp;\quad \text{(definition of } \mu(m,a) \text{)}
+\\
+&amp;= \beta_0 + {{\color{red}{\beta_M}}} \cdot 0 + \beta_A \cdot 0 + \beta_{AM} \cdot 0 \cdot 0
+\\ &amp;\quad \text{(substitute into the model)}
+\\
 &amp;= \beta_0
+\\ &amp;\quad \text{(drop the zeros)}
 \end{aligned}
 \tag{25}\]</span></span></p>
+<p>Subtract:</p>
 <p><span id="eq-lm-interact-male-coef"><span class="math display">\[
 \begin{aligned}
-\beta_{M} &amp;= \mu(1,0) - \mu(0,0) \\
-&amp;= {\mathbb{E}\mathopen{}\left[Y|M = 1,A = 0\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}}
+\mu(1,0) - \mu(0,0)
+&amp;= \mathopen{}\left(\beta_0 + {{\color{red}{\beta_M}}}\right)\mathclose{} - \beta_0
+&amp;&amp; \text{(substitute both means)}
+\\
+&amp;= {{\color{red}{\beta_M}}}
+&amp;&amp; \text{(cancel } \beta_0 \text{)}
 \end{aligned}
-\tag{26}\]</span></span> <span class="math inline">\(\beta_M\)</span> is the difference in mean birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.</p>
+\tag{26}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-interaction-coef" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11</strong></span> What is the interpretation of <span class="math inline">\(\beta_{AM}\)</span> in <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>?</p>
+<p><span class="theorem-title"><strong>Exercise 11</strong></span> <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> birthweight <span class="math inline">\(\mu(m,a)\)</span> of babies with sex <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(m\)</span> (<span class="math inline">\(m = 1\)</span> for males) and gestational age <span class="math inline">\(a\)</span> weeks.</p>
+<p>Interpret the <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">interaction coefficient</a> <span class="math inline">\(\beta_{AM}\)</span>.</p>
 </div>
-</section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>Slope among males: <span id="eq-lm-interact-deriv-males"><span class="math display">\[
+</section><section class="slide level2"><div id="sol-interaction-coef" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em> (The interaction coefficient is the difference between two slopes). </span><span class="math inline">\(\beta_{AM}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> between males and females in the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope of</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> birthweight with respect to gestational age.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> among males is:</p>
+<p><span id="eq-lm-interact-deriv-males"><span class="math display">\[
 \begin{aligned}
-\frac{\partial}{\partial a}\mu(1,a) &amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M\cdot 1 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}}\cdot 1 \cdot a\right)\mathclose{}\\
-&amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot a\right)\mathclose{}\\
-&amp;= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+\frac{\partial}{\partial a}\mu(1,a)
+&amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M \cdot 1 + {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a\right)\mathclose{}
+\\ &amp;\quad \text{(the model)}
+\\
+&amp;= \frac{\partial}{\partial a}\beta_0 + \frac{\partial}{\partial a}\mathopen{}\left(\beta_M \cdot 1\right)\mathclose{} + \frac{\partial}{\partial a}\mathopen{}\left({{\color{teal}{\beta_A}}} \cdot a\right)\mathclose{} + \frac{\partial}{\partial a}\mathopen{}\left({{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a\right)\mathclose{}
+\\ &amp;\quad \text{(linearity)}
+\\
+&amp;= 0 + 0 + {{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+\\ &amp;\quad \text{(differentiate each term)}
+\\
+&amp;= {{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+\\ &amp;\quad \text{(drop the zeros)}
 \end{aligned}
-\tag{27}\]</span></span> or <span id="eq-lm-interact-slope-males"><span class="math display">\[
+\tag{27}\]</span></span></p>
+<p>The slope among females is:</p>
+<p><span id="eq-lm-interact-deriv-females"><span class="math display">\[
 \begin{aligned}
-{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} = &amp;\beta_0 + \beta_M \cdot 1 + {{\color{blue}{\beta_A}}}\cdot(a+1) + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot (a+1)\\
-  &amp;- (\beta_0 + \beta_M \cdot 1 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a)\\
-= &amp;{{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+\frac{\partial}{\partial a}\mu(0,a)
+&amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M \cdot 0 + {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot a\right)\mathclose{}
+\\ &amp;\quad \text{(the model)}
+\\
+&amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + {{\color{teal}{\beta_A}}} \cdot a\right)\mathclose{}
+\\ &amp;\quad \text{(drop the zeros)}
+\\
+&amp;= \frac{\partial}{\partial a}\beta_0 + \frac{\partial}{\partial a}\mathopen{}\left({{\color{teal}{\beta_A}}} \cdot a\right)\mathclose{}
+\\ &amp;\quad \text{(linearity)}
+\\
+&amp;= 0 + {{\color{teal}{\beta_A}}}
+\\ &amp;\quad \text{(differentiate each term)}
+\\
+&amp;= {{\color{teal}{\beta_A}}}
+\\ &amp;\quad \text{(drop the zero)}
 \end{aligned}
 \tag{28}\]</span></span></p>
-<p>Slope among females: <span id="eq-lm-interact-deriv-females"><span class="math display">\[
+<p>Subtract:</p>
+<p><span id="eq-lm-interact-deriv-diff"><span class="math display">\[
 \begin{aligned}
-\frac{\partial}{\partial a}\mu(0,a) &amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M\cdot 0 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}}\cdot 0 \cdot a\right)\mathclose{}\\
-&amp;= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + {{\color{blue}{\beta_A}}}\cdot a\right)\mathclose{}\\
-&amp;= {{\color{blue}{\beta_A}}} \\
+\frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
+&amp;= \mathopen{}\left({{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}\right)\mathclose{} - {{\color{teal}{\beta_A}}}
+&amp;&amp; \text{(substitute both slopes)}
+\\
+&amp;= {{\color{red}{\beta_{AM}}}}
+&amp;&amp; \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
 \end{aligned}
-\tag{29}\]</span></span> or <span id="eq-lm-interact-slope-females"><span class="math display">\[
+\tag{29}\]</span></span></p>
+<hr>
+<p>The same slopes are differences in mean birthweight between babies one week apart in gestational age. Among males:</p>
+<p><span id="eq-lm-interact-slope-males"><span class="math display">\[
 \begin{aligned}
-{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}} = &amp;\beta_0 + \beta_M \cdot 0 + {{\color{blue}{\beta_A}}}\cdot(a+1) + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot (a+1) \\
-&amp;- (\beta_0 + \beta_M \cdot 0 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot a)\\
-= &amp;\beta_0 + {{\color{blue}{\beta_A}}}\cdot(a+1) - (\beta_0 + {{\color{blue}{\beta_A}}}\cdot a)\\
-= &amp;{{\color{blue}{\beta_A}}}
+&amp;{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}
+\\
+&amp;= \mathopen{}\left(\beta_0 + \beta_M \cdot 1 + {{\color{teal}{\beta_A}}} \cdot (a+1) + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot (a+1)\right)\mathclose{}
+\\ &amp;\quad - \mathopen{}\left(\beta_0 + \beta_M \cdot 1 + {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a\right)\mathclose{}
+\\ &amp;\quad \text{(substitute into the model)}
+\\
+&amp;= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot (a+1) - {{\color{red}{\beta_{AM}}}} \cdot a
+\\ &amp;\quad \text{(cancel } \beta_0 \text{ and } \beta_M \text{)}
+\\
+&amp;= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{} + {{\color{red}{\beta_{AM}}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
+\\ &amp;\quad \text{(factor out each coefficient)}
+\\
+&amp;= {{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+\\ &amp;\quad \text{(simplify } (a+1) - a = 1 \text{)}
 \end{aligned}
 \tag{30}\]</span></span></p>
-<p>Difference in slopes: <span id="eq-lm-interact-deriv-diff"><span class="math display">\[
+<p>Among females:</p>
+<p><span id="eq-lm-interact-slope-females"><span class="math display">\[
 \begin{aligned}
-\frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a) &amp;= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}} - {{\color{blue}{\beta_A}}}\\
-&amp;= {{\color{red}{\beta_{AM}}}}
+&amp;{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
+\\
+&amp;= \mathopen{}\left(\beta_0 + \beta_M \cdot 0 + {{\color{teal}{\beta_A}}} \cdot (a+1) + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot (a+1)\right)\mathclose{}
+\\ &amp;\quad - \mathopen{}\left(\beta_0 + \beta_M \cdot 0 + {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot a\right)\mathclose{}
+\\ &amp;\quad \text{(substitute into the model)}
+\\
+&amp;= \mathopen{}\left(\beta_0 + {{\color{teal}{\beta_A}}} \cdot (a+1)\right)\mathclose{} - \mathopen{}\left(\beta_0 + {{\color{teal}{\beta_A}}} \cdot a\right)\mathclose{}
+\\ &amp;\quad \text{(drop the zeros)}
+\\
+&amp;= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a
+\\ &amp;\quad \text{(cancel } \beta_0 \text{)}
+\\
+&amp;= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
+\\ &amp;\quad \text{(factor out } {{\color{teal}{\beta_A}}} \text{)}
+\\
+&amp;= {{\color{teal}{\beta_A}}}
+\\ &amp;\quad \text{(simplify } (a+1) - a = 1 \text{)}
 \end{aligned}
-\tag{31}\]</span></span> or <span id="eq-lm-interact-slope-diff"><span class="math display">\[
+\tag{31}\]</span></span></p>
+<p>Subtract:</p>
+<p><span id="eq-lm-interact-slope-diff"><span class="math display">\[
 \begin{aligned}
-({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}) - ({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}) &amp;= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}} - {{\color{blue}{\beta_A}}}\\
+&amp;\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}\right)\mathclose{}
+\\ &amp;\quad - \mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\right)\mathclose{}
+\\
+&amp;= \mathopen{}\left({{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}\right)\mathclose{} - {{\color{teal}{\beta_A}}}
+\\ &amp;\quad \text{(substitute both differences)}
+\\
 &amp;= {{\color{red}{\beta_{AM}}}}
+\\ &amp;\quad \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
 \end{aligned}
 \tag{32}\]</span></span></p>
-<p>Therefore <span id="eq-lm-interact-coef"><span class="math display">\[
+<p>Both versions give <span class="math inline">\(\beta_{AM}\)</span>:</p>
+<p><span id="eq-lm-interact-coef"><span class="math display">\[
 \begin{aligned}
-\beta_{AM} = &amp;\frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)\\
-= &amp;({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}})\\
-&amp;- ({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}})
+{{\color{red}{\beta_{AM}}}}
+&amp;= \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
+\\ &amp;\quad \text{(difference in slopes)}
+\\
+&amp;= \mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}\right)\mathclose{}
+\\ &amp;\quad - \mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\right)\mathclose{}
+\\ &amp;\quad \text{(difference in one-week differences)}
 \end{aligned}
 \tag{33}\]</span></span></p>
-<p><span class="math inline">\(\beta_{AM}\)</span> is the difference in slope of mean birthweight with respect to gestational age between males and females.</p>
 </div>
 </section><section class="slide level2"><h3 id="compare-coefficient-interpretations">Compare coefficient interpretations</h3>
 <div id="tbl-compare-coef-interps" class="quarto-float quarto-figure quarto-figure-center">
@@ -1898,7 +1989,7 @@ Figure&nbsp;7: HDL cholesterol against triglycerides in HERS, with the <a href="
 <p>Write each <span class="math inline">\(\gamma\)</span> in terms of the <span class="math inline">\(\beta\)</span>s.</p>
 </div>
 </section><section class="slide level2"><div id="sol-rescaling-interaction" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em> (Coefficients after rescaling gestational age). </span>Substitute <span class="math inline">\(a = a^* + 32\)</span> in <a href="#/eq-BW-lm-interact" class="quarto-xref">Equation&nbsp;19</a>:</p>
+<p><span class="proof-title"><em>Solution 3</em> (Coefficients after rescaling gestational age). </span>Substitute <span class="math inline">\(a = a^* + 32\)</span> in <a href="#/eq-BW-lm-interact" class="quarto-xref">Equation&nbsp;19</a>:</p>
 <p><span id="eq-lm-rescaled-expand"><span class="math display">\[
 \begin{aligned}
 &amp;{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A^*=a^*\right]\mathclose{}}}
@@ -1933,7 +2024,7 @@ Figure&nbsp;7: HDL cholesterol against triglycerides in HERS, with the <a href="
 <p><span class="theorem-title"><strong>Exercise 13 (Interpretations after rescaling gestational age)</strong></span> Interpret each <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of the rescaled model in <a href="#/eq-BW-lm-interact-rescaled" class="quarto-xref">Equation&nbsp;40</a>, where <span class="math inline">\(A^*\)</span> is the gestational age in weeks minus 32.</p>
 </div>
 </section><section class="slide level2"><div id="sol-rescaled-coef-interp" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em> (Interpretations after rescaling gestational age). </span><a href="#/tbl-compare-coef-interps" class="quarto-xref">Table&nbsp;5</a> interprets the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the original model. The rescaled model has the same form, so the same interpretations hold with <span class="math inline">\(A^*\)</span> in place of <span class="math inline">\(A\)</span>. Setting <span class="math inline">\(A^* = 0\)</span> is the same as setting <span class="math inline">\(A = 32\)</span> weeks.</p>
+<p><span class="proof-title"><em>Solution 4</em> (Interpretations after rescaling gestational age). </span><a href="#/tbl-compare-coef-interps" class="quarto-xref">Table&nbsp;5</a> interprets the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the original model. The rescaled model has the same form, so the same interpretations hold with <span class="math inline">\(A^*\)</span> in place of <span class="math inline">\(A\)</span>. Setting <span class="math inline">\(A^* = 0\)</span> is the same as setting <span class="math inline">\(A = 32\)</span> weeks.</p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> with respect to <span class="math inline">\(A^*\)</span> is also the slope with respect to <span class="math inline">\(A\)</span>. For females:</p>
 <p><span id="eq-lm-rescaled-age-slope"><span class="math display">\[
 \begin{aligned}
@@ -2002,7 +2093,7 @@ Table&nbsp;8: Interpretations of the <a href="../chapters/Intro-to-GLMs.html#def
 <p>Explain which coefficients change, and why the others stay the same.</p>
 </div>
 </section><section class="slide level2"><div id="sol-rescaled-coef-pattern" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em> (Coefficients that rescaling changes). </span>Rescaling <span class="math inline">\(A\)</span> moves the reference age from <span class="math inline">\(A = 0\)</span> weeks to <span class="math inline">\(A = 32\)</span> weeks.</p>
+<p><span class="proof-title"><em>Solution 5</em> (Coefficients that rescaling changes). </span>Rescaling <span class="math inline">\(A\)</span> moves the reference age from <span class="math inline">\(A = 0\)</span> weeks to <span class="math inline">\(A = 32\)</span> weeks.</p>
 <ul>
 <li>
 <strong><a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficients</a> that change:</strong> <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_M\)</span> describe <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional means</a> at <span class="math inline">\(A = 0\)</span>. After rescaling, <span class="math inline">\(\gamma_0\)</span> and <span class="math inline">\(\gamma_M\)</span> describe the same quantities at <span class="math inline">\(A = 32\)</span>.</li>
@@ -3251,7 +3342,7 @@ Figure&nbsp;13: Mean birthweight by sex, and the gap between the sexes, in the <
 <p>At what gestational age does the fitted model give males and females the same mean birthweight?</p>
 </div>
 </section><section class="slide level2"><div id="sol-intxn-zero-gap" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em> (Finding the age with no estimated gap). </span></p>
+<p><span class="proof-title"><em>Solution 6</em> (Finding the age with no estimated gap). </span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>zero_age <span class="ot">&lt;-</span> <span class="sc">-</span>b2[[<span class="st">"sexmale"</span>]] <span class="sc">/</span> b2[[<span class="st">"sexmale:age"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -3357,38 +3448,38 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </section><section class="slide level2"><p><span id="eq-linreg-loglik"><span class="math display">\[
 \begin{aligned}
 \ell
-&amp;\stackrel{\text{def}}{=}\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)
-&amp;&amp; \text{(definition of total log-likelihood)}
+&amp;\stackrel{\text{def}}{=}\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2) % &lt;!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from --&gt;
+\\ &amp;\quad \text{(definition of total log-likelihood)}
 \\
-&amp;\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)\right\}\mathclose{}}
-&amp;&amp; \text{(logarithm of likelihood function)}
+&amp;\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)\right\}\mathclose{}} % &lt;!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from --&gt;
+\\ &amp;\quad \text{(logarithm of likelihood function)}
 \\
 &amp;= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^n\mathcal{L}_i\right\}\mathclose{}}
-&amp;&amp; \text{(substitute product likelihood)}
+\\ &amp;\quad \text{(substitute product likelihood)}
 \\
 &amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathcal{L}_i\right\}\mathclose{}}
-&amp;&amp; \text{(logarithm of product is sum of logs)}
+\\ &amp;\quad \text{(logarithm of product is sum of logs)}
 \\
 &amp;= \sum_{i=1}^n\ell_i
-&amp;&amp; \text{(substitute individual log-likelihood symbol)}
+\\ &amp;\quad \text{(substitute individual log-likelihood symbol)}
 \\
 &amp;= \sum_{i=1}^n\mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} -\frac{1}{2\sigma^2}\varepsilon_i^2\right)\mathclose{}
-&amp;&amp; \text{(substitute explicit log-likelihood form)}
+\\ &amp;\quad \text{(substitute explicit log-likelihood form)}
 \\
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\varepsilon_i^2
-&amp;&amp; \text{(distribute summation)}
+\\ &amp;\quad \text{(distribute summation)}
 \\
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}
-&amp;&amp; \text{(express sum of squared deviations as dot product)}
+\\ &amp;\quad \text{(express sum of squared deviations as dot product)}
 \\
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\mathopen{}\left((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}) \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})\right)\mathclose{}
-&amp;&amp; \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\text{)}
+\\ &amp;\quad \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\text{)}
 \\
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\mathopen{}\left((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right)\mathclose{}
-&amp;&amp; \text{(substitute mean vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}= \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+\\ &amp;\quad \text{(substitute mean vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}= \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \\
-&amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2
-&amp;&amp; \text{(return to scalar summation form)}
+&amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n{\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}}^2
+\\ &amp;\quad \text{(return to scalar summation form)}
 \end{aligned}
 \tag{57}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-loglik" class="theorem example">
@@ -3549,22 +3640,22 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
 \]</span></span></p>
 <p>Assume the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a> <span class="math inline">\(p+1\)</span>. This rank condition <a href="https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible" class="cross-site-xref">implies</a> that <span class="math inline">\(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} = {\mathbf{X}}^{\top}\mathbf{X}\)</span> is an <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix" class="cross-site-xref">invertible</a> <span class="math inline">\((p+1) \times (p+1)\)</span> matrix. To solve for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, use the identity <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
-<p><span id="eqn-55942727" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-linreg-normal-solution"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
-&amp;&amp; \text{(factor out vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+\\ &amp;\quad \text{(factor out vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \\
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;= \mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}^{-1}\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
-&amp;&amp; \text{(multiply by inverse matrix)}
+\\ &amp;\quad \text{(multiply by inverse matrix)}
 \\
 \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 &amp;= \mathopen{}\left(\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n \times (p+1)}\right)\mathclose{}^{-1}
 \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n \times 1}
-&amp;&amp; \text{(matrix formulation of ordinary least squares / MLE vector)}
+\\ &amp;\quad \text{(matrix form of the least squares estimate, the MLE)}
 \end{aligned}
-\]</span></span></p>
+\tag{58}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-ols-by-hand" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Solving the score equation for the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example solves one linear system. -->
@@ -3635,7 +3726,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \end{aligned}
 \]</span></span></p>
 <p>Expressed as a summation, the <a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian">Hessian matrix</a> is given by:</p>
-<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{58}\]</span></span></p>
+<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{59}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-hessian" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Hessian of the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one matrix from the data. -->
@@ -3664,14 +3755,15 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p>The total log-likelihood gradient with respect to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is:</p>
 <p><span id="eq-linreg-score"><span class="math display">\[
 \begin{aligned}
-\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)
-&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)
+&amp;\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)
+\\
+&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2) % &lt;!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from --&gt;
 &amp;&amp; \text{(definition of score vector)}
 \\
-&amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2\right)\mathclose{}
+&amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n{\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}}^2\right)\mathclose{}
 &amp;&amp; \text{(substitute scalar sum of squares)}
 \end{aligned}
-\tag{59}\]</span></span></p>
+\tag{60}\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>Let’s switch to matrix-vector notation:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3688,19 +3780,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^n(y_i - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})^2 = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 \]</span></span></p>
 </section><section class="slide level2"><p>Expanding this quadratic vector form gives:</p>
-<p><span id="eqn-50765a23" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-linreg-ssd-expanded"><span class="math display">\[
 \begin{aligned}
-{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+&amp;{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+\\
 &amp;= \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top}\right)\mathclose{}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-&amp;&amp; \text{(transpose of difference)}
+\\ &amp;\quad \text{(transpose of difference)}
 \\
-&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&amp;&amp; \text{(expand matrix product)}
+&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} {\mathbf{X}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\\ &amp;\quad \text{(expand matrix product)}
 \\
-&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- 2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&amp;&amp; \text{(combine scalar transpose terms } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - 2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} {\mathbf{X}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\\ &amp;\quad \text{(combine scalar transpose terms } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\]</span></span></p>
+\tag{61}\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>We will use some results from <a href="https://morrison-lab.github.io/mds/vector-calculus.html">vector calculus</a>:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3715,26 +3808,27 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
       }</style></aside><p>Differentiating each term in the expanded sum-of-squared-deviations quadratic form with respect to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
 <p><span id="eq-scorefun-linreg"><span class="math display">\[
 \begin{aligned}
-\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n(y_i - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})^2\right)\mathclose{}
+&amp;\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n{\mathopen{}\left(y_i - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^2\right)\mathclose{}
+\\
 &amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-&amp;&amp; \text{(express in matrix vector form)}
+\\ &amp;\quad \text{(express in matrix vector form)}
 \\
-&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- 2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-&amp;&amp; \text{(substitute expanded form)}
+&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - 2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} {\mathbf{X}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+\\ &amp;\quad \text{(substitute expanded form)}
 \\
-&amp;= \mathbf{0}_{(p+1) \times 1} - 2{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ 2{\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&amp;&amp; \text{(matrix derivatives w.r.t. } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+&amp;= \mathbf{0}_{(p+1) \times 1} - 2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + 2{\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\\ &amp;\quad \text{(matrix derivatives w.r.t. } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \\
 &amp;= -2{\mathbf{X}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-&amp;&amp; \text{(factor out } -2{\mathbf{X}}^{\top}\text{)}
+\\ &amp;\quad \text{(factor out } -2{\mathbf{X}}^{\top}\text{)}
 \\
-&amp;= -2{\mathbf{X}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}})
-&amp;&amp; \text{(substitute conditional mean } {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid \mathbf{X}\right]\mathclose{}} = \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+&amp;= -2{\mathbf{X}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}} \mid\mathbf{X}\right]\mathclose{}}})
+\\ &amp;\quad \text{(substitute conditional mean } {{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}} \mid\mathbf{X}\right]\mathclose{}}} = \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \\
 &amp;= -2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
-&amp;&amp; \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+\\ &amp;\quad \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{60}\]</span></span></p>
+\tag{62}\]</span></span></p>
 <p>Multiplying the sum-of-squared-deviations gradient by the scalar factor <span class="math inline">\(-\frac{1}{2\sigma^2}\)</span> yields the full log-likelihood score vector <span class="math inline">\(\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
 <p><span id="eqn-e380c724" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -3892,7 +3986,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= 3225.7
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{61}\]</span></span></p>
+\tag{63}\]</span></span></p>
 <p>Without rounding the coefficients, the answer is 3225.5 grams.</p>
 <p><code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> does the same calculation:</p>
 <div class="cell">
@@ -3975,7 +4069,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-\tag{62}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <p>where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-log" class="theorem exercise">
@@ -3984,8 +4078,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \ell
 = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-\tag{63}\]</span></span></p>
-<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;63</a>.</p>
+\tag{65}\]</span></span></p>
+<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;65</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-log-solution"><span class="math display">\[
@@ -3999,7 +4093,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{\operatorname{RSS}}{2\sigma^2}
 \end{aligned}
-\tag{64}\]</span></span></p>
+\tag{66}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-ols" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 19 (Maximizing the log-likelihood over the coefficients)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell\)</span> of <a href="#/exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;18</a>, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
@@ -4019,14 +4113,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\
 \sum_{i=1}^nx_i y_i &amp;= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
 \end{aligned}
-\tag{65}\]</span></span></p>
+\tag{67}\]</span></span></p>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></p>
 <p><span id="eq-prac-linreg-score-loglik"><span class="math display">\[
 \ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-\tag{66}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <p><strong>Score with respect to <span class="math inline">\(\beta_0\)</span>:</strong></p>
 <p><span id="eq-prac-linreg-score-intercept"><span class="math display">\[
 \begin{aligned}
@@ -4040,7 +4134,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
 &amp;&amp; \text{(cancel the 2 and the signs)}
 \end{aligned}
-\tag{67}\]</span></span></p>
+\tag{69}\]</span></span></p>
 <p>Setting this score to zero gives the first <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equation</a>:</p>
 <p><span id="eq-prac-linreg-first-normal"><span class="math display">\[
 \begin{aligned}
@@ -4056,7 +4150,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^ny_i &amp;= n\beta_0 + \beta_1\sum_{i=1}^nx_i
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{68}\]</span></span></p>
+\tag{70}\]</span></span></p>
 <p><strong>Score with respect to <span class="math inline">\(\beta_1\)</span>:</strong></p>
 <p><span id="eq-prac-linreg-score-slope"><span class="math display">\[
 \begin{aligned}
@@ -4070,7 +4164,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
 &amp;&amp; \text{(cancel the 2 and the signs)}
 \end{aligned}
-\tag{69}\]</span></span></p>
+\tag{71}\]</span></span></p>
 <p>Setting this score to zero gives the second normal equation:</p>
 <p><span id="eq-prac-linreg-second-normal"><span class="math display">\[
 \begin{aligned}
@@ -4086,7 +4180,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^nx_i y_i &amp;= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{70}\]</span></span></p>
+\tag{72}\]</span></span></p>
 <p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-slr-closed-form" class="theorem exercise">
@@ -4106,7 +4200,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 {\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
 \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-\tag{71}\]</span></span></p>
+\tag{73}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
 <p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
@@ -4120,20 +4214,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 &amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\tag{72}\]</span></span></p>
+\tag{74}\]</span></span></p>
 <p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
 <p><span id="eq-slr-slope-closed-form"><span class="math display">\[
 \hat{\beta}_{1}
 = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-\tag{73}\]</span></span></p>
+\tag{75}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 22 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
 <p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="#/def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
 \mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-\tag{74}\]</span></span></p>
+\tag{76}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -4181,7 +4275,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
 \\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{75}\]</span></span></p>
+\tag{77}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-assumption" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 26 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>

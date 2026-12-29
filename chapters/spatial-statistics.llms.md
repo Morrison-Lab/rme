@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -109,7 +109,7 @@ legend_text_size <- 9
 run_graphs <- TRUE
 ```
 
-Much epidemiologic [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) comes with locations: a patient’s county, a sampled well, a clinic with a reported case. Nearby places often have similar [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), because they share soil, weather, laws, and neighbors. Methods for [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can then make [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) too small [\[1, Sec. 7.4\]](#ref-rms2e), as [Theorem 2](#thm-correlated-mean) shows for the mean.
+Much epidemiologic [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) comes with locations: a patient’s county, a sampled well, a clinic with a reported case. Nearby places often have similar [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), because they share soil, weather, laws, and neighbors. Methods for [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can then make [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) too small [\[1, Sec. 7.4\]](#ref-rms2e), as [Theorem 3.1](#thm-correlated-mean) shows for the mean.
 
 The main sources are Wood [\[2\]](#ref-wood2017generalized) and Rothman et al. [\[3, Ch. 30\]](#ref-me4).
 
@@ -187,7 +187,7 @@ plot_counties <- function(values, legend) {
 
 > **NOTE:**
 >
-> **Example 1 (Radon in the counties of Minnesota)** The [radon data](../chapters/intro-multilevel-models.llms.md#exm-radon-data) hold 919 houses in 85 counties. Basement readings run higher than first-floor readings, so we compare each house with all houses measured on the same floor. A county’s relative radon is the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of radon in its houses, minus the overall mean for the same floors.
+> **Example 1.1 (Radon in the counties of Minnesota)** The [radon data](../chapters/intro-multilevel-models.llms.md#exm-radon-data) hold 919 houses in 85 counties. Basement readings run higher than first-floor readings, so we compare each house with all houses measured on the same floor. A county’s relative radon is the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of radon in its houses, minus the overall mean for the same floors.
 >
 > > **NOTE:**
 > >
@@ -197,21 +197,21 @@ plot_counties <- function(values, legend) {
 > > plot_counties(counties$log_radon, "Relative\nlog radon")
 > > ```
 > >
-> > [![Map of Minnesota with one color per county. Most counties in the south and west are orange, for more radon than average. Most counties in the northeast are blue, for less radon than average. Two counties are grey, for no measurements.](spatial-statistics_files/figure-revealjs/radon-map-1.png)](spatial-statistics_files/figure-revealjs/radon-map-1.png "Figure 1: Radon in each Minnesota county, relative to all houses measured on the same floors, in natural log units. The two gray counties have no measurements. Each axis is 0 near the middle of the state. The county outlines come from the maps R package [@becker2026maps].")
+> > [![Map of Minnesota with one color per county. Most counties in the south and west are orange, for more radon than average. Most counties in the northeast are blue, for less radon than average. Two counties are grey, for no measurements.](spatial-statistics_files/figure-revealjs/radon-map-1.png)](spatial-statistics_files/figure-revealjs/radon-map-1.png "Figure 1.1: Radon in each Minnesota county, relative to all houses measured on the same floors, in natural log units. The two gray counties have no measurements. Each axis is 0 near the middle of the state. The county outlines come from the maps R package [@becker2026maps].")
 > >
-> > Figure 1: Radon in each Minnesota county, relative to all houses measured on the same floors, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units. The two gray counties have no measurements. Each axis is 0 near the middle of the state. The county outlines come from the `maps` R package [\[4\]](#ref-becker2026maps).
+> > Figure 1.1: Radon in each Minnesota county, relative to all houses measured on the same floors, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units. The two gray counties have no measurements. Each axis is 0 near the middle of the state. The county outlines come from the `maps` R package [\[4\]](#ref-becker2026maps).
 >
-> In [Figure 1](#fig-radon-map), neighboring counties tend to have similar colors. The pattern is clearest in the northeast, where every county has low radon.
+> In [Figure 1.1](#fig-radon-map), neighboring counties tend to have similar colors. The pattern is clearest in the northeast, where every county has low radon.
 
 > **NOTE:**
 >
-> **Definition 1 (Spatial autocorrelation, spatial dependence)**
+> **Definition 1.1 (Spatial autocorrelation, spatial dependence)**
 >
 > A variable has **spatial autocorrelation**, also called **spatial dependence**, if its values at nearby places tend to be more alike, or less alike, than [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) values would be [\[3, Ch. 30\]](#ref-me4), [\[5\]](#ref-wikipedia_spatial_analysis).
 
 > **NOTE:**
 >
-> **Example 2 (Each county and its neighbors)**
+> **Example 1.2 (Each county and its neighbors)**
 >
 > Show R code
 >
@@ -223,7 +223,7 @@ plot_counties <- function(values, legend) {
 > high_neighbors <- counties$neighbor_radon > 0
 > ```
 >
-> [Figure 2](#fig-neighbor-means) compares each county with the mean of its neighbors. The mean of the neighbors is positive for 43 of the 50 counties with positive relative radon, and for only 17 of the 35 other counties. This contrast suggests that radon has positive [spatial autocorrelation](#def-spatial-autocorrelation) in Minnesota.
+> [Figure 1.2](#fig-neighbor-means) compares each county with the mean of its neighbors. The mean of the neighbors is positive for 43 of the 50 counties with positive relative radon, and for only 17 of the 35 other counties. This contrast suggests that radon has positive [spatial autocorrelation](#def-spatial-autocorrelation) in Minnesota.
 >
 > > **NOTE:**
 > >
@@ -244,9 +244,9 @@ plot_counties <- function(values, legend) {
 > >   )
 > > ```
 > >
-> > [![Scatterplot with one point per county. The horizontal axis is the county's relative log radon, and the vertical axis is the mean of its neighbors. The points are widely scattered around a line that rises from left to right.](spatial-statistics_files/figure-revealjs/neighbor-means-plot-1.png)](spatial-statistics_files/figure-revealjs/neighbor-means-plot-1.png "Figure 2: Relative radon in each Minnesota county and the mean for the counties on its borders, in natural log units, with a least-squares line.")
+> > [![Scatterplot with one point per county. The horizontal axis is the county's relative log radon, and the vertical axis is the mean of its neighbors. The points are widely scattered around a line that rises from left to right.](spatial-statistics_files/figure-revealjs/neighbor-means-plot-1.png)](spatial-statistics_files/figure-revealjs/neighbor-means-plot-1.png "Figure 1.2: Relative radon in each Minnesota county and the mean for the counties on its borders, in natural log units, with a least-squares line.")
 > >
-> > Figure 2: Relative radon in each Minnesota county and the mean for the counties on its borders, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units, with a [least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+> > Figure 1.2: Relative radon in each Minnesota county and the mean for the counties on its borders, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units, with a [least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
 
 # 2 Measuring spatial autocorrelation
 
@@ -256,16 +256,16 @@ A single number for the pattern on a map lets us ask whether the pattern could b
 
 > **NOTE:**
 >
-> **Definition 2 (Spatial weight)**
+> **Definition 2.1 (Spatial weight)**
 >
 > The **spatial weight** $w_{ij}$ says how strongly place $i$ is connected to place $j$ [\[6\]](#ref-wikipedia_spatial_weight_matrix). A place isn’t its own neighbor, so $w_{ii} = 0$. One common choice is the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of a shared border:
 >
 > $$w_{ij} \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(i \text{ and } j \text{ share a border}\right)\mathclose{}}
-> \tag{1}$$
+> \tag{2.1}$$
 
 > **NOTE:**
 >
-> **Example 3 (Four districts in a row)**
+> **Example 2.1 (Four districts in a row)**
 >
 > Districts A, B, C, and D lie along a road, and each one borders the next. Their [spatial weights](#def-spatial-weights) are:
 >
@@ -287,7 +287,7 @@ A single number for the pattern on a map lets us ask whether the pattern could b
 
 > **NOTE:**
 >
-> **Definition 3 (Moran’s I)**
+> **Definition 2.2 (Moran’s I)**
 >
 > **Moran’s I** describes the [spatial autocorrelation](#def-spatial-autocorrelation) of a set of values [\[7\]](#ref-wikipedia_morans_i), [\[8\]](#ref-moran1950notes). For values $y_1, \ldots, y_n$, not all equal, with [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${\bar{y}}$ and [spatial weights](#def-spatial-weights) $w_{ij}$ with a positive [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation),
 >
@@ -295,11 +295,11 @@ A single number for the pattern on a map lets us ask whether the pattern could b
 > \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}}
 > \cdot
 > \frac{\sum_{i=1}^n\sum_{j=1}^nw_{ij} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}} {\mathopen{}\left(y_j - {\bar{y}}\right)\mathclose{}}}{\sum_{i=1}^n{\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}^{2}}
-> \tag{2}$$
+> \tag{2.2}$$
 
 > **NOTE:**
 >
-> **Example 4 (Two arrangements of the same four values)**
+> **Example 2.2 (Two arrangements of the same four values)**
 >
 > Show R code
 >
@@ -318,7 +318,7 @@ A single number for the pattern on a map lets us ask whether the pattern could b
 > #>    0.333333   -0.866667
 > ```
 >
-> [Figure 3](#fig-morans-i) shows two ways to give the values 2, 4, 6, and 8 to the districts of [Example 3](#exm-spatial-weights). When the values are sorted, bordering districts are alike, and [Moran’s I](#def-morans-i) is positive. When high and low values alternate, bordering districts are unlike each other, and Moran’s I is negative.
+> [Figure 2.1](#fig-morans-i) shows two ways to give the values 2, 4, 6, and 8 to the districts of [Example 2.1](#exm-spatial-weights). When the values are sorted, bordering districts are alike, and [Moran’s I](#def-morans-i) is positive. When high and low values alternate, bordering districts are unlike each other, and Moran’s I is negative.
 >
 > > **NOTE:**
 > >
@@ -358,9 +358,9 @@ A single number for the pattern on a map lets us ask whether the pattern could b
 > >   )
 > > ```
 > >
-> > [![Two rows of four squares, for districts A to D. In the first row, the squares hold 8, 6, 4 and 2 and the color fades from left to right. In the second row, the squares hold 8, 2, 6 and 4 and dark and light squares alternate.](spatial-statistics_files/figure-revealjs/morans-i-plot-1.png)](spatial-statistics_files/figure-revealjs/morans-i-plot-1.png "Figure 3: Two arrangements of the values 2, 4, 6, and 8 in the four districts, with Moran’s I for each arrangement.")
+> > [![Two rows of four squares, for districts A to D. In the first row, the squares hold 8, 6, 4 and 2 and the color fades from left to right. In the second row, the squares hold 8, 2, 6 and 4 and dark and light squares alternate.](spatial-statistics_files/figure-revealjs/morans-i-plot-1.png)](spatial-statistics_files/figure-revealjs/morans-i-plot-1.png "Figure 2.1: Two arrangements of the values 2, 4, 6, and 8 in the four districts, with Moran’s I for each arrangement.")
 > >
-> > Figure 3: Two arrangements of the values 2, 4, 6, and 8 in the four districts, with [Moran’s I](#def-morans-i) for each arrangement.
+> > Figure 2.1: Two arrangements of the values 2, 4, 6, and 8 in the four districts, with [Moran’s I](#def-morans-i) for each arrangement.
 
 ## 2.2 Moran’s I without a pattern
 
@@ -368,13 +368,13 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 
 > **NOTE:**
 >
-> **Exercise 1 (Two places after a shuffle)** Three places have the values 1, 2, and 3, with [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 2. We shuffle the three values over the three places, with all 6 orders equally likely.
+> **Exercise 2.1 (Two places after a shuffle)** Three places have the values 1, 2, and 3, with [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 2. We shuffle the three values over the three places, with all 6 orders equally likely.
 >
 > What is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the first place’s value minus 2, times the second place’s value minus 2?
 
 > **NOTE:**
 >
-> *Solution 1* (Two places after a shuffle). The values minus their [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) are $-1$, $0$, and $1$. In four orders, one of the first two places gets a $0$, so the product is $0$. In the other two orders, the product is $-1$. The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the product is
+> *Solution 2.1* (Two places after a shuffle). The values minus their [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) are $-1$, $0$, and $1$. In four orders, one of the first two places gets a $0$, so the product is $0$. In the other two orders, the product is $-1$. The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the product is
 >
 > $$\begin{aligned}
 > \frac{4 \cdot 0 + 2 \cdot (-1)}{6}
@@ -383,16 +383,16 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > \\ &= -\frac{1}{3}
 > \\ &\quad \text{(cancel the 2)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{2.3}$$
 >
 > The answer is negative. If one place gets a high value, the values left for the others are smaller on average.
 
 > **NOTE:**
 >
-> **Theorem 1 (Moran’s I is negative on average when the values are shuffled)** Take at least two values, not all equal, one for each of $n$ places. Shuffle the values over the places, with every order equally likely. Let $I$ be [Moran’s I](#def-morans-i) of the shuffled values, for [spatial weights](#def-spatial-weights) $w_{ij}$ with a positive [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $I$ is negative, and depends only on the number of places:
+> **Theorem 2.1 (Moran’s I is negative on average when the values are shuffled)** Take at least two values, not all equal, one for each of $n$ places. Shuffle the values over the places, with every order equally likely. Let $I$ be [Moran’s I](#def-morans-i) of the shuffled values, for [spatial weights](#def-spatial-weights) $w_{ij}$ with a positive [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $I$ is negative, and depends only on the number of places:
 >
 > $${\mathbb{E}\mathopen{}\left[I\right]\mathclose{}} = -\frac{1}{n- 1}
-> \tag{4}$$
+> \tag{2.4}$$
 >
 > With many places, the expected value is close to 0.
 
@@ -415,7 +415,7 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > \\ &= -\frac{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}{n(n-1)}
 > \\ &\quad \text{(simplify)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{2.5}$$
 >
 > Now take the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of [Moran’s I](#def-morans-i):
 >
@@ -438,11 +438,11 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > \\ &= -\frac{1}{n-1}
 > \\ &\quad \text{(cancel the weights and } n\text{)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{2.6}$$
 
 > **NOTE:**
 >
-> **Example 5 (All orders of four values)**
+> **Example 2.3 (All orders of four values)**
 >
 > Show R code
 >
@@ -455,7 +455,7 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > #> 24.000000 -0.333333
 > ```
 >
-> [Figure 4](#fig-all-orders) shows [Moran’s I](#def-morans-i) for every order of the values 2, 4, 6, and 8 in the districts of [Example 3](#exm-spatial-weights). The mean of the 24 values is -0.333. [Theorem 1](#thm-morans-i-mean) gives the same number, $-1 / (4 - 1)$.
+> [Figure 2.2](#fig-all-orders) shows [Moran’s I](#def-morans-i) for every order of the values 2, 4, 6, and 8 in the districts of [Example 2.1](#exm-spatial-weights). The mean of the 24 values is -0.333. [Theorem 2.1](#thm-morans-i-mean) gives the same number, $-1 / (4 - 1)$.
 >
 > > **NOTE:**
 > >
@@ -469,13 +469,13 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > >   ggplot2::labs(x = "Moran's I", y = "Number of orders")
 > > ```
 > >
-> > [![Bar chart of Moran's I over the 24 orders of four values. The bars run from -1 to 0.33. A dashed line marks the mean, at -0.33.](spatial-statistics_files/figure-revealjs/all-orders-plot-1.png)](spatial-statistics_files/figure-revealjs/all-orders-plot-1.png "Figure 4: Moran’s I for each order of the values 2, 4, 6, and 8 in the four districts. The dashed line marks the mean.")
+> > [![Bar chart of Moran's I over the 24 orders of four values. The bars run from -1 to 0.33. A dashed line marks the mean, at -0.33.](spatial-statistics_files/figure-revealjs/all-orders-plot-1.png)](spatial-statistics_files/figure-revealjs/all-orders-plot-1.png "Figure 2.2: Moran’s I for each order of the values 2, 4, 6, and 8 in the four districts. The dashed line marks the mean.")
 > >
-> > Figure 4: [Moran’s I](#def-morans-i) for each order of the values 2, 4, 6, and 8 in the four districts. The dashed line marks the mean.
+> > Figure 2.2: [Moran’s I](#def-morans-i) for each order of the values 2, 4, 6, and 8 in the four districts. The dashed line marks the mean.
 
 > **NOTE:**
 >
-> **Example 6 (A permutation test for the radon map)**
+> **Example 2.4 (A permutation test for the radon map)**
 >
 > Show R code
 >
@@ -494,7 +494,7 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > #> 0.233027 0.001000
 > ```
 >
-> If location had nothing to do with radon, every shuffle of the county values would be as likely as the observed map. [Moran’s I](#def-morans-i) over all shuffles is its [permutation distribution](https://morrison-lab.github.io/sds/permutation-tests.html#def-permutation-distribution). There are too many shuffles to list, so [Figure 5](#fig-radon-permutation) uses [randomly](https://morrison-lab.github.io/pds/notation.html#def-random) chosen ones, 999 in all. We chose 30 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) for the [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram): fewer would hide detail, and more would make the heights of the bars noisier. Moran’s I for the observed map is 0.23. The value to compare it with isn’t 0 but the mean over all shuffles, which is -0.012 by [Theorem 1](#thm-morans-i-mean). Of the 999 shuffled maps, 0 have a Moran’s I as large as the observed map. The [Monte Carlo](https://morrison-lab.github.io/sds/permutation-tests.html#def-monte-carlo-p-value) $p$-value for positive [spatial autocorrelation](#def-spatial-autocorrelation) is therefore 0.001, and no $p$-value from 999 shuffles can be smaller than 0.001.
+> If location had nothing to do with radon, every shuffle of the county values would be as likely as the observed map. [Moran’s I](#def-morans-i) over all shuffles is its [permutation distribution](https://morrison-lab.github.io/sds/permutation-tests.html#def-permutation-distribution). There are too many shuffles to list, so [Figure 2.3](#fig-radon-permutation) uses [randomly](https://morrison-lab.github.io/pds/notation.html#def-random) chosen ones, 999 in all. We chose 30 [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) for the [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram): fewer would hide detail, and more would make the heights of the bars noisier. Moran’s I for the observed map is 0.23. The value to compare it with isn’t 0 but the mean over all shuffles, which is -0.012 by [Theorem 2.1](#thm-morans-i-mean). Of the 999 shuffled maps, 0 have a Moran’s I as large as the observed map. The [Monte Carlo](https://morrison-lab.github.io/sds/permutation-tests.html#def-monte-carlo-p-value) $p$-value for positive [spatial autocorrelation](#def-spatial-autocorrelation) is therefore 0.001, and no $p$-value from 999 shuffles can be smaller than 0.001.
 >
 > The [permutation test](https://morrison-lab.github.io/sds/permutation-tests.html#def-permutation-distribution) is also approximate for a second reason. The value for a county with few houses varies more than the value for a county with many, so the shuffles aren’t exactly equally likely.
 >
@@ -512,9 +512,9 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > >   ggplot2::labs(x = "Moran's I", y = "Number of shuffled maps")
 > > ```
 > >
-> > [![Histogram of Moran's I for 999 shuffled maps, centered near zero and mostly between -0.15 and 0.15. A solid line at 0.23 marks the observed map, to the right of every bar.](spatial-statistics_files/figure-revealjs/radon-permutation-plot-1.png)](spatial-statistics_files/figure-revealjs/radon-permutation-plot-1.png "Figure 5: Moran’s I for 999 shuffles of the county radon values. The orange line marks the observed map.")
+> > [![Histogram of Moran's I for 999 shuffled maps, centered near zero and mostly between -0.15 and 0.15. A solid line at 0.23 marks the observed map, to the right of every bar.](spatial-statistics_files/figure-revealjs/radon-permutation-plot-1.png)](spatial-statistics_files/figure-revealjs/radon-permutation-plot-1.png "Figure 2.3: Moran’s I for 999 shuffles of the county radon values. The orange line marks the observed map.")
 > >
-> > Figure 5: [Moran’s I](#def-morans-i) for 999 shuffles of the county radon values. The orange line marks the observed map.
+> > Figure 2.3: [Moran’s I](#def-morans-i) for 999 shuffles of the county radon values. The orange line marks the observed map.
 
 # 3 Positively correlated observations carry less information
 
@@ -522,13 +522,13 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 
 > **NOTE:**
 >
-> **Exercise 2 (The mean of three correlated measurements)** Three wells along a road are tested for arsenic. Each measurement has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is 0.5 between neighboring wells, and 0.2 between the first and the third.
+> **Exercise 3.1 (The mean of three correlated measurements)** Three wells along a road are tested for arsenic. Each measurement has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is 0.5 between neighboring wells, and 0.2 between the first and the third.
 >
 > How many times as large is the variance of the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the three measurements as it would be for three [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) measurements?
 
 > **NOTE:**
 >
-> *Solution 2* (The mean of three correlated measurements). Let $Y_1$, $Y_2$, and $Y_3$ be the measurements.
+> *Solution 3.1* (The mean of three correlated measurements). Let $Y_1$, $Y_2$, and $Y_3$ be the measurements.
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\frac{Y_1 + Y_2 + Y_3}{3}\right)\mathclose{}}
@@ -543,16 +543,16 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > \\ &= 0.6 \sigma^2
 > \\ &\quad \text{(divide)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{3.1}$$
 >
 > For [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) measurements, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the mean would be $\sigma^2/ 3$. The variance is $0.6 \sigma^2/ (\sigma^2/ 3) = 1.8$ times as large.
 
 > **NOTE:**
 >
-> **Theorem 2 (Positive correlation makes the variance of a mean larger)** Let $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $Y_1, \ldots, Y_n$, at least two of them, have the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let ${\bar{r}}$ be the average [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) over the $n(n-1)$ [ordered pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of different observations. The variance of the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${\bar{Y}}$ is the variance for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations, $\sigma^2/ n$, times a factor. A positive average correlation makes the factor larger than 1:
+> **Theorem 3.1 (Positive correlation makes the variance of a mean larger)** Let $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $Y_1, \ldots, Y_n$, at least two of them, have the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let ${\bar{r}}$ be the average [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) over the $n(n-1)$ [ordered pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of different observations. The variance of the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${\bar{Y}}$ is the variance for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations, $\sigma^2/ n$, times a factor. A positive average correlation makes the factor larger than 1:
 >
 > $${\operatorname{Var}\mathopen{}\left({\bar{Y}}\right)\mathclose{}} = \frac{\sigma^2}{n} \mathopen{}\left(1 + (n- 1) {\bar{r}}\right)\mathclose{}
-> \tag{8}$$
+> \tag{3.2}$$
 
 > **NOTE:**
 >
@@ -579,11 +579,11 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > \\ &= \frac{\sigma^2}{n} \mathopen{}\left(1 + (n- 1) {\bar{r}}\right)\mathclose{}
 > \\ &\quad \text{(cancel } n\text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{3.3}$$
 
 > **NOTE:**
 >
-> **Example 7 (A weak correlation in a large study)**
+> **Example 3.1 (A weak correlation in a large study)**
 >
 > Show R code
 >
@@ -593,7 +593,7 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > #> [1]  1.45  5.95 50.95
 > ```
 >
-> Take an average [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of only 0.05 between [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). By [Theorem 2](#thm-correlated-mean), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the mean of 100 observations is 6.0 times the variance for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations. The mean of those 100 observations has the same variance as the mean of only about 17 uncorrelated ones. In [Figure 6](#fig-variance-factor), the factor keeps growing with the size of the study.
+> Take an average [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of only 0.05 between [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). By [Theorem 3.1](#thm-correlated-mean), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the mean of 100 observations is 6.0 times the variance for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations. The mean of those 100 observations has the same variance as the mean of only about 17 uncorrelated ones. In [Figure 3.1](#fig-variance-factor), the factor keeps growing with the size of the study.
 >
 > > **NOTE:**
 > >
@@ -618,9 +618,9 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Three straight lines that start at 1 and rise with the number of observations, up to 200. The line for an average correlation of 0.1 rises fastest, to about 21. The lines for 0.05 and 0.01 end at about 11 and 3.](spatial-statistics_files/figure-revealjs/variance-factor-plot-1.png)](spatial-statistics_files/figure-revealjs/variance-factor-plot-1.png "Figure 6: Variance of a mean of correlated observations, divided by the variance for the same number of uncorrelated observations.")
+> > [![Three straight lines that start at 1 and rise with the number of observations, up to 200. The line for an average correlation of 0.1 rises fastest, to about 21. The lines for 0.05 and 0.01 end at about 11 and 3.](spatial-statistics_files/figure-revealjs/variance-factor-plot-1.png)](spatial-statistics_files/figure-revealjs/variance-factor-plot-1.png "Figure 3.1: Variance of a mean of correlated observations, divided by the variance for the same number of uncorrelated observations.")
 > >
-> > Figure 6: [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a mean of [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), divided by the variance for the same number of [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations.
+> > Figure 3.1: [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a mean of [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), divided by the variance for the same number of [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) observations.
 
 # 4 Modeling the correlation
 
@@ -628,18 +628,18 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 
 > **NOTE:**
 >
-> **Definition 4 (Exponential correlation function)**
+> **Definition 4.1 (Exponential correlation function)**
 >
 > The **exponential correlation function** makes the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) ${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}}$ between two [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) fall with the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) ${d_{i j}}$ between their places [\[1, Sec. 7.5\]](#ref-rms2e), [\[9\]](#ref-wikipedia_covariance_function):
 >
 > $${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-{d_{i j}} / \rho\right\}\mathclose{}}
-> \tag{10}$$
+> \tag{4.1}$$
 >
 > The parameter $\rho > 0$ is a distance. The larger it is, the farther the correlation reaches.
 
 > **NOTE:**
 >
-> **Example 8 (Correlation at three distances)**
+> **Example 4.1 (Correlation at three distances)**
 >
 > Show R code
 >
@@ -649,7 +649,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > #> [1] 0.8187308 0.3678794 0.0497871
 > ```
 >
-> With $\rho = 50$ km, places 10 km apart have a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of 0.82, and places 150 km apart have a correlation of 0.05. [Figure 7](#fig-exponential-correlation) compares three values of $\rho$.
+> With $\rho = 50$ km, places 10 km apart have a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of 0.82, and places 150 km apart have a correlation of 0.05. [Figure 4.1](#fig-exponential-correlation) compares three values of $\rho$.
 >
 > > **NOTE:**
 > >
@@ -675,22 +675,22 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Three curves of correlation against distance from 0 to 300 kilometers. All start at 1. The curve for a range of 20 kilometers is close to zero by 100 kilometers, the curve for 50 by 250, and the curve for 150 is still near 0.14 at 300.](spatial-statistics_files/figure-revealjs/exponential-correlation-plot-1.png)](spatial-statistics_files/figure-revealjs/exponential-correlation-plot-1.png "Figure 7: Exponential correlation functions for three values of \rho.")
+> > [![Three curves of correlation against distance from 0 to 300 kilometers. All start at 1. The curve for a range of 20 kilometers is close to zero by 100 kilometers, the curve for 50 by 250, and the curve for 150 is still near 0.14 at 300.](spatial-statistics_files/figure-revealjs/exponential-correlation-plot-1.png)](spatial-statistics_files/figure-revealjs/exponential-correlation-plot-1.png "Figure 4.1: Exponential correlation functions for three values of \rho.")
 > >
-> > Figure 7: [Exponential correlation functions](#def-exponential-correlation) for three values of $\rho$.
+> > Figure 4.1: [Exponential correlation functions](#def-exponential-correlation) for three values of $\rho$.
 
 > **NOTE:**
 >
-> **Definition 5 (Nugget)**
+> **Definition 4.2 (Nugget)**
 >
 > The **nugget** $\nu$ of a spatial [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) function is the amount by which it falls short of 1 for two places that are almost next to each other [\[10\]](#ref-wikipedia_variogram). For $\nu \in [0, 1)$, the [exponential correlation function](#def-exponential-correlation) for two different places becomes [\[11\]](#ref-pinheiro2026nlme)
 >
 > $${\operatorname{Cor}\mathopen{}\left(\varepsilon_i, \varepsilon_j\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathopen{}\left(1 - \nu\right)\mathclose{}} {\operatorname{exp}\mathopen{}\left\{-{d_{i j}} / \rho\right\}\mathclose{}}
-> \tag{11}$$
+> \tag{4.2}$$
 
 > **NOTE:**
 >
-> **Example 9 (Two causes of variation)**
+> **Example 4.2 (Two causes of variation)**
 >
 > Show R code
 >
@@ -702,7 +702,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > #> [1] 0.598801 0.491238 0.220728
 > ```
 >
-> With $\rho = 50$ km and a [nugget](#def-nugget) of 0.4, even places 100 meters apart have a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of only 0.60. A nugget fits when part of the variation is particular to each place, such as the variation from one reading to the next, and the rest is shared with the places around it. [Figure 8](#fig-nugget) compares the curves with and without this nugget.
+> With $\rho = 50$ km and a [nugget](#def-nugget) of 0.4, even places 100 meters apart have a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of only 0.60. A nugget fits when part of the variation is particular to each place, such as the variation from one reading to the next, and the rest is shared with the places around it. [Figure 4.2](#fig-nugget) compares the curves with and without this nugget.
 >
 > > **NOTE:**
 > >
@@ -727,13 +727,13 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > >   )
 > > ```
 > >
-> > [![Two curves of correlation against distance from 0 to 200 kilometers. The curve without a nugget starts at 1. The curve with a nugget of 0.4 starts at 0.6. Both fall toward zero, and the curve with a nugget stays under the other.](spatial-statistics_files/figure-revealjs/nugget-plot-1.png)](spatial-statistics_files/figure-revealjs/nugget-plot-1.png "Figure 8: Exponential correlation functions with \rho = 50 km, without and with a nugget.")
+> > [![Two curves of correlation against distance from 0 to 200 kilometers. The curve without a nugget starts at 1. The curve with a nugget of 0.4 starts at 0.6. Both fall toward zero, and the curve with a nugget stays under the other.](spatial-statistics_files/figure-revealjs/nugget-plot-1.png)](spatial-statistics_files/figure-revealjs/nugget-plot-1.png "Figure 4.2: Exponential correlation functions with \rho = 50 km, without and with a nugget.")
 > >
-> > Figure 8: [Exponential correlation functions](#def-exponential-correlation) with $\rho = 50$ km, without and with a [nugget](#def-nugget).
+> > Figure 4.2: [Exponential correlation functions](#def-exponential-correlation) with $\rho = 50$ km, without and with a [nugget](#def-nugget).
 
 > **NOTE:**
 >
-> **Definition 6 (Generalized least squares, GLS)**
+> **Definition 4.3 (Generalized least squares, GLS)**
 >
 > Take [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ with mean $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, as in a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), where the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds the $p + 1$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ have any [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\Sigma$ with an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), so they need not be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) or have equal [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). **Generalized least squares** (**GLS**) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ by [\[1, Sec. 7.4\]](#ref-rms2e), [\[12\]](#ref-wikipedia_generalized_least_squares)
 >
@@ -742,11 +742,11 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n}
 > \underbrace{{\Sigma^{-1}}}_{n\times n}
 > \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}_{n\times 1}
-> \tag{12}$$
+> \tag{4.3}$$
 
 > **NOTE:**
 >
-> **Example 10 (Mean radon with and without correlated errors)**
+> **Example 4.3 (Mean radon with and without correlated errors)**
 >
 > Show R code
 >
@@ -818,13 +818,13 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > > | exponential         | -0.080 | 0.065 |          53 |        | 114.8 |
 > > | exponential, nugget | -0.141 | 0.068 |         453 |   0.38 | 102.9 |
 > >
-> > Table 1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean of the county radon values, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units, with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE), the parameters of the [exponential correlation function](#def-exponential-correlation), and the model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+> > Table 4.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean of the county radon values, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units, with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE), the parameters of the [exponential correlation function](#def-exponential-correlation), and the model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 >
-> In [Table 1](#tbl-gls-radon), both models with [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) errors have a smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) than the model without, and the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1.6 times as large with the [exponential correlation function](#def-exponential-correlation). The mean for uncorrelated errors is 0, because weighting each county by its houses gives the average over all houses.
+> In [Table 4.1](#tbl-gls-radon), both models with [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) errors have a smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) than the model without, and the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1.6 times as large with the [exponential correlation function](#def-exponential-correlation). The mean for uncorrelated errors is 0, because weighting each county by its houses gives the average over all houses.
 >
 > The [nugget](#def-nugget) makes the AIC smaller still, and changes the picture. Without it, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\rho$ is 53 km. With it, the estimate is 453 km: the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) starts at a smaller value and reaches much farther. This estimate is very uncertain: much smaller and much larger values fit nearly as well. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean also moves, from -0.08 to -0.14.
 >
-> [Figure 9](#fig-gls-radon) shows what the curve without a nugget misses. Counties about 75 to 225 km apart look more alike than the curve without a nugget says.
+> [Figure 4.3](#fig-gls-radon) shows what the curve without a nugget misses. Counties about 75 to 225 km apart look more alike than the curve without a nugget says.
 >
 > > **NOTE:**
 > >
@@ -861,9 +861,9 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > >   )
 > > ```
 > >
-> > [![Points show the average product of two counties' scaled residuals in bands of distance up to 300 kilometers. A small point for the few closest pairs is near zero. The other points fall slowly from about 0.35 near 50 kilometers to about 0.05 near 280. The fitted exponential curve falls faster, and the points from about 75 kilometers on lie over it.](spatial-statistics_files/figure-revealjs/radon-gls-plot-1.png)](spatial-statistics_files/figure-revealjs/radon-gls-plot-1.png "Figure 9: Average product of the residuals of two counties, each divided by the estimated standard deviation of its error, grouped by the distance between the counties (dots). The curve is the estimated exponential correlation function without a nugget.")
+> > [![Points show the average product of two counties' scaled residuals in bands of distance up to 300 kilometers. A small point for the few closest pairs is near zero. The other points fall slowly from about 0.35 near 50 kilometers to about 0.05 near 280. The fitted exponential curve falls faster, and the points from about 75 kilometers on lie over it.](spatial-statistics_files/figure-revealjs/radon-gls-plot-1.png)](spatial-statistics_files/figure-revealjs/radon-gls-plot-1.png "Figure 4.3: Average product of the residuals of two counties, each divided by the estimated standard deviation of its error, grouped by the distance between the counties (dots). The curve is the estimated exponential correlation function without a nugget.")
 > >
-> > Figure 9: Average product of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of two counties, each divided by the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), grouped by the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) between the counties (dots). The curve is the estimated [exponential correlation function](#def-exponential-correlation) without a [nugget](#def-nugget).
+> > Figure 4.3: Average product of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of two counties, each divided by the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), grouped by the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) between the counties (dots). The curve is the estimated [exponential correlation function](#def-exponential-correlation) without a [nugget](#def-nugget).
 
 # 5 Explaining the pattern
 
@@ -871,7 +871,7 @@ A second way is to find out why nearby places are alike, and to put the reason i
 
 > **NOTE:**
 >
-> **Example 11 (Uranium explains most of the pattern in radon)**
+> **Example 5.1 (Uranium explains most of the pattern in radon)**
 >
 > Show R code
 >
@@ -905,15 +905,15 @@ A second way is to find out why nearby places are alike, and to put the reason i
 > > plot_counties(counties$after_uranium, "Mean\nresidual")
 > > ```
 > >
-> > [![Map of Minnesota with one color per county, for the mean residual after adjusting for uranium. Orange and blue counties are mixed over most of the state. The far northeast is still blue, but paler than before.](spatial-statistics_files/figure-revealjs/uranium-pattern-map-1.png)](spatial-statistics_files/figure-revealjs/uranium-pattern-map-1.png "Figure 10: Mean residual in each Minnesota county, after adjusting for the floor of the measurement and the county’s uranium.")
+> > [![Map of Minnesota with one color per county, for the mean residual after adjusting for uranium. Orange and blue counties are mixed over most of the state. The far northeast is still blue, but paler than before.](spatial-statistics_files/figure-revealjs/uranium-pattern-map-1.png)](spatial-statistics_files/figure-revealjs/uranium-pattern-map-1.png "Figure 5.1: Mean residual in each Minnesota county, after adjusting for the floor of the measurement and the county’s uranium.")
 > >
-> > Figure 10: Mean [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in each Minnesota county, after adjusting for the floor of the measurement and the county’s uranium.
+> > Figure 5.1: Mean [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in each Minnesota county, after adjusting for the floor of the measurement and the county’s uranium.
 >
-> High and low counties are more mixed in [Figure 10](#fig-uranium-pattern) than in [Figure 1](#fig-radon-map). Moran’s I falls from 0.23 to -0.04, and the [Monte Carlo](https://morrison-lab.github.io/sds/permutation-tests.html#def-monte-carlo-p-value) $p$-value is 0.64. So we have no sign that neighboring counties are still alike after adjusting for uranium.
+> High and low counties are more mixed in [Figure 5.1](#fig-uranium-pattern) than in [Figure 1.1](#fig-radon-map). Moran’s I falls from 0.23 to -0.04, and the [Monte Carlo](https://morrison-lab.github.io/sds/permutation-tests.html#def-monte-carlo-p-value) $p$-value is 0.64. So we have no sign that neighboring counties are still alike after adjusting for uranium.
 
 > **NOTE:**
 >
-> **Example 12 (Correlated errors add nothing once uranium is in the model)**
+> **Example 5.2 (Correlated errors add nothing once uranium is in the model)**
 >
 > Show R code
 >
@@ -934,7 +934,7 @@ A second way is to find out why nearby places are alike, and to put the reason i
 > )
 > ```
 >
-> We repeat the comparison of [Example 10](#exm-gls-radon) with the [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of uranium in the model.
+> We repeat the comparison of [Example 4.3](#exm-gls-radon) with the [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of uranium in the model.
 >
 > > **NOTE:**
 > >
@@ -966,13 +966,13 @@ A second way is to find out why nearby places are alike, and to put the reason i
 > > | exponential         |               0.751 | 0.078 | 70.3 |
 > > | exponential, nugget |               0.751 | 0.078 | 72.3 |
 > >
-> > Table 2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) uranium [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) over the counties of Minnesota, with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE) and the model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+> > Table 5.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) uranium [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) over the counties of Minnesota, with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE) and the model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 >
-> In [Table 2](#tbl-uranium-gls), the three fits agree on the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error). The models with [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) have the higher [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), because they fit no better and have more parameters. Their largest [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two counties is 0.000, so they treat the counties as [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated).
+> In [Table 5.1](#tbl-uranium-gls), the three fits agree on the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error). The models with [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) have the higher [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), because they fit no better and have more parameters. Their largest [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two counties is 0.000, so they treat the counties as [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated).
 
 > **NOTE:**
 >
-> *Remark 1* (Look for the predictor first). [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) with [spatial autocorrelation](#def-spatial-autocorrelation) often mean that the model lacks a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with a spatial pattern. Rothman et al. [\[3, Ch. 30\]](#ref-me4) name unmeasured [risk factors](../chapters/Intro-to-GLMs.llms.md#def-predictors) as the reason why nearby regions tend to have similar disease [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). A plot of residuals against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) doesn’t show the problem, because it leaves out the locations [\[2, Sec. 7.6\]](#ref-wood2017generalized), p. 364. Map the residuals, or compute [Moran’s I](#def-morans-i) from them.
+> *Remark 5.1* (Look for the predictor first). [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) with [spatial autocorrelation](#def-spatial-autocorrelation) often mean that the model lacks a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with a spatial pattern. Rothman et al. [\[3, Ch. 30\]](#ref-me4) name unmeasured [risk factors](../chapters/Intro-to-GLMs.llms.md#def-predictors) as the reason why nearby regions tend to have similar disease [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). A plot of residuals against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) doesn’t show the problem, because it leaves out the locations [\[2, Sec. 7.6\]](#ref-wood2017generalized), p. 364. Map the residuals, or compute [Moran’s I](#def-morans-i) from them.
 
 # 6 Smooth terms for location
 
@@ -980,7 +980,7 @@ A third way is to let the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-o
 
 > **NOTE:**
 >
-> **Example 13 (A smooth map of radon)**
+> **Example 6.1 (A smooth map of radon)**
 >
 > Show R code
 >
@@ -997,7 +997,7 @@ A third way is to let the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-o
 > stopifnot(location_gam$converged)
 > ```
 >
-> This model has a smooth term for the location of the county’s center, and a [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) for the county. The random effect lets a county differ from the counties around it, however many houses it has. [Figure 11](#fig-location-smooth) maps the smooth term.
+> This model has a smooth term for the location of the county’s center, and a [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) for the county. The random effect lets a county differ from the counties around it, however many houses it has. [Figure 6.1](#fig-location-smooth) maps the smooth term.
 >
 > > **NOTE:**
 > >
@@ -1017,13 +1017,13 @@ A third way is to let the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-o
 > > plot_counties(smooth_of_location, "Smooth\nterm")
 > > ```
 > >
-> > [![Map of Minnesota with one color per county, for the smooth term of the model. The color changes gradually, from orange in the south and west to blue in the northeast.](spatial-statistics_files/figure-revealjs/location-smooth-map-1.png)](spatial-statistics_files/figure-revealjs/location-smooth-map-1.png "Figure 11: Estimated smooth term for location in Minnesota, at the center of each county, in natural log units of radon.")
+> > [![Map of Minnesota with one color per county, for the smooth term of the model. The color changes gradually, from orange in the south and west to blue in the northeast.](spatial-statistics_files/figure-revealjs/location-smooth-map-1.png)](spatial-statistics_files/figure-revealjs/location-smooth-map-1.png "Figure 6.1: Estimated smooth term for location in Minnesota, at the center of each county, in natural log units of radon.")
 > >
-> > Figure 11: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooth term for location in Minnesota, at the center of each county, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units of radon.
+> > Figure 6.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooth term for location in Minnesota, at the center of each county, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units of radon.
 
 > **NOTE:**
 >
-> **Example 14 (The uranium coefficient with and without location)**
+> **Example 6.2 (The uranium coefficient with and without location)**
 >
 > Show R code
 >
@@ -1073,15 +1073,15 @@ A third way is to let the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-o
 > > | uranium              |                0.70 | 0.09 |
 > > | uranium and location |                0.49 | 0.11 |
 > >
-> > Table 3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) uranium [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE), in two models with the floor of the measurement and a [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) for the county.
+> > Table 6.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) uranium [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), with its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE), in two models with the floor of the measurement and a [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) for the county.
 >
-> In [Table 3](#tbl-spatial-confounding), adding location changes the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) from 0.70 to 0.49, and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) grows. These two fits can’t say why. The smooth term may stand for causes of radon other than uranium, or it may take over part of the pattern that uranium itself makes: the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the counties’ uranium and the smooth term of [Example 13](#exm-location-smooth) is 0.81.
+> In [Table 6.1](#tbl-spatial-confounding), adding location changes the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) from 0.70 to 0.49, and its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) grows. These two fits can’t say why. The smooth term may stand for causes of radon other than uranium, or it may take over part of the pattern that uranium itself makes: the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the counties’ uranium and the smooth term of [Example 6.1](#exm-location-smooth) is 0.81.
 >
-> The model with location also has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), 2045.9 against 2053.8. Some broad pattern therefore remains after adjusting for uranium, although neither the comparison of neighbors in [Example 11](#exm-uranium-pattern) nor the [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) in [Example 12](#exm-uranium-gls) showed it.
+> The model with location also has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), 2045.9 against 2053.8. Some broad pattern therefore remains after adjusting for uranium, although neither the comparison of neighbors in [Example 5.1](#exm-uranium-pattern) nor the [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) in [Example 5.2](#exm-uranium-gls) showed it.
 
 > **NOTE:**
 >
-> *Remark 2* (Decide what the smooth is for). A [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that changes when location enters the model may show [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) by location, which Rothman et al. [\[3, Ch. 30\]](#ref-me4) discuss for studies of regions. If the goal is to [predict](../chapters/Linear-models-overview.llms.md#def-predicted-value) radon, the smooth of location helps, because nearby counties are alike. If the goal is the effect of an exposure, the smooth can adjust for unmeasured causes with a spatial pattern. The smooth can also absorb part of the exposure’s own effect, if the exposure has the same pattern. Report the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with and without the smooth, say which one answers the question, and give the reason.
+> *Remark 6.1* (Decide what the smooth is for). A [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that changes when location enters the model may show [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) by location, which Rothman et al. [\[3, Ch. 30\]](#ref-me4) discuss for studies of regions. If the goal is to [predict](../chapters/Linear-models-overview.llms.md#def-predicted-value) radon, the smooth of location helps, because nearby counties are alike. If the goal is the effect of an exposure, the smooth can adjust for unmeasured causes with a spatial pattern. The smooth can also absorb part of the exposure’s own effect, if the exposure has the same pattern. Report the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with and without the smooth, say which one answers the question, and give the reason.
 
 # 7 Further reading
 

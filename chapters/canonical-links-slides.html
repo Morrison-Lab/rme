@@ -479,15 +479,16 @@ text-align: center;
 <p>For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-edf-gaussian-form"><span class="math display">\[
 \begin{aligned}
-\mathbb{f}\mathopen{}\left(y; \mu, \sigma^2\right)\mathclose{}
+&amp;\mathbb{f}\mathopen{}\left(y; \mu, \sigma^2\right)\mathclose{}
+\\
 &amp;= \frac{1}{\sqrt{2\pi\sigma^2}} {\operatorname{exp}\mathopen{}\left\{-\frac{(y- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
-&amp;&amp; \text{(Gaussian density)}
+\\ &amp;\quad \text{(Gaussian density)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{-\frac{(y- \mu)^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
-&amp;&amp; \text{(write the constant as the exponential of its log)}
+\\ &amp;\quad \text{(write the constant as the exponential of its log)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{-\frac{y^2 - 2y\mu+ \mu^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
-&amp;&amp; \text{(expand the square)}
+\\ &amp;\quad \text{(expand the square)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{\frac{y\mu- \mu^2/2}{\sigma^2} - \frac{y^2}{2\sigma^2} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right\}\mathclose{}}
-&amp;&amp; \text{(distribute the division over the sum, and simplify each term)}
+\\ &amp;\quad \text{(distribute the division over the sum, and simplify each term)}
 \end{aligned}
 \tag{4}\]</span></span></p>
 <p>Matching this last line to <a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1</a> gives <span class="math inline">\(\theta\stackrel{\text{def}}{=}\mu\)</span>, <span class="math inline">\(b(\theta) \stackrel{\text{def}}{=}\theta^2/2\)</span>, <span class="math inline">\(\phi \stackrel{\text{def}}{=}\sigma^2\)</span>, and <span class="math inline">\(c(y, \phi) \stackrel{\text{def}}{=}-\frac{y^2}{2\phi} - \frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\phi\right\}\mathclose{}}\)</span>.</p>
@@ -676,13 +677,15 @@ Table&nbsp;1: <a href="#/def-variance-function">Variance functions</a> of three 
 <span id="cb4-17"><a aria-label="17"></a>) <span class="sc">|&gt;</span></span>
 <span id="cb4-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">family =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(family))</span>
 <span id="cb4-19"><a aria-label="19"></a></span>
-<span id="cb4-20"><a aria-label="20"></a>variance_functions <span class="sc">|&gt;</span></span>
-<span id="cb4-21"><a aria-label="21"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> mu, <span class="at">y =</span> v)) <span class="sc">+</span></span>
-<span id="cb4-22"><a aria-label="22"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb4-23"><a aria-label="23"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(family), <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
-<span id="cb4-24"><a aria-label="24"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb4-25"><a aria-label="25"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Mean "</span> <span class="sc">*</span> mu), <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Variance function "</span> <span class="sc">*</span> <span class="fu">V</span>(mu))) <span class="sc">+</span></span>
-<span id="cb4-26"><a aria-label="26"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-20"><a aria-label="20"></a>x_label <span class="ot">&lt;-</span> <span class="fu">expression</span>(<span class="st">"Mean "</span> <span class="sc">*</span> mu)</span>
+<span id="cb4-21"><a aria-label="21"></a>y_label <span class="ot">&lt;-</span> <span class="fu">expression</span>(<span class="st">"Variance function "</span> <span class="sc">*</span> <span class="fu">V</span>(mu))</span>
+<span id="cb4-22"><a aria-label="22"></a></span>
+<span id="cb4-23"><a aria-label="23"></a>variance_functions <span class="sc">|&gt;</span></span>
+<span id="cb4-24"><a aria-label="24"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> mu, <span class="at">y =</span> v)) <span class="sc">+</span></span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(family), <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb4-27"><a aria-label="27"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb4-28"><a aria-label="28"></a>  <span class="fu">labs</span>(<span class="at">x =</span> x_label, <span class="at">y =</span> y_label)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-variance-functions" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-variance-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="#/def-variance-function">Variance functions</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a>, <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a>, and <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> families. Each panel has its own axes.
@@ -890,8 +893,7 @@ Table&nbsp;2: Three hypothetical <a href="https://morrison-lab.github.io/sds/exp
 <span id="cb5-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
 <span id="cb5-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
 <span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb5-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate x"</span>, <span class="at">y =</span> <span class="st">"Outcome y, or its mean"</span>) <span class="sc">+</span></span>
-<span id="cb5-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate x"</span>, <span class="at">y =</span> <span class="st">"Outcome y, or its mean"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-canonical-score" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-canonical-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The three hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> (dots) and the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span> (curve). <!-- check-forward-crossrefs: allow: the introduction already shows this model --> Each dashed line is one <span class="math inline">\(y_{i}- \mu_i\)</span>.

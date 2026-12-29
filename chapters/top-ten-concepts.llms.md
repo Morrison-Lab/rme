@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -121,7 +121,7 @@ run_graphs <- TRUE
 - Survival models: log link
 - Gaussian models: identity link
 
-[Figure 1](#fig-model-diagrams) shows how the various models we have studied have analogous structures: each row uses model-specific transformations to connect the modeled quantity to a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0$.
+[Figure 2.1](#fig-model-diagrams) shows how the various models we have studied have analogous structures: each row uses model-specific transformations to connect the modeled quantity to a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0$.
 
 > **NOTE:**
 >
@@ -196,7 +196,7 @@ run_graphs <- TRUE
 > \underbrace{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{log-hazard}}
 > = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0(t)$$
 >
-> Figure 1: Parallel structures of [GLMs](../chapters/Intro-to-GLMs.llms.md#def-glm) and survival models. Each row shows the transformation chain from the modeled quantity to the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0$, where $\eta_0$ denotes the model-specific intercept term, and $\eta_0(t)$ denotes the Cox PH baseline log-hazard term.
+> Figure 2.1: Parallel structures of [GLMs](../chapters/Intro-to-GLMs.llms.md#def-glm) and survival models. Each row shows the transformation chain from the modeled quantity to the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0$, where $\eta_0$ denotes the model-specific intercept term, and $\eta_0(t)$ denotes the Cox PH baseline log-hazard term.
 
 # 3 We use maximum likelihood estimation to fit models to data
 

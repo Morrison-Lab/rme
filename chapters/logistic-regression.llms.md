@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -130,25 +130,25 @@ This content is adapted from:
 
 > **NOTE:**
 >
-> **Exercise 1** What is [logistic regression](#def-logistic-regression)?
+> **Exercise 1.1** What is [logistic regression](#def-logistic-regression)?
 
 > **NOTE:**
 >
-> *Solution 1*. See [Definition 1](#def-logistic-regression).
+> *Solution 1.1*. See [Definition 1.1](#def-logistic-regression).
 
 > **NOTE:**
 >
-> **Definition 1 (Logistic regression model)**
+> **Definition 1.1 (Logistic regression model)**
 >
 > **[Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression)** is a framework for modeling [binary](https://morrison-lab.github.io/sds/data.html#def-binary) outcomes, [conditional on](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) one or more *[predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors)* (also called *[covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)*) [\[4\]](#ref-wikipedia_logistic_regression).
 
 > **NOTE:**
 >
-> **Exercise 2 (Examples of binary outcomes)** What are some examples of [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) in the health sciences?
+> **Exercise 1.2 (Examples of binary outcomes)** What are some examples of [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) in the health sciences?
 
 > **NOTE:**
 >
-> *Solution 2*. Examples of [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) include:
+> *Solution 1.2*. Examples of [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) include:
 >
 > - exposure (exposed vs unexposed)
 > - disease (diseased vs healthy)
@@ -161,11 +161,11 @@ This content is adapted from:
 
 > **NOTE:**
 >
-> **Exercise 3** Write down a mathematical definition of the Bernoulli distribution.
+> **Exercise 1.3** Write down a mathematical definition of the Bernoulli distribution.
 
 > **NOTE:**
 >
-> *Solution 3*. The **Bernoulli distribution** family for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ is defined as:
+> *Solution 1.3*. The **Bernoulli distribution** family for a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ is defined as:
 >
 > $$\begin{aligned}
 > \Pr(X=x) &\stackrel{\text{def}}{=}\text{1}_{x\in {\mathopen{}\left\{0,1\right\}\mathclose{}}}\pi^x(1-\pi)^{1-x}\\
@@ -181,11 +181,11 @@ This content is adapted from:
 
 > **NOTE:**
 >
-> **Exercise 4** Recall: what kinds of outcomes is linear regression used for?
+> **Exercise 1.4** Recall: what kinds of outcomes is linear regression used for?
 
 > **NOTE:**
 >
-> *Solution 4*. Linear regression is typically used for numerical outcomes that aren’t event counts or waiting times for an event.
+> *Solution 1.4*. Linear regression is typically used for numerical outcomes that aren’t event counts or waiting times for an event.
 >
 > Examples of outcomes that are often analyzed using linear regression include:
 >
@@ -224,7 +224,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> **Exercise 5** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ represent a data set of mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), each with a potentially different event probability $\pi_i$:
+> **Exercise 2.1** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ represent a data set of mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), each with a potentially different event probability $\pi_i$:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}&= (y_1, ..., y_n)
@@ -236,7 +236,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> *Solution 5*. $$\begin{aligned}
+> *Solution 2.1*. $$\begin{aligned}
 > {{\color{red}{\pi_i}}} &\stackrel{\text{def}}{=}\mathbb{P}(Y_i=1)
 > \\ \mathbb{P}(Y_i=0) &= 1-{{\color{red}{\pi_i}}}
 > \\
@@ -257,17 +257,17 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> **Theorem 1 (Likelihood of independent binary outcomes)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, ..., y_n)$ be a data set of mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), $y_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)$, each with a potentially different event probability $\pi_i$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is:
+> **Theorem 2.1 (Likelihood of independent binary outcomes)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, ..., y_n)$ be a data set of mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), $y_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)$, each with a potentially different event probability $\pi_i$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is:
 >
 > $$\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \prod_{i=1}^n(\pi_i)^{y_i} (1-\pi_i)^{1-y_i}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 5](#exr-bernoulli-likelihood-general), worked in [Solution 5](#sol-bernoulli-likelihood-general).
+> *Proof*. This proof is the solution to [Exercise 2.1](#exr-bernoulli-likelihood-general), worked in [Solution 2.1](#sol-bernoulli-likelihood-general).
 
 > **NOTE:**
 >
-> **Example 1 (Likelihood of three binary outcomes)** Suppose $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0, 1)$ with event probabilities $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}= (0.8, 0.3, 0.6)$. The code below computes the likelihood from the formula of [Theorem 1](#thm-bernoulli-lik-general), and as the product of the three Bernoulli probabilities from [`dbinom()`](https://rdrr.io/r/stats/Binomial.html):
+> **Example 2.1 (Likelihood of three binary outcomes)** Suppose $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0, 1)$ with event probabilities $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}= (0.8, 0.3, 0.6)$. The code below computes the likelihood from the formula of [Theorem 2.1](#thm-bernoulli-lik-general), and as the product of the three Bernoulli probabilities from [`dbinom()`](https://rdrr.io/r/stats/Binomial.html):
 >
 > Show R code
 >
@@ -282,11 +282,11 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> **Exercise 6** Derive the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
+> **Exercise 2.2** Derive the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
 
 > **NOTE:**
 >
-> *Solution 6*. $$\begin{aligned}
+> *Solution 2.2*. $$\begin{aligned}
 > \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}})\right\}\mathclose{}}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^n\mathcal{L}_i(\pi_i)\right\}\mathclose{}}
@@ -301,7 +301,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> **Theorem 2 (Log-likelihood of independent binary outcomes)** Under the assumptions of [Theorem 1](#thm-bernoulli-lik-general), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is:
+> **Theorem 2.2 (Log-likelihood of independent binary outcomes)** Under the assumptions of [Theorem 2.1](#thm-bernoulli-lik-general), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is:
 >
 > $$\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}})
 > = \sum_{i=1}^n\ell_i(\pi_i)
@@ -309,11 +309,11 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 6](#exr-bernoulli-loglik-general), worked in [Solution 6](#sol-bernoulli-loglik-general).
+> *Proof*. This proof is the solution to [Exercise 2.2](#exr-bernoulli-loglik-general), worked in [Solution 2.2](#sol-bernoulli-loglik-general).
 
 > **NOTE:**
 >
-> **Example 2 (Log-likelihood of three binary outcomes)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$ from [Example 1](#exm-bernoulli-lik-general). The code below computes the log-likelihood from the formula of [Theorem 2](#thm-bernoulli-loglik-general), and as the logarithm of the likelihood:
+> **Example 2.2 (Log-likelihood of three binary outcomes)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$ from [Example 2.1](#exm-bernoulli-lik-general). The code below computes the log-likelihood from the formula of [Theorem 2.2](#thm-bernoulli-loglik-general), and as the logarithm of the likelihood:
 >
 > Show R code
 >
@@ -338,12 +338,12 @@ $$\begin{aligned}
 \\
 &= {{g^{-1}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
 \end{aligned}
-\tag{1}$$
+\tag{2.1}$$
 
 Here ${g^{-1}}$ is the [inverse link function](../chapters/Intro-to-GLMs.llms.md#def-inverse-link). [Logistic regression](#def-logistic-regression) uses the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit):
 
 $${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{2}$$
+\tag{2.2}$$
 
 ### 2.2.3 Meet the beetles
 
@@ -365,9 +365,9 @@ $${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyl
 > beetles
 > ```
 >
-> Table 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use that logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
+> Table 2.1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use that logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
 
-In [Figure 1](#fig-beetles_1a), the share of beetles that died rises slowly at low doses, quickly at middle doses, and levels off at 100%.
+In [Figure 2.1](#fig-beetles_1a), the share of beetles that died rises slowly at low doses, quickly at middle doses, and levels off at 100%.
 
 > **NOTE:**
 >
@@ -389,13 +389,13 @@ In [Figure 1](#fig-beetles_1a), the share of beetles that died rises slowly at 
 > print(plot1)
 > ```
 >
-> [![Eight points of beetle mortality rate against dose, on a log-spaced axis. Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L, and rises fastest between 57 and 65 mg/L.](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
+> [![Eight points of beetle mortality rate against dose, on a log-spaced axis. Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L, and rises fastest between 57 and 65 mg/L.](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 2.1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
 >
-> Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
+> Figure 2.1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 
 #### Why don’t we use linear regression?
 
-[Figure 2](#fig-beetles_2) fits a straight line to the mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). Its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is narrow, but the observed rates follow an S shape around the line. The band shows how precisely the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) place the line, if a line is the right shape. It does not show whether a line is the right shape.
+[Figure 2.2](#fig-beetles_2) fits a straight line to the mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). Its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is narrow, but the observed rates follow an S shape around the line. The band shows how precisely the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) place the line, if a line is the right shape. It does not show whether a line is the right shape.
 
 > **NOTE:**
 >
@@ -450,13 +450,13 @@ In [Figure 1](#fig-beetles_1a), the share of beetles that died rises slowly at 
 > plot2 + coord_cartesian(xlim = study_doses, ylim = shown_risks)
 > ```
 >
-> [![Percent of beetles that died against dose, for doses of 49 to 77 mg/L, with a rising straight line and a narrow shaded band around it. The eight points follow an S shape around the line: above it at the lowest dose, below it at the third and fourth doses, above it at the fifth to seventh doses, and below it at the highest dose, where the line is above 100%.](logistic-regression_files/figure-revealjs/beetles-straight-line-1.png)](logistic-regression_files/figure-revealjs/beetles-straight-line-1.png "Figure 2: Straight-line model for the mortality of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles], with a pointwise 95% confidence band.")
+> [![Percent of beetles that died against dose, for doses of 49 to 77 mg/L, with a rising straight line and a narrow shaded band around it. The eight points follow an S shape around the line: above it at the lowest dose, below it at the third and fourth doses, above it at the fifth to seventh doses, and below it at the highest dose, where the line is above 100%.](logistic-regression_files/figure-revealjs/beetles-straight-line-1.png)](logistic-regression_files/figure-revealjs/beetles-straight-line-1.png "Figure 2.2: Straight-line model for the mortality of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles], with a pointwise 95% confidence band.")
 >
-> Figure 2: Straight-line model for the mortality of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles), with a pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 2.2: Straight-line model for the mortality of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles), with a pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 #### Zoom out
 
-In [Figure 3](#fig-beetles_3), the line is below 0% at low doses and above 100% at high doses. At both ends, every value in the [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is impossible for a percentage of beetles.
+In [Figure 2.3](#fig-beetles_3), the line is below 0% at low doses and above 100% at high doses. At both ends, every value in the [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is impossible for a percentage of beetles.
 
 > **NOTE:**
 >
@@ -466,13 +466,13 @@ In [Figure 3](#fig-beetles_3), the line is below 0% at low doses and above 100%
 > plot2
 > ```
 >
-> [![The same straight line and band, drawn for doses of 40 to 100 mg/L. At 40 mg/L the whole band is below 0%, near minus 40%. At 100 mg/L the whole band is above 100%, near 170%.](logistic-regression_files/figure-revealjs/beetles-zoom-out-1.png)](logistic-regression_files/figure-revealjs/beetles-zoom-out-1.png "Figure 3: The straight-line model of beetle mortality in Figure 2, drawn for doses from 40 to 100 mg/L, with its pointwise 95% confidence band.")
+> [![The same straight line and band, drawn for doses of 40 to 100 mg/L. At 40 mg/L the whole band is below 0%, near minus 40%. At 100 mg/L the whole band is above 100%, near 170%.](logistic-regression_files/figure-revealjs/beetles-zoom-out-1.png)](logistic-regression_files/figure-revealjs/beetles-zoom-out-1.png "Figure 2.3: The straight-line model of beetle mortality in Figure 2.2, drawn for doses from 40 to 100 mg/L, with its pointwise 95% confidence band.")
 >
-> Figure 3: The straight-line model of beetle mortality in [Figure 2](#fig-beetles_2), drawn for doses from 40 to 100 mg/L, with its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 2.3: The straight-line model of beetle mortality in [Figure 2.2](#fig-beetles_2), drawn for doses from 40 to 100 mg/L, with its pointwise 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 #### log transformation of dose?
 
-Taking the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the dose variable hardly changes the fit in [Figure 4](#fig-beetles_4).
+Taking the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the dose variable hardly changes the fit in [Figure 2.4](#fig-beetles_4).
 
 > **NOTE:**
 >
@@ -490,13 +490,13 @@ Taking the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.h
 > plot3
 > ```
 >
-> [![Two fitted curves with shaded bands for doses of 40 to 100 mg/L. The curve for the log-transformed dose lies almost on top of the straight line, and both bands leave the range from 0% to 100% at both ends.](logistic-regression_files/figure-revealjs/beetles-log-dose-1.png)](logistic-regression_files/figure-revealjs/beetles-log-dose-1.png "Figure 4: Models of beetle mortality [@bliss1935beetles] that are linear in the dose variable and in its logarithm, with pointwise 95% confidence bands.")
+> [![Two fitted curves with shaded bands for doses of 40 to 100 mg/L. The curve for the log-transformed dose lies almost on top of the straight line, and both bands leave the range from 0% to 100% at both ends.](logistic-regression_files/figure-revealjs/beetles-log-dose-1.png)](logistic-regression_files/figure-revealjs/beetles-log-dose-1.png "Figure 2.4: Models of beetle mortality [@bliss1935beetles] that are linear in the dose variable and in its logarithm, with pointwise 95% confidence bands.")
 >
-> Figure 4: Models of beetle mortality [\[9\]](#ref-bliss1935beetles) that are linear in the dose variable and in its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 2.4: Models of beetle mortality [\[9\]](#ref-bliss1935beetles) that are linear in the dose variable and in its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 #### Logistic regression
 
-The [logistic regression](#def-logistic-regression) curve in [Figure 5](#fig-beetles_5) follows the S shape of the observed [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). We compute its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds) and convert its two ends to [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), so the band stays between 0% and 100%.
+The [logistic regression](#def-logistic-regression) curve in [Figure 2.5](#fig-beetles_5) follows the S shape of the observed [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). We compute its [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds) and convert its two ends to [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), so the band stays between 0% and 100%.
 
 > **NOTE:**
 >
@@ -524,9 +524,9 @@ The [logistic regression](#def-logistic-regression) curve in [Figure 5](#fig-be
 > plot4
 > ```
 >
-> [![The two nearly straight curves of the linear models, and an S-shaped logistic regression curve, each with a shaded band. The logistic curve starts near 0% at 40 mg/L, rises steeply between 50 and 70 mg/L, and levels off near 100%. Its band stays between 0% and 100%, and narrows to almost nothing at both ends.](logistic-regression_files/figure-revealjs/beetles-logistic-1.png)](logistic-regression_files/figure-revealjs/beetles-logistic-1.png "Figure 5: Logistic regression model of beetle mortality [@bliss1935beetles] beside the two linear models from Figure 4, with pointwise 95% confidence bands.")
+> [![The two nearly straight curves of the linear models, and an S-shaped logistic regression curve, each with a shaded band. The logistic curve starts near 0% at 40 mg/L, rises steeply between 50 and 70 mg/L, and levels off near 100%. Its band stays between 0% and 100%, and narrows to almost nothing at both ends.](logistic-regression_files/figure-revealjs/beetles-logistic-1.png)](logistic-regression_files/figure-revealjs/beetles-logistic-1.png "Figure 2.5: Logistic regression model of beetle mortality [@bliss1935beetles] beside the two linear models from Figure 2.4, with pointwise 95% confidence bands.")
 >
-> Figure 5: [Logistic regression model](#def-logistic-regression) of beetle mortality [\[9\]](#ref-bliss1935beetles) beside the two linear models from [Figure 4](#fig-beetles_4), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Figure 2.5: [Logistic regression model](#def-logistic-regression) of beetle mortality [\[9\]](#ref-bliss1935beetles) beside the two linear models from [Figure 2.4](#fig-beetles_4), with pointwise 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ### 2.2.4 Three parts to regression models
 
@@ -570,11 +570,11 @@ The [logistic regression](#def-logistic-regression) curve in [Figure 5](#fig-be
 > | (Intercept) |  -60.72  | 5.18 | (-71.44, -51.08) | -11.72 | \< .001 |
 > | dose        |  34.27   | 2.91 |  (28.85, 40.30)  | 11.77  | \< .001 |
 >
-> Table 2: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](#def-logistic-regression) for beetle deaths by dose, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the [number](https://morrison-lab.github.io/sds/data.html#def-count) of deaths at each dose.
+> Table 2.2: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](#def-logistic-regression) for beetle deaths by dose, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the [number](https://morrison-lab.github.io/sds/data.html#def-count) of deaths at each dose.
 
 #### Fitted values
 
-[Fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are provided on the [probability scale](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ([Table 3](#tbl-beetles-model-fitted-values)).
+[Fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are provided on the [probability scale](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ([Table 2.3](#tbl-beetles-model-fitted-values)).
 
 > **NOTE:**
 >
@@ -601,7 +601,7 @@ The [logistic regression](#def-logistic-regression) curve in [Figure 5](#fig-be
 > | 1.8610 |   0.9552 |    0.9552 |
 > | 1.8839 |   0.9790 |    0.9790 |
 >
-> Table 3: [Fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death at each beetle dose, from [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) and from [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "response"`.
+> Table 2.3: [Fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death at each beetle dose, from [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) and from [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "response"`.
 
 #### Count scale
 
@@ -691,7 +691,7 @@ predict(beetles_glm_grouped, type = "link")
 
 #### Individual observations
 
-[Table 4](#tbl-beetles-long) shows the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with one row for each beetle.
+[Table 2.4](#tbl-beetles-long) shows the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with one row for each beetle.
 
 > **NOTE:**
 >
@@ -701,7 +701,7 @@ predict(beetles_glm_grouped, type = "link")
 > beetles_long
 > ```
 >
-> Table 4: The beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in long format, with one row for each beetle.
+> Table 2.4: The beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in long format, with one row for each beetle.
 
 > **NOTE:**
 >
@@ -725,15 +725,15 @@ predict(beetles_glm_grouped, type = "link")
 > | (Intercept) |  -60.72  | 5.18 | (-71.44, -51.08) | -11.72 | \< .001 |
 > | dose        |  34.27   | 2.91 |  (28.85, 40.30)  | 11.77  | \< .001 |
 >
-> Table 5: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](#def-logistic-regression) for beetle deaths by dose, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to one [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) per beetle.
+> Table 2.5: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [logistic regression model](#def-logistic-regression) for beetle deaths by dose, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to one [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) per beetle.
 
 > **NOTE:**
 >
-> **Exercise 7 (Compare grouped and individual fits)** Compare the model in [Table 5](#tbl-beetles-model-ungrouped) with the grouped-observations model in [Table 2](#tbl-beetles-model-grouped).
+> **Exercise 2.3 (Compare grouped and individual fits)** Compare the model in [Table 2.5](#tbl-beetles-model-ungrouped) with the grouped-observations model in [Table 2.2](#tbl-beetles-model-grouped).
 
 > **NOTE:**
 >
-> *Solution 7*.
+> *Solution 2.3*.
 >
 > They seem the same! But not quite:
 >
@@ -756,13 +756,13 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 
 > **NOTE:**
 >
-> **Theorem 3 (Derivative of odds function)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, and [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \omega}{d \pi}$ of the odds with respect to the probability is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) ${\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}$ of the probability $1-\pi$ of no event:
+> **Theorem 3.1 (Derivative of odds function)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, and [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \omega}{d \pi}$ of the odds with respect to the probability is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) ${\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}$ of the probability $1-\pi$ of no event:
 >
 > $$\begin{aligned}
 > {{\operatorname{odds}}'\mathopen{}\left\{\pi\right\}\mathclose{}} &= \frac{d \omega}{d \pi}
 > \\ &= \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 > \end{aligned}
-> \tag{3}$$
+> \tag{3.1}$$
 
 > **NOTE:**
 >
@@ -784,13 +784,13 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > \\ &= \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 > \\ &\quad \text{(cancel)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{3.2}$$
 
 > **NOTE:**
 >
-> **Corollary 1 (Derivative of odds function in terms of odds)** By [Theorem 3](#thm-deriv-odds), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ with respect to the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of one plus the odds:
+> **Corollary 3.1 (Derivative of odds function in terms of odds)** By [Theorem 3.1](#thm-deriv-odds), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ with respect to the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of one plus the odds:
 >
-> $$\frac{d \omega}{d \pi} = {\mathopen{}\left(1+\omega\right)\mathclose{}}^{2} \tag{5}$$
+> $$\frac{d \omega}{d \pi} = {\mathopen{}\left(1+\omega\right)\mathclose{}}^{2} \tag{3.3}$$
 
 > **NOTE:**
 >
@@ -804,13 +804,13 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > \\ &= {\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}
 > && \text{(substitute } \frac{1}{1-\pi} = 1+\omega\text{)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{3.4}$$
 
 ## 3.2 Derivatives of inverse-odds function
 
 > **NOTE:**
 >
-> **Theorem 4 (The derivative of probability by odds is the square of the probability of no event)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ and [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d \omega}$ of the probability $\pi$ with respect to the odds is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) ${\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}$ of the probability $1-\pi$ of no event, which is also the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the square of one plus the odds:
+> **Theorem 3.2 (The derivative of probability by odds is the square of the probability of no event)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ and [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d \omega}$ of the probability $\pi$ with respect to the odds is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) ${\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}$ of the probability $1-\pi$ of no event, which is also the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the square of one plus the odds:
 >
 > $$\begin{aligned}
 > {{\operatorname{invodds}}'\mathopen{}\left\{\omega\right\}\mathclose{}} &= \frac{d \pi}{d \omega}
@@ -820,11 +820,11 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > \\ &= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
 > && \text{(in terms of the odds)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{3.5}$$
 
 > **NOTE:**
 >
-> *Proof*. Use the [inverse function rule](https://en.wikipedia.org/wiki/Inverse_function_rule), [Theorem 3](#thm-deriv-odds), and [one minus the inverse odds](../chapters/binary-outcome-associations.llms.md#lem-one-minus-odds-inv):
+> *Proof*. Use the [inverse function rule](https://en.wikipedia.org/wiki/Inverse_function_rule), [Theorem 3.1](#thm-deriv-odds), and [one minus the inverse odds](../chapters/binary-outcome-associations.llms.md#lem-one-minus-odds-inv):
 >
 > $$\begin{aligned}
 > \frac{d \pi}{d \omega} &= {\mathopen{}\left(\frac{d \omega}{d \pi}\right)\mathclose{}}^{-1}
@@ -838,7 +838,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > \\ &= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
 > \\ &\quad \text{(square of a reciprocal)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{3.6}$$
 
 We can also [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [inverse-odds function](../chapters/binary-outcome-associations.llms.md#def-inv-odds) directly, using the [quotient rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule):
 
@@ -860,15 +860,15 @@ $$\begin{aligned}
 \\ &= {\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}
 \\ &\quad \text{(one minus the probability)}
 \end{aligned}
-\tag{9}$$
+\tag{3.7}$$
 
 ## 3.3 Derivatives of logit function
 
 > **NOTE:**
 >
-> **Lemma 1 (Derivative of log-odds by odds)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has positive [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ and [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \eta}{d \omega}$ of the log-odds with respect to the odds is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the odds:
+> **Lemma 3.1 (Derivative of log-odds by odds)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has positive [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ and [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \eta}{d \omega}$ of the log-odds with respect to the odds is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the odds:
 >
-> $$\frac{d \eta}{d \omega} = \frac{1}{\omega} \tag{10}$$
+> $$\frac{d \eta}{d \omega} = \frac{1}{\omega} \tag{3.8}$$
 
 > **NOTE:**
 >
@@ -878,13 +878,13 @@ $$\begin{aligned}
 > \\ &= \frac{1}{\omega}
 > && \text{(derivative of the natural log)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{3.9}$$
 
 > **NOTE:**
 >
-> **Theorem 5 (The derivative of log-odds by odds is the probability of no event over the probability of the event)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of its [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ with respect to its [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ is the probability of no event divided by the probability of the event:
+> **Theorem 3.3 (The derivative of log-odds by odds is the probability of no event over the probability of the event)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of its [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ with respect to its [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ is the probability of no event divided by the probability of the event:
 >
-> $$\frac{d \eta}{d \omega} = \frac{1-\pi}{\pi} \tag{12}$$
+> $$\frac{d \eta}{d \omega} = \frac{1-\pi}{\pi} \tag{3.10}$$
 
 > **NOTE:**
 >
@@ -894,17 +894,17 @@ $$\begin{aligned}
 > \\ &= \frac{1-\pi}{\pi}
 > && \text{(odds as a function of probability)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{3.11}$$
 
 > **NOTE:**
 >
-> **Theorem 6 (Derivative of log-odds by probability)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of its [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ with respect to that probability is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the probability of the event times the probability of no event:
+> **Theorem 3.4 (Derivative of log-odds by probability)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of its [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ with respect to that probability is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the probability of the event times the probability of no event:
 >
-> $$\frac{d \eta}{d \pi} = \frac{1}{\pi(1-\pi)} \tag{14}$$
+> $$\frac{d \eta}{d \pi} = \frac{1}{\pi(1-\pi)} \tag{3.12}$$
 
 > **NOTE:**
 >
-> *Proof*. Use [Theorem 5](#thm-d_logodds-d_odds), [Theorem 3](#thm-deriv-odds), and the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule):
+> *Proof*. Use [Theorem 3.3](#thm-d_logodds-d_odds), [Theorem 3.1](#thm-deriv-odds), and the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule):
 >
 > $$\begin{aligned}
 > \frac{d \eta}{d \pi} &= \frac{d \eta}{d \omega} \cdot\frac{d \omega}{d \pi}
@@ -914,13 +914,13 @@ $$\begin{aligned}
 > \\ &= \frac{1}{\pi(1-\pi)}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{3.13}$$
 
 > **NOTE:**
 >
-> **Corollary 2 (Derivative of logit function)** By [Theorem 6](#thm-d_logodds-d_prob), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\operatorname{logit}'(\pi)$ of the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) at a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of that probability times one minus it:
+> **Corollary 3.2 (Derivative of logit function)** By [Theorem 3.4](#thm-d_logodds-d_prob), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\operatorname{logit}'(\pi)$ of the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) at a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of that probability times one minus it:
 >
-> $$\operatorname{logit}'(\pi) = \frac{1}{\pi(1-\pi)} \tag{16}$$
+> $$\operatorname{logit}'(\pi) = \frac{1}{\pi(1-\pi)} \tag{3.14}$$
 
 > **NOTE:**
 >
@@ -934,15 +934,15 @@ $$\begin{aligned}
 > \\ &= \frac{1}{\pi(1-\pi)}
 > \\ &\quad \text{(derivative of log-odds by probability)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{3.15}$$
 
 ## 3.4 Derivatives of expit function
 
 > **NOTE:**
 >
-> **Lemma 2 (Derivative of odds w.r.t. log-odds)** The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ with respect to the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ is the odds:
+> **Lemma 3.2 (Derivative of odds w.r.t. log-odds)** The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ with respect to the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ is the odds:
 >
-> $$\frac{d \omega}{d \eta} = \omega \tag{18}$$
+> $$\frac{d \omega}{d \eta} = \omega \tag{3.16}$$
 
 > **NOTE:**
 >
@@ -956,17 +956,17 @@ $$\begin{aligned}
 > \\ &= \omega
 > && \text{(odds from log-odds)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{3.17}$$
 
 > **NOTE:**
 >
-> **Theorem 7 (The derivative of odds w.r.t. log-odds is the probability of the event over the probability of no event)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of its [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ with respect to its [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ is the probability of the event divided by the probability of no event:
+> **Theorem 3.5 (The derivative of odds w.r.t. log-odds is the probability of the event over the probability of no event)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of its [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ with respect to its [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ is the probability of the event divided by the probability of no event:
 >
-> $$\frac{d \omega}{d \eta} = \frac{\pi}{1-\pi} \tag{20}$$
+> $$\frac{d \omega}{d \eta} = \frac{\pi}{1-\pi} \tag{3.18}$$
 
 > **NOTE:**
 >
-> *Proof*. Use [Lemma 2](#lem-deriv-invodds) and then express the [odds in terms of the probability](../chapters/binary-outcome-associations.llms.md#thm-prob-to-odds):
+> *Proof*. Use [Lemma 3.2](#lem-deriv-invodds) and then express the [odds in terms of the probability](../chapters/binary-outcome-associations.llms.md#thm-prob-to-odds):
 >
 > $$\begin{aligned}
 > \frac{d \omega}{d \eta} &= \omega
@@ -974,17 +974,17 @@ $$\begin{aligned}
 > \\ &= \frac{\pi}{1-\pi}
 > && \text{(odds as a function of probability)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{3.19}$$
 
 > **NOTE:**
 >
-> **Theorem 8 (Derivative of probability w.r.t. log-odds)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of that probability with respect to the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ is the probability of the event times the probability of no event:
+> **Theorem 3.6 (Derivative of probability w.r.t. log-odds)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, neither 0 nor 1, then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of that probability with respect to the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ is the probability of the event times the probability of no event:
 >
-> $$\frac{d \pi}{d \eta} = \pi(1-\pi) \tag{22}$$
+> $$\frac{d \pi}{d \eta} = \pi(1-\pi) \tag{3.20}$$
 
 > **NOTE:**
 >
-> *Proof*. Use the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), [Theorem 7](#thm-d_odds-d_logodds), and [Theorem 4](#thm-deriv-invodds):
+> *Proof*. Use the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), [Theorem 3.5](#thm-d_odds-d_logodds), and [Theorem 3.2](#thm-deriv-invodds):
 >
 > $$\begin{aligned}
 > \frac{d \pi}{d \eta} &= {{\color{green}{\frac{d \omega}{d \eta}}}} \cdot{{\color{teal}{\frac{d \pi}{d \omega}}}}
@@ -994,9 +994,9 @@ $$\begin{aligned}
 > \\ &= \pi(1-\pi)
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{3.21}$$
 >
-> Alternatively, use the [inverse function rule](https://en.wikipedia.org/wiki/Inverse_function_rule) and [Theorem 6](#thm-d_logodds-d_prob):
+> Alternatively, use the [inverse function rule](https://en.wikipedia.org/wiki/Inverse_function_rule) and [Theorem 3.4](#thm-d_logodds-d_prob):
 >
 > $$\begin{aligned}
 > \frac{d \pi}{d \eta} &= {\mathopen{}\left(\frac{d \eta}{d \pi}\right)\mathclose{}}^{-1}
@@ -1006,13 +1006,13 @@ $$\begin{aligned}
 > \\ &= \pi(1-\pi)
 > && \text{(reciprocal of a reciprocal)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{3.22}$$
 
 > **NOTE:**
 >
-> **Corollary 3 (Derivative of probability w.r.t. linear predictor as a variance)** Suppose the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ is [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) for people whose [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ equals $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Let the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $Y= 1$ be $\pi= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$, neither 0 nor 1, and let the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta$ equal the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds). Then by [Theorem 8](#thm-d_prob-d_logodds), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d \eta}$ of the probability $\pi$ with respect to the linear predictor is the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ of the outcome:
+> **Corollary 3.3 (Derivative of probability w.r.t. linear predictor as a variance)** Suppose the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ is [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) for people whose [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ equals $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Let the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $Y= 1$ be $\pi= {{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$, neither 0 nor 1, and let the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta$ equal the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds). Then by [Theorem 3.6](#thm-d_prob-d_logodds), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d \eta}$ of the probability $\pi$ with respect to the linear predictor is the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ of the outcome:
 >
-> $$\frac{d \pi}{d \eta} = {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \tag{25}$$
+> $$\frac{d \pi}{d \eta} = {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \tag{3.23}$$
 
 > **NOTE:**
 >
@@ -1028,7 +1028,7 @@ $$\begin{aligned}
 > \\ &= \pi(1-\pi)
 > \\ &\quad \text{(factor out } \pi\text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{3.24}$$
 >
 > The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) has the same value:
 >
@@ -1038,13 +1038,13 @@ $$\begin{aligned}
 > \\ &= {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 > \\ &\quad \text{(conditional variance)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{3.25}$$
 
 > **NOTE:**
 >
-> **Corollary 4 (Derivative of expit)** By [Theorem 8](#thm-d_prob-d_logodds), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) ${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}}$ of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) at [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ is the value of that function times one minus that value:
+> **Corollary 3.4 (Derivative of expit)** By [Theorem 3.6](#thm-d_prob-d_logodds), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) ${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}}$ of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) at [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ is the value of that function times one minus that value:
 >
-> $${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}) \tag{28}$$
+> $${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}) \tag{3.26}$$
 
 > **NOTE:**
 >
@@ -1058,11 +1058,11 @@ $$\begin{aligned}
 > \\ &= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}})
 > \\ &\quad \text{(substitute } \pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{3.27}$$
 
 > **NOTE:**
 >
-> **Example 3 (Slope of expit for the beetles model)**
+> **Example 3.1 (Slope of expit for the beetles model)**
 >
 > Show R code
 >
@@ -1078,14 +1078,14 @@ $$\begin{aligned}
 > beetles_slope_mid <- beetles_pi_mid * (1 - beetles_pi_mid)
 > ```
 >
-> Consider the grouped-data [logistic regression model](#def-logistic-regression) for the beetles data ([Table 2](#tbl-beetles-model-grouped)). At the middle (4th of 8) dose in the dataset, $x = 1.7842$, the fitted [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death is $\hat{\eta} = 0.4277$, and the fitted probability of death is $\hat{\pi} = {\operatorname{expit}\mathopen{}\left\{0.4277\right\}\mathclose{}} = 0.6053$. By [Corollary 4](#cor-deriv-expit), the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) at this fitted log-odds value is:
+> Consider the grouped-data [logistic regression model](#def-logistic-regression) for the beetles data ([Table 2.2](#tbl-beetles-model-grouped)). At the middle (4th of 8) dose in the dataset, $x = 1.7842$, the fitted [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death is $\hat{\eta} = 0.4277$, and the fitted probability of death is $\hat{\pi} = {\operatorname{expit}\mathopen{}\left\{0.4277\right\}\mathclose{}} = 0.6053$. By [Corollary 3.4](#cor-deriv-expit), the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) at this fitted log-odds value is:
 >
 > $${\operatorname{expit}'\mathopen{}\left\{0.4277\right\}\mathclose{}}
 > = 0.6053 \times (1 - 0.6053)
 > = 0.2389
-> \tag{30}$$
+> \tag{3.28}$$
 >
-> [Figure 6](#fig-expit-slope-beetles) draws the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line), which has this [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and touches the [expit](../chapters/binary-outcome-associations.llms.md#def-expit) curve at the fitted log-odds.
+> [Figure 3.1](#fig-expit-slope-beetles) draws the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line), which has this [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and touches the [expit](../chapters/binary-outcome-associations.llms.md#def-expit) curve at the fitted log-odds.
 >
 > > **NOTE:**
 > >
@@ -1121,9 +1121,9 @@ $$\begin{aligned}
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![S-shaped expit curve of probability against log-odds from -4 to 4. A dashed straight line touches the curve at a dot, where the log-odds are about 0.43 and the probability is about 0.61. The line and the curve almost coincide near the dot, and separate farther from it.](logistic-regression_files/figure-revealjs/expit-slope-beetles-1.png)](logistic-regression_files/figure-revealjs/expit-slope-beetles-1.png "Figure 6: The expit function (solid curve) and its tangent line (dashed) at the fitted log-odds of death for the middle dose in the beetles data (dot).")
+> > [![S-shaped expit curve of probability against log-odds from -4 to 4. A dashed straight line touches the curve at a dot, where the log-odds are about 0.43 and the probability is about 0.61. The line and the curve almost coincide near the dot, and separate farther from it.](logistic-regression_files/figure-revealjs/expit-slope-beetles-1.png)](logistic-regression_files/figure-revealjs/expit-slope-beetles-1.png "Figure 3.1: The expit function (solid curve) and its tangent line (dashed) at the fitted log-odds of death for the middle dose in the beetles data (dot).")
 > >
-> > Figure 6: The [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) (solid curve) and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) (dashed) at the [fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death for the middle dose in the beetles [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) (dot).
+> > Figure 3.1: The [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) (solid curve) and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) (dashed) at the [fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death for the middle dose in the beetles [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) (dot).
 >
 > Specifically, near dose $x = 1.7842$, a small increase of $\Delta\eta$ in the fitted log-odds corresponds to an increase of approximately $0.2389 \times \Delta\eta$ in the fitted probability of death.
 
@@ -1175,7 +1175,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >   & \underbrace{\mathbb{I}}_{p \times p} \\
 > \end{array}$$
 >
-> Table 6: Matrix of [logistic regression](#def-logistic-regression) derivatives ($p$ = number of predictors, $\eta\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, $\omega\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$, $\pi\stackrel{\text{def}}{=}\omega/ (1 + \omega)$). Each entry is the derivative of the **column quantity** with respect to the **row quantity**. Entries marked “undef” are not defined because the vector-to-scalar map is not invertible: the scalar row quantity does not determine the vector column quantity.
+> Table 3.1: Matrix of [logistic regression](#def-logistic-regression) derivatives ($p$ = number of predictors, $\eta\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, $\omega\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$, $\pi\stackrel{\text{def}}{=}\omega/ (1 + \omega)$). Each entry is the derivative of the **column quantity** with respect to the **row quantity**. Entries marked “undef” are not defined because the vector-to-scalar map is not invertible: the scalar row quantity does not determine the vector column quantity.
 
 # 4 Understanding logistic regression models
 
@@ -1185,11 +1185,11 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Lemma 3 (Derivative of log-odds w.r.t. predictor)** In a [logistic regression model](#def-logistic-regression), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}$ of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ with respect to the [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+> **Lemma 4.1 (Derivative of log-odds w.r.t. predictor)** In a [logistic regression model](#def-logistic-regression), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}$ of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$ with respect to the [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 >
 > $$\underbrace{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{(p+1) \times 1}
 > = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(p+1) \times 1}
-> \tag{31}$$
+> \tag{4.1}$$
 
 > **NOTE:**
 >
@@ -1201,13 +1201,13 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \\ &\quad \text{(derivative of a linear combination w.r.t. covariate vector)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{4.2}$$
 
 > **NOTE:**
 >
-> **Example 4 (Evaluating the gradient of the log-odds)**
+> **Example 4.1 (Evaluating the gradient of the log-odds)**
 >
-> Consider a [logistic regression model](#def-logistic-regression) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, x)'$, and coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (-2, 0.5)'$. By [Lemma 3](#lem-d_logodds-d_x):
+> Consider a [logistic regression model](#def-logistic-regression) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, x)'$, and coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (-2, 0.5)'$. By [Lemma 4.1](#lem-d_logodds-d_x):
 >
 > $$\begin{aligned}
 > \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
@@ -1217,13 +1217,13 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > &= \underbrace{\begin{pmatrix}-2 \\ 0.5\end{pmatrix}}_{2 \times 1}
 > && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (-2, 0.5)' \text{)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{4.3}$$
 >
 > The second entry says that increasing the predictor $x$ by one unit changes the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) by $0.5$, whatever the values of $x$ and the intercept term.
 
 > **NOTE:**
 >
-> **Exercise 8 (Slope of the probability in a one-predictor logistic model)** Consider a [logistic regression model](#def-logistic-regression) with a single [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), $X$:
+> **Exercise 4.1 (Slope of the probability in a one-predictor logistic model)** Consider a [logistic regression model](#def-logistic-regression) with a single [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), $X$:
 >
 > $$\begin{aligned}
 > Y_i\mid X_i&\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}({\pi\mathopen{}\left(X_i\right)\mathclose{}})
@@ -1234,13 +1234,13 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > \\
 > {\eta\mathopen{}\left(x\right)\mathclose{}} &= \alpha + \beta x
 > \end{aligned}
-> \tag{34}$$
+> \tag{4.4}$$
 >
 > Find $\frac{d \pi}{d x}$, the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) ${\pi\mathopen{}\left(x\right)\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ with respect to $x$.
 
 > **NOTE:**
 >
-> *Solution 8*. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ depends on $x$ alone, so its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is ordinary. Use the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), [Theorem 8](#thm-d_prob-d_logodds), and [Corollary 3](#cor-d_pi-d_eta-var):
+> *Solution 4.1*. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ depends on $x$ alone, so its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is ordinary. Use the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), [Theorem 3.6](#thm-d_prob-d_logodds), and [Corollary 3.3](#cor-d_pi-d_eta-var):
 >
 > $$\begin{aligned}
 > \frac{d \pi}{d x}
@@ -1253,13 +1253,13 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > \\ &= {{\color{red}{{{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}}}} \cdot{{\color{teal}{\beta}}}
 > \\ &\quad \text{(conditional variance of a Bernoulli outcome)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{4.5}$$
 >
 > When $\beta\neq 0$, the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is steepest at $\pi= 0.5$, where $\eta= 0$. In this model, that happens at $x= -\alpha/\beta$. The slope goes to 0 as $x$ goes to $-\infty$ or $+\infty$ (compare with [the graph of the expit function](../chapters/binary-outcome-associations.llms.md#fig-expit-plot)).
 
 > **NOTE:**
 >
-> **Corollary 5 (Derivative of the probability with respect to the predictor)** By [Theorem 8](#thm-d_prob-d_logodds), in the [logistic regression model](#def-logistic-regression) of [Equation 34](#eq-unipredictor-logreg), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d x}$ of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ with respect to the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x$ is the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}$ of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) times the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta$ of the predictor:
+> **Corollary 4.1 (Derivative of the probability with respect to the predictor)** By [Theorem 3.6](#thm-d_prob-d_logodds), in the [logistic regression model](#def-logistic-regression) of [Equation 4.4](#eq-unipredictor-logreg), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d x}$ of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ with respect to the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x$ is the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}}$ of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) times the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta$ of the predictor:
 >
 > $$\begin{aligned}
 > \frac{d \pi}{d x}
@@ -1267,15 +1267,15 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > \\
 > &= {{\operatorname{Var}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}} \cdot\beta
 > \end{aligned}
-> \tag{36}$$
+> \tag{4.6}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 8](#exr-logistic-slope), worked in [Solution 8](#sol-logistic-slope).
+> *Proof*. This proof is the solution to [Exercise 4.1](#exr-logistic-slope), worked in [Solution 4.1](#sol-logistic-slope).
 
 > **NOTE:**
 >
-> **Example 5 (The slope of a logistic probability curve)** Suppose $\alpha = -2$ and $\beta= 0.5$ in the one-[predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) [logistic regression model](#def-logistic-regression) of [Equation 34](#eq-unipredictor-logreg). The R code approximates the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d x}$ at $x= 1$ with a [central difference](https://en.wikipedia.org/wiki/Finite_difference), and compares it with the formula of [Corollary 5](#cor-logistic-slope):
+> **Example 4.2 (The slope of a logistic probability curve)** Suppose $\alpha = -2$ and $\beta= 0.5$ in the one-[predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) [logistic regression model](#def-logistic-regression) of [Equation 4.4](#eq-unipredictor-logreg). The R code approximates the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \pi}{d x}$ at $x= 1$ with a [central difference](https://en.wikipedia.org/wiki/Finite_difference), and compares it with the formula of [Corollary 4.1](#cor-logistic-slope):
 >
 > Show R code
 >
@@ -1293,7 +1293,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > At $x= 1$, $\pi=$ 0.1824. The central difference gives 0.07457. The formula $\pi(1-\pi)\beta$ gives 0.07457, so the two agree.
 >
-> [Figure 7](#fig-logistic-slope) draws the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line), which has this [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and touches the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) curve at $x= 1$.
+> [Figure 4.1](#fig-logistic-slope) draws the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line), which has this [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and touches the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) curve at $x= 1$.
 >
 > > **NOTE:**
 > >
@@ -1326,9 +1326,9 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![S-shaped curve of probability against the predictor from -6 to 14. A dashed straight line touches the curve at a dot, where the predictor is 1 and the probability is about 0.18. The curve is steeper to the right of the dot, and steepest where the predictor is 4 and the probability is 0.5.](logistic-regression_files/figure-revealjs/logistic-slope-curve-1.png)](logistic-regression_files/figure-revealjs/logistic-slope-curve-1.png "Figure 7: The probability of the outcome in a logistic model with intercept term -2 and coefficient 0.5 (solid curve), and its tangent line (dashed) where the predictor is 1 (dot).")
+> > [![S-shaped curve of probability against the predictor from -6 to 14. A dashed straight line touches the curve at a dot, where the predictor is 1 and the probability is about 0.18. The curve is steeper to the right of the dot, and steepest where the predictor is 4 and the probability is 0.5.](logistic-regression_files/figure-revealjs/logistic-slope-curve-1.png)](logistic-regression_files/figure-revealjs/logistic-slope-curve-1.png "Figure 4.1: The probability of the outcome in a logistic model with intercept term -2 and coefficient 0.5 (solid curve), and its tangent line (dashed) where the predictor is 1 (dot).")
 > >
-> > Figure 7: The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in a [logistic model](#def-logistic-regression) with [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) $-2$ and [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $0.5$ (solid curve), and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) (dashed) where the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is 1 (dot).
+> > Figure 4.1: The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in a [logistic model](#def-logistic-regression) with [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) $-2$ and [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $0.5$ (solid curve), and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) (dashed) where the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is 1 (dot).
 
 > **NOTE:**
 >
@@ -1344,188 +1344,274 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Exercise 9 (General formula for odds ratios in logistic regression)** Consider the generic [logistic regression model](#def-logistic-regression):
+> **Exercise 4.2 (Odds ratio between two covariate patterns)** Consider the generic [logistic regression model](#def-logistic-regression):
 >
 > - $Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i))$
 > - ${\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 > - $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, representing two individuals or two subpopulations.
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), representing two individuals or two subpopulations. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing them is:
 >
-> Find a concise formula to compute the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing covariate patterns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{4.7}$$
 >
-> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{37}$$
+> Express this odds ratio in terms of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$.
 
 > **NOTE:**
 >
-> *Solution 9* (General formula for odds ratios in logistic regression). $$\begin{aligned}
+> *Solution 4.2* (Odds ratio between two covariate patterns). $$\begin{aligned}
 > \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > &\stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(definition of the odds ratio)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}}
+> && \text{(odds from log-odds)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
-> \end{aligned}$$
-
-[Solution 9](#sol-logistic-OR) is more concrete than [Equation 37](#eq-def-ror), but it doesn’t yet completely explain how to compute $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$, so let’s mark it as a lemma:
-
-> **NOTE:**
->
-> **Lemma 4 (General formula for odds ratios in logistic regression)** $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{38}$$
+> && \text{(quotient of exponentials)}
+> \end{aligned}
+> \tag{4.8}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 9](#sol-logistic-OR).
+> **Lemma 4.2 (The odds ratio is the exponential of the difference in log-odds)** In a [logistic regression model](#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ minus the log-odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+>
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{4.9}$$
 
 > **NOTE:**
 >
-> **Definition 2 (Difference in log-odds)**
->
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, representing two individuals or two subpopulations.
->
-> Then we can define the difference in log-odds between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, denoted $\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ or $\Delta\eta$ for short, as:
->
-> $${{\color{red}{\Delta\eta}}} \stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}$$
+> *Proof*. This proof is the solution to [Exercise 4.2](#exr-logistic-OR-general), worked in [Solution 4.2](#sol-logistic-OR).
 
 > **NOTE:**
 >
-> **Corollary 6 (Shorthand general formula for odds ratios in logistic regression)** $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{39}$$
+> **Definition 4.1 (Difference in log-odds)** The **difference in log-odds** between two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ minus the log-odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+>
+> $${{\color{red}{\Delta\eta}}} \stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}} \tag{4.10}$$
+>
+> It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$, or $\Delta\eta$ for short.
 
 > **NOTE:**
 >
-> *Proof*. By [Lemma 4](#lem-logistic-OR) and [Definition 2](#def-difflogodds).
+> **Corollary 4.2 (The odds ratio is the exponential of** $\Delta\eta$) [Lemma 4.2](#lem-logistic-OR) implies that in a [logistic regression model](#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [difference in log-odds](#def-difflogodds) between them:
+>
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{4.11}$$
 
 > **NOTE:**
 >
-> **Exercise 10 (Difference in log-odds)** Find a concise expression for the [difference in log-odds](#def-difflogodds): $$\Delta\eta\stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}$$
+> *Proof*. $$\begin{aligned}
+> \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+> &= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
+> && \text{(odds ratio from log-odds)}
+> \\
+> &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}}
+> && \text{(definition of the difference in log-odds)}
+> \end{aligned}
+> \tag{4.12}$$
 
 > **NOTE:**
 >
-> *Solution 10* (Difference in log-odds). $$\begin{aligned}
+> **Exercise 4.3 (Difference in log-odds from the covariates)** In a [logistic regression model](#def-logistic-regression), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+>
+> Express the [difference in log-odds](#def-difflogodds) $\Delta\eta$ in terms of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, and the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+
+> **NOTE:**
+>
+> *Solution 4.3* (Difference in log-odds from the covariates). $$\begin{aligned}
 > {{\color{red}{\Delta\eta}}}
 > &\stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}
+> && \text{(definition of the difference in log-odds)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - (\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> && \text{(linear predictor at each pattern)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - ({\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> && \text{(dot products as matrix products)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} - {\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(transpose of a difference)}
 > \\
 > &= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \end{aligned}$$
+> && \text{(matrix product as a dot product)}
+> \end{aligned}
+> \tag{4.13}$$
 
 > **NOTE:**
 >
-> **Lemma 5 (Difference in log-odds)** $${{\color{red}{\Delta\eta}}}= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+> **Lemma 4.3 (The difference in log-odds is linear in the covariates)** In a [logistic regression model](#def-logistic-regression) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [difference in log-odds](#def-difflogodds) between [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $${{\color{red}{\Delta\eta}}}= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{4.14}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 10](#sol-diff-logodds).
+> *Proof*. This proof is the solution to [Exercise 4.3](#exr-diff-logodds), worked in [Solution 4.3](#sol-diff-logodds).
 
 > **NOTE:**
 >
-> **Definition 3 (Difference in covariate patterns)**
+> **Definition 4.2 (Difference in covariate patterns)** The **difference in covariate patterns** between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, denoted $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ minus the covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, representing two individuals or two subpopulations. The difference in covariate patterns, denoted $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is defined as:
->
-> $${{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \stackrel{\text{def}}{=}{{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}}$$
+> $${{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \stackrel{\text{def}}{=}{{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}} \tag{4.15}$$
 
 > **NOTE:**
 >
-> **Corollary 7 (Difference in log-odds)** $${{\color{red}{\Delta\eta}}}= ({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+> **Corollary 4.3 (The difference in log-odds is the dot product of** $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$) [Lemma 4.3](#lem-diff-logodds) implies that in a [logistic regression model](#def-logistic-regression) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [difference in log-odds](#def-difflogodds) is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [difference in covariate patterns](#def-diff-covs) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $${{\color{red}{\Delta\eta}}}= ({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{4.16}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Lemma 5](#lem-diff-logodds) and [Definition 3](#def-diff-covs).
+> *Proof*. $$\begin{aligned}
+> {{\color{red}{\Delta\eta}}}
+> &= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(difference in log-odds from the covariates)}
+> \\
+> &\stackrel{\text{def}}{=}({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(definition of the difference in patterns)}
+> \end{aligned}
+> \tag{4.17}$$
 
 > **NOTE:**
 >
-> **Exercise 11** Find an expression for the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ in terms of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+> **Exercise 4.4 (Odds ratio from the difference in covariate patterns)** In a [logistic regression model](#def-logistic-regression), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+>
+> Express the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ in terms of the [difference in covariate patterns](#def-diff-covs) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 
 > **NOTE:**
 >
-> *Solution 11*. Combine [Corollary 6](#cor-logistic-OR) and [Corollary 7](#cor-diff-logodds):
+> *Solution 4.4* (Odds ratio from the difference in covariate patterns). Combine [Corollary 4.2](#cor-logistic-OR) and [Corollary 4.3](#cor-diff-logodds):
 >
 > $$\begin{aligned}
 > \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > &= {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}
+> && \text{(odds ratio from the difference in log-odds)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \end{aligned}$$
+> && \text{(difference in log-odds as a dot product)}
+> \end{aligned}
+> \tag{4.18}$$
 
 > **NOTE:**
 >
-> **Theorem 9 (Odds ratio from difference in covariate patterns)** The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing covariate patterns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
+> **Theorem 4.1 (The odds ratio is the exponential of** $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$) In a [logistic regression model](#def-logistic-regression) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [difference in covariate patterns](#def-diff-covs) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
-> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{40}$$
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{4.19}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 11](#sol-simplify-logistic-OR).
+> *Proof*. This proof is the solution to [Exercise 4.4](#exr-simplify-logistic-OR), worked in [Solution 4.4](#sol-simplify-logistic-OR).
 
 > **NOTE:**
 >
-> **Example 6 (Odds ratio between adjacent beetle dose levels)**
+> **Example 4.3 (Odds ratio between adjacent beetle dose levels)**
 >
-> We can apply [Theorem 9](#thm-logistic-OR) to the `beetles` [logistic regression model](#def-logistic-regression) ([Table 2](#tbl-beetles-model-grouped)).
+> This example applies [Theorem 4.1](#thm-logistic-OR) to the `beetles` [logistic regression model](#def-logistic-regression) ([Table 2.2](#tbl-beetles-model-grouped)). The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) dose coefficient for that model is $\hat{\beta}_1 = 34.27$.
 >
-> The estimated dose coefficient for that model is $\hat{\beta}_1 = 34.270326$.
+> Consider the two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) given by the two lowest dose levels in the `beetles` data: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1.7242)^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= (1, 1.6907)^{\top}$ (intercept and dose). Their [difference](#def-diff-covs) is $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= (0, 0.0335)^{\top}$.
 >
-> Consider the two covariate patterns given by the two lowest dose levels in the `beetles` data: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1.7242)^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= (1, 1.6907)^{\top}$ (intercept and dose). Their difference is $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= (0, 0.0335)^{\top}$.
->
-> By [Theorem 9](#thm-logistic-OR), the estimated [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing these two dose levels is:
+> The estimated [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing these two dose levels is:
 >
 > $$\begin{aligned}
 > \hat{\text{ϙ}}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
-> &= {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\cdot \hat{\beta}\right\}\mathclose{}}
-> && \text{(odds ratio from difference in covariate patterns)}
+> &= {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}
+> && \text{(odds ratio formula)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{0\cdot\hat{\beta}_0 + (0.0335)\cdot \hat{\beta}_1\right\}\mathclose{}}
 > && \text{(expand the dot product)}
 > \\
-> &= {\operatorname{exp}\mathopen{}\left\{(0.0335)\cdot (34.270326)\right\}\mathclose{}}
+> &\approx {\operatorname{exp}\mathopen{}\left\{(0.0335)\cdot (34.27)\right\}\mathclose{}}
 > && \text{(substitute } \hat{\beta}_1\text{)}
 > \\
-> &= 3.152059
+> &\approx 3.15
 > && \text{(evaluate the exponential)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{4.20}$$
 >
-> So an increase of $0.0335$ units in dose (the gap between the two lowest dose levels) multiplies the estimated [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of death by about $3.15$.
+> An increase of $0.0335$ units in dose, the gap between the two lowest dose levels, multiplies the estimated [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of death by about $3.15$.
 
 > **NOTE:**
 >
-> **Corollary 8 (Log odds ratio equals the difference in log-odds)** $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta$$
+> **Corollary 4.4 (Log odds ratio equals the difference in log-odds)** [Corollary 4.2](#cor-logistic-OR) implies that in a [logistic regression model](#def-logistic-regression), the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [difference in log-odds](#def-difflogodds) between them:
+>
+> $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{4.21}$$
 
 > **NOTE:**
 >
-> *Proof*. Taking the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of both sides of [Corollary 6](#cor-logistic-OR):
->
-> $$\begin{aligned}
+> *Proof*. $$\begin{aligned}
 > {\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} &= {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(take the logarithm of both sides of the odds-ratio corollary)}
+> && \text{(odds ratio from the difference in log-odds)}
 > \\
 > &= \Delta\eta
 > && \text{(natural logarithm and exponential are inverse functions)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{4.22}$$
 
 > **NOTE:**
 >
-> **Example 7 (Log odds ratio example)** If the [difference in log-odds](#def-difflogodds) between two subjects is $\Delta\eta= 0.693$, then by [Corollary 6](#cor-logistic-OR), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is $\text{ϙ}_{\omega}= {\operatorname{exp}\mathopen{}\left\{0.693\right\}\mathclose{}} \approx 2.0$.
+> **Example 4.4 (Log odds ratio between adjacent beetle dose levels)** [Figure 4.2](#fig-log-or-beetles) shows the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death from the `beetles` model ([Table 2.2](#tbl-beetles-model-grouped)), with the two lowest dose levels marked.
 >
-> Taking the logarithm yields ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{0.693\right\}\mathclose{}}\right\}\mathclose{}} = 0.693 = \Delta\eta$, illustrating [Corollary 8](#cor-log-or); the rounded odds ratio gives ${\operatorname{log}\mathopen{}\left\{2.0\right\}\mathclose{}} \approx 0.693$.
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > log_or_doses <- beetles |> dplyr::slice(1:2)
+> > log_or_doses$logodds <- predict(
+> >   beetles_glm_grouped,
+> >   newdata = log_or_doses,
+> >   type = "link"
+> > )
+> > log_or_line <- beetles
+> > log_or_line$logodds <- predict(beetles_glm_grouped, type = "link")
+> > log_or_low <- log_or_doses$logodds[1]
+> > log_or_next <- log_or_doses$logodds[2]
+> > log_or_dose_low <- log_or_doses$dose[1]
+> > log_or_dose_next <- log_or_doses$dose[2]
+> > diff_logodds_beetles <- log_or_next - log_or_low
+> > or_beetles <- exp(diff_logodds_beetles)
+> > or_beetles_rounded <- round(or_beetles, 2)
+> > log_or_beetles <- log(or_beetles_rounded)
+> >
+> > ggplot(log_or_line) +
+> >   aes(x = dose, y = logodds) +
+> >   geom_line() +
+> >   annotate(
+> >     "segment",
+> >     x = log_or_dose_low, xend = log_or_dose_next,
+> >     y = log_or_low, yend = log_or_low,
+> >     linetype = "dashed"
+> >   ) +
+> >   annotate(
+> >     "segment",
+> >     x = log_or_dose_next, xend = log_or_dose_next,
+> >     y = log_or_low, yend = log_or_next,
+> >     color = "red", linewidth = 1
+> >   ) +
+> >   geom_point(data = log_or_doses, size = 3) +
+> >   labs(
+> >     x = "Dose (log10 mg/L)",
+> >     y = "Estimated log-odds of death"
+> >   ) +
+> >   theme_bw()
+> > ```
+> >
+> > [![A straight line rises from log-odds of about -2.8 at dose 1.69 to about 3.9 at dose 1.88. Two points mark the lowest two doses, 1.6907 and 1.7242. A vertical red segment at dose 1.7242 runs from the height of the first point to the second point.](logistic-regression_files/figure-revealjs/log-or-beetles-1.png)](logistic-regression_files/figure-revealjs/log-or-beetles-1.png "Figure 4.2: Estimated log-odds of death for flour beetles, by dose of carbon disulfide. The red segment is the difference in log-odds between the two lowest dose levels.")
+> >
+> > Figure 4.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death for flour beetles, by dose of carbon disulfide. The red segment is the [difference in log-odds](#def-difflogodds) between the two lowest dose levels.
+>
+> The red segment runs from $-2.78$ to $-1.63$, so the estimated [difference in log-odds](#def-difflogodds) is $\widehat{\Delta\eta}\approx 1.15$.
+>
+> [Example 4.3](#exm-logistic-or-beetles) gives an estimated [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of about $3.15$ for the same two dose levels. Its [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is ${\operatorname{log}\mathopen{}\left\{3.15\right\}\mathclose{}} \approx 1.15$, which is that same difference in log-odds.
 
 > **NOTE:**
 >
-> **Corollary 9 (Odds at one covariate pattern from the odds at another)** The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ times the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+> **Corollary 4.5 (Odds at one covariate pattern from the odds at another)** The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ times the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
-> $$\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{42}$$
+> $$\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{4.23}$$
 
 > **NOTE:**
 >
-> *Proof*. The second step uses [Equation 37](#eq-def-ror) for the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), and the third step uses [Theorem 9](#thm-logistic-OR):
+> *Proof*. The second step uses [Equation 4.7](#eq-def-ror) for the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), and the third step uses [Theorem 4.1](#thm-logistic-OR):
 >
 > $$\begin{aligned}
 > \omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1538,13 +1624,13 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > &= \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > && \text{(odds ratio in a logistic model)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{4.24}$$
 
 > **NOTE:**
 >
-> **Example 8 (Odds of death at the second-lowest beetle dose)**
+> **Example 4.5 (Odds of death at the second-lowest beetle dose)**
 >
-> In [Example 6](#exm-logistic-or-beetles), $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the lowest dose level and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the next one. The code computes the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of death at both dose levels from the `beetles` model ([Table 2](#tbl-beetles-model-grouped)). It then multiplies the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ by ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}$.
+> In [Example 4.3](#exm-logistic-or-beetles), $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the lowest dose level and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the next one. The code computes the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of death at both dose levels from the `beetles` model ([Table 2.2](#tbl-beetles-model-grouped)). It then multiplies the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ by ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}$.
 >
 > ``` downlit
 > # estimated probabilities of death at the two lowest dose levels
@@ -1572,11 +1658,11 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > #>               0.0622489               0.1962121               0.1962121
 > ```
 >
-> The estimated odds of death are $0.06225$ at the lowest dose level. Multiplying them by $3.152$ gives $0.06225 \times 3.152 = 0.1962$. That value matches the estimated odds at the next dose level, as [Corollary 9](#cor-odds-multiplier) states.
+> The estimated odds of death are $0.06225$ at the lowest dose level. Multiplying them by $3.152$ gives $0.06225 \times 3.152 = 0.1962$. That value matches the estimated odds at the next dose level, as [Corollary 4.5](#cor-odds-multiplier) states.
 
 > **NOTE:**
 >
-> *Remark 1* (The odds multiplier). The factor ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in [Equation 42](#eq-odds-multiplier) is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
+> *Remark 4.1* (The odds multiplier). The factor ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in [Equation 4.23](#eq-odds-multiplier) is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 
 # 5 Further reading
 
@@ -1586,7 +1672,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Exercise 12 (Choosing a link function for binary outcomes)** (adapted from Dunn and Smyth [\[11\]](#ref-dunn2018generalized), Chapter 3)
+> **Exercise 5.1 (Choosing a link function for binary outcomes)** (adapted from Dunn and Smyth [\[11\]](#ref-dunn2018generalized), Chapter 3)
 >
 > Two researchers are modeling the probability that a patient experiences a side effect, a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), as a function of dose. The notation is:
 >
@@ -1618,7 +1704,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Exercise 13 (Bounding the log-link probability)** Consider the [log-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model of Researcher B in [Exercise 12](#exr-link-function-choice).
+> **Exercise 5.2 (Bounding the log-link probability)** Consider the [log-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model of Researcher B in [Exercise 5.1](#exr-link-function-choice).
 >
 > For this model, what constraint on the parameters ensures $\pi(x) \leq 1$ for all $x > 0$?
 
@@ -1633,7 +1719,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Exercise 14 (The more common link for binary outcomes)** Consider the two models of [Exercise 12](#exr-link-function-choice).
+> **Exercise 5.3 (The more common link for binary outcomes)** Consider the two models of [Exercise 5.1](#exr-link-function-choice).
 >
 > Give one practical advantage of the [link](../chapters/Intro-to-GLMs.llms.md#def-link-function) that is more commonly used for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var).
 
@@ -1657,8 +1743,17 @@ These association-measure results are covered in [Measures of Association for Bi
 
 **Probability to odds** ([thm](../chapters/binary-outcome-associations.llms.md#thm-prob-to-odds), [cor](../chapters/binary-outcome-associations.llms.md#cor-oddsf-to-odds)) $$\omega= \frac{\pi}{1-\pi} = {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}$$
 
-**Simplified odds expressions; odds of a non-event** ([thm](../chapters/binary-outcome-associations.llms.md#thm-odds-simplified), [cor](../chapters/binary-outcome-associations.llms.md#cor-odds-neg)) $${\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{1}{\pi^{-1}-1} = {\mathopen{}\left(\pi^{-1}-1\right)\mathclose{}}^{-1},
-\qquad \omega(\neg A) = \frac{1-\pi}{\pi} = \pi^{-1}-1$$
+[Simplified odds expressions](../chapters/binary-outcome-associations.llms.md#thm-odds-simplified) $$\begin{aligned}
+{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} &= \frac{1}{{\pi^{-1}}-1} \\
+&= {\mathopen{}\left({\pi^{-1}}-1\right)\mathclose{}}^{-1}
+\end{aligned}
+\tag{5.1}$$
+
+[Odds of a non-event](../chapters/binary-outcome-associations.llms.md#cor-odds-neg) $$\begin{aligned}
+\omega(\neg A) &= \frac{1-\pi}{\pi} \\
+&= {\pi^{-1}}-1
+\end{aligned}
+\tag{5.2}$$
 
 **Odds ratio** ([def](../chapters/binary-outcome-associations.llms.md#def-OR)) $$\text{ϙ}(\omega_1, \omega_2) \stackrel{\text{def}}{=}\frac{\omega_1}{\omega_2}$$
 
@@ -1666,15 +1761,17 @@ These association-measure results are covered in [Measures of Association for Bi
 = \frac{\omega_1}{\omega_2}
 = \frac{\mathopen{}\left(\frac{\pi_1}{1-\pi_1}\right)\mathclose{}}{\mathopen{}\left(\frac{\pi_2}{1-\pi_2}\right)\mathclose{}}$$
 
-**Odds ratios are reversible, marginally and conditionally** ([thm](../chapters/binary-outcome-associations.llms.md#thm-or-swap), [thm](../chapters/binary-outcome-associations.llms.md#thm-conditional-OR-swap)) $$\text{ϙ}_{\omega}(A|B) = \text{ϙ}_{\omega}(B|A),
-\qquad \text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C)$$
+[Odds ratios are reversible](../chapters/binary-outcome-associations.llms.md#thm-or-swap) $$\text{ϙ}_{\omega}(A|B) = \text{ϙ}_{\omega}(B|A) \tag{5.3}$$
+
+[Reversing a conditional odds ratio](../chapters/binary-outcome-associations.llms.md#thm-conditional-OR-swap) $$\text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C) \tag{5.4}$$
 
 ## Inverse-odds and probability recovery
 
 **Odds to probability** ([thm](../chapters/binary-outcome-associations.llms.md#thm-odds-to-prob)) $$\pi = \frac{\omega}{1+\omega}$$
 
-**Inverse-odds function** ([def](../chapters/binary-outcome-associations.llms.md#def-inv-odds); recovers probability by [cor](../chapters/binary-outcome-associations.llms.md#cor-invodds-pi)) $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \stackrel{\text{def}}{=}\frac{\omega}{1 + \omega},
-\qquad \pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}$$
+**[Inverse-odds function](../chapters/binary-outcome-associations.llms.md#def-inv-odds)** $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\omega}{1 + \omega} \tag{5.5}$$
+
+[Inverse-odds recovers probability](../chapters/binary-outcome-associations.llms.md#cor-invodds-pi) $$\pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{5.6}$$
 
 **Simplified inverse-odds** ([lem](../chapters/binary-outcome-associations.llms.md#lem-invodds-simplified)) $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{1}{1+\omega^{-1}} = (1+\omega^{-1})^{-1}$$
 
@@ -1693,12 +1790,21 @@ These association-measure results are covered in [Measures of Association for Bi
 **Odds and probability from log-odds** ([lem](../chapters/binary-outcome-associations.llms.md#lem-odds-from-logodds), [thm](../chapters/binary-outcome-associations.llms.md#thm-prob-from-logodds)) $$\omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}},
 \qquad \pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}$$
 
-**Expit / inverse-logit function, and equivalent expressions** ([def](../chapters/binary-outcome-associations.llms.md#def-expit), [thm](../chapters/binary-outcome-associations.llms.md#thm-expit-expressions)) $$\operatorname{expit}(\eta) \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}
-= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} = (1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}})^{-1}$$
+**[Expit / inverse-logit function](../chapters/binary-outcome-associations.llms.md#def-expit)** $$\operatorname{expit}(\eta) = {\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} \tag{5.7}$$
 
-**Probability as expit** ([thm](../chapters/binary-outcome-associations.llms.md#thm-expit-prob-logodds)) $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{44}$$
+**[Expit, expanded](../chapters/binary-outcome-associations.llms.md#thm-expit-expressions)** $$\begin{aligned}
+{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} \\
+&= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}^{-1}}
+\end{aligned}
+\tag{5.8}$$
 
-**Logit and expit are inverses** ([thm](../chapters/binary-outcome-associations.llms.md#thm-logit-expit)) $${\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} = \eta\qquad {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} = \pi$$
+**Probability as expit** ([thm](../chapters/binary-outcome-associations.llms.md#thm-expit-prob-logodds)) $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{5.9}$$
+
+**Logit and expit are inverses** ([thm](../chapters/binary-outcome-associations.llms.md#thm-logit-expit)) $$\begin{aligned}
+{\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} &= \eta\\
+{\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} &= \pi
+\end{aligned}
+\tag{5.10}$$
 
 > **NOTE:**
 >
@@ -1722,7 +1828,7 @@ These association-measure results are covered in [Measures of Association for Bi
 > }^{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}}
 > \underbrace{\eta}_{{\eta\mathopen{}\left(Y=1\right)\mathclose{}}}$$
 >
-> Figure 8: Diagram of [logistic regression](#def-logistic-regression) link and inverse [link functions](../chapters/Intro-to-GLMs.llms.md#sec-why-link)
+> Figure 5.1: Diagram of [logistic regression](#def-logistic-regression) link and inverse [link functions](../chapters/Intro-to-GLMs.llms.md#sec-why-link)
 
 ## Rare events
 
@@ -1774,14 +1880,19 @@ Column labels indicate the numerators of the [derivatives](https://morrison-lab.
 
 ## Logistic regression model
 
-**Logistic regression** ([def](#def-logistic-regression)) $$Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i)), \qquad {\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+**Logistic regression** ([def](#def-logistic-regression)) $$\begin{aligned}
+Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i)) \\
+{\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\end{aligned}
+\tag{5.11}$$
 
 ## Odds ratios in logistic regression
 
 **General OR formula** ([lem](#lem-logistic-OR)) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$$
 
-**Difference in log-odds; OR in terms of** $\Delta\eta$ ([def](#def-difflogodds), [cor](#cor-logistic-OR)) $$\Delta\eta\stackrel{\text{def}}{=}\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}),
-\qquad \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}$$
+**[Difference in log-odds](#def-difflogodds)** $$\Delta\eta= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{5.12}$$
+
+[OR in terms of](#cor-logistic-OR) $\Delta\eta$ $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}} \tag{5.13}$$
 
 $\Delta\eta$ from covariates ([lem](#lem-diff-logodds)) $$\Delta\eta= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
 

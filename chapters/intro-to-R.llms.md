@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 # 1 Online R learning resources
 
@@ -147,11 +147,11 @@ For a detailed comparison of these approaches, see [`?dplyr_by`](https://dplyr.t
 
 > **NOTE:**
 >
-> **Definition 1 (Literate programming)** **[Literate programming](https://en.wiktionary.org/wiki/literate_programming)** is a way of writing a program as an explanation for human readers: one source file interleaves prose and code, and software produces from that file both a document for people and code for a computer [\[18\]](#ref-knuth84).
+> **Definition 9.1 (Literate programming)** **[Literate programming](https://en.wiktionary.org/wiki/literate_programming)** is a way of writing a program as an explanation for human readers: one source file interleaves prose and code, and software produces from that file both a document for people and code for a computer [\[18\]](#ref-knuth84).
 
 > **NOTE:**
 >
-> **Example 1 (A Quarto file as a literate program)**
+> **Example 9.1 (A Quarto file as a literate program)**
 >
 > Here is a Quarto source file that explains a calculation in prose and holds the R code that performs it:
 >
@@ -167,7 +167,7 @@ For a detailed comparison of these approaches, see [`?dplyr_by`](https://dplyr.t
 
 > **NOTE:**
 >
-> **Example 2 (A script and a separate report)**
+> **Example 9.2 (A script and a separate report)**
 >
 > An R script that writes its output to a CSV file, whose numbers an author then copies into a Word report, is not [literate programming](#def-literate-programming). The prose and the code live in separate files, and no software builds the report from the code, so the report goes stale when the script changes.
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -19,9 +19,18 @@ $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\lef
 
 $${\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y \mid X,Z\right]\mathclose{}} \mid Z\right]\mathclose{}}$$
 
-$${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}\right)\mathclose{}}$$
+$$\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} \\
+&\quad + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\end{aligned}
+\tag{1.1}$$
 
-$${\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{Cov}\mathopen{}\left(Y,Z \mid X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}, {\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}\right)\mathclose{}}$$
+$$\begin{aligned}
+&{\operatorname{Cov}\mathopen{}\left(Y,Z\right)\mathclose{}} \\
+&\quad = {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, Z \mid X\right)\mathclose{}}}\right]\mathclose{}} \\
+&\quad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Z \mid X\right]\mathclose{}}}\right)\mathclose{}}
+\end{aligned}
+\tag{1.2}$$
 
 # 2 Epi 203: Statistical inference
 
@@ -54,12 +63,14 @@ z_{1 - \frac{\alpha}{2}}
 $$Z_k
 \stackrel{\text{def}}{=}
 \frac{\hat{\theta}_k-\theta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}}}
-\ \dot{\sim} \
-{\operatorname{N}\mathopen{}\left(0,1\right)\mathclose{}}
-\qquad
-\text{under }H_0:\theta_k=\theta_{k,0}
-\qquad
-z_k\text{ = observed }Z_k$$
+\tag{2.1}$$
+
+Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $H_0:\theta_k=\theta_{k,0}$:
+
+$$Z_k \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left(0,1\right)\mathclose{}}
+\tag{2.2}$$
+
+Let $z_k$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $Z_k$.
 
 $$\begin{aligned}
 p\text{-value}
@@ -73,21 +84,22 @@ p\text{-value}
 $$t_k
 \stackrel{\text{def}}{=}
 \frac{\hat{\beta}_k-\beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}}
-\ \dot{\sim} \
-t_{n-p}
-\qquad
-\text{under }H_0:\beta_k=\beta_{k,0}
-\qquad
-t_k^{\text{obs}}\text{ = observed }t_k$$
+\tag{3.1}$$
 
-$$\text{CI}_{1-\alpha}(\beta_k)
-=
-\mathopen{}\left[
-\hat{\beta}_k
+Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $H_0:\beta_k=\beta_{k,0}$:
+
+$$t_k \ \dot{\sim} \ t_{n-p}
+\tag{3.2}$$
+
+Let $t_k^{\text{obs}}$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $t_k$.
+
+The $1-\alpha$ [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\beta_k$ is:
+
+$$\hat{\beta}_k
 \pm
 t_{n-p}\mathopen{}\left(1-\frac{\alpha}{2}\right)\mathclose{}
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}
-\right]\mathclose{}$$
+\tag{3.3}$$
 
 Let $T_{n-p}\sim t_{n-p}$.
 
@@ -100,32 +112,35 @@ p\text{-value}
 2\mathopen{}\left(1-F_{t_{n-p}}\mathopen{}\left(\mathopen{}\left|t_k^{\text{obs}}\right|\mathclose{}\right)\mathclose{}\right)\mathclose{}
 \end{aligned}$$
 
-$$\text{CI}_{1-\alpha}\mathopen{}\left(\mu\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}\right)\mathclose{}
-=
-\mathopen{}\left[
-\hat{\mu}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}
-\pm
-t_{n-p}\mathopen{}\left(1-\frac{\alpha}{2}\right)\mathclose{}
-{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}\right)\mathclose{}}
-\right]\mathclose{}$$
+The $1-\alpha$ confidence interval for $\mu\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}$ is:
+
+$$\begin{aligned}
+&\hat{\mu}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{} \\
+&\pm t_{n-p}{\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}} {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}\right)\mathclose{}}
+\end{aligned}
+\tag{3.4}$$
 
 $Y^*$ denotes a new observation (not in the training data), with corresponding covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. Let $\hat{Y}^* \stackrel{\text{def}}{=}\hat{\mu}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}$.
 
-$$\text{PI}_{1-\alpha}\mathopen{}\left(Y^*|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}
-=
-\mathopen{}\left[
-\hat{Y}^*
-\pm
-t_{n-p}\mathopen{}\left(1-\frac{\alpha}{2}\right)\mathclose{}
-{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^*-\hat{Y}^*\right)\mathclose{}}
-\right]\mathclose{}$$
+The $1-\alpha$ [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for $Y^*$ given $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
 
-$${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^*-\hat{Y}^*\right)\mathclose{}}
-=
-\hat{\sigma}\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}$$
+$$\begin{aligned}
+&\hat{Y}^* \\
+&\pm t_{n-p}{\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}} {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^*-\hat{Y}^*\right)\mathclose{}}
+\end{aligned}
+\tag{3.5}$$
 
-$${\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}
-= \sigma^2\mathopen{}\left(1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}$$
+$$\begin{aligned}
+&{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^*-\hat{Y}^*\right)\mathclose{}} \\
+&= \hat{\sigma}\sqrt{1 + {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}
+\end{aligned}
+\tag{3.6}$$
+
+$$\begin{aligned}
+&{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}} \\
+&= \sigma^2+ \sigma^2\cdot{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}(\mathbf{X}'\mathbf{X})^{-1}\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+\end{aligned}
+\tag{3.7}$$
 
 Let $\hat{\Sigma} \stackrel{\text{def}}{=}{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}\right)\mathclose{}} = \hat{\sigma}^2(\mathbf{X}'\mathbf{X})^{-1}$.
 
@@ -165,8 +180,17 @@ These association-measure results are covered in [Measures of Association for Bi
 
 **Probability to odds** ([thm](../chapters/binary-outcome-associations.llms.md#thm-prob-to-odds), [cor](../chapters/binary-outcome-associations.llms.md#cor-oddsf-to-odds)) $$\omega= \frac{\pi}{1-\pi} = {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}$$
 
-**Simplified odds expressions; odds of a non-event** ([thm](../chapters/binary-outcome-associations.llms.md#thm-odds-simplified), [cor](../chapters/binary-outcome-associations.llms.md#cor-odds-neg)) $${\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{1}{\pi^{-1}-1} = {\mathopen{}\left(\pi^{-1}-1\right)\mathclose{}}^{-1},
-\qquad \omega(\neg A) = \frac{1-\pi}{\pi} = \pi^{-1}-1$$
+[Simplified odds expressions](../chapters/binary-outcome-associations.llms.md#thm-odds-simplified) $$\begin{aligned}
+{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} &= \frac{1}{{\pi^{-1}}-1} \\
+&= {\mathopen{}\left({\pi^{-1}}-1\right)\mathclose{}}^{-1}
+\end{aligned}
+\tag{4.1}$$
+
+[Odds of a non-event](../chapters/binary-outcome-associations.llms.md#cor-odds-neg) $$\begin{aligned}
+\omega(\neg A) &= \frac{1-\pi}{\pi} \\
+&= {\pi^{-1}}-1
+\end{aligned}
+\tag{4.2}$$
 
 **Odds ratio** ([def](../chapters/binary-outcome-associations.llms.md#def-OR)) $$\text{ϙ}(\omega_1, \omega_2) \stackrel{\text{def}}{=}\frac{\omega_1}{\omega_2}$$
 
@@ -174,15 +198,17 @@ These association-measure results are covered in [Measures of Association for Bi
 = \frac{\omega_1}{\omega_2}
 = \frac{\mathopen{}\left(\frac{\pi_1}{1-\pi_1}\right)\mathclose{}}{\mathopen{}\left(\frac{\pi_2}{1-\pi_2}\right)\mathclose{}}$$
 
-**Odds ratios are reversible, marginally and conditionally** ([thm](../chapters/binary-outcome-associations.llms.md#thm-or-swap), [thm](../chapters/binary-outcome-associations.llms.md#thm-conditional-OR-swap)) $$\text{ϙ}_{\omega}(A|B) = \text{ϙ}_{\omega}(B|A),
-\qquad \text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C)$$
+[Odds ratios are reversible](../chapters/binary-outcome-associations.llms.md#thm-or-swap) $$\text{ϙ}_{\omega}(A|B) = \text{ϙ}_{\omega}(B|A) \tag{4.3}$$
+
+[Reversing a conditional odds ratio](../chapters/binary-outcome-associations.llms.md#thm-conditional-OR-swap) $$\text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C) \tag{4.4}$$
 
 ## Inverse-odds and probability recovery
 
 **Odds to probability** ([thm](../chapters/binary-outcome-associations.llms.md#thm-odds-to-prob)) $$\pi = \frac{\omega}{1+\omega}$$
 
-**Inverse-odds function** ([def](../chapters/binary-outcome-associations.llms.md#def-inv-odds); recovers probability by [cor](../chapters/binary-outcome-associations.llms.md#cor-invodds-pi)) $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \stackrel{\text{def}}{=}\frac{\omega}{1 + \omega},
-\qquad \pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}$$
+**[Inverse-odds function](../chapters/binary-outcome-associations.llms.md#def-inv-odds)** $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\omega}{1 + \omega} \tag{4.5}$$
+
+[Inverse-odds recovers probability](../chapters/binary-outcome-associations.llms.md#cor-invodds-pi) $$\pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{4.6}$$
 
 **Simplified inverse-odds** ([lem](../chapters/binary-outcome-associations.llms.md#lem-invodds-simplified)) $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{1}{1+\omega^{-1}} = (1+\omega^{-1})^{-1}$$
 
@@ -201,12 +227,21 @@ These association-measure results are covered in [Measures of Association for Bi
 **Odds and probability from log-odds** ([lem](../chapters/binary-outcome-associations.llms.md#lem-odds-from-logodds), [thm](../chapters/binary-outcome-associations.llms.md#thm-prob-from-logodds)) $$\omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}},
 \qquad \pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}$$
 
-**Expit / inverse-logit function, and equivalent expressions** ([def](../chapters/binary-outcome-associations.llms.md#def-expit), [thm](../chapters/binary-outcome-associations.llms.md#thm-expit-expressions)) $$\operatorname{expit}(\eta) \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}
-= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} = (1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}})^{-1}$$
+**[Expit / inverse-logit function](../chapters/binary-outcome-associations.llms.md#def-expit)** $$\operatorname{expit}(\eta) = {\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} \tag{4.7}$$
 
-**Probability as expit** ([thm](../chapters/binary-outcome-associations.llms.md#thm-expit-prob-logodds)) $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{1}$$
+**[Expit, expanded](../chapters/binary-outcome-associations.llms.md#thm-expit-expressions)** $$\begin{aligned}
+{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} \\
+&= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}^{-1}}
+\end{aligned}
+\tag{4.8}$$
 
-**Logit and expit are inverses** ([thm](../chapters/binary-outcome-associations.llms.md#thm-logit-expit)) $${\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} = \eta\qquad {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} = \pi$$
+**Probability as expit** ([thm](../chapters/binary-outcome-associations.llms.md#thm-expit-prob-logodds)) $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{4.9}$$
+
+**Logit and expit are inverses** ([thm](../chapters/binary-outcome-associations.llms.md#thm-logit-expit)) $$\begin{aligned}
+{\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} &= \eta\\
+{\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} &= \pi
+\end{aligned}
+\tag{4.10}$$
 
 > **NOTE:**
 >
@@ -230,7 +265,7 @@ These association-measure results are covered in [Measures of Association for Bi
 > }^{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}}
 > \underbrace{\eta}_{{\eta\mathopen{}\left(Y=1\right)\mathclose{}}}$$
 >
-> Figure 1: Diagram of [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) link and inverse [link functions](../chapters/Intro-to-GLMs.llms.md#sec-why-link)
+> Figure 4.1: Diagram of [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) link and inverse [link functions](../chapters/Intro-to-GLMs.llms.md#sec-why-link)
 
 ## Rare events
 
@@ -282,14 +317,19 @@ Column labels indicate the numerators of the [derivatives](https://morrison-lab.
 
 ## Logistic regression model
 
-**Logistic regression** ([def](../chapters/logistic-regression.llms.md#def-logistic-regression)) $$Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i)), \qquad {\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+**Logistic regression** ([def](../chapters/logistic-regression.llms.md#def-logistic-regression)) $$\begin{aligned}
+Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i)) \\
+{\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\end{aligned}
+\tag{4.11}$$
 
 ## Odds ratios in logistic regression
 
 **General OR formula** ([lem](../chapters/logistic-regression.llms.md#lem-logistic-OR)) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$$
 
-**Difference in log-odds; OR in terms of** $\Delta\eta$ ([def](../chapters/logistic-regression.llms.md#def-difflogodds), [cor](../chapters/logistic-regression.llms.md#cor-logistic-OR)) $$\Delta\eta\stackrel{\text{def}}{=}\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}),
-\qquad \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}$$
+**[Difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds)** $$\Delta\eta= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{4.12}$$
+
+[OR in terms of](../chapters/logistic-regression.llms.md#cor-logistic-OR) $\Delta\eta$ $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}} \tag{4.13}$$
 
 $\Delta\eta$ from covariates ([lem](../chapters/logistic-regression.llms.md#lem-diff-logodds)) $$\Delta\eta= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
 
@@ -339,12 +379,13 @@ This estimating equation has no closed-form solution in general; $\hat{\mathord{
 
 ## Wald tests and confidence intervals for coefficients
 
-**Wald test statistic** for $H_0: \beta_k = \beta_{k,0}$ ([CLT for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle)) $$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}},
-\qquad z_k \ \dot{\sim} \ N(0,1) \text{ under } H_0$$
+**Wald test statistic** for $H_0: \beta_k = \beta_{k,0}$ ([CLT for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle)) $$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{4.14}$$
 
-**95% confidence intervals for** $\beta_k$ and $e^{\beta_k}$ ([MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) invariance) $$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}},
-\qquad e^{\beta_k} \in \mathopen{}\left(e^{\hat{\beta}_k - 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}},\;
-  e^{\hat{\beta}_k + 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}}\right)\mathclose{}$$
+$$z_k \ \dot{\sim} \ N(0,1) \text{ under } H_0 \tag{4.15}$$
+
+**95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for** $\beta_k$ $$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}} \tag{4.16}$$
+
+**95% confidence interval for** $\text{e}^{\beta_k}$ ([MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) invariance) $$\text{e}^{\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{4.17}$$
 
 For $k \neq 0$, $e^{\beta_k}$ is an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR); for $k = 0$, $e^{\beta_0}$ is the baseline [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
 
@@ -361,44 +402,82 @@ For $k \neq 0$, $e^{\beta_k}$ is an [odds ratio](../chapters/binary-outcome-asso
 
 ## Model fit and comparison
 
-Details in [sec](../chapters/multiple-logistic-regression.llms.md#sec-gof); here $q$ is the number of distinct covariate patterns, $p$ is the number of $\beta$ parameters, and $\ell_{\text{full}}$ is the saturated-model log-likelihood.
+The [goodness of fit](../chapters/multiple-logistic-regression.llms.md#sec-gof) section has the details. The symbols are:
 
-**Deviance test** ([def](../chapters/multiple-logistic-regression.llms.md#def-deviance-test)) $$D \stackrel{\text{def}}{=}2(\ell_{\text{full}} - \ell(\hat{\beta}; \mathbf x)),
-\qquad D \ \dot{\sim} \ \chi^2(q - p)$$
+- $q$ is the number of distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+- $p$ is the number of $\beta$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+- $\ell_{\mathrm{sat}}$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model).
 
-**Hosmer-Lemeshow test** ([def](../chapters/multiple-logistic-regression.llms.md#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 = \sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \ \dot{\sim} \ \chi^2(g-2) \tag{2}$$
+**Deviance test** ([def](../chapters/multiple-logistic-regression.llms.md#def-deviance-test))
 
-**Pearson chi-squared GOF test** (sum of squared Pearson residuals, [def](../chapters/multiple-logistic-regression.llms.md#def-pearson-residual)) $$X^2 = \sum_{k=1}^q X_k^2 \ \dot{\sim} \ \chi^2(q-p)$$
+$$D = 2{\mathopen{}\left(\ell_{\mathrm{sat}} - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} \ \dot{\sim} \ \chi^2(q - p) \tag{4.18}$$
 
-**AIC and BIC** \[lower is better\] ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [\[1\]](#ref-akaike1974new); [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [\[2\]](#ref-schwarz1978estimating)) $$\text{AIC} = -2 \ell(\hat{\theta}) + 2p,
-\qquad \text{BIC} = -2 \ell(\hat{\theta}) + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$$
+**Hosmer-Lemeshow test** ([def](../chapters/multiple-logistic-regression.llms.md#def-hosmer-lemeshow); $g$ groups by predicted probability) $$X^2 = \sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \ \dot{\sim} \ \chi^2(g-2) \tag{4.19}$$
 
-**Likelihood ratio test** ([def](../chapters/multiple-logistic-regression.llms.md#def-lrt); for nested models with $p_0 < p_1$ parameters — here $\ell_1$ and $\ell_0$ are the two fitted models’ [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), not the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s) $$\Lambda \stackrel{\text{def}}{=}2(\ell_1(\hat{\theta}_1) - \ell_0(\hat{\theta}_0)),
-\qquad \Lambda \ \dot{\sim} \ \chi^2(p_1 - p_0) \text{ under } H_0$$ by [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks).
+**[Pearson chi-squared goodness-of-fit test](../chapters/multiple-logistic-regression.llms.md#def-pearson-chisq-logistic)**
+
+$$X^2 = \sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \ \dot{\sim} \ \chi^2(q - p) \tag{4.20}$$
+
+**AIC and BIC** \[lower is better\] ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [\[1\]](#ref-akaike1974new); [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [\[2\]](#ref-schwarz1978estimating))
+
+$$\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\theta}\right)\mathclose{}} + 2p \tag{4.21}$$
+
+$$\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\theta}\right)\mathclose{}} + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{4.22}$$
+
+**Likelihood ratio test** ([def](../chapters/multiple-logistic-regression.llms.md#def-lrt); for a [nested model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) with $p_0$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and a larger one with $p_1$ — here $\ell_1$ and $\ell_0$ are the two fitted models’ [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), not the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s)
+
+$$\Lambda= 2{\mathopen{}\left(\ell_1(\hat{\theta}_1) - \ell_0(\hat{\theta}_0)\right)\mathclose{}} \tag{4.23}$$
+
+Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the smaller model is correct,
+
+$$\Lambda\ \dot{\sim} \ \chi^2(p_1 - p_0) \tag{4.24}$$
+
+by [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks).
 
 ## Residual-based diagnostics
 
-Residuals are computed per covariate pattern $k$ (grouped data); $h_k$ denotes the leverage of pattern $k$ ([def](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm)).
+We compute one [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ in the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) of pattern $k$ is $h_{k}$.
 
-**Response residual** ([def](../chapters/multiple-logistic-regression.llms.md#def-response-residual-logistic)) $$e_k \stackrel{\text{def}}{=}\bar y_k - \hat{\pi}(x_k)$$
+**[Response residual](../chapters/multiple-logistic-regression.llms.md#def-response-residual-logistic)**
 
-**Pearson residual (and standardized version)** ([def](../chapters/multiple-logistic-regression.llms.md#def-pearson-residual), [def](../chapters/multiple-logistic-regression.llms.md#def-standardized-pearson-residual)) $$X_k \stackrel{\text{def}}{=}\frac{\bar y_k - \hat\pi_k}{\sqrt{\hat \pi_k (1-\hat\pi_k)/n_k}},
-\qquad r_{P_k} \stackrel{\text{def}}{=}\frac{X_k}{\sqrt{1-h_k}}$$
+$$\hat{\varepsilon}_k = {\bar{y}}_k - \hat{\pi}_k \tag{4.25}$$
 
-**Deviance residual (and standardized version)** ([def](../chapters/multiple-logistic-regression.llms.md#def-deviance-residual-logistic)) $$d_k \stackrel{\text{def}}{=}\operatorname{sign}(y_k - n_k \hat \pi_k)
-{\mathopen{}\left\{\sqrt{2[\ell_{\text{full}}(x_k) - \ell(\hat{\beta}; x_k)]}\right\}\mathclose{}},
-\qquad r_{D_k} \stackrel{\text{def}}{=}\frac{d_k}{\sqrt{1-h_k}}$$
+**[Pearson residual](../chapters/multiple-logistic-regression.llms.md#def-pearson-residual)**
 
-**Cook’s distance** ([def](../chapters/multiple-logistic-regression.llms.md#def-cooks-distance-glm)) $$D_k \stackrel{\text{def}}{=}\frac{(r_{P_k})^2}{p} \cdot \frac{h_k}{1 - h_k}$$
+$$X_k = \frac{{\bar{y}}_k - \hat{\pi}_k}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}} \tag{4.26}$$
 
-**Leverage** ([def](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm)): $h_k$ is the $k$-th diagonal element of the weighted [hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix) (with $\mathbf{X}$ here the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of covariate patterns): $$\underbrace{\mathbf{H}}_{q \times q}
-\stackrel{\text{def}}{=}
+**[Standardized Pearson residual](../chapters/multiple-logistic-regression.llms.md#def-standardized-pearson-residual)**
+
+$$r_{P_k} = \frac{X_k}{\sqrt{1 - h_{k}}} \tag{4.27}$$
+
+**[Deviance residual](../chapters/multiple-logistic-regression.llms.md#def-deviance-residual-logistic)**
+
+$$d_k = \operatorname{sign}(y_k - n_k \hat{\pi}_k)
+\sqrt{2 \mathopen{}\left[\ell_{\mathrm{sat}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) - \ell(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k)\right]\mathclose{}}
+\tag{4.28}$$
+
+**[Standardized deviance residual](../chapters/multiple-logistic-regression.llms.md#def-standardized-deviance-residual)**
+
+$$r_{D_k} = \frac{d_k}{\sqrt{1 - h_{k}}} \tag{4.29}$$
+
+**[Cook’s distance](../chapters/multiple-logistic-regression.llms.md#def-cooks-distance-glm)**
+
+$$D_k = \frac{{\mathopen{}\left(r_{P_k}\right)\mathclose{}}^{2}}{p} \cdot \frac{h_{k}}{1 - h_{k}} \tag{4.30}$$
+
+**[Leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm)**: $h_{k}$ is the $k$-th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of the [weighted hat matrix](../chapters/multiple-logistic-regression.llms.md#def-weighted-hat-matrix-glm):
+
+$$\mathbf{H}
+=
 \underbrace{\mathbf{W}^{1/2}}_{q \times q}
 \underbrace{\mathbf{X}}_{q \times p}
-\mathopen{}\left(\underbrace{{\mathbf{X}}^{\top}\,\mathbf{W}\,\mathbf{X}}_{p \times p}\right)\mathclose{}^{-1}
-\underbrace{{\mathbf{X}}^{\top}}_{p \times q}
-\underbrace{\mathbf{W}^{1/2}}_{q \times q},
-\qquad \underbrace{\mathbf{W}}_{q \times q} \stackrel{\text{def}}{=}\text{diag}\mathopen{}\left(n_k \, \hat\pi_k \, (1 - \hat\pi_k)\right)\mathclose{}$$
+{\mathopen{}\left(\underbrace{{\mathbf{X}}^{\top} \mathbf{W} \mathbf{X}}_{p \times p}\right)\mathclose{}}^{-1}
+\underbrace{{{\mathbf{X}}^{\top}}}_{p \times q} % <!-- check-macro-expansions: allow: this transpose is one factor of the hat matrix, not an inner product -->
+\underbrace{\mathbf{W}^{1/2}}_{q \times q}
+\tag{4.31}$$
+
+Here $\mathbf{X}$ is the $q \times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the covariate patterns, and:
+
+$$\underbrace{\mathbf{W}}_{q \times q} = {\operatorname{diag}\mathopen{}\left(n_k \hat{\pi}_k {\mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}\right)\mathclose{}} \tag{4.32}$$
 
 ## Comparing probabilities
 
@@ -412,12 +491,8 @@ Residuals are computed per covariate pattern $k$ (grouped data); $h_k$ denotes t
 
 **[Conditional risk](../chapters/odds-ratio-alternatives.llms.md#def-cond-predicted-risk)**
 
-$$\begin{aligned}
-&{\pi\mathopen{}\left(a, z\right)\mathclose{}}
-\\
-&\quad = {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
-\end{aligned}
-\tag{3}$$
+$${\pi\mathopen{}\left(a, z\right)\mathclose{}} = {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
+\tag{4.33}$$
 
 **[Conditional risk difference](../chapters/odds-ratio-alternatives.llms.md#def-cond-rd)** and **[conditional risk ratio](../chapters/odds-ratio-alternatives.llms.md#def-cond-rrr)**
 
@@ -426,7 +501,7 @@ $$\begin{aligned}
 \\
 \operatorname{RR}\mathopen{}\left(z\right)\mathclose{} &= \frac{{\pi\mathopen{}\left(1, z\right)\mathclose{}}}{{\pi\mathopen{}\left(0, z\right)\mathclose{}}}
 \end{aligned}
-\tag{4}$$
+\tag{4.34}$$
 
 **[Observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-risk)** (the second form is [Theorem: The observed marginal risk is a conditional expectation](../chapters/odds-ratio-alternatives.llms.md#thm-observed-marginal-risk))
 
@@ -436,12 +511,12 @@ $$\begin{aligned}
 \\
 &= {{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}} \mid A= a\right]\mathclose{}}}
 \end{aligned}
-\tag{5}$$
+\tag{4.35}$$
 
 **[Potential mean](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean)**
 
 $$\mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
-\tag{6}$$
+\tag{4.36}$$
 
 **[Causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-risk)** (the second form is [Theorem: The causal marginal risk is an expectation over the whole population](../chapters/odds-ratio-alternatives.llms.md#thm-causal-marginal-risk))
 
@@ -451,12 +526,12 @@ $$\begin{aligned}
 \\
 &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}
-\tag{7}$$
+\tag{4.37}$$
 
 **No confounding: observed = causal** ([cor](../chapters/odds-ratio-alternatives.llms.md#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](../chapters/odds-ratio-alternatives.llms.md#rem-observed-vs-causal-marginal-risk))
 
 $$\mathopen{}\left(Z \perp\!\!\!\perp A\right)\mathclose{} \implies \mathopen{}\left({\pi\mathopen{}\left(a\right)\mathclose{}} = \pi_{a}\right)\mathclose{}
-\tag{8}$$
+\tag{4.38}$$
 
 **[G-computation](../chapters/odds-ratio-alternatives.llms.md#def-g-computation)** [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) ([consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_{a}$ by [Theorem: G-computation is consistent for the causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#thm-g-computation-consistency))
 
@@ -465,12 +540,12 @@ $$\begin{aligned}
 \\
 \hat{\pi}_{a, i} &= {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
 \end{aligned}
-\tag{9}$$
+\tag{4.39}$$
 
 **[Predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-predictive-margins)** over a set $S$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
 $${\widehat{\operatorname{PM}}\mathopen{}\left(a\mid S\right)\mathclose{}} = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
-\tag{10}$$
+\tag{4.40}$$
 
 **[Full-sample predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-full-sample-predictive-margin)** (consistent for $\pi_{a}$ by [Corollary: Full-sample predictive margin estimates the causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#cor-full-sample-pm))
 
@@ -480,7 +555,7 @@ $$\begin{aligned}
 \\
 &= \hat{\pi}_{a}
 \end{aligned}
-\tag{11}$$
+\tag{4.41}$$
 
 **[Exposed-subgroup predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem: Exposed-subgroup predictive margin estimates the observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#thm-subgroup-pm); exactly ${{\bar{Y}}_{a}}$ by [Lemma: The exposed-subgroup predictive margin is the observed proportion of events](../chapters/odds-ratio-alternatives.llms.md#lem-subgroup-pm-proportion))
 
@@ -490,7 +565,7 @@ $$\begin{aligned}
 \\
 &= {{\bar{Y}}_{a}}
 \end{aligned}
-\tag{12}$$
+\tag{4.42}$$
 
 **[Observed marginal risk difference](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-rd)** and **[observed marginal risk ratio](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-rr)**
 
@@ -499,7 +574,7 @@ $$\begin{aligned}
 \\
 \operatorname{OMRR}&= \frac{{\pi\mathopen{}\left(1\right)\mathclose{}}}{{\pi\mathopen{}\left(0\right)\mathclose{}}}
 \end{aligned}
-\tag{13}$$
+\tag{4.43}$$
 
 **[Causal marginal risk difference](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-rd)** and **[causal marginal risk ratio](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-rr)**
 
@@ -508,12 +583,12 @@ $$\begin{aligned}
 \\
 \operatorname{CMRR}&= \frac{\pi_{1}}{\pi_{0}}
 \end{aligned}
-\tag{14}$$
+\tag{4.44}$$
 
 **Bootstrap SE and CI for marginal contrasts** ([def](../chapters/odds-ratio-alternatives.llms.md#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](../chapters/odds-ratio-alternatives.llms.md#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 
 **Collapsibility** ([def](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility)): an [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is [collapsible](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility) over $Z$ if $$\theta= {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}
-\tag{15}$$
+\tag{4.45}$$
 
 [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](../chapters/odds-ratio-alternatives.llms.md#thm-collapsibility); counterexample in [exm](../chapters/odds-ratio-alternatives.llms.md#exm-collapsibility)).
 
@@ -521,7 +596,7 @@ $$\begin{aligned}
 
 ### 4.2.1 Probability distribution functions
 
-[Table 1](#tbl-surv-dist-fns) lists the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) and their symbols.
+[Table 4.1](#tbl-surv-dist-fns) lists the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) and their symbols.
 
 > **NOTE:**
 >
@@ -534,7 +609,7 @@ $$\begin{aligned}
 > | [Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | ${\mathbb{H}}(t), \Lambda(t)$ | $\int_{u=-\infty}^t {\mathbb{h}}(u)du$ |
 > | [Log-hazard function](../chapters/proportional-hazards-models.llms.md#def-loghaz) | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}$ |
 >
-> Table 1: [Functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that describe the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a [survival time](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $T$.
+> Table 4.1: [Functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that describe the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a [survival time](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $T$.
 
 ### 4.2.2 Diagram of survival distribution function relationships
 
@@ -575,11 +650,11 @@ $$\hat{\kappa}_i = 1 - \hat{{\mathbb{h}}}_i = \frac{r_i - d_i}{r_i}$$
 
 $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i$$
 
-$$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{16}$$
+$$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{4.46}$$
 
 ### 4.2.5 Proportional hazards model structure
 
-[Table 2](#tbl-ph-model-formulas) lists the parts of the model.
+[Table 4.2](#tbl-ph-model-formulas) lists the parts of the model.
 
 > **NOTE:**
 >
@@ -595,13 +670,13 @@ $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:
 > | $\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \Delta\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$ | [Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) from two linear predictors |
 > | $\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}-\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ | [Hazard ratio formula](../chapters/proportional-hazards-models.llms.md#thm-hazard-ratio-ph) |
 >
-> Table 2: Formulas of the [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model).
+> Table 4.2: Formulas of the [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model).
 
 ### 4.2.6 Proportional hazards model partial likelihood formula:
 
 > **NOTE:**
 >
-> **Definition 1 (Partial likelihood contribution)**
+> **Definition 4.1 (Partial likelihood contribution)**
 >
 > Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) holds, and that its [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Suppose also that no two subjects in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at the same time. Let $t_1, \dots, t_K$ be the times of the events, in increasing order. For each time $t_i$:
 >
@@ -613,22 +688,22 @@ $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:
 >
 > $$\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}
 > \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> \tag{17}$$
+> \tag{4.47}$$
 
 > **NOTE:**
 >
-> **Definition 2 (Partial likelihood, Cox partial likelihood)**
+> **Definition 4.2 (Partial likelihood, Cox partial likelihood)**
 >
 > Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, and that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. The **partial likelihood**, also called the **Cox partial likelihood**, is the product of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of the $K$ times [\[3, p. 253\]](#ref-klein2003survival):
 >
 > $$\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> \tag{18}$$
+> \tag{4.48}$$
 
 ### 4.2.7 Proportional hazards model baseline cumulative hazard estimator:
 
 > **NOTE:**
 >
-> **Definition 3 (Breslow estimator of the baseline cumulative hazard, Breslow’s estimator)**
+> **Definition 4.3 (Breslow estimator of the baseline cumulative hazard, Breslow’s estimator)**
 >
 > Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model). For each distinct [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $t_i$ in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
 >
@@ -638,9 +713,9 @@ $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:
 >
 > The **Breslow estimator**, also called **Breslow’s estimator**, is the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) ${\mathbb{H}}_0(t)$ that adds up, over the event times up to and including $t$, the number of events divided by the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) risk score of the risk set [\[3, p. 283\]](#ref-klein2003survival):
 >
-> $${{\color{blue}{\hat{{\mathbb{H}}}_0(t)}}} \stackrel{\text{def}}{=}
+> $${{\color{teal}{\hat{{\mathbb{H}}}_0(t)}}} \stackrel{\text{def}}{=}
 > \sum_{t_i \le t} \frac{d_i}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}}
-> \tag{19}$$
+> \tag{4.49}$$
 
 Back to top
 

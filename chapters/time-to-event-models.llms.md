@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -115,7 +115,7 @@ However, these outcome observations are not *entirely* missing. We know that tho
 
 > **NOTE:**
 >
-> **Example 1 (Six patients followed for relapse)** Suppose a study follows six cancer patients in remission for up to 12 months, and we want to estimate the 12-month relapse risk, $1 - {\mathbb{S}\mathopen{}\left(12\right)\mathclose{}}$, where $\mathbb{S}$ is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of time to relapse (in months). [Table 1](#tbl-tte-overview-patients) shows each patient’s observed follow-up time and event indicator (1 = relapse observed; 0 = [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor)).
+> **Example 1.1 (Six patients followed for relapse)** Suppose a study follows six cancer patients in remission for up to 12 months, and we want to estimate the 12-month relapse risk, $1 - {\mathbb{S}\mathopen{}\left(12\right)\mathclose{}}$, where $\mathbb{S}$ is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of time to relapse (in months). [Table 1.1](#tbl-tte-overview-patients) shows each patient’s observed follow-up time and event indicator (1 = relapse observed; 0 = [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor)).
 >
 > > **NOTE:**
 > >
@@ -128,7 +128,7 @@ However, these outcome observations are not *entirely* missing. We know that tho
 > > |    E    |           12            |        0        | relapse-free                |
 > > |    F    |           12            |        0        | relapse-free                |
 > >
-> > Table 1: Hypothetical follow-up data for six patients
+> > Table 1.1: Hypothetical follow-up data for six patients
 >
 > **Naive approach 1: treat censored patients as event-free.** Counting patients B and D as relapse-free gives $2/6 \approx 0.333$. This approach can only *under*estimate the risk, because any relapses that B or D experienced after withdrawal are counted as non-relapses.
 >

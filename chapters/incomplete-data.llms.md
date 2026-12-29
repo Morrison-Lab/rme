@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -196,16 +196,16 @@ An analysis of incomplete [data](https://morrison-lab.github.io/sds/model-valida
 
 > **NOTE:**
 >
-> **Definition 1 (Observation indicator, response indicator)**
+> **Definition 1.1 (Observation indicator, response indicator)**
 >
 > The **observation indicator** of a variable $Y$, also called the **response indicator**, is the [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $R$ for whether $Y$ was recorded [\[1, Sec. 11.2.1\]](#ref-vittinghoff2e):
 >
 > $$R \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(Y\text{ is observed}\right)\mathclose{}}
-> \tag{1}$$
+> \tag{1.1}$$
 
 > **NOTE:**
 >
-> **Definition 2 (Proxy variable)**
+> **Definition 1.2 (Proxy variable)**
 >
 > The **proxy variable** $Y^*$ of a variable $Y$ with [observation indicator](#def-observation-indicator) $R$ is the entry that the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) holds [\[2, Sec. 2.1\]](#ref-mohan2021graphical):
 >
@@ -214,11 +214,11 @@ An analysis of incomplete [data](https://morrison-lab.github.io/sds/model-valida
 > Y& \text{if } R = 1 \\
 > \text{missing} & \text{if } R = 0
 > \end{cases}
-> \tag{2}$$
+> \tag{1.2}$$
 
 > **NOTE:**
 >
-> **Example 1 (Year 1 LDL cholesterol in HERS)**
+> **Example 1.1 (Year 1 LDL cholesterol in HERS)**
 >
 > HERS measured LDL cholesterol when each woman enrolled and again a year later. In R, a missing value is `NA`, so the `LDL1` [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) holds the [proxy variable](#def-proxy-variable), and `!is.na(LDL1)` computes the [observation indicator](#def-observation-indicator).
 >
@@ -248,13 +248,13 @@ An analysis of incomplete [data](https://morrison-lab.github.io/sds/model-valida
 > > |          69 |          121 |        113 |                     1 |
 > > |          61 |          133 |        106 |                     1 |
 > >
-> > Table 1: LDL cholesterol (mg/dL) for six women in HERS. The year 1 value is missing for one of them.
+> > Table 1.1: LDL cholesterol (mg/dL) for six women in HERS. The year 1 value is missing for one of them.
 >
 > In the whole study, the year 1 value is missing for 155 of 2,763 women.
 
 > **NOTE:**
 >
-> *Remark 1* (The coding of the indicator). Sources disagree about the coding. Vittinghoff et al. [\[1, Sec. 11.2.1\]](#ref-vittinghoff2e) set $R = 1$ for a recorded value, as these notes do. Mohan and Pearl [\[2, Sec. 2.1\]](#ref-mohan2021graphical) set $R = 1$ for a missing value. Check the coding before you copy an equation from another source.
+> *Remark 1.1* (The coding of the indicator). Sources disagree about the coding. Vittinghoff et al. [\[1, Sec. 11.2.1\]](#ref-vittinghoff2e) set $R = 1$ for a recorded value, as these notes do. Mohan and Pearl [\[2, Sec. 2.1\]](#ref-mohan2021graphical) set $R = 1$ for a missing value. Check the coding before you copy an equation from another source.
 
 # 2 Missing-data mechanisms
 
@@ -262,16 +262,16 @@ In this section and the next, $Y$ is a variable with missing values and [observa
 
 > **NOTE:**
 >
-> **Definition 3 (Missing-data mechanism)**
+> **Definition 2.1 (Missing-data mechanism)**
 >
 > The **missing-data mechanism** of $Y$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $\pi$ of observing $Y$, as a function of the values of $X$ and $Y$ [\[1, Sec. 11.2.1\]](#ref-vittinghoff2e):
 >
 > $$\pi(x, y) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(R = 1 \mid X= x, Y= y\right)\mathclose{}}}
-> \tag{3}$$
+> \tag{2.1}$$
 
 > **NOTE:**
 >
-> **Example 2 (A laboratory’s detection limit)**
+> **Example 2.1 (A laboratory’s detection limit)**
 >
 > Suppose a laboratory can’t detect an LDL value under 20 mg/dL, and records every other value. Whatever the baseline LDL $x$ is, the [mechanism](#def-missing-data-mechanism) for year 1 LDL is
 >
@@ -280,7 +280,7 @@ In this section and the next, $Y$ is a variable with missing values and [observa
 > 0 & \text{if } y< 20 \\
 > 1 & \text{if } y\ge 20
 > \end{cases}
-> \tag{4}$$
+> \tag{2.2}$$
 
 To see what a [mechanism](#def-missing-data-mechanism) does, we need [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) for which we know the missing values. The examples in this section therefore take the 2,597 women in HERS with both LDL measurements as a whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). We then choose the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that each woman’s year 1 value is observed. Vittinghoff et al. [\[1, Sec. 11.1.2\]](#ref-vittinghoff2e) do the same with blood pressure in HERS.
 
@@ -305,16 +305,16 @@ mean_high <- sprintf("%.1f", mean(hers_ldl$LDL1[hers_ldl$high_ldl == 1]))
 
 > **NOTE:**
 >
-> **Definition 4 (Missing completely at random, MCAR)** Values of $Y$ are **missing completely at random** (**MCAR**) if the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of observing $Y$ is the same for every value of $X$ and $Y$ [\[1, Sec. 11.2.1.1\]](#ref-vittinghoff2e), [\[3\]](#ref-wiktionary_mcar), [\[4\]](#ref-wikipedia_missing_data):
+> **Definition 2.2 (Missing completely at random, MCAR)** Values of $Y$ are **missing completely at random** (**MCAR**) if the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of observing $Y$ is the same for every value of $X$ and $Y$ [\[1, Sec. 11.2.1.1\]](#ref-vittinghoff2e), [\[3\]](#ref-wiktionary_mcar), [\[4\]](#ref-wikipedia_missing_data):
 >
 > $${{\Pr\mathopen{}\left(R = 1 \mid X= x, Y= y\right)\mathclose{}}} = {\Pr\mathopen{}\left(R = 1\right)\mathclose{}}
-> \tag{5}$$
+> \tag{2.3}$$
 
 > **NOTE:**
 >
-> **Example 3 (Blood tubes lost by accident)** Suppose the laboratory drops some of the year 1 blood tubes, so each woman’s LDL value is observed with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.6, whatever her LDL is. The values are [missing completely at random](#def-mcar).
+> **Example 2.2 (Blood tubes lost by accident)** Suppose the laboratory drops some of the year 1 blood tubes, so each woman’s LDL value is observed with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.6, whatever her LDL is. The values are [missing completely at random](#def-mcar).
 >
-> [Figure 1](#fig-mcar) compares the women whose value is observed with the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). The two curves match, and so do the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+> [Figure 2.1](#fig-mcar) compares the women whose value is observed with the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). The two curves match, and so do the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 >
 > > **NOTE:**
 > >
@@ -324,22 +324,22 @@ mean_high <- sprintf("%.1f", mean(hers_ldl$LDL1[hers_ldl$high_ldl == 1]))
 > > plot_observed(rep(pr_mcar, nrow(hers_ldl)))
 > > ```
 > >
-> > [![Two density curves of year 1 LDL cholesterol, for all women and for women with an observed value. The curves lie on top of each other, and so do the two vertical lines at their means, near 132.](incomplete-data_files/figure-revealjs/mcar-plot-1.png)](incomplete-data_files/figure-revealjs/mcar-plot-1.png "Figure 1: Year 1 LDL cholesterol when values are missing completely at random. Vertical lines mark the means.")
+> > [![Two density curves of year 1 LDL cholesterol, for all women and for women with an observed value. The curves lie on top of each other, and so do the two vertical lines at their means, near 132.](incomplete-data_files/figure-revealjs/mcar-plot-1.png)](incomplete-data_files/figure-revealjs/mcar-plot-1.png "Figure 2.1: Year 1 LDL cholesterol when values are missing completely at random. Vertical lines mark the means.")
 > >
-> > Figure 1: Year 1 LDL cholesterol when values are [missing completely at random](#def-mcar). Vertical lines mark the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+> > Figure 2.1: Year 1 LDL cholesterol when values are [missing completely at random](#def-mcar). Vertical lines mark the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
 > **NOTE:**
 >
-> **Definition 5 (Missing at random, MAR)** Values of $Y$ are **missing at random** (**MAR**) given a fully observed $X$ if the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of observing $Y$ may depend on $X$ but doesn’t also depend on $Y$ [\[1, Sec. 11.2.1.3\]](#ref-vittinghoff2e), [\[4\]](#ref-wikipedia_missing_data), [\[5\]](#ref-wiktionary_mar):
+> **Definition 2.3 (Missing at random, MAR)** Values of $Y$ are **missing at random** (**MAR**) given a fully observed $X$ if the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of observing $Y$ may depend on $X$ but doesn’t also depend on $Y$ [\[1, Sec. 11.2.1.3\]](#ref-vittinghoff2e), [\[4\]](#ref-wikipedia_missing_data), [\[5\]](#ref-wiktionary_mar):
 >
 > $${{\Pr\mathopen{}\left(R = 1 \mid X= x, Y= y\right)\mathclose{}}} = {{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}
-> \tag{6}$$
+> \tag{2.4}$$
 
 > **NOTE:**
 >
-> **Example 4 (Women with high baseline LDL skip the visit)** Let $X= 1$ for a woman whose baseline LDL is over the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median), 141 mg/dL, and let $X= 0$ for the other women. Suppose the year 1 value is observed with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.8 when $X= 0$ and with probability 0.4 when $X= 1$. Baseline LDL is recorded for every woman, so the year 1 values are [missing at random](#def-mar) given $X$. Vittinghoff et al. [\[1, Sec. 11.2.1.2\]](#ref-vittinghoff2e) call this special case *covariate-dependent [missing completely at random](#def-mcar)*.
+> **Example 2.3 (Women with high baseline LDL skip the visit)** Let $X= 1$ for a woman whose baseline LDL is over the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median), 141 mg/dL, and let $X= 0$ for the other women. Suppose the year 1 value is observed with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.8 when $X= 0$ and with probability 0.4 when $X= 1$. Baseline LDL is recorded for every woman, so the year 1 values are [missing at random](#def-mar) given $X$. Vittinghoff et al. [\[1, Sec. 11.2.1.2\]](#ref-vittinghoff2e) call this special case *covariate-dependent [missing completely at random](#def-mcar)*.
 >
-> [Figure 2](#fig-mar) shows that the recorded values are too low as a group. Their mean is 126.6 mg/dL, and the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is 132.3 mg/dL.
+> [Figure 2.2](#fig-mar) shows that the recorded values are too low as a group. Their mean is 126.6 mg/dL, and the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is 132.3 mg/dL.
 >
 > > **NOTE:**
 > >
@@ -349,22 +349,22 @@ mean_high <- sprintf("%.1f", mean(hers_ldl$LDL1[hers_ldl$high_ldl == 1]))
 > > plot_observed(pr_mar)
 > > ```
 > >
-> > [![Two density curves of year 1 LDL cholesterol. The curve for women with an observed value is shifted to the left of the curve for all women, with a mean near 127 instead of 132.](incomplete-data_files/figure-revealjs/mar-plot-1.png)](incomplete-data_files/figure-revealjs/mar-plot-1.png "Figure 2: Year 1 LDL cholesterol when values are missing at random given baseline LDL.  Vertical lines mark the means.")
+> > [![Two density curves of year 1 LDL cholesterol. The curve for women with an observed value is shifted to the left of the curve for all women, with a mean near 127 instead of 132.](incomplete-data_files/figure-revealjs/mar-plot-1.png)](incomplete-data_files/figure-revealjs/mar-plot-1.png "Figure 2.2: Year 1 LDL cholesterol when values are missing at random given baseline LDL.  Vertical lines mark the means.")
 > >
-> > Figure 2: Year 1 LDL cholesterol when values are [missing at random](#def-mar) given baseline LDL. Vertical lines mark the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+> > Figure 2.2: Year 1 LDL cholesterol when values are [missing at random](#def-mar) given baseline LDL. Vertical lines mark the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
 > **NOTE:**
 >
-> **Definition 6 (Missing not at random, MNAR)** Values of $Y$ are **missing not at random** (**MNAR**) if the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of observing $Y$ depends on $Y$ even among people with the same $X$ [\[1, Sec. 11.2.1.4\]](#ref-vittinghoff2e), [\[4\]](#ref-wikipedia_missing_data), [\[6\]](#ref-wiktionary_mnar), so some $x$ and $y$ have
+> **Definition 2.4 (Missing not at random, MNAR)** Values of $Y$ are **missing not at random** (**MNAR**) if the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of observing $Y$ depends on $Y$ even among people with the same $X$ [\[1, Sec. 11.2.1.4\]](#ref-vittinghoff2e), [\[4\]](#ref-wikipedia_missing_data), [\[6\]](#ref-wiktionary_mnar), so some $x$ and $y$ have
 >
 > $${{\Pr\mathopen{}\left(R = 1 \mid X= x, Y= y\right)\mathclose{}}} \ne {{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}
-> \tag{7}$$
+> \tag{2.5}$$
 
 > **NOTE:**
 >
-> **Example 5 (Women with high year 1 LDL skip the visit)** Now suppose the chance of a recorded value depends on the year 1 value itself. It is 0.8 for a woman whose year 1 LDL is 141 mg/dL or less, and 0.4 for the other women. The year 1 values are [missing not at random](#def-mnar).
+> **Example 2.4 (Women with high year 1 LDL skip the visit)** Now suppose the chance of a recorded value depends on the year 1 value itself. It is 0.8 for a woman whose year 1 LDL is 141 mg/dL or less, and 0.4 for the other women. The year 1 values are [missing not at random](#def-mnar).
 >
-> [Figure 3](#fig-mnar) shows a mean of 123.6 mg/dL among the recorded values, which is further from the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 132.3 mg/dL than in [Example 4](#exm-mar).
+> [Figure 2.3](#fig-mnar) shows a mean of 123.6 mg/dL among the recorded values, which is further from the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 132.3 mg/dL than in [Example 2.3](#exm-mar).
 >
 > > **NOTE:**
 > >
@@ -374,9 +374,9 @@ mean_high <- sprintf("%.1f", mean(hers_ldl$LDL1[hers_ldl$high_ldl == 1]))
 > > plot_observed(pr_mnar)
 > > ```
 > >
-> > [![Two density curves of year 1 LDL cholesterol. The curve for women with an observed value has a taller peak on the left and a thinner right tail than the curve for all women, with a mean near 124 instead of 132.](incomplete-data_files/figure-revealjs/mnar-plot-1.png)](incomplete-data_files/figure-revealjs/mnar-plot-1.png "Figure 3: Year 1 LDL cholesterol when values are missing not at random. Vertical lines mark the means.")
+> > [![Two density curves of year 1 LDL cholesterol. The curve for women with an observed value has a taller peak on the left and a thinner right tail than the curve for all women, with a mean near 124 instead of 132.](incomplete-data_files/figure-revealjs/mnar-plot-1.png)](incomplete-data_files/figure-revealjs/mnar-plot-1.png "Figure 2.3: Year 1 LDL cholesterol when values are missing not at random. Vertical lines mark the means.")
 > >
-> > Figure 3: Year 1 LDL cholesterol when values are [missing not at random](#def-mnar). Vertical lines mark the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+> > Figure 2.3: Year 1 LDL cholesterol when values are [missing not at random](#def-mnar). Vertical lines mark the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
 # 3 Missingness graphs
 
@@ -384,13 +384,13 @@ Whether values are [missing at random](#def-mar) depends on why they are missing
 
 > **NOTE:**
 >
-> **Definition 7 (Missingness graph, m-graph)**
+> **Definition 3.1 (Missingness graph, m-graph)**
 >
 > A **missingness graph**, also called an **m-graph**, is a [directed acyclic graph](../chapters/causal-inference.llms.md#sec-pred-sel-dag) of a study’s variables. For each variable with missing values, it also shows the [observation indicator](#def-observation-indicator) and the [proxy variable](#def-proxy-variable), with an arrow into the proxy variable from the variable itself and from the observation indicator [\[2, Sec. 2.1\]](#ref-mohan2021graphical).
 
 > **NOTE:**
 >
-> **Example 6 (Graphs for the three mechanisms)** [Figure 4](#fig-m-graph) draws a [missingness graph](#def-m-graph) for each of [Example 3](#exm-mcar), [Example 4](#exm-mar), and [Example 5](#exm-mnar), with baseline LDL as $X$ and year 1 LDL as $Y$. The arrows into $R$ say why values are missing:
+> **Example 3.1 (Graphs for the three mechanisms)** [Figure 3.1](#fig-m-graph) draws a [missingness graph](#def-m-graph) for each of [Example 2.2](#exm-mcar), [Example 2.3](#exm-mar), and [Example 2.4](#exm-mnar), with baseline LDL as $X$ and year 1 LDL as $Y$. The arrows into $R$ say why values are missing:
 >
 > - There is no arrow into $R$ when values are [missing completely at random](#def-mcar).
 > - The only arrow into $R$ comes from the fully observed $X$ when values are [missing at random](#def-mar).
@@ -455,22 +455,22 @@ Whether values are [missing at random](#def-mar) depends on why they are missing
 > >   )
 > > ```
 > >
-> > [![Three graphs side by side, each with nodes X, Y, R, and Y-star. Every graph has arrows from X to Y, from Y to Y-star, and from R to Y-star. The first graph has no arrow into R. The second adds an arrow from X to R. The third adds an arrow from Y to R.](incomplete-data_files/figure-revealjs/m-graph-plot-1.png)](incomplete-data_files/figure-revealjs/m-graph-plot-1.png "Figure 4: Missingness graphs for three missing-data mechanisms. X is fully observed, Y has missing values, R is its observation indicator, and Y^* is its proxy variable. The arrows into R are orange.")
+> > [![Three graphs side by side, each with nodes X, Y, R, and Y-star. Every graph has arrows from X to Y, from Y to Y-star, and from R to Y-star. The first graph has no arrow into R. The second adds an arrow from X to R. The third adds an arrow from Y to R.](incomplete-data_files/figure-revealjs/m-graph-plot-1.png)](incomplete-data_files/figure-revealjs/m-graph-plot-1.png "Figure 3.1: Missingness graphs for three missing-data mechanisms. X is fully observed, Y has missing values, R is its observation indicator, and Y^* is its proxy variable. The arrows into R are orange.")
 > >
-> > Figure 4: [Missingness graphs](#def-m-graph) for three [missing-data mechanisms](#def-missing-data-mechanism). $X$ is fully observed, $Y$ has missing values, $R$ is its [observation indicator](#def-observation-indicator), and $Y^*$ is its [proxy variable](#def-proxy-variable). The arrows into $R$ are orange.
+> > Figure 3.1: [Missingness graphs](#def-m-graph) for three [missing-data mechanisms](#def-missing-data-mechanism). $X$ is fully observed, $Y$ has missing values, $R$ is its [observation indicator](#def-observation-indicator), and $Y^*$ is its [proxy variable](#def-proxy-variable). The arrows into $R$ are orange.
 
 > **NOTE:**
 >
-> **Definition 8 (Recoverable)**
+> **Definition 3.2 (Recoverable)**
 >
 > Fix a set of assumptions about why values are missing, such as a [missingness graph](#def-m-graph). An [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\Delta$ is **recoverable** under those assumptions if a single function $g$ computes it from the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of the recorded variables, whichever [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that fits the assumptions generated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), as long as every possible combination of their values has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathbb{p}\mathopen{}\left(X, Y^*, R\right)\mathclose{}} > 0$ [\[2, Sec. 3\]](#ref-mohan2021graphical):
 >
 > $$\Delta= g\mathopen{}\left({\mathbb{p}\mathopen{}\left(X, Y^*, R\right)\mathclose{}}\right)\mathclose{}
-> \tag{8}$$
+> \tag{3.1}$$
 
 > **NOTE:**
 >
-> **Example 7 (The mean under MCAR)**
+> **Example 3.2 (The mean under MCAR)**
 >
 > Suppose values are [missing completely at random](#def-mcar), and some values are recorded, so ${\Pr\mathopen{}\left(R = 1\right)\mathclose{}} > 0$. Then $Y$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $R$, so the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$ is
 >
@@ -481,13 +481,13 @@ Whether values are [missing at random](#def-mar) depends on why they are missing
 > \\ &= {{\mathbb{E}\mathopen{}\left[Y^* \mid R = 1\right]\mathclose{}}}
 > \\ &\quad \text{(the proxy equals } Y\text{ when } R = 1 \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{3.2}$$
 >
 > The last [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) uses only recorded variables, so the population mean is [recoverable](#def-recoverable).
 
 > **NOTE:**
 >
-> **Example 8 (Two populations with the same data (counterexample))**
+> **Example 3.3 (Two populations with the same data (counterexample))**
 >
 > Show R code
 >
@@ -504,7 +504,7 @@ Whether values are [missing at random](#def-mar) depends on why they are missing
 > - In population A, 36% of women have $Y= 1$. Their values are observed with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.4, and the other women’s values with probability 0.8. Values are [missing not at random](#def-mnar).
 > - In population B, 22.0% of women have $Y= 1$. Every woman’s value is observed with probability 0.656. Values are [missing completely at random](#def-mcar).
 >
-> [Figure 5](#fig-not-recoverable) shows that both populations give 14.4% observed high values, 51.2% observed low values, and 34.4% missing values. No function of the recorded data can return a different answer for each population, so the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) with $Y= 1$ isn’t [recoverable](#def-recoverable) when the [mechanism](#def-missing-data-mechanism) could be either one.
+> [Figure 3.2](#fig-not-recoverable) shows that both populations give 14.4% observed high values, 51.2% observed low values, and 34.4% missing values. No function of the recorded data can return a different answer for each population, so the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) with $Y= 1$ isn’t [recoverable](#def-recoverable) when the [mechanism](#def-missing-data-mechanism) could be either one.
 >
 > > **NOTE:**
 > >
@@ -537,9 +537,9 @@ Whether values are [missing at random](#def-mar) depends on why they are missing
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two stacked horizontal bars, for populations A and B. The observed high and observed low segments have the same lengths in both bars. The missing part has the same total length but splits differently: population A has more missing high values than population B.](incomplete-data_files/figure-revealjs/not-recoverable-plot-1.png)](incomplete-data_files/figure-revealjs/not-recoverable-plot-1.png "Figure 5: Year 1 LDL in two populations that give the same recorded data. The lighter segments are values that the study doesn’t see.")
+> > [![Two stacked horizontal bars, for populations A and B. The observed high and observed low segments have the same lengths in both bars. The missing part has the same total length but splits differently: population A has more missing high values than population B.](incomplete-data_files/figure-revealjs/not-recoverable-plot-1.png)](incomplete-data_files/figure-revealjs/not-recoverable-plot-1.png "Figure 3.2: Year 1 LDL in two populations that give the same recorded data. The lighter segments are values that the study doesn’t see.")
 > >
-> > Figure 5: Year 1 LDL in two [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) that give the same recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The lighter segments are values that the study doesn’t see.
+> > Figure 3.2: Year 1 LDL in two [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) that give the same recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The lighter segments are values that the study doesn’t see.
 
 # 4 Complete-case analysis
 
@@ -547,28 +547,28 @@ The simplest way to handle missing values is to leave out the people who have th
 
 > **NOTE:**
 >
-> **Definition 9 (Complete case)**
+> **Definition 4.1 (Complete case)**
 >
 > A **complete case** is a person for whom every variable in the analysis is observed [\[1, Ch. 11\]](#ref-vittinghoff2e). If the analysis uses variables $1, \ldots, m$ with [observation indicators](#def-observation-indicator) $R_1, \ldots, R_m$, the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $C$ of a complete case is
 >
 > $$C \stackrel{\text{def}}{=}\prod_{j=1}^{m} R_j
-> \tag{10}$$
+> \tag{4.1}$$
 
 > **NOTE:**
 >
-> **Example 9 (Complete cases among six women)**
+> **Example 4.1 (Complete cases among six women)**
 >
-> Suppose an analysis uses the baseline and year 1 LDL values in [Table 1](#tbl-proxy-variable). Then 5 of the six women are [complete cases](#def-complete-case). The other woman has a baseline value but no year 1 value, so her [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is $C = 1 \cdot 0 = 0$.
+> Suppose an analysis uses the baseline and year 1 LDL values in [Table 1.1](#tbl-proxy-variable). Then 5 of the six women are [complete cases](#def-complete-case). The other woman has a baseline value but no year 1 value, so her [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is $C = 1 \cdot 0 = 0$.
 
 > **NOTE:**
 >
-> **Definition 10 (Complete-case analysis, listwise deletion)**
+> **Definition 4.2 (Complete-case analysis, listwise deletion)**
 >
 > A **complete-case analysis**, also called **listwise deletion**, drops every person who isn’t a [complete case](#def-complete-case) and analyzes the rest as if nobody else had been in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) [\[2, Sec. 3\]](#ref-mohan2021graphical), [\[7\]](#ref-wikipedia_listwise_deletion).
 
 > **NOTE:**
 >
-> **Example 10 (A regression model in HERS)**
+> **Example 4.2 (A regression model in HERS)**
 >
 > Show R code
 >
@@ -581,7 +581,7 @@ The simplest way to handle missing values is to leave out the people who have th
 > n_missing <- colSums(is.na(ldl_model_data))
 > ```
 >
-> Suppose we regress year 1 LDL on baseline LDL, treatment arm, BMI, alcohol use, and self-rated health. [Figure 6](#fig-complete-case-counts) shows how many values are missing. Together they leave 174 of 2,763 women incomplete.
+> Suppose we regress year 1 LDL on baseline LDL, treatment arm, BMI, alcohol use, and self-rated health. [Figure 4.1](#fig-complete-case-counts) shows how many values are missing. Together they leave 174 of 2,763 women incomplete.
 >
 > By default, [`lm()`](https://rdrr.io/r/stats/lm.html) does a [complete-case analysis](#def-complete-case-analysis). It drops those women without a warning:
 >
@@ -616,28 +616,28 @@ The simplest way to handle missing values is to leave out the people who have th
 > >   ggplot2::labs(x = "Women with a missing value", y = NULL)
 > > ```
 > >
-> > [![Horizontal bars of the number of women with a missing value. Any variable is the longest bar, at just over 170, then year 1 LDL at 155, baseline LDL at 11, and BMI, self-rated health, and alcohol use at 5 or fewer. Treatment arm has none.](incomplete-data_files/figure-revealjs/complete-case-counts-plot-1.png)](incomplete-data_files/figure-revealjs/complete-case-counts-plot-1.png "Figure 6: Missing values in the variables of a regression model for year 1 LDL in HERS.")
+> > [![Horizontal bars of the number of women with a missing value. Any variable is the longest bar, at just over 170, then year 1 LDL at 155, baseline LDL at 11, and BMI, self-rated health, and alcohol use at 5 or fewer. Treatment arm has none.](incomplete-data_files/figure-revealjs/complete-case-counts-plot-1.png)](incomplete-data_files/figure-revealjs/complete-case-counts-plot-1.png "Figure 4.1: Missing values in the variables of a regression model for year 1 LDL in HERS.")
 > >
-> > Figure 6: Missing values in the variables of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for year 1 LDL in HERS.
+> > Figure 4.1: Missing values in the variables of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for year 1 LDL in HERS.
 
 ## 4.1 Conditional distributions
 
 > **NOTE:**
 >
-> **Exercise 1 (The observed values in one group)** In [Example 4](#exm-mar), year 1 LDL values are observed with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.4 for every woman with high baseline LDL. The mean year 1 LDL of all those women is 149.6 mg/dL.
+> **Exercise 4.1 (The observed values in one group)** In [Example 2.3](#exm-mar), year 1 LDL values are observed with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.4 for every woman with high baseline LDL. The mean year 1 LDL of all those women is 149.6 mg/dL.
 >
 > What is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) year 1 LDL of the women in that group whose value is observed?
 
 > **NOTE:**
 >
-> *Solution 1* (The observed values in one group). Every woman in the group has the same chance of a recorded value, whatever her year 1 LDL is. The observed women are therefore a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the group, and their [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) year 1 LDL is the group’s mean, 149.6 mg/dL.
+> *Solution 4.1* (The observed values in one group). Every woman in the group has the same chance of a recorded value, whatever her year 1 LDL is. The observed women are therefore a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the group, and their [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) year 1 LDL is the group’s mean, 149.6 mg/dL.
 
 > **NOTE:**
 >
-> **Theorem 1 (Complete cases have the right conditional distribution when completeness doesn’t depend on the outcome)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that $C$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Consider a predictor value $x$ for which a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} > 0$. Given that value, the outcome has the same [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) among the complete cases as in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2\]](#ref-mohan2021graphical), Corollary 1:
+> **Theorem 4.1 (Complete cases have the right conditional distribution when completeness doesn’t depend on the outcome)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that $C$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Consider a predictor value $x$ for which a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} > 0$. Given that value, the outcome has the same [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) among the complete cases as in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2\]](#ref-mohan2021graphical), Corollary 1:
 >
 > $${{\mathbb{p}\mathopen{}\left(Y= y \mid X= x, C = 1\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}}
-> \tag{11}$$
+> \tag{4.2}$$
 
 > **NOTE:**
 >
@@ -650,11 +650,11 @@ The simplest way to handle missing values is to leave out the people who have th
 > \\ &= {{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}}
 > \\ &\quad \text{(cancel)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{4.3}$$
 
 > **NOTE:**
 >
-> **Example 11 (Group means among the complete cases)** [Figure 7](#fig-cc-conditional) shows the mean year 1 LDL in each baseline group. Under the [mechanism](#def-missing-data-mechanism) of [Example 4](#exm-mar), the [complete cases](#def-complete-case) have the same group [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) as all women, as [Theorem 1](#thm-cc-conditional) says. Under the mechanism of [Example 5](#exm-mnar), completeness depends on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and the complete cases’ means are too low in both groups.
+> **Example 4.3 (Group means among the complete cases)** [Figure 4.2](#fig-cc-conditional) shows the mean year 1 LDL in each baseline group. Under the [mechanism](#def-missing-data-mechanism) of [Example 2.3](#exm-mar), the [complete cases](#def-complete-case) have the same group [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) as all women, as [Theorem 4.1](#thm-cc-conditional) says. Under the mechanism of [Example 2.4](#exm-mnar), completeness depends on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and the complete cases’ means are too low in both groups.
 >
 > > **NOTE:**
 > >
@@ -687,17 +687,17 @@ The simplest way to handle missing values is to leave out the people who have th
 > >   ggplot2::guides(colour = ggplot2::guide_legend(nrow = 3))
 > > ```
 > >
-> > [![Dot plot of mean year 1 LDL for women with low and high baseline LDL. In each group, the dot for complete cases under missing at random is level with the all-women dot, near 115 and 150. The dot for complete cases under missing not at random is lower, near 111 and 140.](incomplete-data_files/figure-revealjs/cc-conditional-plot-1.png)](incomplete-data_files/figure-revealjs/cc-conditional-plot-1.png "Figure 7: Mean year 1 LDL by baseline LDL,  among all women and among the complete cases under two missing-data mechanisms.")
+> > [![Dot plot of mean year 1 LDL for women with low and high baseline LDL. In each group, the dot for complete cases under missing at random is level with the all-women dot, near 115 and 150. The dot for complete cases under missing not at random is lower, near 111 and 140.](incomplete-data_files/figure-revealjs/cc-conditional-plot-1.png)](incomplete-data_files/figure-revealjs/cc-conditional-plot-1.png "Figure 4.2: Mean year 1 LDL by baseline LDL,  among all women and among the complete cases under two missing-data mechanisms.")
 > >
-> > Figure 7: Mean year 1 LDL by baseline LDL, among all women and among the [complete cases](#def-complete-case) under two [missing-data mechanisms](#def-missing-data-mechanism).
+> > Figure 4.2: Mean year 1 LDL by baseline LDL, among all women and among the [complete cases](#def-complete-case) under two [missing-data mechanisms](#def-missing-data-mechanism).
 
 > **NOTE:**
 >
-> *Remark 2* (Model the variables that affect missingness). The condition of [Theorem 1](#thm-cc-conditional) can fail when the model leaves out a variable that affects both missingness and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Suppose we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean year 1 LDL in each treatment arm under the [mechanism](#def-missing-data-mechanism) of [Example 4](#exm-mar), and leave baseline LDL out of the model. The mean among the [complete cases](#def-complete-case) is then too low in each arm, because women with high baseline LDL are less likely to be complete cases and tend to have higher year 1 LDL.
+> *Remark 4.1* (Model the variables that affect missingness). The condition of [Theorem 4.1](#thm-cc-conditional) can fail when the model leaves out a variable that affects both missingness and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Suppose we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean year 1 LDL in each treatment arm under the [mechanism](#def-missing-data-mechanism) of [Example 2.3](#exm-mar), and leave baseline LDL out of the model. The mean among the [complete cases](#def-complete-case) is then too low in each arm, because women with high baseline LDL are less likely to be complete cases and tend to have higher year 1 LDL.
 
 > **NOTE:**
 >
-> *Remark 3* (Predictors can be missing too). [Theorem 1](#thm-cc-conditional) also covers missing values of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). The predictor may even affect its own missingness, as long as completeness doesn’t depend on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) given the predictors.
+> *Remark 4.2* (Predictors can be missing too). [Theorem 4.1](#thm-cc-conditional) also covers missing values of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). The predictor may even affect its own missingness, as long as completeness doesn’t depend on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) given the predictors.
 
 ## 4.2 Population means
 
@@ -705,13 +705,13 @@ The [complete cases](#def-complete-case) can have a different mix of [predictor]
 
 > **NOTE:**
 >
-> **Exercise 2 (The proportion among the complete cases)** Half of a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has a disease. Let $Y= 1$ for a diseased person and $Y= 0$ for a healthy one. The study records disease status with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.4 for a diseased person, and with probability 0.8 for a healthy one. A person whose status is recorded is a [complete case](#def-complete-case), with $C = 1$.
+> **Exercise 4.2 (The proportion among the complete cases)** Half of a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has a disease. Let $Y= 1$ for a diseased person and $Y= 0$ for a healthy one. The study records disease status with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.4 for a diseased person, and with probability 0.8 for a healthy one. A person whose status is recorded is a [complete case](#def-complete-case), with $C = 1$.
 >
 > Find the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the complete cases who are diseased.
 
 > **NOTE:**
 >
-> *Solution 2* (The proportion among the complete cases). $$\begin{aligned}
+> *Solution 4.2* (The proportion among the complete cases). $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y= 1 \mid C = 1\right)\mathclose{}}}
 > &= \frac{{\Pr\mathopen{}\left(Y= 1, C = 1\right)\mathclose{}}}{{\Pr\mathopen{}\left(C = 1\right)\mathclose{}}}
 > \\ &\quad \text{(definition of conditional probability)}
@@ -722,16 +722,16 @@ The [complete cases](#def-complete-case) can have a different mix of [predictor]
 > \\ &= \frac{1}{3}
 > \\ &\quad \text{(add and divide)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{4.4}$$
 >
 > One third of the [complete cases](#def-complete-case) are diseased, compared with half of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population).
 
 > **NOTE:**
 >
-> **Theorem 2 (The complete-case mean is off by a covariance divided by the chance of a complete case)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}} > 0$. The mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) among the complete cases, ${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}}$, differs from the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ by the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}$ between the outcome and $C$, divided by the probability ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}}$ of a complete case:
+> **Theorem 4.2 (The complete-case mean is off by a covariance divided by the chance of a complete case)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}} > 0$. The mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) among the complete cases, ${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}}$, differs from the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ by the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}$ between the outcome and $C$, divided by the probability ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}}$ of a complete case:
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{{\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}}{{\Pr\mathopen{}\left(C = 1\right)\mathclose{}}}
-> \tag{14}$$
+> \tag{4.5}$$
 
 > **NOTE:**
 >
@@ -746,11 +746,11 @@ The [complete cases](#def-complete-case) can have a different mix of [predictor]
 > \\ &= \frac{{\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}}{{\Pr\mathopen{}\left(C = 1\right)\mathclose{}}}
 > \\ &\quad \text{(covariance formula)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{4.6}$$
 
 > **NOTE:**
 >
-> **Example 12 (The bias in year 1 LDL)**
+> **Example 4.4 (The bias in year 1 LDL)**
 >
 > Show R code
 >
@@ -764,7 +764,7 @@ The [complete cases](#def-complete-case) can have a different mix of [predictor]
 > #>   -5.71896   -5.71896
 > ```
 >
-> Under the [mechanism](#def-missing-data-mechanism) of [Example 4](#exm-mar), women with high baseline LDL are less likely to be [complete cases](#def-complete-case). They also tend to have higher year 1 LDL, so the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is negative. [Theorem 2](#thm-cc-mean-bias) gives a [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of -5.7 mg/dL, which matches the direct comparison of the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+> Under the [mechanism](#def-missing-data-mechanism) of [Example 2.3](#exm-mar), women with high baseline LDL are less likely to be [complete cases](#def-complete-case). They also tend to have higher year 1 LDL, so the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is negative. [Theorem 4.2](#thm-cc-mean-bias) gives a [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of -5.7 mg/dL, which matches the direct comparison of the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
 # 5 Checking the mechanism
 
@@ -772,7 +772,7 @@ The recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def
 
 > **NOTE:**
 >
-> **Example 13 (Baseline predictors of a missing LDL value in HERS)**
+> **Example 5.1 (Baseline predictors of a missing LDL value in HERS)**
 >
 > Show R code
 >
@@ -803,7 +803,7 @@ The recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def
 > )
 > ```
 >
-> [Figure 8](#fig-hers-missingness) shows a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) of the [observation indicator](#def-observation-indicator) on baseline variables, using the 2,749 women who have all of them. In the whole study, the year 1 value is missing for 10.5% of women who rated their health poor or fair, and for 4.0% of the other women. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for poor or fair health is 0.42, with a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) from 0.30 to 0.60. That confidence interval excludes 1, so the values don’t appear to be [missing completely at random](#def-mcar).
+> [Figure 5.1](#fig-hers-missingness) shows a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) of the [observation indicator](#def-observation-indicator) on baseline variables, using the 2,749 women who have all of them. In the whole study, the year 1 value is missing for 10.5% of women who rated their health poor or fair, and for 4.0% of the other women. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for poor or fair health is 0.42, with a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) from 0.30 to 0.60. That confidence interval excludes 1, so the values don’t appear to be [missing completely at random](#def-mcar).
 >
 > The values might be [missing at random](#def-mar) given these baseline variables. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can’t confirm it, because the year 1 values that would tell us are the missing ones.
 >
@@ -821,19 +821,19 @@ The recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def
 > >   ggplot2::labs(x = "Odds ratio for an observed value (log scale)", y = NULL)
 > > ```
 > >
-> > [![Odds ratios with 95% confidence intervals for having an observed year 1 LDL value. Poor or fair health has the lowest odds ratio, near 0.4, followed by nonwhite, near 0.55, and both intervals are under 1. Exercise has the only estimate over 1, near 1.4, and its interval includes 1.](incomplete-data_files/figure-revealjs/hers-missingness-plot-1.png)](incomplete-data_files/figure-revealjs/hers-missingness-plot-1.png "Figure 8: Estimated odds ratios and 95% confidence intervals for having an observed year 1 LDL value in HERS.")
+> > [![Odds ratios with 95% confidence intervals for having an observed year 1 LDL value. Poor or fair health has the lowest odds ratio, near 0.4, followed by nonwhite, near 0.55, and both intervals are under 1. Exercise has the only estimate over 1, near 1.4, and its interval includes 1.](incomplete-data_files/figure-revealjs/hers-missingness-plot-1.png)](incomplete-data_files/figure-revealjs/hers-missingness-plot-1.png "Figure 5.1: Estimated odds ratios and 95% confidence intervals for having an observed year 1 LDL value in HERS.")
 > >
-> > Figure 8: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) and 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for having an observed year 1 LDL value in HERS.
+> > Figure 5.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) and 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for having an observed year 1 LDL value in HERS.
 
 Mohan and Pearl [\[2, Sec. 4.2\]](#ref-mohan2021graphical) show that [missing at random](#def-mar) has consequences that data can contradict only if two or more variables have missing values. Data can contradict the assumption in that case, but they can never confirm it. Defending it takes knowledge of why values went missing, and a [missingness graph](#def-m-graph) puts that knowledge where readers can question it.
 
 # 6 Correcting for missing values
 
-[Theorem 2](#thm-cc-mean-bias) says that the [complete cases](#def-complete-case) can give the wrong [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation). When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [missing at random](#def-mar) given [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that are recorded for everyone, those predictors can correct it. In this section, $Y$ is again the variable with missing values, $R$ is its [observation indicator](#def-observation-indicator), and $X$ stands for the predictors that are recorded for everyone.
+[Theorem 4.2](#thm-cc-mean-bias) says that the [complete cases](#def-complete-case) can give the wrong [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation). When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [missing at random](#def-mar) given [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that are recorded for everyone, those predictors can correct it. In this section, $Y$ is again the variable with missing values, $R$ is its [observation indicator](#def-observation-indicator), and $X$ stands for the predictors that are recorded for everyone.
 
-The examples in [Section 2](#sec-missing-data-mechanisms) treat the HERS women as a whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). In this section, we treat them as a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from a larger population, so even the mean of all their values has a [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error).
+The examples in [Chapter 2](#sec-missing-data-mechanisms) treat the HERS women as a whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). In this section, we treat them as a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from a larger population, so even the mean of all their values has a [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error).
 
-To compare a correction with the truth, the examples hide some year 1 LDL values on purpose. Each woman’s value stays recorded with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in [Example 4](#exm-mar). `LDL1_full` keeps the hidden values, only to check the corrections:
+To compare a correction with the truth, the examples hide some year 1 LDL values on purpose. Each woman’s value stays recorded with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in [Example 2.3](#exm-mar). `LDL1_full` keeps the hidden values, only to check the corrections:
 
 Show R code
 
@@ -852,13 +852,13 @@ dplyr::count(hers_sim, observed)
 
 > **NOTE:**
 >
-> **Exercise 3 (A mean from two groups)** A study [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has 60% women and 40% men, and everyone’s sex is recorded. Height is recorded for only some of the people, and is [missing at random](#def-mar) given sex. Among people with a recorded height, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is 162 cm in women and 176 cm in men.
+> **Exercise 6.1 (A mean from two groups)** A study [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has 60% women and 40% men, and everyone’s sex is recorded. Height is recorded for only some of the people, and is [missing at random](#def-mar) given sex. Among people with a recorded height, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is 162 cm in women and 176 cm in men.
 >
 > Find the mean height in the whole population.
 
 > **NOTE:**
 >
-> *Solution 3* (A mean from two groups). By [Theorem 1](#thm-cc-conditional), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) recorded height in each group is also the mean height of everyone in that group. Multiply each mean by its group’s share of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), and add:
+> *Solution 6.1* (A mean from two groups). By [Theorem 4.1](#thm-cc-conditional), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) recorded height in each group is also the mean height of everyone in that group. Multiply each mean by its group’s share of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), and add:
 >
 > $$\begin{aligned}
 > 0.6 \cdot 162 + 0.4 \cdot 176
@@ -867,18 +867,18 @@ dplyr::count(hers_sim, observed)
 > \\ &= 167.6 \text{ cm}
 > \\ &\quad \text{(add)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{6.1}$$
 
 > **NOTE:**
 >
-> **Theorem 3 (Averaging the recorded means over everyone’s predictors gives the population mean)** Suppose $Y$ is [missing at random](#def-mar) given $X$, and every value $x$ of $X$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}$ of a recorded [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Let $m(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X= x, R = 1\right]\mathclose{}}}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) among the recorded values at $x$. Then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is the average of $m(X)$ over the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+> **Theorem 6.1 (Averaging the recorded means over everyone’s predictors gives the population mean)** Suppose $Y$ is [missing at random](#def-mar) given $X$, and every value $x$ of $X$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}$ of a recorded [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Let $m(x) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X= x, R = 1\right]\mathclose{}}}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) among the recorded values at $x$. Then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is the average of $m(X)$ over the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}
-> \tag{17}$$
+> \tag{6.2}$$
 
 > **NOTE:**
 >
-> *Proof*. [Definition 5](#def-mar) says that $R$ and $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $X$. [Theorem 1](#thm-cc-conditional) with $C = R$ therefore gives $m(x) = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$ for every $x$. Then
+> *Proof*. [Definition 2.3](#def-mar) says that $R$ and $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $X$. [Theorem 4.1](#thm-cc-conditional) with $C = R$ therefore gives $m(x) = {{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}}$ for every $x$. Then
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
@@ -887,11 +887,11 @@ dplyr::count(hers_sim, observed)
 > \\ &= {\mathbb{E}\mathopen{}\left[m(X)\right]\mathclose{}}
 > \\ &\quad \text{(the two conditional means are equal)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{6.3}$$
 
 > **NOTE:**
 >
-> **Example 14 (Year 1 LDL from the recorded values)**
+> **Example 6.1 (Year 1 LDL from the recorded values)**
 >
 > Show R code
 >
@@ -906,7 +906,7 @@ dplyr::count(hers_sim, observed)
 > #>      126.514      132.013
 > ```
 >
-> The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the recorded year 1 values is 126.5 mg/dL, and the mean of all the values is 132.3 mg/dL. Averaging the two group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) over everyone’s baseline group gives 132.0 mg/dL, as [Theorem 3](#thm-standardize-missing) suggests.
+> The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the recorded year 1 values is 126.5 mg/dL, and the mean of all the values is 132.3 mg/dL. Averaging the two group [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) over everyone’s baseline group gives 132.0 mg/dL, as [Theorem 6.1](#thm-standardize-missing) suggests.
 
 ## 6.2 Weighting the recorded values
 
@@ -914,20 +914,20 @@ Each recorded person can also stand for the people like them whose values are mi
 
 > **NOTE:**
 >
-> **Exercise 4 (The people that a recorded person stands for)** A group has 100 people. Each person’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is recorded with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.25, whatever the outcome is.
+> **Exercise 6.2 (The people that a recorded person stands for)** A group has 100 people. Each person’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is recorded with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.25, whatever the outcome is.
 >
 > On average, how many people in the group does each recorded person stand for?
 
 > **NOTE:**
 >
-> *Solution 4* (The people that a recorded person stands for). We [expect](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to record $100 \cdot 0.25 = 25$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). The 25 recorded people stand for 100 people, so each one stands for $100 / 25 = 4$ people. That number is $1 / 0.25$, one divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being recorded.
+> *Solution 6.2* (The people that a recorded person stands for). We [expect](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to record $100 \cdot 0.25 = 25$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). The 25 recorded people stand for 100 people, so each one stands for $100 / 25 = 4$ people. That number is $1 / 0.25$, one divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being recorded.
 
 > **NOTE:**
 >
-> **Theorem 4 (Weighting each recorded value by one over its probability of being recorded gives the population mean)** Suppose $Y$ is [missing at random](#def-mar) given $X$, and every value $x$ of $X$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi(x) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}$ of a recorded [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is the mean of $Y/ \pi(X)$, with missing values counted as zero:
+> **Theorem 6.2 (Weighting each recorded value by one over its probability of being recorded gives the population mean)** Suppose $Y$ is [missing at random](#def-mar) given $X$, and every value $x$ of $X$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi(x) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(R = 1 \mid X= x\right)\mathclose{}}}$ of a recorded [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). Then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ is the mean of $Y/ \pi(X)$, with missing values counted as zero:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{R Y}{\pi(X)}\right]\mathclose{}}
-> \tag{19}$$
+> \tag{6.4}$$
 
 > **NOTE:**
 >
@@ -946,11 +946,11 @@ Each recorded person can also stand for the people like them whose values are mi
 > \\ &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > \\ &\quad \text{(law of iterated expectations)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{6.5}$$
 
 > **NOTE:**
 >
-> **Example 15 (Weighting the recorded LDL values)** We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a recorded value by the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) recorded in each baseline group, and give each recorded woman an [inverse probability weight](../chapters/causal-inference.llms.md#def-ipw), one divided by that proportion.
+> **Example 6.2 (Weighting the recorded LDL values)** We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a recorded value by the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) recorded in each baseline group, and give each recorded woman an [inverse probability weight](../chapters/causal-inference.llms.md#def-ipw), one divided by that proportion.
 >
 > Show R code
 >
@@ -963,7 +963,7 @@ Each recorded person can also stand for the people like them whose values are mi
 > #> [1] 132.013
 > ```
 >
-> The code multiplies each hidden value by 0, so none of them enters the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). The result is 132.0 mg/dL, the same as in [Example 14](#exm-standardize-missing). [Figure 9](#fig-ipw-missing) shows that these [weights](../chapters/causal-inference.llms.md#def-ipw) also bring the whole curve close to the curve of all the values.
+> The code multiplies each hidden value by 0, so none of them enters the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). The result is 132.0 mg/dL, the same as in [Example 6.1](#exm-standardize-missing). [Figure 6.1](#fig-ipw-missing) shows that these [weights](../chapters/causal-inference.llms.md#def-ipw) also bring the whole curve close to the curve of all the values.
 >
 > > **NOTE:**
 > >
@@ -998,9 +998,9 @@ Each recorded person can also stand for the people like them whose values are mi
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Three density curves of year 1 LDL cholesterol. The curve for recorded women is shifted to the left of the curve for all women. The curve for recorded women with weights nearly covers the curve for all women.](incomplete-data_files/figure-revealjs/ipw-plot-1.png)](incomplete-data_files/figure-revealjs/ipw-plot-1.png "Figure 9: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their probability of being recorded.")
+> > [![Three density curves of year 1 LDL cholesterol. The curve for recorded women is shifted to the left of the curve for all women. The curve for recorded women with weights nearly covers the curve for all women.](incomplete-data_files/figure-revealjs/ipw-plot-1.png)](incomplete-data_files/figure-revealjs/ipw-plot-1.png "Figure 6.1: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their probability of being recorded.")
 > >
-> > Figure 9: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being recorded.
+> > Figure 6.1: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being recorded.
 
 ## 6.3 Single imputation
 
@@ -1008,30 +1008,30 @@ Another approach fills in the missing values and then analyzes everyone.
 
 > **NOTE:**
 >
-> **Definition 11 (Imputation)** An **imputation** replaces a missing value of $Y$ with a substitute value $Z$, worked out from the recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1, Sec. 11.3.2\]](#ref-vittinghoff2e), [\[8\]](#ref-wiktionary_imputation), [\[9\]](#ref-wikipedia_imputation). The completed variable is
+> **Definition 6.1 (Imputation)** An **imputation** replaces a missing value of $Y$ with a substitute value $Z$, worked out from the recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1, Sec. 11.3.2\]](#ref-vittinghoff2e), [\[8\]](#ref-wiktionary_imputation), [\[9\]](#ref-wikipedia_imputation). The completed variable is
 >
 > $$\tilde{Y} \stackrel{\text{def}}{=}
 > \begin{cases}
 > Y& \text{if } R = 1 \\
 > Z & \text{if } R = 0
 > \end{cases}
-> \tag{21}$$
+> \tag{6.6}$$
 
 > **NOTE:**
 >
-> **Example 16 (Carrying the baseline value forward)**
+> **Example 6.3 (Carrying the baseline value forward)**
 >
-> One woman in [Table 1](#tbl-proxy-variable) has a baseline LDL of 229 mg/dL and no year 1 value. We could [impute](#def-imputation) her baseline value, so $Z = 229$. That choice assumes that LDL doesn’t change in a year. In HERS, the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) fell by 12.4 mg/dL among women with both values, so her imputed value is probably too high.
+> One woman in [Table 1.1](#tbl-proxy-variable) has a baseline LDL of 229 mg/dL and no year 1 value. We could [impute](#def-imputation) her baseline value, so $Z = 229$. That choice assumes that LDL doesn’t change in a year. In HERS, the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) fell by 12.4 mg/dL among women with both values, so her imputed value is probably too high.
 
 > **NOTE:**
 >
-> **Definition 12 (Single imputation)**
+> **Definition 6.2 (Single imputation)**
 >
 > A **single imputation** [imputes](#def-imputation) each missing value once, and then analyzes the completed [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) as if every value had been recorded [\[1, Sec. 11.3.2.1\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
-> **Example 17 (Imputing the predicted LDL value)** We fit a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of year 1 LDL on baseline LDL to the recorded values, and [impute](#def-single-imputation) each missing value by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value).
+> **Example 6.4 (Imputing the predicted LDL value)** We fit a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of year 1 LDL on baseline LDL to the recorded values, and [impute](#def-single-imputation) each missing value by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value).
 >
 > Show R code
 >
@@ -1052,7 +1052,7 @@ Another approach fills in the missing values and then analyzes everyone.
 > #> 132.3248  39.0456
 > ```
 >
-> The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is close to the mean of all the values. The [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) is too small, because [Figure 10](#fig-single-imputation) shows every imputed value on the line, and the recorded values scatter around it. A [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) computed from the completed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is then too small as well [\[1, Sec. 11.3.2.1\]](#ref-vittinghoff2e).
+> The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is close to the mean of all the values. The [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) is too small, because [Figure 6.2](#fig-single-imputation) shows every imputed value on the line, and the recorded values scatter around it. A [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) computed from the completed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is then too small as well [\[1, Sec. 11.3.2.1\]](#ref-vittinghoff2e).
 >
 > > **NOTE:**
 > >
@@ -1079,9 +1079,9 @@ Another approach fills in the missing values and then analyzes everyone.
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Scatter plot of year 1 LDL against baseline LDL. Recorded values form a wide cloud that rises from left to right. Imputed values all lie on a straight line through the middle of the cloud.](incomplete-data_files/figure-revealjs/single-imputation-plot-1.png)](incomplete-data_files/figure-revealjs/single-imputation-plot-1.png "Figure 10: Year 1 LDL against baseline LDL,  with each missing value imputed by its predicted value from a linear regression.")
+> > [![Scatter plot of year 1 LDL against baseline LDL. Recorded values form a wide cloud that rises from left to right. Imputed values all lie on a straight line through the middle of the cloud.](incomplete-data_files/figure-revealjs/single-imputation-plot-1.png)](incomplete-data_files/figure-revealjs/single-imputation-plot-1.png "Figure 6.2: Year 1 LDL against baseline LDL,  with each missing value imputed by its predicted value from a linear regression.")
 > >
-> > Figure 10: Year 1 LDL against baseline LDL, with each missing value [imputed](#def-imputation) by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) from a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
+> > Figure 6.2: Year 1 LDL against baseline LDL, with each missing value [imputed](#def-imputation) by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) from a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
 
 ## 6.4 Multiple imputation
 
@@ -1089,7 +1089,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> **Definition 13 (Multiple imputation)**
+> **Definition 6.3 (Multiple imputation)**
 >
 > A **multiple imputation** [imputes](#def-imputation) every missing value $M$ times, with new [random](https://morrison-lab.github.io/pds/notation.html#def-random) values each time, so it makes $M$ completed [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). It analyzes each completed data set in the usual way, and combines the $M$ [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [\[1, Sec. 11.5\]](#ref-vittinghoff2e), [\[9\]](#ref-wikipedia_imputation).
 
@@ -1097,16 +1097,16 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> **Definition 14 (Pooled estimate)**
+> **Definition 6.4 (Pooled estimate)**
 >
 > Let $\hat{\Delta}_1, \ldots, \hat{\Delta}_M$ be the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of an [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\Delta$ from the $M$ completed [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of a [multiple imputation](#def-multiple-imputation). The **pooled estimate** is their average [\[10, Sec. 3.8\]](#ref-rms2e):
 >
 > $$\bar{\Delta} \stackrel{\text{def}}{=}\frac{1}{M}\sum_{k=1}^{M} \hat{\Delta}_k
-> \tag{22}$$
+> \tag{6.7}$$
 
 > **NOTE:**
 >
-> **Example 18 (Body mass index and blood pressure in HERS)**
+> **Example 6.5 (Body mass index and blood pressure in HERS)**
 >
 > Vittinghoff et al. [\[1, Sec. 11.5\]](#ref-vittinghoff2e) model blood pressure in HERS. They use $M = 5$ [imputations](#def-multiple-imputation) of missing glucose values, and report five [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for body mass index with their [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error):
 >
@@ -1124,18 +1124,18 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> **Definition 15 (Within-imputation variance)**
+> **Definition 6.5 (Within-imputation variance)**
 >
 > Let ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\Delta}_k\right)\mathclose{}}$ be the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) from completed [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $k$ of a [multiple imputation](#def-multiple-imputation). The **within-imputation variance** is the average of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [\[10, Sec. 3.8\]](#ref-rms2e):
 >
 > $$W \stackrel{\text{def}}{=}\frac{1}{M}\sum_{k=1}^{M} {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\Delta}_k\right)\mathclose{}}^2
-> \tag{23}$$
+> \tag{6.8}$$
 
 > **NOTE:**
 >
-> **Example 19 (Within-imputation variance for body mass index)**
+> **Example 6.6 (Within-imputation variance for body mass index)**
 >
-> For the five analyses in [Example 18](#exm-pooled-estimate),
+> For the five analyses in [Example 6.5](#exm-pooled-estimate),
 >
 > Show R code
 >
@@ -1149,18 +1149,18 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> **Definition 16 (Between-imputation variance)**
+> **Definition 6.6 (Between-imputation variance)**
 >
 > The **between-imputation variance** is the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $M$ [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) around the [pooled estimate](#def-pooled-estimate) $\bar{\Delta}$ [\[10, Sec. 3.8\]](#ref-rms2e):
 >
 > $$B \stackrel{\text{def}}{=}\frac{1}{M - 1} {\sum_{k=1}^{M} \mathopen{}\left(\hat{\Delta}_k - \bar{\Delta}\right)\mathclose{}}^2
-> \tag{24}$$
+> \tag{6.9}$$
 
 > **NOTE:**
 >
-> **Example 20 (Between-imputation variance for body mass index)**
+> **Example 6.7 (Between-imputation variance for body mass index)**
 >
-> For the five [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Example 18](#exm-pooled-estimate),
+> For the five [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Example 6.5](#exm-pooled-estimate),
 >
 > Show R code
 >
@@ -1170,24 +1170,24 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > #> [1] 3.07e-05
 > ```
 >
-> so the [between-imputation variance](#def-between-variance) is $B = 0.000031$. It is much smaller than the [within-imputation variance](#def-within-variance) in [Example 19](#exm-within-variance), so not knowing the missing glucose values adds little uncertainty to this coefficient.
+> so the [between-imputation variance](#def-between-variance) is $B = 0.000031$. It is much smaller than the [within-imputation variance](#def-within-variance) in [Example 6.6](#exm-within-variance), so not knowing the missing glucose values adds little uncertainty to this coefficient.
 
 > **NOTE:**
 >
-> **Definition 17 (Total variance of a pooled estimate)**
+> **Definition 6.7 (Total variance of a pooled estimate)**
 >
 > Let $\bar{\Delta}$ be the [pooled estimate](#def-pooled-estimate) from $M$ [imputations](#def-imputation). The **total variance of a pooled estimate** combines the [within-imputation variance](#def-within-variance) $W$ and the [between-imputation variance](#def-between-variance) $B$ [\[10, Sec. 3.8\]](#ref-rms2e):
 >
 > $$T \stackrel{\text{def}}{=}W + \frac{M + 1}{M} B
-> \tag{25}$$
+> \tag{6.10}$$
 >
 > The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) $\sqrt{T}$ is the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\bar{\Delta}$.
 
 > **NOTE:**
 >
-> **Example 21 (Standard error for body mass index)**
+> **Example 6.8 (Standard error for body mass index)**
 >
-> From [Example 19](#exm-within-variance) and [Example 20](#exm-between-variance),
+> From [Example 6.6](#exm-within-variance) and [Example 6.7](#exm-between-variance),
 >
 > Show R code
 >
@@ -1203,7 +1203,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> **Example 22 (Multiple imputation of year 1 LDL)** We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) in [Example 17](#exm-single-imputation). Each [imputation](#def-imputation) draws two kinds of [random values](https://morrison-lab.github.io/pds/notation.html#def-random):
+> **Example 6.9 (Multiple imputation of year 1 LDL)** We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) in [Example 6.4](#exm-single-imputation). Each [imputation](#def-imputation) draws two kinds of [random values](https://morrison-lab.github.io/pds/notation.html#def-random):
 >
 > - new values of the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error) and the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), because we only have [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of them
 > - a [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) for each woman, because her value wouldn’t fall exactly on the line
@@ -1253,7 +1253,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > #> 131.917211   0.874394
 > ```
 >
-> [Figure 11](#fig-multiple-imputation) compares four analyses of [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) year 1 LDL. The [single imputation](#def-single-imputation) has a shorter [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) than the analysis of all the values, as if we knew more after losing [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [multiple imputation](#def-multiple-imputation) has a longer confidence interval, because it includes the uncertainty from the missing values.
+> [Figure 6.3](#fig-multiple-imputation) compares four analyses of [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) year 1 LDL. The [single imputation](#def-single-imputation) has a shorter [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) than the analysis of all the values, as if we knew more after losing [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [multiple imputation](#def-multiple-imputation) has a longer confidence interval, because it includes the uncertainty from the missing values.
 >
 > > **NOTE:**
 > >
@@ -1286,13 +1286,13 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > >   ggplot2::labs(x = "Mean LDL at year 1 (mg/dL)", y = NULL)
 > > ```
 > >
-> > [![Four estimates of mean year 1 LDL with intervals. All values, single imputation and multiple imputation are near 132, with the longest interval of the three for multiple imputation and the shortest for single imputation. Complete cases are lower, near 126.5.](incomplete-data_files/figure-revealjs/multiple-imputation-plot-1.png)](incomplete-data_files/figure-revealjs/multiple-imputation-plot-1.png "Figure 11: Estimates of mean year 1 LDL with 95% confidence intervals. The vertical line marks the mean of all the values.")
+> > [![Four estimates of mean year 1 LDL with intervals. All values, single imputation and multiple imputation are near 132, with the longest interval of the three for multiple imputation and the shortest for single imputation. Complete cases are lower, near 126.5.](incomplete-data_files/figure-revealjs/multiple-imputation-plot-1.png)](incomplete-data_files/figure-revealjs/multiple-imputation-plot-1.png "Figure 6.3: Estimates of mean year 1 LDL with 95% confidence intervals. The vertical line marks the mean of all the values.")
 > >
-> > Figure 11: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of mean year 1 LDL with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The vertical line marks the mean of all the values.
+> > Figure 6.3: [Estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of mean year 1 LDL with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The vertical line marks the mean of all the values.
 
 > **NOTE:**
 >
-> *Remark 4* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, Sec. 11.5.1\]](#ref-vittinghoff2e).
+> *Remark 6.1* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, Sec. 11.5.1\]](#ref-vittinghoff2e).
 
 When several variables have missing values, each one can have its own [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) that [imputes](#def-imputation) it from the others. The models take turns until the imputed values settle down [\[1, Sec. 11.5.2.1\]](#ref-vittinghoff2e). The R package [`mice`](https://cran.r-project.org/package=mice) does this [multiple imputation](#def-multiple-imputation) by chained equations, and computes the [pooled estimate](#def-pooled-estimate).
 
@@ -1302,13 +1302,13 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 
 > **NOTE:**
 >
-> **Definition 18 (Missing at random sensitivity analysis)**
+> **Definition 6.8 (Missing at random sensitivity analysis)**
 >
 > A **missing at random sensitivity analysis** repeats an analysis under assumptions that depart from [missing at random](#def-mar) by different amounts, to see how much the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) change [\[11\]](#ref-leacy2017delta).
 
 > **NOTE:**
 >
-> **Definition 19 (Delta adjustment)**
+> **Definition 6.9 (Delta adjustment)**
 >
 > For a numeric $Y$, a **delta adjustment** adds a chosen number $\delta$ to each value $Z$ that a [multiple imputation](#def-multiple-imputation) draws under the [missing at random](#def-mar) assumption. The equation shows one group: the number $\delta$ can differ between groups, such as treatment arms, if everyone’s group is recorded [\[11\]](#ref-leacy2017delta):
 >
@@ -1317,11 +1317,11 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > Y& \text{if } R = 1 \\
 > Z + \delta & \text{if } R = 0
 > \end{cases}
-> \tag{26}$$
+> \tag{6.11}$$
 
 > **NOTE:**
 >
-> **Example 23 (The effect of hormone therapy on LDL in HERS)** We now [impute](#def-multiple-imputation) the values that HERS really failed to record. We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, among the women with a baseline value. Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm, and 0 to the imputed values in the placebo arm.
+> **Example 6.10 (The effect of hormone therapy on LDL in HERS)** We now [impute](#def-multiple-imputation) the values that HERS really failed to record. We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, among the women with a baseline value. Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm, and 0 to the imputed values in the placebo arm.
 >
 > Show R code
 >
@@ -1356,7 +1356,7 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > effects
 > ```
 >
-> [Figure 12](#fig-delta-adjustment) shows an effect of -15.4 mg/dL when the values are [missing at random](#def-mar), $\delta = 0$. With $\delta = 50$ mg/dL, the effect is -12.1 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.
+> [Figure 6.4](#fig-delta-adjustment) shows an effect of -15.4 mg/dL when the values are [missing at random](#def-mar), $\delta = 0$. With $\delta = 50$ mg/dL, the effect is -12.1 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.
 >
 > > **NOTE:**
 > >
@@ -1376,13 +1376,13 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > >   )
 > > ```
 > >
-> > [![Estimated difference in mean LDL with intervals, for added amounts from 0 to 50 mg/dL. The estimate rises steadily from about -15 to about -12, and every interval stays well under 0.](incomplete-data_files/figure-revealjs/delta-adjustment-plot-1.png)](incomplete-data_files/figure-revealjs/delta-adjustment-plot-1.png "Figure 12: Estimated effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,  with 95% confidence intervals, after a delta adjustment in the hormone therapy arm.")
+> > [![Estimated difference in mean LDL with intervals, for added amounts from 0 to 50 mg/dL. The estimate rises steadily from about -15 to about -12, and every interval stays well under 0.](incomplete-data_files/figure-revealjs/delta-adjustment-plot-1.png)](incomplete-data_files/figure-revealjs/delta-adjustment-plot-1.png "Figure 6.4: Estimated effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,  with 95% confidence intervals, after a delta adjustment in the hormone therapy arm.")
 > >
-> > Figure 12: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), after a [delta adjustment](#def-delta-adjustment) in the hormone therapy arm.
+> > Figure 6.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), after a [delta adjustment](#def-delta-adjustment) in the hormone therapy arm.
 
 > **NOTE:**
 >
-> *Remark 5* (Binary variables shift on the log-odds scale). If $Y$ is 0 or 1, adding $\delta$ to an [imputed](#def-imputation) value would give values other than 0 and 1. The [delta adjustment](#def-delta-adjustment) then adds $\delta$ to the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) that $Y= 1$, before each value is drawn [\[11\]](#ref-leacy2017delta).
+> *Remark 6.2* (Binary variables shift on the log-odds scale). If $Y$ is 0 or 1, adding $\delta$ to an [imputed](#def-imputation) value would give values other than 0 and 1. The [delta adjustment](#def-delta-adjustment) then adds $\delta$ to the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) that $Y= 1$, before each value is drawn [\[11\]](#ref-leacy2017delta).
 
 # 7 Further reading
 

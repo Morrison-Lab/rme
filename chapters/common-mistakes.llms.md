@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -191,13 +191,13 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 
 > **NOTE:**
 >
-> **Definition 1 (Equation cascade)**
+> **Definition 3.1 (Equation cascade)**
 >
 > An **equation cascade** is a list of short equations that states a model or a function one quantity at a time [\[2\]](#ref-wiktionary_equation), [\[3\]](#ref-wiktionary_cascade). Each equation gives one quantity on its left-hand side. Its right-hand side uses only [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), parameters, and quantities that the next equations give. The list ends when no undefined symbol is left.
 
 > **NOTE:**
 >
-> **Example 1 (A logistic regression model as a cascade)** In the Western Collaborative Group Study (WCGS), let $Y_i$ indicate whether man $i$ developed coronary heart disease (CHD), and let $a_i$ be his age in years. Here is a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for CHD by age:
+> **Example 3.1 (A logistic regression model as a cascade)** In the Western Collaborative Group Study (WCGS), let $Y_i$ indicate whether man $i$ developed coronary heart disease (CHD), and let $a_i$ be his age in years. Here is a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for CHD by age:
 >
 > $$\begin{aligned}
 > Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)
@@ -212,13 +212,13 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i &= {(1, a_i)}^{\top}
 > && \text{(covariates)}
 > \end{aligned}
-> \tag{1}$$
+> \tag{3.1}$$
 >
 > A later line explains each new quantity, until only the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $a_i$ and the parameters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ are left.
 >
-> Each line of [Equation 1](#eq-cascade-model) is one modeling choice, and we can change one line without rewriting the others. For a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), we would change the first two lines. To add cholesterol to the model, we would add it to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the last line, and add its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+> Each line of [Equation 3.1](#eq-cascade-model) is one modeling choice, and we can change one line without rewriting the others. For a [count](https://morrison-lab.github.io/sds/data.html#def-count) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), we would change the first two lines. To add cholesterol to the model, we would add it to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the last line, and add its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 >
-> [Figure 1](#fig-cascade-model) shows two lines of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
+> [Figure 3.1](#fig-cascade-model) shows two lines of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 >
 > > **NOTE:**
 > >
@@ -247,19 +247,19 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 > >   ggplot2::labs(x = "Age (years)", y = "Estimate")
 > > ```
 > >
-> > [![Two panels against age from 39 to 59 years. In the left panel, the estimated linear predictor rises along a straight line from about -3.0 to -1.5. In the right panel, the estimated probability of coronary heart disease rises along a slightly upward-bending curve from about 0.05 to 0.18.](common-mistakes_files/figure-revealjs/cascade-model-fit-1.png)](common-mistakes_files/figure-revealjs/cascade-model-fit-1.png "Figure 1: Estimated linear predictor and probability of CHD by age in the WCGS data. The linear predictor is linear in age, and the inverse link turns it into a probability.")
+> > [![Two panels against age from 39 to 59 years. In the left panel, the estimated linear predictor rises along a straight line from about -3.0 to -1.5. In the right panel, the estimated probability of coronary heart disease rises along a slightly upward-bending curve from about 0.05 to 0.18.](common-mistakes_files/figure-revealjs/cascade-model-fit-1.png)](common-mistakes_files/figure-revealjs/cascade-model-fit-1.png "Figure 3.1: Estimated linear predictor and probability of CHD by age in the WCGS data. The linear predictor is linear in age, and the inverse link turns it into a probability.")
 > >
-> > Figure 1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of CHD by age in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The linear predictor is linear in age, and the [inverse link](../chapters/Intro-to-GLMs.llms.md#def-link-function) turns it into a probability.
+> > Figure 3.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of CHD by age in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The linear predictor is linear in age, and the [inverse link](../chapters/Intro-to-GLMs.llms.md#def-link-function) turns it into a probability.
 
 > **NOTE:**
 >
-> **Example 2 (A log-likelihood as a cascade)** The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the model in [Example 1](#exm-cascade-model) fits on one line:
+> **Example 3.2 (A log-likelihood as a cascade)** The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the model in [Example 3.1](#exm-cascade-model) fits on one line:
 >
 > $$\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathopen{}\left\{
 > y_i {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}\right\}\mathclose{}}
 > + (1 - y_i) {\operatorname{log}\mathopen{}\left\{1 - \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}\right\}\mathclose{}}
 > \right\}\mathclose{}
-> \tag{2}$$
+> \tag{3.2}$$
 >
 > That line is correct, but it writes $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ four times, and it doesn’t show which part comes from which assumption. Here is the same function as a cascade:
 >
@@ -279,7 +279,7 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 > \eta_i &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(linear predictor)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{3.3}$$
 >
 > Code can follow the same steps, with one short function for each equation, starting from the last one:
 >
@@ -293,9 +293,9 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 > loglik <- function(beta) sum(loglik_i(beta))
 > ```
 >
-> At the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 1](#exm-cascade-model), `loglik()` returns -869.18, and R’s own [`logLik()`](https://rdrr.io/r/stats/logLik.html) returns -869.18. If the two numbers had differed, we could have checked each short function separately to find the mistake.
+> At the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 3.1](#exm-cascade-model), `loglik()` returns -869.18, and R’s own [`logLik()`](https://rdrr.io/r/stats/logLik.html) returns -869.18. If the two numbers had differed, we could have checked each short function separately to find the mistake.
 >
-> [Figure 2](#fig-cascade-loglik) uses `loglik()` to draw the log-likelihood.
+> [Figure 3.2](#fig-cascade-loglik) uses `loglik()` to draw the log-likelihood.
 >
 > > **NOTE:**
 > >
@@ -316,13 +316,13 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 > >   ggplot2::labs(x = "Coefficient of age", y = "Log-likelihood")
 > > ```
 > >
-> > [![Curve of the log-likelihood against the coefficient of age, from 0.06 to 0.09. The curve is a smooth hill with its peak at the maximum likelihood estimate, 0.074, marked by a dashed vertical line.](common-mistakes_files/figure-revealjs/cascade-loglik-graph-1.png)](common-mistakes_files/figure-revealjs/cascade-loglik-graph-1.png "Figure 2: Log-likelihood of the coefficient of age in the WCGS model, with the intercept held at its estimate. The dashed line marks the maximum likelihood estimate.")
+> > [![Curve of the log-likelihood against the coefficient of age, from 0.06 to 0.09. The curve is a smooth hill with its peak at the maximum likelihood estimate, 0.074, marked by a dashed vertical line.](common-mistakes_files/figure-revealjs/cascade-loglik-graph-1.png)](common-mistakes_files/figure-revealjs/cascade-loglik-graph-1.png "Figure 3.2: Log-likelihood of the coefficient of age in the WCGS model, with the intercept held at its estimate. The dashed line marks the maximum likelihood estimate.")
 > >
-> > Figure 2: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of age in the WCGS model, with the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) held at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The dashed line marks the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+> > Figure 3.2: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of age in the WCGS model, with the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) held at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The dashed line marks the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
 > **NOTE:**
 >
-> *Remark 1* (Choosing which quantities to name).
+> *Remark 3.1* (Choosing which quantities to name).
 >
 > Lee [\[1, p. 3\]](#ref-lee2019writing) suggests two questions to ask about every mathematical [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition): “What does it mean?” and “Why is it true?” In an [equation cascade](#def-equation-cascade), the next lines answer the first question, and the note beside each line answers the second.
 >
@@ -332,20 +332,20 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 
 > **NOTE:**
 >
-> **Exercise 1 (Rewrite a Poisson log-likelihood as a cascade)** Let $y_i$ be the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) for person $i$, and let $t_i$ be that person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) for these [counts](https://morrison-lab.github.io/sds/data.html#def-count) is:
+> **Exercise 3.1 (Rewrite a Poisson log-likelihood as a cascade)** Let $y_i$ be the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) for person $i$, and let $t_i$ be that person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) for these [counts](https://morrison-lab.github.io/sds/data.html#def-count) is:
 >
 > $$\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathopen{}\left\{
 > y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
 > - t_i {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
 > \right\}\mathclose{}
-> \tag{4}$$
+> \tag{3.4}$$
 >
-> Rewrite [Equation 4](#eq-poisson-loglik-one-line) as an [equation cascade](#def-equation-cascade) that names the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of one person, the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation), the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), and the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+> Rewrite [Equation 3.4](#eq-poisson-loglik-one-line) as an [equation cascade](#def-equation-cascade) that names the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of one person, the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation), the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), and the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 
 > **NOTE:**
 >
-> *Solution 1* (Rewrite a Poisson log-likelihood as a cascade). Let $\mu_i$ be the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and $\lambda_i$ the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) for person $i$:
+> *Solution 3.1* (Rewrite a Poisson log-likelihood as a cascade). Let $\mu_i$ be the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and $\lambda_i$ the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) for person $i$:
 >
 > $$\begin{aligned}
 > \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &= \sum_{i=1}^n\ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -366,15 +366,15 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 > \eta_i &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(linear predictor)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{3.5}$$
 
 > **NOTE:**
 >
-> **Exercise 2 (Recover the one-line log-likelihood)** Derive [Equation 4](#eq-poisson-loglik-one-line) by substituting the lines of [Equation 5](#eq-poisson-cascade) into each other.
+> **Exercise 3.2 (Recover the one-line log-likelihood)** Derive [Equation 3.4](#eq-poisson-loglik-one-line) by substituting the lines of [Equation 3.5](#eq-poisson-cascade) into each other.
 
 > **NOTE:**
 >
-> *Solution 2* (Recover the one-line log-likelihood).
+> *Solution 3.2* (Recover the one-line log-likelihood).
 >
 > Start with the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of one person:
 >
@@ -413,9 +413,9 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 > &= y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} - t_i {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
 > && \text{(line 6)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{3.6}$$
 >
-> Adding up the $n$ people, by line 1, gives [Equation 4](#eq-poisson-loglik-one-line).
+> Adding up the $n$ people, by line 1, gives [Equation 3.4](#eq-poisson-loglik-one-line).
 
 # 4 R
 

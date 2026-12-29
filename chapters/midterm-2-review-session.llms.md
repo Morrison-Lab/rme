@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 11:37:20 (UTC)
+Last modified: 2026-12-29: 12:31:16 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -170,7 +170,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 > |  21  |   2    |    1    |  0.5   | 0.2381  |    1.143     | 0.3189  |
 > |  25  |   1    |    1    |   1    |    0    |    2.143     | 0.1173  |
 >
-> Table 1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
+> Table 2.1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 
 ## 2.1 The risk set shrinks by the number of subjects who *leave*
 
@@ -184,7 +184,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > *Solution*. The number at risk $n_j$ is the number of subjects still under observation *just before* time $t_j$ — that is, everyone who has neither had the event nor been censored yet.
 >
-> [Table 2](#tbl-midterm-2-risk-sets) tracks the cohort of 7.
+> [Table 2.2](#tbl-midterm-2-risk-sets) tracks the cohort of 7.
 >
 > > **NOTE:**
 > >
@@ -197,7 +197,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 > > |  21  | 1 death                    |                 2                 |
 > > |  25  | 1 death                    |                 1                 |
 > >
-> > Table 2: [Number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) just before each time in the exam’s cohort of 7.
+> > Table 2.2: [Number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) just before each time in the exam’s cohort of 7.
 >
 > At $t = 14$, one subject dies *and* a different subject is censored (the `14+`), so **two** subjects leave the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set); the count drops from 6 to 4, not from 6 to 5. Every subject who has an event **or** is censored is removed from all later risk sets.
 
@@ -218,17 +218,17 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 > *Solution*. The [Nelson-Aalen estimator](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) builds the **cumulative hazard** by adding up the instantaneous hazard contributions at each event time:
 >
 > $$\hat{{\mathbb{H}}}(t) = \sum_{j: t_j \le t} \frac{d_j}{n_j} % <!-- check-macro-expansions: allow: d_j is a count of events, not a matrix entry -->
-> \tag{1}$$
+> \tag{2.1}$$
 >
 > and then converts it to a survival estimate using $\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}$:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}(t)\right\}\mathclose{}} \tag{2}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}(t)\right\}\mathclose{}} \tag{2.2}$$
 >
 > For example, at $t = 10$:
 >
 > $$\hat{{\mathbb{H}}}(10) = \frac{1}{7} = 0.143,
 > \qquad
-> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(10\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.143\right\}\mathclose{}} = 0.867 \tag{3}$$
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(10\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-0.143\right\}\mathclose{}} = 0.867 \tag{2.3}$$
 >
 > Contrast this with [Kaplan-Meier](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), which multiplies [conditional survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-kappa):
 >
@@ -270,7 +270,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > $$\hat t_{\text{median}} = \min\{t : \hat S(t) \le 0.5\}$$
 >
-> Reading from [Table 1](#tbl-km-na):
+> Reading from [Table 2.1](#tbl-km-na):
 >
 > - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ first reaches $\le 0.5$ at $t = 18$ (where it drops to $0.476$), so the KM median is **18 months**.
 > - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ first reaches $\le 0.5$ at $t = 21$ (where it drops to $0.319$), so the NA median is **21 months**.
@@ -303,7 +303,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 # 3 Part 2: Cox proportional hazards models
 
-[Table 3](#tbl-midterm-2-cox) has the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) from the exam. The primary [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is baseline smoking category (nonsmoker = reference, light smoker $L=1$, heavy smoker $H=1$), adjusting for age in decades ($A$), behavior pattern ($P$), overweight ($B$), and high cholesterol ($C$).
+[Table 3.1](#tbl-midterm-2-cox) has the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) from the exam. The primary [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is baseline smoking category (nonsmoker = reference, light smoker $L=1$, heavy smoker $H=1$), adjusting for age in decades ($A$), behavior pattern ($P$), overweight ($B$), and high cholesterol ($C$).
 
 > **NOTE:**
 >
@@ -317,7 +317,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 > | overweight ($B$) | 0.30 | 1.34 | (1.05, 1.72) | 0.019 |
 > | high cholesterol ($C$) | 0.75 | 2.12 | (1.65, 2.71) | \< 0.001 |
 >
-> Table 3: [Cox proportional hazards regression](../chapters/proportional-hazards-models.llms.md#def-ph-model) for the WCGS CHD [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> Table 3.1: [Cox proportional hazards regression](../chapters/proportional-hazards-models.llms.md#def-ph-model) for the WCGS CHD [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 The exam also provided the estimated [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the coefficient estimates (on the $\log(HR)$ scale). The relevant entries are:
 
@@ -368,7 +368,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > ***[Proportional-hazards](../chapters/proportional-hazards-models.llms.md#def-pha) assumption*** (used to split the hazard into a baseline that depends only on time and a factor that depends only on covariates):
 >
-> $${{\mathbb{h}}\mathopen{}\left(t \mid\tilde x\right)\mathclose{}} = {\mathbb{h}}_0(t)\cdot\theta(\tilde x) \tag{4}$$
+> $${{\mathbb{h}}\mathopen{}\left(t \mid\tilde x\right)\mathclose{}} = {\mathbb{h}}_0(t)\cdot\theta(\tilde x) \tag{3.1}$$
 >
 > where ${\mathbb{h}}_0(t)$ is the **unspecified** [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard).
 >
@@ -394,7 +394,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 > **NOTE:**
 >
-> *Solution*. A complete interpretation has four parts: magnitude, [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level), adjustment, and significance. For the smoking effect in [Table 3](#tbl-midterm-2-cox):
+> *Solution*. A complete interpretation has four parts: magnitude, [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level), adjustment, and significance. For the smoking effect in [Table 3.1](#tbl-midterm-2-cox):
 >
 > > Adjusting for age, behavior pattern, overweight, and cholesterol, **light smokers** had an estimated hazard of incident CHD about **43% higher** than **nonsmokers** ($\widehat{HR} = 1.43$); this hazard ratio is statistically significant at the 0.05 level, since the 95% CI $(1.05, 1.95)$ excludes 1 ($p = 0.023$).
 > >
@@ -507,7 +507,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 # 4 Summary of the most common errors
 
-[Table 4](#tbl-midterm-2-errors) lists each mistake with its fix.
+[Table 4.1](#tbl-midterm-2-errors) lists each mistake with its fix.
 
 > **NOTE:**
 >
@@ -524,6 +524,6 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 > | 9 | 2.4 | Comparing two coefficients ([Section 3.4](#sec-wald)) | ${\operatorname{Var}}(\hat\beta_H - \hat\beta_L) = {\operatorname{Var}}_H + {\operatorname{Var}}_L - 2\,\operatorname{Cov}$. |
 > | 10 | 2.5 | CI for an HR ([Section 3.5](#sec-ci-hr)) | Build on the log scale, then exponentiate the endpoints. |
 >
-> Table 4: The most common mistakes on the exam, with the question each one came from.
+> Table 4.1: The most common mistakes on the exam, with the question each one came from.
 
 Back to top

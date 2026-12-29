@@ -102,9 +102,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-14abef011a31eaa61bf3adb590959185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-afd2d6cf454e22b1fb7c89e4f1f4b6ca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-14abef011a31eaa61bf3adb590959185.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1bf240dfe9bfa91af3ea4a36985580fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-bd4546de38a953b10c3333bd66d223e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1bf240dfe9bfa91af3ea4a36985580fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.js"></script>
 <link href="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
@@ -244,6 +244,16 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -274,25 +284,15 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -304,15 +304,25 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-proof.callout {
   border-left-color: #37474F;
@@ -324,35 +334,25 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1175,7 +1175,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-29: 11:37:20 (UTC)</p>
+      <p class="date">Last modified: 2026-12-29: 12:31:16 (UTC)</p>
     </div>
   </div>
   
@@ -1400,14 +1400,14 @@ text-align: center;
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-aic-bic-compare" class="quarto-xref">Example&nbsp;1</a> (Comparing two models by AIC and BIC)
+<span class="screen-reader-only">Exm</span><a href="#exm-aic-bic-compare" class="quarto-xref">Example&nbsp;3.1</a> (Comparing two models by AIC and BIC)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-aic-bic-compare" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Comparing two models by AIC and BIC)</strong></span> Suppose two candidate models are fit to the same <span class="math inline">\(n = 100\)</span> observations. Model A has <span class="math inline">\(p = 3\)</span> parameters and maximized log-likelihood <span class="math inline">\(\hat{\ell}_A = -120.0\)</span>, while model B has <span class="math inline">\(p = 5\)</span> parameters and <span class="math inline">\(\hat{\ell}_B = -118.5\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Example 3.1 (Comparing two models by AIC and BIC)</strong></span> Suppose two candidate models are fit to the same <span class="math inline">\(n = 100\)</span> observations. Model A has <span class="math inline">\(p = 3\)</span> parameters and maximized log-likelihood <span class="math inline">\(\hat{\ell}_A = -120.0\)</span>, while model B has <span class="math inline">\(p = 5\)</span> parameters and <span class="math inline">\(\hat{\ell}_B = -118.5\)</span>. Then</p>
 <p><span id="eqn-f0fc680a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{AIC}_A
@@ -1456,14 +1456,14 @@ text-align: center;
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-aic-lrt" class="quarto-xref">Theorem&nbsp;1</a> (Information criteria as likelihood ratio thresholds)
+<span class="screen-reader-only">Lem</span><a href="#thm-aic-lrt" class="quarto-xref">Theorem&nbsp;3.1</a> (Information criteria as likelihood ratio thresholds)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-aic-lrt" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Information criteria as likelihood ratio thresholds)</strong></span> Let model <span class="math inline">\(M_0\)</span> be nested in model <span class="math inline">\(M_1\)</span>, with <span class="math inline">\(M_1\)</span> having <span class="math inline">\(k\)</span> more parameters than <span class="math inline">\(M_0\)</span>, both fit by maximum likelihood to the same <span class="math inline">\(n\)</span> observations, and let <span class="math inline">\(G^2 \stackrel{\text{def}}{=}2\mathopen{}\left(\hat{\ell}_1 - \hat{\ell}_0\right)\mathclose{}\)</span> be the <a href="../chapters/multiple-logistic-regression.html#def-lrt-statistic">likelihood ratio test statistic</a> comparing them. Then</p>
+<p><span class="theorem-title"><strong>Theorem 3.1 (Information criteria as likelihood ratio thresholds)</strong></span> Let model <span class="math inline">\(M_0\)</span> be nested in model <span class="math inline">\(M_1\)</span>, with <span class="math inline">\(M_1\)</span> having <span class="math inline">\(k\)</span> more parameters than <span class="math inline">\(M_0\)</span>, both fit by maximum likelihood to the same <span class="math inline">\(n\)</span> observations, and let <span class="math inline">\(G^2 \stackrel{\text{def}}{=}2\mathopen{}\left(\hat{\ell}_1 - \hat{\ell}_0\right)\mathclose{}\)</span> be the <a href="../chapters/multiple-logistic-regression.html#def-lrt-statistic">likelihood ratio test statistic</a> comparing them. Then</p>
 <p><span id="eqn-19547e20" class="equation-anchor-auto"><span class="math display">\[
 \text{AIC}_1 &lt; \text{AIC}_0
 \quad \text{if and only if} \quad
@@ -1531,14 +1531,14 @@ G^2 &gt; k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-aic-lrt" class="quarto-xref">Example&nbsp;2</a> (The significance levels implied by AIC and BIC)
+<span class="screen-reader-only">Exm</span><a href="#exm-aic-lrt" class="quarto-xref">Example&nbsp;3.2</a> (The significance levels implied by AIC and BIC)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-aic-lrt" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The significance levels implied by AIC and BIC)</strong></span> Suppose model A in <a href="#exm-aic-bic-compare" class="quarto-xref">Example&nbsp;1</a> is nested in model B, so model B adds <span class="math inline">\(k = 2\)</span> parameters. The likelihood ratio statistic is</p>
+<p><span class="theorem-title"><strong>Example 3.2 (The significance levels implied by AIC and BIC)</strong></span> Suppose model A in <a href="#exm-aic-bic-compare" class="quarto-xref">Example&nbsp;3.1</a> is nested in model B, so model B adds <span class="math inline">\(k = 2\)</span> parameters. The likelihood ratio statistic is</p>
 <p><span id="eqn-dadb470c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 G^2
@@ -1550,7 +1550,7 @@ G^2
 &amp;&amp; \text{(multiply)}
 \end{aligned}
 \]</span></span></p>
-<p>By <a href="#thm-aic-lrt" class="quarto-xref">Theorem&nbsp;1</a>, AIC prefers model B only if <span class="math inline">\(G^2 &gt; 2k = 4\)</span>, and BIC (with <span class="math inline">\(n = 100\)</span>) only if <span class="math inline">\(G^2 &gt; 2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 9.21\)</span>. Since <span class="math inline">\(G^2 = 3\)</span> clears neither threshold, both criteria prefer model A, matching <a href="#exm-aic-bic-compare" class="quarto-xref">Example&nbsp;1</a>.</p>
+<p>By <a href="#thm-aic-lrt" class="quarto-xref">Theorem&nbsp;3.1</a>, AIC prefers model B only if <span class="math inline">\(G^2 &gt; 2k = 4\)</span>, and BIC (with <span class="math inline">\(n = 100\)</span>) only if <span class="math inline">\(G^2 &gt; 2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 9.21\)</span>. Since <span class="math inline">\(G^2 = 3\)</span> clears neither threshold, both criteria prefer model A, matching <a href="#exm-aic-bic-compare" class="quarto-xref">Example&nbsp;3.1</a>.</p>
 <p>Under <span class="math inline">\(H_0\)</span> (the <span class="math inline">\(k = 2\)</span> extra parameters are zero), <span class="math inline">\(G^2\)</span> approximately follows a <span class="math inline">\(\chi^2_2\)</span> distribution, which is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with mean 2, so <span class="math inline">\(\mathbb{P}(\chi^2_2 &gt; c) = {\operatorname{exp}\mathopen{}\left\{-c/2\right\}\mathclose{}}\)</span>. Choosing model B whenever AIC prefers it therefore acts like a likelihood ratio test at level</p>
 <p><span id="eqn-b7358ce2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1589,14 +1589,14 @@ G^2
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-grouped-binomial-data" class="quarto-xref">Definition&nbsp;1</a> (Grouped binomial data)
+<span class="screen-reader-only">Def</span><a href="#def-grouped-binomial-data" class="quarto-xref">Definition&nbsp;3.1</a> (Grouped binomial data)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-grouped-binomial-data" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Grouped binomial data)</strong></span> <strong>Grouped binomial data</strong> have one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> for each <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a>. Row <span class="math inline">\(i\)</span> holds the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with pattern <span class="math inline">\(i\)</span>, <span class="math inline">\(n_i\)</span>, and the number of those with <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> 1, <span class="math inline">\(y_i\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 3.1 (Grouped binomial data)</strong></span> <strong>Grouped binomial data</strong> have one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> for each <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a>. Row <span class="math inline">\(i\)</span> holds the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with pattern <span class="math inline">\(i\)</span>, <span class="math inline">\(n_i\)</span>, and the number of those with <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> 1, <span class="math inline">\(y_i\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1607,16 +1607,16 @@ G^2
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-grouped-binomial-data" class="quarto-xref">Example&nbsp;3</a> (The beetle data in two formats)
+<span class="screen-reader-only">Exm</span><a href="#exm-grouped-binomial-data" class="quarto-xref">Example&nbsp;3.3</a> (The beetle data in two formats)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-grouped-binomial-data" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The beetle data in two formats)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 3.3 (The beetle data in two formats)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example is about the layout of the rows, which the table shows. -->
-<p>Bliss exposed 481 beetles to one of eight doses of a poison and recorded which beetles died. The grouped <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> have eight <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a>, one for each dose (<a href="#tbl-grouped-binomial-data" class="quarto-xref">Table&nbsp;1</a>). The same data in ungrouped form have 481 rows, one for each beetle.</p>
+<p>Bliss exposed 481 beetles to one of eight doses of a poison and recorded which beetles died. The grouped <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> have eight <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a>, one for each dose (<a href="#tbl-grouped-binomial-data" class="quarto-xref">Table&nbsp;3.1</a>). The same data in ungrouped form have 481 rows, one for each beetle.</p>
 <div class="callout callout-style-simple callout-tbl no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1637,7 +1637,7 @@ G^2
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">beetles_grouped</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-grouped-binomial-data" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grouped-binomial-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>: <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">log</a> dose, number that died, and number exposed.
+Table&nbsp;3.1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>: <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">log</a> dose, number that died, and number exposed.
 </figcaption><div aria-describedby="tbl-grouped-binomial-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1708,15 +1708,15 @@ Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-v
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-grouped-binomial-loglik" class="quarto-xref">Theorem&nbsp;2</a> (Grouping binary data adds a constant to the log-likelihood)
+<span class="screen-reader-only">Lem</span><a href="#thm-grouped-binomial-loglik" class="quarto-xref">Theorem&nbsp;3.2</a> (Grouping binary data adds a constant to the log-likelihood)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-grouped-binomial-loglik" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Grouping binary data adds a constant to the log-likelihood)</strong></span> Suppose that the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> and binary, and that the <span class="math inline">\(n_i\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(i\)</span> share the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of outcome 1, <span class="math inline">\(\pi_i\)</span>, for patterns <span class="math inline">\(i = 1, \ldots, G\)</span>. Let <span class="math inline">\(y_i\)</span> be the number of those observations with outcome 1. Let <span class="math inline">\(\ell_{\text{grouped}}\)</span> be the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> <span class="math inline">\(y_1, \ldots, y_G\)</span>, and let <span class="math inline">\(\ell_{\text{ungrouped}}\)</span> be the log-likelihood of the single outcomes. The two log-likelihoods differ by a constant that does not depend on the probabilities <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\)</span>:</p>
-<p><span id="eq-grouped-binomial-loglik"><span class="math display">\[\ell_{\text{grouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) + \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} \tag{1}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 3.2 (Grouping binary data adds a constant to the log-likelihood)</strong></span> Suppose that the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> and binary, and that the <span class="math inline">\(n_i\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(i\)</span> share the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of outcome 1, <span class="math inline">\(\pi_i\)</span>, for patterns <span class="math inline">\(i = 1, \ldots, G\)</span>. Let <span class="math inline">\(y_i\)</span> be the number of those observations with outcome 1. Let <span class="math inline">\(\ell_{\text{grouped}}\)</span> be the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> <span class="math inline">\(y_1, \ldots, y_G\)</span>, and let <span class="math inline">\(\ell_{\text{ungrouped}}\)</span> be the log-likelihood of the single outcomes. The two log-likelihoods differ by a constant that does not depend on the probabilities <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\)</span>:</p>
+<p><span id="eq-grouped-binomial-loglik"><span class="math display">\[\ell_{\text{grouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) + \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} \tag{3.1}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1748,7 +1748,7 @@ Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-v
 \\
 &amp;= \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} + \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}})
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{3.2}\]</span></span></p>
 <p>The counts are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, so the first line multiplies their binomial <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a>. The second line uses the rule that the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">log</a> of factors multiplied together is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of their logs. The third line uses the same rule within each pattern, and it brings each <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a> down as a factor. The fourth line writes the counts as sums over the single outcomes. The last line recognizes the sum of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihoods</a>.</p>
 </div>
 </div>
@@ -1760,14 +1760,14 @@ Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-v
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-grouped-binomial-loglik" class="quarto-xref">Example&nbsp;4</a> (Two beetle models in two formats)
+<span class="screen-reader-only">Exm</span><a href="#exm-grouped-binomial-loglik" class="quarto-xref">Example&nbsp;3.4</a> (Two beetle models in two formats)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-grouped-binomial-loglik" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Two beetle models in two formats)</strong></span> We fit two <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic models</a> for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of death, one linear in the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">log</a> dose and one that adds its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a>, to the grouped <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> and to the ungrouped data (<a href="#tbl-grouped-binomial-criteria" class="quarto-xref">Table&nbsp;2</a>).</p>
+<p><span class="theorem-title"><strong>Example 3.4 (Two beetle models in two formats)</strong></span> We fit two <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic models</a> for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of death, one linear in the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">log</a> dose and one that adds its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a>, to the grouped <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> and to the ungrouped data (<a href="#tbl-grouped-binomial-criteria" class="quarto-xref">Table&nbsp;3.2</a>).</p>
 <div class="callout callout-style-simple callout-tbl no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1799,7 +1799,7 @@ Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-v
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-grouped-binomial-criteria" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grouped-binomial-criteria-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Criteria for two <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic models</a> of the beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, in each format.
+Table&nbsp;3.2: Criteria for two <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic models</a> of the beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, in each format.
 </figcaption><div aria-describedby="tbl-grouped-binomial-criteria-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1863,7 +1863,7 @@ Table&nbsp;2: Criteria for two <a href="../chapters/logistic-regression.html#def
 </details>
 </div>
 <ul>
-<li>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihoods</a> of each model differ by <span class="math inline">\(\sum_{i=1}^{8} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} = 167.5\)</span> between formats. <a href="#fig-grouped-binomial-loglik" class="quarto-xref">Figure&nbsp;1</a> shows that the whole curve shifts by this constant, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> are the same.</li>
+<li>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihoods</a> of each model differ by <span class="math inline">\(\sum_{i=1}^{8} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} = 167.5\)</span> between formats. <a href="#fig-grouped-binomial-loglik" class="quarto-xref">Figure&nbsp;3.1</a> shows that the whole curve shifts by this constant, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> are the same.</li>
 <li>Within either format, the <a href="../chapters/multiple-logistic-regression.html#def-lrt-statistic">likelihood ratio statistic</a> is 8.0, and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-cubic" class="cross-site-xref">quadratic</a> model’s <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> is smaller by 6.0. The constant cancels.</li>
 <li>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> gap depends on the format. It is 6.0 for the grouped <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> and 1.9 for the ungrouped data. R uses the number of <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> as the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> size in the BIC penalty, which is 8 in one format and 481 in the other.</li>
 <li>Comparing across formats is not valid. The linear model on the grouped data has an AIC of 41.4, and the quadratic model on the ungrouped data has an AIC of 370.4, but the quadratic model fits better if both models use the same format.</li>
@@ -1904,16 +1904,15 @@ Table&nbsp;2: Criteria for two <a href="../chapters/logistic-regression.html#def
 <span>    x <span class="op">=</span> <span class="st">"Slope for log dose"</span>,</span>
 <span>    y <span class="op">=</span> <span class="st">"Log-likelihood"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">data</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">data</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-grouped-binomial-loglik" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-grouped-binomial-loglik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">Log-likelihood</a> of the linear beetle model by <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>, with the best <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> for each slope. The panels have different vertical axes.
+Figure&nbsp;3.1: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">Log-likelihood</a> of the linear beetle model by <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>, with the best <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> for each slope. The panels have different vertical axes.
 </figcaption><div aria-describedby="fig-grouped-binomial-loglik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/grouped-binomial-loglik-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the linear beetle model by slope, with the best intercept term for each slope. The panels have different vertical axes."><img src="automated-predictor-selection_files/figure-revealjs/grouped-binomial-loglik-1.png" class="img-fluid figure-img" alt="Log-likelihood against the slope for log dose, from 25 to 45, in two panels: grouped data on the left and ungrouped data on the right. The two curves have the same shape and peak at a slope of 34.3, marked by a dashed vertical line. The vertical axes differ: the grouped curve peaks near -19 and the ungrouped curve near -186." width="672"></a></p>
+<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/grouped-binomial-loglik-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;3.1: Log-likelihood of the linear beetle model by slope, with the best intercept term for each slope. The panels have different vertical axes."><img src="automated-predictor-selection_files/figure-revealjs/grouped-binomial-loglik-1.png" class="img-fluid figure-img" alt="Log-likelihood against the slope for log dose, from 25 to 45, in two panels: grouped data on the left and ungrouped data on the right. The two curves have the same shape and peak at a slope of 34.3, marked by a dashed vertical line. The vertical axes differ: the grouped curve peaks near -19 and the ungrouped curve near -186." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1937,15 +1936,15 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-press" class="quarto-xref">Definition&nbsp;2</a> (Prediction sum of squares (predicted residual sum of squares, PRESS))
+<span class="screen-reader-only">Def</span><a href="#def-press" class="quarto-xref">Definition&nbsp;3.2</a> (Prediction sum of squares (predicted residual sum of squares, PRESS))
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-press" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Prediction sum of squares (predicted residual sum of squares, PRESS))</strong></span> Let <span class="math inline">\({\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\)</span> be the <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(y_i\)</span> from the model <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> without <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span>. The <strong>prediction sum of squares</strong> (<strong>PRESS</strong>), also called the <strong>predicted residual sum of squares</strong>, is</p>
-<p><span id="eq-press"><span class="math display">\[\text{PRESS} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_i - {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right)\mathclose{}}^{2}. \tag{3}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 3.2 (Prediction sum of squares (predicted residual sum of squares, PRESS))</strong></span> Let <span class="math inline">\({\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\)</span> be the <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(y_i\)</span> from the model <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> without <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span>. The <strong>prediction sum of squares</strong> (<strong>PRESS</strong>), also called the <strong>predicted residual sum of squares</strong>, is</p>
+<p><span id="eq-press"><span class="math display">\[\text{PRESS} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_i - {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right)\mathclose{}}^{2}. \tag{3.3}\]</span></span></p>
 <p>A smaller PRESS is better <span class="citation" data-cites="allen1974relationship"><a href="#ref-allen1974relationship" role="doc-biblioref">[4]</a></span>.</p>
 </div>
 </div>
@@ -1957,14 +1956,14 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-press-loocv" class="quarto-xref">Remark&nbsp;1</a> (PRESS is leave-one-out cross-validation)
+<span class="screen-reader-only">Remark</span><a href="#rem-press-loocv" class="quarto-xref">Remark&nbsp;3.1</a> (PRESS is leave-one-out cross-validation)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-press-loocv" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (PRESS is leave-one-out cross-validation). </span>Dividing <a href="#def-press">PRESS</a> by <span class="math inline">\(n\)</span> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-loocv" class="cross-site-xref">leave-one-out cross-validation</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse" class="cross-site-xref">mean squared error</a>: <a href="../chapters/predictor-selection.html#def-kfold"><span class="math inline">\(k\)</span>-fold cross-validation</a> with <span class="math inline">\(k = n\)</span>, so that each <a href="https://morrison-lab.github.io/sds/model-validation.html#def-folds" class="cross-site-xref">fold</a> holds one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>. Models <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the same <span class="math inline">\(n\)</span> observations therefore have the same ranking by PRESS and by leave-one-out cross-validation.</p>
+<p><span class="proof-title"><em>Remark 3.1</em> (PRESS is leave-one-out cross-validation). </span>Dividing <a href="#def-press">PRESS</a> by <span class="math inline">\(n\)</span> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-loocv" class="cross-site-xref">leave-one-out cross-validation</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-prediction-mse" class="cross-site-xref">mean squared error</a>: <a href="../chapters/predictor-selection.html#def-kfold"><span class="math inline">\(k\)</span>-fold cross-validation</a> with <span class="math inline">\(k = n\)</span>, so that each <a href="https://morrison-lab.github.io/sds/model-validation.html#def-folds" class="cross-site-xref">fold</a> holds one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>. Models <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the same <span class="math inline">\(n\)</span> observations therefore have the same ranking by PRESS and by leave-one-out cross-validation.</p>
 </div>
 </div>
 </div>
@@ -1975,16 +1974,16 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-press-shortcut" class="quarto-xref">Theorem&nbsp;3</a> (PRESS shortcut: each left-out error is the residual divided by one minus the leverage)
+<span class="screen-reader-only">Lem</span><a href="#thm-press-shortcut" class="quarto-xref">Theorem&nbsp;3.3</a> (PRESS shortcut: each left-out error is the residual divided by one minus the leverage)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-press-shortcut" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (PRESS shortcut: each left-out error is the residual divided by one minus the leverage)</strong></span> For a linear model whose <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares</a>, with <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(\hat{\varepsilon}_i\)</span> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-leverage" class="cross-site-xref">leverages</a> <span class="math inline">\(h_{ii} &lt; 1\)</span>, each left-out error is the residual divided by one minus the leverage, and <a href="#def-press">PRESS</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a>:</p>
-<p><span id="eq-press-shortcut"><span class="math display">\[\text{PRESS} = \sum_{i=1}^n{\mathopen{}\left(\frac{\hat{\varepsilon}_i}{1 - h_{ii}}\right)\mathclose{}}^{2}. \tag{4}\]</span></span></p>
-<p>The right side of <a href="#eq-press-shortcut" class="quarto-xref">Equation&nbsp;4</a> needs only the fit to all <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[5, Sec. 5.1.2]</a></span>.</p>
+<p><span class="theorem-title"><strong>Theorem 3.3 (PRESS shortcut: each left-out error is the residual divided by one minus the leverage)</strong></span> For a linear model whose <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares</a>, with <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(\hat{\varepsilon}_i\)</span> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-leverage" class="cross-site-xref">leverages</a> <span class="math inline">\(h_{ii} &lt; 1\)</span>, each left-out error is the residual divided by one minus the leverage, and <a href="#def-press">PRESS</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a>:</p>
+<p><span id="eq-press-shortcut"><span class="math display">\[\text{PRESS} = \sum_{i=1}^n{\mathopen{}\left(\frac{\hat{\varepsilon}_i}{1 - h_{ii}}\right)\mathclose{}}^{2}. \tag{3.4}\]</span></span></p>
+<p>The right side of <a href="#eq-press-shortcut" class="quarto-xref">Equation&nbsp;3.4</a> needs only the fit to all <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[5, Sec. 5.1.2]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -2007,7 +2006,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 <p>Next, a least squares fitted value is a sum of the outcomes, each multiplied by <span class="math inline">\(h_{ij}\)</span> from <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row <span class="math inline">\(i\)</span> of</a> the <a href="../chapters/linear-model-diagnostics.html#def-hat-matrix">hat matrix</a>. These multipliers depend only on the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>, so they are the same for both <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data sets</a>. In the modified data, outcome <span class="math inline">\(i\)</span> is <span class="math inline">\(u\)</span> and so is its fitted value:</p>
 <p><span id="eq-press-shortcut-modified"><span class="math display">\[
 u = \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} u
-\tag{5}\]</span></span></p>
+\tag{3.5}\]</span></span></p>
 <p>In the original data, the fitted value is:</p>
 <p><span id="eq-press-shortcut-fitted"><span class="math display">\[
 \begin{aligned}
@@ -2021,8 +2020,8 @@ u = \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} u
 \\ &amp;= u + h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out } h_{ii} \text{)}
 \end{aligned}
-\tag{6}\]</span></span></p>
-<p>Subtract both sides of <a href="#eq-press-shortcut-fitted" class="quarto-xref">Equation&nbsp;6</a> from <span class="math inline">\(y_i\)</span>:</p>
+\tag{3.6}\]</span></span></p>
+<p>Subtract both sides of <a href="#eq-press-shortcut-fitted" class="quarto-xref">Equation&nbsp;3.6</a> from <span class="math inline">\(y_i\)</span>:</p>
 <p><span id="eq-press-shortcut-deleted"><span class="math display">\[
 \begin{aligned}
 y_i - \hat{y}_i
@@ -2037,8 +2036,8 @@ y_i - \hat{y}_i
 &amp;= y_i - u
 \\ &amp;\quad \text{(divide by } 1 - h_{ii} &gt; 0 \text{)}
 \end{aligned}
-\tag{7}\]</span></span></p>
-<p>Squaring both sides of <a href="#eq-press-shortcut-deleted" class="quarto-xref">Equation&nbsp;7</a> and summing over <span class="math inline">\(i\)</span> gives <a href="#eq-press-shortcut" class="quarto-xref">Equation&nbsp;4</a>.</p>
+\tag{3.7}\]</span></span></p>
+<p>Squaring both sides of <a href="#eq-press-shortcut-deleted" class="quarto-xref">Equation&nbsp;3.7</a> and summing over <span class="math inline">\(i\)</span> gives <a href="#eq-press-shortcut" class="quarto-xref">Equation&nbsp;3.4</a>.</p>
 </div>
 </div>
 </div>
@@ -2049,14 +2048,14 @@ y_i - \hat{y}_i
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-press" class="quarto-xref">Example&nbsp;5</a> (PRESS for a line through four points)
+<span class="screen-reader-only">Exm</span><a href="#exm-press" class="quarto-xref">Example&nbsp;3.5</a> (PRESS for a line through four points)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-press" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (PRESS for a line through four points)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 3.5 (PRESS for a line through four points)</strong></span> <span class="callouty-title-only"></span></p>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">press_data</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">3</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span>, <span class="fl">2</span>, <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">press_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, data <span class="op">=</span> <span class="va">press_data</span><span class="op">)</span></span>
@@ -2084,7 +2083,7 @@ y_i - \hat{y}_i
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-press-points" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-press-points-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Fit of a line to the four <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> of <a href="#exm-press" class="quarto-xref">Example&nbsp;5</a>, with the error for each point when it is left out of the fit.
+Table&nbsp;3.3: Fit of a line to the four <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> of <a href="#exm-press" class="quarto-xref">Example&nbsp;3.5</a>, with the error for each point when it is left out of the fit.
 </figcaption><div aria-describedby="tbl-press-points-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2140,8 +2139,8 @@ Table&nbsp;3: Fit of a line to the four <a href="https://morrison-lab.github.io/
 </div>
 </div>
 </div>
-<p>The last <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column of</a> <a href="#tbl-press-points" class="quarto-xref">Table&nbsp;3</a> is the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> divided by one minus the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-leverage" class="cross-site-xref">leverage</a>. Its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> to a <a href="#def-press">PRESS</a> of 16.01, larger than the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a>, 4.2, because every leverage is between 0 and 1.</p>
-<p>The fourth <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> can be checked directly. The line <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the first three <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> is <span class="math inline">\(1.5 + 0.5x\)</span>, which <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicts</a> <span class="math inline">\(1.5 + 0.5 \cdot 3 = 3\)</span> at <span class="math inline">\(x = 3\)</span>. The <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> there is 6, so the <a href="../chapters/Linear-models-overview.html#def-predicted-value">prediction</a> misses by 3, the same as <span class="math inline">\(0.9 / (1 - 0.7)\)</span> from the single fit to all four points. <a href="#fig-press" class="quarto-xref">Figure&nbsp;2</a> shows that miss as a dotted line. The fourth point pulls the solid line toward itself, so its residual there is smaller than the miss.</p>
+<p>The last <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column of</a> <a href="#tbl-press-points" class="quarto-xref">Table&nbsp;3.3</a> is the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> divided by one minus the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-leverage" class="cross-site-xref">leverage</a>. Its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> to a <a href="#def-press">PRESS</a> of 16.01, larger than the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a>, 4.2, because every leverage is between 0 and 1.</p>
+<p>The fourth <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> can be checked directly. The line <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the first three <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> is <span class="math inline">\(1.5 + 0.5x\)</span>, which <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicts</a> <span class="math inline">\(1.5 + 0.5 \cdot 3 = 3\)</span> at <span class="math inline">\(x = 3\)</span>. The <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> there is 6, so the <a href="../chapters/Linear-models-overview.html#def-predicted-value">prediction</a> misses by 3, the same as <span class="math inline">\(0.9 / (1 - 0.7)\)</span> from the single fit to all four points. <a href="#fig-press" class="quarto-xref">Figure&nbsp;3.2</a> shows that miss as a dotted line. The fourth point pulls the solid line toward itself, so its residual there is smaller than the miss.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2173,12 +2172,12 @@ Table&nbsp;3: Fit of a line to the four <a href="https://morrison-lab.github.io/
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-press" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-press-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">Least squares</a> lines for the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in <a href="#exm-press" class="quarto-xref">Example&nbsp;5</a>: one <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to all four <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a>, the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it.
+Figure&nbsp;3.2: <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">Least squares</a> lines for the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in <a href="#exm-press" class="quarto-xref">Example&nbsp;3.5</a>: one <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to all four <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a>, the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it.
 </figcaption><div aria-describedby="fig-press-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/press-four-points-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Least squares lines for the data in Example&nbsp;5: one fitted to all four points, the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it."><img src="automated-predictor-selection_files/figure-revealjs/press-four-points-plot-1.png" class="img-fluid figure-img" alt="Four points with two fitted lines. The solid line, fitted to all four points, passes close to the fourth point at x = 3, y = 6. The dashed line, fitted without the fourth point, is flatter and passes 3 units below it." width="672"></a></p>
+<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/press-four-points-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;3.2: Least squares lines for the data in Example&nbsp;3.5: one fitted to all four points, the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it."><img src="automated-predictor-selection_files/figure-revealjs/press-four-points-plot-1.png" class="img-fluid figure-img" alt="Four points with two fitted lines. The solid line, fitted to all four points, passes close to the fourth point at x = 3, y = 6. The dashed line, fitted without the fourth point, is flatter and passes 3 units below it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2203,15 +2202,15 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/correlation-regressio
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-mallows-cp-scales" class="quarto-xref">Remark&nbsp;2</a> (Two scales for Mallows’s <span class="math inline">\(C_p\)</span>)
+<span class="screen-reader-only">Remark</span><a href="#rem-mallows-cp-scales" class="quarto-xref">Remark&nbsp;3.2</a> (Two scales for Mallows’s <span class="math inline">\(C_p\)</span>)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-17" class="callout-17-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-mallows-cp-scales" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Two scales for Mallows’s <span class="math inline">\(C_p\)</span>). </span>Many books and programs report</p>
-<p><span id="eq-mallows-cp-star"><span class="math display">\[C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{8}\]</span></span></p>
+<p><span class="proof-title"><em>Remark 3.2</em> (Two scales for Mallows’s <span class="math inline">\(C_p\)</span>). </span>Many books and programs report</p>
+<p><span id="eq-mallows-cp-star"><span class="math display">\[C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{3.8}\]</span></span></p>
 <p>for a model with an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept</a> and <span class="math inline">\(p\)</span> <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>, where RSS is its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> and <span class="math inline">\(\hat{\sigma}^2\)</span> is the <a href="https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance" class="cross-site-xref">residual variance</a> of the largest model under consideration <span class="citation" data-cites="mallows1973some"><a href="#ref-mallows1973some" role="doc-biblioref">[6]</a></span>. The two versions are related by <span class="math inline">\(C_p^* = n C_p / \hat{\sigma}^2 - n + 2\)</span>. Since <span class="math inline">\(n\)</span> and <span class="math inline">\(\hat{\sigma}^2\)</span> are the same for every candidate model, both versions put the models in the same order.</p>
 <p>If a model leaves out no predictor that affects the mean <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a>, its residual sum of squares is <span class="math inline">\(n - p - 1\)</span> times the residual variance on average, so <span class="math inline">\(C_p^*\)</span> is close to <span class="math inline">\((n - p - 1) - n + 2(p + 1) = p + 1\)</span>.</p>
 </div>
@@ -2220,7 +2219,7 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/correlation-regressio
 </div>
 </section><section id="comparing-models-for-ldl" class="level2" data-number="3.5"><h2 data-number="3.5" class="anchored" data-anchor-id="comparing-models-for-ldl">
 <span class="header-section-number">3.5</span> Comparing models for LDL</h2>
-<p>Every criterion in <a href="#tbl-model-comparison" class="quarto-xref">Table&nbsp;4</a> compares fits to the same <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcomes</a>, so all five models use the participants whose body mass index was recorded.</p>
+<p>Every criterion in <a href="#tbl-model-comparison" class="quarto-xref">Table&nbsp;3.4</a> compares fits to the same <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcomes</a>, so all five models use the participants whose body mass index was recorded.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">hers_ldl_bmi</span> <span class="op">&lt;-</span> <span class="va">hers_ldl</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">BMI</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -2272,7 +2271,7 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/correlation-regressio
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">model_comparison</span>, digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-model-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Comparison of LDL models by <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>, <a href="#def-press">PRESS</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp" class="cross-site-xref">Mallows’s <span class="math inline">\(C_p\)</span></a>, and adjusted <span class="math inline">\(R^2\)</span>, for the 2747 participants with recorded body mass index.
+Table&nbsp;3.4: Comparison of LDL models by <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>, <a href="#def-press">PRESS</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp" class="cross-site-xref">Mallows’s <span class="math inline">\(C_p\)</span></a>, and adjusted <span class="math inline">\(R^2\)</span>, for the 2747 participants with recorded body mass index.
 </figcaption><div aria-describedby="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2368,19 +2367,19 @@ Table&nbsp;4: Comparison of LDL models by <a href="https://morrison-lab.github.i
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-lasso" class="quarto-xref">Definition&nbsp;3</a> (LASSO estimate)
+<span class="screen-reader-only">Def</span><a href="#def-lasso" class="quarto-xref">Definition&nbsp;4.1</a> (LASSO estimate)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-18" class="callout-18-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-lasso" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (LASSO estimate)</strong></span> The <strong>LASSO</strong> (Least Absolute Shrinkage and Selection Operator) estimate of the coefficients <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(\beta_1, \dots, \beta_p)}^{\top}\)</span> maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> minus an <span class="math inline">\(\ell_{1}\)</span> penalty:</p>
+<p><span class="theorem-title"><strong>Definition 4.1 (LASSO estimate)</strong></span> The <strong>LASSO</strong> (Least Absolute Shrinkage and Selection Operator) estimate of the coefficients <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(\beta_1, \dots, \beta_p)}^{\top}\)</span> maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> minus an <span class="math inline">\(\ell_{1}\)</span> penalty:</p>
 <p><span id="eq-lasso"><span class="math display">\[
 \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda \stackrel{\text{def}}{=}\arg\max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left\{
 \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - \lambda \sum_{j=1}^p \mathopen{}\left|\beta_j\right|\mathclose{}
 \right\}\mathclose{}}
-\tag{9}\]</span></span></p>
+\tag{4.1}\]</span></span></p>
 <p>where <span class="math inline">\(\lambda \ge 0\)</span> is a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter">tuning parameter</a>. The intercept, if any, is not penalized.</p>
 </div>
 </div>
@@ -2401,14 +2400,14 @@ Table&nbsp;4: Comparison of LDL models by <a href="https://morrison-lab.github.i
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-lasso-soft-threshold" class="quarto-xref">Theorem&nbsp;4</a> (The LASSO with one predictor soft-thresholds)
+<span class="screen-reader-only">Lem</span><a href="#thm-lasso-soft-threshold" class="quarto-xref">Theorem&nbsp;4.1</a> (The LASSO with one predictor soft-thresholds)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-19" class="callout-19-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-lasso-soft-threshold" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (The LASSO with one predictor soft-thresholds)</strong></span> Consider a Gaussian linear model with no intercept, one predictor <span class="math inline">\(x\)</span> scaled so that <span class="math inline">\(\sum_{i=1}^nx_i^2 = 1\)</span>, and error variance <span class="math inline">\(\sigma^2 = 1\)</span>, so that the log-likelihood is <span class="math inline">\(\ell(\beta) = c - \frac{1}{2} \sum_{i=1}^n(y_i - x_i \beta)^2\)</span> for a constant <span class="math inline">\(c\)</span> that does not depend on <span class="math inline">\(\beta\)</span>. Let <span class="math inline">\(z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_i\)</span>, the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">ordinary least squares</a> estimate of <span class="math inline">\(\beta\)</span> in this model. Then the LASSO estimate (<a href="#def-lasso" class="quarto-xref">Definition&nbsp;3</a>) is</p>
+<p><span class="theorem-title"><strong>Theorem 4.1 (The LASSO with one predictor soft-thresholds)</strong></span> Consider a Gaussian linear model with no intercept, one predictor <span class="math inline">\(x\)</span> scaled so that <span class="math inline">\(\sum_{i=1}^nx_i^2 = 1\)</span>, and error variance <span class="math inline">\(\sigma^2 = 1\)</span>, so that the log-likelihood is <span class="math inline">\(\ell(\beta) = c - \frac{1}{2} \sum_{i=1}^n(y_i - x_i \beta)^2\)</span> for a constant <span class="math inline">\(c\)</span> that does not depend on <span class="math inline">\(\beta\)</span>. Let <span class="math inline">\(z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_i\)</span>, the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">ordinary least squares</a> estimate of <span class="math inline">\(\beta\)</span> in this model. Then the LASSO estimate (<a href="#def-lasso" class="quarto-xref">Definition&nbsp;4.1</a>) is</p>
 <p><span id="eq-lasso-soft-threshold"><span class="math display">\[
 \hat{\beta}_\lambda =
 \begin{cases}
@@ -2416,7 +2415,7 @@ z - \lambda &amp; \text{if } z &gt; \lambda \\
 0 &amp; \text{if } \mathopen{}\left|z\right|\mathclose{} \le \lambda \\
 z + \lambda &amp; \text{if } z &lt; -\lambda
 \end{cases}
-\tag{10}\]</span></span></p>
+\tag{4.2}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2466,7 +2465,7 @@ f'(\beta) &amp;= \beta - (z + \lambda)
 <li>If <span class="math inline">\(z &lt; -\lambda\)</span>, then <span class="math inline">\(z + \lambda &lt; 0\)</span> lies in the region <span class="math inline">\(\beta &lt; 0\)</span>, and <span class="math inline">\(f'(z + \lambda) = 0\)</span> there, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = z + \lambda\)</span>.</li>
 <li>If <span class="math inline">\(\mathopen{}\left|z\right|\mathclose{} \le \lambda\)</span>, then <span class="math inline">\(z - \lambda \le 0\)</span> and <span class="math inline">\(z + \lambda \ge 0\)</span>. So <span class="math inline">\(f'(\beta) = \beta - (z - \lambda) &gt; 0\)</span> for every <span class="math inline">\(\beta &gt; 0\)</span>, and <span class="math inline">\(f'(\beta) = \beta - (z + \lambda) &lt; 0\)</span> for every <span class="math inline">\(\beta &lt; 0\)</span>: <span class="math inline">\(f\)</span> decreases up to <span class="math inline">\(0\)</span> and increases after it, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = 0\)</span>.</li>
 </ul>
-<p>Together, these three cases give <a href="#eq-lasso-soft-threshold" class="quarto-xref">Equation&nbsp;10</a>.</p>
+<p>Together, these three cases give <a href="#eq-lasso-soft-threshold" class="quarto-xref">Equation&nbsp;4.2</a>.</p>
 </div>
 </div>
 </div>
@@ -2477,14 +2476,14 @@ f'(\beta) &amp;= \beta - (z + \lambda)
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-lasso-soft-threshold" class="quarto-xref">Example&nbsp;6</a> (Soft-thresholding three estimates)
+<span class="screen-reader-only">Exm</span><a href="#exm-lasso-soft-threshold" class="quarto-xref">Example&nbsp;4.1</a> (Soft-thresholding three estimates)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-21" class="callout-21-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-lasso-soft-threshold" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Soft-thresholding three estimates)</strong></span> Under the conditions of <a href="#thm-lasso-soft-threshold" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(\lambda = 1\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 4.1 (Soft-thresholding three estimates)</strong></span> Under the conditions of <a href="#thm-lasso-soft-threshold" class="quarto-xref">Theorem&nbsp;4.1</a> with <span class="math inline">\(\lambda = 1\)</span>:</p>
 <ul>
 <li>If <span class="math inline">\(z = 3\)</span>, then <span class="math inline">\(z &gt; \lambda\)</span>, so <span class="math inline">\(\hat{\beta}_1 = 3 - 1 = 2\)</span>: the predictor stays in the model, with its coefficient shrunk toward zero by <span class="math inline">\(\lambda = 1\)</span>.</li>
 <li>If <span class="math inline">\(z = -2.5\)</span>, then <span class="math inline">\(z &lt; -\lambda\)</span>, so <span class="math inline">\(\hat{\beta}_1 = -2.5 + 1 = -1.5\)</span>: again shrunk toward zero by 1.</li>
@@ -2523,17 +2522,17 @@ f'(\beta) &amp;= \beta - (z + \lambda)
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">lasso_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://glmnet.stanford.edu/reference/glmnet.html">glmnet</a></span><span class="op">(</span><span class="va">x_ldl</span>, <span class="va">y_ldl</span><span class="op">)</span></span>
+<span><span class="va">lasso_fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/glmnet/man/glmnet.html">glmnet</a></span><span class="op">(</span><span class="va">x_ldl</span>, <span class="va">y_ldl</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html">autoplot</a></span><span class="op">(</span><span class="va">lasso_fit</span>, xvar <span class="op">=</span> <span class="st">"lambda"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-lasso-ldl" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lasso-ldl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as <span class="math inline">\(\lambda\)</span> increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.
+Figure&nbsp;4.1: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as <span class="math inline">\(\lambda\)</span> increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.
 </figcaption><div aria-describedby="fig-lasso-ldl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as \lambda increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model."><img src="automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Line plot of seven LASSO coefficients against the log of the penalty, from -4 to 2. At the smallest penalty, the statins coefficient is about -16.5, the diabetes coefficient about -5, and the smoking coefficient about 2. The BMI, SBP, age, and hormone therapy coefficients all lie between -0.5 and 0.5. Every line moves toward zero as the penalty grows. The hormone therapy line reaches zero first, near -3, then smoking near 0, and diabetes, age, SBP, and BMI between 0.3 and 0.8. The statins line is the last to reach zero, near 2." width="672"></a></p>
+<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;4.1: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as \lambda increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model."><img src="automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Line plot of seven LASSO coefficients against the log of the penalty, from -4 to 2. At the smallest penalty, the statins coefficient is about -16.5, the diabetes coefficient about -5, and the smoking coefficient about 2. The BMI, SBP, age, and hormone therapy coefficients all lie between -0.5 and 0.5. Every line moves toward zero as the penalty grows. The hormone therapy line reaches zero first, near -3, then smoking near 0, and diabetes, age, SBP, and BMI between 0.3 and 0.8. The statins line is the last to reach zero, near 2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2544,7 +2543,7 @@ Figure&nbsp;3: LASSO coefficient paths for LDL predictors in HERS. Each line tra
 </div>
 </div>
 </div>
-<p><a href="#fig-lasso-cv" class="quarto-xref">Figure&nbsp;4</a> shows that the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate" class="cross-site-xref">cross-validation error</a> barely changes from the smallest penalty up to <code>lambda.min</code>, and rises at larger penalties.</p>
+<p><a href="#fig-lasso-cv" class="quarto-xref">Figure&nbsp;4.2</a> shows that the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate" class="cross-site-xref">cross-validation error</a> barely changes from the smallest penalty up to <code>lambda.min</code>, and rises at larger penalties.</p>
 <div class="callout callout-style-simple callout-fig no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -2553,16 +2552,16 @@ Figure&nbsp;3: LASSO coefficient paths for LDL predictors in HERS. Each line tra
 <div class="callout-body-container">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># the folds are random, so fix them</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">204</span><span class="op">)</span></span>
-<span><span class="va">cv_lasso</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://glmnet.stanford.edu/reference/cv.glmnet.html">cv.glmnet</a></span><span class="op">(</span><span class="va">x_ldl</span>, <span class="va">y_ldl</span><span class="op">)</span></span>
+<span><span class="va">cv_lasso</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/glmnet/man/cv.glmnet.html">cv.glmnet</a></span><span class="op">(</span><span class="va">x_ldl</span>, <span class="va">y_ldl</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">cv_lasso</span>, sign.lambda <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-lasso-cv" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lasso-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Cross-validated LASSO for LDL: mean squared error vs.&nbsp;<span class="math inline">\(\log(\lambda)\)</span>. The left dashed line marks <code>lambda.min</code> (minimum CV error); the right dashed line marks <code>lambda.1se</code> (largest <span class="math inline">\(\lambda\)</span> within 1 SE of the minimum).
+Figure&nbsp;4.2: Cross-validated LASSO for LDL: mean squared error vs.&nbsp;<span class="math inline">\(\log(\lambda)\)</span>. The left dashed line marks <code>lambda.min</code> (minimum CV error); the right dashed line marks <code>lambda.1se</code> (largest <span class="math inline">\(\lambda\)</span> within 1 SE of the minimum).
 </figcaption><div aria-describedby="fig-lasso-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Cross-validated LASSO for LDL: mean squared error vs.&nbsp;\log(\lambda). The left dashed line marks lambda.min (minimum CV error); the right dashed line marks lambda.1se (largest \lambda within 1 SE of the minimum)."><img src="automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Plot of cross-validated mean squared error against the log of the penalty, from -4 to 2, with an error bar on each dot. The error stays level near 1355 for log penalties below 0, then climbs to about 1430 at the largest penalty. The error bars reach about 60 above and below each dot. One dashed line stands on the level stretch, below -1, and the other on the climb, a little below 2. Counts along the top fall from 7 predictors at the left to 1 near the right." width="672"></a></p>
+<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4.2: Cross-validated LASSO for LDL: mean squared error vs.&nbsp;\log(\lambda). The left dashed line marks lambda.min (minimum CV error); the right dashed line marks lambda.1se (largest \lambda within 1 SE of the minimum)."><img src="automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Plot of cross-validated mean squared error against the log of the penalty, from -4 to 2, with an error bar on each dot. The error stays level near 1355 for log penalties below 0, then climbs to about 1430 at the largest penalty. The error bars reach about 60 above and below each dot. One dashed line stands on the level stretch, below -1, and the other on the climb, a little below 2. Counts along the top fall from 7 predictors at the left to 1 near the right." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2589,7 +2588,7 @@ Figure&nbsp;4: Cross-validated LASSO for LDL: mean squared error vs.&nbsp;<span 
 <span><span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span><span class="va">term</span>, lambda.min <span class="op">=</span> <span class="va">coef_min</span>, lambda.1se <span class="op">=</span> <span class="va">coef_sparse</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-lasso-coefs" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lasso-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: LASSO coefficients at two values of the regularization parameter. <code>lambda.min</code> minimizes cross-validation error; <code>lambda.1se</code> uses a more conservative (larger) <span class="math inline">\(\lambda\)</span>, within one standard error of the minimum, producing a sparser model.
+Table&nbsp;4.1: LASSO coefficients at two values of the regularization parameter. <code>lambda.min</code> minimizes cross-validation error; <code>lambda.1se</code> uses a more conservative (larger) <span class="math inline">\(\lambda\)</span>, within one standard error of the minimum, producing a sparser model.
 </figcaption><div aria-describedby="tbl-lasso-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2607,7 +2606,7 @@ Table&nbsp;5: LASSO coefficients at two values of the regularization parameter. 
 </div>
 </div>
 <div class="notes">
-<p><code>statins</code> is the last <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> that the <a href="#def-lasso">LASSO</a> drops as the penalty grows (<a href="#fig-lasso-ldl" class="quarto-xref">Figure&nbsp;3</a>), and the only one it keeps at <code>lambda.1se</code> (<a href="#tbl-lasso-coefs" class="quarto-xref">Table&nbsp;5</a>). This result agrees with the arrow from <code>statins</code> to <code>LDL</code> in <a href="../chapters/causal-inference.html#fig-hers-dag">the HERS DAG</a>.</p>
+<p><code>statins</code> is the last <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> that the <a href="#def-lasso">LASSO</a> drops as the penalty grows (<a href="#fig-lasso-ldl" class="quarto-xref">Figure&nbsp;4.1</a>), and the only one it keeps at <code>lambda.1se</code> (<a href="#tbl-lasso-coefs" class="quarto-xref">Table&nbsp;4.1</a>). This result agrees with the arrow from <code>statins</code> to <code>LDL</code> in <a href="../chapters/causal-inference.html#fig-hers-dag">the HERS DAG</a>.</p>
 <p><code>HT</code> is the first predictor that the LASSO drops. <code>LDL</code> was measured before treatment started, so hormone therapy cannot have changed it. The <a href="../chapters/causal-inference.html#sec-pred-sel-hers-ldl">hormone therapy and LDL example</a> uses the year 1 value instead.</p>
 </div>
 </section><section id="sec-penalized-leave-one-out" class="level2" data-number="4.3"><h2 data-number="4.3" class="anchored" data-anchor-id="sec-penalized-leave-one-out">
@@ -2619,18 +2618,18 @@ Table&nbsp;5: LASSO coefficients at two values of the regularization parameter. 
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;5</a> (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)
+<span class="screen-reader-only">Lem</span><a href="#thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;4.2</a> (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-22" class="callout-22-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-penalized-leave-one-out" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be an <span class="math inline">\(n\times p\)</span> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> <span class="math inline">\(i\)</span> is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span>, let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a>, <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite" class="cross-site-xref">positive semidefinite</a> <span class="math inline">\(p \times p\)</span> penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>, and let <span class="math inline">\(\lambda\)</span> be a nonnegative <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">tuning parameter</a>. Let <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda}\)</span> minimize the penalized <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a></p>
-<p><span id="eq-penalized-leave-one-out-criterion"><span class="math display">\[\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{11}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 4.2 (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be an <span class="math inline">\(n\times p\)</span> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> <span class="math inline">\(i\)</span> is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span>, let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a>, <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite" class="cross-site-xref">positive semidefinite</a> <span class="math inline">\(p \times p\)</span> penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>, and let <span class="math inline">\(\lambda\)</span> be a nonnegative <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">tuning parameter</a>. Let <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda}\)</span> minimize the penalized <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a></p>
+<p><span id="eq-penalized-leave-one-out-criterion"><span class="math display">\[\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{4.3}\]</span></span></p>
 <p>and suppose that this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimizer</a> is unique. The <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> <span class="math inline">\(\hat{y}_1, \ldots, \hat{y}_{n}\)</span> are then the entries of <a href="../chapters/generalized-additive-models.html#thm-penalized-least-squares">the product <span class="math inline">\(\mathbf{S}_{\lambda} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span></a> for a smoother matrix <span class="math inline">\(\mathbf{S}_{\lambda}\)</span>. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> Choose an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry" class="cross-site-xref">diagonal entry</a> <span class="math inline">\((\mathbf{S}_{\lambda})_{ii}\)</span> is less than one. Suppose that the minimizer without observation <span class="math inline">\(i\)</span> is unique too.</p>
 <p>Then the left-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">error</a> <span class="math inline">\(y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\)</span> is the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> <span class="math inline">\(y_{i}- \hat{y}_i\)</span> divided by one minus that diagonal entry:</p>
-<p><span id="eq-penalized-leave-one-out"><span class="math display">\[y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{12}\]</span></span></p>
+<p><span id="eq-penalized-leave-one-out"><span class="math display">\[y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{4.4}\]</span></span></p>
 <p><span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[8, pp. 256–257]</a></span>.</p>
 </div>
 </div>
@@ -2663,7 +2662,7 @@ Table&nbsp;5: LASSO coefficients at two values of the regularization parameter. 
 \\ &amp;= s_{ii} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out } s_{ii} \text{)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{4.5}\]</span></span></p>
 <p>The <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> is then</p>
 <p><span id="eq-penalized-leave-one-out-residual"><span class="math display">\[
 \begin{aligned}
@@ -2675,8 +2674,8 @@ y_{i}- \hat{y}_i
 \\ &amp;= {\mathopen{}\left(1 - s_{ii}\right)\mathclose{}} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out } y_{i}- u \text{)}
 \end{aligned}
-\tag{14}\]</span></span></p>
-<p>Dividing both sides of <a href="#eq-penalized-leave-one-out-residual" class="quarto-xref">Equation&nbsp;14</a> by <span class="math inline">\(1 - s_{ii}\)</span>, which is not zero, gives <a href="#eq-penalized-leave-one-out" class="quarto-xref">Equation&nbsp;12</a>.</p>
+\tag{4.6}\]</span></span></p>
+<p>Dividing both sides of <a href="#eq-penalized-leave-one-out-residual" class="quarto-xref">Equation&nbsp;4.6</a> by <span class="math inline">\(1 - s_{ii}\)</span>, which is not zero, gives <a href="#eq-penalized-leave-one-out" class="quarto-xref">Equation&nbsp;4.4</a>.</p>
 </div>
 </div>
 </div>
@@ -2687,17 +2686,17 @@ y_{i}- \hat{y}_i
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-penalized-leave-one-out" class="quarto-xref">Example&nbsp;7</a> (Leaving out one of three observations)
+<span class="screen-reader-only">Exm</span><a href="#exm-penalized-leave-one-out" class="quarto-xref">Example&nbsp;4.2</a> (Leaving out one of three observations)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-24" class="callout-24-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-penalized-leave-one-out" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Leaving out one of three observations)</strong></span> <span class="callouty-title-only"></span></p>
+<p><span class="theorem-title"><strong>Example 4.2 (Leaving out one of three observations)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
 <p>A <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> has three <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, <span class="math inline">\((x_{i}, y_{i})\)</span>: <span class="math inline">\((-1, 1)\)</span>, <span class="math inline">\((0, 0)\)</span>, and <span class="math inline">\((1, 2)\)</span>. Fit a line with a penalty on its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> only, and take <span class="math inline">\(\lambda= 2\)</span>. The <a href="../chapters/generalized-additive-models.html#exm-penalized-least-squares">penalized fit</a> is <span class="math inline">\(1 + x/4\)</span>, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> and the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry" class="cross-site-xref">diagonal entries</a> of its <a href="../chapters/generalized-additive-models.html#exm-edf-sensitivity">smoother matrix</a> are <span class="math inline">\(1/3 + x_{i}^2/4\)</span>. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --></p>
-<p>For the third observation, <span class="math inline">\(\hat{y}_3 = 5/4\)</span> and <span class="math inline">\((\mathbf{S}_2)_{33} = 7/12\)</span>. <a href="#thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;5</a> gives its left-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">error</a>:</p>
+<p>For the third observation, <span class="math inline">\(\hat{y}_3 = 5/4\)</span> and <span class="math inline">\((\mathbf{S}_2)_{33} = 7/12\)</span>. <a href="#thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;4.2</a> gives its left-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">error</a>:</p>
 <p><span id="eq-penalized-leave-one-out-three"><span class="math display">\[
 \begin{aligned}
 y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_3\right)\mathclose{}}
@@ -2708,7 +2707,7 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 \\ &amp;= \frac{9}{5}
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{4.7}\]</span></span></p>
 <p>To check this value, fit the line to the first two observations alone, with the same penalty:</p>
 <p><span id="eq-penalized-leave-one-out-refit"><span class="math display">\[
 \begin{aligned}
@@ -2720,7 +2719,7 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 \\ &amp;= \begin{bmatrix}2/5 \\ -1/5\end{bmatrix}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{4.8}\]</span></span></p>
 <p>Its <a href="../chapters/Linear-models-overview.html#def-predicted-value">prediction</a> at <span class="math inline">\(x= 1\)</span> is <span class="math inline">\(2/5 - 1/5 = 1/5\)</span>, and <span class="math inline">\(2 - 1/5 = 9/5\)</span> again.</p>
 </div>
 </div>
@@ -2732,17 +2731,17 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-penalized-leave-one-out-bmi" class="quarto-xref">Example&nbsp;8</a> (Choosing the smoothness of a curve for LDL)
+<span class="screen-reader-only">Exm</span><a href="#exm-penalized-leave-one-out-bmi" class="quarto-xref">Example&nbsp;4.3</a> (Choosing the smoothness of a curve for LDL)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-25" class="callout-25-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-penalized-leave-one-out-bmi" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Choosing the smoothness of a curve for LDL)</strong></span> Fit a <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing spline</a> of LDL cholesterol on body mass index to the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, <!-- check-forward-crossrefs: allow: links to the page on additive models --> at several values of <span class="math inline">\(\lambda\)</span>. At each value, <a href="#thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;5</a> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-loocv" class="cross-site-xref">leave-one-out cross-validation</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate" class="cross-site-xref">error</a> from one fit, with the same <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis" class="cross-site-xref">basis</a> and penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for every fit:</p>
+<p><span class="theorem-title"><strong>Example 4.3 (Choosing the smoothness of a curve for LDL)</strong></span> Fit a <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing spline</a> of LDL cholesterol on body mass index to the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, <!-- check-forward-crossrefs: allow: links to the page on additive models --> at several values of <span class="math inline">\(\lambda\)</span>. At each value, <a href="#thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;4.2</a> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-loocv" class="cross-site-xref">leave-one-out cross-validation</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate" class="cross-site-xref">error</a> from one fit, with the same <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis" class="cross-site-xref">basis</a> and penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for every fit:</p>
 <p><span id="eq-penalized-loocv"><span class="math display">\[
 \text{CV}(\lambda) \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n{\mathopen{}\left(\frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}}\right)\mathclose{}}^{2}
-\tag{17}\]</span></span></p>
+\tag{4.9}\]</span></span></p>
 <p><a href="https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-gcv" class="cross-site-xref">Generalized cross-validation</a> replaces every <span class="math inline">\((\mathbf{S}_{\lambda})_{ii}\)</span> by their <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a>, which is the <a href="../chapters/generalized-additive-models.html#def-effective-degrees-of-freedom">effective degrees of freedom</a> divided by <span class="math inline">\(n\)</span>. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --></p>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">mgcv</span><span class="op">)</span></span>
@@ -2806,12 +2805,12 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-penalized-leave-one-out" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-penalized-leave-one-out-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residual</a> mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> and two <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a> scores for <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing splines</a> of LDL cholesterol on body mass index in HERS, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> with 41 values of the smoothing parameter.
+Figure&nbsp;4.3: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residual</a> mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> and two <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a> scores for <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing splines</a> of LDL cholesterol on body mass index in HERS, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> with 41 values of the smoothing parameter.
 </figcaption><div aria-describedby="fig-penalized-leave-one-out-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/penalized-leave-one-out-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Residual mean square and two cross-validation scores for smoothing splines of LDL cholesterol on body mass index in HERS,  fitted with 41 values of the smoothing parameter."><img src="automated-predictor-selection_files/figure-revealjs/penalized-leave-one-out-plot-1.png" class="img-fluid figure-img" alt="Three curves of mean squared error against effective degrees of freedom, from 2 to 20. The residual mean square falls the whole way, from about 1424 to 1413. The leave-one-out and generalized cross-validation curves both start near 1426, dip to about 1424 between 3 and 4, and then climb past 1430. They stay close together, with the generalized one slightly higher." width="672"></a></p>
+<figure class="figure"><p><a href="automated-predictor-selection_files/figure-revealjs/penalized-leave-one-out-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4.3: Residual mean square and two cross-validation scores for smoothing splines of LDL cholesterol on body mass index in HERS,  fitted with 41 values of the smoothing parameter."><img src="automated-predictor-selection_files/figure-revealjs/penalized-leave-one-out-plot-1.png" class="img-fluid figure-img" alt="Three curves of mean squared error against effective degrees of freedom, from 2 to 20. The residual mean square falls the whole way, from about 1424 to 1413. The leave-one-out and generalized cross-validation curves both start near 1426, dip to about 1424 between 3 and 4, and then climb past 1430. They stay close together, with the generalized one slightly higher." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2822,8 +2821,8 @@ Figure&nbsp;5: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitt
 </div>
 </div>
 </div>
-<p>In <a href="#fig-penalized-leave-one-out" class="quarto-xref">Figure&nbsp;5</a>, the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> always prefers a more flexible curve, so it cannot choose <span class="math inline">\(\lambda\)</span>. Both <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a> scores can: the leave-one-out score is smallest at 3.3 effective degrees of freedom, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> and the generalized score at 3.3.</p>
-<p>The 41 scores needed 41 fits. Without <a href="#thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;5</a>, each score would need 2747 fits of its own.</p>
+<p>In <a href="#fig-penalized-leave-one-out" class="quarto-xref">Figure&nbsp;4.3</a>, the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> always prefers a more flexible curve, so it cannot choose <span class="math inline">\(\lambda\)</span>. Both <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a> scores can: the leave-one-out score is smallest at 3.3 effective degrees of freedom, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> and the generalized score at 3.3.</p>
+<p>The 41 scores needed 41 fits. Without <a href="#thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;4.2</a>, each score would need 2747 fits of its own.</p>
 </div>
 </div>
 </div>
