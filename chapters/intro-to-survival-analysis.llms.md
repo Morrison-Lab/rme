@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 16:22:41 (UTC)
+Last modified: 2026-12-29: 17:07:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1896,7 +1896,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > &= \mathbb{p}(T>3,C=3)
 > && \text{($x^0 = 1$ and $x^1 = x$)}
 > \\
-> &= \mathbb{p}(T>3)\,\mathbb{p}(C=3)
+> &= \mathbb{P}(T>3)\,\mathbb{p}(C=3)
 > && \text{(independence of $T$ and $C$)}
 > \\
 > &= \mathbb{S}_T(3)\,\mathbb{f}_C(3)
@@ -1913,7 +1913,8 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > \\
 > &\approx 0.2744.
 > && \text{(arithmetic)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{4.58}$$
 >
 > The factor $\mathbb{f}_C(3) = 0.5$ does not involve ${\lambda}$, so it does not affect which value of ${\lambda}$ maximizes the likelihood.
 
@@ -1939,7 +1940,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > &= 1,
 > \\ &\quad \text{(arithmetic)}
 > \end{aligned}
-> \tag{4.58}$$
+> \tag{4.59}$$
 >
 > which overstates the true value $0.5$.
 
