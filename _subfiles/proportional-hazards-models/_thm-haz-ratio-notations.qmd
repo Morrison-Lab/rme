@@ -24,11 +24,11 @@ $$
 &\eqdef \frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}
 && \text{(definition of the hazard ratio)}
 \\
-&= \frac{\haz_0(t) \hazfactorf{\vx}}{\haz_0(t) \hazfactorf{\vxs}}
+&= \frac{\basehazf{t} \hazfactorf{\vx}}{\basehazf{t} \hazfactorf{\vxs}}
 && \text{(hazard decomposition)}
 \\
 &= \frac{\hazfactorf{\vx}}{\hazfactorf{\vxs}}
-&& \text{(cancel } \haz_0(t) \text{)}
+&& \text{(cancel } \basehazf{t} \text{)}
 \ea
 $$ {#eq-relating-the-hazard-ratio-and-1}
 
