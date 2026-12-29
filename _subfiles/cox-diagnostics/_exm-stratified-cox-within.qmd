@@ -13,7 +13,7 @@ score_hr
 ```
 
 Compare two patients with the same disease, graft type, and waiting time,
-whose Karnofsky scores differ by `r score_gap`.
+whose Karnofsky scores [differ by](@mds:def-signed-difference) `r score_gap`.
 @cor-stratified-cox-within gives the [hazard ratio](#def-hazard-ratio) for the higher score,
 [estimated](@sds:def-estimate) from the [fitted model](@sds:def-fitted-model):
 

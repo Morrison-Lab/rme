@@ -13,8 +13,9 @@ cuhaz_at <- function(day) {
     dplyr::slice_max(time, by = disease) |>
     dplyr::select(disease, hazard)
 }
+cuhaz_last <- cuhaz_at(period_last)
 hodg_periods <- cuhaz_at(period_end) |>
-  dplyr::left_join(cuhaz_at(period_last), by = "disease") |>
+  dplyr::left_join(cuhaz_last, by = "disease") |>
   dplyr::transmute(
     disease = disease,
     early = 1000 * hazard.x / period_end,
