@@ -1,0 +1,18 @@
+:::{.proof}
+
+$$
+\ba
+\hr(t \given \vx, z : \vxs, z^*)
+&= \frac{\haz(t \given \vx, z)}{\haz(t \given \vxs, z^*)}
+\\ &\quad \text{(definition of the hazard ratio)}
+\\ &= \frac{\haz_{0,z}(t) \cdot \expf{\tprod{\vx}{\vb}}}{\haz_{0,z^*}(t) \cdot \expf{\tprod{(\vxs)}{\vb}}}
+\\ &\quad \text{(stratified Cox model)}
+\\ &= \frac{\haz_{0,z}(t)}{\haz_{0,z^*}(t)} \cdot \frac{\expf{\tprod{\vx}{\vb}}}{\expf{\tprod{(\vxs)}{\vb}}}
+\\ &\quad \text{(split the fraction)}
+\\ &= \frac{\haz_{0,z}(t)}{\haz_{0,z^*}(t)} \cdot \expf{\tprod{\vx}{\vb} - \tprod{(\vxs)}{\vb}}
+\\ &\quad \text{(quotient of exponentials)}
+\\ &= \frac{\haz_{0,z}(t)}{\haz_{0,z^*}(t)} \cdot \expf{\tp{\devof{\vx}{\vxs}}\vb}
+\\ &\quad \text{(factor out the coefficients)}
+\ea
+$$ {#eq-stratified-cox-hr-steps}
+:::

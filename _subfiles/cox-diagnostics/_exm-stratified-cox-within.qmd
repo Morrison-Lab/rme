@@ -1,0 +1,26 @@
+:::{#exm-stratified-cox-within}
+#### Karnofsky score in the stratified lymphoma model
+
+<!-- no-figure: the hazard ratio is one number for all times and both diseases -->
+
+```{r}
+#| label: stratified-cox-score-hr
+#| code-fold: true
+score_gap <- 10
+score_coef <- coef(hodg_cox3)[["score"]]
+score_hr <- exp(score_gap * score_coef)
+score_hr
+```
+
+Compare two patients with the same disease, graft type, and waiting time,
+whose Karnofsky scores differ by `r score_gap`.
+@cor-stratified-cox-within gives the [hazard ratio](#def-hazard-ratio) for the higher score,
+[estimated](@sds:def-estimate) from the [fitted model](@sds:def-fitted-model):
+
+$$
+\ehazratio = \expf{`r score_gap` \cdot \paren{`r round(score_coef, 4)`}} \approx `r round(score_hr, 2)`
+$$ {#eq-stratified-cox-score-hr}
+
+The [hazard ratio](#def-hazard-ratio) is the same on every day,
+for Hodgkin's and for non-Hodgkin's lymphoma.
+:::

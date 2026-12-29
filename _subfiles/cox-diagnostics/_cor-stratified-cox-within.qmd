@@ -1,0 +1,12 @@
+:::{#cor-stratified-cox-within}
+#### Hazards are proportional within a stratum
+
+In a [stratified Cox model](#def-stratified-cox),
+the [hazard ratio](#def-hazard-ratio) between two [covariate patterns](@sds:def-covariate-pattern) in the same [stratum](@sds:def-stratum)
+does not depend on time or on the stratum.
+@thm-stratified-cox-hr with $z^* = z$ gives:
+
+$$
+\hr(t \given \vx, z : \vxs, z) = \expf{\tp{\devof{\vx}{\vxs}}\vb}
+$$ {#eq-stratified-cox-within}
+:::

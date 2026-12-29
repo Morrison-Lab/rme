@@ -1,0 +1,12 @@
+:::{#thm-stratified-cox-hr}
+#### The hazard ratio between strata is the ratio of their baseline hazards times a constant
+
+In a [stratified Cox model](#def-stratified-cox),
+the [hazard ratio](#def-hazard-ratio) between [covariate pattern](@sds:def-covariate-pattern) $\vx$ in [stratum](@sds:def-stratum) $z$
+and covariate pattern $\vxs$ in stratum $z^*$
+is the [ratio](@mds:def-ratio) of the two [baseline hazards](#def-base-hazard) times a factor that does not depend on time:
+
+$$
+\hr(t \given \vx, z : \vxs, z^*) = \frac{\haz_{0,z}(t)}{\haz_{0,z^*}(t)} \cdot \expf{\tp{\devof{\vx}{\vxs}}\vb}
+$$ {#eq-stratified-cox-hr}
+:::

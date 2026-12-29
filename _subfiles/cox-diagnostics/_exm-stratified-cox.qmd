@@ -1,0 +1,83 @@
+:::{#exm-stratified-cox}
+#### Lymphoma patients, stratified by disease
+
+We stratify the `r nrow(hodg2)` lymphoma patients by disease type, $z$.
+The [covariates](#def-predictors) are graft type, Karnofsky score, and waiting time.
+@tbl-stratified-cox has the [estimates](@sds:def-estimate).
+
+:::: {#tbl-stratified-cox}
+
+```{r}
+#| label: hodg-cox3-summary
+#| code-fold: show
+hodg_cox3 <- coxph(
+  formula = surv ~ gtype + score + wt2 + strata(dtype),
+  data = hodg2
+)
+hodg_cox3 |>
+  broom::tidy() |>
+  dplyr::transmute(
+    Term = term,
+    Coefficient = estimate,
+    `Standard error` = std.error,
+    `Hazard ratio` = exp(estimate),
+    `p-value` = scales::pvalue(p.value)
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+[Coefficients](#def-linear-predictor) and [hazard ratios](#def-hazard-ratio) from a [Cox model](#def-ph-model)
+of `r nrow(hodg2)` lymphoma patients, stratified by disease.
+
+::::
+
+The table has no row for disease type, <!-- check-term-links: allow: a row of this table, not of a matrix -->
+because its effect is in the two [baseline hazards](#def-base-hazard).
+@fig-stratified-cox shows the [cumulative hazard](#def-cuhaz) that the model [estimates](@sds:def-estimate) in each [stratum](@sds:def-stratum),
+for patients with the same [covariates](#def-predictors).
+
+:::: {#fig-stratified-cox}
+
+```{r}
+#| label: stratified-cox-curves
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: |
+#|   Two step curves of estimated cumulative hazard against days since transplant.
+#|   The Hodgkin's curve rises faster in the first 100 days and is then flat.
+#|   The non-Hodgkin's curve rises more slowly, for more than 500 days.
+diseases <- levels(hodg2$dtype)
+hodg_same_patient <- tibble::tibble(
+  gtype = "Allogenic",
+  score = 90,
+  wt2 = "short",
+  dtype = diseases
+)
+hodg_strata_cuhaz <- hodg_cox3 |>
+  basehaz(newdata = hodg_same_patient) |>
+  dplyr::mutate(disease = diseases[as.integer(strata)])
+hodg_strata_start <- tibble::tibble(hazard = 0, time = 0, disease = diseases)
+hodg_strata_start |>
+  dplyr::bind_rows(hodg_strata_cuhaz) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = time, y = hazard, colour = disease, linetype = disease) +
+  ggplot2::geom_step() +
+  ggplot2::labs(
+    x = "Days since transplant",
+    y = "Estimated cumulative hazard",
+    colour = "Disease",
+    linetype = "Disease"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Estimated](@sds:def-estimate) [cumulative hazard](#def-cuhaz) of death or relapse for each disease,
+from a [Cox model](#def-ph-model) of `r nrow(hodg2)` lymphoma patients, stratified by disease.
+Both curves are for an allogenic graft,
+a Karnofsky score of `r hodg_same_patient$score[1]`,
+and a short waiting time.
+
+::::
+
+:::

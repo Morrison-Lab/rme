@@ -1,0 +1,14 @@
+:::{.proof}
+
+The first step is @thm-stratified-cox-hr.
+
+$$
+\ba
+\hr(t \given \vx, z : \vxs, z)
+&= \frac{\haz_{0,z}(t)}{\haz_{0,z}(t)} \cdot \expf{\tp{\devof{\vx}{\vxs}}\vb}
+\\ &\quad \text{(hazard ratio between strata, with } z^* = z \text{)}
+\\ &= \expf{\tp{\devof{\vx}{\vxs}}\vb}
+\\ &\quad \text{(cancel the baseline hazard)}
+\ea
+$$ {#eq-stratified-cox-within-steps}
+:::
