@@ -18,7 +18,7 @@ so this model has the structure:
 
 $$
 \ba
-\Outvar \given S=s, A=a &\dsim \ndist{\mean_{s,a}, \varpar}
+\Outvar \given S=s, A=a &\sim \ndist{\mean_{s,a}, \varpar}
 \\
 \mean_{s,a} &\eqdef \condE{\Outvar}{S=s, A=a} % <!-- check-informal-definitions: allow: names the means of this one model -->
 \ea
