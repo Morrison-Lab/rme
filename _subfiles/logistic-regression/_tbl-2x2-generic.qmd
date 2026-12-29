@@ -1,0 +1,11 @@
+:::{#tbl-2x2-generic}
+
+|               | Event | Non-Event | Total
+|-------------- | ------ | ---------- | -----
+|Exposed        | a      | b | a+b
+|Non-exposed    | c      | d | c+d
+|Total         | a+c   | b+d | a+b+c+d
+
+[Counts](@sds:def-count) in a generic two-by-two table.
+
+:::

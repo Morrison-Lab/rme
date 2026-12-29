@@ -73,10 +73,17 @@ They have the property:
 - They are **roughly the right Bayesian credible intervals** for the
   smooth at each point.
 - They are **roughly the right frequentist confidence bands**
-  "across the function" --- i.e. averaged over $x$, the band has
-  approximately 95% coverage of the true $f(x)$.
-- They **are not** pointwise frequentist CIs in the strict sense;
-  at any single $x$, coverage can be a few percentage points off.
+  "across the function" --- i.e. averaged over $\predvar$, the band has
+  approximately 95% [coverage](@sds:def-coverage-probability) of the true [function](@mcs:def-function) [@wood2017generalized, p. 294].
+- They are not pointwise frequentist CIs in the strict sense.
+  At any single $\predvar$, coverage can be greater or less than 95%.
+  @exm-gam-band-coverage shows both.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-gam-band-coverage.qmd >}}
+
+{{< slidebreak >}}
 
 For routine plotting and reporting in epidemiology, these bands are the right thing to display.
 If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: `gratia::smooth_samples()` (gratia >= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via `mgcv::rmvn()` with the fitted `Vp`).

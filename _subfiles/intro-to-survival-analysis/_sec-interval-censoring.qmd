@@ -91,13 +91,9 @@ the exact time of infection is unknown,
 but bounded by the last negative and first positive test.
 This uncertainty is the defining feature of [interval censoring](#def-interval-censoring).
 
-The interval-censored structure for these three participants is:
+@tbl-mira-hsv-intervals has the [interval](@mcs:def-interval) for each of these three participants.
 
-| Subject | Last negative visit (months) | First positive visit (months) | Interval |
-|---------|------------------------------|-------------------------------|----------|
-| 28      | 15                           | 18                            | (15, 18] |
-| 103     | 15                           | 18                            | (15, 18] |
-| 119     | 9                            | 12                            | (9, 12]  |
+{{< include _subfiles/intro-to-survival-analysis/_tbl-mira-hsv-intervals.qmd >}}
 
 Since visits occur every 3 months,
 the infection time is known to within a 3-month window.

@@ -1,0 +1,23 @@
+:::{#def-varying-slope}
+#### Varying-intercept, varying-slope model
+
+<!-- wiktionary-link: no-entry: Varying-intercept, varying-slope model -->
+
+Let $\Outvar_{ij}$ be the [outcome](#def-outcome) of [observation](@sds:def-observation) $i$ in group $j$,
+and let $\predvar_{ij}$ be the value of its [covariate](#def-predictors).
+A **varying-intercept, varying-slope model** gives each group its own [intercept](@mds:def-intercept), $\coef{0} + \alpha_j$,
+and its own [slope](@mds:def-slope), $\coef{1} + \gamma_j$
+[@gelman2006data, Chapter 13]:
+
+$$
+\Outvar_{ij} \eqdef \coef{0} + \alpha_j + \paren{\coef{1} + \gamma_j} \predvar_{ij} + \epsilon_{ij}
+$$ {#eq-varying-slope}
+
+where:
+
+- $\paren{\alpha_j, \gamma_j}$ are the [random effects](#def-random-effect) of group $j$,
+  which have a [bivariate Gaussian distribution](@pds:def-mvn) with [means](@pds:def-expectation) of zero,
+  and are [independent](@pds:def-indpt) of the other groups' random effects;
+- $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is the [error](@pds:def-deviation-pop-mean),
+  independent of the random effects.
+:::

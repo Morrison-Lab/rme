@@ -49,15 +49,9 @@ $$
 
 ### Proportional hazards model structure
 
-| Formula | Description |
-|:--------|:------------|
-| $\haz(t\mid\vx) = \haz_0(t)\cdot\hazfactor(\vx)$ | [Proportional hazards assumption](#def-pha) |
-| $\cuhaz(t\mid\vx) = \cuhaz_0(t)\cdot\hazfactor(\vx)$ | [Cumulative hazard factorization](#thm-ph-cuhaz) |
-| $\loghaz(t\mid\vx) = \loghaz_0(t) + \Delta\eta(\vx)$ | [Log-hazard decomposition](#thm-loghaz-decomp) |
-| $\Delta\eta(\vx) = \dprod{\vx}{\vb} = \beta_1 x_1 + \cdots + \beta_p x_p$ | [Linear predictor](#def-linear-predictor) |
-| $\hazfactor(\vx) = \expf{\Delta\eta(\vx)}$ | [Hazard multiplier](#def-risk-score) |
-| $\defHR$ | [Hazard ratio definition](#def-hazard-ratio) |
-| $\hr(t\mid\vx:\vxs) = \expf{\Delta\eta(\vx) - \Delta\eta(\vxs)} = \expf{\dprod{(\vx-\vxs)}{\vb}}$ | [Hazard ratio formula](#thm-hazard-ratio-ph) |
+@tbl-ph-model-formulas lists the parts of the model.
+
+{{< include _subfiles/exam-formula-sheet/_tbl-ph-model-formulas.qmd >}}
 
 ### Proportional hazards model partial likelihood formula:
 

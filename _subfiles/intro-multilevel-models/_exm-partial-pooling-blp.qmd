@@ -1,17 +1,72 @@
 :::{#exm-partial-pooling-blp}
 #### Mean squared errors for Aitkin County
 
-Use the estimates from @exm-radon-shrinkage as if they were the true values:
-$\sigma_\alpha^2 = 0.0886$, $\sigma^2 = 0.587$, and $n_j = 4$,
-so $\sigma^2 / n_j = 0.14675$.
-By @lem-partial-pooling-blp,
-$\pMSE{c} = (c - 1)^2 \cdot 0.0886 + c^2 \cdot 0.14675$:
+Use the [estimates](@sds:def-estimate) from @exm-radon-shrinkage as if they were the true values.
+The proof of @lem-partial-pooling-blp then gives the [mean squared error](@sds:def-mse) of each [predictor](@pds:def-prediction):
+
+$$
+\ba
+\pMSE{c}
+&= (c - 1)^2 \sigma_\alpha^2 + c^2 \frac{\varpar}{\groupsize{j}}
+&& \text{(proof of the lemma)}
+\\ &= (c - 1)^2 \cdot 0.0886 + c^2 \cdot \frac{0.587}{4}
+&& \text{(substitute)}
+\ea
+$$ {#eq-partial-pooling-aitkin}
+
+@tbl-partial-pooling-blp has its value for three choices of $c$,
+and @fig-partial-pooling-blp draws it for every $c$ from 0 to 1.
+
+:::{#tbl-partial-pooling-blp}
 
 | Predictor | $c$ | $\pMSE{c}$ |
-|---|---|---|
-| Complete pooling | 0 | $0.0886$ |
-| No pooling | 1 | $0.1468$ |
-| Partial pooling | $0.0886 / (0.0886 + 0.14675) \approx 0.3765$ | $\approx 0.0552$ |
+|:---|:---:|:---:|
+| [Complete pooling](#def-complete-pooling) | 0 | $0.0886$ | <!-- check-hardcoded-values: allow: the rounded estimate that @exm-radon-shrinkage prints -->
+| [No pooling](#def-no-pooling) | 1 | $0.1468$ |
+| [Partial pooling](#def-partial-pooling) | $\frac{0.0886}{0.0886 + 0.587/4} \approx 0.3765$ | $0.0552$ | <!-- check-hardcoded-values: allow: the rounded estimate that @exm-radon-shrinkage prints -->
+
+[Mean squared errors](@sds:def-mse) of three [predictors](@pds:def-prediction) of the [mean](@pds:def-expectation) [log](@mds:def-natural-log) radon level in Aitkin County.
+
+:::
+
+::: {#fig-partial-pooling-blp}
+
+```{r}
+#| label: partial-pooling-blp-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   A U-shaped curve of mean squared error against the weight c.
+#|   Complete pooling is the dot at c = 0, and no pooling is the dot at c = 1.
+#|   Partial pooling is the dot at the bottom of the curve, near c = 0.38.
+between_var <- radon_vc[1]
+within_var <- radon_vc[2] / radon_n[["AITKIN"]]
+pooling_mse <- function(weight) {
+  (weight - 1)^2 * between_var + weight^2 * within_var
+}
+pooling_choices <- tibble::tribble(
+  ~method, ~weight,
+  "Complete pooling", 0,
+  "Partial pooling", between_var / (between_var + within_var),
+  "No pooling", 1
+)
+ggplot2::ggplot(pooling_choices) +
+  ggplot2::aes(x = weight, y = pooling_mse(weight)) +
+  ggplot2::geom_function(fun = pooling_mse) +
+  ggplot2::geom_point(
+    ggplot2::aes(color = method, shape = method), size = 3
+  ) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Weight c", y = "Mean squared error", color = NULL, shape = NULL
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Mean squared error](@sds:def-mse) of a [predictor](@pds:def-prediction) of Aitkin County's [mean](@pds:def-expectation) [log](@mds:def-natural-log) radon level,
+by the weight $c$ that it gives to the county's own [sample mean](@sds:def-sample-mean).
+
+:::
 
 The partial-pooling weight matches the $w_j \approx 0.377$ of @exm-radon-shrinkage,
 and its mean squared error is smaller than that of either extreme.

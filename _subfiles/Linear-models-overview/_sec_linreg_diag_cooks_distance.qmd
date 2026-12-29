@@ -9,16 +9,21 @@
 
 {{< slidebreak >}}
 
-Because refitting the model $n$ times is expensive,
-@eq-cooks-distance-def has an equivalent closed-form expression
-that uses only quantities from the full-data fit:
+Refitting the model once for each [observation](@sds:def-observation) is not necessary:
+@thm-cooks-distance-formula computes every [Cook's distance](#def-cooks-distance) from the single fit to the whole [data set](@sds:def-data-set).
+That [theorem](@mcs:def-theorem) follows from the size of the change in the [coefficient](#def-linear-predictor) [estimates](@sds:def-estimate).
 
-$$
-D_i = \frac{(\stdresid_i)^2}{p} \cdot \frac{\leverage{ii}}{1-\leverage{ii}}
-$$ {#eq-cooks-distance-formula}
+{{< slidebreak >}}
 
-where $\stdresid_i$ is the [standardized residual](#def-stred) (@def-stred)
-and $\leverage{ii}$ is the leverage (diagonal of the [hat matrix](#def-hat-matrix), @def-hat-matrix).
+{{< include _subfiles/Linear-models-overview/_lem-loo-coef-change.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-loo-coef-change.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-cooks-distance-formula.qmd >}}
 
 {{< slidebreak >}}
 
@@ -33,7 +38,14 @@ and $\leverage{ii}$ is the leverage (diagonal of the [hat matrix](#def-hat-matri
 - **Leverage** ($\leverage{ii}/(1-\leverage{ii})$):
   high leverage amplifies the effect of even a moderate residual.
 
-An observation must be both unusual in its predictor values *and* poorly fitted to have a large Cook's distance.
+The two parts multiply,
+so an [observation](@sds:def-observation) that the model fits exactly has a Cook's distance of zero,
+whatever its [leverage](@sds:def-leverage).
+An observation does not need to be unusual in both ways to have a large Cook's distance.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-cooks-distance-one-part.qmd >}}
 
 {{< slidebreak >}}
 

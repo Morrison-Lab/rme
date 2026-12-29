@@ -6,12 +6,6 @@ Statistical associations alone do not answer causal questions.
 
 :::
 
-The fundamental challenge in causal inference
-is that we can only observe one [potential outcome](#def-potential-outcomes) for each unit:
-the outcome under the treatment that actually occurred.
-This unobservability of counterfactual outcomes is called the **fundamental problem of causal inference**
-[@holland1986statistics].
-
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_def-potential-outcomes.qmd >}}
@@ -26,6 +20,14 @@ This unobservability of counterfactual outcomes is called the **fundamental prob
 
 {{< slidebreak >}}
 
+{{< include _subfiles/causal-inference/_def-fundamental-problem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-fundamental-problem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/causal-inference/_def-individual-causal-effect.qmd >}}
 
 {{< slidebreak >}}
@@ -34,4 +36,18 @@ This unobservability of counterfactual outcomes is called the **fundamental prob
 
 {{< slidebreak >}}
 
-{{< include _subfiles/causal-inference/_rem-individual-causal-effect-identification.qmd >}}
+{{< include _subfiles/causal-inference/_def-identified.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-identified.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_thm-individual-effect-not-identified.qmd >}}
+
+{{< include _subfiles/causal-inference/_prf-individual-effect-not-identified.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-individual-effect-not-identified.qmd >}}

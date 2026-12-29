@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#def-c-index}
+#### C-index
+
+<!-- wiktionary-link: no-entry: C-index -->
+The **C-index**, also called the **concordance index**, of a model for a [time-to-event](#def-time-to-event) [outcome](#def-outcome) is <!-- check-forward-crossrefs: allow: the time-to-event chapter defines this term -->
+the [fraction](@mds:def-fraction) of [comparable pairs](#def-comparable-pair) that are [concordant](#def-concordant-pair),
+where a pair with equal [predicted](@pds:def-prediction) [risk scores](#def-risk-score) adds one half <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term -->
+[@therneau2026survival, {vignette "Concordance"}]:
+
+$$
+\est{C}_{\text{index}}
+\eqdef \frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
+{N_{\text{comparable}}}
+$$ {#eq-c-index}
+
+:::

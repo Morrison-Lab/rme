@@ -126,6 +126,48 @@ for classifying outcomes with a fitted [logistic model](#def-logistic-regression
 
 # Evaluating a Predictor of Primary Interest {#sec-pred-sel-eval}
 
+## Evaluating a predictor of primary interest {#sec-pred-sel-eval-primary}
+
+{{< include _subfiles/predictor-selection/_sec-pred-sel-primary_notes.qmd >}}
+
+## Including predictors for face validity {#sec-pred-sel-face-validity}
+
+{{< include _subfiles/predictor-selection/_sec-pred-sel-face-validity.qmd >}}
+
+## Selecting confounders on statistical grounds {#sec-pred-sel-confounders}
+
+{{< include _subfiles/predictor-selection/_sec-pred-sel-confounders.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-change-in-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-change-in-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-change-in-estimate-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-change-in-estimate-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_sec-pred-sel-confounders_callout.qmd >}}
+
+### Numerical example: 10% rule in WCGS {#sec-pred-sel-10pct-wcgs}
+
+{{< include _subfiles/predictor-selection/_sec-pred-sel-10pct-wcgs.qmd >}}
+
+{{< include _subfiles/predictor-selection/_tbl-wcgs-10pct.qmd >}}
+
+{{< include _subfiles/predictor-selection/_sec-pred-sel-10pct-wcgs_results.qmd >}}
+
+### Backward elimination with the 10% rule {#sec-pred-sel-10pct-elimination}
+
 {{< include _subfiles/predictor-selection/_sec-pred-sel-primary.qmd >}}
 
 ## Choosing confounders from causal knowledge {#sec-pred-sel-causal-criterion}

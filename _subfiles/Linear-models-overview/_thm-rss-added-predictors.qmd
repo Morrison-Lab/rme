@@ -1,0 +1,40 @@
+:::{#thm-rss-added-predictors}
+#### Adding predictors never increases the RSS
+
+Let one [linear regression model](#def-lm-general-form) contain every [predictor](#def-predictors) of another one, and possibly more.
+[Fit](@sds:def-fitted-model) both to the same [data](@sds:def-data-set) by [ordinary least squares](@sds:def-ols).
+The [larger model](@sds:def-nested-regression-models)'s [residual sum of squares](@sds:def-rss) $\RSS_2$ is never greater than the smaller model's $\RSS_1$:
+
+$$
+\RSS_2 \le \RSS_1
+$$ {#eq-rss-added-predictors}
+:::
+
+::: proof
+Let $\vx_i$ hold the [predictors](#def-predictors) of the smaller model for [observation](@sds:def-observation) $i$, and let $\vec{z}_i$ hold the added ones.
+Let $\vb$ and $\vec{\g}$ be their [coefficients](#def-linear-predictor).
+Let $\RSS\paren{\vb, \vec{\g}}$ be the [residual sum of squares](@sds:def-rss) of the [larger model](@sds:def-nested-regression-models) at any values of these coefficients:
+
+$$
+\RSS\paren{\vb, \vec{\g}} \eqdef \sumin \sqf{\outvari - \tprod{\vx_i}{\vb} - \tprod{\vec{z}_i}{\vec{\g}}}
+$$ {#eq-prf-rss-added-sum}
+
+[Ordinary least squares](@sds:def-ols) chooses the coefficients that make $\RSS$ as small as possible,
+so $\RSS_2$ is the [minimum](@mds:def-minimum) of $\RSS$.
+Setting $\vec{\g} = \vec{0}$ removes the added predictors,
+so $\RSS$ at the smaller model's [estimates](@sds:def-estimate) $\evb_1$ is $\RSS_1$:
+
+$$
+\ba
+\RSS_2
+&\le \RSS\paren{\evb_1, \vec{0}}
+&& \text{(a minimum is no greater than any other value)}
+\\
+&= \sumin \sqf{\outvari - \tprod{\vx_i}{\evb_1}}
+&& \text{(substitute } \vec{\g} = \vec{0} \text{)}
+\\
+&= \RSS_1
+&& \text{(definition of the RSS)}
+\ea
+$$ {#eq-prf-rss-added-predictors}
+:::

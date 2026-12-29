@@ -264,10 +264,6 @@ deviance(fit_ug)                     # R's deviance
 
 #### Summary
 
-| Feature | Gaussian linear regression | Non-Gaussian GLMs (e.g., Poisson, Binomial) |
-|---|---|---|
-| Deviance formula | $(\text{RSS} - \text{RSS}_{\text{sat}})/\hat\sigma^2$ | $2(\llik_{\text{sat}} - \llik(\hat\beta))$ |
-| `deviance()` in R | Returns total RSS | Returns $2(\llik_{\text{sat}} - \llik(\hat\beta))$ |
-| Saturated model reference | Per covariate pattern | Per covariate pattern (grouped) or per observation (ungrouped) |
-| Dispersion $\phi$ | Unknown; estimated as $s^2 = \text{RSS}/(n-p)$ | Fixed ($\phi = 1$) |
-| Test for nested models | F-test (exact) | $\chi^2$-test (asymptotic) |
+@tbl-lm-glm-deviance compares [Gaussian linear models](#def-lm-general-form) with other [GLMs](#def-glm).
+
+{{< include _subfiles/Linear-models-overview/_tbl-lm-glm-deviance.qmd >}}

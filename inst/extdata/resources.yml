@@ -136,6 +136,16 @@ entries:
       Its data sets are in the R package [`emdbook`](https://cran.r-project.org/package=emdbook).
     chapters: [Intro-to-GLMs]
 
+  - title: A Guide on Data Analysis
+    url: https://mikenguyen13.github.io/data_analysis/
+    by: Mike Nguyen
+    topic: regression
+    about: >-
+      A free online book with R code.
+      It covers linear regression, GLMs, mixed models, and quasi-experimental designs
+      such as difference-in-differences.
+    chapters: [Linear-models-overview, Intro-to-GLMs, intro-multilevel-models, causal-inference]
+
   - title: "eha: Event History Analysis"
     url: https://cran.r-project.org/web/packages/eha/
     by: Göran Broström
@@ -250,6 +260,17 @@ entries:
       An R package for run charts and control charts, built on `ggplot2`.
       [A 2022 review](https://cdu-data-science-team.github.io/team-blog/posts/2022-06-24-statistical-process-control-r-packages/)
       describes how one health service team uses it alongside other packages.
+    chapters: []
+
+  - title: BFHcharts
+    url: https://github.com/johanreventlow/BFHcharts
+    by: Johan Reventlow
+    topic: software
+    about: >-
+      An R package that draws run charts and control charts for health care,
+      with labels in Danish or English.
+      It builds on `qicharts2` and `ggplot2`,
+      and was written for a hospital in Copenhagen.
     chapters: []
 
   - title: "SixSigma: Six Sigma Tools for Quality Control and Improvement"

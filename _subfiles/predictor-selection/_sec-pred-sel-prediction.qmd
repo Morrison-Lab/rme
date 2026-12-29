@@ -89,24 +89,39 @@ $$
 It measures discrimination:
 the model's ability to rank events above non-events.
 
-For **survival outcomes**, the analogous measure is the **C-index**,
-defined as
-$$
-\hat C_{\text{index}}
-= \frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
-{N_{\text{comparable}}},
-$$
-where pairs are comparable when one subject is observed to fail
-before the other is known to fail or be [censored](#def-right-censor), <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
-and concordance means the subject with earlier failure
-has the higher predicted [risk score](#def-risk-score). <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term -->
+For [time-to-event](#def-time-to-event) [outcomes](#def-outcome), <!-- check-forward-crossrefs: allow: the time-to-event chapter defines this term -->
+the analogous measure compares two people at a time [@vittinghoff2e, p. 397].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-comparable-pair.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-comparable-pair.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-concordant-pair.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-concordant-pair.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-c-index.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-c-index.qmd >}}
 
 ## Optimism and cross-validation {#sec-pred-sel-cv}
 
 Naive estimates of PE evaluated on the same data used
 to fit the model are **optimistic**:
 they overstate the model's ability to predict new data.
-For example, [$R^2$](@sds:def-r-squared) always increases when a predictor is added,
+For example, [$R^2$](@sds:def-r-squared) [never decreases](#cor-r2-added-predictors) when a [predictor](#def-predictors) is added,
 even if the predictor is pure noise.
 
 **Cross-validation** provides a less optimistic estimate of PE

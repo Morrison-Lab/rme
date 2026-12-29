@@ -1,0 +1,18 @@
+In this example,
+none of the individual confounders causes a >10% change when dropped,
+so the rule calls none of them a meaningful confounder on its own.
+Comparing the unadjusted log-OR for Type A
+($\approx$ `r round(type_a_reduced[["all"]], 2)`)
+with the fully adjusted log-OR
+($\approx$ `r round(type_a_full, 2)`)
+shows the effect of adjusting for the five [covariates](#def-predictors) together.
+The [estimate](@sds:def-estimate) changes by `r sprintf("%.0f", change_all)`%.
+In practice, covariates with established biological relationships to the outcome
+(such as age, smoking, and blood pressure for CHD)
+are typically retained regardless of the change-in-estimate result,
+for reasons of face validity.
+
+For further reading on model selection strategies in epidemiologic analyses,
+see @vittinghoff2e [Chapter 10, pp. 395--429],
+@kleinbaum2010logistic [Chapters 6--8],
+and @me4 [Chapter 21, section "Model Selection"].

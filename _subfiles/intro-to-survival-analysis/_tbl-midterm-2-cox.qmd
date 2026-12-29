@@ -1,0 +1,15 @@
+:::{#tbl-midterm-2-cox}
+
+| Characteristic       | $\log(\widehat{HR})$ | $\widehat{HR}$ | 95% CI for HR | $p$ |
+|:---------------------|:--------------------:|:--------------:|:-------------:|:---:|
+| nonsmoker (ref.)     | --        | --    | --            | --       |
+| light smoker ($L$)   | 0.36     | 1.43 | (1.05, 1.95) | 0.023   |
+| heavy smoker ($H$)   | 0.78     | 2.18 | (1.63, 2.91) | < 0.001 |
+| age per decade ($A$) | 0.66     | 1.94 | (1.56, 2.40) | < 0.001 |
+| behavior type A ($P$)| 0.73     | 2.06 | (1.58, 2.70) | < 0.001 |
+| overweight ($B$)     | 0.30     | 1.34 | (1.05, 1.72) | 0.019   |
+| high cholesterol ($C$)| 0.75    | 2.12 | (1.65, 2.71) | < 0.001 |
+
+[Cox proportional hazards regression](#def-ph-model) for the WCGS CHD [data](@sds:def-data-set).
+
+:::

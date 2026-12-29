@@ -1,0 +1,66 @@
+:::{#exm-haz-vs-risk}
+#### Hazard versus risk in a cohort
+
+Suppose 1000 people are followed for four years with no [censoring](#def-right-censor),
+and 100, 50, 40, and 60 of them have the event in years 1 through 4.
+The [hazard](#def-hazard) divides each year's events by the number still event-free at the start of that year.
+The [risk](#def-risk-epi) divides the running [total](@mds:def-summation) of events by the 1000 people who started.
+@tbl-haz-vs-risk shows both.
+
+:::{#tbl-haz-vs-risk}
+
+| Year $k$ | Events | Event-free at start of $k$ | $\haz_k$ | Total events by $k$ | $\risk(k)$ |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 100 | 1000 | $100/1000 = 0.100$ | 100 | $0.10$ |
+| 2 | 50 | 900 | $50/900 \approx 0.056$ | 150 | $0.15$ |
+| 3 | 40 | 850 | $40/850 \approx 0.047$ | 190 | $0.19$ |
+| 4 | 60 | 810 | $60/810 \approx 0.074$ | 250 | $0.25$ |
+
+[Hazard](#def-hazard) in each year and [risk](#def-risk-epi) by the end of each year,
+in a hypothetical cohort of 1000 people.
+
+:::
+
+The hazard falls and then rises,
+while the risk increases every year.
+@fig-haz-vs-risk plots both.
+
+::::{#fig-haz-vs-risk}
+
+```{r}
+#| label: haz-vs-risk-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Two lines over years 1 to 4. The risk rises from 0.10 to 0.25.
+#|   The hazard starts at 0.10, falls to 0.047 in year 3,
+#|   and rises to 0.074 in year 4.
+cohort_size <- 1000
+events_by_year <- c(100, 50, 40, 60)
+year_events <- tibble::tibble(year = 1:4, events = events_by_year) |>
+  dplyr::mutate(
+    total_events = cumsum(events),
+    event_free = cohort_size - total_events + events,
+    Hazard = events / event_free,
+    Risk = total_events / cohort_size
+  ) |>
+  tidyr::pivot_longer(
+    cols = Hazard:Risk,
+    names_to = "measure",
+    values_to = "value"
+  )
+ggplot2::ggplot(year_events) +
+  ggplot2::aes(x = year, y = value, colour = measure, shape = measure) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(x = "Year", y = "Hazard or risk", colour = "", shape = "") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Hazard](#def-hazard) in each year and [risk](#def-risk-epi) by the end of each year, in the cohort of @exm-haz-vs-risk.
+
+::::
+
+:::
