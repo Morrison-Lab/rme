@@ -8,6 +8,7 @@
 
 A **time-dependent covariate** (also called a **time-varying covariate**, or **TDC**)
 is a [covariate](#def-predictors) whose value can change during a person's [follow-up](@mds:def-follow-up)
-[@klein2003survival, p. 296].
+[@klein2003survival, p. 296;
+@wikipedia_time-varying_covariate].
 We [denote](@mcs:def-denotes) its value at time $t$ by $\predvar(t)$.
 :::
