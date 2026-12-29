@@ -2,6 +2,8 @@
 
 #### An interval that starts at time $t$ is part of the event $T \ge t$
 
+<!-- check-example-placement: allow: the delayed-entry proof, thm-delayed-entry-hazard, is the worked use of this lemma -->
+
 Let $T$ be an [event](@pds:def-event) time,
 and let $\change$ be a positive number.
 The [probability](@pds:def-probability) that $T$ is in the [interval](@mcs:def-interval) from $t$ up to $t + \change$ and is also at least $t$

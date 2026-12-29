@@ -16,6 +16,8 @@ $$ {#eq-delayed-entry-hazard}
 ::: proof
 Everyone with $t \in (V, T]$ has $T > V$,
 so these people are all in the study.
+The last step also uses the fact that
+[an interval that starts at time $t$ is part of the event $T \ge t$](#lem-interval-joint-prob).
 Then:
 
 $$
