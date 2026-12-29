@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-29: 7:06:13 (UTC)
+Last modified: 2026-12-29: 11:37:20 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2612,8 +2612,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::aes(x = BMI, y = glucose) +
 > >   ggplot2::geom_point(alpha = 0.2) +
 > >   ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
-> >   ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)")
 > > ```
 > >
 > > [![Scatterplot of fasting glucose, mostly 75 to 125 mg/dL, against BMI, about 15 to 55, for 2,030 women. The points are widely scattered around a line that rises gently, by about 5 mg/dL for every 10 units of BMI.](causal-inference_files/figure-revealjs/population-slope-plot-1.png)](causal-inference_files/figure-revealjs/population-slope-plot-1.png "Figure 23: Fasting glucose and BMI for the HERS women without diabetes, with the least squares line.")
@@ -2658,8 +2657,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::aes(x = BMI, y = BMI_noisy) +
 > >   ggplot2::geom_point(alpha = 0.2) +
 > >   ggplot2::geom_abline(slope = 1, intercept = 0, colour = "blue") +
-> >   ggplot2::labs(x = "True BMI (kg/m²)", y = "Measured BMI (kg/m²)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "True BMI (kg/m²)", y = "Measured BMI (kg/m²)")
 > > ```
 > >
 > > [![Scatterplot of measured BMI against true BMI. The points form a band about 20 units tall around the line where the two are equal, and the band has the same height at every common value of true BMI.](causal-inference_files/figure-revealjs/classical-error-plot-1.png)](causal-inference_files/figure-revealjs/classical-error-plot-1.png "Figure 24: Measured BMI against true BMI, with simulated classical measurement error. On the line, the measured value and the true value are the same.")
@@ -2703,8 +2701,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::geom_point(alpha = 0.15) +
 > >   ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
 > >   ggplot2::facet_wrap(~version) +
-> >   ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)")
 > > ```
 > >
 > > [![Two scatterplots of fasting glucose, against true BMI and against measured BMI. The points in the measured panel spread over a wider range of BMI, and the line in that panel is about half as steep.](causal-inference_files/figure-revealjs/regression-dilution-plot-1.png)](causal-inference_files/figure-revealjs/regression-dilution-plot-1.png "Figure 25: Fasting glucose against true BMI and against measured BMI, with least squares lines.")
@@ -2770,8 +2767,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::labs(
 > >     x = "Standard deviation of the error (kg/m²)",
 > >     y = "Reliability ratio"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Curve of the reliability ratio against the standard deviation of the error, from 0 to 15 kg/m². It starts at 1, falls through about 0.5 at a standard deviation of 5, and reaches about 0.1 at 15.](causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png)](causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png "Figure 26: Reliability ratio of measured BMI against the standard deviation of the error, when the variance of true BMI is 26.43.")
@@ -2853,8 +2849,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::labs(
 > >     x = "Standard deviation of the error (kg/m²)",
 > >     y = "Slope (mg/dL per kg/m²)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Slope of glucose on measured BMI against the standard deviation of the error, from 0 to 15 kg/m². A curve falls from 0.49 to about 0.05, and sixteen simulated points lie close to it.](causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png)](causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png "Figure 27: Slope of glucose on measured BMI for errors of different sizes. Dots are simulated slopes, one for each size of error. The curve is the slope from Theorem 11.")
@@ -2916,8 +2911,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::geom_point(alpha = 0.15) +
 > >   ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
 > >   ggplot2::facet_wrap(~version) +
-> >   ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)")
 > > ```
 > >
 > > [![Two scatterplots against BMI, of true glucose and of measured glucose. The points in the measured panel spread over a wider range of glucose, and the lines in the two panels have almost the same slope.](causal-inference_files/figure-revealjs/outcome-error-plot-1.png)](causal-inference_files/figure-revealjs/outcome-error-plot-1.png "Figure 28: True glucose and measured glucose against BMI, with least squares lines.")
@@ -2986,8 +2980,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::aes(x = HDL, y = HDL1) +
 > >   ggplot2::geom_point(alpha = 0.2) +
 > >   ggplot2::geom_abline(slope = 1, intercept = 0, colour = "blue") +
-> >   ggplot2::labs(x = "HDL at baseline (mg/dL)", y = "HDL at year 1 (mg/dL)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "HDL at baseline (mg/dL)", y = "HDL at year 1 (mg/dL)")
 > > ```
 > >
 > > [![Scatterplot of HDL at year 1 against HDL at baseline for 1,314 women. Most values are between 25 and 90 mg/dL. The points form an upward-sloping cloud around the line where the two are equal, with many differences of 10 mg/dL or more.](causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png)](causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png "Figure 29: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.")

@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-29: 7:06:13 (UTC)
+Last modified: 2026-12-29: 11:37:20 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -613,8 +613,7 @@ The simplest way to handle missing values is to leave out the people who have th
 > >   ggplot2::geom_col(fill = "#1F82C0") +
 > >   ggplot2::geom_text(ggplot2::aes(label = missing), hjust = -0.2) +
 > >   ggplot2::scale_x_continuous(expand = c(0, 0, 0.1, 0)) +
-> >   ggplot2::labs(x = "Women with a missing value", y = NULL) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Women with a missing value", y = NULL)
 > > ```
 > >
 > > [![Horizontal bars of the number of women with a missing value. Any variable is the longest bar, at just over 170, then year 1 LDL at 155, baseline LDL at 11, and BMI, self-rated health, and alcohol use at 5 or fewer. Treatment arm has none.](incomplete-data_files/figure-revealjs/complete-case-counts-plot-1.png)](incomplete-data_files/figure-revealjs/complete-case-counts-plot-1.png "Figure 6: Missing values in the variables of a regression model for year 1 LDL in HERS.")
@@ -819,8 +818,7 @@ The recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def
 > >   ggplot2::geom_segment(ggplot2::aes(x = lower, xend = upper)) +
 > >   ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
 > >   ggplot2::scale_x_log10() +
-> >   ggplot2::labs(x = "Odds ratio for an observed value (log scale)", y = NULL) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Odds ratio for an observed value (log scale)", y = NULL)
 > > ```
 > >
 > > [![Odds ratios with 95% confidence intervals for having an observed year 1 LDL value. Poor or fair health has the lowest odds ratio, near 0.4, followed by nonwhite, near 0.55, and both intervals are under 1. Exercise has the only estimate over 1, near 1.4, and its interval includes 1.](incomplete-data_files/figure-revealjs/hers-missingness-plot-1.png)](incomplete-data_files/figure-revealjs/hers-missingness-plot-1.png "Figure 8: Estimated odds ratios and 95% confidence intervals for having an observed year 1 LDL value in HERS.")
@@ -1285,8 +1283,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > >     ggplot2::aes(x = mean - 1.96 * se, xend = mean + 1.96 * se)
 > >   ) +
 > >   ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
-> >   ggplot2::labs(x = "Mean LDL at year 1 (mg/dL)", y = NULL) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Mean LDL at year 1 (mg/dL)", y = NULL)
 > > ```
 > >
 > > [![Four estimates of mean year 1 LDL with intervals. All values, single imputation and multiple imputation are near 132, with the longest interval of the three for multiple imputation and the shortest for single imputation. Complete cases are lower, near 126.5.](incomplete-data_files/figure-revealjs/multiple-imputation-plot-1.png)](incomplete-data_files/figure-revealjs/multiple-imputation-plot-1.png "Figure 11: Estimates of mean year 1 LDL with 95% confidence intervals. The vertical line marks the mean of all the values.")
@@ -1376,8 +1373,7 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > >   ggplot2::labs(
 > >     x = "Added to imputed values in the hormone therapy arm (mg/dL)",
 > >     y = "Difference in mean LDL (mg/dL)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Estimated difference in mean LDL with intervals, for added amounts from 0 to 50 mg/dL. The estimate rises steadily from about -15 to about -12, and every interval stays well under 0.](incomplete-data_files/figure-revealjs/delta-adjustment-plot-1.png)](incomplete-data_files/figure-revealjs/delta-adjustment-plot-1.png "Figure 12: Estimated effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,  with 95% confidence intervals, after a delta adjustment in the hormone therapy arm.")

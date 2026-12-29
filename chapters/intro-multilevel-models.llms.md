@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 7:06:13 (UTC)
+Last modified: 2026-12-29: 11:37:20 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -329,8 +329,7 @@ Two [random effects](#def-random-effect) in one model can be related in differen
 > > ggplot2::ggplot(pastes_cells) +
 > >   ggplot2::aes(x = sample, y = batch) +
 > >   ggplot2::geom_tile(fill = "#0072B2", color = "white") +
-> >   ggplot2::labs(x = "Cask", y = "Delivery") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Cask", y = "Delivery")
 > > ```
 > >
 > > [![Grid with three deliveries as rows and nine casks as columns. Each column has one filled cell. The filled cells form three blocks of three, one block per delivery.](intro-multilevel-models_files/figure-revealjs/nested-effects-plot-1.png)](intro-multilevel-models_files/figure-revealjs/nested-effects-plot-1.png "Figure 2: Each cask belongs to one delivery. Filled cells mark the casks that came in each delivery. The first three deliveries are shown.")
@@ -356,8 +355,7 @@ Two [random effects](#def-random-effect) in one model can be related in differen
 > > ggplot2::ggplot(penicillin_cells) +
 > >   ggplot2::aes(x = plate, y = sample) +
 > >   ggplot2::geom_tile(fill = "#0072B2", color = "white") +
-> >   ggplot2::labs(x = "Plate", y = "Penicillin solution") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Plate", y = "Penicillin solution")
 > > ```
 > >
 > > [![Grid with six penicillin solutions as rows and six plates as columns. Every cell is filled.](intro-multilevel-models_files/figure-revealjs/crossed-effects-plot-1.png)](intro-multilevel-models_files/figure-revealjs/crossed-effects-plot-1.png "Figure 3: Every penicillin solution was tested on every plate. Filled cells mark the plates on which each solution was tested. The first six plates are shown.")
@@ -1086,8 +1084,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > >   ggplot2::aes(x = log_radon) +
 > >   ggplot2::geom_density(fill = "gray80") +
 > >   ggplot2::geom_vline(xintercept = radon_complete, linewidth = 0.9) +
-> >   ggplot2::labs(x = "Log radon level", y = "Density") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Log radon level", y = "Density")
 > > ```
 > >
 > > [![Density curve of log radon for all houses, with one peak near 1.3. A vertical line marks the average, close to the peak.](intro-multilevel-models_files/figure-revealjs/radon-complete-pooling-plot-1.png)](intro-multilevel-models_files/figure-revealjs/radon-complete-pooling-plot-1.png "Figure 5: Complete pooling treats all the houses as one group. The vertical line is the average of all the measurements, which is the estimate for every county.")
@@ -1135,8 +1132,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > >   ggplot2::labs(
 > >     x = "Houses sampled in the county (log scale)",
 > >     y = "No-pooling estimate\n(average log radon level)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Scatterplot of each county's average log radon against its number of houses. The averages of counties with few houses range widely, from about 0.4 to 2.6. The averages of the counties with the most houses are close together.](intro-multilevel-models_files/figure-revealjs/radon-no-pooling-plot-1.png)](intro-multilevel-models_files/figure-revealjs/radon-no-pooling-plot-1.png "Figure 6: No-pooling estimates vary the most among counties with few houses. Each dot is one county.")
@@ -1595,8 +1591,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > >   ggplot2::expand_limits(y = 0) +
 > >   ggplot2::labs(
 > >     x = "Weight c", y = "Mean squared error", color = NULL, shape = NULL
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![A U-shaped curve of mean squared error against the weight c. Complete pooling is the dot at c = 0, and no pooling is the dot at c = 1. Partial pooling is the dot at the bottom of the curve, near c = 0.38.](intro-multilevel-models_files/figure-revealjs/partial-pooling-blp-plot-1.png)](intro-multilevel-models_files/figure-revealjs/partial-pooling-blp-plot-1.png "Figure 9: Mean squared error of a predictor of Aitkin County’s mean log radon level, by the weight c that it gives to the county’s own sample mean.")

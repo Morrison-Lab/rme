@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-29: 7:06:13 (UTC)
+Last modified: 2026-12-29: 11:37:20 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -241,8 +241,7 @@ plot_counties <- function(values, legend) {
 > >   ggplot2::labs(
 > >     x = "Relative log radon, county",
 > >     y = "Relative log radon,\nmean of its neighbors"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Scatterplot with one point per county. The horizontal axis is the county's relative log radon, and the vertical axis is the mean of its neighbors. The points are widely scattered around a line that rises from left to right.](spatial-statistics_files/figure-revealjs/neighbor-means-plot-1.png)](spatial-statistics_files/figure-revealjs/neighbor-means-plot-1.png "Figure 2: Relative radon in each Minnesota county and the mean for the counties on its borders, in natural log units, with a least-squares line.")
@@ -467,8 +466,7 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > >   ggplot2::aes(x = i) +
 > >   ggplot2::geom_bar(width = 0.04, fill = "#1F82C0") +
 > >   ggplot2::geom_vline(xintercept = mean(orders_i), linetype = "dashed") +
-> >   ggplot2::labs(x = "Moran's I", y = "Number of orders") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Moran's I", y = "Number of orders")
 > > ```
 > >
 > > [![Bar chart of Moran's I over the 24 orders of four values. The bars run from -1 to 0.33. A dashed line marks the mean, at -0.33.](spatial-statistics_files/figure-revealjs/all-orders-plot-1.png)](spatial-statistics_files/figure-revealjs/all-orders-plot-1.png "Figure 4: Moran’s I for each order of the values 2, 4, 6, and 8 in the four districts. The dashed line marks the mean.")
@@ -511,8 +509,7 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > >   ggplot2::geom_vline(
 > >     xintercept = radon_i, colour = "#D55E00", linewidth = 1
 > >   ) +
-> >   ggplot2::labs(x = "Moran's I", y = "Number of shuffled maps") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Moran's I", y = "Number of shuffled maps")
 > > ```
 > >
 > > [![Histogram of Moran's I for 999 shuffled maps, centered near zero and mostly between -0.15 and 0.15. A solid line at 0.23 marks the observed map, to the right of every bar.](spatial-statistics_files/figure-revealjs/radon-permutation-plot-1.png)](spatial-statistics_files/figure-revealjs/radon-permutation-plot-1.png "Figure 5: Moran’s I for 999 shuffles of the county radon values. The orange line marks the observed map.")
@@ -727,8 +724,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > >   ggplot2::labs(
 > >     x = "Distance (km)", y = "Correlation",
 > >     colour = "Nugget", linetype = "Nugget"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two curves of correlation against distance from 0 to 200 kilometers. The curve without a nugget starts at 1. The curve with a nugget of 0.4 starts at 0.6. Both fall toward zero, and the curve with a nugget stays under the other.](spatial-statistics_files/figure-revealjs/nugget-plot-1.png)](spatial-statistics_files/figure-revealjs/nugget-plot-1.png "Figure 8: Exponential correlation functions with \rho = 50 km, without and with a nugget.")
@@ -862,8 +858,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > >     x = "Distance between two counties (km)",
 > >     y = "Average product of\nscaled residuals",
 > >     size = "Pairs of\ncounties"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Points show the average product of two counties' scaled residuals in bands of distance up to 300 kilometers. A small point for the few closest pairs is near zero. The other points fall slowly from about 0.35 near 50 kilometers to about 0.05 near 280. The fitted exponential curve falls faster, and the points from about 75 kilometers on lie over it.](spatial-statistics_files/figure-revealjs/radon-gls-plot-1.png)](spatial-statistics_files/figure-revealjs/radon-gls-plot-1.png "Figure 9: Average product of the residuals of two counties, each divided by the estimated standard deviation of its error, grouped by the distance between the counties (dots). The curve is the estimated exponential correlation function without a nugget.")

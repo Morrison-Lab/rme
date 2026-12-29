@@ -531,8 +531,7 @@ Figure&nbsp;1: Radon in each Minnesota county, relative to all houses measured o
 <span id="cb6-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb6-10"><a aria-label="10"></a>    <span class="at">x =</span> <span class="st">"Relative log radon, county"</span>,</span>
 <span id="cb6-11"><a aria-label="11"></a>    <span class="at">y =</span> <span class="st">"Relative log radon,</span><span class="sc">\n</span><span class="st">mean of its neighbors"</span></span>
-<span id="cb6-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-neighbor-means" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-neighbor-means-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Relative radon in each Minnesota county and the mean for the counties on its borders, in <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural log</a> units, with a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least-squares</a> line.
@@ -742,8 +741,7 @@ Figure&nbsp;3: Two arrangements of the values 2, 4, 6, and 8 in the four distric
 <span id="cb11-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> i) <span class="sc">+</span></span>
 <span id="cb11-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_bar</span>(<span class="at">width =</span> <span class="fl">0.04</span>, <span class="at">fill =</span> <span class="st">"#1F82C0"</span>) <span class="sc">+</span></span>
 <span id="cb11-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(orders_i), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb11-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Moran's I"</span>, <span class="at">y =</span> <span class="st">"Number of orders"</span>) <span class="sc">+</span></span>
-<span id="cb11-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Moran's I"</span>, <span class="at">y =</span> <span class="st">"Number of orders"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-all-orders" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-all-orders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="#/def-morans-i">Moran’s I</a> for each order of the values 2, 4, 6, and 8 in the four districts. The dashed line marks the mean.
@@ -795,8 +793,7 @@ Figure&nbsp;4: <a href="#/def-morans-i">Moran’s I</a> for each order of the va
 <span id="cb13-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
 <span id="cb13-5"><a aria-label="5"></a>    <span class="at">xintercept =</span> radon_i, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linewidth =</span> <span class="dv">1</span></span>
 <span id="cb13-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Moran's I"</span>, <span class="at">y =</span> <span class="st">"Number of shuffled maps"</span>) <span class="sc">+</span></span>
-<span id="cb13-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Moran's I"</span>, <span class="at">y =</span> <span class="st">"Number of shuffled maps"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-radon-permutation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-radon-permutation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: <a href="#/def-morans-i">Moran’s I</a> for 999 shuffles of the county radon values. The orange line marks the observed map.
@@ -1003,8 +1000,7 @@ Figure&nbsp;7: <a href="#/def-exponential-correlation">Exponential correlation f
 <span id="cb19-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb19-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">"Distance (km)"</span>, <span class="at">y =</span> <span class="st">"Correlation"</span>,</span>
 <span id="cb19-15"><a aria-label="15"></a>    <span class="at">colour =</span> <span class="st">"Nugget"</span>, <span class="at">linetype =</span> <span class="st">"Nugget"</span></span>
-<span id="cb19-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb19-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-16"><a aria-label="16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-nugget" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-nugget-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: <a href="#/def-exponential-correlation">Exponential correlation functions</a> with <span class="math inline">\(\rho = 50\)</span> km, without and with a <a href="#/def-nugget">nugget</a>.
@@ -1167,8 +1163,7 @@ Table&nbsp;1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 <span id="cb22-25"><a aria-label="25"></a>    <span class="at">x =</span> <span class="st">"Distance between two counties (km)"</span>,</span>
 <span id="cb22-26"><a aria-label="26"></a>    <span class="at">y =</span> <span class="st">"Average product of</span><span class="sc">\n</span><span class="st">scaled residuals"</span>,</span>
 <span id="cb22-27"><a aria-label="27"></a>    <span class="at">size =</span> <span class="st">"Pairs of</span><span class="sc">\n</span><span class="st">counties"</span></span>
-<span id="cb22-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
-<span id="cb22-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb22-28"><a aria-label="28"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gls-radon" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gls-radon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: Average product of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> of two counties, each divided by the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">error</a>, grouped by the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance" class="cross-site-xref">distance</a> between the counties (dots). The curve is the estimated <a href="#/def-exponential-correlation">exponential correlation function</a> without a <a href="#/def-nugget">nugget</a>.
