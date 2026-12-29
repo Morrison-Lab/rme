@@ -19,10 +19,10 @@ $$
 \ba
 \E{\text{MS}_L} - \E{\text{MS}_B}
 &= \paren{br\sigma_L^2 + r\sigma_B^2 + \sigma^2} - \paren{r\sigma_B^2 + \sigma^2}
-&& \text{(expected mean squares)}
+\\ &\quad \text{(expected mean squares)}
 \\
 &= br\sigma_L^2
-&& \text{(cancel)}
+\\ &\quad \text{(cancel } r\sigma_B^2 + \sigma^2 \text{)}
 \ea
 $$ {#eq-prf-nested-f-denominator}
 
