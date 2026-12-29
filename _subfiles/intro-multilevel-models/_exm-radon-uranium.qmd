@@ -1,0 +1,81 @@
+:::{#exm-radon-uranium}
+#### A county-level predictor
+
+Soil uranium is measured once per county,
+so it is a [group-level predictor](#def-group-level-predictor).
+The floor of the measurement is not:
+it differs between houses in the same county.
+We add uranium to the [varying-intercept model](#def-varying-intercept) of @exm-varying-intercept:
+
+```{r}
+#| label: radon-uranium
+#| code-fold: show
+radon_lmer3 <- lmer(
+  log_radon ~ floor + log_uranium + (1 | county),
+  data = radon
+)
+stopifnot(is.null(radon_lmer3@optinfo$conv$lme4$code))
+fixef(radon_lmer3)
+```
+
+```{r}
+#| label: radon-uranium-variances
+#| code-fold: true
+county_variance <- function(model) {
+  VarCorr(model)$county[[1]]
+}
+between_before <- county_variance(radon_lmer1)
+between_after <- county_variance(radon_lmer3)
+within_before <- sigma(radon_lmer1)^2
+within_after <- sigma(radon_lmer3)^2
+between_share <- 1 - between_after / between_before
+stopifnot(between_share > 0.5)
+c(
+  between_before = between_before, between_after = between_after,
+  within_before = within_before, within_after = within_after
+)
+```
+
+The [estimated](@sds:def-estimate) [variance](@pds:def-variance) between counties, $\est\sigma_\alpha^2$,
+falls from `r sprintf("%.3f", between_before)` without uranium to `r sprintf("%.3f", between_after)` with it.
+The estimated variance within counties, $\evarpar$, barely changes:
+it is `r sprintf("%.3f", within_before)` without uranium and `r sprintf("%.3f", within_after)` with it.
+So county uranium accounts for `r scales::percent(between_share, accuracy = 1)` of the variance between counties
+that the varying-intercept model estimated.
+@fig-radon-uranium shows why.
+
+::: {#fig-radon-uranium}
+
+```{r}
+#| label: radon-uranium-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Scatterplot of the estimated county intercepts against log uranium, one dot per county. The dots tend to rise from left to right, scattered around a rising straight line."
+county_coefs <- coef(radon_lmer1)$county
+county_uranium <- radon |>
+  dplyr::distinct(county, log_uranium) |>
+  dplyr::mutate(
+    county_name = as.character(county),
+    intercept = county_coefs[county_name, "(Intercept)"]
+  )
+uranium_fit <- fixef(radon_lmer3)
+county_uranium |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = log_uranium, y = intercept) +
+  ggplot2::geom_point() +
+  ggplot2::geom_abline(
+    intercept = uranium_fit[["(Intercept)"]],
+    slope = uranium_fit[["log_uranium"]]
+  ) +
+  ggplot2::labs(
+    x = "Log soil uranium in the county",
+    y = "Estimated county intercept"
+  )
+```
+
+[Estimated](@sds:def-estimate) [intercepts](@mds:def-intercept) of the 85 counties in the [varying-intercept model](#def-varying-intercept) without uranium,
+against each county's [log](@mds:def-natural-log) soil uranium.
+The line is the estimated mean log radon level in the basement at each value of log uranium,
+from the model that includes uranium.
+:::
+:::

@@ -1,0 +1,74 @@
+:::{#exm-varying-intercept}
+#### Radon by floor, with a varying intercept term for each county
+
+In the radon [data](@sds:def-data-set) of @exm-radon-data,
+let $\predvar_{ij}$ be 0 if house $i$ in county $j$ was measured in the basement,
+and 1 if it was measured on the first floor.
+The [varying-intercept model](#def-varying-intercept) gives:
+
+```{r}
+#| label: radon-floor
+#| code-fold: show
+radon_lmer1 <- lmer(log_radon ~ floor + (1 | county), data = radon)
+stopifnot(is.null(radon_lmer1@optinfo$conv$lme4$code))
+fixef(radon_lmer1)
+```
+
+```{r}
+#| label: radon-floor-ratio
+#| code-fold: true
+radon_floor_slope <- fixef(radon_lmer1)[["floor"]]
+radon_floor_ratio <- exp(radon_floor_slope)
+c(slope = radon_floor_slope, ratio = radon_floor_ratio)
+```
+
+The [estimated](@sds:def-estimate) [slope](@mds:def-slope) is $\ecoef{1} \approx `r sprintf("%.2f", radon_floor_slope)`$.
+So within a county,
+the [estimated](@sds:def-estimate) first-floor mean of the [log](@mds:def-natural-log) radon level equals the basement [mean](@pds:def-expectation) minus `r sprintf("%.2f", abs(radon_floor_slope))`.
+The [ratio](@mds:def-ratio) of the first-floor geometric mean to the basement geometric mean is:
+
+$$
+\exp{`r sprintf("%.2f", radon_floor_slope)`} \approx `r sprintf("%.2f", radon_floor_ratio)`
+$$ {#eq-radon-floor-ratio}
+
+@fig-varying-intercept shows the [fitted lines](@sds:def-fitted-model) of three counties.
+
+::: {#fig-varying-intercept}
+
+```{r}
+#| label: varying-intercept-plot
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: "Three parallel falling lines, one for each county, from the basement to the first floor. Lac Qui Parle is highest, Hennepin is in the middle, and Aitkin is lowest."
+floor_labels <- c("Basement", "First floor")
+county_lines <- function(model) {
+  county_coefs <- coef(model)$county[radon_three, ]
+  tidyr::expand_grid(county = radon_three, floor = 0:1) |>
+    dplyr::mutate(
+      log_radon = county_coefs[county, "(Intercept)"] +
+        county_coefs[county, "floor"] * floor
+    )
+}
+plot_county_lines <- function(model) {
+  county_lines(model) |>
+    ggplot2::ggplot() +
+    ggplot2::aes(
+      x = floor, y = log_radon, color = county, shape = county
+    ) +
+    ggplot2::geom_line() +
+    ggplot2::geom_point(size = 2.5) +
+    ggplot2::scale_x_continuous(breaks = 0:1, labels = floor_labels) +
+    ggplot2::labs(
+      x = "Floor of the measurement",
+      y = "Estimated mean log radon level",
+      color = "County", shape = "County"
+    )
+}
+plot_county_lines(radon_lmer1)
+```
+
+[Estimated](@sds:def-estimate) mean [log](@mds:def-natural-log) radon level by floor in three counties, from the [varying-intercept model](#def-varying-intercept).
+The lines start at different heights and are parallel,
+because every county has the same [slope](@mds:def-slope).
+:::
+:::
