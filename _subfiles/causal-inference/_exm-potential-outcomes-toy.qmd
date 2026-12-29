@@ -1,17 +1,77 @@
+<!-- check-literal-math-letters: ignore-file -->
 :::{#exm-potential-outcomes-toy}
 #### Potential outcomes and observed outcomes in a toy sample
 
-Consider a [sample](@sds:def-sample) of three individuals being evaluated for a medication ($A \in \{0, 1\}$)
-where the [outcome](#def-outcome) $Y$ is blood pressure reduction (mmHg):
+Consider a [sample](@sds:def-sample) of three individuals being evaluated for a medication ($\Trtvar \in \{0, 1\}$)
+where the [outcome](#def-outcome) $\Outvar$ is blood pressure reduction (mmHg).
+@tbl-potential-outcomes-toy has both [potential outcomes](#def-potential-outcomes) and the [individual causal effect](#def-individual-causal-effect) for each person.
 
-| Unit $i$ | $Y_i(0)$ | $Y_i(1)$ | $\tau_i = Y_i(1) - Y_i(0)$ | Observed $A_i$ | Observed $Y_i$ |
+:::{#tbl-potential-outcomes-toy}
+
+| Unit $i$ | $\Outvar_i(0)$ | $\Outvar_i(1)$ | $\tau_i = \Outvar_i(1) - \Outvar_i(0)$ | [Observed](@sds:def-observation) $\Trtvar_i$ | Observed $\Outvar_i$ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | 1 | 5 | 15 | +10 | 1 | 15 |
 | 2 | 2 | 8 | +6 | 0 | 2 |
 | 3 | 10 | 12 | +2 | 1 | 12 |
 
-For unit 1 ($A_1 = 1$), we observe $Y_1 = Y_1(1) = 15$, while $Y_1(0) = 5$ is unobserved (counterfactual).
-For unit 2 ($A_2 = 0$), we observe $Y_2 = Y_2(0) = 2$, while $Y_2(1) = 8$ is counterfactual.
+[Potential outcomes](#def-potential-outcomes), [treatment](@pds:def-exposure), and [observed outcome](#def-observed-outcome) for three hypothetical people.
+The [outcome](#def-outcome) is the reduction in blood pressure (mmHg).
+
+:::
+
+Unit 1 took the medication ($\Trtvar_1 = 1$),
+so we observe $\Outvar_1(1) = 15$,
+while $\Outvar_1(0) = 5$ is unobserved (counterfactual).
+Unit 2 did not ($\Trtvar_2 = 0$),
+so we observe $\Outvar_2(0) = 2$,
+while $\Outvar_2(1) = 8$ is counterfactual.
+@fig-potential-outcomes-toy marks which one we observe.
 Because only one potential outcome is observed per unit,
 we cannot directly calculate $\tau_i$ for any individual in real data.
+
+::::{#fig-potential-outcomes-toy}
+
+```{r}
+#| label: potential-outcomes-toy-plot
+#| code-fold: true
+#| fig-height: 2.8
+#| fig-alt: >
+#|   Two dots for each of three people, joined by a line. The dots are at 5
+#|   and 15 for unit 1, at 2 and 8 for unit 2, and at 10 and 12 for unit 3.
+#|   The observed dot is the one with the medication for units 1 and 3
+#|   and the one without it for unit 2.
+toy_outcomes <- tibble::tribble(
+  ~unit,    ~medication, ~reduction, ~status,
+  "Unit 1", "No",        5,          "Counterfactual",
+  "Unit 1", "Yes",       15,         "Observed",
+  "Unit 2", "No",        2,          "Observed",
+  "Unit 2", "Yes",       8,          "Counterfactual",
+  "Unit 3", "No",        10,         "Counterfactual",
+  "Unit 3", "Yes",       12,         "Observed"
+)
+status_shapes <- c(Counterfactual = 1, Observed = 16)
+ggplot2::ggplot(toy_outcomes) +
+  ggplot2::aes(x = reduction, y = unit) +
+  ggplot2::geom_line(ggplot2::aes(group = unit), colour = "grey60") +
+  ggplot2::geom_point(
+    ggplot2::aes(shape = status, colour = medication),
+    size = 3
+  ) +
+  ggplot2::scale_shape_manual(values = status_shapes) +
+  ggplot2::scale_colour_viridis_d(end = 0.7) +
+  ggplot2::labs(
+    x = "Reduction in blood pressure (mmHg)",
+    y = "",
+    shape = "",
+    colour = "Medication"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The two [potential outcomes](#def-potential-outcomes) of each person in @exm-potential-outcomes-toy.
+The length of each line is the size of the [individual causal effect](#def-individual-causal-effect).
+
+::::
+
 :::
