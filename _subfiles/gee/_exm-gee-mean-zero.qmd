@@ -16,6 +16,10 @@ gee_fits <- list(
   Independence = cbpp_gee_indep,
   Exchangeable = cbpp_gee
 )
+gee_columns <- c(
+  "Working correlation", "Period", "Odds ratio", "Log odds ratio",
+  "Robust standard error"
+)
 gee_fits |>
   purrr::map(broom::tidy) |>
   dplyr::bind_rows(.id = "correlation") |>
@@ -27,10 +31,7 @@ gee_fits |>
   dplyr::select(correlation, period, odds_ratio, estimate, std.error) |>
   knitr::kable(
     digits = 2,
-    col.names = c(
-      "Working correlation", "Period", "Odds ratio", "Log odds ratio",
-      "Robust standard error"
-    )
+    col.names = gee_columns
   )
 ```
 

@@ -32,7 +32,7 @@ $$
 \ba
 \E{\sumin \matr{A}_i \devof{\vOutvar_i}{\vm_i}}
 &= \sumin \E{\matr{A}_i \devof{\vOutvar_i}{\vm_i}}
-&& \text{(the mean of a sum is the sum of the means)}
+&& \text{(the mean is linear)}
 \\ &= \sumin \matr{A}_i \E{\vOutvar_i - \vm_i}
 && \text{(} \matr{A}_i \text{ is constant)}
 \\ &= \sumin \matr{A}_i \devof{\E{\vOutvar_i}}{\vm_i}
