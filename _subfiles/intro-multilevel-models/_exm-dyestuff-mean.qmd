@@ -4,7 +4,7 @@
 
 <!-- no-figure: the example computes one number -->
 
-According to @thm-re-mean,
+According to @prp-re-mean,
 each of the 30 yields in @exm-dyestuff has the same [mean](@pds:def-expectation) $\mean$.
 The [sample mean](@sds:def-sample-mean) of the yields [estimates](@sds:def-estimate) $\mean$:
 

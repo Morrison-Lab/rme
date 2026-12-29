@@ -2,7 +2,7 @@ The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observat
 
 {{< slidebreak >}}
 
-{{< include _subfiles/intro-multilevel-models/_thm-one-way-re-mean.qmd >}}
+{{< include _subfiles/intro-multilevel-models/_prp-one-way-re-mean.qmd >}}
 
 {{< slidebreak >}}
 
@@ -18,7 +18,7 @@ The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observat
 
 {{< slidebreak >}}
 
-{{< include _subfiles/intro-multilevel-models/_thm-one-way-re-indpt.qmd >}}
+{{< include _subfiles/intro-multilevel-models/_prp-one-way-re-indpt.qmd >}}
 
 {{< slidebreak >}}
 

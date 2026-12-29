@@ -1,4 +1,4 @@
-:::{#thm-re-mean}
+:::{#prp-re-mean}
 
 #### Every observation has the same mean in the one-way random-effects model
 

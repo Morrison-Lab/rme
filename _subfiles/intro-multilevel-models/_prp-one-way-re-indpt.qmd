@@ -1,4 +1,4 @@
-:::{#thm-re-indpt}
+:::{#prp-re-indpt}
 
 #### Observations in different groups are independent in the one-way random-effects model
 

@@ -5,7 +5,7 @@
 <!-- no-figure: the example describes two single yields -->
 
 Take one preparation from batch A and one from batch B in @exm-dyestuff.
-According to @thm-re-indpt, their yields are [independent](@pds:def-indpt).
+According to @prp-re-indpt, their yields are [independent](@pds:def-indpt).
 If the [parameters](@sds:def-population-parameter) $\mean$, $\sigma_\alpha^2$, and $\sigma^2$ were known,
 the yield from batch A would tell us nothing about the yield from batch B.
 
