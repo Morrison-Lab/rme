@@ -60,8 +60,7 @@ ggplot(marg_average_int) +
   geom_line(linewidth = 1) +
   geom_point(data = tangents, aes(x = at), size = 3) +
   expand_limits(y = 0) +
-  labs(x = "Covariate, x", y = "Mean outcome, averaged over C") +
-  theme_bw()
+  labs(x = "Covariate, x", y = "Mean outcome, averaged over C")
 ```
 
 [Marginal](@pds:def-marginal) mean of $\Outvar$ against $\predvar$ (solid curve)

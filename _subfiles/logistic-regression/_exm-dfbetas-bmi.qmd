@@ -48,8 +48,7 @@ ggplot2::ggplot(influence_bmi) +
   ggplot2::labs(
     x = "BMI (kg per square meter)", y = "dfbetas for BMI",
     colour = "Heart\ndisease", shape = "Heart\ndisease"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 The [dfbetas](#def-dfbetas) for the BMI [coefficient](#def-linear-predictor) of the `chd_individual` model,

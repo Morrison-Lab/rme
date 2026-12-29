@@ -56,8 +56,7 @@ ggplot2::ggplot(sampled_estimates) +
   ggplot2::geom_hline(yintercept = pi1_hat, linetype = "dashed") +
   ggplot2::geom_point(alpha = 0.5) +
   ggplot2::scale_x_log10(breaks = sample_sizes) + # because sizes double
-  ggplot2::labs(x = "Number of men in the sample", y = "Estimate for Type A") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Number of men in the sample", y = "Estimate for Type A")
 ```
 
 [G-computation](#def-g-computation) [estimates](@sds:def-estimate) of the [causal marginal risk](#def-causal-marginal-risk) of CHD for Type A behavior,

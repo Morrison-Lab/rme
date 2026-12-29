@@ -53,8 +53,7 @@ ggplot(log_or_line) +
   labs(
     x = "Dose (log10 mg/L)",
     y = "Estimated log-odds of death"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Estimated](@sds:def-estimate) [log-odds](#def-logodds) of death for flour beetles, by dose of carbon disulfide.

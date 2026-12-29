@@ -50,8 +50,7 @@ ggplot2::ggplot(observed_risks) +
   ggplot2::geom_point(size = 4) +
   ggplot2::geom_text(ggplot2::aes(label = behavior), vjust = -1.5) +
   ggplot2::xlim(0, 0.13) +
-  ggplot2::labs(x = "Estimated risk of CHD by 1969", y = NULL) +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Estimated risk of CHD by 1969", y = NULL)
 ```
 
 [Estimated](@sds:def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD in the WCGS.

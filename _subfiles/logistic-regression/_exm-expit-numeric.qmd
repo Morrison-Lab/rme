@@ -52,8 +52,7 @@ ggplot(example_point) +
   geom_point(size = 3) +
   xlim(-6, 6) +
   ylim(0, 1) +
-  labs(x = log_odds_label, y = expit_label) +
-  theme_bw()
+  labs(x = log_odds_label, y = expit_label)
 ```
 
 The [expit function](#def-expit) $\expitf{\logodds}$ takes the [log-odds](#def-logodds) $\logf{3} \approx 1.0986$ to the [probability](@pds:def-probability) 0.75.

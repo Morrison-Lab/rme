@@ -61,8 +61,7 @@ ggplot2::ggplot(ex_curve) +
     color = "darkred"
   ) +
   ggplot2::geom_point(data = ex_touch, size = 3, color = "darkred") +
-  ggplot2::labs(x = "Predictor (x)", y = "Probability of the outcome") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Predictor (x)", y = "Probability of the outcome")
 ```
 
 The [probability](@pds:def-probability) of the [outcome](#def-outcome) in a [logistic model](#def-logistic-regression) with [intercept term](@mds:def-intercept) $-2$ and [coefficient](#def-linear-predictor) $0.5$ (solid curve),

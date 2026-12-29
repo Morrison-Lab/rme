@@ -29,8 +29,7 @@ ggplot(type_a_risks) +
   aes(x = risk) +
   geom_histogram(binwidth = 0.01, boundary = 0, fill = "gray75", color = "gray30") +
   geom_vline(xintercept = pi1_hat, color = "firebrick", linewidth = 1) +
-  labs(x = "Fitted risk of CHD under Type A", y = "Number of men") +
-  theme_bw()
+  labs(x = "Fitted risk of CHD under Type A", y = "Number of men")
 ```
 
 [Fitted risks](#def-risk-epi) of coronary heart disease if every man in the Western Collaborative Group Study were Type A.

@@ -48,8 +48,7 @@ ggplot2::ggplot(marginal_ratios) +
   ggplot2::geom_col(width = 0.5) +
   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
   ggplot2::scale_x_discrete(limits = rev) +
-  ggplot2::labs(x = "Marginal risk ratio", y = "Estimate") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Marginal risk ratio", y = "Estimate")
 ```
 
 [Estimated](@sds:def-estimate) [observed marginal risk ratio](#def-observed-marginal-rr)

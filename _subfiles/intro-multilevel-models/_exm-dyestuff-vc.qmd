@@ -21,8 +21,7 @@ ggplot2::ggplot(Dyestuff) +
   ggplot2::stat_summary(
     fun = mean, geom = "point", shape = 95, size = 12, color = "red"
   ) +
-  ggplot2::labs(x = "Batch", y = "Yield (grams of standard color)") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Batch", y = "Yield (grams of standard color)")
 ```
 
 Dyestuff yields vary both between batches and within each batch.

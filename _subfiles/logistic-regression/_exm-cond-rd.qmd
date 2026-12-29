@@ -45,8 +45,7 @@ ggplot2::ggplot(cond_contrasts) +
   ggplot2::geom_line() +
   ggplot2::geom_point(data = contrasts_at_50, size = 3) +
   ggplot2::expand_limits(y = 0) +
-  ggplot2::labs(x = "Age (years)", y = "Risk difference, Type A minus Type B") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Age (years)", y = "Risk difference, Type A minus Type B")
 ```
 
 [Estimated](@sds:def-estimate) [conditional risk difference](#def-cond-rd) between Type A and Type B men, by age.

@@ -66,8 +66,7 @@ $$ {#eq-exm-wcgs-causal-marginal-risk-b}
 ggplot2::ggplot(causal_risks) +
   ggplot2::aes(x = behavior, y = risk) +
   ggplot2::geom_col(width = 0.5) +
-  ggplot2::labs(x = "Behavior pattern", y = "Estimated risk of CHD") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Behavior pattern", y = "Estimated risk of CHD")
 ```
 
 [Estimated](@sds:def-estimate) [causal marginal risks](#def-causal-marginal-risk) of CHD by 1969

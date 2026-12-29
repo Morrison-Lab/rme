@@ -46,8 +46,7 @@ ggplot2::ggplot(relative_risks) +
   ggplot2::aes(x = behavior, y = relative_risk) +
   ggplot2::geom_col(width = 0.5) +
   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
-  ggplot2::labs(x = "Behavior pattern", y = "Risk of CHD relative to Type B") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Behavior pattern", y = "Risk of CHD relative to Type B")
 ```
 
 [Estimated](@sds:def-estimate) [observed marginal risks](#def-observed-marginal-risk) of CHD in the WCGS,

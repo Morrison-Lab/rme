@@ -74,8 +74,7 @@ ggplot2::ggplot(expit_curve) +
     color = "darkred"
   ) +
   ggplot2::geom_point(data = expit_touch, size = 3, color = "darkred") +
-  ggplot2::labs(x = "Log-odds of death", y = "Probability of death") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Log-odds of death", y = "Probability of death")
 ```
 
 The [expit function](#def-expit) (solid curve) and its [tangent line](@mds:def-tangent-line) (dashed)

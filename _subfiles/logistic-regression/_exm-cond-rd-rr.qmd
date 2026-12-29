@@ -57,8 +57,7 @@ ggplot2::ggplot(cond_contrasts) +
   ggplot2::aes(x = age, y = rr) +
   ggplot2::geom_line() +
   ggplot2::geom_point(data = contrasts_at_50, size = 3) +
-  ggplot2::labs(x = "Age (years)", y = "Risk ratio, Type A over Type B") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Age (years)", y = "Risk ratio, Type A over Type B")
 ```
 
 [Estimated](@sds:def-estimate) [conditional risk ratio](#def-cond-rrr) of Type A to Type B men, by age.
