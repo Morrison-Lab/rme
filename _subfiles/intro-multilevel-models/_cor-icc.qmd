@@ -1,0 +1,38 @@
+:::{#cor-icc}
+
+#### The intraclass correlation is the random effect's share of an observation's variance
+
+In the [one-way random-effects model](#def-one-way-re),
+@thm-re-cov implies that
+the [intraclass correlation](#def-icc) $\rho$
+is the [variance](@pds:def-variance) of the [random effect](#def-random-effect)
+divided by the variance of an [observation](@sds:def-observation):
+
+$$
+\rho = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2}
+$$ {#eq-icc-vc}
+
+:::
+
+::: proof
+
+$$
+\ba
+\rho
+&\eqdef \frac{\Cov{\Outvar_{ij}, \Outvar_{ik}}}{\sqrt{\Var{\Outvar_{ij}}\Var{\Outvar_{ik}}}}
+&& \text{(definition of intraclass correlation)}
+\\
+&= \frac{\sigma_\alpha^2}{\sqrt{\Var{\Outvar_{ij}}\Var{\Outvar_{ik}}}}
+&& \text{(covariance within a group)}
+\\
+&= \frac{\sigma_\alpha^2}{\sqrt{(\sigma_\alpha^2 + \sigma^2)(\sigma_\alpha^2 + \sigma^2)}}
+&& \text{(variance of each observation)}
+\\
+&= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2}
+&& \text{(square root of a square)}
+\ea
+$$ {#eq-icc-vc-proof}
+
+The second and third steps use @thm-re-cov.
+
+:::

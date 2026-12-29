@@ -1,12 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L and B stand for laboratories and batches, as in def-nested-re -->
 :::{#thm-nested-re-cov}
-#### Covariances in the two-level nested model
 
-Under @def-nested-re:
+#### The covariance in the nested model depends on whether two measurements share a laboratory and a batch
+
+In the [two-level nested random-effects model](#def-nested-re),
+the [covariance](@pds:def-cov) of two measurements is <!-- check-prose-symbols: allow: the display equation shows it -->
+the [sum](@mds:def-summation) of the [variances](@pds:def-variance) of the terms that they share: <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
-\Cov{Y_{ijk}, Y_{i'j'k'}} =
+\Cov{\Outvar_{ijk}, \Outvar_{i'j'k'}} =
 \begin{cases}
-\sigma_L^2 + \sigma_B^2 + \sigma^2 & \text{if } (i', j', k') = (i, j, k)
+\sigma_L^2 + \sigma_B^2 + \sigma^2 & \text{if } i' = i,\ j' = j,\ k' = k
 \\
 \sigma_L^2 + \sigma_B^2 & \text{if } i' = i,\ j' = j,\ k' \ne k
 \\
@@ -15,4 +19,45 @@ $$
 0 & \text{if } i' \ne i
 \end{cases}
 $$ {#eq-nested-re-cov}
+
+:::
+
+::: proof
+
+Any two different [random effects](#def-random-effect) or [errors](@pds:def-deviation-pop-mean)
+are [independent](@pds:def-indpt),
+so their [covariance](@pds:def-cov) is 0:
+
+$$
+\ba
+\Cov{\Outvar_{ijk}, \Outvar_{i'j'k'}}
+&= \Cov{\mean + L_i + B_{ij} + \epsilon_{ijk},\ \mean + L_{i'} + B_{i'j'} + \epsilon_{i'j'k'}}
+\\ &\quad \text{(model)}
+\\
+&= \Cov{L_i + B_{ij} + \epsilon_{ijk},\ L_{i'} + B_{i'j'} + \epsilon_{i'j'k'}}
+\\ &\quad \text{(drop } \mean \text{)}
+\\
+&= \Cov{L_i, L_{i'}} + \Cov{B_{ij}, B_{i'j'}} + \Cov{\epsilon_{ijk}, \epsilon_{i'j'k'}}
+\\ &\quad \text{(cross terms are 0)}
+\ea
+$$ {#eq-nested-re-cov-proof}
+
+Each of these three covariances is a [variance](@pds:def-variance)
+if its two terms are the same [random variable](@pds:def-random-variable),
+and 0 otherwise:
+
+- $\Cov{L_i, L_{i'}}$ is $\sigma_L^2$ if $i' = i$, and 0 otherwise;
+- $\Cov{B_{ij}, B_{i'j'}}$ is $\sigma_B^2$ if $i' = i$ and $j' = j$, and 0 otherwise;
+- $\Cov{\epsilon_{ijk}, \epsilon_{i'j'k'}}$ is $\sigma^2$ if the two measurements are the same one, and 0 otherwise.
+
+Adding the three covariances in each case of @eq-nested-re-cov:
+
+- **Same measurement:** all three are variances,
+  which gives $\sigma_L^2 + \sigma_B^2 + \sigma^2$.
+- **Same batch, different measurements:** the error covariance is 0,
+  which leaves $\sigma_L^2 + \sigma_B^2$.
+- **Same laboratory, different batches:** only the laboratory covariance is a variance,
+  which leaves $\sigma_L^2$.
+- **Different laboratories:** all three are 0.
+
 :::
