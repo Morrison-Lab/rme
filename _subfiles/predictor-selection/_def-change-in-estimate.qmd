@@ -1,0 +1,20 @@
+:::{#def-change-in-estimate}
+#### Change in estimate
+
+<!-- wiktionary-link: no-entry: change in estimate -->
+The **change in estimate** from dropping one or more [covariates](#def-predictors)
+is the size of the change in the [exposure](@pds:def-exposure)'s [estimated coefficient](@sds:def-estimate) $\eregcoef$,
+relative to its value in the [full model](#def-full-model)
+[@vittinghoff2e, p. 409]:
+
+$$
+\text{change in estimate}
+\eqdef \abs{\frac{\ecoef{\text{full}} - \ecoef{\text{reduced}}}{\ecoef{\text{full}}}}
+$$ {#eq-change-in-estimate}
+
+- $\ecoef{\text{full}}$ is the exposure's estimated coefficient
+  in the full model, with every candidate [covariate](#def-predictors).
+- $\ecoef{\text{reduced}}$ is the exposure's estimated coefficient
+  in the [reduced model](#def-reduced-model), without the dropped covariates.
+
+:::

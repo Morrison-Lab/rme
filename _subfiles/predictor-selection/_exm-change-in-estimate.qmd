@@ -1,0 +1,44 @@
+:::{#exm-change-in-estimate}
+#### Dropping age from a model for CHD
+
+<!-- no-figure: one percentage; the next example plots it beside the others -->
+
+In the Western Collaborative Group Study (WCGS),
+the [outcome](#def-outcome) is coronary heart disease (CHD),
+and the [exposure](@pds:def-exposure) is Type A behavior.
+We fit a [logistic regression model](#def-logistic-regression)
+with five candidate [confounders](#def-confounder), and refit it without age.
+Both fits use the men with a cholesterol measurement.
+
+```{r}
+#| label: change-in-estimate-age
+#| code-fold: true
+wcgs <- rmb::wcgs |>
+  haven::as_factor() |>
+  dplyr::filter(!is.na(chol)) |>
+  dplyr::mutate(dibpat = stats::relevel(dibpat, ref = "Type B"))
+
+confounders <- c("age", "chol", "sbp", "smoke", "bmi")
+m_full <- glm(
+  I(chd69 == "Yes") ~ dibpat + age + chol + sbp + smoke + bmi,
+  data = wcgs,
+  family = binomial
+)
+m_no_age <- update(m_full, . ~ . - age)
+stopifnot(m_full$converged, m_no_age$converged)
+
+type_a_full <- coef(m_full)[["dibpatType A"]]
+type_a_no_age <- coef(m_no_age)[["dibpatType A"]]
+change_age <- abs((type_a_full - type_a_no_age) / type_a_full)
+c(full = type_a_full, no_age = type_a_no_age, change = change_age)
+```
+
+The [change in estimate](#def-change-in-estimate) from dropping age is:
+
+$$
+\abs{\frac{`r sprintf("%.3f", type_a_full)` - `r sprintf("%.3f", type_a_no_age)`}{`r sprintf("%.3f", type_a_full)`}}
+\approx `r sprintf("%.3f", change_age)`
+$$ {#eq-exm-change-in-estimate}
+
+So dropping age changes the Type A [coefficient](#def-linear-predictor) by about `r sprintf("%.1f", 100 * change_age)`%.
+:::

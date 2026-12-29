@@ -1,0 +1,10 @@
+Some predictors are such well-established causal antecedents of the outcome
+that they should be included regardless of their [statistical significance](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant)
+in the current data.
+Including these variables ensures the **face validity** of the model:
+readers and reviewers can be confident that obvious [confounders](causal-inference.qmd#def-confounder)
+have been accounted for.
+
+For example, age and smoking are established CHD risk factors
+and would be included in any model for CHD outcomes,
+even if they are not statistically significant in a small sample.

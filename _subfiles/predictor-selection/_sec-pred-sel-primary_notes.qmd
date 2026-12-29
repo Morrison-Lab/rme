@@ -1,0 +1,11 @@
+::: notes
+
+When the goal is to estimate the causal effect of
+a specific exposure on an outcome,
+the central challenge in observational data is **[confounding](#def-confounding-obs)**.
+Relatively inclusive models --- those including more potential confounders ---
+are better at minimizing confounding bias.
+
+:::
+
+The following principles guide predictor selection for this goal.
