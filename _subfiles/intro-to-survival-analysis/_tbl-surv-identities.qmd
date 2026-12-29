@@ -1,0 +1,16 @@
+:::{#tbl-surv-identities}
+
+| Function | Relationship | Source |
+|:--|:--|:-----|
+| [Survival function](#def-surv-fn) | $\surv(t) = 1 - \cdf(t)$ | [Expressions for the survival function](#thm-survival-expressions-1) |
+| Survival function | $\surv(t) = \expf{-\cuhaz(t)}$ | [Survival from the hazard](#cor-surv-int-haz) |
+| [Derivative of](@mds:def-derivative) survival | $\surv'(t) = -\pdf(t)$ | [Derivative of the survival function](#thm-surv-deriv) |
+| [Cumulative hazard](#def-cuhaz) | $\cuhaz(t) = -\logf{\surv(t)}$ | [Survival from the hazard](#cor-surv-int-haz), solved for $\cuhaz(t)$ |
+| Derivative of cumulative hazard | $\cuhaz'(t) = \haz(t)$ | [Fundamental theorem of calculus](@mds:thm-ftc-at-continuity-point) |
+| Hazard | $\haz(t) = \frac{\pdf(t)}{\surv(t)}$ | [Hazard from density and survival](#thm-hazard-dens-surv) |
+| Hazard | $\haz(t) = -\dif{}{t}\logf{\surv(t)}$ | [Hazard from the log of survival](#thm-h-logS) |
+| Density | $\pdf(t) = \haz(t) \surv(t)$ | [Hazard from density and survival](#thm-hazard-dens-surv), solved for $\pdf(t)$ |
+
+Relationships among the [survival function](#def-surv-fn), [density function](@pds:def-pdf), [hazard function](#def-hazard), and [cumulative hazard function](#def-cuhaz) of a [continuous](@pds:def-continuous-rv) [time to event](#def-time-to-event).
+
+:::

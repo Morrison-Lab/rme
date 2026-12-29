@@ -1,19 +1,48 @@
 :::{#thm-hazard-dens-surv}
 #### Hazard equals density over survival
-$$\haz(t)=\frac{f(t)}{\surv(t)}$$
+
+<!-- local-definition-ok: rme's survival chapters state the hazard as a conditional density of the event time, and this proof starts from that definition; pds proves the version for any continuous random variable -->
+
+Suppose that the [event](@pds:def-event) time $T$ is a [continuous random variable](@pds:def-continuous-rv)
+whose [density function](@pds:def-pdf) $\pdf$ is [continuous at](@mds:def-continuous) time $t$.
+Suppose also that some people survive past time $t$.
+Then the [hazard](#def-hazard) at time $t$ is the [density](@pds:def-pdf) $\pdf(t)$
+divided by the [survival function](#def-surv-fn) $\surv(t)$:
+
+$$
+\haz(t) = \frac{\pdf(t)}{\surv(t)}
+$$ {#eq-hazard-dens-surv}
+
 :::
 
----
+{{< slidebreak >}}
 
-::::{.proof}
+::: proof
+The first step reads the [conditional density](@pds:def-cond-pdf) in @def-hazard
+as a [limit](@mds:def-limit) of [conditional probabilities](@pds:def-conditional-prob).
+The third uses @lem-joint-prob-same-var,
+and the fifth uses the [density as a limit](@pds:thm-density-limit).
 
 $$
-\begin{aligned}
-\haz(t) &=p(T=t|T\ge t)\\
-&=\frac{p(T=t, T\ge t)}{p(T \ge t)}\\
-&=\frac{p(T=t)}{p(T \ge t)}\\
-&=\frac{f(t)}{\surv(t)}
-\end{aligned}
-$$
+\ba
+\haz(t)
+&\eqdef \condp{T = t}{T \ge t}
+\\ &\quad \text{(definition of the hazard)}
+\\ &= \lim_{\change \downarrow 0} \frac{\condPr{T \in [t, t + \change)}{T \ge t}}{\change}
+\\ &\quad \text{(conditional density as a limit)}
+\\ &= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Prf{T \in [t, t + \change),\ T \ge t}}{\Prf{T \ge t}}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Prf{T \in [t, t + \change)}}{\Prf{T \ge t}}
+\\ &\quad \text{(the interval is part of } T \ge t \text{)}
+\\ &= \frac{1}{\Prf{T \ge t}} \cd \lim_{\change \downarrow 0} \frac{\Prf{T \in [t, t + \change)}}{\change}
+\\ &\quad \text{(} \Prf{T \ge t} \text{ does not depend on } \change \text{)}
+\\ &= \frac{1}{\Prf{T \ge t}} \cd \pdf(t)
+\\ &\quad \text{(density as a limit)}
+\\ &= \frac{1}{\surv(t)} \cd \pdf(t)
+\\ &\quad \text{(} \Prf{T = t} = 0 \text{ for a continuous } T \text{)}
+\\ &= \frac{\pdf(t)}{\surv(t)}
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-prf-hazard-dens-surv}
 
-::::
+:::
