@@ -17,6 +17,8 @@ $$ {#eq-delayed-entry-hazard}
 Everyone with $t \in (V, T]$ has $T > V$,
 so these people are all in the study.
 The last step also uses @lem-interval-joint-prob.
+Being [under observation](#def-delayed-entry-risk-set) at time $t$, that is $t \in (V, T]$, means $V < t$ and $T \ge t$. <!-- check-term-links: allow: "means" is the verb here, not the statistical mean -->
+The [event](@pds:def-event) $T \in [t, t + \Delta)$ already has $T \ge t$.
 Then:
 
 $$
@@ -25,7 +27,7 @@ $$
 &= \frac{\Prf{T \in [t, t + \Delta), t \in (V, T]}}{\Prf{t \in (V, T]}}
 \\ &\quad \text{(definition of conditional probability)}
 \\ &= \frac{\Prf{T \in [t, t + \Delta), V < t}}{\Prf{T \ge t, V < t}}
-\\ &\quad \text{(} t \in (V, T] \text{ means } V < t \text{ and } T \ge t \text{; the first event already has } T \ge t \text{)}
+\\ &\quad \text{(rewrite the conditioning event using } V < t \text{ and } T \ge t \text{)}
 \\ &= \frac{\Prf{T \in [t, t + \Delta)} \Prf{V < t}}{\Prf{T \ge t} \Prf{V < t}}
 \\ &\quad \text{(independence of } T \text{ and } V \text{)}
 \\ &= \frac{\Prf{T \in [t, t + \Delta)}}{\Prf{T \ge t}}
