@@ -42,8 +42,7 @@ ggplot2::ggplot(radon_counties) +
   ggplot2::labs(
     x = "Houses sampled in the county (log scale)",
     y = "No-pooling estimate\n(average log radon level)"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [No-pooling](#def-no-pooling) [estimates](@sds:def-estimate) vary the most among counties with few houses.

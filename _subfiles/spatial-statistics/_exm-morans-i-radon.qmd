@@ -55,8 +55,7 @@ ggplot2::ggplot(data.frame(i = radon_shuffled)) +
   ggplot2::geom_vline(
     xintercept = radon_i, colour = "#D55E00", linewidth = 1
   ) +
-  ggplot2::labs(x = "Moran's I", y = "Number of shuffled maps") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Moran's I", y = "Number of shuffled maps")
 ```
 
 [Moran's I](#def-morans-i) for 999 shuffles of the county radon values.

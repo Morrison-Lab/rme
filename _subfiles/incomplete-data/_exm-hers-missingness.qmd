@@ -61,8 +61,7 @@ ggplot2::ggplot(observed_or) +
   ggplot2::geom_segment(ggplot2::aes(x = lower, xend = upper)) +
   ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
   ggplot2::scale_x_log10() +
-  ggplot2::labs(x = "Odds ratio for an observed value (log scale)", y = NULL) +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Odds ratio for an observed value (log scale)", y = NULL)
 ```
 
 [Estimated](@sds:def-estimate) [odds ratios](#def-OR) and 95% [confidence intervals](@sds:def-confidence-interval) for having an observed year 1 LDL value in HERS.

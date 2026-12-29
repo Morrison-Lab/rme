@@ -28,8 +28,7 @@ ggplot2::ggplot(data.frame(i = orders_i)) +
   ggplot2::aes(x = i) +
   ggplot2::geom_bar(width = 0.04, fill = "#1F82C0") +
   ggplot2::geom_vline(xintercept = mean(orders_i), linetype = "dashed") +
-  ggplot2::labs(x = "Moran's I", y = "Number of orders") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Moran's I", y = "Number of orders")
 ```
 
 [Moran's I](#def-morans-i) for each order of the values 2, 4, 6, and 8 in the four districts.

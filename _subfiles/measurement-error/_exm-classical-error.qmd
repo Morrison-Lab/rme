@@ -36,8 +36,7 @@ hers_me |>
   ggplot2::aes(x = BMI, y = BMI_noisy) +
   ggplot2::geom_point(alpha = 0.2) +
   ggplot2::geom_abline(slope = 1, intercept = 0, colour = "blue") +
-  ggplot2::labs(x = "True BMI (kg/m²)", y = "Measured BMI (kg/m²)") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "True BMI (kg/m²)", y = "Measured BMI (kg/m²)")
 ```
 
 Measured BMI against true BMI, with simulated [classical measurement error](#def-classical-error).

@@ -67,8 +67,7 @@ ggplot2::ggplot(pooling_choices) +
   ggplot2::expand_limits(y = 0) +
   ggplot2::labs(
     x = "Weight c", y = "Mean squared error", color = NULL, shape = NULL
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Mean squared error](@sds:def-mse) of a [predictor](@pds:def-prediction) of Aitkin County's [mean](@pds:def-expectation) [log](@mds:def-natural-log) radon level,

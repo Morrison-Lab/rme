@@ -92,8 +92,7 @@ data.frame(
     ggplot2::aes(x = mean - 1.96 * se, xend = mean + 1.96 * se)
   ) +
   ggplot2::geom_point(size = 2.5, colour = "#1F82C0") +
-  ggplot2::labs(x = "Mean LDL at year 1 (mg/dL)", y = NULL) +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Mean LDL at year 1 (mg/dL)", y = NULL)
 ```
 
 [Estimates](@sds:def-estimate) of mean year 1 LDL with 95% [confidence intervals](@sds:def-confidence-interval).
