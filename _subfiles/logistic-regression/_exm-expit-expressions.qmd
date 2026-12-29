@@ -1,0 +1,29 @@
+:::{#exm-expit-expressions}
+#### The second expression also works for very large log-odds
+
+<!-- no-figure: both expressions have the same graph, and the example is about what the computer returns -->
+
+At $\logodds = 2$ the two [expressions](@mcs:def-expression) in @eq-expit-expressions give the same number.
+At $\logodds = 800$ the [exponential](@mds:def-exponential-function) $\expf{800}$ is too large for the computer to store,
+so R replaces it by infinity:
+
+```{r}
+#| label: expit-expressions-calc
+#| code-fold: show
+log_odds <- c(2, 800)
+exp_log_odds <- exp(log_odds)
+exp_minus_log_odds <- exp(-log_odds)
+built_in <- plogis(log_odds)
+tibble::tibble(
+  log_odds,
+  first_expression = exp_log_odds / (1 + exp_log_odds),
+  second_expression = 1 / (1 + exp_minus_log_odds),
+  built_in
+)
+```
+
+The first expression then divides infinity by infinity,
+which gives `NaN` ("not a number").
+The second expression gives 1,
+the same as R's built-in [expit function](#def-expit), `plogis()`.
+:::

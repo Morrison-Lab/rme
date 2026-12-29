@@ -1,0 +1,51 @@
+:::{#thm-expit-expressions}
+#### The expit function has two equivalent expressions
+
+For every [real number](@mcs:def-real-numbers) $\logodds$,
+the [expit function](#def-expit) is the [exponential](@mds:def-exponential-function) of $\logodds$ divided by 1 plus that exponential.
+It is also the [reciprocal](@mcs:def-reciprocal) of 1 plus the exponential of $-\logodds$:
+
+$$
+\ba
+\expitf{\logodds}
+&= \frac{\expf{\logodds}}{1+\expf{\logodds}}
+&& \text{(first expression)}
+\\ &= \frac{1}{1 + \expf{-\logodds}}
+&& \text{(second expression)}
+\\ &= \invf{1 + \expf{-\logodds}}
+&& \text{(second expression as a power)}
+\ea
+$$ {#eq-expit-expressions}
+:::
+
+::: proof
+We start with the first [expression](@mcs:def-expression) in @eq-expit-expressions,
+which comes from the definitions:
+
+$$
+\ba
+\expitf{\logodds}
+&= \invoddsf{\expf{\logodds}}
+&& \text{(definition of expit)}
+\\ &= \frac{\expf{\logodds}}{1+\expf{\logodds}}
+&& \text{(definition of the inverse odds)}
+\ea
+$$ {#eq-prf-expit-first}
+
+The second expression in @eq-expit-expressions uses @lem-invodds-simplified,
+which applies because $\expf{\logodds}$ is positive:
+
+$$
+\ba
+\expitf{\logodds}
+&= \invoddsf{\expf{\logodds}}
+&& \text{(definition of expit)}
+\\ &= \frac{1}{1+\invf{\expf{\logodds}}}
+&& \text{(reduced form of the inverse odds)}
+\\ &= \frac{1}{1 + \expf{-\logodds}}
+&& \text{(reciprocal of an exponential)}
+\\ &= \invf{1 + \expf{-\logodds}}
+&& \text{(reciprocal as a power of } -1 \text{)}
+\ea
+$$ {#eq-prf-expit-second}
+:::

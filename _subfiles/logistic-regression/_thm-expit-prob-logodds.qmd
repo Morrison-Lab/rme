@@ -1,0 +1,26 @@
+:::{#thm-expit-prob-logodds}
+#### The probability of an event is the expit of its log-odds
+
+Let $\prob$ be the [probability](@pds:def-probability) of an [event](@pds:def-event) $A$ that is neither certain nor impossible,
+and let $\logodds$ be the [log-odds](#def-logodds) of $A$.
+Then the probability is the [expit](#def-expit) of the log-odds:
+
+$$
+\prob = \expitf{\logodds}
+$$ {#eq-expit-prob-logodds}
+:::
+
+::: proof
+$$
+\ba
+\prob
+&= \frac{\expf{\logodds}}{1+\expf{\logodds}}
+&& \text{(probability from log-odds)}
+\\ &= \expitf{\logodds}
+&& \text{(first expression for the expit function)}
+\ea
+$$ {#eq-prf-expit-prob-logodds}
+
+The first step is @thm-prob-from-logodds,
+and the second is @thm-expit-expressions.
+:::

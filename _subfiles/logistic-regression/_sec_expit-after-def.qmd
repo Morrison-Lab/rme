@@ -1,78 +1,11 @@
 {{< slidebreak >}}
 
-:::{#thm-expit-expressions}
-
-#### Expressions for expit function
-
-$$
-\ba
-\expit(\logodds)
-   &= \frac{\exp{\logodds}}{1+\exp{\logodds}}
-\\ &= \frac{1}{1 + \exp{-\logodds}}
-\\ &= (1 + \exp{-\logodds})^{-1}
-\ea
-$$
-:::
+{{< include _subfiles/logistic-regression/_thm-expit-expressions.qmd >}}
 
 {{< slidebreak >}}
 
-::: proof
-For the first expression,
-apply @def-expit and then @def-inv-odds:
-
-$$
-\ba
-\expit(\logodds)
-&\eqdef \invoddsf{\expf{\logodds}}
-&& \text{(definition of expit)}
-\\ &= \frac{\expf{\logodds}}{1+\expf{\logodds}}
-&& \text{(definition of inverse-odds, applied to } \odds = \expf{\logodds}\text{)}
-\ea
-$$
-
-For the second and third expressions,
-apply @def-expit and then @lem-invodds-simplified:
-
-$$
-\ba
-\expit(\logodds)
-&\eqdef \invoddsf{\expf{\logodds}}
-&& \text{(definition of expit)}
-\\ &= \frac{1}{1+\invf{\expf{\logodds}}}
-&& \text{(simplified inverse-odds, applied to } \odds = \expf{\logodds}\text{)}
-\\ &= \frac{1}{1 + \expf{-\logodds}}
-&& \text{(negative-exponent rule: } \invf{\expf{x}} = \expf{-x}\text{)}
-\\ &= \invf{1 + \expf{-\logodds}}
-&& \text{(rewrite the reciprocal as a } -1 \text{ power)}
-\ea
-$$
-:::
+{{< include _subfiles/logistic-regression/_exm-expit-expressions.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-expit-prob-logodds}
-#### Probability via the expit function
-If $\prob$ is the probability of an event $A$,
-$\odds$ is the corresponding [odds](#def-odds) of $A$,
-and $\logodds$ is the corresponding [log-odds](#def-logodds) of $A$,
-then:
-
-$$\prob = \expitf{\logodds}$$
-
-:::
-
-{{< slidebreak >}}
-
-::: proof
-
-Using @thm-prob-from-logodds and @thm-expit-expressions:
-
-$$
-\ba
-\prob &= \frac{\expf{\logodds}}{1+\expf{\logodds}}
-&& \text{(probability as a function of log-odds)}
-\\ &= \expitf{\logodds}
-&& \text{(first expression for expit, read right-to-left)}
-\ea
-$$
-:::
+{{< include _subfiles/logistic-regression/_thm-expit-prob-logodds.qmd >}}

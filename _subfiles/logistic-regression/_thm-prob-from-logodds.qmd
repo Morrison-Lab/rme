@@ -1,0 +1,30 @@
+:::{#thm-prob-from-logodds}
+#### The probability of an event is a function of its log-odds
+
+Let $\prob$ be the [probability](@pds:def-probability) of an [event](@pds:def-event) $A$ that is neither certain nor impossible,
+and let $\logodds$ be the [log-odds](#def-logodds) of $A$.
+Then the probability is the [exponential](@mds:def-exponential-function) of the log-odds,
+divided by 1 plus that exponential:
+
+$$
+\prob = \frac{\expf{\logodds}}{1+\expf{\logodds}}
+$$ {#eq-prob-from-logodds}
+:::
+
+::: proof
+Let $\odds$ be the [odds](#def-odds) of $A$.
+Then:
+
+$$
+\ba
+\prob
+&= \frac{\odds}{1+\odds}
+&& \text{(probability from odds)}
+\\ &= \frac{\expf{\logodds}}{1+\expf{\logodds}}
+&& \text{(substitute } \odds = \expf{\logodds} \text{)}
+\ea
+$$ {#eq-prf-prob-from-logodds}
+
+The first step is @thm-odds-to-prob,
+and the second is @lem-odds-from-logodds.
+:::
