@@ -1,0 +1,93 @@
+::::{#exm-bic-lrt}
+#### The significance level implied by BIC
+
+```{r}
+#| label: bic-lrt-threshold
+#| include: false
+bic_threshold <- 2 * log(100)
+```
+
+Compare models A and B from @exm-aic-bic-compare again,
+now by [BIC](@sds:def-bic).
+They were [fitted](@sds:def-fitted-model) to $\nobs = 100$ [observations](@sds:def-observation),
+and model B adds $k = 2$ [parameters](@sds:def-population-parameter).
+According to @thm-bic-lrt,
+BIC prefers model B only if
+the [likelihood ratio test statistic](#def-lrt-statistic) $\lrstat$ is greater than $2 \logf{100}$, about `r round(bic_threshold, 2)`.
+It is 3,
+so BIC prefers model A too.
+
+As in @exm-aic-lrt,
+$\lrstat$ approximately follows the [exponential distribution](@pds:def-exponential) with [mean](@pds:def-expectation) 2
+if the two extra parameters are 0.
+Choosing model B
+whenever BIC prefers it
+therefore acts like a [likelihood ratio test](#def-lrt) at this [significance level](@sds:def-significance-level):
+
+$$
+\ba
+&\Prf{\lrstat > 2 \logf{100}}
+\\ &\approx \expf{-2 \logf{100} / 2}
+\\ &\quad \text{(exponential survival function)}
+\\ &= \expf{-\logf{100}}
+\\ &\quad \text{(cancel the 2s)}
+\\ &= \frac{1}{\expf{\logf{100}}}
+\\ &\quad \text{(negative exponent)}
+\\ &= \frac{1}{100}
+\\ &\quad \text{(exponential undoes logarithm)}
+\ea
+$$ {#eq-bic-implied-level}
+
+For two extra parameters,
+the same steps with any number of observations give the level $1/\nobs$,
+so the level that BIC implies shrinks
+as $\nobs$ grows.
+@fig-aic-bic-lrt-thresholds shows both thresholds.
+
+:::{#fig-aic-bic-lrt-thresholds}
+
+```{r}
+#| label: aic-bic-lrt-thresholds-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   A density curve that falls from 0.5 at a statistic of 0 toward 0 at 12.
+#|   A point on the horizontal axis marks the observed statistic, 3.
+#|   Dashed vertical lines mark the AIC threshold at 4
+#|   and the BIC threshold at about 9.2, both to the right of the point.
+library(ggplot2)
+criterion_thresholds <- c(AIC = 4, BIC = bic_threshold)
+chi_square_args <- list(df = 2)
+plot_range <- c(0, 12)
+threshold_labels <- tibble::enframe(
+  criterion_thresholds,
+  name = "criterion",
+  value = "threshold"
+)
+
+ggplot() +
+  geom_function(fun = dchisq, args = chi_square_args, xlim = plot_range) +
+  geom_vline(
+    data = threshold_labels,
+    aes(xintercept = threshold),
+    linetype = "dashed"
+  ) +
+  geom_text(
+    data = threshold_labels,
+    aes(x = threshold, y = 0.4, label = criterion),
+    hjust = -0.2
+  ) +
+  annotate("point", x = 3, y = 0, size = 3) +
+  labs(x = "Likelihood ratio test statistic", y = "Density")
+```
+
+Approximate [density](@pds:def-pdf) of the [likelihood ratio test statistic](#def-lrt-statistic)
+when the two extra [parameters](@sds:def-population-parameter) are 0.
+The dot marks the value for models A and B, 3.
+Each dashed line marks the value that it must pass
+before that criterion prefers model B,
+for $\nobs = 100$.
+
+:::
+
+::::

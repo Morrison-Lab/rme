@@ -1,64 +1,60 @@
 :::{#exm-aic-lrt}
-#### The significance levels implied by AIC and BIC
+#### The significance level implied by AIC
 
-Suppose model A in @exm-aic-bic-compare is nested in model B,
-so model B adds $k = 2$ parameters.
-The likelihood ratio statistic is
+<!-- no-figure: one comparison of two numbers -->
+
+Suppose that model A in @exm-aic-bic-compare is [nested](@sds:def-nested-regression-models) in model B,
+which adds $k = 2$ [parameters](@sds:def-population-parameter).
+Their [likelihood ratio test statistic](#def-lrt-statistic) is
 
 $$
 \ba
-G^2
-&= 2\paren{-118.5 - (-120.0)}
-&& \text{(definition of } G^2 \text{)} \\
-&= 2 \cdot 1.5
-&& \text{(subtract)} \\
+\lrstat
+&\eqdef 2 \devof{\est{\llik}_B}{\est{\llik}_A}
+&& \text{(definition of } \lrstat \text{)}
+\\
+&= 2 \paren{-118.5 - (-120.0)}
+&& \text{(substitute)}
+\\
+&= 2 \cd 1.5
+&& \text{(subtract)}
+\\
 &= 3
 && \text{(multiply)}
 \ea
-$$
+$$ {#eq-aic-lrt-statistic}
 
-By @thm-aic-lrt,
-AIC prefers model B only if $G^2 > 2k = 4$,
-and BIC (with $n = 100$) only if $G^2 > 2 \logf{100} \approx 9.21$.
-Since $G^2 = 3$ clears neither threshold,
-both criteria prefer model A,
-matching @exm-aic-bic-compare.
+According to @thm-aic-lrt,
+[AIC](@sds:def-aic) prefers model B only if
+$\lrstat$ is greater than $2k = 4$.
+It is 3,
+so AIC prefers model A,
+as in @exm-aic-bic-compare.
 
-Under $H_0$ (the $k = 2$ extra parameters are zero),
-$G^2$ approximately follows a $\chi^2_2$ distribution,
-which is the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with mean 2,
-so $\P(\chi^2_2 > c) = \expf{-c/2}$.
-Choosing model B whenever AIC prefers it
-therefore acts like a likelihood ratio test at level
+Suppose that the [null hypothesis](@sds:def-null-hypothesis) holds,
+so that the two extra parameters are 0.
+Then [Wilks' theorem](@sds:thm-wilks) says that $\lrstat$ approximately follows a [$\chi^2$ distribution](@sds:def-chi-square-dist)
+with 2 [degrees of freedom](@sds:def-chi-square-dist).
+That distribution is the [exponential distribution](@pds:def-exponential) with [mean](@pds:def-expectation) 2.
+Choosing model B
+whenever AIC prefers it
+therefore acts like a [likelihood ratio test](#def-lrt) at this [significance level](@sds:def-significance-level):
 
 $$
 \ba
-\P(\chi^2_2 > 4)
-&= \expf{-4/2}
-&& \text{(} \chi^2_2 \text{ tail probability with } c = 2k = 4 \text{)} \\
+\Prf{\lrstat > 4}
+&\approx \expf{-4/2}
+&& \text{(exponential survival function)}
+\\
 &= \expf{-2}
-&& \text{(divide)} \\
+&& \text{(divide)}
+\\
 &\approx 0.135
 && \text{(evaluate)}
 \ea
-$$
+$$ {#eq-aic-implied-level}
 
-and choosing by BIC acts like a test at level
-
-$$
-\ba
-\P(\chi^2_2 > 2 \logf{100})
-&= \expf{-2 \logf{100} / 2}
-&& \text{(} \chi^2_2 \text{ tail probability with } c = 2 \logf{100} \text{)} \\
-&= \expf{-\logf{100}}
-&& \text{(cancel the 2s)} \\
-&= \frac{1}{100}
-&& \text{(} \expf{-\logf{a}} = 1/a \text{)}
-\ea
-$$
-
-AIC is a more lenient threshold than the conventional $\alpha = 0.05$,
-which is one reason it tends to select larger models,
-while BIC's implied level shrinks as $n$ grows.
+This level is higher than the usual 0.05,
+which is one reason that AIC often selects [larger models](@sds:def-nested-regression-models).
 
 :::
