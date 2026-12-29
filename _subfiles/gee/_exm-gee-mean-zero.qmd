@@ -43,7 +43,8 @@ from two [generalized estimating equations](#def-gee) fits to the cattle [data](
 The [exchangeable](#def-exchangeable-correlation) fit [estimates](@sds:def-estimate) a positive [correlation](@pds:def-correlation) between animals in the same herd,
 so the [independence](@pds:def-indpt) version is probably wrong.
 @thm-gee-mean-zero says that its equations still have mean zero if the model for the mean is right,
-so both sets of [odds ratios](#def-OR) in @tbl-gee-working-correlations estimate the same quantities.
-They are not equal, because the two versions weight the herds in different ways,
+so the true [coefficients](#def-linear-predictor) and the true [odds ratios](#def-OR) are the same for both versions.
+The [estimated](@sds:def-estimate) odds ratios in @tbl-gee-working-correlations are not equal,
+because the two versions weight the herds differently,
 and the [data](@sds:def-data-set) have only `r nlevels(cbpp$herd)` herds.
 :::
