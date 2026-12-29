@@ -32,13 +32,14 @@ $$
 Z_k
 \eqdef
 \frac{\eth_k-\theta_{k,0}}{\HSE{\eth_k}}
-\ddist
-\ndist{0,1}
-\qquad
-\text{under }H_0:\theta_k=\theta_{k,0}
-\qquad
-z_k\text{ = observed }Z_k
 $$
+
+$$
+Z_k \ddist \ndist{0,1}
+\text{ under }H_0:\th_k=\th_{k,0}
+$$
+
+Let $z_k$ be the observed value of $Z_k$.
 
 $$
 \ba

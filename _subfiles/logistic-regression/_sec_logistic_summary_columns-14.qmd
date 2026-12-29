@@ -1,14 +1,10 @@
-:::{style="column-count: 2; column-gap: 2em;"}
-
 **[Conditional risk](#def-cond-predicted-risk)**
 
 $$
-\ba
-&\probf{\trtvar, z}
-\\
-&\quad = \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}
-\ea
+\probf{\trtvar, z} = \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}
 $$ {#eq-summary-cond-risk}
+
+:::{style="column-count: 2; column-gap: 2em;"}
 
 **[Conditional risk difference](#def-cond-rd)** and **[conditional risk ratio](#def-cond-rrr)**
 

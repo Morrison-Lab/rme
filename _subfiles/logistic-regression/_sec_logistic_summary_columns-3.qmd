@@ -14,14 +14,26 @@ $$\logodds = \logitf{\prob}$$
 $$\odds = \expf{\logodds},
 \qquad \prob = \frac{\expf{\eta}}{1+\expf{\eta}}$$
 
-**Expit / inverse-logit function, and equivalent expressions** ([def](#def-expit), [thm](#thm-expit-expressions))
-$$\expit(\logodds) \eqdef \invoddsf{\expf{\logodds}}
-= \frac{\exp{\logodds}}{1+\exp{\logodds}} = (1 + \exp{-\logodds})^{-1}$$
+**[Expit / inverse-logit function](#def-expit)**
+$$\expit(\logodds) = \invoddsf{\expf{\logodds}}$$
+
+**[Expit, expanded](#thm-expit-expressions)**
+$$
+\ba
+\expitf{\logodds} &= \frac{\exp{\logodds}}{1+\exp{\logodds}} \\
+&= \invn{\paren{1 + \exp{-\logodds}}}
+\ea
+$$
 
 **Probability as expit** ([thm](#thm-expit-prob-logodds))
 $$\prob = \expitf{\logodds}$$ {#eq-prob-as-expit}
 
 **Logit and expit are inverses** ([thm](#thm-logit-expit))
-$$\logitf{\expitf{\logodds}} = \logodds \qquad \expitf{\logitf{\pi}} = \pi$$
+$$
+\ba
+\logitf{\expitf{\logodds}} &= \logodds \\
+\expitf{\logitf{\pi}} &= \pi
+\ea
+$$
 
 :::

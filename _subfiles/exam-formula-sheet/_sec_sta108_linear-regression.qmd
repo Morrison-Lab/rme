@@ -4,23 +4,22 @@ $$
 t_k
 \eqdef
 \frac{\eb_k-\beta_{k,0}}{\HSE{\eb_k}}
-\ddist
-t_{n-p}
-\qquad
-\text{under }H_0:\beta_k=\beta_{k,0}
-\qquad
-t_k^{\text{obs}}\text{ = observed }t_k
 $$
 
 $$
-\text{CI}_{1-\alpha}(\beta_k)
-=
-\sb{
+t_k \ddist t_{\nobs-p}
+\text{ under }H_0:\b_k=\b_{k,0}
+$$
+
+Let $t_k^{\text{obs}}$ be the observed value of $t_k$.
+
+The $1-\alpha$ confidence interval for $\b_k$ is:
+
+$$
 \eb_k
 \pm
 t_{n-p}\paren{1-\frac{\alpha}{2}}
 \HSE{\eb_k}
-}
 $$
 
 Let $T_{n-p}\sim t_{n-p}$.
@@ -36,15 +35,13 @@ p\text{-value}
 \ea
 $$
 
+The $1-\alpha$ confidence interval for $\mean\paren{\vxs}$ is:
+
 $$
-\text{CI}_{1-\alpha}\paren{\mu\paren{\vxs}}
-=
-\sb{
 \hat{\mu}\paren{\vxs}
 \pm
 t_{n-p}\paren{1-\frac{\alpha}{2}}
 \HSE{\hat{\mu}\paren{\vxs}}
-}
 $$
 
 $Y^*$ denotes a new observation
@@ -52,26 +49,27 @@ $Y^*$ denotes a new observation
 with corresponding covariate pattern $\vxs$.
 Let $\hat{Y}^* \eqdef \hat{\mu}\paren{\vxs}$.
 
+The $1-\alpha$ prediction interval for $\Outvar^*$ given $\vxs$ is:
+
 $$
-\text{PI}_{1-\alpha}\paren{Y^*|\vxs}
-=
-\sb{
 \hat{Y}^*
 \pm
 t_{n-p}\paren{1-\frac{\alpha}{2}}
 \HSE{Y^*-\hat{Y}^*}
-}
 $$
 
 $$
-\HSE{Y^*-\hat{Y}^*}
-=
-\es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+\ba
+&\eSEf{\Outvar^*-\hat{\Outvar}^*} \\
+&\quad = \es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+\ea
 $$
 
 $$
-\Var{Y^* - \hat{Y}^*}
-= \sigma^2\paren{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+\ba
+&\Var{\Outvar^* - \hat{\Outvar}^*} \\
+&\quad = \resvar \cd \paren{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+\ea
 $$
 
 Let $\hat{\Sigma} \eqdef \eVar{\eb} = \es^2(\mX'\mX)^{-1}$.
