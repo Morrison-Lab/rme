@@ -1,0 +1,3 @@
+:::: notes
+[Odds ratios](#def-OR) have a special property: we can swap a covariate with the outcome, and the odds ratio remains the same.
+::::

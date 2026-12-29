@@ -1,0 +1,22 @@
+:::{#thm-conditional-OR-swap}
+
+#### Swapping the outcome and the condition does not change a conditional odds ratio
+
+Let $A$, $B$, and $C$ be three [events](@pds:def-event).
+Suppose that, given $C$, the four combinations of the first two ($A$ or not, with $B$ or not)
+all have positive [conditional probability](@pds:def-conditional-prob).
+Then, given $C$,
+the [odds ratio](#def-OR) of $A$ comparing $B$ with not $B$
+equals the odds ratio of $B$ comparing $A$ with not $A$:
+
+$$\ror(A \given B,C) = \ror(B \given A,C)$$ {#eq-conditional-or-swap}
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+
+{{< include _subfiles/logistic-regression/prf-conditional-OR-reversible.qmd >}}
+
+:::

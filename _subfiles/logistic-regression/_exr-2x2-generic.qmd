@@ -1,0 +1,10 @@
+:::{#exr-2x2-generic}
+
+#### Reversibility in a two-by-two table
+
+@tbl-2x2-generic gives the [counts](@sds:def-count) of [events](@pds:def-event) and non-events
+for exposed and unexposed people.
+
+Show that $\eror(Exposed, Unexposed) = \eror(Event, \neg Event)$.
+
+:::

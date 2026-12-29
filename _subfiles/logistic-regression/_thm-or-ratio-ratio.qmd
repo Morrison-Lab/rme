@@ -1,0 +1,35 @@
+:::{#thm-or-ratio-ratio}
+
+#### An odds ratio is a ratio of ratios of probabilities
+
+Let $\odds_1$ and $\odds_2$ be the [odds](#def-odds) of two [events](@pds:def-event)
+with [probabilities](@pds:def-probability) $\prob_1$ and $\prob_2$,
+neither of which is 0 or 1.
+Then the [odds ratio](#def-OR) is the [ratio](@mds:def-ratio) of two ratios,
+each a probability divided by one minus that probability:
+
+$$
+\ratio(\odds_1, \odds_2)
+= \frac{\paren{\frac{\prob_1}{1-\prob_1}}}{\paren{\frac{\prob_2}{1-\prob_2}}}
+$$ {#eq-or-ratio-ratio}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+This proof uses @def-OR and @thm-prob-to-odds:
+
+$$
+\ba
+\ratio(\odds_1, \odds_2)
+&\eqdef \frac{\odds_1}{\odds_2}
+&& \text{(definition of the odds ratio)}
+\\
+&= \frac{\paren{\frac{\prob_1}{1-\prob_1}}}{\paren{\frac{\prob_2}{1-\prob_2}}}
+&& \text{(each odds from its probability)}
+\ea
+$$ {#eq-or-ratio-ratio-proof}
+
+:::
