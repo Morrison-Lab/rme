@@ -1,38 +1,56 @@
-:::{#thm-ipw-identification}
-#### Identification by inverse probability weighting
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
 
-For $a \in \cb{0, 1}$, write
-$\pi_a(\vec{l}) \eqdef \Pf{A = a \mid \vec{L} = \vec{l}}$,
-so that $\pi_1 = e$ and $\pi_0 = 1 - e$.
-If [consistency](#def-consistency),
-conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
-and [positivity](#def-positivity) hold, then
+:::{#thm-ipw-identification}
+#### Weighting by the inverse probability of treatment gives the mean potential outcome
+
+Suppose that [consistency](#def-consistency),
+[exchangeability](#def-exchangeability) given $\vec{L}$,
+and [positivity](#def-positivity) hold.
+Then for each [treatment](@pds:def-exposure) level $a \in \cb{0, 1}$,
+the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$ is the [mean](@pds:def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $a$,
+with each [outcome](#def-outcome) weighted by the [reciprocal](@mcs:def-reciprocal) of the [conditional probability](@pds:def-conditional-prob) of receiving $a$
+[@hernan2020causal, p. 23]:
 
 $$
-\E{Y(a)} = \E{\frac{\indicp{A = a} \, Y}{\pi_a(\vec{L})}}
+\E{\Outvar(a)} = \E{\frac{\indicp{\Trtvar = a} \, \Outvar}{\condPr{\Trtvar = a}{\vec{L}}}}
 $$ {#eq-ipw-identification}
+
+The [denominator](@mds:def-denominator) is the [propensity score](#def-propensity-score) $e(\vec{L})$ for $a = 1$,
+and $1 - e(\vec{L})$ for $a = 0$.
 
 :::
 
 ::: proof
+Start from the right side of @eq-ipw-identification:
+
 $$
 \ba
-\E{\frac{\indicp{A = a} \, Y}{\pi_a(\vec{L})}}
-&= \E{\E{\frac{\indicp{A = a} \, Y}{\pi_a(\vec{L})} \mid \vec{L}}}
-&& \text{(law of total expectation)} \\
-&= \E{\frac{1}{\pi_a(\vec{L})} \E{\indicp{A = a} \, Y \mid \vec{L}}}
-&& \text{(pull out } 1 / \pi_a(\vec{L}) \text{, which positivity keeps finite)} \\
-&= \E{\frac{1}{\pi_a(\vec{L})} \E{\indicp{A = a} \, Y(a) \mid \vec{L}}}
-&& \text{(consistency: } Y = Y(a) \text{ when } A = a \text{)} \\
-&= \E{\frac{1}{\pi_a(\vec{L})} \E{\indicp{A = a} \mid \vec{L}} \E{Y(a) \mid \vec{L}}}
-&& \text{(conditional exchangeability: } A \ind Y(a) \mid \vec{L} \text{)} \\
-&= \E{\frac{1}{\pi_a(\vec{L})} \pi_a(\vec{L}) \E{Y(a) \mid \vec{L}}}
-&& \text{(} \E{\indicp{A = a} \mid \vec{L}} = \Pf{A = a \mid \vec{L}} \text{)} \\
-&= \E{\E{Y(a) \mid \vec{L}}}
-&& \text{(cancel } \pi_a(\vec{L}) \text{)} \\
-&= \E{Y(a)}
+&\E{\frac{\indicp{\Trtvar = a} \, \Outvar}{\condPr{\Trtvar = a}{\vec{L}}}}
+\\
+&= \E{\condE{\frac{\indicp{\Trtvar = a} \, \Outvar}{\condPr{\Trtvar = a}{\vec{L}}}}{\vec{L}}}
+&& \text{(law of total expectation)}
+\\
+&= \E{\frac{\condE{\indicp{\Trtvar = a} \, \Outvar}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
+&& \text{(the denominator is fixed, given $\vec{L}$)}
+\\
+&= \E{\frac{\condE{\indicp{\Trtvar = a} \, \Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
+&& \text{(consistency)}
+\\
+&= \E{\frac{\condE{\indicp{\Trtvar = a}}{\vec{L}} \, \condE{\Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
+&& \text{(exchangeability given $\vec{L}$)}
+\\
+&= \E{\frac{\condPr{\Trtvar = a}{\vec{L}} \, \condE{\Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
+&& \text{(mean of an indicator)}
+\\
+&= \E{\condE{\Outvar(a)}{\vec{L}}}
+&& \text{(cancel)}
+\\
+&= \E{\Outvar(a)}
 && \text{(law of total expectation)}
 \ea
-$$
+$$ {#eq-ipw-identification-steps}
 
+[Consistency](#def-consistency) replaces the [outcomes](#def-outcome) of the people who received $a$,
+and the [indicator](@sds:def-indicator-variable) is 0 for everyone else.
+[Positivity](#def-positivity) keeps every [denominator](@mds:def-denominator) greater than 0.
 :::
