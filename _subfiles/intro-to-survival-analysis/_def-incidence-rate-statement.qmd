@@ -3,7 +3,7 @@
 
 Given a [population](@sds:def-population) of $N$ individuals indexed by $i$,
 each with their own [hazard rate](#def-hazard) $\haz_i(t)$,
-the **incidence rate** for that population is the mean hazard rate:
+the **incidence rate** for that population is the mean hazard rate [@wikipedia_incidence_rate]:
 
 $$\incidence(t) \eqdef \avgiN \haz_i(t)$$ {#eq-def-incidence-rate}
 
