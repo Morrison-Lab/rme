@@ -2,58 +2,81 @@
 #### Shrinkage of county mean radon levels
 
 @exm-partial-pooling fits the [random-intercept model](#def-one-way-re) to the radon [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
-Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) parameters are:
+The weight in @thm-partial-pooling needs its [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter)
+and the sizes and [sample means](@sds:def-sample-mean) of the counties:
 
 ```{r}
 #| label: radon-lmer0
 #| code-fold: show
-VarCorr(radon_lmer0) |> as.data.frame()
-fixef(radon_lmer0)
+radon_vc <- as.data.frame(VarCorr(radon_lmer0))$vcov
+radon_mean <- fixef(radon_lmer0)[[1]]
+aitkin_n <- radon_n[["AITKIN"]]
+aitkin_mean <- radon_ybar[["AITKIN"]]
+aitkin_own <- aitkin_n / radon_vc[2]
+aitkin_overall <- 1 / radon_vc[1]
+aitkin_w <- aitkin_own / (aitkin_own + aitkin_overall)
+aitkin_pp <- aitkin_w * aitkin_mean + (1 - aitkin_w) * radon_mean
+c(weight = aitkin_w, estimate = aitkin_pp)
 ```
 
-The estimates are
-$\est\mu \approx 1.350$,
-$\est\sigma_\alpha^2 \approx 0.0886$,
-and $\est\sigma^2 \approx 0.587$.
-Aitkin County has $n_j = 4$ houses with sample mean $\bar{y}_j \approx 0.715$.
-Plugging these estimates into @thm-partial-pooling:
+The [estimates](@sds:def-estimate) are
+$\emean \approx `r round(radon_mean, 3)`$,
+$\est\sigma_\alpha^2 \approx `r round(radon_vc[1], 4)`$,
+and $\evarpar \approx `r round(radon_vc[2], 3)`$.
+Aitkin County has $\groupsize{j} = `r aitkin_n`$ houses with [sample mean](@sds:def-sample-mean) $\bar{\outvar}_j \approx `r round(aitkin_mean, 3)`$.
+Its weight is
 
 $$
 \ba
 w_j
-&= \frac{4 / 0.587}{4 / 0.587 + 1 / 0.0886}
-&& \text{(substitute the estimates)}
+&= \frac{\groupsize{j} / \evarpar}{\groupsize{j} / \evarpar + 1 / \est\sigma_\alpha^2}
+&& \text{(use the estimates in the theorem)}
 \\
-&\approx \frac{6.81}{6.81 + 11.29}
+&\approx \frac{`r aitkin_n` / `r round(radon_vc[2], 3)`}{`r aitkin_n` / `r round(radon_vc[2], 3)` + 1 / `r round(radon_vc[1], 4)`}
+&& \text{(substitute the numbers)}
+\\
+&\approx \frac{`r round(aitkin_own, 2)`}{`r round(aitkin_own, 2)` + `r round(aitkin_overall, 2)`}
 && \text{(divide)}
 \\
-&\approx 0.377
+&\approx `r round(aitkin_w, 3)`
 && \text{(divide)}
+\ea
+$$ {#eq-radon-shrinkage-weight}
+
+and its [partial-pooling](#def-partial-pooling) estimate is
+
+$$
+\ba
+\emean_j
+&= w_j \bar{\outvar}_j + (1 - w_j) \emean
+&& \text{(the weighted average)}
 \\
-\est\mu_j
-&\approx 0.377 \times 0.715 + 0.623 \times 1.350
-&& \text{(substitute into the weighted average)}
+&\approx `r round(aitkin_w, 3)` \times `r round(aitkin_mean, 3)` + `r round(1 - aitkin_w, 3)` \times `r round(radon_mean, 3)`
+&& \text{(substitute the numbers)}
 \\
-&\approx 1.111
+&\approx `r round(aitkin_pp, 3)`
 && \text{(multiply and add)}
 \ea
 $$ {#eq-radon-shrinkage}
 
 Aitkin County's estimate moves most of the way from its own mean toward the overall mean.
-In contrast, Hennepin County has $n_j = 105$ houses,
-so its weight is about 0.94 and its estimate barely moves.
 The same calculation for every county
-reproduces the estimates that `lme4` reports:
+reproduces the estimates that `lme4` reports,
+apart from rounding in the computer:
 
 ```{r}
 #| label: radon-shrinkage-check
 #| code-fold: show
-radon_vc <- as.data.frame(VarCorr(radon_lmer0))$vcov
 radon_w <- (radon_n / radon_vc[2]) /
   (radon_n / radon_vc[2] + 1 / radon_vc[1])
-radon_pp <- radon_w * radon_ybar + (1 - radon_w) * fixef(radon_lmer0)
-max(abs(radon_pp - coef(radon_lmer0)$county[, 1]))
+radon_pp <- radon_w * radon_ybar + (1 - radon_w) * radon_mean
+radon_gaps <- abs(radon_pp - radon_partial)
+max(radon_gaps)
 ```
+
+In contrast to Aitkin County,
+Hennepin County has $\groupsize{j} = `r radon_n[["HENNEPIN"]]`$ houses,
+so its weight is about `r round(radon_w[["HENNEPIN"]], 2)` and its estimate barely moves.
 
 @fig-radon-shrinkage shows the estimates of every county.
 
