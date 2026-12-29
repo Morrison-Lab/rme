@@ -2,28 +2,101 @@
 
 #### A marginal mean under an identity link
 
-Suppose
-$\eta_0 = 0.1$, $\b_X = 0.05$ and $\b_C = 0.1$ in the identity-link model of @eq-or-objections-identity-model,
-and $\Ef{C|X=x} = 1 + 0.5 x$,
-so that $\gamma_0 = 1$ and $\gamma_x = 0.5$.
-The code below computes $\Ef{Y|X=2}$ by substituting $\Ef{C|X=2}$ into the model,
-and from the formula of @thm-marginal-mean-nonindep:
-
 ```{r}
 #| label: exm-marginal-mean-nonindep-calc
-#| code-fold: show
+#| include: false
 ex_eta0 <- 0.1
 ex_bX <- 0.05
 ex_bC <- 0.1
 ex_g0 <- 1
 ex_gx <- 0.5
 ex_x <- 2
-ex_direct <- ex_eta0 + ex_bX * ex_x + ex_bC * (ex_g0 + ex_gx * ex_x)
-ex_formula <- (ex_eta0 + ex_bC * ex_g0) + (ex_bX + ex_bC * ex_gx) * ex_x
+ex_int <- ex_eta0 + ex_bC * ex_g0
+ex_extra <- ex_bC * ex_gx
+ex_slope <- ex_bX + ex_extra
+ex_ec <- ex_g0 + ex_gx * ex_x
+ex_prod <- ex_slope * ex_x
+ex_formula <- ex_int + ex_prod
+ex_direct <- ex_eta0 + ex_bX * ex_x + ex_bC * ex_ec
 ```
 
-The direct calculation gives `r ex_direct`
-and the formula gives `r ex_formula`,
-so the two agree.
+Suppose that the [coefficients](#def-linear-predictor) of the [identity-link](#def-link-function) model in @eq-or-objections-identity-model are
+$\eta_0 = `r ex_eta0`$, $\b_\Predvar = `r ex_bX`$, and $\b_C = `r ex_bC`$.
+Suppose also that the [conditional mean](@pds:def-cond-expectation) of $C$
+has [intercept term](@mds:def-intercept-term) $\gamma_0 = `r ex_g0`$
+and [slope](@mds:def-slope) $\gamma_\predvar = `r ex_gx`$.
+Then @thm-marginal-mean-nonindep gives the [marginal](@pds:def-marginal) mean at $\predvar = `r ex_x`$:
+
+$$
+\ba
+\condE{\Outvar}{\Predvar=`r ex_x`}
+&= (\eta_0 + \b_C \gamma_0) + (\b_\Predvar + \b_C \gamma_\predvar) \cdot `r ex_x`
+&& \text{(marginal mean)}
+\\ &= (`r ex_eta0` + `r ex_bC` \cdot `r ex_g0`) + (`r ex_bX` + `r ex_bC` \cdot `r ex_gx`) \cdot `r ex_x`
+&& \text{(substitute the values)}
+\\ &= `r ex_int` + `r ex_slope` \cdot `r ex_x`
+&& \text{(simplify each bracket)}
+\\ &= `r ex_int` + `r ex_prod`
+&& \text{(multiply)}
+\\ &= `r ex_formula`
+&& \text{(add)}
+\ea
+$$ {#eq-exm-marginal-mean-nonindep}
+
+We can check this value in the model itself.
+At $\predvar = `r ex_x`$, the mean of $C$ is $`r ex_g0` + `r ex_gx` \cdot `r ex_x` = `r ex_ec`$.
+The [risk](#def-risk-epi) at $c = `r ex_ec`$ is
+$`r ex_eta0` + `r ex_bX` \cdot `r ex_x` + `r ex_bC` \cdot `r ex_ec` = `r ex_direct`$,
+the same number.
+
+@fig-marginal-mean-nonindep shows why the marginal slope is larger than the slope $\b_\Predvar$ at one value of $C$.
+As $\predvar$ grows, the mean of $C$ grows too,
+so the marginal mean climbs from the line for $c = 1$ to the line for $c = 3$.
+
+:::{#fig-marginal-mean-nonindep}
+
+```{r}
+#| label: marginal-mean-nonindep-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Four straight lines of the mean outcome against x from 0 to 4.
+#|   Three are parallel: at c = 1 from 0.2 to 0.4, at c = 2 from 0.3
+#|   to 0.5, and at c = 3 from 0.4 to 0.6. The fourth, averaged over
+#|   C and drawn solid, is steeper. It starts on the c = 1 line at x = 0, crosses the
+#|   c = 2 line at x = 2, and ends on the c = 3 line at x = 4.
+library(ggplot2)
+marg_x <- seq(0, 4, by = 0.05)
+marg_linetypes <- c(
+  "At c = 1" = "dashed",
+  "At c = 2" = "dotted",
+  "At c = 3" = "dotdash",
+  "Averaged over C" = "solid"
+)
+marg_lines <- tidyr::expand_grid(c = 1:3, x = marg_x) |>
+  dplyr::mutate(
+    mean = ex_eta0 + ex_bX * x + ex_bC * c,
+    line = paste("At c =", c)
+  )
+marg_average <- tibble::tibble(
+  x = marg_x,
+  mean = ex_int + ex_slope * x,
+  line = "Averaged over C"
+)
+dplyr::bind_rows(marg_lines, marg_average) |>
+  ggplot() +
+  aes(x = x, y = mean, color = line, linetype = line) +
+  geom_line(linewidth = 1) +
+  expand_limits(y = 0) +
+  scale_linetype_manual(values = marg_linetypes) +
+  labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Mean of $\Outvar$ against $\predvar$ in an [identity-link](#def-link-function) model,
+at three values of $C$ and averaged over $C$.
+The mean of $C$ rises from 1 at $\predvar = 0$ to 3 at $\predvar = 4$.
+
+:::
 
 :::
