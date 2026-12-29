@@ -1,7 +1,7 @@
 :::{#def-predicted-value}
 #### Predicted value
 
-<!-- wiktionary-link: no-entry: predicted value -->
+<!-- wiktionary-link: wrong-sense: predicted value -->
 
 The **predicted value** $\eoutvar$ of an [outcome](#def-outcome) $\Outvar$ at the [covariate pattern](@sds:def-covariate-pattern) $\vx$
 is the [estimate](@sds:def-estimate) of its [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vX = \vx}$ from a [fitted](@sds:def-fitted-model) [regression model](#def-regression-model):

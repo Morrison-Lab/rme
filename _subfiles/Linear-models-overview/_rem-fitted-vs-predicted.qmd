@@ -2,8 +2,9 @@
 #### Fitted values versus predicted values
 <!-- one-point-remark-ok: the paragraphs all explain the single contrast between fitted and predicted values -->
 
-[Fitted values](#def-fitted-value) and predicted values use the same formula,
-but they answer different questions:
+[Fitted values](#def-fitted-value) and [predicted values](#def-predicted-value) use the same formula,
+which is $\tprod{\vx}{\evb}$ in a [linear regression model](@sds:def-linear-regression), according to @prp-predicted-value-linear.
+However, they answer different questions:
 
 - A **fitted value** $\eoutvar_i$ describes an [observation](@sds:def-observation) that is already in the dataset.
   Its [outcome](#def-outcome) $\outvari$ helped determine $\eb$,

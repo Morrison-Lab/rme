@@ -6,6 +6,9 @@ the [predicted value](#def-predicted-value) $\eoutvar$ at the [covariate pattern
 
 $$\eoutvar = \tprod{\vx}{\evb}$$ {#eq-predicted-value-linear}
 
+Here $\vx = \tp{(1, \predvar_1, \ldots, \predvar_p)}$ starts with a 1 for the [intercept term](@mds:def-intercept-term),
+and $\evb = \tp{(\eb_0, \eb_1, \ldots, \eb_p)}$.
+
 :::
 
 ::: proof
@@ -18,7 +21,7 @@ $$
 && \text{(definition of the predicted value)}
 \\
 &= \eb_0 + \eb_1 \predvar_1 + \cdots + \eb_p \predvar_p
-&& \text{(linear regression model)}
+&& \text{(linear model, estimated coefficients)}
 \\
 &= \eb_0 \cd 1 + \eb_1 \predvar_1 + \cdots + \eb_p \predvar_p
 && \text{(multiply by 1)}
