@@ -1,0 +1,15 @@
+:::{#tbl-s-arguments}
+
+| Argument | What it controls | When to change from default |
+|:--|:--|:--|
+| `bs` | basis type (`"tp"`, `"cr"`, `"ps"`, ...) | rarely; `"tp"` is the default and the safe choice |
+| `k` | basis dimension (max EDF + 1) | when `gam.check()` flags `k-index < 1` |
+| `by` | factor for per-level smooths | predictor-by-factor interactions |
+| `id` | label for sharing smoothness across smooths | when two or more smooths should share a single $\l$, e.g. `s(x1, id = 1) + s(x2, id = 1)` |
+| `m` | order of the penalty derivative | rarely; default penalizes 2nd derivative |
+| `pc` | place where the smooth must equal 0 | when you need the smooth to pass through 0 at a chosen $\predvar$ |
+
+Arguments of the function `mgcv::s()`,
+which adds a smooth term to a [GAM](#def-gam).
+
+:::

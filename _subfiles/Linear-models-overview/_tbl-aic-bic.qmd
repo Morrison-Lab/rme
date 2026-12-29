@@ -1,0 +1,11 @@
+:::{#tbl-aic-bic}
+
+| Criterion | Penalty per parameter | Tends to select |
+|:----------|:--------------------:|:----------------|
+| [AIC](@sds:def-aic)       | $2$                  | larger models   |
+| [BIC](@sds:def-bic)       | $\logf{\nobs}$            | smaller models  |
+
+Penalties of [AIC](@sds:def-aic) and [BIC](@sds:def-bic),
+and the size of model that each one tends to select.
+
+:::

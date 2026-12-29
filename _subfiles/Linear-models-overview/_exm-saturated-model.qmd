@@ -1,32 +1,66 @@
 :::{#exm-saturated-model}
 #### Saturated model for a small dataset
 
-Suppose we observe $n = 6$ outcomes at $q = 3$ covariate patterns $x \in \{0, 1, 2\}$,
-with two replicates (@def-replicates) per pattern:
+Take six hypothetical [observations](@sds:def-observation)
+at three [covariate patterns](@sds:def-covariate-pattern), $\predvar \in \set{0, 1, 2}$,
+with two [replicates](#def-replicates) per pattern.
+@tbl-saturated-model and @fig-saturated-model show them.
 
-| $x$ | $y$ values | pattern mean $\bar{y}_x$ |
-|-----|------------|--------------------------|
+:::{#tbl-saturated-model}
+
+| $\predvar$ | [Outcomes](#def-outcome) | Mean outcome, $\emean_{\predvar}$ |
+|:---:|:----------:|:------------------------:|
 | 0   | 1, 3       | $(1 + 3)/2 = 2$          |
 | 1   | 5, 7       | $(5 + 7)/2 = 6$          |
 | 2   | 6, 8       | $(6 + 8)/2 = 7$          |
 
-The Gaussian saturated model for these data has three mean parameters,
-$\mu_0$, $\mu_1$, and $\mu_2$, plus one variance parameter $\sigma^2$.
-Its maximum likelihood estimates of the means are the pattern means:
-$\est{\mu}_0 = 2$, $\est{\mu}_1 = 6$, and $\est{\mu}_2 = 7$.
+[Outcomes](#def-outcome) of six hypothetical [observations](@sds:def-observation),
+and their [mean](@sds:def-sample-mean) at each of the three [covariate patterns](@sds:def-covariate-pattern).
+
 :::
 
-{{< slidebreak >}}
+::: {#fig-saturated-model}
 
-:::{#exm-not-saturated-model}
-#### A model that is not saturated (counterexample)
+```{r}
+#| label: saturated-model-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Six dots, two at each covariate value 0, 1, and 2.
+#|   A short horizontal bar halfway between each pair marks its mean.
+#|   The bars are at 2, 6, and 7, and a dashed straight line misses all three.
+saturated_example <- tibble::tribble(
+  ~x, ~y,
+  0, 1,
+  0, 3,
+  1, 5,
+  1, 7,
+  2, 6,
+  2, 8
+)
+saturated_example |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_smooth(
+    method = "lm", formula = y ~ x, se = FALSE,
+    color = "black", linetype = "dashed", linewidth = 0.5
+  ) +
+  ggplot2::stat_summary(
+    fun = mean, geom = "crossbar", width = 0.3, color = "#D55E00"
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::labs(x = "Covariate x", y = "Outcome y") +
+  ggplot2::theme_bw()
+```
 
-For the same data as @exm-saturated-model,
-the simple linear regression model $\E{Y \mid X = x} = \b_0 + \b_1 x$
-has only $p = 2$ mean parameters,
-fewer than the $q = 3$ covariate patterns.
-Because the three pattern means $2$, $6$, and $7$ do not lie on a straight line
-(the differences between consecutive means are $6 - 2 = 4$ and $7 - 6 = 1$, which are unequal),
-no choice of $\b_0$ and $\b_1$ reproduces all three pattern means,
-so this model is not saturated.
+Six hypothetical [observations](@sds:def-observation) (dots).
+The bars mark the [fitted values](#def-fitted-value) of the [saturated model](#def-saturated-model),
+and the dashed line is the [least-squares](@sds:def-ols) straight line.
+
+:::
+
+The Gaussian [saturated model](#def-saturated-model) for these data has three mean parameters,
+$\mean_0$, $\mean_1$, and $\mean_2$, plus one [variance](@pds:def-variance) parameter $\varpar$.
+The [maximum likelihood estimate](@sds:def-mle) of each mean parameter
+is the [mean](@sds:def-sample-mean) [outcome](#def-outcome) of its pattern in @tbl-saturated-model.
 :::
