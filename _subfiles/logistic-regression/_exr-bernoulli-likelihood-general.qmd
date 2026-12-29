@@ -1,0 +1,10 @@
+:::{#exr-bernoulli-likelihood-general}
+#### Derive the likelihood of independent binary outcomes
+
+Let $\Outvar_1, \ldots, \Outvar_{\nobs}$ be [mutually independent](@pds:def-indpt) [binary outcomes](@sds:def-binary-var),
+and let $\prob_i$ be the [probability](@pds:def-probability) that $\Outvar_i = 1$,
+which can be different for each [observation](@sds:def-observation) $i$.
+
+Derive the [likelihood](@sds:def-lik) of the [observed values](@pds:def-realization) $\outvar_1, \ldots, \outvar_{\nobs}$
+as a function of $\vprob = \tp{\paren{\prob_1, \ldots, \prob_{\nobs}}}$.
+:::

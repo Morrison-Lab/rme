@@ -1,19 +1,19 @@
 :::{#thm-bernoulli-lik-general}
+#### The likelihood of independent binary outcomes is a product of event and non-event probabilities
 
-#### Likelihood of independent binary outcomes
+Let $\Outvar_1, \ldots, \Outvar_{\nobs}$ be [mutually independent](@pds:def-indpt) [binary outcomes](@sds:def-binary-var),
+and let $\prob_i$ be the [probability](@pds:def-probability) that $\Outvar_i = 1$,
+which can be different for each [observation](@sds:def-observation) $i$.
+Then the [likelihood](@sds:def-lik) of the [observed values](@pds:def-realization) $\outvar_1, \ldots, \outvar_{\nobs}$
+is the product of one factor per observation:
+$\prob_i$ for each [event](@pds:def-event),
+and $1 - \prob_i$ for each non-event:
 
-Let $\vy = (y_1, ..., y_n)$ be a data set of
-mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var),
-$y_i \simind \Ber(\pi_i)$,
-each with a potentially different event probability $\pi_i$.
-Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $\vy$ is:
-
-$$\Lik(\vec \pi) = \prodin (\pi_i)^{y_i} (1-\pi_i)^{1-y_i}$$
-
+$$
+\Likf{\vprob} = \prodin \prob_i^{\outvar_i} \paren{1 - \prob_i}^{1-\outvar_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-bernoulli-lik-general}
 :::
 
 ::: proof
-
 This proof is the solution to @exr-bernoulli-likelihood-general, worked in @sol-bernoulli-likelihood-general.
-
 :::

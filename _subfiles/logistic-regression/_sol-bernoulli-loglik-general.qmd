@@ -1,0 +1,36 @@
+:::{#sol-bernoulli-loglik-general}
+#### Take the logarithm of the likelihood
+
+Let $\llik_i\paren{\prob_i}$ be the [logarithm](@mds:def-natural-log) of the [likelihood factor](@sds:def-lik-factor) $\Lik_i\paren{\prob_i}$ in @eq-bernoulli-lik-factor.
+Then:
+
+$$
+\ba
+\llik_i\paren{\prob_i}
+&= \logf{\prob_i^{\outvar_i} \paren{1 - \prob_i}^{1-\outvar_i}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(substitute the likelihood factor)}
+\\ &= \logf{\prob_i^{\outvar_i}} + \logf{\paren{1 - \prob_i}^{1-\outvar_i}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(log of a product)}
+\\ &= \outvar_i \logf{\prob_i} + \paren{1 - \outvar_i} \logf{1-\prob_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(log of a power)}
+\ea
+$$ {#eq-bernoulli-loglik-component}
+
+The [log-likelihood](@sds:def-loglik) of all the [observations](@sds:def-observation) is therefore:
+
+$$
+\ba
+\llikf{\vprob}
+&= \logf{\Likf{\vprob}}
+\\ &\quad \text{(definition of the log-likelihood)}
+\\ &= \logf{\prodin \Lik_i\paren{\prob_i}}
+\\ &\quad \text{(substitute the likelihood)}
+\\ &= \sumin \logf{\Lik_i\paren{\prob_i}}
+\\ &\quad \text{(log of a product)}
+\\ &= \sumin \llik_i\paren{\prob_i}
+\\ &\quad \text{(definition of } \llik_i \text{)}
+\\ &= \sumin \paren{\outvar_i \logf{\prob_i} + \paren{1 - \outvar_i} \logf{1-\prob_i}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(substitute } \llik_i\paren{\prob_i} \text{)}
+\ea
+$$ {#eq-sol-bernoulli-loglik}
+:::

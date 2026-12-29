@@ -1,22 +1,36 @@
 :::{#exm-bernoulli-lik-general}
-
 #### Likelihood of three binary outcomes
 
-Suppose $\vy = (1, 0, 1)$ with event probabilities $\vpi = (0.8, 0.3, 0.6)$.
-The code below computes the likelihood from the formula of @thm-bernoulli-lik-general,
-and as the product of the three Bernoulli probabilities from `dbinom()`:
+<!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
+
+Suppose that three [observations](@sds:def-observation) have the [outcomes](#def-outcome) 1, 0, and 1,
+and that their [event probabilities](@pds:def-probability) are 0.8, 0.3, and 0.6.
+The second observation is a non-event,
+so its [likelihood factor](@sds:def-lik-factor) is $1 - 0.3 = 0.7$.
+According to @eq-bernoulli-lik-general,
+the [likelihood](@sds:def-lik) is:
+
+$$
+\ba
+\Likf{\vprob}
+&= \prob_1 \paren{1 - \prob_2} \prob_3 % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(one factor per observation)}
+\\ &= 0.8 \times 0.7 \times 0.6
+&& \text{(substitute the probabilities)}
+\\ &= 0.336
+&& \text{(multiply)}
+\ea
+$$ {#eq-bernoulli-lik-exm}
+
+R's `dbinom()` computes the same three factors:
 
 ```{r}
 #| label: exm-bernoulli-lik-general-calc
 #| code-fold: show
 ex_y <- c(1, 0, 1)
 ex_pi <- c(0.8, 0.3, 0.6)
-ex_lik_formula <- prod(ex_pi^ex_y * (1 - ex_pi)^(1 - ex_y))
-ex_lik_dbinom <- prod(dbinom(ex_y, size = 1, prob = ex_pi))
+ex_factors <- dbinom(ex_y, size = 1, prob = ex_pi)
+ex_factors
+prod(ex_factors)
 ```
-
-The formula gives `r round(ex_lik_formula, 4)`
-and `dbinom()` gives `r round(ex_lik_dbinom, 4)`,
-so the two agree.
-
 :::
