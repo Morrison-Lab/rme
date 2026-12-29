@@ -4,15 +4,15 @@
 
 <!-- local-definition-ok: this one is built from the binomial likelihood, and the Cox regression one from martingale residuals -->
 
-Here $\llik_{\text{full}}(\vx_k)$ is the [saturated model](#def-saturated-model)'s [log-likelihood](@sds:def-loglik) contribution
-from [covariate pattern](@sds:def-covariate-pattern) $k$.
-Summing over the $q$ covariate patterns gives that model's log-likelihood:
+Let $\satllik(\vx_k)$ be the part of the [saturated model](#def-saturated-model)'s maximized [log-likelihood](@sds:def-loglik) $\satllik$
+that comes from [covariate pattern](@sds:def-covariate-pattern) $k$.
+Summing over the $q$ covariate patterns gives the whole log-likelihood:
 
-$$\llik_{\text{full}} \eqdef \sumto{k}{q} \llik_{\text{full}}(\vx_k)$$ {#eq-loglik-full-by-pattern}
+$$\satllik \eqdef \sumto{k}{q} \satllik(\vx_k)$$ {#eq-loglik-full-by-pattern}
 
 The **deviance residual** for covariate pattern $k$ is
 [@wiktionary_deviance; @wiktionary_residual]
 
-$$d_k \eqdef \signt(\outvar_k - \nobs_k \est{\pi}_k)
-\set{\sqrt{2[\llik_{\text{full}}(\vx_k) - \llik(\evb; \vx_k)]}}$$ {#eq-deviance-residual-logistic}
+$$d_k \eqdef \signt(\outvar_k - \nobs_k \eprob_k)
+\sqrt{2 \sb{\satllik(\vx_k) - \llik(\evb; \vx_k)}}$$ {#eq-deviance-residual-logistic}
 :::

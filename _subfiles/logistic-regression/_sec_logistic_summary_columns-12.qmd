@@ -1,6 +1,4 @@
 <!-- check-literal-math-letters: ignore-file -->
-:::{style="column-count: 2; column-gap: 2em;"}
-
 **[Response residual](#def-response-residual-logistic)**
 
 $$\resid_k = \outbar_k - \eprob_k$$ {#eq-summary-response-residual}
@@ -16,10 +14,8 @@ $$r_{P_k} = \frac{X_k}{\sqrt{1 - \leverage{k}}}$$ {#eq-summary-std-pearson-resid
 **[Deviance residual](#def-deviance-residual-logistic)**
 
 $$
-\ba
-d_k &= \signt(\outvar_k - \nobs_k \eprob_k)
-\\ &\quad \cdot \sqrt{2 \sb{\satllik(\vx_k) - \llik(\evb; \vx_k)}}
-\ea
+d_k = \signt(\outvar_k - \nobs_k \eprob_k)
+\sqrt{2 \sb{\satllik(\vx_k) - \llik(\evb; \vx_k)}}
 $$ {#eq-summary-deviance-residual}
 
 **[Standardized deviance residual](#def-standardized-deviance-residual)**
@@ -29,5 +25,3 @@ $$r_{D_k} = \frac{d_k}{\sqrt{1 - \leverage{k}}}$$ {#eq-summary-std-deviance-resi
 **[Cook's distance](#def-cooks-distance-glm)**
 
 $$D_k = \frac{\sqf{r_{P_k}}}{p} \cdot \frac{\leverage{k}}{1 - \leverage{k}}$$ {#eq-summary-cooks-distance}
-
-:::

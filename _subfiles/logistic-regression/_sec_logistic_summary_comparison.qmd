@@ -1,27 +1,19 @@
 ## Model fit and comparison {.unnumbered}
 
-Details in [sec](multiple-logistic-regression.qmd#sec-gof);
-here $q$ is the number of distinct covariate patterns,
-$p$ is the number of $\b$ parameters,
-and $\llik_{\text{full}}$ is the saturated-model log-likelihood.
+The [goodness of fit](#sec-gof) section has the details.
+The symbols are:
+
+- $q$ is the number of distinct [covariate patterns](@sds:def-covariate-pattern).
+- $p$ is the number of $\b$ [coefficients](#def-linear-predictor).
+- $\satllik$ is the [log-likelihood](@sds:def-loglik) of the [saturated model](#def-saturated-model).
 
 {{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-11.qmd >}}
 
 ## Residual-based diagnostics {.unnumbered}
 
-Residuals are computed per covariate pattern $k$ (grouped data);
-$h_k$ denotes the leverage of pattern $k$ ([def](#def-leverage-glm)).
+We compute one [residual](#def-resid-fitted) for each [covariate pattern](@sds:def-covariate-pattern) $k$ in the grouped [data](@sds:def-data-set).
+The [leverage](#def-leverage-glm) of pattern $k$ is $\leverage{k}$.
 
 {{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-12.qmd >}}
 
-**Leverage** ([def](#def-leverage-glm)):
-$h_k$ is the $k$-th diagonal element of the weighted [hat matrix](#def-hat-matrix)
-(with $\mX$ here the $q \times p$ [design matrix](@sds:def-design-matrix) of covariate patterns):
-$$\underbrace{\matr{H}}_{q \times q}
-\eqdef
-\underbrace{\matr{W}^{1/2}}_{q \times q}
-\underbrace{\mX}_{q \times p}
-\paren{\underbrace{\tp{\mX}\,\matr{W}\,\mX}_{p \times p}}^{-1}
-\underbrace{\tp{\mX}}_{p \times q}
-\underbrace{\matr{W}^{1/2}}_{q \times q},
-\qquad \underbrace{\matr{W}}_{q \times q} \eqdef \text{diag}\paren{n_k \, \hat\pi_k \, (1 - \hat\pi_k)}$$
+**[Leverage](#def-leverage-glm)**: $\leverage{k}$ is the $k$-th [diagonal entry](@lads:def-diagonal-entry) of the [weighted hat matrix](#def-weighted-hat-matrix-glm) $\hatmat$ in @eq-weighted-hat-matrix-glm.
