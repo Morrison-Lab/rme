@@ -1,0 +1,17 @@
+:::{#tbl-bladder-variables}
+
+| Variable   | Definition                                         |
+|------------|----------------------------------------------------|
+| `id`       | Patient unique ID                                  |
+| `status`   | for each time interval: 1 = recurred, 0 = censored |
+| `interval` | 1 = first recurrence, etc.                         |
+| `intime`   | `tstop - tstart` (all times in months)           |
+| `tstart`   | start of interval                                  |
+| `tstop`    | end of interval                                    |
+| `tx`       | treatment code, 1 = thiotepa                       |
+| `num`      | number of initial tumors                           |
+| `size`     | size of initial tumors (cm)                        |
+
+Variables in the `bladder` [data set](@sds:def-data-set).
+
+:::

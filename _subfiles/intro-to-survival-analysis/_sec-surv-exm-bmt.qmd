@@ -1,7 +1,9 @@
 
 Data from @copelan1991treatment
 
-![Recovery process from a bone marrow transplant (Fig. 1.1 from @klein2003survival)](../images/bone marrow multi-stage model.png){#fig-bmt-mst}
+@fig-bmt-mst shows the states that a patient can pass through.
+
+{{< include _subfiles/intro-to-survival-analysis/_fig-bmt-mst.qmd >}}
 
 ##### Study design
 
