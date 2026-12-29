@@ -5,8 +5,8 @@
 
 <!-- wiktionary-link: no-entry: propensity score -->
 
-The **propensity score** is the [conditional probability](@pds:def-conditional-prob) of [treatment](@pds:def-exposure),
-given the observed [covariates](#def-predictors)
+The **propensity score** is the [conditional probability](@pds:def-conditional-prob) $e(\vec{L})$ of [treatment](@pds:def-exposure),
+given the [observed](@pds:def-realization) [covariates](#def-predictors)
 [@hernan2020causal, p. 103]:
 
 $$e(\vec{L}) \eqdef \condPr{\Trtvar = 1}{\vec{L}}$$ {#eq-def-propensity-score}

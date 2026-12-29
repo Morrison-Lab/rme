@@ -45,7 +45,11 @@ the propensity score.
 <!-- No slidebreak here: the heading shares its slide with the def-estimated-propensity-score div. -->
 {{< include _subfiles/causal-inference/_def-estimated-propensity-score.qmd >}}
 
-The usual choice of model is [logistic regression](#def-logistic-regression) with the [covariates](#def-predictors) as the terms:
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-estimated-propensity-score.qmd >}}
+
+The usual model for the treatment is [logistic regression](#def-logistic-regression) with the [covariates](#def-predictors) as the terms:
 
 <!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates and e for the propensity score -->
 $$\logitf{\est{e}(\vec{L}_i)} = \eb_0 + \eb_1 L_{i1} + \cdots + \eb_p L_{ip}$$ {#eq-ps-logistic}

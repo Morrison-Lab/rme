@@ -7,8 +7,8 @@ Suppose that [consistency](#def-consistency),
 [exchangeability](#def-exchangeability) given $\vec{L}$,
 and [positivity](#def-positivity) hold.
 Then for each [treatment](@pds:def-exposure) level $a \in \cb{0, 1}$,
-the [mean](@pds:def-expectation) [potential outcome](#def-potential-outcomes) is the mean of the [observed outcomes](#def-observed-outcome) of the people who received $a$,
-with each outcome weighted by the [reciprocal](@mcs:def-reciprocal) of the [conditional probability](@pds:def-conditional-prob) of receiving $a$
+the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$ is the [mean](@pds:def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $a$,
+with each [outcome](#def-outcome) weighted by the [reciprocal](@mcs:def-reciprocal) of the [conditional probability](@pds:def-conditional-prob) of receiving $a$
 [@hernan2020causal, p. 23]:
 
 $$

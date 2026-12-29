@@ -1,0 +1,66 @@
+:::{#exm-estimated-propensity-score}
+#### Estimated propensity scores for Type A behavior
+
+In the WCGS study, let the [treatment](@pds:def-exposure) be Type A behavior,
+and let age be the only [covariate](@sds:def-covariate).
+This code fits a [logistic regression model](#def-logistic-regression) for Type A behavior
+and finds the [estimated propensity score](#def-estimated-propensity-score) of a man at each age:
+
+```{r}
+#| label: estimated-propensity-by-age
+#| code-fold: show
+# `wcgs` is loaded in _exm-emm-wcgs.qmd
+type_a_model <- glm(
+  dibpat == "Type A" ~ age,
+  data = wcgs,
+  family = binomial()
+)
+type_a_model$converged
+
+type_a_ages <- tibble::tibble(age = 39:59)
+type_a_scores <- type_a_model |>
+  predict(newdata = type_a_ages, type = "response")
+type_a_by_age <- type_a_ages |>
+  dplyr::mutate(score = type_a_scores)
+
+type_a_by_age |>
+  dplyr::filter(age %in% c(40, 50))
+```
+
+```{r}
+#| label: estimated-propensity-text
+#| include: false
+type_a_score_at <- function(years) {
+  score <- type_a_by_age$score[type_a_by_age$age == years]
+  sprintf("%.2f", score)
+}
+score_age_40 <- type_a_score_at(40)
+score_age_50 <- type_a_score_at(50)
+```
+
+The estimated propensity score is `r score_age_40` for a man aged 40
+and `r score_age_50` for a man aged 50.
+@fig-estimated-propensity-by-age shows the score at every age in the study.
+
+::::{#fig-estimated-propensity-by-age}
+
+```{r}
+#| label: estimated-propensity-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Rising, nearly straight curve of the estimated propensity score
+#|   for Type A behavior against age, from 39 to 59 years.
+type_a_by_age |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = score) +
+  ggplot2::geom_line() +
+  ggplot2::labs(x = "Age (years)", y = "Estimated propensity score")
+```
+
+[Estimated propensity score](#def-estimated-propensity-score) for Type A behavior in the WCGS study,
+from a [logistic regression model](#def-logistic-regression) with age as the only [covariate](@sds:def-covariate).
+
+::::
+
+:::
