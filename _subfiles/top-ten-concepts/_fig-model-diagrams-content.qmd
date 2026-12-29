@@ -61,7 +61,7 @@ $$\underbrace{\mu}_{\text{mean}}
 \underset{
   \xleftarrow[\int_0^t \condhaz{u}{\vx}\,du]{}
 }{
-  \xrightarrow{\cuhaz'(t|\vx)}
+  \xrightarrow{\cuhaz'\paren{t \given \vx}}
 }
 \underbrace{\condhaz{t}{\vx}}_{\text{hazard}}
 \underset{
