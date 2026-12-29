@@ -43,7 +43,8 @@ local HEADER = [[
 -- and environments that are displays themselves.
 local UNBOXABLE = {
   "\\verb", "\\footnote", "\\tag", "\\label", "\\intertext", "\\def%A", "\\newcommand", "\\renewcommand",
-  "\\begin{align[*}]", "\\begin{alignat", "\\begin{equation", "\\begin{gather[*}]",
+  "\\begin{align}", "\\begin{align%*}", "\\begin{alignat", "\\begin{equation",
+  "\\begin{gather}", "\\begin{gather%*}",
   "\\begin{multline", "\\begin{flalign", "\\begin{eqnarray",
 }
 
