@@ -30,7 +30,7 @@ This value is the same mean that @exm-corner-point-parametrization found by addi
 #| fig-alt: "Three bars from zero: about 139 for none, 167 for insulin and 157 for pills. Each bar stands for one coefficient."
 cell_heights <- cell_coefs[paste0("treatment", treatment_levels)]
 tibble::tibble(
-  treatment = factor(treatment_levels, levels = treatment_levels),
+  treatment = treatment_factor,
   glucose = cell_heights
 ) |>
   ggplot2::ggplot() +

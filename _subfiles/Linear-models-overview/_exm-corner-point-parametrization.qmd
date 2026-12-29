@@ -34,14 +34,16 @@ $$ {#eq-exm-corner-point}
 #| fig-height: 3.5
 #| fig-alt: "Estimated mean fasting glucose for none, insulin and pills. A gray bar for none rises to a dashed line at about 139. One arrow goes up from that line to about 167 for insulin, and a shorter arrow goes up to about 157 for pills."
 treatment_levels <- c("none", "insulin", "pills")
+treatment_factor <- factor(treatment_levels, levels = treatment_levels)
+glucose_means <- c(glucose_none, glucose_insulin, glucose_pills)
 corner_steps <- tibble::tibble(
-  treatment = factor(treatment_levels, levels = treatment_levels),
+  treatment = treatment_factor,
   start = glucose_none,
-  end = c(glucose_none, glucose_insulin, glucose_pills)
+  end = glucose_means
 )
 corner_arrows <- dplyr::filter(corner_steps, treatment != "none")
 corner_bar <- dplyr::filter(corner_steps, treatment == "none")
-arrow_head <- grid::arrow(length = grid::unit(0.1, "inches"))
+arrow_head <- grid::unit(0.1, "inches") |> grid::arrow(length = _)
 
 corner_steps |>
   ggplot2::ggplot() +
