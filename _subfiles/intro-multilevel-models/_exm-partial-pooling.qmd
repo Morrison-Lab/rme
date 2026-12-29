@@ -105,7 +105,6 @@ ggplot2::ggplot(radon_three_long) +
   ) +
   ggplot2::scale_shape_manual(name = NULL, values = c(4, 1, 19)) +
   ggplot2::labs(x = "Estimated mean log radon level", y = NULL) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

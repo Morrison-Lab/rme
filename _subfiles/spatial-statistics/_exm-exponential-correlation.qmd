@@ -39,7 +39,6 @@ ggplot2::ggplot(correlation_grid) +
     x = "Distance (km)", y = "Correlation",
     colour = expression(rho ~ "(km)"), linetype = expression(rho ~ "(km)")
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

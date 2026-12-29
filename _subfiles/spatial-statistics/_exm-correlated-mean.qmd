@@ -40,7 +40,6 @@ ggplot2::ggplot(factor_grid) +
     colour = "Average correlation",
     linetype = "Average correlation"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

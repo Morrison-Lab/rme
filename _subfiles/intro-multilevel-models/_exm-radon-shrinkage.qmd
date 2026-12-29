@@ -130,7 +130,6 @@ ggplot2::ggplot(radon_estimates) +
     x = "Houses sampled in the county (log scale)",
     y = "Geometric mean radon\n(pCi/L, log scale)"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
 ```
 

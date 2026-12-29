@@ -71,7 +71,6 @@ tibble::tribble(
     position = pair_dodge
   ) +
   ggplot2::labs(x = "Extra sleep (hours)", y = "", colour = "", shape = "") +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

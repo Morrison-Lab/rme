@@ -79,7 +79,6 @@ ggplot(sixmp_curves) +
     colour = "",
     linetype = ""
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

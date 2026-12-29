@@ -89,7 +89,6 @@ ggplot2::ggplot(shares) +
     colour = NULL,
     linetype = NULL
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
