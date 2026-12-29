@@ -42,15 +42,13 @@ the propensity score.
 
 ## Propensity score estimation {#sec-ps-estimation}
 
-The propensity score is estimated by fitting a model
-for the probability of treatment given [covariates](#def-predictors),
-typically using [logistic regression](#def-logistic-regression):
+<!-- No slidebreak here: the heading shares its slide with the def-estimated-propensity-score div. -->
+{{< include _subfiles/causal-inference/_def-estimated-propensity-score.qmd >}}
 
-$$\text{logit}(\hat{e}(\vec{L}_i)) =
-\hat{\beta}_0 + \hat{\beta}_1 L_{i1} + \cdots + \hat{\beta}_p L_{ip}$$
+The usual choice of model is [logistic regression](#def-logistic-regression) with the [covariates](#def-predictors) as the terms:
 
-The estimated propensity score $\hat{e}(\vec{L}_i)$
-is the predicted probability of treatment for each individual.
+<!-- check-literal-math-letters: allow: L is this chapter's letter for the covariates and e for the propensity score -->
+$$\logitf{\est{e}(\vec{L}_i)} = \eb_0 + \eb_1 L_{i1} + \cdots + \eb_p L_{ip}$$ {#eq-ps-logistic}
 
 ## Propensity score methods {#sec-ps-methods}
 
@@ -74,6 +72,10 @@ There are four main ways to use the propensity score:
 {{< slidebreak >}}
 
 {{< include _subfiles/causal-inference/_def-ipw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_def-ipw-estimator.qmd >}}
 
 {{< slidebreak >}}
 

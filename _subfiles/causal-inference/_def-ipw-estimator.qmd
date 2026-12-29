@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+
+:::{#def-ipw-estimator}
+#### Inverse probability weighted estimator
+
+<!-- wiktionary-link: no-entry: inverse probability weighted estimator, IPW estimator -->
+
+The **inverse probability weighted estimator**, also called the **IPW estimator**,
+of the mean [potential outcome](#def-potential-outcomes) $\E{\Outvar(a)}$
+is the [weighted average](@lads:def-weighted-average) of the [outcomes](#def-outcome) of the individuals who received [treatment](@pds:def-exposure) $a$,
+with their [inverse probability weights](#def-ipw) $w_i$:
+
+$$
+\Est{\E{\Outvar(a)}}_{\text{IPW}} \eqdef
+\frac{\sumover{i: \Trtvar_i = a} w_i \Outvar_i}{\sumover{i: \Trtvar_i = a} w_i}
+$$ {#eq-def-ipw-estimator}
+
+The IPW estimator of the [ATE](#def-ate) is the [difference](@mds:def-signed-difference) between the estimators for $a = 1$ and $a = 0$.
+
+:::

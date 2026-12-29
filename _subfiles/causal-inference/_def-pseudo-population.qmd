@@ -1,7 +1,13 @@
 :::{#def-pseudo-population}
 #### Pseudo-population
 
-Reweighting by the weights $w_i$ of @def-ipw creates a **pseudo-population**
-in which treatment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of covariates,
-effectively removing [confounding](#def-confounding-obs).
+<!-- wiktionary-link: no-entry: pseudo-population -->
+
+A **pseudo-population** is a hypothetical [population](@sds:def-population)
+in which each individual of the original one counts as many times as that individual's [inverse probability weight](#def-ipw) $w_i$ says
+[@hernan2020causal, p. 22].
+
+In the pseudo-population,
+the [treatment](@pds:def-exposure) is [independent](@pds:def-indpt) of the [covariates](#def-predictors),
+so there is no [confounding](#def-confounding-obs) by them.
 :::

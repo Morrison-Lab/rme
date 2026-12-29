@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+
+:::{#def-estimated-propensity-score}
+#### Estimated propensity score
+
+<!-- wiktionary-link: no-entry: estimated propensity score -->
+
+The **estimated propensity score** of individual $i$ is that individual's [predicted probability](@sds:def-predicted-probability) of [treatment](@pds:def-exposure),
+from a model for the treatment given the [covariates](#def-predictors) $\vec{L}$:
+
+$$\est{e}(\vec{L}_i) \eqdef \Est{\Pr}\paren{\Trtvar_i = 1 \given \vec{L}_i}$$ {#eq-def-estimated-propensity-score}
+
+:::
