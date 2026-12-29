@@ -2,25 +2,24 @@
 
 The residual deviance is a general concept that applies to all [GLMs](#def-glm),
 including Gaussian linear regression.
-For any GLM, the residual deviance (@def-deviance) is:
+For any GLM, the [residual deviance](#def-deviance) is:
 
-$$D = 2(\llik_{\text{sat}} - \llik(\hat\beta))$$ {#eq-deviance-general}
+$$D = 2\devof{\satllik}{\llikf{\evb}}$$ {#eq-deviance-general}
 
-where $\llik_{\text{sat}}$ is the log-likelihood of the saturated model (@def-saturated-model)
-and $\llik(\hat\beta)$ is the log-likelihood of the fitted model.
-However, this formula simplifies differently depending on the distribution family,
-and the resulting test statistics have different null distributions.
+where $\satllik$ is the maximized [log-likelihood](@sds:def-loglik) of the [saturated model](#def-saturated-model)
+and $\llikf{\evb}$ is the maximized log-likelihood of the [fitted model](@sds:def-fitted-model).
+However, @eq-deviance-general simplifies differently for each [distribution](@pds:def-distribution) family,
+and the resulting [test statistics](@sds:def-test-statistic) have different null distributions.
 
 #### Gaussian linear regression deviance
 
-From the [Gaussian log-likelihood](Linear-models-overview.qmd#eq-linreg-loglik), the Gaussian log-likelihood is:
+The maximized [Gaussian log-likelihood](Linear-models-overview.qmd#eq-linreg-loglik) is:
 
 $$
-\llik(\hat\beta, \hat\sigma^2)
-= -\frac{n}{2}\log(2\pi\hat\sigma^2)
-- \frac{1}{2\hat\sigma^2}
-  \sumin (y_i - \hat{y}_i)^2
-$$
+\llikf{\evb, \evarpar}
+= -\frac{\nobs}{2}\logf{2\pi\evarpar}
+- \frac{1}{2\evarpar} \sumin \sqf{\outvar_i - \eoutvar_i}
+$$ {#eq-gaussian-max-loglik}
 
 The [saturated model](#def-saturated-model) has the same form, with its own [residual sum of squares](@sds:def-rss).
 
@@ -118,11 +117,17 @@ the [deviance](#def-deviance) does **not** simplify to a function of [residual s
 The formula depends on the distribution family:
 
 **Poisson:**
+Let $\emean_i$ be the [fitted value](#def-fitted-value) of the [count](@sds:def-count) $\outvar_i$.
+The deviance is:
 
 $$
 D = 2\sumin
-\sb{y_i \log\!\paren{\frac{y_i}{\hat\mu_i}} - (y_i - \hat\mu_i)}
-$$
+\sb{\outvar_i \logf{\frac{\outvar_i}{\emean_i}} - \devof{\outvar_i}{\emean_i}}
+$$ {#eq-poisson-deviance}
+
+If the model has an [intercept term](#def-linear-predictor),
+the [differences](@mds:def-signed-difference) $\outvar_i - \emean_i$ add up to zero,
+and [only the log terms are left](#thm-pois-deviance). <!-- check-forward-crossrefs: allow: names where the simpler formula is proved -->
 
 **Binomial:**
 Let $\outvar_i$ be the number of successes among the $\nobs_i$ trials in group $i$,
@@ -140,6 +145,8 @@ D = 2\sumin
 + (\nobs_i - \outvar_i)\logf{\frac{\nobs_i - \outvar_i}{\nobs_i - \emean_i}}}
 $$ {#eq-binomial-deviance}
 
+This formula is [proved from grouped counts](@sds:thm-saturated-deviance) for [logistic regression](#def-logistic-regression). <!-- check-forward-crossrefs: allow: names the model that the linked proof covers -->
+
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-binomial-deviance.qmd >}}
@@ -148,10 +155,11 @@ $$ {#eq-binomial-deviance}
 
 For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed**
 rather than estimated.
-Consequently, the difference in deviances between two nested models
-follows an approximate $\chi^2$ distribution:
+Consequently, if the smaller of two [nested models](@sds:def-nested-regression-models) is correct,
+the [difference](@mds:def-signed-difference) between their [deviances](#def-deviance)
+[approximately follows](@sds:cor-deviance-drop-distribution) a [$\chi^2$ distribution](@sds:def-chi-square-dist):
 
-$$D_1 - D_2 \;\dot \sim\; \chi^2_{p_2 - p_1}$$
+$$D_1 - D_2 \dsim \chi^2_{p_2 - p_1}$$ {#eq-deviance-difference-chisq}
 
 This asymptotic result replaces the exact F-test used for Gaussian models.
 
