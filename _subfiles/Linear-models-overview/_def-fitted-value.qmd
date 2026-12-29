@@ -1,9 +1,14 @@
 :::{#def-fitted-value}
 #### Fitted value
 
-For a given dataset $(\vY, \mX)$ and corresponding fitted model $\p_{\eb}(\vy|\mx)$, 
-the **fitted value** of $y_i$ is 
-the predicted value (see @def-predicted-value) of $y$ when $\vX=\vx_i$ using the estimated parameters $\eb$:
+<!-- wiktionary-link: no-entry: fitted value -->
 
-$$\hat y_i \eqdef \eExpf{Y_i|\vX=\vx_i} = \tp{\vxi}\eb$$
+The **fitted value** $\eoutvar_i$ of [observation](@sds:def-observation) $i$ is the [predicted value](#def-predicted-value) at that observation's own [covariate pattern](@sds:def-covariate-pattern) $\vx_i$,
+from a [regression model](#def-regression-model) [fitted](@sds:def-fitted-model) to a [dataset](@sds:def-data-set) that includes the observation:
+
+$$\eoutvar_i \eqdef \eE{\Outvar_i \given \vX_i = \vx_i}$$ {#eq-def-fitted-value}
+
+For a [linear regression model](@sds:def-linear-regression),
+the fitted value is $\tprod{\vx_i}{\evb}$, according to @prp-predicted-value-linear.
+
 :::

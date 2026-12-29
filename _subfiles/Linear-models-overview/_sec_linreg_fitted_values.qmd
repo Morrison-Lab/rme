@@ -1,20 +1,9 @@
 
 {{< include _subfiles/Linear-models-overview/_def-predicted-value.qmd >}}
 
----
+{{< slidebreak >}}
 
-For linear models, 
-the [predicted value](#def-predicted-value) can be straightforwardly calculated 
-by multiplying each predictor value $x_j$ by its corresponding coefficient $\beta_j$ 
-and adding up the results:
-
-$$
-\begin{aligned}
-\hat y &= \eExpf{Y|\vX=\vx} \\
-&= \tp{\vx}\hat\beta \\
-&= \hat\beta_0\cdot 1 + \hat\beta_1 x_1 + ... + \hat\beta_p x_p
-\end{aligned}
-$$
+{{< include _subfiles/Linear-models-overview/_prp-predicted-value-linear.qmd >}}
 
 {{< slidebreak >}}
 

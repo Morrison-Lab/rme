@@ -1,0 +1,31 @@
+:::{#prp-predicted-value-linear}
+#### The predicted value of a linear regression model is a linear combination of the covariate values
+
+In a [linear regression model](@sds:def-linear-regression) with [estimated](@sds:def-estimate) [coefficients](#def-linear-predictor) $\evb$,
+the [predicted value](#def-predicted-value) $\eoutvar$ at the [covariate pattern](@sds:def-covariate-pattern) $\vx$ is the [dot product](@lads:def-dot-product) of $\vx$ and $\evb$:
+
+$$\eoutvar = \tprod{\vx}{\evb}$$ {#eq-predicted-value-linear}
+
+:::
+
+::: proof
+Start from @def-predicted-value:
+
+$$
+\ba
+\eoutvar
+&= \eE{\Outvar \given \vX = \vx}
+&& \text{(definition of the predicted value)}
+\\
+&= \eb_0 + \eb_1 \predvar_1 + \cdots + \eb_p \predvar_p
+&& \text{(linear model, with estimated coefficients)}
+\\
+&= \eb_0 \cd 1 + \eb_1 \predvar_1 + \cdots + \eb_p \predvar_p
+&& \text{(multiply by 1)}
+\\
+&= \tprod{\vx}{\evb}
+&& \text{(definition of the dot product)}
+\ea
+$$ {#eq-prf-predicted-value-linear}
+
+:::
