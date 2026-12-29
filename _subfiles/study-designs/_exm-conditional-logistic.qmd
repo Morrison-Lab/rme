@@ -72,9 +72,7 @@ ggplot(infert_ors) +
     y = "",
     color = "",
     shape = ""
-  ) +
-  theme_bw() +
-  theme(legend.position = "bottom")
+  )
 ```
 
 [Logistic regression](#def-logistic-regression) with [set indicators](@sds:def-indicator-variable) gives larger [odds ratios](#def-OR) than [conditional logistic regression](#def-conditional-logistic) in the infertility study. <!-- check-forward-crossrefs: allow: compares with a method that a later page covers -->
