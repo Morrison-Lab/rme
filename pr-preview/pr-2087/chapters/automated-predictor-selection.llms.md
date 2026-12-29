@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-29: 13:26:33 (UTC)
+Last modified: 2026-12-29: 13:56:31 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -279,7 +279,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 > \end{aligned}
 > \tag{3.2}$$
 >
-> $M_1$ has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) exactly when this [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is positive, and that happens exactly when $\Lambda$ is greater than $2k$.
+> $M_1$ has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) exactly when this [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is positive. The difference is positive exactly when $\Lambda$ is greater than $2k$.
 
 > **NOTE:**
 >
@@ -305,7 +305,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 >
 > According to [Theorem 3.1](#thm-aic-lrt), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) prefers model B only if $\Lambda$ is greater than $2k = 4$. It is 3, so AIC prefers model A, as in [Example 3.1](#exm-aic-bic-compare).
 >
-> Suppose that the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) holds, so that the two extra parameters are 0. Then [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks) says that $\Lambda$ approximately follows a $\chi^2$ distribution with 2 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), which is the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 2. Choosing model B whenever AIC prefers it therefore acts like a [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) at this [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level):
+> Suppose that the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) holds, so that the two extra parameters are 0. Then [Wilks’ theorem](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks) says that $\Lambda$ approximately follows a $\chi^2$ distribution with 2 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist). That distribution is the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 2. Choosing model B whenever AIC prefers it therefore acts like a [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) at this [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level):
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(\Lambda> 4\right)\mathclose{}}
@@ -349,21 +349,11 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 > \end{aligned}
 > \tag{3.6}$$
 >
-> $M_1$ has the smaller [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) exactly when this [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is positive, and that happens exactly when $\Lambda$ is greater than $k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$.
+> $M_1$ has the smaller [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) exactly when this [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is positive. The difference is positive exactly when $\Lambda$ is greater than $k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 3.3 (The significance level implied by BIC)**
->
-> Show R code
->
-> ``` downlit
-> bic_threshold <- 2 * log(100)
-> bic_threshold
-> #> [1] 9.21034
-> ```
->
-> Compare models A and B from [Example 3.2](#exm-aic-lrt) again, now by [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). They were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to $n= 100$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and model B adds $k = 2$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter). According to [Theorem 3.2](#thm-bic-lrt), BIC prefers model B only if the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic) $\Lambda$ is greater than $2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}$, about 9.21. It is 3, so BIC prefers model A too.
+> **Example 3.3 (The significance level implied by BIC)** Compare models A and B from [Example 3.1](#exm-aic-bic-compare) again, now by [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). They were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to $n= 100$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and model B adds $k = 2$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter). According to [Theorem 3.2](#thm-bic-lrt), BIC prefers model B only if the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic) $\Lambda$ is greater than $2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}$, about 9.21. It is 3, so BIC prefers model A too.
 >
 > As in [Example 3.2](#exm-aic-lrt), $\Lambda$ approximately follows the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 2 if the two extra parameters are 0. Choosing model B whenever BIC prefers it therefore acts like a [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) at this [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level):
 >
