@@ -4,7 +4,8 @@
 
 <!-- no-figure: the example computes one matrix in two ways, so there is no curve or data to plot -->
 
-This code applies @thm-logistic-hess to the `beetles` [fitted model](@sds:def-fitted-model):
+This code applies @thm-logistic-hess to the `beetles` [fitted model](@sds:def-fitted-model).
+In the code, `hess_variances` holds the [diagonal entries](@lads:def-diagonal-entry) of $\matr{D}$:
 
 ```{r}
 #| label: exm-logistic-hess-calc
