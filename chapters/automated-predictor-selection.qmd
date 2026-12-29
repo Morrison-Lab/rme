@@ -131,6 +131,14 @@ especially for large $n$.
 
 {{< include _subfiles/predictor-selection/_exm-aic-lrt.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-bic-lrt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-bic-lrt.qmd >}}
+
 ## Grouped and ungrouped binary data {#sec-pred-sel-grouped}
 
 [Binary outcomes](@sds:def-binary-var) can be stored in two formats,

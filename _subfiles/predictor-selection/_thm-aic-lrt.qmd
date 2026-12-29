@@ -1,67 +1,41 @@
 :::{#thm-aic-lrt}
-#### Information criteria as likelihood ratio thresholds
+#### AIC compares nested models as a likelihood ratio test does
 
-Let model $M_0$ be nested in model $M_1$,
-with $M_1$ having $k$ more parameters than $M_0$,
-both fit by maximum likelihood to the same $n$ observations,
-and let
-$G^2 \eqdef 2\paren{\est{\llik}_1 - \est{\llik}_0}$
-be the [likelihood ratio test statistic](#def-lrt-statistic) comparing them.
-Then
+Suppose that model $M_0$ is [nested](@sds:def-nested-regression-models) in model $M_1$,
+which has $k$ more [parameters](@sds:def-population-parameter),
+and that both are [fitted](@sds:def-fitted-model) by [maximum likelihood](@sds:def-mle) to the same [observations](@sds:def-observation).
+Let $\lrstat$ be their [likelihood ratio test statistic](#def-lrt-statistic).
+Then $M_1$ has the smaller [AIC](@sds:def-aic) exactly when $\lrstat$ is greater than twice $k$:
 
-$$
-\text{AIC}_1 < \text{AIC}_0
-\quad \text{if and only if} \quad
-G^2 > 2k
-$$
-
-and
-
-$$
-\text{BIC}_1 < \text{BIC}_0
-\quad \text{if and only if} \quad
-G^2 > k \logf{n}
-$$
+$$\paren{\text{AIC}_1 < \text{AIC}_0} \iff \paren{\lrstat > 2k}$$ {#eq-aic-lrt}
 
 :::
 
 ::: proof
-Let $M_0$ have $p$ parameters, so $M_1$ has $p + k$.
-For AIC:
+
+Let $p$ be the number of [parameters](@sds:def-population-parameter) in $M_0$,
+so that $M_1$ has $p + k$,
+and let $\est{\llik}_0$ and $\est{\llik}_1$ be the two maximized [log-likelihoods](@sds:def-loglik).
 
 $$
 \ba
-\text{AIC}_0 - \text{AIC}_1
-&= \paren{-2 \est{\llik}_0 + 2p} - \paren{-2 \est{\llik}_1 + 2(p + k)}
-&& \text{(AIC formula for each model)} \\
-&= 2 \est{\llik}_1 - 2 \est{\llik}_0 + 2p - 2p - 2k
-&& \text{(distribute the subtraction)} \\
-&= 2\paren{\est{\llik}_1 - \est{\llik}_0} - 2k
-&& \text{(cancel } 2p \text{; factor out 2)} \\
-&= G^2 - 2k
-&& \text{(definition of } G^2 \text{)}
+&\text{AIC}_0 - \text{AIC}_1
+\\ &\eqdef \paren{-2 \est{\llik}_0 + 2p} - \paren{-2 \est{\llik}_1 + 2(p + k)}
+\\ &\quad \text{(definition of AIC)}
+\\ &= \paren{-2 \est{\llik}_0 + 2p} - \paren{-2 \est{\llik}_1 + 2p + 2k}
+\\ &\quad \text{(multiply out the penalty of } M_1 \text{)}
+\\ &= -2 \est{\llik}_0 + 2p + 2 \est{\llik}_1 - 2p - 2k
+\\ &\quad \text{(distribute the minus sign)}
+\\ &= 2 \est{\llik}_1 - 2 \est{\llik}_0 - 2k
+\\ &\quad \text{(cancel } 2p \text{)}
+\\ &= 2 \devof{\est{\llik}_1}{\est{\llik}_0} - 2k
+\\ &\quad \text{(factor out 2)}
+\\ &\eqdef \lrstat - 2k
+\\ &\quad \text{(definition of the likelihood ratio test statistic)}
 \ea
-$$
+$$ {#eq-prf-aic-lrt}
 
-so $\text{AIC}_1 < \text{AIC}_0$
-exactly when $G^2 - 2k > 0$,
-that is, when $G^2 > 2k$.
-The BIC calculation is the same
-with each penalty $2$ replaced by $\logf{n}$:
+$M_1$ has the smaller [AIC](@sds:def-aic) exactly when this [difference](@mds:def-signed-difference) is positive,
+and that happens exactly when $\lrstat$ is greater than $2k$.
 
-$$
-\ba
-\text{BIC}_0 - \text{BIC}_1
-&= \paren{-2 \est{\llik}_0 + p \logf{n}} - \paren{-2 \est{\llik}_1 + (p + k) \logf{n}}
-&& \text{(BIC formula for each model)} \\
-&= 2 \est{\llik}_1 - 2 \est{\llik}_0 + p \logf{n} - p \logf{n} - k \logf{n}
-&& \text{(distribute the subtraction)} \\
-&= 2\paren{\est{\llik}_1 - \est{\llik}_0} - k \logf{n}
-&& \text{(cancel } p \logf{n} \text{; factor out 2)} \\
-&= G^2 - k \logf{n}
-&& \text{(definition of } G^2 \text{)}
-\ea
-$$
-
-so $\text{BIC}_1 < \text{BIC}_0$ exactly when $G^2 > k \logf{n}$.
 :::
