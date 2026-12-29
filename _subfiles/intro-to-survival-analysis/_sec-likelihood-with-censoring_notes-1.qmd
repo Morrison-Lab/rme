@@ -1,0 +1,16 @@
+::: notes
+The simplified likelihood formulation is incomplete because it omits the censoring mechanism. We also observed whether or not the
+observation was censored. Let $C$ denote the time when censoring would
+occur (if the event did not occur first); let $f_C(y)$ and $S_C(y)$ be
+the corresponding density and survival functions for the censoring
+event.
+
+Let $Y$ denote the time when observation ended (either by censoring or
+by the event of interest occurring), and let $D$ be an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable)
+variable for the event occurring at $Y$ (so $D=0$ represents a censored
+observation and $D=1$ represents an uncensored observation). In other
+words, let $Y \eqdef  \min(T,C)$ and
+$D \eqdef  \indiccb{T \le C}$.
+
+Then the complete likelihood of the observed data $(Y,D)$ is:
+:::

@@ -1,0 +1,6 @@
+::: notes
+In other words, the log-likelihood contribution from a single
+observation $(Y,D) = (y,d)$ is equal to the negative [cumulative hazard](#def-cuhaz)
+at $y$, plus the log of the hazard at $y$ if the event occurred at time
+$y$.
+:::

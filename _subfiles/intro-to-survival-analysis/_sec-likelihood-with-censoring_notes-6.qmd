@@ -1,0 +1,5 @@
+::: notes
+Thus, the [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for $\theta_T$ won't depend on $\theta_C$, and we can
+ignore the distribution of $C$ when estimating the parameters of
+$f_T(t)=p(T=t)$.
+:::
