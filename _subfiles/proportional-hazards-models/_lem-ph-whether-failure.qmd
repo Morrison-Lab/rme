@@ -10,7 +10,7 @@ the [probability](@pds:def-probability) of exactly one failure is approximately 
 the shared factor times the [risk-set score total](#def-ph-risk-set-score):
 
 $$
-\condPr{N_{t_i} = 1}{\risksetf{t_i}} \approx \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}
+\condPr{N_{t_i} = 1}{\risksetf{t_i}} \approx \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}
 $$ {#eq-ph-one-failure}
 
 :::
@@ -45,13 +45,13 @@ $$
 &\approx \sumover{k \in \risksetf{t_i}} q_k(t_i)
 && \text{(products close to 1)}
 \\
-&\approx \sumover{k \in \risksetf{t_i}} \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_k}}
+&\approx \sumover{k \in \risksetf{t_i}} \teal{\basehazf{t_i}\,\Delta t}\;\red{\hazfactorf{\vx_k}}
 && \text{(single-subject failure probability)}
 \\
-&= \teal{\haz_0(t_i)\,\Delta t} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}
+&= \teal{\basehazf{t_i}\,\Delta t} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}
 && \text{(factor out the shared factor)}
 \\
-&= \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}
+&= \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}
 && \text{(definition of } S_i \text{)}
 \ea
 $$ {#eq-ph-one-failure-proof}

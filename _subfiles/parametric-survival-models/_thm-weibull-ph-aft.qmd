@@ -4,12 +4,12 @@
 Suppose that an [event](@pds:def-event) time $T$ follows a [proportional hazards model](#def-ph-model)
 with [risk score](#def-risk-score) $\hazfactorf{\vx}$.
 Suppose also that its [baseline survival function](#def-baseline-surv) is [Weibull](@pds:def-weibull) with shape $p > 0$,
-$\surv_0(t) = \expf{-(\lambda t)^p}$.
+$\basesurvf{t} = \expf{-(\lambda t)^p}$.
 Then the [survival function](#def-surv-fn) for [covariate pattern](@sds:def-covariate-pattern) $\vx$
 is the baseline survival function at a multiple of the time:
 
 $$
-\survf{t \given \vx} = \surv_0\paren{t \cd \hazfactorf{\vx}^{1/p}}
+\condsurvf{t}{\vx} = \basesurvf{t \cd \hazfactorf{\vx}^{1/p}}
 $$ {#eq-weibull-ph-aft}
 
 :::

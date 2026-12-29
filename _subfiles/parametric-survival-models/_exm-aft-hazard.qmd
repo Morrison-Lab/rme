@@ -6,7 +6,7 @@ The [baseline hazard](#def-base-hazard) is the [derivative of](@mds:def-derivati
 
 $$
 \ba
-\haz_0(t)
+\basehazf{t}
 &= \dif{}{t} \sqf{\frac{t}{40}}
 && \text{(derivative of cumulative hazard)}
 \\
@@ -23,7 +23,7 @@ $$ {#eq-exm-aft-base-hazard}
 $$
 \ba
 \condhaz{t}{\vx}
-&= 4 \cd \haz_0(4t)
+&= 4 \cd \basehazf{4t}
 && \text{(AFT hazard)}
 \\
 &= 4 \cd \frac{4t}{800}
@@ -32,7 +32,7 @@ $$
 &= \frac{16t}{800}
 && \text{(multiply)}
 \\
-&= 16 \cd \haz_0(t)
+&= 16 \cd \basehazf{t}
 && \text{(baseline hazard)}
 \ea
 $$ {#eq-exm-aft-hazard}
@@ -64,8 +64,7 @@ ggplot() +
     x = "Time (weeks)",
     y = "Hazard (per week)",
     col = "Acceleration factor"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Hazard functions](#def-hazard) with [acceleration factors](#def-acceleration-factor) 1 and 4,

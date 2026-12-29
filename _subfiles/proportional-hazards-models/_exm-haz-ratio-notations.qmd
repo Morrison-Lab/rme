@@ -1,0 +1,29 @@
+:::{#exm-haz-ratio-notations}
+
+#### Exposed and unexposed 70-year-olds
+
+<!-- no-figure: the example divides two numbers -->
+
+In @exm-risk-score, the exposed subject aged 70 has a [hazard factor](#def-hr-vs-baseline) of 4.5.
+An unexposed subject aged 70 has $\predvar_1 = 0$ and $\predvar_2 = 2$,
+so the hazard factor of the unexposed subject is $1.5^2 = 2.25$.
+Let $\vx$ be the exposed subject's [covariate pattern](@sds:def-covariate-pattern),
+and let $\vxs$ be the unexposed subject's.
+According to @thm-haz-ratio-notations,
+the [hazard ratio](#def-hazard-ratio) between these two subjects is:
+
+$$
+\ba
+\frac{\hazfactorf{\vx}}{\hazfactorf{\vxs}}
+&= \frac{4.5}{2.25}
+&& \text{(substitute the two hazard factors)}
+\\
+&= 2
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-haz-ratio-notations}
+
+This hazard ratio equals $\ef{\regcoef_1}$,
+because the two subjects have the same age.
+
+:::

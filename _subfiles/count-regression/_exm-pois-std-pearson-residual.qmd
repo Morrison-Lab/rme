@@ -57,8 +57,7 @@ ggplot(pearson_pairs) +
     x = "Pearson residual",
     y = "Standardized Pearson residual",
     col = "Leverage"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Pearson residuals](#def-pois-pearson-residual) and [standardized Pearson residuals](#def-pois-std-pearson-residual)

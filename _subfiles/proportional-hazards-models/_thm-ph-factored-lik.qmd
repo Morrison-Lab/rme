@@ -14,7 +14,7 @@ and a factor that contains the [baseline hazard](#def-base-hazard):
 $$
 \Lik \approx \underbrace{\Lik^*(\vb)}_{\text{kept}}
 \cd
-\underbrace{\sb{\prodto{i}{K} \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}}
+\underbrace{\sb{\prodto{i}{K} \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}}
 \sb{\prod_{\set{\tau:\ N_\tau = 0}} \prod_{m \in \risksetf{\tau}} \devof{1}{q_m(\tau)}}}_{\text{dropped}}
 $$ {#eq-ph-factored-lik}
 

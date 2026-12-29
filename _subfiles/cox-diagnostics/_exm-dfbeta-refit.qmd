@@ -104,8 +104,7 @@ data.frame(
   ggplot2::labs(
     x = "Change in the coefficient from refitting without the patient",
     y = "dfbeta"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [dfbeta](#def-dfbeta) values of `hodg_cox2` against the changes from refitting the model, for every patient except patient 15.

@@ -10,10 +10,10 @@ $$
 \resid_i \mid \mX \sim \Normal\paren{0,\; \ss(1 - \leverage{ii})}
 $$ {#eq-resid-dist-exact}
 
-where $\leverage{ii}$ is the $i$-th diagonal element of the hat matrix (@def-hat-matrix).
+where $\leverage{ii}$ is the $i$-th [diagonal entry](@lads:def-diagonal-entry) of the [hat matrix](@sds:def-hat-matrix).
 When leverage is roughly uniform,
-$\ss(1-\leverage{ii}) \approx \ss$ for large $n$;
-replacing the unknown $\ss$ with its estimate $\es^2$ gives:
+$\ss(1-\leverage{ii}) \approx \ss$ for a large [sample size](@sds:def-sample) $\nobs$.
+Replacing the unknown $\ss$ with its [estimate](@sds:def-estimate) $\es^2$ gives:
 
 $$\resid_i \approx \Normal(0, \es^2)$$ {#eq-resid-dist-approx}
 

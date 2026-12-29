@@ -6,7 +6,7 @@ Then the [baseline cumulative hazard](#def-base-cuhaz) that [maximizes](@mds:def
 is the step function whose jumps are one divided by the [risk-set score totals](#def-ph-risk-set-score):
 
 $$
-\teal{\ecuhaz_0(t)} = \sumover{\set{i:\ t_i \le t}} \frac{1}{\red{S_i}}
+\teal{\ebasecuhazf{t}} = \sumover{\set{i:\ t_i \le t}} \frac{1}{\red{S_i}}
 $$ {#eq-breslow-maximizes}
 
 :::

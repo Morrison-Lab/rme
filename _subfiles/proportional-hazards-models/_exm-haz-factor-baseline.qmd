@@ -1,0 +1,12 @@
+:::{#exm-haz-factor-baseline}
+
+#### An unexposed 50-year-old
+
+<!-- no-figure: the example multiplies two numbers -->
+
+In @exm-risk-score, an unexposed subject aged 50 has $\predvar_1 = 0$ and $\predvar_2 = 0$,
+so the [covariate pattern](@sds:def-covariate-pattern) of this subject is $\vzero$.
+The [hazard factor](#def-hr-vs-baseline) is $2^0 \cd 1.5^0 = 1$,
+which agrees with @prp-haz-factor-baseline.
+
+:::

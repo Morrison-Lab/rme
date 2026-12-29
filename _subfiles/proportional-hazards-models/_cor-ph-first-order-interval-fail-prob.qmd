@@ -7,7 +7,7 @@ is the product of a factor that every subject shares
 and the subject's own [hazard ratio versus baseline](#def-hr-vs-baseline):
 
 $$
-q^*_j(\tau) = \teal{\haz_0(\tau)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+q^*_j(\tau) = \teal{\basehazf{\tau}\,\Delta t}\;\red{\hazfactorf{\vx_j}}
 $$ {#eq-ph-first-order-interval-fail-prob}
 
 :::
@@ -20,10 +20,10 @@ q^*_j(\tau)
 &= \condhaz{\tau}{\vx_j}\,\Delta t
 && \text{(definition of } q^*_j \text{)}
 \\
-&= \haz_0(\tau)\,\hazfactorf{\vx_j}\,\Delta t
+&= \basehazf{\tau}\,\hazfactorf{\vx_j}\,\Delta t
 && \text{(proportional hazards decomposition)}
 \\
-&= \teal{\haz_0(\tau)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+&= \teal{\basehazf{\tau}\,\Delta t}\;\red{\hazfactorf{\vx_j}}
 && \text{(reorder the factors)}
 \ea
 $$ {#eq-ph-first-order-interval-fail-proof}

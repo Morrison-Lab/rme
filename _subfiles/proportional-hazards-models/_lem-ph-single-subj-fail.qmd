@@ -9,7 +9,7 @@ is approximately the product of a factor that every subject shares
 and the subject's [hazard ratio versus baseline](#def-hr-vs-baseline):
 
 $$
-q_j(t_i) \approx \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+q_j(t_i) \approx \teal{\basehazf{t_i}\,\Delta t}\;\red{\hazfactorf{\vx_j}}
 $$ {#eq-ph-single-subj}
 
 :::
@@ -22,7 +22,7 @@ q_j(t_i)
 &\approx q^*_j(t_i)
 && \text{(first-order approximation)}
 \\
-&= \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_j}}
+&= \teal{\basehazf{t_i}\,\Delta t}\;\red{\hazfactorf{\vx_j}}
 && \text{(shared factor times hazard ratio)}
 \ea
 $$ {#eq-ph-single-subj-proof}

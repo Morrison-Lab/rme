@@ -80,7 +80,7 @@ we use:
 
 ## General characteristics of residuals
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_def-hat-matrix.qmd >}}
+{{< include _subfiles/Linear-models-overview/_intro-hat-matrix.qmd >}}
 
 {{< slidebreak >}}
 
@@ -141,7 +141,7 @@ $$
 
 :::{.proof}
 
-Using the [hat matrix](#def-hat-matrix) (@def-hat-matrix),
+Using the [hat matrix](@sds:def-hat-matrix),
 the residual vector is $\vec{\resid} = (\idmat_n-\hatmat)\vY$,
 so the $i$-th residual is a [linear combination](@lads:def-linear-combination) of the observations:
 
@@ -285,7 +285,7 @@ $$
 $$
 
 but they are not [independent](@pds:def-indpt).
-If $\hatmat$ is the [hat matrix](#def-hat-matrix) with entries $\leverage{ij}$,
+If $\hatmat$ is the [hat matrix](@sds:def-hat-matrix) with entries $\leverage{ij}$,
 then
 
 $$

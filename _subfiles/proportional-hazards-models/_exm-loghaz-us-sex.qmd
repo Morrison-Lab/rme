@@ -43,7 +43,7 @@ so the [log-hazard](#def-loghaz) is:
 
 $$
 \ba
-\loghaz_0(22)
+\baseloghazf{22}
 &= \logf{`r signif(haz_female_22 / 1000, 3)`}
 && \text{(substitute the hazard)} \\
 &= `r round(log(haz_female_22 / 1000), 2)`
@@ -55,7 +55,7 @@ For males, the log-hazard at age 22 is:
 
 $$
 \ba
-\loghaz(22 | \predvar = 1)
+\condloghaz{22}{\predvar = 1}
 &= \logf{`r signif(haz_male_22 / 1000, 3)`}
 && \text{(substitute the hazard)} \\
 &= `r round(log(haz_male_22 / 1000), 2)`

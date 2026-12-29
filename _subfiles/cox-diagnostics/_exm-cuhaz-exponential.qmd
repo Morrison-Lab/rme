@@ -69,8 +69,7 @@ ggplot2::ggplot(sim_long) +
     colour = "red"
   ) +
   ggplot2::facet_wrap(~ hazard + what, scales = "free") +
-  ggplot2::labs(x = NULL, y = "Density") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = NULL, y = "Density")
 ```
 
 Simulated lifetimes from two [hazards](#def-hazard), and the [cumulative hazard](#def-cuhaz) at each lifetime.

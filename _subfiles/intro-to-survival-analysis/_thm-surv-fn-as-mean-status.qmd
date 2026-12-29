@@ -1,9 +1,20 @@
 :::{#thm-surv-fn-as-mean-status}
 #### Survival function as expected survival status
 
-If $A_t$ represents survival status at time $t$, with $A_t = 1$ denoting alive at time $t$ and $A_t = 0$ denoting deceased at time $t$, then:
+Let $A_t$ [denote](@mcs:def-denotes) whether a person is alive at time $t$:
+$A_t = 1$ if the person is alive at time $t$,
+and $A_t = 0$ if the person has died by then.
+Then the [survival function](#def-surv-fn) at $t$ is the [probability](@pds:def-probability) of being alive,
+which is also the [mean](@pds:def-expectation) $\E{A_t}$ of the status:
 
-$$\surv(t) = \P(A_t=1) = \E{A_t}$$
+$$
+\ba
+\survf{t}
+&= \Pf{A_t = 1}
+\\
+&= \E{A_t}
+\ea
+$$ {#eq-surv-fn-as-mean-status}
 
 :::
 

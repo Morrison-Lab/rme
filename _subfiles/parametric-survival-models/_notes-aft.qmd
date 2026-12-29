@@ -1,5 +1,5 @@
 ::: notes
-The [baseline survival function](#def-baseline-surv) is $\surv_0(t) = \condPr{T > t}{\vX = \vzero}$.
+The [baseline survival function](#def-baseline-surv) is $\basesurvf{t} = \condPr{T > t}{\vX = \vzero}$.
 
 The [acceleration factor](#def-acceleration-factor) says how fast time passes
 for a subject with [covariate pattern](@sds:def-covariate-pattern) $\vx$, compared with a [baseline](#def-base-hazard) subject:

@@ -16,7 +16,7 @@ $$
 &= \condPr{A_i}{N_{t_i} = 1,\, \risksetf{t_i}} \cd \condPr{N_{t_i} = 1}{\risksetf{t_i}}
 && \text{(chain rule)}
 \\
-&\approx \Lik^*_i(\vb) \cd \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}
+&\approx \Lik^*_i(\vb) \cd \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}
 && \text{(both factors)}
 \ea
 $$ {#eq-ph-event-interval-factor}
@@ -42,13 +42,13 @@ $$
 &= \sb{\prodto{i}{K} \Lik_{t_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
 && \text{(separate the intervals)}
 \\
-&\approx \sb{\prodto{i}{K} \Lik^*_i(\vb) \cd \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
+&\approx \sb{\prodto{i}{K} \Lik^*_i(\vb) \cd \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
 && \text{(substitute } \Lik_{t_i} \text{)}
 \\
-&= \sb{\prodto{i}{K} \Lik^*_i(\vb)} \sb{\prodto{i}{K} \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
+&= \sb{\prodto{i}{K} \Lik^*_i(\vb)} \sb{\prodto{i}{K} \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
 && \text{(split the product)}
 \\
-&= \Lik^*(\vb) \sb{\prodto{i}{K} \teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
+&= \Lik^*(\vb) \sb{\prodto{i}{K} \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
 && \text{(definition of } \Lik^*(\vb) \text{)}
 \ea
 $$ {#eq-ph-factored-lik-proof}

@@ -1,0 +1,17 @@
+:::{#def-ph-model}
+
+#### Cox proportional hazards model
+
+The **Cox proportional hazards model**
+for a [time-to-event outcome](#def-time-to-event) $T$
+is a model where the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline)
+is a [linear combination](@lads:def-linear-combination) of the [predictors](#def-predictors)
+that does not depend on the time $t$
+[@cox1972regression;
+@wikipedia_proportional_hazards]:
+
+$$
+\conddiffloghaz{t}{\vx} \eqdef \reglincomb
+$$ {#eq-ph-diffloghaz}
+
+:::

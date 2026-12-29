@@ -2,20 +2,20 @@
 #### An acceleration factor of 4
 
 Suppose the [baseline survival function](#def-baseline-surv) is [exponential](@pds:def-exponential) with [mean](@pds:def-expectation) 40 weeks,
-$\surv_0(t) = \expf{-t/40}$.
+$\basesurvf{t} = \expf{-t/40}$.
 [Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 4$.
 @eq-aft-surv gives the [probability](@pds:def-probability) that a subject with covariate pattern $\vx$ is still event-free at 10 weeks:
 
 $$
 \ba
-\survf{10 \given \vx}
-&= \surv_0\paren{10 \cd \accelfactorf{\vx}}
+\condsurvf{10}{\vx}
+&= \basesurvf{10 \cd \accelfactorf{\vx}}
 && \text{(AFT survival function)}
 \\
-&= \surv_0(10 \cd 4)
+&= \basesurvf{10 \cd 4}
 && \text{(substitute)}
 \\
-&= \surv_0(40)
+&= \basesurvf{40}
 && \text{(multiply)}
 \\
 &= \expf{-40/40}

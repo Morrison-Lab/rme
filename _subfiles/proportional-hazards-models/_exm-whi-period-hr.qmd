@@ -36,8 +36,7 @@ ggplot(whi) +
   geom_hline(yintercept = 1) +
   geom_hline(yintercept = whi_average, linetype = "dashed") +
   geom_point(size = 3) +
-  labs(x = "Year of follow-up", y = "Hazard ratio") +
-  theme_bw()
+  labs(x = "Year of follow-up", y = "Hazard ratio")
 ```
 
 [Hazard ratios](#def-hazard-ratio) for coronary heart disease by year of [follow-up](@mds:def-follow-up), hormone therapy versus placebo, as quoted by @hernan2010hazards.

@@ -1,0 +1,20 @@
+# Fails when the navbar menus and the sidebar sections of _quarto-website.yml
+# do not list the same pages in the same order, since both lists are kept by
+# hand. Reference page:
+# https://morrison-lab.github.io/gha/reference/check-nav-sync.html
+name: Check that the navbar and sidebar agree
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-nav-sync.yml@v3
+    with:
+      # The home page is in the navbar only: it belongs to no chapter group.
+      ignore: 'chapters/index.qmd'

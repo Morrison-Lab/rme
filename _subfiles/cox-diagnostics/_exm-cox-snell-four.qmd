@@ -22,12 +22,16 @@ The [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulat
 and subject C, who is exposed, failed then.
 So the [Cox-Snell residual](#def-CS-resid) of C is
 
-<!-- check-tautological-equations: allow: the numbers come from inline R -->
 $$
+\ba
 r^{CS}_C
-= \ecuhaz_0(5) \cdot \ef{\eb}
-= `r sprintf("%.3f", cox_four_base[3])` \cdot `r sprintf("%.2f", cox_four_ratio)`
-\approx `r sprintf("%.2f", cox_four$cox_snell[3])`
+&= \ebasecuhazf{5} \cd \ef{\eb}
+\\ &\quad \text{(formula for the Cox-Snell residual)}
+\\ &= `r sprintf("%.3f", cox_four_base[3])` \cd `r sprintf("%.2f", cox_four_ratio)`
+\\ &\quad \text{(substitute the two estimates)}
+\\ &\approx `r sprintf("%.2f", cox_four$cox_snell[3])`
+\\ &\quad \text{(multiply)}
+\ea
 $$ {#eq-cox-four-cox-snell}
 
 The [Cox-Snell residuals](#def-CS-resid) of A, B, and D are `r sprintf("%.2f", cox_four$cox_snell[1])`, `r sprintf("%.2f", cox_four$cox_snell[2])`, and `r sprintf("%.2f", cox_four$cox_snell[4])`.

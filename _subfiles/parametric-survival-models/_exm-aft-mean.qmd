@@ -65,8 +65,7 @@ ggplot(aft_curves) +
   labs(
     x = "Time (weeks)",
     y = "Probability of survival"
-  ) +
-  theme_bw()
+  )
 ```
 
 The area under each [survival function](#def-surv-fn) is the [mean](@pds:def-expectation) [survival](#def-surv-fn) time.

@@ -1,0 +1,36 @@
+:::{#lem-ph-lincomp}
+
+#### The log-hazard is the baseline log-hazard plus a linear combination
+
+In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [conditional log-hazard](#def-cond-loghaz) at any time $t$
+is the [baseline log-hazard](#def-base-loghaz)
+plus the [linear combination](@lads:def-linear-combination) $\reglincomb$:
+
+$$
+\condloghaz{t}{\vx} = \loghaz_0(t) + \reglincomb
+$$ {#eq-ph-lincomp}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\condloghaz{t}{\vx}
+&= \loghaz_0(t) + \conddiffloghaz{t}{\vx}
+&& \text{(log-hazard decomposition)}
+\\
+&= \loghaz_0(t) + \reglincomb
+&& \text{(definition of the model)}
+\\
+&= \loghaz_0(t) + \regbetasum
+&& \text{(definition of the dot product)}
+\ea
+$$ {#eq-log-hazard-as-baseline-plus-1}
+
+The first step uses @thm-loghaz-decomp.
+
+:::

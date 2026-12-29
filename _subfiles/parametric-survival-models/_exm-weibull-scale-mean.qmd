@@ -42,8 +42,7 @@ ggplot() +
   labs(
     x = "Shape, p",
     y = "Mean time to relapse (months)"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Mean](@pds:def-expectation) of a [Weibull distribution](@pds:def-weibull) with $\lambda = 0.1$ per month,

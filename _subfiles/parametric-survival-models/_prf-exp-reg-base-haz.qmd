@@ -2,7 +2,7 @@
 
 $$
 \ba
-\haz_0(t)
+\basehazf{t}
 &= \condhaz{t}{\vzero}
 && \text{(definition of the baseline hazard)}
 \\
