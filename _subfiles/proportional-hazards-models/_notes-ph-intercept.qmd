@@ -1,0 +1,5 @@
+::: notes
+In a proportional hazards model, 
+the [baseline log-hazard](#def-base-loghaz) is analogous to the intercept term in a [generalized linear model](#def-glm), 
+except that the baseline log-hazard depends on time, $t$.
+:::

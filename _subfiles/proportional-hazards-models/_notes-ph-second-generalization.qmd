@@ -1,0 +1,11 @@
+::: notes
+As the second generalization,
+we let the
+base hazard,
+cumulative hazard, and
+survival functions
+depend on $t$,
+but not on any covariates (for now).
+We can do this using either parametric
+or semi-parametric approaches.
+:::

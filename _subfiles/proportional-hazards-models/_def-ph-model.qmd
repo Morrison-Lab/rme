@@ -1,59 +1,15 @@
-
-::: notes
-As the second generalization,
-we let the
-base hazard,
-cumulative hazard, and
-survival functions
-depend on $t$,
-but not on any covariates (for now).
-We can do this using either parametric
-or semi-parametric approaches.
-:::
-
-:::{#def-ph-model}
-
-#### Cox proportional hazards model
-
-The **Cox proportional hazards** model [@cox1972regression] for a time-to-event outcome $T$ is a model where the [difference in log-hazard from the baseline](#def-difflog-hazard-from-baseline) log-hazard is equal to a [linear combination](@lads:def-linear-combination) of the [predictors](#def-predictors):
-
-$$\diffloghaz(t|\vx) \eqdef \reglincomb$${#eq-ph-diffloghaz}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_notes-ph-second-generalization.qmd >}}
 
 {{< slidebreak >}}
 
-Equivalently:
-
-:::{#lem-ph-lincomp}
-
-#### Log-hazard as baseline plus a linear combination
-
-In a proportional hazards model (that is, if @eq-ph-diffloghaz holds):
-
-$$\loghaz(t|\vx) = \loghaz_0(t) + \reglincomb$${#eq-ph-lincomp}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_def-cox-model.qmd >}}
 
 {{< slidebreak >}}
 
-::: proof
+{{< include _subfiles/proportional-hazards-models/_lem-ph-lincomp.qmd >}}
 
-This derivation uses @thm-loghaz-decomp and @eq-ph-diffloghaz.
+{{< slidebreak >}}
 
-$$
-\ba
-\loghaz(t|\vx)
-&= \loghaz_0(t) + \diffloghaz(t|\vx) && \text{(log-hazard decomposition theorem)} \\
-&= \loghaz_0(t) + \reglincomb && \text{(substituting the PH model's log-hazard difference)} \\
-&= \loghaz_0(t) + \regbetasum && \text{(expanding dot product into summation)}
-\ea
-$$ {#eq-log-hazard-as-baseline-plus-1}
+{{< include _subfiles/proportional-hazards-models/_exm-ph-lincomp.qmd >}}
 
-:::
-
-::: notes
-In a proportional hazards model, 
-the [baseline log-hazard](#def-base-loghaz) is analogous to the intercept term in a [generalized linear model](#def-glm), 
-except that the baseline log-hazard depends on time, $t$.
-:::
+{{< include _subfiles/proportional-hazards-models/_notes-ph-intercept.qmd >}}

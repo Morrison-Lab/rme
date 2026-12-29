@@ -1,0 +1,71 @@
+:::{#exm-ph-lincomp}
+
+#### An exposure that doubles the hazard of death at every age
+
+```{r}
+#| label: ph-lincomp-log-2
+#| include: false
+log_2 <- log(2) |> round(2)
+```
+
+Suppose that an [exposure](@pds:def-exposure) doubles the [hazard](#def-hazard) of death of US females at every age.
+Let $\predvar = 1$ for exposed females and $\predvar = 0$ for unexposed females.
+The two groups then follow a [proportional hazards model](#def-ph-model) with one [coefficient](#def-linear-predictor),
+$\regcoef = \logf{2} \approx `r log_2`$.
+According to @lem-ph-lincomp,
+the [log-hazard](#def-loghaz) of exposed females at age $t$ is:
+
+$$
+\ba
+\condloghaz{t}{\predvar = 1}
+&= \loghaz_0(t) + \regcoef \cd 1
+&& \text{(substitute } \predvar = 1 \text{)}
+\\
+&= \loghaz_0(t) + \logf{2}
+&& \text{(substitute } \regcoef \text{)}
+\ea
+$$ {#eq-exm-ph-lincomp}
+
+The curve for exposed females in @fig-ph-lincomp is the curve for unexposed females
+moved up by `r log_2` at every age.
+
+:::: {#fig-ph-lincomp}
+
+```{r}
+#| label: ph-lincomp
+#| code-fold: true
+#| fig-alt: >
+#|   Two lines of the log-hazard of death against age,
+#|   from 1 to 40 years.
+#|   Both lines fall until age 10 and then rise.
+#|   The line for exposed females is above the line for unexposed females
+#|   by the same distance at every age.
+# us_rates comes from the figure code in @exm-cond-hazard-us-sex
+female_rates <- us_rates |> filter(sex == "female")
+unexposed_loghaz <- female_rates |>
+  mutate(group = "unexposed", log_hazard = log(hazard))
+exposed_loghaz <- female_rates |>
+  mutate(group = "exposed", log_hazard = log(2 * hazard))
+unexposed_loghaz |>
+  bind_rows(exposed_loghaz) |>
+  ggplot() +
+  aes(x = age, y = log_hazard, col = group, linetype = group) +
+  geom_line() +
+  labs(
+    x = "Age (years)",
+    y = "Log-hazard of death",
+    col = "Group",
+    linetype = "Group"
+  )
+```
+
+[Log-hazard functions](#def-cond-loghaz) of death for US females aged 1 to 40 years
+at 2004 [rates](@mds:def-rate),
+and for females with a supposed [exposure](@pds:def-exposure) that doubles the [hazard](#def-hazard) at every age.
+
+::::
+
+The gap between the curves for males and females in @fig-loghaz-us-sex changes with age,
+so no [proportional hazards model](#def-ph-model) whose only [covariate](#def-predictors) is sex describes them.
+
+:::
