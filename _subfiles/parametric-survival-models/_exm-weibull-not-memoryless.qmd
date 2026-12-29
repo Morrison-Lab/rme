@@ -73,6 +73,8 @@ weeks_survived <- 10
 weibull_surv_later <- function(t) {
   weibull_surv(weeks_survived + t) / weibull_surv(weeks_survived)
 }
+group_colors <- c("New subject" = "skyblue", "After 10 weeks" = "black")
+group_lines <- c("New subject" = "solid", "After 10 weeks" = "dashed")
 
 ggplot() +
   geom_function(
@@ -85,12 +87,8 @@ ggplot() +
     fun = weibull_surv_later,
     linewidth = 1
   ) +
-  scale_color_manual(
-    values = c("New subject" = "skyblue", "After 10 weeks" = "black")
-  ) +
-  scale_linetype_manual(
-    values = c("New subject" = "solid", "After 10 weeks" = "dashed")
-  ) +
+  scale_color_manual(values = group_colors) +
+  scale_linetype_manual(values = group_lines) +
   xlim(0, 30) +
   labs(
     x = "Further weeks",
