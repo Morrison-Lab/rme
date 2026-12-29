@@ -5,7 +5,7 @@
 In the [two-level nested random-effects model](#def-nested-re),
 the [mean](@pds:def-expectation) of the [mean square](#def-nested-mean-squares) between the batches of a laboratory is <!-- check-prose-symbols: allow: the display equation shows it -->
 $r$ times the [variance](@pds:def-variance) $\sigma_B^2$ between batches,
-plus the variance $\sigma^2$ of the [errors](@sds:def-noise):
+plus the variance $\sigma^2$ of the [errors](@sds:def-noise) $\noise_{ijk}$:
 
 $$
 \E{\text{MS}_B} = r\sigma_B^2 + \sigma^2

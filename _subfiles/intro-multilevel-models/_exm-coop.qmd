@@ -18,7 +18,7 @@ coop2 <- subset(MASS::coop, Spc == "S1")
 head(coop2)
 ```
 
-The [mixed model](#def-mixed-model) for these data has a [random intercept](#def-varying-intercept) for each laboratory
+The [mixed model](#def-mixed-model) for these data has a [random effect](#def-random-effect) for each laboratory
 and for each batch within each laboratory:
 
 ```{r}

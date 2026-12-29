@@ -30,6 +30,3 @@ Both $b$ and $r$ are positive,
 so this [difference](@mds:def-signed-difference) is zero exactly when $\sigma_L^2 = 0$.
 
 :::
-
-So the $F$ [statistic](@sds:def-test-statistic) for laboratories divides $\text{MS}_L$ by $\text{MS}_B$, not by $\text{MS}_E$
-[@rocke2021epi204].

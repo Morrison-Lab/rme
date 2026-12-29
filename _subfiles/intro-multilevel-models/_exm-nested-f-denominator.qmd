@@ -15,7 +15,8 @@ In @exm-nested-mean-squares,
 the $F$ [statistic](@sds:def-test-statistic) that `anova()` prints for `Lab` is `r coop_f_error`.
 It has $\text{MS}_E$ as its [denominator](@mds:def-denominator),
 which is wrong here.
-According to @cor-nested-f-denominator, the denominator is $\text{MS}_B$,
+According to @cor-nested-f-denominator, the denominator is $\text{MS}_B$
+[@rocke2021epi204],
 so the $F$ statistic is $`r coop_msl` / `r coop_msb` \approx `r coop_f_batch`$ on $(5, 12)$ [degrees of freedom](@sds:def-t-dist).
 
 :::
