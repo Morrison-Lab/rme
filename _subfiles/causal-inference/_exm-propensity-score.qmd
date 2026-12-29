@@ -1,12 +1,39 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+
 :::{#exm-propensity-score}
 #### Propensity scores in the severity example
 
-In the population of @exm-exchangeability-strata,
-the propensity score (@def-propensity-score) takes two values:
-$e(0) = \Pf{A = 1 \mid L = 0} = 120/600 = 0.2$
-and $e(1) = \Pf{A = 1 \mid L = 1} = 280/400 = 0.7$.
+<!-- no-figure: the example divides one number by another -->
+
+In the [population](@sds:def-population) of @exm-exchangeability-strata,
+the [propensity score](#def-propensity-score) takes two values.
+For non-severe patients it is:
+
+$$
+\ba
+e(0) &= \condPr{\Trtvar = 1}{L = 0}
+&& \text{(definition of the propensity score)}
+\\ &= \frac{120}{600}
+&& \text{(120 of the 600 patients are treated)}
+\\ &= 0.2
+&& \text{(divide)}
+\ea
+$$ {#eq-propensity-nonsevere}
+
+For severe patients it is:
+
+$$
+\ba
+e(1) &= \condPr{\Trtvar = 1}{L = 1}
+&& \text{(definition of the propensity score)}
+\\ &= \frac{280}{400}
+&& \text{(280 of the 400 patients are treated)}
+\\ &= 0.7
+&& \text{(divide)}
+\ea
+$$ {#eq-propensity-severe}
+
 A severe patient is
 $0.7 / 0.2 = 3.5$ times as likely to be treated
 as a non-severe patient.
-
 :::

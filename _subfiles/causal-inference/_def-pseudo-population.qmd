@@ -8,8 +8,4 @@ A **pseudo-population** is a hypothetical [population](@sds:def-population)
 in which each individual of the original one appears $w_i$ times,
 where $w_i$ is that individual's [inverse probability weight](#def-ipw)
 [@hernan2020causal, p. 22].
-
-In the pseudo-population,
-the [treatment](@pds:def-exposure) is [independent](@pds:def-indpt) of the [covariates](#def-predictors),
-so there is no [confounding](#def-confounding-obs) by them.
 :::

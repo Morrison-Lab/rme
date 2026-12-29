@@ -1,0 +1,9 @@
+:::{#rem-pseudo-population}
+#### With the true propensity score, treatment is independent of the covariates in the pseudo-population
+
+Suppose that the [weights](#def-ipw) use the true [propensity score](#def-propensity-score) instead of an [estimate](@sds:def-estimate).
+Then the [treatment](@pds:def-exposure) is [independent](@pds:def-indpt) of the [covariates](#def-predictors) in the [pseudo-population](#def-pseudo-population),
+so there is no [confounding](#def-confounding-obs) by them
+[@hernan2020causal, p. 22; a [proof is in the What If notes](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#prp-pseudo-population-ch2)].
+With estimated propensity scores, this independence can fail.
+:::
