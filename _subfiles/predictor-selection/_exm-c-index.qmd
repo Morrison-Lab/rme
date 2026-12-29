@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-c-index}
+#### The C-index of age for six patients
+
+<!-- no-figure: one fraction -->
+
+```{r}
+#| label: c-index-lung
+#| code-fold: true
+comparable_pairs <- dplyr::filter(patient_pairs, comparable)
+n_concordant <- sum(comparable_pairs$age_gap > 0)
+n_tied <- sum(comparable_pairs$age_gap == 0)
+c_index <- (n_concordant + 0.5 * n_tied) / n_comparable
+
+# the survival package gives the same value
+check_c_index <- survival::concordance(
+  survival::Surv(time, died) ~ age,
+  data = six_patients,
+  reverse = TRUE
+)
+package_gap <- abs(check_c_index$concordance - c_index)
+stopifnot(package_gap < 1e-8)
+check_c_index$count
+```
+
+Among the `r n_comparable` [comparable pairs](#def-comparable-pair) in @exm-comparable-pair,
+`r n_concordant` are [concordant](#def-concordant-pair) when age is the [risk score](#def-risk-score), <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term -->
+and `r n_tied` has two patients of the same age.
+So the [C-index](#def-c-index) is:
+
+$$
+\frac{`r n_concordant` + 0.5 \cdot `r n_tied`}{`r n_comparable`} \approx `r round(c_index, 3)`
+$$ {#eq-exm-c-index}
+
+Guessing by coin flips gives a C-index of about 0.5 [@therneau2026survival, {vignette "Concordance"}].
+So among these six patients, age puts the deaths in order little better than guessing does.
+Six patients are too few to say how age does in other patients.
+:::

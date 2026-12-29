@@ -1,0 +1,12 @@
+:::{#exm-concordant-pair}
+#### Age as the risk score
+
+<!-- no-figure: two pairs of patients -->
+Suppose that a model gives older patients a higher [risk score](#def-risk-score). <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term -->
+In @tbl-comparable-pair:
+
+- Patients 2 and 3 are a [concordant pair](#def-concordant-pair):
+  patient 2 was older (`r six_patients$age[2]` and `r six_patients$age[3]` years) and died first.
+- Patients 1 and 2 are not:
+  patient 1 was younger (`r six_patients$age[1]` and `r six_patients$age[2]` years) and died first.
+:::
