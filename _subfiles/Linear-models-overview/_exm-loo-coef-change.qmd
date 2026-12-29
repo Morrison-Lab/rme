@@ -21,12 +21,16 @@ change_refit <- coef(bw_refit) - coef(bw_lm2)
 
 xtx_inverse <- crossprod(x_mat) |> solve()
 loo_scale <- resid(bw_lm2)[[1]] / (1 - hatvalues(bw_lm2)[[1]])
-change_formula <- drop(-loo_scale * xtx_inverse %*% x_mat[1, ])
-stopifnot(all.equal(change_refit, change_formula))
+change_matrix <- -loo_scale * xtx_inverse %*% x_mat[1, ]
+change_formula <- drop(change_matrix)
+change_errors <- abs(change_refit - change_formula)
+change_gap <- max(change_errors)
+stopifnot(change_gap < 1e-6)
+coef_names <- names(change_refit)
 
 loo_columns <- c("Coefficient", "By refitting", "By the formula")
 tibble::tibble(
-  term = names(change_refit),
+  term = coef_names,
   refit = change_refit,
   formula = change_formula
 ) |>

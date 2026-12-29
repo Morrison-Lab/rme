@@ -15,7 +15,8 @@ cooks_cases <- tibble::tribble(
     distance = std_resid^2 / cooks_p * leverage / (1 - leverage)
   )
 cooks_values <- sprintf("%.2f", cooks_cases$distance)
-stopifnot(all(cooks_cases$distance > 1))
+both_above_one <- all(cooks_cases$distance > 1)
+stopifnot(both_above_one)
 cooks_cases
 ```
 
