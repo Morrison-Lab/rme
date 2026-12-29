@@ -1,0 +1,18 @@
+:::{#exm-ols-resid-fitted-orthogonal}
+#### Residuals and fitted values in the `birthweight` model
+
+<!-- no-figure: the example checks that one sum is zero, so there is no curve or data to plot -->
+
+This code multiplies each [fitted value](#def-fitted-value) of `bw_lm2` by its [residual](#def-resid-fitted) and adds up the products:
+
+```{r}
+#| label: bw-resid-fitted-orthogonal
+#| code-fold: show
+bw_fitted2 <- fitted(bw_lm2)
+sum(bw_fitted2 * bw_resid)
+```
+
+The [sum](@mds:def-summation) is zero, apart from rounding,
+as @cor-ols-resid-fitted-orthogonal says.
+
+:::

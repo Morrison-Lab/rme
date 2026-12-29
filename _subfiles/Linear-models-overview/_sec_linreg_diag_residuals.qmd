@@ -43,7 +43,19 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_cor-ols-resid-sum-zero.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_exm-ols-resid-no-intercept.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-ols-resid-fitted-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ols-resid-fitted-orthogonal.qmd >}}
 
 ---
 
