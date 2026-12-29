@@ -23,7 +23,8 @@ Part $k$ has this [derivative](@mds:def-derivative):
 
 $$
 \ba
-\deriv{\mean_k} \sumto{j}{\nreps_k} \sqf{\outvar_{kj} - \mean_k}
+&\deriv{\mean_k} \sumto{j}{\nreps_k} \sqf{\outvar_{kj} - \mean_k}
+\\
 &= \sumto{j}{\nreps_k} \deriv{\mean_k} \sqf{\outvar_{kj} - \mean_k}
 && \text{(derivative of a sum)}
 \\
