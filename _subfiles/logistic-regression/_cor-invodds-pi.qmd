@@ -1,12 +1,30 @@
 :::{#cor-invodds-pi}
 
-#### Probability via the inverse-odds function
+#### The probability is the inverse-odds function of the odds
 
-$$\prob = \invoddsf{\odds}$$
+@thm-odds-to-prob implies that
+if $\odds$ is the [odds](#def-odds) of an [event](@pds:def-event) with [probability](@pds:def-probability) $\prob < 1$,
+then that probability is the [inverse-odds function](#def-inv-odds) of the odds:
+
+$$
+\prob = \invoddsf{\odds}
+$$ {#eq-prob-invodds}
+
 :::
 
 {{< slidebreak >}}
 
 ::: proof
-By @def-inv-odds and @thm-odds-to-prob.
+
+$$
+\ba
+\prob
+&= \frac{\odds}{1 + \odds}
+&& \text{(probability in terms of odds)}
+\\
+&\eqdef \invoddsf{\odds}
+&& \text{(definition of the inverse-odds function)}
+\ea
+$$ {#eq-prob-invodds-proof}
+
 :::

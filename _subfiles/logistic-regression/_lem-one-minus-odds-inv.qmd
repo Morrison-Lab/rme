@@ -1,7 +1,14 @@
 :::{#lem-one-minus-odds-inv}
-#### One minus inverse-odds
 
-$$1 - \prob = \frac{1}{1+\odds}$$
+#### The probability of a non-event is one over one plus the odds
+
+If $\odds$ is the [odds](#def-odds) of an [event](@pds:def-event) with [probability](@pds:def-probability) $\prob < 1$,
+then the probability that the event does not [occur](@pds:def-occurs)
+is the [reciprocal](@mcs:def-reciprocal) of one plus the odds:
+
+$$
+1 - \prob = \frac{1}{1+\odds}
+$$ {#eq-one-minus-odds-inv}
 
 :::
 
@@ -9,16 +16,23 @@ $$1 - \prob = \frac{1}{1+\odds}$$
 
 ::: {.proof}
 
-By @thm-odds-to-prob:
-
 $$
 \ba
-1 - \prob &= 1 - \frac{\odds}{1 + \odds}
-\\ &= \frac{\red{1+\odds}}{1 + \odds} - \frac{\teal{\odds}}{1 + \odds}
-\\ &= \frac{\red{(1+\odds)} - \teal{\odds}}{1 + \odds}
-\\ &= \frac{1 + \odds - \odds}{1 + \odds}
-\\ &= \frac{1}{1 + \odds}
+1 - \prob
+&= 1 - \frac{\odds}{1 + \odds}
+&& \text{(probability in terms of odds)}
+\\
+&= \frac{\red{1+\odds}}{1 + \odds} - \frac{\teal{\odds}}{1 + \odds}
+&& \text{(common denominator)}
+\\
+&= \frac{\red{(1+\odds)} - \teal{\odds}}{1 + \odds}
+&& \text{(subtract the fractions)}
+\\
+&= \frac{1}{1 + \odds}
+&& \text{(cancel } \odds\text{)}
 \ea
-$$
+$$ {#eq-one-minus-odds-inv-proof}
+
+The first step uses @thm-odds-to-prob.
 
 :::
