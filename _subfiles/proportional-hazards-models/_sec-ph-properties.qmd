@@ -26,11 +26,11 @@
 
 {{< include _subfiles/proportional-hazards-models/_def-pha.qmd >}}
 
+{{< include _subfiles/proportional-hazards-models/_notes-pha-cox.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_cor-ph-model-pha.qmd >}}
-
-{{< include _subfiles/proportional-hazards-models/_notes-pha-cox.qmd >}}
 
 {{< slidebreak >}}
 

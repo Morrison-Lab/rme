@@ -1,6 +1,5 @@
 ::: notes
-The property in @cor-ph-model-pha is a structural limitation of the [proportional hazards model](#def-ph-model),
-called the [proportional hazards assumption](#def-pha).
-If the [hazard ratio](#def-hazard-ratio) between two [covariate patterns](@sds:def-covariate-pattern) changes over time,
-then the model does not fit.
+The [proportional hazards model](#def-ph-model) requires this property,
+so the property is a structural limitation of the model.
+It is called the [proportional hazards assumption](#def-pha).
 :::
