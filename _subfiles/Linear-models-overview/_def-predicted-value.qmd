@@ -1,8 +1,11 @@
 :::{#def-predicted-value}
 #### Predicted value
 
-In a [regression model](#def-regression-model) $\p(y|\vx)$, 
-the **predicted value** of $y$ given $\vx$ is the estimated mean of $Y$ given $\vX=\vx$:
+<!-- wiktionary-link: wrong-sense: predicted value -->
 
-$$\hat y \eqdef \eExpf{Y|\vX=\vx}$$
+The **predicted value** $\eoutvar$ of an [outcome](#def-outcome) $\Outvar$ at the [covariate pattern](@sds:def-covariate-pattern) $\vx$
+is the [estimate](@sds:def-estimate) of its [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vX = \vx}$ from a [fitted](@sds:def-fitted-model) [regression model](#def-regression-model):
+
+$$\eoutvar \eqdef \eE{\Outvar \given \vX = \vx}$$ {#eq-def-predicted-value}
+
 :::
