@@ -1,0 +1,45 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#exm-g-computation-standardization}
+#### Weighting the age groups by hand
+
+<!-- no-figure: the example checks that two ways of averaging give one number -->
+
+@tbl-g-computation-standardization lists the [fitted values](#def-fitted-value) of the model in @exm-g-computation-estimator,
+with the share of the men in each age group.
+
+:::{#tbl-g-computation-standardization}
+
+```{r}
+#| label: gcomp-wcgs-strata
+#| code-fold: true
+# bp_model is fitted in _exm-g-computation-estimator.qmd
+bp_strata <- wcgs |>
+  dplyr::count(agec) |>
+  dplyr::mutate(share = n / sum(n))
+strata_as_a <- bp_strata |> dplyr::mutate(dibpat = "Type A")
+strata_as_b <- bp_strata |> dplyr::mutate(dibpat = "Type B")
+bp_strata$fit_a <- predict(bp_model, newdata = strata_as_a)
+bp_strata$fit_b <- predict(bp_model, newdata = strata_as_b)
+strata_names <- c("Age group", "Men", "Share", "Type A", "Type B")
+knitr::kable(bp_strata, digits = 3, col.names = strata_names)
+```
+
+[Fitted mean](#def-fitted-value) systolic blood pressure (mm Hg) by age group and behavior type,
+with the number and share of the men in each age group
+
+:::
+
+According to @thm-g-computation-standardization,
+weighting the fitted values by the shares gives the two [G-computation estimates](#def-g-computation-estimator):
+
+```{r}
+#| label: gcomp-wcgs-by-hand
+#| code-fold: show
+bp_hand_a <- sum(bp_strata$share * bp_strata$fit_a)
+bp_hand_b <- sum(bp_strata$share * bp_strata$fit_b)
+c(type_a = bp_hand_a, type_b = bp_hand_b)
+```
+
+Both numbers agree with @exm-g-computation-estimator.
+
+:::

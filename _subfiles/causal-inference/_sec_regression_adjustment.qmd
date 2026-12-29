@@ -15,22 +15,28 @@ The identification result behind that adjustment is standardization:
 
 ## Direct standardization (G-computation) {#sec-causal-g-computation}
 
-The **G-computation** estimator
-(also called **direct standardization** or **standardization**)
-estimates the [ATE](#def-ate) by:
+<!-- No slidebreak here: the heading shares its slide with the def-g-computation-estimator div. -->
+{{< include _subfiles/causal-inference/_def-g-computation-estimator.qmd >}}
 
-1. Fitting a [regression model](Intro-to-GLMs.qmd#def-regression-model):
-   $\emu(a, \vec{l}) \eqdef \Est{\E{Y \mid A = a, \vec{L} = \vec{l}}}$
+{{< slidebreak >}}
 
-2. Predicting the [potential outcome](#def-potential-outcomes) mean for each individual
-   under both treatment levels $a = 1$ and $a = 0$:
-   $$\hat{Y}_i(a) \eqdef \emu(a, \vec{L}_i)$$
+{{< include _subfiles/causal-inference/_def-g-computation-ate-estimator.qmd >}}
 
-3. Averaging over the study [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
-   $$\Est{\E{Y(a)}} \eqdef \frac{1}{n} \sum_{i=1}^n \hat{Y}_i(a)$$
+{{< slidebreak >}}
 
-4. Estimating the ATE as the contrast:
-   $$\eATE \eqdef \Est{\E{\Outvar(1)}} - \Est{\E{\Outvar(0)}}$$ {#eq-g-computation-ate} <!-- check-informal-definitions: allow: the G-computation steps build one estimator -->
+{{< include _subfiles/causal-inference/_exm-g-computation-estimator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_thm-g-computation-standardization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-g-computation-standardization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-g-computation-standardization.qmd >}}
 
 ::: notes
 

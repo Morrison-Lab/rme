@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#exm-g-computation-estimator}
+#### Type A behavior and blood pressure
+
+<!-- no-figure: the example computes two averages and their difference -->
+
+In the [data](@sds:def-data-set) from the Western Collaborative Group Study (WCGS) [@rosenman1975coronary],
+let $\Trtvar$ indicate Type A behavior,
+and let $\Outvar$ be systolic blood pressure in mm Hg.
+Let the only [covariate](#def-predictors) in $\vec{L}$ be the age group.
+We fit a [linear model](#def-lm-general-form) that has its own [mean](@pds:def-expectation) for each behavior type in each age group.
+Then we [predict](@pds:def-prediction) every man's blood pressure twice, as if he were Type A and as if he were Type B,
+and average each set of [predictions](@pds:def-prediction):
+
+```{r}
+#| label: gcomp-wcgs
+#| code-fold: show
+here::here("Data/wcgs.rda") |> load()
+bp_model <- lm(sbp ~ dibpat * agec, data = wcgs)
+men_as_a <- wcgs |> dplyr::mutate(dibpat = "Type A")
+men_as_b <- wcgs |> dplyr::mutate(dibpat = "Type B")
+bp_mean_a <- predict(bp_model, newdata = men_as_a) |> mean()
+bp_mean_b <- predict(bp_model, newdata = men_as_b) |> mean()
+bp_ate <- bp_mean_a - bp_mean_b
+c(type_a = bp_mean_a, type_b = bp_mean_b, difference = bp_ate)
+```
+
+The [G-computation estimate of the ATE](#def-g-computation-ate-estimator) is `r round(bp_ate, 2)` mm Hg.
+It [estimates](@sds:def-estimate) the causal effect of Type A behavior only if age group is the only [confounder](#def-confounder).
+
+:::
