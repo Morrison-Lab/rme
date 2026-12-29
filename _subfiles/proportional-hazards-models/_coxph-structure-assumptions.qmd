@@ -1,0 +1,53 @@
+**[Proportional hazards assumption](#def-pha):**
+
+$$
+\ba
+\condhaz{t}{\vx} &= \teal{\basehazf{t}} \cd \red{\hazfactorf{\vx}}
+\\
+\condcuhaz{t}{\vx} &= \teal{\basecuhazf{t}} \cd \red{\hazfactorf{\vx}}
+\\
+\condloghaz{t}{\vx} &= \teal{\baseloghazf{t}} + \red{\diffloghaz\paren{\vx}}
+\ea
+$$ {#eq-coxph-structure-pha}
+
+Here and throughout this chapter, we color the
+$\teal{\text{baseline hazard}}$ --- the part shared by every
+[covariate pattern](@sds:def-covariate-pattern) --- and the $\red{\text{covariate hazard ratio}}$ --- the part
+specific to $\vx$ --- so the eye can follow each piece through the algebra.
+
+**[Logarithmic](@mds:def-natural-log) [link function](#def-link-function) assumption:**
+
+$$
+\ba
+\logf{\condhaz{t}{\vx}} &= \condloghaz{t}{\vx}
+\\
+\logf{\hazfactorf{\vx}} &= \diffloghaz\paren{\vx}
+\ea
+$$ {#eq-coxph-structure-link}
+
+The [inverse link function](#def-inverse-link) is the [exponential function](@mds:def-exponential-function):
+
+$$
+\ba
+\condhaz{t}{\vx} &= \expf{\condloghaz{t}{\vx}}
+\\
+\hazfactorf{\vx} &= \expf{\diffloghaz\paren{\vx}}
+\ea
+$$ {#eq-coxph-structure-inverse-link}
+
+**[Linear predictor](#def-linear-predictor):**
+
+$$
+\condloghaz{t}{\vx} = \baseloghazf{t} + \conddiffloghaz{t}{\vx}
+$$ {#eq-coxph-structure-linear-predictor}
+
+**Functional form assumption for the linear predictor:**
+
+$$
+\ba
+\conddiffloghaz{t}{\vx}
+&= \reglincomb
+\\
+&= \regbetasum
+\ea
+$$ {#eq-coxph-structure-functional-form}

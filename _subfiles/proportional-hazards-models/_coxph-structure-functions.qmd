@@ -1,0 +1,63 @@
+**[Survival function](#def-surv-fn):**
+
+$$
+\ba
+\condsurvf{t}{\vx} &\eqdef \condPr{T > t}{\vX = \vx} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\\
+&= \int_{u=t}^{\infty} \condpdf{u}{\vx}\,du
+&& \text{(integrate the density function)}
+\\
+&= \expf{-\condcuhaz{t}{\vx}}
+&& \text{(survival from cumulative hazard)}
+\ea
+$$ {#eq-coxph-structure-surv}
+
+**[Probability density function](@pds:def-pdf):**
+
+$$
+\ba
+\condpdf{t}{\vx} &\eqdef \condp{T = t}{\vX = \vx} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\\
+&= -\surv'\paren{t \given \vx}
+&& \text{(differentiate the survival function)}
+\\
+&= \condhaz{t}{\vx} \cd \condsurvf{t}{\vx}
+&& \text{(density from hazard and survival)}
+\ea
+$$ {#eq-coxph-structure-density}
+
+**[Cumulative hazard function](#def-cuhaz):**
+
+$$
+\ba
+\condcuhaz{t}{\vx} &\eqdef \int_{u=0}^t \condhaz{u}{\vx}\,du % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\\
+&= -\logf{\condsurvf{t}{\vx}}
+\ea
+$$ {#eq-coxph-structure-cuhaz}
+
+**[Hazard function](#def-hazard):**
+
+$$
+\ba
+\condhaz{t}{\vx} &\eqdef \condp{T = t}{T \ge t, \vX = \vx} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\\
+&= \cuhaz'\paren{t \given \vx}
+\\ &\quad \text{(derivative of } \cuhaz \text{)}
+\\
+&= \frac{\condpdf{t}{\vx}}{\condsurvf{t}{\vx}}
+\\ &\quad \text{(hazard from density and survival)}
+\ea
+$$ {#eq-coxph-structure-hazard}
+
+**[Hazard ratio](#def-hazard-ratio):**
+
+$$
+\defHR
+$$ {#eq-coxph-structure-hazard-ratio}
+
+**[Log-hazard function](#def-loghaz):**
+
+$$
+\condloghaz{t}{\vx} \eqdef \logf{\condhaz{t}{\vx}} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+$$ {#eq-coxph-structure-loghaz}
