@@ -1,0 +1,64 @@
+:::{#exm-corner-point-parametrization}
+#### Corner-point parametrization of diabetes treatment
+
+The model in @tbl-hers-dm-factor uses the [corner-point parametrization](#def-corner-point-parametrization),
+and its [reference level](@sds:def-reference-level) is "none" ($\Predvar = 1$).
+For "insulin" ($\Predvar = 2$), the [estimated](@sds:def-estimate) mean glucose is a [sum](@mds:def-summation) of two [coefficients](#def-linear-predictor):
+
+```{r}
+#| label: corner-point-means
+#| code-fold: true
+corner_coefs <- coef(hers_dm_lm2)
+glucose_none <- corner_coefs[["(Intercept)"]]
+extra_insulin <- corner_coefs[["treatmentinsulin"]]
+glucose_insulin <- glucose_none + extra_insulin
+glucose_pills <- glucose_none + corner_coefs[["treatmentpills"]]
+c(none = glucose_none, extra = extra_insulin, insulin = glucose_insulin)
+```
+
+$$
+\begin{aligned}
+\ecoef{0} + \ecoef{2}
+&\approx `r sprintf("%.1f", glucose_none)` + `r sprintf("%.1f", extra_insulin)`
+\\ &\approx `r sprintf("%.1f", glucose_insulin)` \text{ mg/dL}
+\end{aligned}
+$$ {#eq-exm-corner-point}
+
+@fig-corner-point-coefs shows the three [means](@pds:def-expectation).
+
+::: {#fig-corner-point-coefs}
+
+```{r}
+#| label: corner-point-coefs-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Estimated mean fasting glucose for none, insulin and pills. A gray bar for none rises to a dashed line at about 139. One arrow goes up from that line to about 167 for insulin, and a shorter arrow goes up to about 157 for pills."
+treatment_levels <- c("none", "insulin", "pills")
+corner_steps <- tibble::tibble(
+  treatment = factor(treatment_levels, levels = treatment_levels),
+  start = glucose_none,
+  end = c(glucose_none, glucose_insulin, glucose_pills)
+)
+corner_arrows <- dplyr::filter(corner_steps, treatment != "none")
+corner_bar <- dplyr::filter(corner_steps, treatment == "none")
+arrow_head <- grid::arrow(length = grid::unit(0.1, "inches"))
+
+corner_steps |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = treatment) +
+  ggplot2::geom_col(ggplot2::aes(y = end), data = corner_bar, fill = "gray60") +
+  ggplot2::geom_hline(yintercept = glucose_none, linetype = "dashed") +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = treatment, y = start, yend = end),
+    data = corner_arrows, arrow = arrow_head, linewidth = 1
+  ) +
+  ggplot2::scale_x_discrete(limits = treatment_levels) +
+  ggplot2::labs(x = "Diabetes treatment", y = "Fasting glucose (mg/dL)")
+```
+
+How the [corner-point parametrization](#def-corner-point-parametrization) builds each [estimated](@sds:def-estimate) mean glucose value.
+The gray bar and the dashed line show the [intercept term](@mds:def-intercept), and each arrow shows one of the other [coefficients](#def-linear-predictor).
+
+:::
+
+:::

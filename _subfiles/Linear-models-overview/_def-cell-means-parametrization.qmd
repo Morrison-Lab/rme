@@ -1,0 +1,18 @@
+:::{#def-cell-means-parametrization}
+#### Cell means parametrization
+
+<!-- wiktionary-link: no-entry: cell means parametrization -->
+The **cell means parametrization**
+of a [categorical predictor](@sds:def-categorical-var) $\Predvar$ with levels $1, \ldots, K$
+has no [intercept term](@mds:def-intercept),
+and one [coefficient](#def-linear-predictor) for each level
+[@wikipedia_design_matrix; @dobson4e, p. 42]:
+
+$$
+\condE{\Outvar}{\Predvar = k}
+= \sumto{j}{K} \coef{j} \indicp{k = j}
+$$ {#eq-cell-means-parametrization}
+
+So $\coef{k}$ is the [mean](@pds:def-expectation) [outcome](#def-outcome) at level $k$.
+
+:::

@@ -86,8 +86,13 @@ so one red line represents both versions of the model.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_tbl-hers-dm-model-matrix.qmd >}}
 
-This format is called a "corner point parametrization" 
-(e.g., in @dobson4e) or "treatment coding" (e.g., in @dunn2018generalized).
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-corner-point-parametrization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-corner-point-parametrization.qmd >}}
 
 The default contrasts are controlled by `options("contrasts")`:
 
@@ -101,7 +106,13 @@ See `?options` for more details.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_tbl-hers-dm-group-point.qmd >}}
 
-This format is called a "group point parametrization" (e.g., in @dobson4e).
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-cell-means-parametrization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-cell-means-parametrization.qmd >}}
 
 There are more options; see @dobson4e §6.4.1 and the 
 [`codingMatrices` package](https://CRAN.R-project.org/package=codingMatrices) 

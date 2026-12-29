@@ -1,0 +1,18 @@
+:::{#def-corner-point-parametrization}
+#### Corner-point parametrization
+
+<!-- wiktionary-link: no-entry: corner-point parametrization -->
+The **corner-point parametrization**, also called **treatment coding**,
+of a [categorical predictor](@sds:def-categorical-var) $\Predvar$ with levels $1, \ldots, K$
+has an [intercept term](@mds:def-intercept)
+and one [coefficient](#def-linear-predictor) for each level except the [reference level](@sds:def-reference-level).
+With level 1 as the reference level
+[@dobson4e, p. 43;
+@dunn2018generalized, p. 11]:
+
+$$
+\condE{\Outvar}{\Predvar = k}
+= \coef{0} + \sum_{j=2}^{K} \coef{j} \indicp{k = j}
+$$ {#eq-corner-point-parametrization}
+
+:::
