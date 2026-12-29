@@ -1,0 +1,28 @@
+:::{#exm-saturated-gaussian-mle}
+#### The saturated birthweight model reproduces every pattern's mean weight
+
+<!-- no-figure: @fig-max-vs-intxn-fits plots these fitted values -->
+
+@tbl-bw-model-sat shows the [saturated model](#def-saturated-model) for the `birthweight` [data](@sds:def-data-set), `lm_max`.
+This code compares its [fitted values](#def-fitted-value) with the [sample mean](@sds:def-sample-mean) weight
+at each [covariate pattern](@sds:def-covariate-pattern) of sex and gestational age:
+
+```{r}
+#| label: bw-saturated-means
+#| code-fold: show
+bw_fitted <- fitted(lm_max)
+bw |>
+  dplyr::mutate(fitted_value = bw_fitted) |>
+  dplyr::summarize(
+    .by = c(sex, age),
+    babies = dplyr::n(),
+    mean_weight = mean(weight),
+    fitted_value = dplyr::first(fitted_value)
+  ) |>
+  dplyr::arrange(sex, age)
+```
+
+The last two columns agree at every pattern,
+as @thm-saturated-gaussian-mle says.
+
+:::
