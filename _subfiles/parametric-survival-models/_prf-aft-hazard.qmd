@@ -8,22 +8,22 @@ $$
 &= \dif{}{t} \condcuhaz{t}{\vx}
 && \text{(derivative of cumulative hazard)}
 \\
-&= \dif{}{t} \cuhaz_0\paren{t \cd \accelfactorf{\vx}}
+&= \dif{}{t} \basecuhazf{t \cd \accelfactorf{\vx}}
 && \text{(AFT cumulative hazard)}
 \\
-&= \dif{\cuhaz_0(u)}{u} \cd \dif{u}{t}
+&= \dif{\basecuhazf{u}}{u} \cd \dif{u}{t}
 && \text{(chain rule)}
 \\
-&= \haz_0(u) \cd \dif{u}{t}
+&= \basehazf{u} \cd \dif{u}{t}
 && \text{(derivative of cumulative hazard)}
 \\
-&= \haz_0(u) \cd \accelfactorf{\vx}
+&= \basehazf{u} \cd \accelfactorf{\vx}
 && \text{(slope of } u \text{ in } t \text{)}
 \\
-&= \haz_0\paren{t \cd \accelfactorf{\vx}} \cd \accelfactorf{\vx}
+&= \basehazf{t \cd \accelfactorf{\vx}} \cd \accelfactorf{\vx}
 && \text{(substitute } u \text{)}
 \\
-&= \accelfactorf{\vx} \cd \haz_0\paren{t \cd \accelfactorf{\vx}}
+&= \accelfactorf{\vx} \cd \basehazf{t \cd \accelfactorf{\vx}}
 && \text{(reorder factors)}
 \ea
 $$ {#eq-prf-aft-hazard}

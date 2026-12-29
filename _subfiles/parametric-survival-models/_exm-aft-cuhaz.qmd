@@ -2,14 +2,14 @@
 #### Cumulative hazard with a Weibull baseline
 
 Suppose the [baseline](#def-base-hazard) [event](@pds:def-event) time
-has a [Weibull distribution](@pds:def-weibull) with shape 2 and [cumulative hazard](#def-cuhaz) $\cuhaz_0(t) = \sqf{t/40}$.
+has a [Weibull distribution](@pds:def-weibull) with shape 2 and [cumulative hazard](#def-cuhaz) $\basecuhazf{t} = \sqf{t/40}$.
 [Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 4$.
 @thm-aft-cuhaz gives the cumulative hazard for $\vx$ at week $t$:
 
 $$
 \ba
 \condcuhaz{t}{\vx}
-&= \cuhaz_0(4t)
+&= \basecuhazf{4t}
 && \text{(AFT cumulative hazard)}
 \\
 &= \sqf{\frac{4t}{40}}

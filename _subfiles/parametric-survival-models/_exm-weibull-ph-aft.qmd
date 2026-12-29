@@ -8,8 +8,8 @@ The [proportional hazards](#def-ph-model) form gives the [survival](#def-surv-fn
 
 $$
 \ba
-\survf{10 \given \vx}
-&= \sb{\surv_0(10)}^{4}
+\condsurvf{10}{\vx}
+&= \sb{\basesurvf{10}}^{4}
 && \text{(PH survival function)}
 \\
 &= \sb{\expf{-(0.05 \cd 10)^2}}^{4}
@@ -27,11 +27,11 @@ $$ {#eq-exm-weibull-ph-form}
 
 $$
 \ba
-\survf{10 \given \vx}
-&= \surv_0\paren{10 \cd 4^{1/2}}
+\condsurvf{10}{\vx}
+&= \basesurvf{10 \cd 4^{1/2}}
 && \text{(rescaled time)}
 \\
-&= \surv_0(20)
+&= \basesurvf{20}
 && \text{(square root)}
 \\
 &= \expf{-(0.05 \cd 20)^2}
