@@ -346,6 +346,15 @@ entries:
     about: A concise and rigorous textbook for a sequence of advanced courses.
     chapters: []
 
+  - title: Stats with Brian
+    url: https://www.youtube.com/@statswithbrian
+    topic: theory
+    about: >-
+      A YouTube channel with short videos on statistical inference,
+      including maximum likelihood estimation, the Cramér-Rao lower bound,
+      the EM algorithm, and confidence and prediction intervals.
+    chapters: [linear-models-inference]
+
   - title: "Strength in Numbers: The Rising of Academic Statistics Departments in the U. S."
     url: https://link.springer.com/book/10.1007/978-1-4614-3649-2
     by: Alan Agresti and Xiao-Li Meng (editors)
