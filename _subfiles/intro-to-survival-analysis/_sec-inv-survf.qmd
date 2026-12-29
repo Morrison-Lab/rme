@@ -18,50 +18,10 @@
 
 {{< slidebreak >}}
 
-:::{#thm-inv-surv-is-quantile}
-#### Inverse survival function is the quantile function
-
-The inverse survival function equals the $(1-p)$th
-[population quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function)
-of $T$:
-
-$$\surv^{-1}(p) = Q(1 - p),$$
-
-where $Q(u) = \inf\cb{t : \cdf(t) \ge u}$ is the quantile function of $T$.
-
-:::
-
-::: proof
-
-Since $\surv(t) = 1 - \cdf(t)$,
-
-$$
-\ba
-\surv(t) \le p
-&\iff 1 - \cdf(t) \le p\\
-&\iff \cdf(t) \ge 1 - p.
-\ea
-$$
-
-Therefore,
-
-$$
-\surv^{-1}(p)
-= \inf\cb{t \ge 0 : \surv(t) \le p}
-= \inf\cb{t \ge 0 : \cdf(t) \ge 1-p}.
-$$
-
-Since $T \ge 0$ almost surely, $\cdf(t) = 0 < 1-p$ for all $t < 0$
-(using $p < 1$), so no $t < 0$ satisfies $\cdf(t) \ge 1-p$;
-hence the constraint $t \ge 0$ is redundant and can be dropped:
-
-$$
-\inf\cb{t \ge 0 : \cdf(t) \ge 1-p}
-= \inf\cb{t : \cdf(t) \ge 1-p}
-= Q(1-p).
-$$
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_thm-inv-surv-is-quantile.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-to-survival-analysis/_exm-inv-surv-is-quantile.qmd >}}
+
+{{< slidebreak >}}

@@ -19,6 +19,10 @@ In @fig-exp-survfuns, a larger [rate](@mds:def-rate) makes the curve fall faster
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-to-survival-analysis/_exm-surv-fn-as-mean-status.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-to-survival-analysis/_thm-surv-and-mean.qmd >}}
 
 {{< slidebreak >}}

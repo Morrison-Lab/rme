@@ -10,6 +10,6 @@ and by its own [coefficient](#def-linear-predictor), $\gamma$
 [@therneau2026survival, Section 3.5.1]:
 
 $$
-\haz(t \given \vx) \eqdef \haz_0(t) \cdot \expf{\tprod{\vx}{\vb} + \gamma \cdot \predvar_j \cdot g(t)}
+\condhaz{t}{\vx} \eqdef \basehazf{t} \cdot \expf{\tprod{\vx}{\vb} + \gamma \cdot \predvar_j \cdot g(t)}
 $$ {#eq-ph-time-interaction}
 :::

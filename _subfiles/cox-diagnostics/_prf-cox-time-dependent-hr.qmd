@@ -3,9 +3,9 @@
 $$
 \ba
 \hr(t \given \vx(t) : \vxs(t))
-&= \frac{\haz(t \given \vx(t))}{\haz(t \given \vxs(t))}
+&= \frac{\condhaz{t}{\vx(t)}}{\condhaz{t}{\vxs(t)}}
 \\ &\quad \text{(definition of the hazard ratio)}
-\\ &= \frac{\haz_0(t) \cdot \expf{\tprod{(\vx(t))}{\vb}}}{\haz_0(t) \cdot \expf{\tprod{(\vxs(t))}{\vb}}}
+\\ &= \frac{\basehazf{t} \cdot \expf{\tprod{(\vx(t))}{\vb}}}{\basehazf{t} \cdot \expf{\tprod{(\vxs(t))}{\vb}}}
 \\ &\quad \text{(Cox model with time-dependent covariates)}
 \\ &= \frac{\expf{\tprod{(\vx(t))}{\vb}}}{\expf{\tprod{(\vxs(t))}{\vb}}}
 \\ &\quad \text{(cancel the baseline hazard)}

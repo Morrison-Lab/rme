@@ -2,8 +2,8 @@
 
 $$
 \ba
-\survf{t \given \vx}
-&= \sb{\surv_0(t)}^{\hazfactorf{\vx}}
+\condsurvf{t}{\vx}
+&= \sb{\basesurvf{t}}^{\hazfactorf{\vx}}
 && \text{(PH survival function)}
 \\
 &= \sb{\expf{-(\lambda t)^p}}^{\hazfactorf{\vx}}
@@ -18,7 +18,7 @@ $$
 &= \expf{-\paren{\lambda \cd t \cd \hazfactorf{\vx}^{1/p}}^p}
 && \text{(power of a product)}
 \\
-&= \surv_0\paren{t \cd \hazfactorf{\vx}^{1/p}}
+&= \basesurvf{t \cd \hazfactorf{\vx}^{1/p}}
 && \text{(Weibull baseline)}
 \ea
 $$ {#eq-prf-weibull-ph-aft}

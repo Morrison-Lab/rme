@@ -7,10 +7,10 @@ Suppose platelet recovery, $\predvar(t)$, is the only [covariate](#def-predictor
 A patient whose platelets recover on day 13 has two forms of the [hazard](#def-hazard):
 
 $$
-\haz(t \given \predvar(t)) =
+\condhaz{t}{\predvar(t)} =
 \begin{cases}
-\haz_0(t), & t \le 13 \\
-\haz_0(t) \cdot \expf{\regcoef}, & t > 13
+\basehazf{t}, & t \le 13 \\
+\basehazf{t} \cdot \expf{\regcoef}, & t > 13
 \end{cases}
 $$ {#eq-cox-time-dependent-example}
 

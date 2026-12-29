@@ -1,17 +1,17 @@
 ::: proof
-The [hazard](#def-hazard) of the [exponential](@pds:def-exponential) [baseline](#def-base-hazard) is the constant $\haz_0(t) = \lambda$.
+The [hazard](#def-hazard) of the [exponential](@pds:def-exponential) [baseline](#def-base-hazard) is the constant $\basehazf{t} = \lambda$.
 Put it into @thm-aft-hazard:
 
 $$
 \ba
 \condhaz{t}{\vx}
-&= \accelfactorf{\vx} \cd \haz_0\paren{t \cd \accelfactorf{\vx}}
+&= \accelfactorf{\vx} \cd \basehazf{t \cd \accelfactorf{\vx}}
 && \text{(AFT hazard)}
 \\
 &= \accelfactorf{\vx} \cd \lambda
 && \text{(constant baseline hazard)}
 \\
-&= \accelfactorf{\vx} \cd \haz_0(t)
+&= \accelfactorf{\vx} \cd \basehazf{t}
 && \text{(constant baseline hazard)}
 \ea
 $$ {#eq-prf-exp-aft-ph}

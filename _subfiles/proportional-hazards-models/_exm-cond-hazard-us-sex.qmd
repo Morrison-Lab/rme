@@ -55,10 +55,10 @@ at 2004 [rates](@mds:def-rate).
 
 ::::
 
-The curve for females is the [baseline hazard](#def-base-hazard) $\haz_0(t)$.
+The curve for females is the [baseline hazard](#def-base-hazard) $\basehazf{t}$.
 At age 22,
-it is $\haz_0(22) = `r round(haz_female_22, 2)`$ deaths per 1000 [person-years](@mds:def-person-years).
+it is $\basehazf{22} = `r round(haz_female_22, 2)`$ deaths per 1000 [person-years](@mds:def-person-years).
 The [conditional hazard](#def-cond-hazard) for males at that age is
-$\haz(22 | \predvar = 1) = `r round(haz_male_22, 2)`$ deaths per 1000 person-years.
+$\condhaz{22}{\predvar = 1} = `r round(haz_male_22, 2)`$ deaths per 1000 person-years.
 
 :::

@@ -7,9 +7,9 @@ is minus the [sum](@mds:def-summation) over the subjects of the [outer product](
 weighted by the subject's [cumulative hazard](#def-cuhaz) at the [follow-up](@mds:def-follow-up) time:
 
 $$
-\underbrace{\deriv{\vb}\deriv{\tp{\vb}} \llikf{\vb, \teal{\haz_0}}}_{p \times p} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\underbrace{\deriv{\vb}\deriv{\tp{\vb}} \llikf{\vb, \teal{\basehaz}}}_{p \times p} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 = -\sumjn
-\underbrace{\teal{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}_{1 \times 1}
+\underbrace{\teal{\basecuhazf{\Outvar_j}} \red{\hazfactor(\vx_j)}}_{1 \times 1}
 \dims{\vx_j}{p \times 1} \dims{\tp{\vx_j}}{1 \times p}
 $$ {#eq-ph-full-hessian}
 :::

@@ -2,11 +2,11 @@
 
 #### The log hazard ratio is a linear combination of the covariate differences
 
-If $\loghaz(t|\vx) = \loghaz_0(t) + \reglincomb$,
+If $\condloghaz{t}{\vx} = \baseloghazf{t} + \reglincomb$,
 then the [logarithm](@mds:def-natural-log) of the [hazard ratio](#def-hazard-ratio) is a [linear combination](@lads:def-linear-combination) of the elements of $\vx - \vxs$:
 
 $$
-\logf{\frac{\haz(t|\vx)}{\haz(t|\vxs)}} = \dprod{(\vx - \vxs)}{\vb}
+\logf{\frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}} = \dprod{(\vx - \vxs)}{\vb}
 $$ {#eq-log-hazard-ratio-lincom}
 
 :::
@@ -19,10 +19,10 @@ This proof uses @lem-diffloghaz-ph.
 
 $$
 \ba
-\logf{\frac{\haz(t|\vx)}{\haz(t|\vxs)}}
-&= \logf{\haz(t|\vx)} - \logf{\haz(t|\vxs)} && \text{(logarithm of a quotient)}
+\logf{\frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}}
+&= \logf{\condhaz{t}{\vx}} - \logf{\condhaz{t}{\vxs}} && \text{(logarithm of a quotient)}
 \\
-&= \loghaz(t|\vx) - \loghaz(t|\vxs) && \text{(definition of log-hazard)}
+&= \condloghaz{t}{\vx} - \condloghaz{t}{\vxs} && \text{(definition of log-hazard)}
 \\
 &= \diffloghaz(t|\vx : \vxs) && \text{(definition of log-hazard difference)}
 \\

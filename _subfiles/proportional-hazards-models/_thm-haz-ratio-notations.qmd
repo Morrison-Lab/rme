@@ -1,18 +1,14 @@
 :::{#thm-haz-ratio-notations}
 
-#### Relating the hazard-ratio and hazard-factor notations
+#### A hazard ratio is the ratio of the two hazard factors
 
-::: notes
-We are using two similar notations,
-$\hr(\vx,\vxs)$ and $\hazfactor(\vx)$.
-We can link these notations:
-$$\hazfactor(\vx) \eqdef \hr(\vx, \vzero)$$
+In a [proportional hazards model](#def-ph-model),
+the [hazard ratio](#def-hazard-ratio) between [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+is the [ratio](@mds:def-ratio) of their [hazard factors](#def-hr-vs-baseline):
 
-Then:
-:::
-
-$$\hr(\vx, \vxs) = \frac{\hazfactor(\vx)}{\hazfactor(\vxs)}$$
-$$\hazfactor(\vzero) = \hr(\vzero, \vzero) = 1$$
+$$
+\hrf{\vx : \vxs} = \frac{\hazfactorf{\vx}}{\hazfactorf{\vxs}}
+$$ {#eq-haz-ratio-from-factors}
 
 :::
 
@@ -20,26 +16,22 @@ $$\hazfactor(\vzero) = \hr(\vzero, \vzero) = 1$$
 
 ::: proof
 
-This derivation uses @thm-ph-haz-decomp.
+At any time $t$:
 
 $$
 \ba
-\hr(\vx, \vxs)
-&\eqdef \frac{\haz(t|\vx)}{\haz(t|\vxs)} && \text{(definition of hazard ratio)} \\
-&= \frac{\haz_0(t)\hazfactor(\vx)}{\haz_0(t)\hazfactor(\vxs)} && \text{(applying the PH hazard decomposition)} \\
-&= \frac{\hazfactor(\vx)}{\hazfactor(\vxs)} && \text{(canceling baseline hazard } \haz_0(t)\text{)}
+\hrf{\vx : \vxs}
+&\eqdef \frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}
+&& \text{(definition of the hazard ratio)}
+\\
+&= \frac{\haz_0(t) \hazfactorf{\vx}}{\haz_0(t) \hazfactorf{\vxs}}
+&& \text{(hazard decomposition)}
+\\
+&= \frac{\hazfactorf{\vx}}{\hazfactorf{\vxs}}
+&& \text{(cancel } \haz_0(t) \text{)}
 \ea
 $$ {#eq-relating-the-hazard-ratio-and-1}
 
-Setting $\vx = \vzero$ in @thm-hazard-ratio-vs-baseline-ph yields:
-
-$$
-\ba
-\hazfactor(\vzero)
-&= \expf{\vzero \cdot \vb} && \text{(hazard factor under proportional hazards, with } \vx = \vzero\text{)} \\
-&= \expf{0} && \text{(dot product with the zero vector)} \\
-&= 1 && \text{(exponential of zero)}
-\ea
-$$ {#eq-relating-the-hazard-ratio-and-2}
+The second step uses @thm-ph-haz-decomp.
 
 :::
