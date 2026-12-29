@@ -7,7 +7,8 @@ $$
 \sqrt{\red{\Var{\Est{\diff \mean}}}}
 $$ {#eq-se-sqrt-var-diff-means}
 
-@thm-diff-means-lincom says that $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](#def-linear-predictor).
+The [estimate](@sds:def-estimate) $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ puts $\evb$ in place of $\vb$ in @thm-diff-means-lincom.
+It is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](@sds:def-ols).
 Therefore,
 the [variance of a linear combination](@pds:thm-var-lincom) result gives:
 
@@ -52,7 +53,7 @@ so we replace it in @eq-var-diff-means with its [estimate](@sds:def-estimate) $\
 $$
 \orange{\eVar{\Est{\diff \mean}}}
 = \orange{\qform{\eSigma}{\paren{\diffvx}}}
-$$ {#eq-plug-in-var-diff-means}
+$$ {#eq-est-var-diff-means}
 
 Then @eq-se-sqrt-var-diff-means gives the [estimated standard error](@sds:def-estimated-standard-error):
 

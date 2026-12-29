@@ -7,7 +7,7 @@ $$
 \sqrt{\red{\Var{\estmeanf{\vx}}}}
 $$ {#eq-se-sqrt-var-mean}
 
-Since $\estmeanf{\vx} = \dprodf{\vx}{\evb}$ is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](#def-linear-predictor),
+Since $\estmeanf{\vx} = \dprodf{\vx}{\evb}$ is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](@sds:def-ols),
 the [variance of a linear combination](@pds:thm-var-lincom) result gives:
 
 $$
@@ -51,7 +51,7 @@ so we replace it in @eq-var-mean with its [estimate](@sds:def-estimate) $\eSigma
 $$
 \orange{\eVar{\estmeanf{\vx}}}
 = \orange{\qform{\eSigma}{\vx}}
-$$ {#eq-plug-in-var-mean}
+$$ {#eq-est-var-mean}
 
 Then @eq-se-sqrt-var-mean gives the [estimated standard error](@sds:def-estimated-standard-error):
 

@@ -1,8 +1,9 @@
 :::{#exr-se-diff-means}
 
 In a [linear regression model](@sds:def-linear-regression),
-let $\evb$ be the [estimated coefficient vector](#def-linear-predictor),
-and let $\eSigma$ be the [estimate](@sds:def-estimate) of its [covariance matrix](@pds:def-cov-vec-x) $\covmat \eqdef \Cov{\evb}$. <!-- check-informal-definitions: allow: names the matrix that this exercise uses -->
+let $\evb$ be the [estimated coefficient vector](@sds:def-ols),
+let $\covmat$ [denote](@mcs:def-denotes) its [covariance matrix](@pds:def-cov-vec-x) $\Cov{\evb}$,
+and let $\eSigma$ be the [estimate](@sds:def-estimate) of $\covmat$.
 Let $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ be the [estimated](@sds:def-estimate) [difference](@mds:def-signed-difference) in [means](@pds:def-expectation) between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
 where $\diffvx = \vx - \vxs$.
 

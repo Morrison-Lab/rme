@@ -1,8 +1,9 @@
 :::{#exr-se-mean}
 
 In a [linear regression model](@sds:def-linear-regression),
-let $\evb$ be the [estimated coefficient vector](#def-linear-predictor),
-and let $\eSigma$ be the [estimate](@sds:def-estimate) of its [covariance matrix](@pds:def-cov-vec-x) $\covmat \eqdef \Cov{\evb}$. <!-- check-informal-definitions: allow: names the matrix that this exercise uses -->
+let $\evb$ be the [estimated coefficient vector](@sds:def-ols),
+let $\covmat$ [denote](@mcs:def-denotes) its [covariance matrix](@pds:def-cov-vec-x) $\Cov{\evb}$,
+and let $\eSigma$ be the [estimate](@sds:def-estimate) of $\covmat$.
 Let $\estmeanf{\vx} = \dprodf{\vx}{\evb}$ be the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$.
 
 Express the [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\estmeanf{\vx}}$ in terms of $\vx$ and $\eSigma$.
