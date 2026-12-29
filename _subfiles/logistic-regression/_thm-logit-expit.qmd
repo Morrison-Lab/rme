@@ -23,7 +23,7 @@ The [logit](#def-logit-fn) of the [expit](#def-expit) of a [log-odds](#def-logod
 $$
 \ba
 \logitf{\expitf{\logodds}}
-&= \logf{\oddsf{\expitf{\logodds}}}
+&\eqdef \logf{\oddsf{\expitf{\logodds}}}
 && \text{(definition of logit)}
 \\
 &= \logf{\oddsf{\invoddsf{\expf{\logodds}}}}
@@ -42,7 +42,7 @@ The expit of the logit of a [probability](@pds:def-probability) is that probabil
 $$
 \ba
 \expitf{\logitf{\prob}}
-&= \invoddsf{\expf{\logitf{\prob}}}
+&\eqdef \invoddsf{\expf{\logitf{\prob}}}
 && \text{(definition of expit)}
 \\
 &= \invoddsf{\expf{\logf{\oddsf{\prob}}}}
