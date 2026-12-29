@@ -1,5 +1,5 @@
 :::{#rem-resid-variance-approx}
-#### In a large sample, most residuals have variance close to $\ss$
+#### In a large sample without high-leverage observations, every residual has variance close to $\ss$
 
 The [leverages](@sds:def-leverage) [add up to $p$](@sds:lem-trace-hat-matrix),
 the number of [coefficients](#def-linear-predictor),
