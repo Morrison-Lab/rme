@@ -1,16 +1,19 @@
 :::{#thm-rr-switch-ref}
 
-#### Switching the reference group in a risk ratio
+#### Switching the reference group inverts a risk ratio
 
-For nonzero probabilities $\pi_1$ and $\pi_2$,
-the [risk ratio](#def-RR) with the reference group switched is the reciprocal of the original:
+For nonzero [probabilities](@pds:def-probability) $\prob_1$ and $\prob_2$,
+the [risk ratio](#def-RR) with $\prob_1$ as the reference
+is the [reciprocal](@mcs:def-reciprocal) of the risk ratio with $\prob_2$ as the reference:
 
-$$\rho(\pi_2,\pi_1) = \inv{\rho(\pi_1,\pi_2)}$$
+$$\rho(\prob_2,\prob_1) = \inv{\rho(\prob_1,\prob_2)}$$ {#eq-rr-switch-ref}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-This proof is the solution to @exr-change-ref-group, worked in @sol-change-ref-group.
+This proof is the solution to @exr-change-ref-group, worked in @sol-change-ref-group. <!-- check-solution-citations: allow -->
 
 :::

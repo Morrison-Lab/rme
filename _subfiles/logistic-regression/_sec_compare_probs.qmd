@@ -70,11 +70,7 @@
 
 {{< include _subfiles/logistic-regression/_note_compare_probs_4.qmd >}}
 
-$$\delta(\pi_2,\pi_1) = -\delta(\pi_1, \pi_2)$$ {#eq-rd-switch-ref}
-
-$$\rho(\pi_2,\pi_1) = \inv{\rho(\pi_1,\pi_2)}$$ {#eq-rr-switch-ref}
-
-$$\xi(\pi_2,\pi_1) = \inv{\xi(\pi_1,\pi_2) + 1} - 1$$ {#eq-rrd-switch-ref}
+{{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exr_change_ref_group.qmd >}}
 

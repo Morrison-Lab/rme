@@ -1,16 +1,19 @@
 :::{#thm-rd-switch-ref}
 
-#### Switching the reference group in a risk difference
+#### Switching the reference group changes the sign of a risk difference
 
-For probabilities $\pi_1$ and $\pi_2$,
-the [risk difference](#def-RD) with the reference group switched is the negative of the original:
+For [probabilities](@pds:def-probability) $\prob_1$ and $\prob_2$,
+the [risk difference](#def-RD) with $\prob_1$ as the reference
+is the negative of the risk difference with $\prob_2$ as the reference:
 
-$$\delta(\pi_2,\pi_1) = -\delta(\pi_1, \pi_2)$$
+$$\delta(\prob_2,\prob_1) = -\delta(\prob_1, \prob_2)$$ {#eq-rd-switch-ref}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-This proof is the solution to @exr-change-ref-group, worked in @sol-change-ref-group.
+This proof is the solution to @exr-change-ref-group, worked in @sol-change-ref-group. <!-- check-solution-citations: allow -->
 
 :::
