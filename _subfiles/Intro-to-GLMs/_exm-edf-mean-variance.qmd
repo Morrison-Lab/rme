@@ -7,7 +7,8 @@
 We apply @thm-edf-mean-variance
 to the [distributions](@pds:def-distribution) in @exm-edf-poisson-bernoulli and @exm-edf-gaussian.
 
-For the [Gaussian distribution](@pds:def-normal), $b(\param) = \param^2/2$ and $\phi = \ss$, so:
+For the [Gaussian distribution](@pds:def-normal),
+$b(\param) = \param^2/2$ and $\phi = \ss$, so:
 
 $$
 \ba
@@ -20,9 +21,11 @@ $$ {#eq-edf-gaussian-derivs}
 
 With $\mean = 2$ and $\ss = 4$,
 the [natural parameter](#def-natural-parameter) is $\param = 2$.
-Then the [mean](@pds:def-expectation) is $b'(2) = 2$ and the [variance](@pds:def-variance) is $4 \cdot 1 = 4$.
+Then the [mean](@pds:def-expectation) is $b'(2) = 2$
+and the [variance](@pds:def-variance) is $4 \cdot 1 = 4$.
 
-For the [Poisson distribution](@pds:def-poisson), $b(\param) = \expf{\param}$ and $\phi = 1$, so:
+For the [Poisson distribution](@pds:def-poisson),
+$b(\param) = \expf{\param}$ and $\phi = 1$, so:
 
 $$
 \ba
@@ -35,9 +38,11 @@ $$ {#eq-edf-poisson-derivs}
 
 With $\mean = 3$,
 the natural parameter is $\param = \logf{3}$.
-Then the mean is $\expf{\logf{3}} = 3$ and the variance is $1 \cdot 3 = 3$.
+Then the mean is $\expf{\logf{3}} = 3$
+and the variance is $1 \cdot 3 = 3$.
 
-For the [Bernoulli distribution](@pds:def-bernoulli), $b(\param) = \logf{1 + \expf{\param}}$ and $\phi = 1$, so:
+For the [Bernoulli distribution](@pds:def-bernoulli),
+$b(\param) = \logf{1 + \expf{\param}}$ and $\phi = 1$, so:
 
 $$
 \ba
@@ -72,8 +77,10 @@ $$ {#eq-edf-bernoulli-second-deriv}
 The last step holds because $1 - \expitf{\param} = \frac{1}{1 + \expf{\param}}$.
 
 With $\prob = 0.25$,
-the natural parameter is $\param = \logitf{0.25}$, so $\expitf{\param} = 0.25$.
-Then the mean is 0.25 and the variance is $0.25 \cdot 0.75 = 0.1875$.
+the natural parameter is $\param = \logitf{0.25}$,
+so $\expitf{\param} = 0.25$.
+Then the mean is 0.25
+and the variance is $0.25 \cdot 0.75 = 0.1875$.
 
 Each result matches the familiar mean and variance of that distribution.
 :::

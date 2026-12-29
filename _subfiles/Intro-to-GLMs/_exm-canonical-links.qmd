@@ -1,5 +1,5 @@
 :::{#exm-canonical-links-by-family}
-#### The canonical links of the Gaussian, Poisson, and Bernoulli distributions are the identity, log, and logit links
+#### Canonical links of the Gaussian, Poisson, and Bernoulli distributions
 
 <!-- no-figure: the example solves three equations and evaluates each solution at one point -->
 
