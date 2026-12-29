@@ -9,7 +9,7 @@ $$
 \Cov{\vY \given \mX} = \ss \dims{\idmat_{\nobs}}{\nobs \times \nobs}
 $$ {#eq-resid-cov-model}
 
-Then the conditional variance of the $i$th [residual](#def-resid-fitted) is $\ss$ times 1 minus the [leverage](@sds:def-leverage) of observation $i$:
+Then the conditional variance of the $i$th [residual](#def-resid-fitted) is $\ss$ times 1 minus the [leverage](@sds:def-leverage) of [observation](@sds:def-observation) $i$:
 
 $$
 \condVar{\resid_i}{\mX} = \ss\paren{1-\leverage{ii}}
@@ -29,7 +29,7 @@ and it is idempotent too:
 $$
 \ba
 \matr{M}\matr{M}
-&= \paren{\idmat_{\nobs} - \hatmat}\paren{\idmat_{\nobs} - \hatmat}
+&= \devof{\idmat_{\nobs}}{\hatmat}\devof{\idmat_{\nobs}}{\hatmat}
 && \text{(definition of } \matr{M} \text{)}
 \\ &= \idmat_{\nobs} - \hatmat - \hatmat + \hatmat\hatmat
 && \text{(multiply out)}
@@ -59,12 +59,12 @@ $$
 && \text{(} \matr{M} \text{ is symmetric)}
 \\ &= \ss \matr{M}
 && \text{(} \matr{M} \text{ is idempotent)}
-\\ &= \ss \paren{\idmat_{\nobs} - \hatmat}
+\\ &= \ss \devof{\idmat_{\nobs}}{\hatmat}
 && \text{(definition of } \matr{M} \text{)}
 \ea
 $$ {#eq-cov-resid}
 
-The variance of $\resid_i$ is the $i$th [diagonal entry](@lads:def-diagonal-entry) of this matrix.
+The [variance](@pds:def-variance) of $\resid_i$ is the $i$th [diagonal entry](@lads:def-diagonal-entry) of this matrix.
 The $i$th diagonal entry of $\idmat_{\nobs}$ is 1,
 and the $i$th diagonal entry of $\hatmat$ is $\leverage{ii}$,
 which gives @eq-var-resid-leverage.
