@@ -1,15 +1,23 @@
 :::{#thm-est-se-diff-means}
 
-#### Estimated variance and standard error of difference in means
+#### The estimated standard error of a difference in means is the square root of a quadratic form
+
+In a [linear regression model](@sds:def-linear-regression),
+let $\eSigma$ be the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [estimated coefficient vector](#def-linear-predictor) $\evb$.
+Let $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ be the [estimated](@sds:def-estimate) [difference](@mds:def-signed-difference) in [means](@pds:def-expectation) between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
+where $\diffvx = \vx - \vxs$.
+The estimated [variance](@pds:def-variance) of $\Est{\diff \mean}$ is a [quadratic form](@lads:def-quadratic-form) in $\diffvx$:
 
 $$
-\orange{\eVar{\widehat{\Delta \mu}}} = \orange{\tp{\diffvx}\hat{\Sigma}(\diffvx)}
-$${#eq-est-var-diff-means}
+\orange{\eVar{\Est{\diff \mean}}} = \orange{\qform{\eSigma}{\paren{\diffvx}}}
+$$ {#eq-est-var-diff-means}
+
+Its [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\Est{\diff \mean}}$ is the [square root](@mds:def-square-root) of that variance:
 
 $$
-\blue{\HSE{\widehat{\Delta \mu}}} =
-\blue{\sqrt{\tp{\diffvx}\hat{\Sigma}(\diffvx)}}
-$${#eq-est-se-diff-means}
+\teal{\eSEf{\Est{\diff \mean}}} =
+\teal{\sqrt{\qform{\eSigma}{\paren{\diffvx}}}}
+$$ {#eq-est-se-diff-means}
 
 :::
 

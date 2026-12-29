@@ -1,24 +1,29 @@
 :::{#sol-se-diff-means}
 
-$$
-\green{\SE{\widehat{\Delta \mu}}} =
-\sqrt{\red{\Var{\widehat{\Delta \mu}}}}
-$${#eq-se-sqrt-var-diff-means}
+The [standard error](@sds:def-SE) is the [square root](@mds:def-square-root) of the [variance](@pds:def-variance):
 
-By @thm-diff-means-lincom and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
+$$
+\green{\SE{\Est{\diff \mean}}} =
+\sqrt{\red{\Var{\Est{\diff \mean}}}}
+$$ {#eq-se-sqrt-var-diff-means}
+
+@thm-diff-means-lincom says that $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](#def-linear-predictor).
+Therefore,
+the [variance of a linear combination](@pds:thm-var-lincom) result gives:
 
 $$
 \ba
-\red{\Var{\widehat{\Delta \mu}}}
+\red{\Var{\Est{\diff \mean}}}
 &= \Var{\dprodf{\diffvx}{\evb}}
+&& \text{(difference in means as a linear combination)}
 \\
-&= \pt{\diffvx}\Cov{\evb}(\diffvx)
+&= \bform{\Cov{\evb}}{\paren{\diffvx}}{\paren{\diffvx}}
+&& \text{(variance of a linear combination)}
 \\
-&= \red{\pt{\diffvx}\Sigma(\diffvx)}
+&= \red{\qform{\covmat}{\paren{\diffvx}}}
+&& \text{(notation } \covmat = \Cov{\evb}\text{)}
 \ea
-$${#eq-var-diff-means}
-
-where $\Sigma \eqdef \Covt(\evb)$.
+$$ {#eq-var-diff-means}
 
 ---
 
@@ -30,46 +35,36 @@ Expanding @eq-var-diff-means out of matrix-vector notation, we have:
 
 $$
 \ba
-\red{\pt{\diffvx}\Sigma(\diffvx)}
-&= \sumip\sumjp (\diffvx)_i \Sigma_{ij} (\diffvx)_j
+\red{\qform{\covmat}{\paren{\diffvx}}}
+&= \sumto{j}{p}\sumto{k}{p} \diff\predvar_j\, \covmat_{jk}\, \diff\predvar_k
+\\ &\quad \text{(matrix multiplication)}
 \\
-&= \sumip\sumjp (\Delta x_i) \Sigma_{ij} (\Delta x_j)
-\\
-&= \red{\sumip\sumjp (x_i - x^*_i) \Covt(\evb_i,\evb_j) (x_j - x^*_j)}
+&= \red{\sumto{j}{p}\sumto{k}{p} \devof{\predvar_j}{\predvar^*_j} \Cov{\eb_j,\eb_k} \devof{\predvar_k}{\predvar^*_k}}
+\\ &\quad \text{(entries of } \diffvx \text{ and } \covmat\text{)}
 \ea
-$$
+$$ {#eq-var-diff-means-sum}
 
 ---
 
-We do not know $\Sigma$,
-so we replace it in @eq-var-diff-means with its [estimate](@sds:def-estimate) $\hat{\Sigma}$:
+We do not know $\covmat$,
+so we replace it in @eq-var-diff-means with its [estimate](@sds:def-estimate) $\eSigma$:
+
+$$
+\orange{\eVar{\Est{\diff \mean}}}
+= \orange{\qform{\eSigma}{\paren{\diffvx}}}
+$$ {#eq-plug-in-var-diff-means}
+
+Then @eq-se-sqrt-var-diff-means gives the [estimated standard error](@sds:def-estimated-standard-error):
 
 $$
 \ba
-\orange{\eVar{\widehat{\Delta \mu}}}
-&= \orange{\tp{\diffvx}\hat{\Sigma}(\diffvx)}
-&& \text{(plug in } \hat{\Sigma} \text{ for } \Sigma\text{)}
-\ea
-$$
-
-Then, by @eq-se-sqrt-var-diff-means:
-
-$$
-\ba
-\blue{\HSE{\widehat{\Delta \mu}}}
-&= \sqrt{\orange{\eVar{\widehat{\Delta \mu}}}}
+\teal{\eSEf{\Est{\diff \mean}}}
+&= \sqrt{\orange{\eVar{\Est{\diff \mean}}}}
 && \text{(take the square root)}
 \\
-&= \blue{\sqrt{\tp{\diffvx}\hat{\Sigma}(\diffvx)}}
-&& \text{(substitute the previous display)}
+&= \teal{\sqrt{\qform{\eSigma}{\paren{\diffvx}}}}
+&& \text{(substitute the estimated variance)}
 \ea
-$$
-
-::: notes
-
-Note: on the RHS, we have plugged in $\hat{\Sigma}$,
-our estimate of $\Sigma$.
-
-:::
+$$ {#eq-plug-in-se-diff-means}
 
 :::

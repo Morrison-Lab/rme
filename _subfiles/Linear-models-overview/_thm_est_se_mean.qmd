@@ -1,15 +1,22 @@
 :::{#thm-est-se-mean}
 
-#### Estimated variance and standard error of predicted mean
+#### The estimated standard error of a predicted mean is the square root of a quadratic form
+
+In a [linear regression model](@sds:def-linear-regression),
+let $\eSigma$ be the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [estimated coefficient vector](#def-linear-predictor) $\evb$.
+Let $\estmeanf{\vx} = \dprodf{\vx}{\evb}$ be the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$.
+The estimated [variance](@pds:def-variance) of $\estmeanf{\vx}$ is a [quadratic form](@lads:def-quadratic-form) in $\vx$:
 
 $$
-\orange{\eVar{\hat\mu(\vx)}} = \orange{\tp{\vx}\hat{\Sigma}\vx}
-$${#eq-est-var-mean}
+\orange{\eVar{\estmeanf{\vx}}} = \orange{\qform{\eSigma}{\vx}}
+$$ {#eq-est-var-mean}
+
+Its [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\estmeanf{\vx}}$ is the [square root](@mds:def-square-root) of that variance:
 
 $$
-\blue{\HSE{\hat\mu(\vx)}} =
-\blue{\sqrt{\tp{\vx}\hat{\Sigma}\vx}}
-$${#eq-est-se-mean}
+\teal{\eSEf{\estmeanf{\vx}}} =
+\teal{\sqrt{\qform{\eSigma}{\vx}}}
+$$ {#eq-est-se-mean}
 
 :::
 
