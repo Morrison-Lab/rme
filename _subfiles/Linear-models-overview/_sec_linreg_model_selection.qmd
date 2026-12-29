@@ -53,10 +53,28 @@ gives a biased estimate of $\E{(y-\hat y)^2}$ for new data.
 If we want an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimate,
 we will have to be clever.
 
-This optimism in sample fit is one reason that $R^2$ is not enough for model selection.
-$R^2$ does not decrease as we add explanatory variables,
-even when those variables do not improve out-of-sample prediction.
-Selecting a model by maximizing $R^2$ alone can lead to [overfitting](predictor-selection.qmd#def-overfitting), since $R^2$ does not penalize this non-decreasing property.
+This optimism in sample fit is one reason that [$R^2$](@sds:def-r-squared) is not enough for model selection.
+@cor-r2-added-predictors says that $R^2$ never decreases when we add [explanatory variables](#def-predictors),
+even if those variables do not improve out-of-sample [prediction](@pds:def-prediction).
+So selecting a model by maximizing $R^2$ alone can lead to [overfitting](@lds:def-overfitting).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-rss-added-predictors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-rss-added-predictors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-r2-added-predictors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-r2-added-predictors.qmd >}}
+
+{{< slidebreak >}}
 
 With a training/test split,
 we estimate coefficients in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)
