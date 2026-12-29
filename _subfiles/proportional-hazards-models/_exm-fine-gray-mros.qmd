@@ -119,7 +119,6 @@ bind_rows(model_cif, direct_cif) |>
     y = "Cumulative incidence",
     color = NULL, linetype = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom", legend.box = "vertical")
 ```
 

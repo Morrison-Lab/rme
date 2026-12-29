@@ -52,7 +52,6 @@ hers_sim |>
     y = "Year 1 LDL cholesterol (mg/dL)",
     colour = NULL
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

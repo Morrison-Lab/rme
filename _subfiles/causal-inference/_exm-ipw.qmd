@@ -61,7 +61,6 @@ ggplot2::ggplot(severity_counts) +
   ggplot2::facet_wrap(ggplot2::vars(weighting)) +
   ggplot2::scale_fill_viridis_d(end = 0.8) +
   ggplot2::labs(x = "", y = "Proportion of the group", fill = "") +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

@@ -21,7 +21,6 @@ plot_cuhaz_bmt <- survfit(
     y = "Cumulative hazard",
     color = NULL, fill = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 plot_cuhaz_bmt
 ```

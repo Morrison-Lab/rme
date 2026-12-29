@@ -21,7 +21,6 @@ bmt_ratio_plot <- ggplot(bmt_curves) +
     y = "Ratio of cumulative hazards",
     color = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 bmt_ratio_plot
 ```

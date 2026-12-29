@@ -91,7 +91,6 @@ ggplot2::ggplot(collider_data) +
   ) +
   ggplot2::scale_color_viridis_c(end = 0.9) +
   ggplot2::labs(x = "Exposure X", y = "Outcome Y", color = "Collider L") +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

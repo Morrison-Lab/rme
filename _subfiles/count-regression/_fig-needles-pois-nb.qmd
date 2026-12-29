@@ -52,7 +52,6 @@ ggplot(bands_pois_nb) +
     colour = "Housing status",
     fill = "Housing status"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

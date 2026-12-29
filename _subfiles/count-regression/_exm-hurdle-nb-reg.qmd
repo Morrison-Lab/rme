@@ -40,7 +40,6 @@ ggplot(hnb_data) +
   aes(x = factor(y), y = probability, fill = model) +
   geom_col(position = "dodge") +
   labs(x = "Positive count", y = "Probability", fill = "Second part") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

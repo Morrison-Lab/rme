@@ -67,7 +67,6 @@ ggplot(zah_data) +
   geom_col() +
   facet_wrap(~model) +
   labs(x = "Count", y = "Probability", fill = NULL) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 
