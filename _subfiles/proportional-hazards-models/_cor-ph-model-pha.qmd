@@ -44,7 +44,7 @@ $$ {#eq-relating-the-hazard-ratio-and-3}
 
 The second step uses @thm-ph-haz-decomp,
 and the fourth step uses @thm-hazard-ratio-vs-baseline-ph.
-The ratio does not depend on $t$,
+The [ratio](@mds:def-ratio) does not depend on $t$,
 because the [baseline hazard](#def-base-hazard) is the only part of the model that depends on time,
 and it cancels.
 
