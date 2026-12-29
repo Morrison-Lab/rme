@@ -20,7 +20,7 @@ and the two maximized log-likelihoods contain $\RSS$ and $\RSS_{\text{sat}}$:
 $$
 \ba
 D
-&= 2\paren{\llik_{\text{sat}} - \llik(\evb)}
+&= 2\devof{\satllik}{\llikf{\evb}}
 && \text{(definition of deviance)}
 \\
 &= 2\paren{

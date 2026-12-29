@@ -33,7 +33,7 @@ For $\outvar_\iobs > 0$, the [difference](@mds:def-signed-difference) between th
 
 $$
 \ba
-\llik_{\text{full}}(\outvar_\iobs) - \llik(\evb; \outvar_\iobs)
+\satllik(\outvar_\iobs) - \llik(\evb; \outvar_\iobs)
 &= \sb{\outvar_\iobs \logf{\outvar_\iobs} - \outvar_\iobs - \logf{\outvar_\iobs!}} \\
 &\phantom{={}} - \sb{\outvar_\iobs \logf{\emean_\iobs} - \emean_\iobs - \logf{\outvar_\iobs!}}
 \\ &\quad \text{(substitute } \mean = \outvar_\iobs \text{ and } \mean = \emean_\iobs \text{)} \\
@@ -48,11 +48,12 @@ $$ {#eq-pois-deviance-residual-positive}
 
 For $\outvar_\iobs = 0$, the saturated mean is $0$,
 and a Poisson variable with mean $0$ equals $0$ with probability $1$,
-so $\llik_{\text{full}}(0) = \logf{1} = 0$, and
+so $\satllik(0)$ is $\logf{1}$,
+which is 0, and
 
 $$
 \ba
-\llik_{\text{full}}(0) - \llik(\evb; 0)
+\satllik(0) - \llik(\evb; 0)
 &= 0 - \paren{0 \cdot \logf{\emean_\iobs} - \emean_\iobs - \logf{0!}}
 \\ &\quad \text{(substitute } \outvar_\iobs = 0 \text{)} \\
 &= \emean_\iobs
