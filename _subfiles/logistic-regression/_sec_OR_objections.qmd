@@ -81,7 +81,7 @@ $$\red{\risk(\predvar,c)} = \eta_0 + \b_\Predvar\predvar + \b_Cc$$ {#eq-or-objec
 
 The same proof, up to its last step, covers a [categorical covariate](@sds:def-categorical-var):
 replace $\b_\Predvar a$ and $\b_\Predvar b$ by the [coefficients](#def-linear-predictor) of the [indicator variables](@sds:def-indicator-variable) for the two levels (zero for the [reference level](@sds:def-reference-level)),
-and the difference is the first coefficient minus the second.
+and the [difference](@mds:def-signed-difference) is the first coefficient minus the second.
 
 {{< slidebreak >}}
 
