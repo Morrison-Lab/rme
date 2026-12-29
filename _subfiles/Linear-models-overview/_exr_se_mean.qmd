@@ -1,12 +1,11 @@
 :::{#exr-se-mean}
 
-::: notes
+In a [linear regression model](@sds:def-linear-regression),
+let $\evb$ be the [estimated coefficient vector](@sds:def-ols),
+let $\covmat$ [denote](@mcs:def-denotes) its [covariance matrix](@pds:def-cov-vec-x) $\Cov{\evb}$,
+and let $\eSigma$ be the [estimate](@sds:def-estimate) of $\covmat$.
+Let $\estmeanf{\vx} = \dprodf{\vx}{\evb}$ be the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$.
 
-How can we estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of
-$\hat\mu(\vx)$?
-
-:::
-
-$$\blue{\HSE{\hat\mu(\vx)}} = \blue{?}$$
+Express the [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\estmeanf{\vx}}$ in terms of $\vx$ and $\eSigma$.
 
 :::
