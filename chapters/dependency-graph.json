@@ -1553,7 +1553,7 @@
    "kind": "cor",
    "title": "A Fine-Gray model's hazard ratio gives the direction of the change in cumulative incidence",
    "external": false,
-   "position": 28
+   "position": 31
   },
   {
    "id": "rme/building-cox-models#cor-stratified-cox-within",
@@ -1583,7 +1583,7 @@
    "kind": "def",
    "title": "Cause-Specific Hazard Function",
    "external": false,
-   "position": 21
+   "position": 24
   },
   {
    "id": "rme/building-cox-models#def-competing-risks",
@@ -1593,7 +1593,17 @@
    "kind": "def",
    "title": "Competing Risks Data",
    "external": false,
-   "position": 19
+   "position": 22
+  },
+  {
+   "id": "rme/building-cox-models#def-cox-time-dependent",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "def-cox-time-dependent",
+   "kind": "def",
+   "title": "Cox model with time-dependent covariates",
+   "external": false,
+   "position": 20
   },
   {
    "id": "rme/building-cox-models#def-cumulative-incidence",
@@ -1603,7 +1613,7 @@
    "kind": "def",
    "title": "Cumulative Incidence Function",
    "external": false,
-   "position": 22
+   "position": 25
   },
   {
    "id": "rme/building-cox-models#def-deviance-residual",
@@ -1633,7 +1643,7 @@
    "kind": "def",
    "title": "Event type indicator",
    "external": false,
-   "position": 20
+   "position": 23
   },
   {
    "id": "rme/building-cox-models#def-fine-gray",
@@ -1643,7 +1653,7 @@
    "kind": "def",
    "title": "Fine-Gray model, proportional subdistribution hazards model",
    "external": false,
-   "position": 27
+   "position": 30
   },
   {
    "id": "rme/building-cox-models#def-martingale-residual",
@@ -1713,7 +1723,17 @@
    "kind": "def",
    "title": "Subdistribution hazard",
    "external": false,
-   "position": 24
+   "position": 27
+  },
+  {
+   "id": "rme/building-cox-models#def-time-dependent-covariate",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "def-time-dependent-covariate",
+   "kind": "def",
+   "title": "Time-dependent covariate, time-varying covariate",
+   "external": false,
+   "position": 19
   },
   {
    "id": "rme/building-cox-models#lem-nlog-uniform",
@@ -1743,7 +1763,17 @@
    "kind": "thm",
    "title": "Cumulative incidences add up to the probability of any event",
    "external": false,
-   "position": 23
+   "position": 26
+  },
+  {
+   "id": "rme/building-cox-models#thm-cox-time-dependent-hr",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "thm-cox-time-dependent-hr",
+   "kind": "thm",
+   "title": "The hazard ratio depends on the covariate values at that time",
+   "external": false,
+   "position": 21
   },
   {
    "id": "rme/building-cox-models#thm-cuhaz-exponential",
@@ -1823,7 +1853,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free",
    "external": false,
-   "position": 26
+   "position": 29
   },
   {
    "id": "rme/building-cox-models#thm-subdist-cif",
@@ -1833,7 +1863,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard determines the cumulative incidence",
    "external": false,
-   "position": 25
+   "position": 28
   },
   {
    "id": "rme/canonical-links#cor-canonical-resid-sum",
@@ -8456,6 +8486,26 @@
    "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
+   "rme/building-cox-models#def-cox-time-dependent",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/building-cox-models#def-cox-time-dependent",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/building-cox-models#def-cox-time-dependent",
+   "rme/building-cox-models#def-time-dependent-covariate"
+  ],
+  [
+   "rme/building-cox-models#def-cox-time-dependent",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/building-cox-models#def-cox-time-dependent",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
    "rme/building-cox-models#def-deviance-residual",
    "rme/building-cox-models#def-martingale-residual"
   ],
@@ -8560,6 +8610,10 @@
    "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
+   "rme/building-cox-models#def-time-dependent-covariate",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
    "rme/building-cox-models#lem-surv-uniform",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
@@ -8570,6 +8624,18 @@
   [
    "rme/building-cox-models#thm-cif-sum",
    "rme/building-cox-models#def-cumulative-incidence"
+  ],
+  [
+   "rme/building-cox-models#thm-cox-time-dependent-hr",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/building-cox-models#thm-cox-time-dependent-hr",
+   "rme/building-cox-models#def-cox-time-dependent"
+  ],
+  [
+   "rme/building-cox-models#thm-cox-time-dependent-hr",
+   "rme/intro-to-survival-analysis#def-hazard-ratio"
   ],
   [
    "rme/building-cox-models#thm-cuhaz-exponential",
