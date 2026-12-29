@@ -1,24 +1,113 @@
 :::{#lem-partial-pooling-blp}
-#### The partial-pooling weight minimizes mean squared error
+#### The partial-pooling weight minimizes the mean squared error
 
-In the random-intercept model with known $\mu$, $\sigma_\alpha^2$, and $\sigma^2$,
-consider predictors of the group mean $\mu_j \eqdef \mu + \alpha_j$ of the form
-
-$$
-\tilde\mu_j(c) \eqdef \mu + c\,(\bar{y}_j - \mu)
-$$
-
-for a constant $c$.
-The mean squared error $\E{\paren{\tilde\mu_j(c) - \mu_j}^2}$ is minimized at $c = w_j$,
-the weight in @eq-partial-pooling,
-which can also be written as
+In the [random-intercept model](#def-one-way-re) with known overall [mean](@pds:def-expectation) $\mean$ and known [variances](@pds:def-variance) $\sigma_\alpha^2 > 0$ and $\varpar > 0$,
+whose [random effects](#def-random-effect) and [errors](@sds:def-noise) need not be [Gaussian](@pds:def-normal),
+let $\samplemean{\outvar}{j}$ be the [sample mean](@sds:def-sample-mean) of the $\groupsize{j}$ [outcomes](#def-outcome) in group $j$.
+For each constant $c$,
+consider the [predictor](@pds:def-prediction) of the group's mean $\mean_j = \mean + \alpha_j$
+that moves from $\mean$ toward $\samplemean{\outvar}{j}$ by the [fraction](@mds:def-fraction) $c$ of the [difference](@mds:def-signed-difference) between them:
 
 $$
-w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}.
+\emean_j\paren{c} \eqdef \mean + c \devof{\samplemean{\outvar}{j}}{\mean}
+$$ {#eq-pooling-predictor}
+
+The [mean squared error](@sds:def-mse) $\pMSE{c} \eqdef \E{\sqf{\devof{\emean_j\paren{c}}{\mean_j}}}$ of this predictor
+is smallest when $c$ is the [partial-pooling](#def-partial-pooling) weight $w_j$ in @eq-partial-pooling-precision-weight,
+which also equals the variance $\sigma_\alpha^2$ of the random effects divided by its [sum](@mds:def-summation) with the variance $\varpar / \groupsize{j}$ of the group's average error:
+
+$$
+w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \varpar / \groupsize{j}}
 $$ {#eq-partial-pooling-weight}
 
-::: notes
-This lemma does not need the normality assumptions of the model,
-only the means, variances, and independence of its terms.
 :::
+
+::: proof
+
+Let $\samplemean{\epsilon}{j}$ be the [sample mean](@sds:def-sample-mean) of the [errors](@sds:def-noise) $\epsilon_{1j}, \ldots, \epsilon_{\groupsize{j} j}$ in group $j$.
+It has [mean](@pds:def-expectation) 0 and [variance](@pds:def-variance) $\varpar / \groupsize{j}$,
+and it is [independent](@pds:def-indpt) of $\alpha_j$.
+The [sample mean](@sds:def-sample-mean) of the [outcomes](#def-outcome) is $\samplemean{\outvar}{j} = \mean + \alpha_j + \samplemean{\epsilon}{j}$,
+so the error of the [predictor](@pds:def-prediction) is:
+
+$$
+\ba
+\devof{\emean_j\paren{c}}{\mean_j}
+&= \devof{\mean + c \devof{\samplemean{\outvar}{j}}{\mean}}{\mean_j}
+\\ &\quad \text{(definition of the predictor)}
+\\ &= \devof{\mean + c \paren{\alpha_j + \samplemean{\epsilon}{j}}}{\paren{\mean + \alpha_j}}
+\\ &\quad \text{(substitute the sample mean and the group mean)}
+\\ &= c \paren{\alpha_j + \samplemean{\epsilon}{j}} - \alpha_j
+\\ &\quad \text{(cancel } \mean \text{)}
+\\ &= c \alpha_j + c \samplemean{\epsilon}{j} - \alpha_j
+\\ &\quad \text{(distribute } c \text{)}
+\\ &= \devof{c}{1} \alpha_j + c \samplemean{\epsilon}{j}
+\\ &\quad \text{(collect the } \alpha_j \text{ terms)}
+\ea
+$$ {#eq-prf-pooling-error}
+
+Both terms have mean 0,
+so the [mean squared error](@sds:def-mse) is the variance of this error:
+
+$$
+\ba
+\pMSE{c}
+&= \Var{\devof{c}{1} \alpha_j + c \samplemean{\epsilon}{j}}
+\\ &\quad \text{(the error has mean 0)}
+\\ &= \Var{\devof{c}{1} \alpha_j} + \Var{c \samplemean{\epsilon}{j}}
+\\ &\quad \text{(variance of a sum of independent terms)}
+\\ &= \sqf{c - 1} \Var{\alpha_j} + c^2 \Var{\samplemean{\epsilon}{j}}
+\\ &\quad \text{(variance of a constant times a variable)}
+\\ &= \sqf{c - 1} \sigma_\alpha^2 + c^2 \frac{\varpar}{\groupsize{j}}
+\\ &\quad \text{(variances of } \alpha_j \text{ and } \samplemean{\epsilon}{j} \text{)}
+\ea
+$$ {#eq-prf-pooling-mse}
+
+{{< slidebreak >}}
+
+To minimize it, we set its [derivative](@mds:def-derivative) with respect to $c$ to 0:
+
+$$
+\ba
+0 &= 2 \devof{c}{1} \sigma_\alpha^2 + 2 c \frac{\varpar}{\groupsize{j}}
+&& \text{(differentiate)}
+\\
+0 &= \devof{c}{1} \sigma_\alpha^2 + c \frac{\varpar}{\groupsize{j}}
+&& \text{(divide by 2)}
+\\
+0 &= c \sigma_\alpha^2 - \sigma_\alpha^2 + c \frac{\varpar}{\groupsize{j}}
+&& \text{(distribute)}
+\\
+\sigma_\alpha^2 &= c \sigma_\alpha^2 + c \frac{\varpar}{\groupsize{j}}
+&& \text{(add } \sigma_\alpha^2 \text{)}
+\\
+\sigma_\alpha^2 &= c \paren{\sigma_\alpha^2 + \frac{\varpar}{\groupsize{j}}}
+&& \text{(factor out } c \text{)}
+\\
+c &= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \varpar / \groupsize{j}}
+&& \text{(divide)}
+\ea
+$$ {#eq-prf-pooling-solve}
+
+The [second derivative](@mds:def-second-derivative), $2\sigma_\alpha^2 + 2\varpar / \groupsize{j}$, is positive for every $c$,
+so this value of $c$ is the only [minimizer](@mds:def-minimum).
+
+{{< slidebreak >}}
+
+It equals the weight $w_j$ in @eq-partial-pooling-precision-weight:
+
+$$
+\ba
+\frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \varpar / \groupsize{j}}
+&= \frac{1}{1 + \varpar / \paren{\groupsize{j} \sigma_\alpha^2}}
+&& \text{(divide top and bottom by } \sigma_\alpha^2 \text{)}
+\\
+&= \frac{\groupsize{j} / \varpar}{\groupsize{j} / \varpar + 1 / \sigma_\alpha^2}
+&& \text{(multiply top and bottom by } \groupsize{j} / \varpar \text{)}
+\\
+&\eqdef w_j
+&& \text{(definition of } w_j \text{)}
+\ea
+$$ {#eq-prf-pooling-weight}
+
 :::
