@@ -7,8 +7,8 @@ Suppose that [positivity](#def-positivity) holds,
 that the [covariates](#def-predictors) $\vec{L}$ are [discrete](@sds:def-discrete-var),
 and that the [weights](#def-ipw) use the true [propensity score](#def-propensity-score).
 Then in the [pseudo-population](#def-pseudo-population),
-the people with [treatment](@pds:def-exposure) $a$ and covariate value $\vec{l}$ make up the same share for $a = 0$ as for $a = 1$,
-namely the [probability](@pds:def-probability) of $\vec{l}$ in the original [population](@sds:def-population)
+each covariate value $\vec{l}$ has the same share of both [treatment groups](#def-treatment-group), $a = 0$ and $a = 1$.
+That share is the [probability](@pds:def-probability) of $\vec{l}$ in the original [population](@sds:def-population)
 [@hernan2020causal, p. 22]:
 
 $$
