@@ -16,8 +16,10 @@ $$r_{P_k} = \frac{X_k}{\sqrt{1 - \leverage{k}}}$$ {#eq-summary-std-pearson-resid
 **[Deviance residual](#def-deviance-residual-logistic)**
 
 $$
-d_k = \signt(\outvar_k - \nobs_k \eprob_k)
-\sqrt{2 \sb{\satllik(\vx_k) - \llik(\evb; \vx_k)}}
+\ba
+d_k &= \signt(\outvar_k - \nobs_k \eprob_k)
+\\ &\quad \cdot \sqrt{2 \sb{\satllik(\vx_k) - \llik(\evb; \vx_k)}}
+\ea
 $$ {#eq-summary-deviance-residual}
 
 **[Standardized deviance residual](#def-standardized-deviance-residual)**
