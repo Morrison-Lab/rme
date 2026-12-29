@@ -1,0 +1,32 @@
+:::{#prp-mean-slope-inverse-link}
+#### The slope of the mean is the coefficient times the derivative of the inverse link
+
+In a [generalized linear model](#def-glm),
+let $\mean = \invlinkf{\lincomp}$ be the [mean](@pds:def-cond-expectation) of the [outcome](#def-outcome),
+where the [inverse link function](#def-inverse-link) $\invlink$ is [differentiable](@mds:def-differentiable)
+and $\lincomp$ is the [linear predictor](#def-linear-predictor).
+Suppose that the [covariate](#def-predictors) $\predvar_j$ appears in the linear predictor only in the term $\regcoef_j \predvar_j$.
+Then the [partial derivative](@vcods:def-partial-derivative) of the mean with respect to $\predvar_j$
+is the [derivative](@mds:def-derivative) of the inverse link function times the [coefficient](#def-linear-predictor) $\regcoef_j$:
+
+$$
+\derivf{\mean}{\predvar_j} = \dif{\mean}{\lincomp} \cd \regcoef_j
+$$ {#eq-mean-slope-inverse-link}
+:::
+
+::: proof
+The [mean](@pds:def-cond-expectation) depends on $\predvar_j$ only through the [linear predictor](#def-linear-predictor):
+
+$$
+\ba
+\derivf{\mean}{\predvar_j}
+&= \dif{\mean}{\lincomp} \cd \derivf{\lincomp}{\predvar_j}
+&& \text{(chain rule)}
+\\
+&= \dif{\mean}{\lincomp} \cd \regcoef_j
+&& \text{(only } \regcoef_j \predvar_j \text{ depends on } \predvar_j \text{)}
+\ea
+$$ {#eq-mean-slope-inverse-link-proof}
+
+The first step is the [chain rule](@mds:thm-chain-rule).
+:::

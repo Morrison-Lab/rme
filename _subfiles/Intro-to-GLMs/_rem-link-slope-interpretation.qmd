@@ -1,0 +1,11 @@
+::: {#rem-link-slope-interpretation}
+#### Slopes under a non-identity link
+
+With a non-identity link, interpreting a [slope](@mds:def-slope) gets harder.
+A [coefficient](#def-linear-predictor) $\regcoef_j$ is the change in $\linkf{\mean}$ per unit change in the [covariate](#def-predictors) $\predvar_j$,
+not the change in the [mean](@pds:def-cond-expectation) $\mean$.
+Even without any [interaction terms](#def-interaction-term),
+the change in $\mean$ per unit change in $\predvar_j$
+depends on the values of the other covariates,
+because the [derivative](@mds:def-derivative) $\dif{\mean}{\lincomp}$ in @eq-mean-slope-inverse-link depends on the whole [linear predictor](#def-linear-predictor).
+:::

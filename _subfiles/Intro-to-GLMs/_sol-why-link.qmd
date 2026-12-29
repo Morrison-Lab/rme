@@ -1,0 +1,34 @@
+::: {#sol-why-link}
+
+A straight line for the [mean](@pds:def-cond-expectation) $\mean(\vx)$ can leave the range of the [outcome](#def-outcome):
+it can predict a negative [count](@sds:def-count),
+or a [probability](@pds:def-probability) below 0 or above 1.
+We could try to repair this by transforming each [covariate](#def-predictors) separately
+and adding [interaction terms](#def-interaction-term) until the [fitted](@sds:def-fitted-model) curve stays in range,
+but that is hard to get right.
+
+The [link function](#def-link-function) offers a simpler route.
+We add all the covariate terms together first,
+to get the [linear predictor](#def-linear-predictor) $\lincomp(\vx)$,
+and then transform once,
+with the [inverse link function](#def-inverse-link) $\invlink$.
+The link function $\link$ relates the mean to the linear predictor:
+
+$$
+\linkf{\mean(\vx)} = \lincomp(\vx)
+$$ {#eq-why-link-forward}
+
+Applying $\invlink$ to both sides gives:
+
+$$
+\mean(\vx) = \invlinkf{\lincomp(\vx)}
+$$ {#eq-why-link-inverse}
+
+Choosing the inverse link function guarantees the model structure that we want:
+
+- With the log link, $\mean(\vx) = \expf{\lincomp(\vx)}$ is positive,
+  so a mean count is never negative.
+- With the logit link, $\mean(\vx) = \expitf{\lincomp(\vx)}$ lies between 0 and 1,
+  so a probability is never below 0 or above 1.
+
+:::

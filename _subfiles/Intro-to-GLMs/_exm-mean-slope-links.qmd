@@ -1,0 +1,37 @@
+:::{#exm-mean-slope-links}
+#### Slopes of the mean under the identity and log links
+
+<!-- no-figure: the example differentiates two functions and evaluates each at one point -->
+
+With the identity link, the [mean](@pds:def-cond-expectation) is the [linear predictor](#def-linear-predictor), $\mean = \lincomp$.
+@prp-mean-slope-inverse-link then gives the same [slope](@mds:def-slope) at every [covariate pattern](@sds:def-covariate-pattern):
+
+$$
+\ba
+\derivf{\mean}{\predvar_j}
+&= 1 \cd \regcoef_j
+&& \text{(derivative of } \mean = \lincomp \text{)}
+\\
+&= \regcoef_j
+&& \text{(multiply by 1)}
+\ea
+$$ {#eq-mean-slope-identity}
+
+With the log link, the mean is $\mean = \expf{\lincomp}$.
+Its slope is [proportional](@mds:def-proportional) to the mean:
+
+$$
+\ba
+\derivf{\mean}{\predvar_j}
+&= \expf{\lincomp} \cd \regcoef_j
+&& \text{(derivative of } \mean = \expf{\lincomp} \text{)}
+\\
+&= \mean \cd \regcoef_j
+&& \text{(} \expf{\lincomp} = \mean \text{)}
+\ea
+$$ {#eq-mean-slope-log}
+
+For example, suppose that the [coefficient](#def-linear-predictor) is $\regcoef_j = 0.5$ in a model with a log link.
+Where the mean count is 2, its slope is 1 event per unit of $\predvar_j$.
+Where the mean count is 10, its slope is 5 events per unit of $\predvar_j$.
+:::
