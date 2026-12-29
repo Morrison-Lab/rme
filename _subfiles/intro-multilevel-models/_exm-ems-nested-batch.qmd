@@ -22,6 +22,6 @@ $$
 $$ {#eq-exm-ems-nested-batch}
 
 The batch [mean square](#def-nested-mean-squares) in @exm-nested-mean-squares is about `r coop_msb`,
-which is close to this number.
+next to `r coop_ems_batch` here.
 
 :::

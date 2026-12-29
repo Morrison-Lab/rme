@@ -23,6 +23,6 @@ $$
 $$ {#eq-exm-ems-nested-top}
 
 The laboratory [mean square](#def-nested-mean-squares) in @exm-nested-mean-squares is about `r coop_msl`,
-which is close to this number.
+next to `r 6 * coop_var[["Lab"]] + coop_ems_batch` here.
 
 :::

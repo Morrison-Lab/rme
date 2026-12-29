@@ -37,4 +37,13 @@ where the `Lab:Bat` term is the batch-within-laboratory effect:
 lm(Conc ~ Lab + Lab:Bat, data = coop2) |> anova()
 ```
 
+```{r}
+#| label: coop-ms-round
+#| include: false
+# Rounded values that the examples of the expected mean squares quote
+coop_mse <- round(coop_ms_error, 4)
+coop_msb <- round(coop_ms_batch, 4)
+coop_msl <- round(coop_ms_lab, 4)
+```
+
 :::

@@ -9,6 +9,8 @@
 #| include: false
 coop_f_batch <- round(coop_ms_lab / coop_ms_batch, 1)
 coop_f_error <- round(coop_ms_lab / coop_ms_error, 1)
+coop_df_lab <- nrow(coop_labs) - 1
+coop_df_batch <- nrow(coop_batches) - nrow(coop_labs)
 ```
 
 In @exm-nested-mean-squares,
@@ -17,6 +19,6 @@ It has $\text{MS}_E$ as its [denominator](@mds:def-denominator),
 which is wrong here.
 According to @cor-nested-f-denominator, the denominator is $\text{MS}_B$
 [@rocke2021epi204],
-so the $F$ statistic is $`r coop_msl` / `r coop_msb` \approx `r coop_f_batch`$ on $(5, 12)$ [degrees of freedom](@sds:def-t-dist).
+so the $F$ statistic is $`r coop_msl` / `r coop_msb` \approx `r coop_f_batch`$ on `r coop_df_lab` and `r coop_df_batch` [degrees of freedom](@sds:def-f-dist).
 
 :::
