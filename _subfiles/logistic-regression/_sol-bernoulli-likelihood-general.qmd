@@ -12,7 +12,7 @@ because a number to the [power](@mds:def-power) 1 is itself,
 and a number to the power 0 is 1:
 
 $$
-\Lik_i\paren{\prob_i} = \prob_i^{\outvar_i} \devof{1}{\prob_i}^{1-\outvar_i}
+\Lik_i\paren{\prob_i} = \prob_i^{\outvar_i} \paren{1 - \prob_i}^{1-\outvar_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 $$ {#eq-bernoulli-lik-factor}
 
 The [likelihood](@sds:def-lik) of all the [observations](@sds:def-observation) is therefore:
@@ -26,7 +26,7 @@ $$
 \\ &\quad \text{(the outcomes are independent)}
 \\ &= \prodin \Lik_i\paren{\prob_i}
 \\ &\quad \text{(definition of the likelihood factor)}
-\\ &= \prodin \prob_i^{\outvar_i} \devof{1}{\prob_i}^{1-\outvar_i}
+\\ &= \prodin \prob_i^{\outvar_i} \paren{1 - \prob_i}^{1-\outvar_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\ &\quad \text{(substitute each factor)}
 \ea
 $$ {#eq-sol-bernoulli-lik}

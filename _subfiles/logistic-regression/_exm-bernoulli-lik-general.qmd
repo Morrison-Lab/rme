@@ -13,7 +13,7 @@ the [likelihood](@sds:def-lik) is:
 $$
 \ba
 \Likf{\vprob}
-&= \prob_1 \devof{1}{\prob_2} \prob_3
+&= \prob_1 \paren{1 - \prob_2} \prob_3 % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 && \text{(one factor per observation)}
 \\ &= 0.8 \times 0.7 \times 0.6
 && \text{(substitute the probabilities)}

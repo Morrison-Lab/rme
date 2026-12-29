@@ -10,7 +10,7 @@ $\prob_i$ for each [event](@pds:def-event),
 and $1 - \prob_i$ for each non-event:
 
 $$
-\Likf{\vprob} = \prodin \prob_i^{\outvar_i} \devof{1}{\prob_i}^{1-\outvar_i}
+\Likf{\vprob} = \prodin \prob_i^{\outvar_i} \paren{1 - \prob_i}^{1-\outvar_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 $$ {#eq-bernoulli-lik-general}
 :::
 
