@@ -11,13 +11,14 @@ $$
 \Var{\Outvar} &= \Expf{\condVar{\Outvar}{\Predvar}} \\
 &\quad + \Var{\condE{\Outvar}{\Predvar}}
 \ea
-$$
+$$ {#eq-formula-total-variance}
 
 $$
 \ba
-\Cov{\Outvar,Z} &= \Expf{\condCov{\Outvar}{Z}{\Predvar}} \\
+&\Cov{\Outvar,Z} \\
+&\quad = \Expf{\condCov{\Outvar}{Z}{\Predvar}} \\
 &\quad + \Cov{\condE{\Outvar}{\Predvar}, \condE{Z}{\Predvar}}
 \ea
-$$
+$$ {#eq-formula-total-covariance}
 
 :::

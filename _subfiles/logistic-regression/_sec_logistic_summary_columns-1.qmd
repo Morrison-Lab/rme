@@ -18,7 +18,7 @@ $$
 \oddsf{\pi} &= \frac{1}{\invn{\pi}-1} \\
 &= \invf{\invn{\pi}-1}
 \ea
-$$
+$$ {#eq-summary-odds-simplified}
 
 [Odds of a non-event](#cor-odds-neg)
 $$
@@ -26,7 +26,7 @@ $$
 \odds(\neg A) &= \frac{1-\pi}{\pi} \\
 &= \invn{\pi}-1
 \ea
-$$
+$$ {#eq-summary-odds-neg}
 
 **Odds ratio** ([def](#def-OR))
 $$\ratio(\odds_1, \odds_2) \eqdef \frac{\odds_1}{\odds_2}$$
@@ -37,9 +37,9 @@ $$\ratio(\odds_1, \odds_2)
 = \frac{\paren{\frac{\pi_1}{1-\pi_1}}}{\paren{\frac{\pi_2}{1-\pi_2}}}$$
 
 [Odds ratios are reversible](#thm-or-swap)
-$$\ror(A|B) = \ror(B|A)$$
+$$\ror(A|B) = \ror(B|A)$$ {#eq-summary-or-swap}
 
 [Reversing a conditional odds ratio](#thm-conditional-OR-swap)
-$$\ror(A|B,C) = \ror(B|A,C)$$
+$$\ror(A|B,C) = \ror(B|A,C)$$ {#eq-summary-conditional-or-swap}
 
 :::

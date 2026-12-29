@@ -15,7 +15,7 @@ $$\odds = \expf{\logodds},
 \qquad \prob = \frac{\expf{\eta}}{1+\expf{\eta}}$$
 
 **[Expit / inverse-logit function](#def-expit)**
-$$\expit(\logodds) = \invoddsf{\expf{\logodds}}$$
+$$\expit(\logodds) = \invoddsf{\expf{\logodds}}$$ {#eq-summary-expit}
 
 **[Expit, expanded](#thm-expit-expressions)**
 $$
@@ -23,7 +23,7 @@ $$
 \expitf{\logodds} &= \frac{\exp{\logodds}}{1+\exp{\logodds}} \\
 &= \invn{\paren{1 + \exp{-\logodds}}}
 \ea
-$$
+$$ {#eq-summary-expit-expanded}
 
 **Probability as expit** ([thm](#thm-expit-prob-logodds))
 $$\prob = \expitf{\logodds}$$ {#eq-prob-as-expit}
@@ -34,6 +34,6 @@ $$
 \logitf{\expitf{\logodds}} &= \logodds \\
 \expitf{\logitf{\pi}} &= \pi
 \ea
-$$
+$$ {#eq-summary-logit-expit-inverse}
 
 :::

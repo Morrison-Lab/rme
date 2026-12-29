@@ -4,12 +4,13 @@ $$
 t_k
 \eqdef
 \frac{\eb_k-\beta_{k,0}}{\HSE{\eb_k}}
-$$
+$$ {#eq-formula-t-statistic}
+
+Under the [null hypothesis](@sds:def-null-hypothesis) $H_0:\b_k=\b_{k,0}$:
 
 $$
 t_k \ddist t_{\nobs-p}
-\text{ under }H_0:\b_k=\b_{k,0}
-$$
+$$ {#eq-formula-t-null}
 
 Let $t_k^{\text{obs}}$ be the [observed value](@pds:def-realization) of $t_k$.
 
@@ -20,7 +21,7 @@ $$
 \pm
 t_{n-p}\paren{1-\frac{\alpha}{2}}
 \HSE{\eb_k}
-$$
+$$ {#eq-formula-ci-coef}
 
 Let $T_{n-p}\sim t_{n-p}$.
 
@@ -38,11 +39,11 @@ $$
 The $1-\alpha$ confidence interval for $\mean\paren{\vxs}$ is:
 
 $$
-\hat{\mu}\paren{\vxs}
-\pm
-t_{n-p}\paren{1-\frac{\alpha}{2}}
-\HSE{\hat{\mu}\paren{\vxs}}
-$$
+\ba
+&\emean\paren{\vxs} \\
+&\pm t_{\nobs-p}\devof{1}{\frac{\siglevel}{2}} \eSEf{\emean\paren{\vxs}}
+\ea
+$$ {#eq-formula-ci-mean}
 
 $Y^*$ denotes a new observation
 (not in the training data),
@@ -52,25 +53,25 @@ Let $\hat{Y}^* \eqdef \hat{\mu}\paren{\vxs}$.
 The $1-\alpha$ [prediction interval](@sds:def-prediction-interval) for $\Outvar^*$ given $\vxs$ is:
 
 $$
-\hat{Y}^*
-\pm
-t_{n-p}\paren{1-\frac{\alpha}{2}}
-\HSE{Y^*-\hat{Y}^*}
-$$
+\ba
+&\hat{\Outvar}^* \\
+&\pm t_{\nobs-p}\devof{1}{\frac{\siglevel}{2}} \eSEf{\Outvar^*-\hat{\Outvar}^*}
+\ea
+$$ {#eq-formula-pi}
 
 $$
 \ba
 &\eSEf{\Outvar^*-\hat{\Outvar}^*} \\
-&\quad = \es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+&= \es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
 \ea
-$$
+$$ {#eq-formula-pi-se}
 
 $$
 \ba
 &\Var{\Outvar^* - \hat{\Outvar}^*} \\
-&\quad = \resvar \cd \paren{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+&= \resvar + \resvar \cd \tp{(\vxs)}(\mX'\mX)^{-1}\vxs
 \ea
-$$
+$$ {#eq-formula-pi-variance}
 
 Let $\hat{\Sigma} \eqdef \eVar{\eb} = \es^2(\mX'\mX)^{-1}$.
 

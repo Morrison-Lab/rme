@@ -4,10 +4,10 @@
 $$\ror(\vx,\vxs) = \expf{\logodds(\vx) - \logodds(\vxs)}$$
 
 **[Difference in log-odds](#def-difflogodds)**
-$$\difflogodds = \logodds(\vx) - \logodds(\vxs)$$
+$$\difflogodds = \logodds(\vx) - \logodds(\vxs)$$ {#eq-summary-difflogodds}
 
 [OR in terms of $\difflogodds$](#cor-logistic-OR)
-$$\ror(\vx,\vxs) = \expf{\difflogodds}$$
+$$\ror(\vx,\vxs) = \expf{\difflogodds}$$ {#eq-summary-or-difflogodds}
 
 **$\difflogodds$ from covariates** ([lem](#lem-diff-logodds))
 $$\difflogodds = (\vx - \vxs)\cdot\vb$$

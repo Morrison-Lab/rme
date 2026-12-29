@@ -6,6 +6,6 @@ $$
 \Outvar_i|\vX_i &\simind \Ber(\pi(\vX_i)) \\
 \logitf{\pi(\vx)} &= \tprod{\vx}{\vb}
 \ea
-$$
+$$ {#eq-summary-logistic-model}
 
 :::

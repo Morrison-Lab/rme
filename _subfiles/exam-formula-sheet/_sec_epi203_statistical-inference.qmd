@@ -32,12 +32,13 @@ $$
 Z_k
 \eqdef
 \frac{\eth_k-\theta_{k,0}}{\HSE{\eth_k}}
-$$
+$$ {#eq-formula-wald-statistic}
+
+Under the [null hypothesis](@sds:def-null-hypothesis) $H_0:\th_k=\th_{k,0}$:
 
 $$
 Z_k \ddist \ndist{0,1}
-\text{ under }H_0:\th_k=\th_{k,0}
-$$
+$$ {#eq-formula-wald-null}
 
 Let $z_k$ be the [observed value](@pds:def-realization) of $Z_k$.
 

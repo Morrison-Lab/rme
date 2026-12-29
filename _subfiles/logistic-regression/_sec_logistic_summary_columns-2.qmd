@@ -4,10 +4,10 @@
 $$\pi = \frac{\odds}{1+\odds}$$
 
 **[Inverse-odds function](#def-inv-odds)**
-$$\invoddsf{\odds} = \frac{\odds}{1 + \odds}$$
+$$\invoddsf{\odds} = \frac{\odds}{1 + \odds}$$ {#eq-summary-inv-odds}
 
 [Inverse-odds recovers probability](#cor-invodds-pi)
-$$\prob = \invoddsf{\odds}$$
+$$\prob = \invoddsf{\odds}$$ {#eq-summary-invodds-pi}
 
 **Simplified inverse-odds** ([lem](#lem-invodds-simplified))
 $$\invoddsf{\odds} = \frac{1}{1+\odds^{-1}} = (1+\odds^{-1})^{-1}$$
