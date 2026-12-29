@@ -1,0 +1,34 @@
+::: {#exm-link-slope-numeric}
+#### A logistic model with no interaction
+
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+
+Suppose that the [mean](@pds:def-cond-expectation) $\mean$ of a [binary outcome](@sds:def-binary-var),
+which is its [probability](@pds:def-probability),
+satisfies
+
+$$
+\logitf{\mean} = -2 + 1 \cd \predvar + 1.5 \cd z
+$$ {#eq-link-slope-numeric}
+
+where the [covariate](#def-predictors) $z$ is 0 or 1.
+The [coefficient](#def-linear-predictor) of $\predvar$ is the same at both values of $z$,
+so the [odds ratio](#def-OR) for a one-unit increase in $\predvar$ is $\ef{1}$ at both values of $z$. <!-- check-forward-crossrefs: allow: a later chapter defines the odds ratio; this example only says that it does not change -->
+This code computes the change in probability for the same increase in $\predvar$, from $\predvar = 0$ to $\predvar = 1$.
+
+```{r}
+#| code-fold: true
+risk_diff <- function(z) {
+  plogis(-2 + 1 * 1 + 1.5 * z) - plogis(-2 + 1 * 0 + 1.5 * z)
+}
+rd0 <- risk_diff(0)
+rd1 <- risk_diff(1)
+c(z0 = rd0, z1 = rd1)
+```
+
+- **Covariate $z$ is 0:** the probability rises by `r round(rd0, 3)`.
+- **Covariate $z$ is 1:** the probability rises by `r round(rd1, 3)`.
+
+The odds ratio is the same in both subgroups, <!-- check-forward-crossrefs: allow: a later chapter defines the odds ratio; this example only says that it does not change -->
+but the change in probability is not.
+:::

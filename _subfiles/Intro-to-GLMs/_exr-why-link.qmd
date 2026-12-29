@@ -1,0 +1,6 @@
+::: {#exr-why-link}
+Suppose that the [outcome](#def-outcome) is a [count](@sds:def-count) or a [binary variable](@sds:def-binary-var).
+
+Explain why we do not model the [mean](@pds:def-cond-expectation) $\mean(\vx)$ as a [linear function](@mds:def-linear-function) of the [covariates](#def-predictors),
+as in a [Gaussian](@pds:def-normal) model.
+:::
