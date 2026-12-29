@@ -37,8 +37,7 @@ ggplot(wcgs_balance, aes(x = gap, y = covariate, color = when, shape = when)) +
   labs(
     x = "Type A mean minus Type B mean, in standard deviations",
     y = NULL, color = NULL, shape = NULL
-  ) +
-  theme_bw()
+  )
 ```
 
 Gaps between Type A and Type B men in the WCGS study,

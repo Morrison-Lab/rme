@@ -14,8 +14,7 @@ ggplot(hers_diag, aes(x = .fitted, y = .resid)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   facet_wrap(~statins, labeller = label_both) +
   xlab("Fitted values") +
-  ylab("Residuals") +
-  theme_bw()
+  ylab("Residuals")
 ```
 
 Residuals vs fitted values for `hers_lm1` (parallel planes model)

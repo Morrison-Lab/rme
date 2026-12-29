@@ -40,8 +40,7 @@ tibble::tibble(leverage = sim_h, sd = sim_resid_sd) |>
   labs(
     x = "Leverage",
     y = "Standard deviation of the residual (grams)"
-  ) +
-  theme_bw()
+  )
 ```
 
 Simulated [standard deviations](@pds:def-sd) of the [residuals](#def-resid-fitted) (dots),

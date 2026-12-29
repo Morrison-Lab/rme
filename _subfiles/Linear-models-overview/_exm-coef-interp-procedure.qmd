@@ -100,8 +100,7 @@ ggplot2::ggplot(interp_lines) +
     x = "Gestational age (weeks)",
     y = "Mean birthweight (grams)",
     colour = "Sex"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Fitted](@sds:def-fitted-model) parallel-lines model for birthweight.

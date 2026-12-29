@@ -33,8 +33,7 @@ ggplot2::ggplot(sackett_or) +
   ggplot2::labs(
     x = "Odds ratio for locomotor and respiratory disease (log scale)",
     y = NULL
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Odds ratio](#def-OR) for the association between locomotor disease and respiratory disease,

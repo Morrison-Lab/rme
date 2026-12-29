@@ -72,8 +72,7 @@ guess_errors |>
   ggplot2::labs(
     x = "Predicted number for every woman (mg/dL)",
     y = "Average error"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Average error from [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every woman's triglycerides with the same number, for two [loss functions](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).

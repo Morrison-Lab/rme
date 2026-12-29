@@ -6,8 +6,7 @@
 tibble::tibble(std_resid = hers_std_resid) |>
   ggplot(aes(x = std_resid)) +
   geom_histogram(binwidth = 0.25) +
-  labs(x = "Standardized residual", y = "Number of women") +
-  theme_bw()
+  labs(x = "Standardized residual", y = "Number of women")
 ```
 
 [Standardized residuals](#def-stred) of the HERS [interaction](#def-interaction) model with an [intercept term](@mds:def-intercept),

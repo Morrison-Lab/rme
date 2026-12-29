@@ -86,8 +86,7 @@ ggplot2::ggplot(untreated_means) +
   ggplot2::geom_text(ggplot2::aes(label = mean_untreated), vjust = -0.4) +
   ggplot2::facet_wrap(ggplot2::vars(severity)) +
   ggplot2::expand_limits(y = 20) +
-  ggplot2::labs(x = "", y = "Mean outcome without treatment") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "", y = "Mean outcome without treatment")
 ```
 
 Mean [outcome](#def-outcome) that the patients of @exm-exchangeability-strata would have without [treatment](@pds:def-exposure).

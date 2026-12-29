@@ -111,8 +111,7 @@ ggplot2::ggplot(death_risks) +
   ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
   ggplot2::facet_wrap(ggplot2::vars(age)) +
   ggplot2::expand_limits(y = 0.45) +
-  ggplot2::labs(x = "", y = "Risk of death within a year") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "", y = "Risk of death within a year")
 ```
 
 [Risk](#def-risk-epi) of death by [treatment](@pds:def-exposure) in the [population](@sds:def-population) of @exm-crude-vs-stratified-rd.

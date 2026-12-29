@@ -27,8 +27,7 @@ ggplot2::ggplot(hers_ldl_means) +
   ) +
   ggplot2::labs(
     x = NULL, y = "Mean LDL (mg/dL)", color = NULL, shape = NULL
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Mean](@sds:def-sample-mean) LDL in HERS at baseline and after one year, with 95% [confidence intervals](@sds:def-confidence-interval).

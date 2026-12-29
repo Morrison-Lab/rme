@@ -64,8 +64,7 @@ ggplot(BeetleMortality) +
   aes(x = dose) +
   geom_line(aes(y = p_hat), data = beetle_grid, color = "#D55E00") +
   geom_point(aes(y = died / n)) +
-  labs(x = "Dose (log10 CS2 mg/L)", y = "Proportion that died") +
-  theme_bw()
+  labs(x = "Dose (log10 CS2 mg/L)", y = "Proportion that died")
 ```
 
 The [fitted](@sds:def-fitted-model) [logistic regression](#def-logistic-regression) curve follows <!-- check-forward-crossrefs: allow: an illustration that needs only the fitted curve -->

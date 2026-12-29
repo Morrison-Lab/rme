@@ -78,8 +78,7 @@ ggplot() +
     geom = "area", fill = "#0072B2", alpha = 0.5
   ) +
   stat_function(fun = dt, args = t_args) +
-  labs(x = "Value of the t-statistic", y = "Density") +
-  theme_bw()
+  labs(x = "Value of the t-statistic", y = "Density")
 ```
 
 [Density](@pds:def-pdf) of the [$t$ distribution](@sds:def-t-dist) with `r dfresid` [degrees of freedom](@sds:def-t-dist), with the [p-value](@sds:def-p-value) of the [interaction coefficient](#def-interaction-coefficient) shaded

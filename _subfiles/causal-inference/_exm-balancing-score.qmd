@@ -70,8 +70,7 @@ balance_shares |>
   ggplot2::geom_col(width = 0.6) +
   ggplot2::facet_wrap(ggplot2::vars(panel)) +
   ggplot2::scale_y_continuous(labels = scales::percent) +
-  ggplot2::labs(x = NULL, y = "Share of the group", fill = NULL) +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = NULL, y = "Share of the group", fill = NULL)
 ```
 
 Mix of severity and age among treated and untreated patients in @exm-balancing-score.

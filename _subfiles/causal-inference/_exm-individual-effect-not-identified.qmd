@@ -46,8 +46,7 @@ ggplot2::ggplot(unit_1_effects) +
   ggplot2::labs(
     x = "Unknown reduction without medication (mmHg)",
     y = "Individual causal effect (mmHg)"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Individual causal effect](#def-individual-causal-effect) of unit 1 in @exm-potential-outcomes-toy,

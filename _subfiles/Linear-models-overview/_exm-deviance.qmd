@@ -57,8 +57,7 @@ deviance_fits |>
   geom_point(aes(y = fitted), shape = 95, size = 8, color = "#D55E00") +
   geom_point(position = dodge, size = 2) +
   facet_wrap(~model) +
-  labs(x = "Covariate x", y = "Outcome y") +
-  theme_bw()
+  labs(x = "Covariate x", y = "Outcome y")
 ```
 
 Six hypothetical [observations](@sds:def-observation) (dots)

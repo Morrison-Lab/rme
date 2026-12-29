@@ -76,8 +76,7 @@ diet_means |>
   ggplot2::labs(
     x = "Diet program",
     y = "Mean reduction (mmHg)"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Mean blood pressure reduction with and without the diet program in @exm-rct-mediator,
