@@ -8,7 +8,6 @@ lets the [difference](@mds:def-signed-difference) between floors in @exm-varying
 #| label: radon-floor-slopes
 #| code-fold: show
 radon_lmer2 <- lmer(log_radon ~ floor + (1 + floor | county), data = radon)
-stopifnot(is.null(radon_lmer2@optinfo$conv$lme4$code))
 VarCorr(radon_lmer2)
 ```
 
@@ -21,6 +20,7 @@ VarCorr(radon_lmer2)
 #| code-fold: true
 #| fig-height: 3.8
 #| fig-alt: "Three falling lines, one for each county, from the basement to the first floor. The lines have different slopes."
+check_converged(radon_lmer2)
 plot_county_lines(radon_lmer2)
 ```
 

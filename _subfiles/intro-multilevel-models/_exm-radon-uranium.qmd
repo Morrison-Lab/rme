@@ -14,13 +14,13 @@ radon_lmer3 <- lmer(
   log_radon ~ floor + log_uranium + (1 | county),
   data = radon
 )
-stopifnot(is.null(radon_lmer3@optinfo$conv$lme4$code))
 fixef(radon_lmer3)
 ```
 
 ```{r}
 #| label: radon-uranium-variances
 #| code-fold: true
+check_converged(radon_lmer3)
 county_variance <- function(model) {
   VarCorr(model)$county[[1]]
 }

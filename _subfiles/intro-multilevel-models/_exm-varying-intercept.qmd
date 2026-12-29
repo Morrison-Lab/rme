@@ -10,13 +10,18 @@ The [varying-intercept model](#def-varying-intercept) gives:
 #| label: radon-floor
 #| code-fold: show
 radon_lmer1 <- lmer(log_radon ~ floor + (1 | county), data = radon)
-stopifnot(is.null(radon_lmer1@optinfo$conv$lme4$code))
 fixef(radon_lmer1)
 ```
 
 ```{r}
 #| label: radon-floor-ratio
 #| code-fold: true
+check_converged <- function(model) {
+  problem_code <- model@optinfo$conv$lme4$code
+  converged <- is.null(problem_code)
+  stopifnot(converged)
+}
+check_converged(radon_lmer1)
 radon_floor_slope <- fixef(radon_lmer1)[["floor"]]
 radon_floor_ratio <- exp(radon_floor_slope)
 c(slope = radon_floor_slope, ratio = radon_floor_ratio)
