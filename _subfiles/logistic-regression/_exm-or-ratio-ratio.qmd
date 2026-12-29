@@ -1,0 +1,43 @@
+:::{#exm-or-ratio-ratio}
+
+#### The OC-MI odds ratio as a ratio of ratios
+
+<!-- no-figure: the example computes one number -->
+
+The [estimated](@sds:def-estimate) MI [risks](#def-risk-epi) from @sol-compute-probs are
+$\eprob(OC) = 13/5000$ and $\eprob(\neg OC) = 7/10000$.
+@thm-or-ratio-ratio expresses the [odds ratio](#def-OR)
+as a [ratio](@mds:def-ratio) of the two [odds](#def-odds),
+each of which is itself a ratio of [probabilities](@pds:def-probability).
+
+```{r}
+#| label: or-ratio-ratio-numeric
+#| include: false
+pi_oc <- 13 / 5000 # nolint: object_name_linter
+pi_noc <- 7 / 10000 # nolint: object_name_linter
+odds_oc <- pi_oc / (1 - pi_oc) # nolint: object_name_linter
+odds_noc <- pi_noc / (1 - pi_noc) # nolint: object_name_linter
+or_oc_noc <- odds_oc / odds_noc # nolint: object_name_linter
+```
+
+$$
+\ba
+\ratio(\eodds(OC), \eodds(\neg OC))
+&\eqdef \frac{\eodds(OC)}{\eodds(\neg OC)}
+&& \text{(definition of the odds ratio)}
+\\
+&= \frac{\paren{\frac{\eprob(OC)}{1-\eprob(OC)}}}{\paren{\frac{\eprob(\neg OC)}{1-\eprob(\neg OC)}}}
+&& \text{(each odds from its probability)}
+\\
+&= \frac{\paren{\frac{13/5000}{1 - 13/5000}}}{\paren{\frac{7/10000}{1 - 7/10000}}}
+&& \text{(substitute the estimated risks)}
+\\
+&\approx \frac{`r signif(odds_oc, 4)`}{`r signif(odds_noc, 4)`}
+&& \text{(compute each odds)}
+\\
+&\approx `r round(or_oc_noc, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-or-oc-mi-ratio-ratio}
+
+:::

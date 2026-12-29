@@ -1,0 +1,3 @@
+:::: notes
+Conditional odds ratios have the same reversibility property:
+::::

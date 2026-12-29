@@ -1,0 +1,75 @@
+:::{#exm-or-inv-MI}
+
+#### Reversibility of the OC-MI odds ratio
+
+<!-- no-figure: the example computes one number in two ways -->
+
+@thm-or-swap says that $\ror(MI \given OC) = \ror(OC \given MI)$:
+we can swap the roles of the [outcome](#def-outcome) (MI) and the [covariate](#def-predictors) (OC use)
+without changing the [odds ratio](#def-OR).
+The [counts](@sds:def-count) from @exm-oc-mi confirm this equality.
+
+```{r}
+#| label: or-swap-numeric
+#| include: false
+n_MI_OC <- 13 # OC users with MI # nolint: object_name_linter
+n_nMI_OC <- 4987 # OC users without MI # nolint: object_name_linter
+n_MI_nOC <- 7 # OC non-users with MI # nolint: object_name_linter
+n_nMI_nOC <- 9993 # OC non-users without MI # nolint: object_name_linter
+
+# disease odds ratio: odds of MI, comparing OC users to non-users
+odds_MI_OC <- n_MI_OC / n_nMI_OC # nolint: object_name_linter
+odds_MI_nOC <- n_MI_nOC / n_nMI_nOC # nolint: object_name_linter
+ror_MI_given_OC <- odds_MI_OC / odds_MI_nOC # nolint: object_name_linter
+
+# exposure odds ratio: odds of OC use, comparing MI cases to non-cases
+odds_OC_MI <- n_MI_OC / n_MI_nOC # nolint: object_name_linter
+odds_OC_nMI <- n_nMI_OC / n_nMI_nOC # nolint: object_name_linter
+ror_OC_given_MI <- odds_OC_MI / odds_OC_nMI # nolint: object_name_linter
+```
+
+The first [odds ratio](#def-OR)
+compares the [odds](#def-odds) of MI between OC users and non-users.
+Using @def-OR and @thm-est-odds, its [estimate](@sds:def-estimate) is:
+
+$$
+\ba
+\eror(MI \given OC)
+&\eqdef \frac{\eodds(MI \given OC)}{\eodds(MI \given \neg OC)}
+&& \text{(definition of the odds ratio)}
+\\
+&= \frac{`r n_MI_OC`/`r n_nMI_OC`}{`r n_MI_nOC`/`r n_nMI_nOC`}
+&& \text{(events divided by non-events)}
+\\
+&\approx \frac{`r signif(odds_MI_OC, 4)`}{`r signif(odds_MI_nOC, 4)`}
+&& \text{(divide within each OC-use group)}
+\\
+&\approx `r round(ror_MI_given_OC, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-or-mi-given-oc}
+
+The second odds ratio
+compares the odds of OC use between MI [cases](@sds:def-case) and non-cases.
+Its estimate is:
+
+$$
+\ba
+\eror(OC \given MI)
+&\eqdef \frac{\eodds(OC \given MI)}{\eodds(OC \given \neg MI)}
+&& \text{(definition of the odds ratio)}
+\\
+&= \frac{`r n_MI_OC`/`r n_MI_nOC`}{`r n_nMI_OC`/`r n_nMI_nOC`}
+&& \text{(events divided by non-events)}
+\\
+&\approx \frac{`r signif(odds_OC_MI, 4)`}{`r signif(odds_OC_nMI, 4)`}
+&& \text{(divide within each MI group)}
+\\
+&\approx `r round(ror_OC_given_MI, 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-or-oc-given-mi}
+
+Both are equal to $\frac{`r n_MI_OC` \cdot `r n_nMI_nOC`}{`r n_MI_nOC` \cdot `r n_nMI_OC`}$, or about `r round(ror_MI_given_OC, 2)`.
+
+:::
