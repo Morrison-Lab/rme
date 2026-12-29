@@ -9,8 +9,10 @@
 #| label: coop-var
 #| include: false
 # coop_lmer is fitted in _exm-coop.qmd
-coop_vc <- as.data.frame(VarCorr(coop_lmer))
-coop_var <- round(setNames(coop_vc$vcov, coop_vc$grp), 4)
+coop_vc <- VarCorr(coop_lmer) |> as.data.frame()
+coop_var <- coop_vc$vcov |>
+  setNames(coop_vc$grp) |>
+  round(4)
 coop_total <- sum(coop_var)
 coop_batch <- coop_var[["Lab"]] + coop_var[["Lab:Bat"]]
 ```
