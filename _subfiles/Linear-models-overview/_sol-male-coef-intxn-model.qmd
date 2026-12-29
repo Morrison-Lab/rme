@@ -1,0 +1,53 @@
+::: {.solution}
+
+#### The male coefficient is the sex difference at gestational age 0
+
+$\regcoef_M$ is the [difference](@mds:def-signed-difference) in [mean](@pds:def-expectation) birthweight
+between males with gestational age 0 weeks and females with gestational age 0 weeks.
+
+For males with gestational age 0 weeks:
+
+$$
+\ba
+\mean(1,0)
+&= \condE{\Outvar}{M = 1, A = 0}
+\\ &\quad \text{(definition of } \mean(m,a) \text{)}
+\\
+&= \regcoef_0 + \red{\regcoef_M} \cdot 1 + \regcoef_A \cdot 0 + \regcoef_{AM} \cdot 1 \cdot 0
+\\ &\quad \text{(substitute into the model)}
+\\
+&= \regcoef_0 + \red{\regcoef_M}
+\\ &\quad \text{(drop the zeros)}
+\ea
+$$ {#eq-lm-interact-mean-males-0}
+
+For females with gestational age 0 weeks:
+
+$$
+\ba
+\mean(0,0)
+&= \condE{\Outvar}{M = 0, A = 0}
+\\ &\quad \text{(definition of } \mean(m,a) \text{)}
+\\
+&= \regcoef_0 + \red{\regcoef_M} \cdot 0 + \regcoef_A \cdot 0 + \regcoef_{AM} \cdot 0 \cdot 0
+\\ &\quad \text{(substitute into the model)}
+\\
+&= \regcoef_0
+\\ &\quad \text{(drop the zeros)}
+\ea
+$$ {#eq-lm-interact-mean-females-0}
+
+Subtract:
+
+$$
+\ba
+\mean(1,0) - \mean(0,0)
+&= \paren{\regcoef_0 + \red{\regcoef_M}} - \regcoef_0
+&& \text{(substitute both means)}
+\\
+&= \red{\regcoef_M}
+&& \text{(cancel } \regcoef_0 \text{)}
+\ea
+$$ {#eq-lm-interact-male-coef}
+
+:::
