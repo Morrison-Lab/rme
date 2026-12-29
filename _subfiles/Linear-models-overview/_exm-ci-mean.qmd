@@ -15,7 +15,7 @@ ex_new <- data.frame(sex = "male", age = 40)
 ex_pred <- predict(bw_lm2, newdata = ex_new, se.fit = TRUE)
 ex_tcrit <- qt(0.975, df = bw_lm2$df.residual)
 ex_ci <- round(ex_pred$fit + c(-1, 1) * ex_tcrit * ex_pred$se.fit, 1)
-ex_mean <- round(ex_pred$fit, 1)
+ex_mean <- round(ex_pred$fit[[1]], 1)
 ex_ci_predict <- bw_lm2 |>
   predict(newdata = ex_new, interval = "confidence") |>
   round(1)

@@ -36,7 +36,7 @@ A 95% [confidence interval](@sds:def-confidence-interval) for the [mean](@pds:de
 
 $$\emean(\vx) \pm \quantilef{0.975} \cd \eSEf{\emean(\vx)}$$ {#eq-sol-ci-mean}
 
-This interval needs no transformation,
+This [interval](@mcs:def-interval) needs no transformation,
 because the mean is itself a linear combination of the [coefficients](#def-linear-predictor).
 
 :::
