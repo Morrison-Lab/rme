@@ -1,0 +1,10 @@
+:::{#exr-logodds-ci}
+
+In a [logistic regression model](#def-logistic-regression),
+let $\eb$ be the [maximum likelihood estimate](@sds:def-mle) of the [coefficient vector](#def-linear-predictor) $\vb$.
+Let $\Est{\logodds}\paren{\vx} = \dprodf{\vx}{\eb}$ be the [estimated](@sds:def-estimate) [log-odds](#def-logodds) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+with [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\Est{\logodds}\paren{\vx}}$.
+
+Derive an approximate 95% [confidence interval](@sds:def-confidence-interval) for the log-odds $\logoddsf{\vx} = \dprodf{\vx}{\vb}$ from a large [sample](@sds:def-sample).
+
+:::
