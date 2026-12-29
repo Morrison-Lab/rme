@@ -52,7 +52,6 @@ ggplot(mean_by_age) +
     x = "Age (years)", y = "Cholesterol (mg/dL)",
     size = "Kernel weight at age 50"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

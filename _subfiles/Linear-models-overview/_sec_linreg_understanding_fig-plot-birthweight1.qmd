@@ -14,7 +14,6 @@ plot1 <-
     shape = sex,
     col = sex
   ) +
-  theme_bw() +
   xlab("Gestational age (weeks)") +
   ylab("Birthweight (grams)") +
   theme(legend.position = "bottom") +

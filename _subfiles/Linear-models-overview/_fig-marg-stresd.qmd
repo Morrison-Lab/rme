@@ -8,7 +8,6 @@ bw |>
   ggplot() +
   aes(x = std_resid_lm2) +
   geom_histogram(bins = 30) +
-  theme_bw() +
   labs(x = "Standardized residual", y = "Number of babies")
 ```
 

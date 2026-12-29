@@ -43,7 +43,6 @@ bw |>
     x = "Gestational age (weeks)",
     y = "Weight in the first fitted value"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

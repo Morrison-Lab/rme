@@ -47,7 +47,6 @@ r2_noise |>
     color = NULL,
     linetype = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

@@ -110,7 +110,6 @@ ggplot(sbp_curves) +
     fill = "",
     linetype = ""
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

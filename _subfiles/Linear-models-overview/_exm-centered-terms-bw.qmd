@@ -53,7 +53,6 @@ bw_terms |>
   ggplot2::geom_vline(xintercept = 0) +
   ggplot2::facet_wrap(ggplot2::vars(baby)) +
   ggplot2::labs(x = "Centered term (grams)", y = "Covariate") +
-  ggplot2::theme_bw() +
   ggplot2::theme(panel.spacing = grid::unit(2, "lines"))
 ```
 

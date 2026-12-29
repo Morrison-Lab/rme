@@ -93,7 +93,6 @@ ggplot() +
   ) +
   facet_wrap(~panel, scales = "free_y") +
   labs(x = "Gestational age (weeks)", y = "Grams", colour = "Sex") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

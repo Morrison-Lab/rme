@@ -92,7 +92,6 @@ slope_plot <- ggplot2::ggplot(line_data) +
     y = expression("Linear predictor, " * eta(x, z)),
     colour = "z"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

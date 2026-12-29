@@ -34,7 +34,6 @@ tibble::tibble(resid = sim_resid[1, ]) |>
     colour = NULL,
     linetype = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

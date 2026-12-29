@@ -10,7 +10,6 @@ tibble(manual = manual_std_resid, automatic = r_std_resid) |>
   aes(x = manual, y = automatic) +
   geom_abline(intercept = 0, slope = 1, col = "red") +
   geom_point() +
-  theme_bw() +
   coord_equal() +
   labs(
     x = "resid(bw_lm2) / (sigma(bw_lm2) * sqrt(1 - h_ii))",

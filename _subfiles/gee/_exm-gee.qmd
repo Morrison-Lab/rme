@@ -80,7 +80,6 @@ dplyr::bind_rows(
     colour = "",
     shape = ""
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

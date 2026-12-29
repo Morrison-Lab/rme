@@ -19,7 +19,6 @@ hers |>
       "Age (yr)"
     )
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

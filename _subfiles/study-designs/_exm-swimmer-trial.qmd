@@ -43,7 +43,6 @@ ggplot(children) +
   scale_shape_manual(values = c("Relapse" = 4, "Still in remission" = 17)) +
   scale_fill_manual(values = c("Placebo" = "#E69F00", "6-MP" = "#56B4E9")) +
   labs(x = "Weeks since the start of follow-up", y = "Child", shape = NULL) +
-  theme_bw() +
   theme(
     axis.text.y = element_blank(),
     axis.ticks.y = element_blank(),
