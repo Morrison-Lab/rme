@@ -1,0 +1,47 @@
+:::{#thm-est-odds}
+#### The estimated odds are the number of events divided by the number of non-events
+
+Let $\Outvar_1, \dots, \Outvar_\nobs$ be [iid](@pds:def-iid) [Bernoulli](@pds:def-bernoulli) [random variables](@pds:def-random-variable)
+with [event probability](@pds:def-probability) $\prob$.
+Suppose that $\nevents$ of the $\nobs$ [outcomes](@pds:def-outcome) are [events](@pds:def-event),
+with at least one event and at least one non-event.
+
+Then the [maximum likelihood estimate](@sds:def-mle) of the [odds](#def-odds) $\odds = \oddsf{\prob}$
+is the [number of events](@sds:def-count) divided by the number of non-events:
+
+$$\eodds = \frac{\nevents}{\nobs - \nevents}$$ {#eq-thm-est-odds}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+According to the [sample mean theorem for binary samples](@sds:thm-bernoulli-mle),
+the [maximum likelihood estimate](@sds:def-mle) of $\prob$ is the [sample mean](@sds:def-sample-mean) of the [outcomes](@pds:def-outcome).
+That sample mean is the [proportion](@mds:def-proportion) of [events](@pds:def-event):
+
+$$\eprob = \frac{\nevents}{\nobs}$$ {#eq-est-prob-from-counts}
+
+A function of a maximum likelihood estimate
+is the maximum likelihood estimate of that function of the parameter,
+by the invariance property [@dobson4e, p. 14].
+Therefore:
+
+$$
+\ba
+\eodds
+&= \oddsf{\eprob}
+&& \text{(invariance property)}
+\\ &= \frac{\eprob}{1 - \eprob}
+&& \text{(definition of the odds function)}
+\\ &= \frac{\frac{\nevents}{\nobs}}{1 - \frac{\nevents}{\nobs}}
+&& \text{(substitute the estimated probability)}
+\\ &= \frac{\frac{\nevents}{\nobs}}{\frac{\nobs - \nevents}{\nobs}}
+&& \text{(common denominator)}
+\\ &= \frac{\nevents}{\nobs - \nevents}
+&& \text{(cancel the common factor } 1/\nobs \text{)}
+\ea
+$$ {#eq-est-odds}
+
+:::

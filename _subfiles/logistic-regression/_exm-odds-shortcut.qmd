@@ -1,0 +1,40 @@
+:::{#exm-odds-shortcut}
+
+#### Calculating the odds of a heart attack from the counts
+
+<!-- no-figure: the example computes one number in two ways -->
+
+```{r}
+#| label: odds-shortcut-counts
+#| include: false
+n_oc_users <- 5000
+n_oc_events <- 13
+n_oc_nonevents <- n_oc_users - n_oc_events
+odds_oc_from_counts <- signif(n_oc_events / n_oc_nonevents, 4)
+odds_oc_from_probability <- signif(odds_OC, 4)
+```
+
+In @exm-odds, we first [estimated](@sds:def-estimate) the [probability](@pds:def-probability) of a heart attack among OC users,
+and then converted that value to [odds](#def-odds) of `r odds_oc_from_probability`.
+
+@thm-est-odds needs only the [counts](@sds:def-count),
+without computing the estimated probability first.
+Of the `r format(n_oc_users, big.mark = ",")` OC users,
+`r n_oc_events` had a heart attack
+and `r format(n_oc_nonevents, big.mark = ",")` did not:
+
+$$
+\ba
+\eodds(OC)
+&= \frac{\nevents}{\nobs - \nevents}
+&& \text{(estimated odds from the counts)}
+\\ &= \frac{`r n_oc_events`}{`r n_oc_nonevents`}
+&& \text{(substitute the counts)}
+\\ &\approx `r odds_oc_from_counts`
+&& \text{(divide)}
+\ea
+$$ {#eq-odds-shortcut}
+
+Both calculations give the same estimated odds.
+
+:::
