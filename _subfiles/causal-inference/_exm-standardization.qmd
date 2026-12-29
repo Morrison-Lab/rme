@@ -3,9 +3,10 @@
 #### Standardizing over disease severity
 
 In the [population](@sds:def-population) of @exm-exchangeability-strata,
-the severity groups have [probabilities](@pds:def-probability) $\Prf{L = 0} = 600/1000 = 0.6$ and $\Prf{L = 1} = 400/1000 = 0.4$.
+600 of the 1000 patients are non-severe and 400 are severe,
+so the [probabilities](@pds:def-probability) are $\Prf{L = 0} = 0.6$ and $\Prf{L = 1} = 0.4$.
 @tbl-exchangeability-strata lists the [mean potential outcomes](#def-potential-mean) in each group.
-[Exchangeability](#def-exchangeability) within each group and [consistency](#def-consistency) make them equal to the [observed](@pds:def-realization) group means:
+[Exchangeability](#def-exchangeability) within each group and [consistency](#def-consistency) make them equal to the [observed](@pds:def-realization) group [means](@pds:def-expectation):
 
 $$
 \condE{\Outvar}{\Trtvar = a, L = l} = \condE{\Outvar(a)}{L = l}

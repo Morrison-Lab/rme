@@ -12,7 +12,7 @@ with the [distribution](@pds:def-distribution) of $\vec{L}$ in the whole [popula
 [@hernan2020causal, p. 20]:
 
 $$
-\E{\Outvar(a)} = \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \Prf{\vec{L} = \vec{l}}
+\E{\Outvar(a)} = \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
 $$ {#eq-standardization}
 
 The [sum](@mds:def-summation) runs over the [support](@mds:def-support) of $\vec{L}$.
@@ -25,13 +25,13 @@ For each [treatment](@pds:def-exposure) level $a$:
 $$
 \ba
 \E{\Outvar(a)}
-&= \sumover{\vec{l}} \condE{\Outvar(a)}{\vec{L} = \vec{l}} \Prf{\vec{L} = \vec{l}}
+&= \sumover{\vec{l}} \condE{\Outvar(a)}{\vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
 \\ &\quad \text{(law of total expectation)}
 \\
-&= \sumover{\vec{l}} \condE{\Outvar(a)}{\Trtvar = a, \vec{L} = \vec{l}} \Prf{\vec{L} = \vec{l}}
+&= \sumover{\vec{l}} \condE{\Outvar(a)}{\Trtvar = a, \vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
 \\ &\quad \text{(exchangeability given $\vec{L}$)}
 \\
-&= \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \Prf{\vec{L} = \vec{l}}
+&= \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \cd \Prf{\vec{L} = \vec{l}}
 \\ &\quad \text{(consistency: $\Outvar = \Outvar(a)$ when $\Trtvar = a$)}
 \ea
 $$ {#eq-standardization-steps}
