@@ -2,6 +2,6 @@
 
 #### Expand the logit function
 
-Write the [logit function](#def-logit-fn) as an [expression](@mcs:def-expression) in the [probability](@pds:def-probability) $\prob$ alone.
+Express the [logit function](#def-logit-fn) using only its argument, the [probability](@pds:def-probability) $\prob$.
 
 :::

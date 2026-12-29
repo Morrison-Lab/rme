@@ -3,7 +3,7 @@
 #### logit function
 
 <!-- no-graph: @fig-logit graphs it later in this section -->
-The **logit function**, [denoted](@mcs:def-denotes) $\logitf{\prob}$,
+The **logit function**, [denoted](@mcs:def-denotes) $\logit$,
 is the [natural logarithm](@mds:def-natural-log) of the [odds function](#def-odds-fn) of a [probability](@pds:def-probability) $\prob$ that is neither 0 nor 1
 [@wiktionary_logit; @wikipedia_log-odds]:
 

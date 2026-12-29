@@ -34,7 +34,7 @@
 
 {{< slidebreak >}}
 
-@fig-logit graphs the [logit function](#def-logit-fn).
+@fig-logit shows the [logit function](#def-logit-fn).
 
 {{< include _subfiles/logistic-regression/_fig_logit.qmd >}}
 

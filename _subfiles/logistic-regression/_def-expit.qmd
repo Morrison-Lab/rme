@@ -11,7 +11,8 @@ also known as the **inverse-logit function** or **logistic function**,
 is the [inverse-odds](#def-inv-odds) of the [exponential](@mds:def-exponential-function) of $\logodds$
 [@wikipedia_expit;
 @wiktionary_logistic_function;
-@wiktionary_function]:
+@wiktionary_function].
+It is [denoted](@mcs:def-denotes) $\expit$:
 
 $$
 \expitf{\logodds} \eqdef \invoddsf{\expf{\logodds}}
