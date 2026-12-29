@@ -90,44 +90,13 @@ we use:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-resid-unbiased.qmd >}}
 
----
+{{< slidebreak >}}
 
-:::{.proof}
+{{< include _subfiles/Linear-models-overview/_exm-resid-mean-sim.qmd >}}
 
-@eq-mean-resid-unbiased:
+{{< slidebreak >}}
 
-$$
-\ba
-\E{{\vec{\resid}} \mid \mX} &= \E{\vY - \hat{\vY} \mid \mX}
-\\ &= \E{\vY \mid \mX} - \E{\hat{\vY} \mid \mX}
-\\ &= \E{\vY \mid \mX} - \E{\hatmat\vY \mid \mX}
-\\ &= \E{\vY \mid \mX} - \hatmat\E{\vY \mid \mX}
-\\ &= \E{\vY \mid \mX} - \hatmat\mX\b
-\\ &= \mX\b - \hatmat\mX\b
-\\ &= \mX\b - \mX\b
-\\ &= \vec{0}
-\ea
-$$
-
-@eq-var-resid-leverage:
-
-$$
-\ba
-{\vec{\resid}} &= (\idmat_n-\hatmat)\vY
-\\ \Var{{\vec{\resid}} \mid \mX} &= \Var{(\idmat_n-\hatmat)\vY \mid \mX}
-\\ &= (\idmat_n-\hatmat)\Var{\vY \mid \mX}\tp{(\idmat_n-\hatmat)}
-\\ &= (\idmat_n-\hatmat)\ss \idmat_n\tp{(\idmat_n-\hatmat)}
-\\ &= \ss(\idmat_n-\hatmat)\tp{(\idmat_n-\hatmat)}
-\\ &= \ss(\idmat_n-\hatmat)^2
-\\ &= \ss(\idmat_n - 2\hatmat + \hatmat^2)
-\\ &= \ss(\idmat_n-\hatmat) \qquad (\text{since } \hatmat^2 = \hatmat)
-\\ \Var{\resid_i \mid \mX} &= \sb{\Var{{\vec{\resid}} \mid \mX}}_{ii}
-\\ &= \sb{\ss(\idmat_n-\hatmat)}_{ii}
-\\ &= \ss(1-\leverage{ii})
-\ea
-$$
-
-:::
+{{< include _subfiles/Linear-models-overview/_thm-resid-variance.qmd >}}
 
 {{< slidebreak >}}
 
@@ -135,45 +104,19 @@ $$
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_rem-resid-variance-approx.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-resid-gaussian.qmd >}}
-
----
-
-:::{.proof}
-
-Using the [hat matrix](@sds:def-hat-matrix),
-the residual vector is $\vec{\resid} = (\idmat_n-\hatmat)\vY$,
-so the $i$-th residual is a [linear combination](@lads:def-linear-combination) of the observations:
-
-$$\resid_i = [(\idmat_n-\hatmat)\vY]_i = \sum_{j=1}^n (\delta_{ij} - \leverage{ij})\, Y_j$$
-
-where $\delta_{ij}$ is the Kronecker delta
-($\delta_{ij} = 1$ if $i = j$, else $\delta_{ij} = 0$).
-
-Given $\mX$,
-the [random variables](@pds:def-random-variable) $Y_1, \ldots, Y_n$ are [conditionally independent](@pds:def-cind) Gaussians
-by the Gaussian model assumption.
-Therefore,
-conditional on $\mX$,
-the residual $\resid_i$ is a linear combination of [independent](@pds:def-indpt) Gaussians,
-so $\resid_i$ is Gaussian.
-
-The mean and [variance](@pds:def-variance) follow from @thm-resid-unbiased:
-
-$$
-\ba
-\Ef{\resid_i \mid \mX} &= 0
-\\ \Var{\resid_i \mid \mX} &= \ss(1 - \leverage{ii})
-\ea
-$$
-
-Therefore $\resid_i \mid \mX \sim \Normal(0, \ss(1 - \leverage{ii}))$.
-
-:::
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-resid-gaussian-sim.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-resid-dist-approx.qmd >}}
 
 ---
 

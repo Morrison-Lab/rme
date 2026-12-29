@@ -1,0 +1,10 @@
+:::{#rem-resid-variance-approx}
+#### In a large sample, most residuals have variance close to $\ss$
+
+The [leverages](@sds:def-leverage) [add up to $p$](@sds:lem-trace-hat-matrix),
+the number of [coefficients](#def-linear-predictor),
+so their [average](@sds:def-sample-mean) is $p/\nobs$.
+When $\nobs$ is much larger than $p$ and no leverage is much larger than this average,
+every $\leverage{ii}$ is close to 0,
+so $\condVar{\resid_i}{\mX}$ is close to $\ss$.
+:::

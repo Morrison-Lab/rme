@@ -1,0 +1,11 @@
+:::{#rem-resid-dist-approx}
+#### An approximate distribution for the residuals
+
+When the [leverage](@sds:def-leverage) $\leverage{ii}$ is close to 0
+and the [estimate](@sds:def-estimate) $\es^2$ is close to $\ss$,
+@eq-resid-dist-exact gives an approximate [distribution](@pds:def-distribution) that we can compute from the [data](@sds:def-data-set):
+
+$$
+\resid_i \dsim \Normal\paren{0, \es^2}
+$$ {#eq-resid-dist-approx}
+:::
