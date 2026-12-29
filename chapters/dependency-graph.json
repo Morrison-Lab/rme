@@ -586,16 +586,6 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-pmf"
   },
   {
-   "id": "pds/random-variables#def-quantile-function",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-quantile-function",
-   "kind": "def",
-   "title": "quantile function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function"
-  },
-  {
    "id": "pds/random-variables#def-random-variable",
    "site": "pds",
    "page": "random-variables",
@@ -604,16 +594,6 @@
    "title": "random variable",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-random-variable"
-  },
-  {
-   "id": "pds/random-variables#def-surv-fn",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-surv-fn",
-   "kind": "def",
-   "title": "surv fn",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-surv-fn"
   },
   {
    "id": "pds/variance-covariance#def-correlation",
@@ -4411,7 +4391,7 @@
    "page": "intro-to-survival-analysis",
    "div": "thm-inv-surv-is-quantile",
    "kind": "thm",
-   "title": "Inverse survival function is the quantile function",
+   "title": "The inverse survival function is a reversed quantile function",
    "external": false,
    "position": 9
   },
@@ -4421,7 +4401,7 @@
    "page": "intro-to-survival-analysis",
    "div": "thm-kappa-complement",
    "kind": "thm",
-   "title": "Conditional survival is the complement of the discrete hazard increment",
+   "title": "Conditional survival is the complement of the discrete-time hazard",
    "external": false,
    "position": 24
   },
@@ -7073,7 +7053,7 @@
    "kind": "cor",
    "title": "The log of the negative log of survival is linear in the covariates",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/proportional-hazards-models#def-base-cuhaz",
@@ -7143,7 +7123,7 @@
    "kind": "def",
    "title": "Depletion of susceptibles",
    "external": false,
-   "position": 36
+   "position": 37
   },
   {
    "id": "rme/proportional-hazards-models#def-difflog-hazard-from-baseline",
@@ -7223,7 +7203,7 @@
    "kind": "def",
    "title": "Restricted mean survival time",
    "external": false,
-   "position": 37
+   "position": 38
   },
   {
    "id": "rme/proportional-hazards-models#def-semi-parametric-model",
@@ -7266,6 +7246,16 @@
    "position": 19
   },
   {
+   "id": "rme/proportional-hazards-models#prp-haz-factor-baseline",
+   "site": "rme",
+   "page": "proportional-hazards-models",
+   "div": "prp-haz-factor-baseline",
+   "kind": "prp",
+   "title": "The covariate pattern of the baseline hazard has a hazard factor of 1",
+   "external": false,
+   "position": 30
+  },
+  {
    "id": "rme/proportional-hazards-models#thm-diff-loghaz",
    "site": "rme",
    "page": "proportional-hazards-models",
@@ -7283,7 +7273,7 @@
    "kind": "thm",
    "title": "The log hazard ratio is a linear combination of the covariate differences",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/proportional-hazards-models#thm-exp-hazard",
@@ -7321,7 +7311,7 @@
    "page": "proportional-hazards-models",
    "div": "thm-haz-ratio-notations",
    "kind": "thm",
-   "title": "Relating the hazard-ratio and hazard-factor notations",
+   "title": "A hazard ratio is the ratio of the two hazard factors",
    "external": false,
    "position": 29
   },
@@ -7353,7 +7343,7 @@
    "kind": "thm",
    "title": "Log cumulative hazards are parallel under proportional hazards",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/proportional-hazards-models#thm-loghaz-decomp",
@@ -7383,7 +7373,7 @@
    "kind": "thm",
    "title": "The cumulative hazard is the hazard factor times the baseline cumulative hazard",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/proportional-hazards-models#thm-ph-haz-decomp",
@@ -7403,7 +7393,7 @@
    "kind": "thm",
    "title": "Survival functions are powers of the baseline survival function",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/proportional-hazards-models#thm-population-hazard",
@@ -7413,7 +7403,7 @@
    "kind": "thm",
    "title": "The population hazard is a mean over the people still at risk",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "rme/proportional-hazards-models#thm-rmst-area",
@@ -7423,7 +7413,7 @@
    "kind": "thm",
    "title": "The restricted mean is an area under the survival curve",
    "external": false,
-   "position": 38
+   "position": 39
   },
   {
    "id": "rme/spatial-statistics#def-exponential-correlation",
@@ -11421,15 +11411,7 @@
   ],
   [
    "rme/intro-to-survival-analysis#def-surv-fn",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "rme/intro-to-survival-analysis#def-surv-fn",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "rme/intro-to-survival-analysis#def-surv-fn",
-   "pds/random-variables#def-surv-fn"
+   "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
    "rme/intro-to-survival-analysis#thm-h-logS",
@@ -11453,11 +11435,27 @@
   ],
   [
    "rme/intro-to-survival-analysis#thm-inv-surv-is-quantile",
-   "pds/random-variables#def-quantile-function"
+   "rme/intro-to-survival-analysis#def-inv-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-inv-surv-is-quantile",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-inv-surv-is-quantile",
+   "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
    "rme/intro-to-survival-analysis#thm-kappa-complement",
    "rme/intro-to-survival-analysis#def-discrete-haz-risk"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-kappa-complement",
+   "rme/intro-to-survival-analysis#def-kappa"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-kappa-complement",
+   "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
    "rme/intro-to-survival-analysis#thm-mle-exp",
@@ -11481,6 +11479,10 @@
   ],
   [
    "rme/intro-to-survival-analysis#thm-surv-deriv",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-surv-fn-as-mean-status",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
@@ -14272,6 +14274,14 @@
    "rme/proportional-hazards-models#def-ph-model"
   ],
   [
+   "rme/proportional-hazards-models#prp-haz-factor-baseline",
+   "rme/proportional-hazards-models#def-hr-vs-baseline"
+  ],
+  [
+   "rme/proportional-hazards-models#prp-haz-factor-baseline",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
    "rme/proportional-hazards-models#thm-diff-loghaz",
    "rme/intro-to-survival-analysis#def-hazard-ratio"
   ],
@@ -14302,6 +14312,18 @@
   [
    "rme/proportional-hazards-models#thm-haz-from-loghaz",
    "rme/proportional-hazards-models#def-cond-loghaz"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-haz-ratio-notations",
+   "rme/intro-to-survival-analysis#def-hazard-ratio"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-haz-ratio-notations",
+   "rme/proportional-hazards-models#def-hr-vs-baseline"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-haz-ratio-notations",
+   "rme/proportional-hazards-models#def-ph-model"
   ],
   [
    "rme/proportional-hazards-models#thm-hazard-ratio-ph",

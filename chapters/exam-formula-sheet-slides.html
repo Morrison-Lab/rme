@@ -839,15 +839,15 @@ Table&nbsp;2: Formulas of the <a href="../chapters/proportional-hazards-models.h
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\({\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}_0(t)\cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\({{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#def-pha">Proportional hazards assumption</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\({\mathbb{H}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{H}}_0(t)\cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\({{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#thm-ph-cuhaz">Cumulative hazard factorization</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\eta(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\({\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#thm-loghaz-decomp">Log-hazard decomposition</a></td>
 </tr>
 <tr class="even">
@@ -924,9 +924,9 @@ Table&nbsp;2: Formulas of the <a href="../chapters/proportional-hazards-models.h
 <li>
 <span class="math inline">\({\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> of subject <span class="math inline">\(k\)</span> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>.</li>
 </ul>
-<p>The <strong>Breslow estimator</strong>, also called <strong>Breslow’s estimator</strong>, is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> of the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> <span class="math inline">\({\mathbb{H}}_0(t)\)</span> that adds up, over the event times up to and including <span class="math inline">\(t\)</span>, the number of events divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> risk score of the risk set <span class="citation" data-cites="klein2003survival"><a href="#/survival-analysis" role="doc-biblioref" onclick="">[3, p. 283]</a></span>:</p>
+<p>The <strong>Breslow estimator</strong>, also called <strong>Breslow’s estimator</strong>, is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> of the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> <span class="math inline">\({{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\)</span> that adds up, over the event times up to and including <span class="math inline">\(t\)</span>, the number of events divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> risk score of the risk set <span class="citation" data-cites="klein2003survival"><a href="#/survival-analysis" role="doc-biblioref" onclick="">[3, p. 283]</a></span>:</p>
 <p><span id="eq-breslow-baseline-cuhaz-est"><span class="math display">\[
-{{\color{teal}{\hat{{\mathbb{H}}}_0(t)}}} \stackrel{\text{def}}{=}
+{{\color{teal}{{{\hat{{\mathbb{H}}}_0}\mathopen{}\left(t\right)\mathclose{}}}}} \stackrel{\text{def}}{=}
 \sum_{t_i \le t} \frac{d_i}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}}
 \tag{60}\]</span></span></p>
 </div>
