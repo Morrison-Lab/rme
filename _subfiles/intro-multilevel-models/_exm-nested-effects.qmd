@@ -23,8 +23,7 @@ pastes_cells <- unique(pastes_cells[c("batch", "sample")])
 ggplot2::ggplot(pastes_cells) +
   ggplot2::aes(x = sample, y = batch) +
   ggplot2::geom_tile(fill = "#0072B2", color = "white") +
-  ggplot2::labs(x = "Cask", y = "Delivery") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Cask", y = "Delivery")
 ```
 
 Each cask belongs to one delivery.

@@ -143,8 +143,7 @@ ggplot2::ggplot(bands) +
     x = "Distance between two counties (km)",
     y = "Average product of\nscaled residuals",
     size = "Pairs of\ncounties"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Average product of the [residuals](#def-resid-fitted) of two counties,

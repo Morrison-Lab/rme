@@ -53,8 +53,7 @@ tibble::tibble(
   ggplot2::labs(
     x = "Standard deviation of the error (kg/m²)",
     y = "Slope (mg/dL per kg/m²)"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Slope of](#def-population-slope) glucose on measured BMI for errors of different sizes.

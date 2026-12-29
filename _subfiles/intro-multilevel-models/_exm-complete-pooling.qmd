@@ -28,8 +28,7 @@ ggplot2::ggplot(radon) +
   ggplot2::aes(x = log_radon) +
   ggplot2::geom_density(fill = "gray80") +
   ggplot2::geom_vline(xintercept = radon_complete, linewidth = 0.9) +
-  ggplot2::labs(x = "Log radon level", y = "Density") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Log radon level", y = "Density")
 ```
 
 [Complete pooling](#def-complete-pooling) treats all the houses as one group.
