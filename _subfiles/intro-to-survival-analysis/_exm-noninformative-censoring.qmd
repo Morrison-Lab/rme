@@ -26,7 +26,7 @@ $$
 &= \p(T>3,C=3)
 && \text{($x^0 = 1$ and $x^1 = x$)}
 \\
-&= \p(T>3)\,\p(C=3)
+&= \P(T>3)\,\p(C=3)
 && \text{(independence of $T$ and $C$)}
 \\
 &= \surv_T(3)\,\pdf_C(3)
@@ -44,7 +44,7 @@ $$
 &\approx 0.2744.
 && \text{(arithmetic)}
 \ea
-$$
+$$ {#eq-noninformative-censoring-lik}
 
 The factor $\pdf_C(3) = 0.5$ does not involve $\rate$,
 so it does not affect which value of $\rate$ maximizes the likelihood.
