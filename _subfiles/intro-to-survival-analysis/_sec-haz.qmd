@@ -1,4 +1,9 @@
 
+For a [continuous](@pds:def-continuous-rv) time $T$,
+$\p(T = t)$ [denotes](@mcs:def-denotes) the [density](@pds:def-pdf) of $T$ at $t$.
+It is not the [probability](@pds:def-probability) $\Prf{T = t}$,
+which is 0.
+
 Another important quantity is the **hazard function**:
 
 {{< include _subfiles/shared/_def-hazard.qmd >}}
@@ -14,10 +19,7 @@ The hazard function has an important relationship to the [density](https://morri
 which we can use to derive the hazard function for a given probability distribution (@thm-hazard-dens-surv).
 :::
 
-For a [continuous](@pds:def-continuous-rv) time $T$,
-$\p(T = t)$ [denotes](@mcs:def-denotes) the [density](@pds:def-pdf) of $T$ at $t$.
-It is not the [probability](@pds:def-probability) $\Prf{T = t}$,
-which is 0.
+{{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_lem-joint-prob-same-var.qmd >}}
 
@@ -41,6 +43,7 @@ because the [hazard](#def-hazard) is the same at every time.
 The [more general form of the hazard](@pds:def-hazard) <!-- check-forward-crossrefs: allow: this link is to the general form, not to the definition on this page -->
 is a [limit](@mds:def-limit) of [probabilities](@pds:def-probability) of short [intervals](@mcs:def-interval).
 @lem-interval-joint-prob is the version of @lem-joint-prob-same-var for those probabilities.
+The proof of @thm-delayed-entry-hazard uses it.
 
 {{< include _subfiles/intro-to-survival-analysis/_lem-interval-joint-prob.qmd >}}
 

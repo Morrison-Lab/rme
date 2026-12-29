@@ -18,9 +18,9 @@ $$ {#eq-hazard-dens-surv}
 {{< slidebreak >}}
 
 ::: proof
-The [indicator variable](@sds:def-indicator-variable) of $T \ge t$ is a [discrete variable](@pds:def-discrete-rv).
 The second step uses the [conditional density given a discrete variable](@pds:def-cond-mixed),
 and the third uses @lem-joint-prob-same-var.
+The joint density in that lemma takes its values from $\pdf$.
 
 $$
 \ba
