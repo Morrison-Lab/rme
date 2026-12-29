@@ -28,13 +28,12 @@ coop_ms_error <- mean(coop_batches$batch_var)
 c(laboratories = coop_ms_lab, batches = coop_ms_batch, error = coop_ms_error)
 ```
 
-The analysis of variance table in R has the same three numbers,
-in the column `Mean Sq`:
+The [analysis of variance](@sds:def-one-way-anova) that R prints has the same three numbers under `Mean Sq`:
 
 ```{r}
 #| label: coop-anova
 #| code-fold: show
-lm(Conc \ Lab + Lab:Bat, data = coop2) |> anova()
+lm(Conc ~ Lab + Lab:Bat, data = coop2) |> anova()
 ```
 
 :::

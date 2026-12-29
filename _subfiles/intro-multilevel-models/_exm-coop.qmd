@@ -2,6 +2,8 @@
 :::{#exm-coop}
 #### A cooperative trial
 
+<!-- no-figure: the example fits a model and reads three estimated variances -->
+
 The `coop` data in the `MASS` package [@venables2002modern]
 come from a cooperative trial
 in which $a = 6$ laboratories each analyzed $b = 3$ batches,
@@ -16,7 +18,7 @@ coop2 <- subset(MASS::coop, Spc == "S1")
 head(coop2)
 ```
 
-The [mixed model](#def-mixed-model) for these data has a random intercept for each laboratory
+The [mixed model](#def-mixed-model) for these data has a [random intercept](#def-varying-intercept) for each laboratory
 and for each batch within each laboratory:
 
 ```{r}
@@ -38,7 +40,7 @@ coop_ems_batch <- 2 * coop_var[["Lab:Bat"]] + coop_var[["Residual"]]
 
 The [estimated](@sds:def-estimate) [variance components](#def-variance-components) are:
 
-- $\est\sigma^2 \approx `r coop_var[["Residual"]]`$ for same-day replicates
+- $\evarpar \approx `r coop_var[["Residual"]]`$ for same-day replicates
 - $\est\sigma_B^2 \approx `r coop_var[["Lab:Bat"]]`$ for batches a month apart
 - $\est\sigma_L^2 \approx `r coop_var[["Lab"]]`$ for laboratories
 

@@ -37,11 +37,11 @@ the random effects are **nested**
 
 {{< slidebreak >}}
 
-{{< include _subfiles/intro-multilevel-models/_thm-ems-nested-lab.qmd >}}
+{{< include _subfiles/intro-multilevel-models/_thm-ems-nested-top.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/intro-multilevel-models/_exm-ems-nested-lab.qmd >}}
+{{< include _subfiles/intro-multilevel-models/_exm-ems-nested-top.qmd >}}
 
 {{< slidebreak >}}
 

@@ -3,7 +3,7 @@
 #### The laboratory and batch mean squares have equal means exactly when laboratories do not vary
 
 In the [two-level nested random-effects model](#def-nested-re),
-@thm-ems-nested-lab and @thm-ems-nested-batch imply that
+@thm-ems-nested-top and @thm-ems-nested-batch imply that
 the [mean squares](#def-nested-mean-squares) between laboratories and between batches have the same [mean](@pds:def-expectation)
 exactly when the [variance](@pds:def-variance) $\sigma_L^2$ between laboratories is zero:
 
@@ -31,5 +31,5 @@ so this [difference](@mds:def-signed-difference) is zero exactly when $\sigma_L^
 
 :::
 
-So the $F$ statistic for laboratories divides $\text{MS}_L$ by $\text{MS}_B$, not by $\text{MS}_E$
+So the $F$ [statistic](@sds:def-test-statistic) for laboratories divides $\text{MS}_L$ by $\text{MS}_B$, not by $\text{MS}_E$
 [@rocke2021epi204].

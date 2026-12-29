@@ -1,5 +1,5 @@
 <!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
-:::{#thm-ems-nested-lab}
+:::{#thm-ems-nested-top}
 #### The expected laboratory mean square adds the measurements per laboratory times the laboratory variance
 
 In the [two-level nested random-effects model](#def-nested-re),
@@ -9,21 +9,21 @@ plus the mean of the mean square between batches:
 
 $$
 \E{\text{MS}_L} = br\sigma_L^2 + r\sigma_B^2 + \sigma^2
-$$ {#eq-ems-nested-lab}
+$$ {#eq-ems-nested-top}
 
 :::
 
 ::: proof
 
 Averaging the model over the $br$ measurements of laboratory $i$ gives
-$\samplemean{\Outvar}{i\cdot\cdot} = \mean + L_i + \samplemean{B}{i\cdot} + \samplemean{\epsilon}{i\cdot\cdot}$.
+$\samplemean{\Outvar}{i\cdot\cdot} = \mean + L_i + \samplemean{B}{i\cdot} + \samplemean{\noise}{i\cdot\cdot}$.
 These [sample means](@sds:def-sample-mean) are [independent and identically distributed](@pds:def-iid) across laboratories,
 with [variance](@pds:def-variance):
 
 $$
 \ba
 \Var{\samplemean{\Outvar}{i\cdot\cdot}}
-&= \Var{L_i} + \Var{\samplemean{B}{i\cdot}} + \Var{\samplemean{\epsilon}{i\cdot\cdot}}
+&= \Var{L_i} + \Var{\samplemean{B}{i\cdot}} + \Var{\samplemean{\noise}{i\cdot\cdot}}
 \\ &\quad \text{(sum of independent terms)}
 \\
 &= \sigma_L^2 + \frac{\sigma_B^2}{b} + \frac{\sigma^2}{br}
@@ -31,7 +31,7 @@ $$
 \ea
 $$ {#eq-ems-nested-var-lab}
 
-The laboratory [mean square](#def-nested-mean-squares) is $br$ times the [sample variance](@sds:def-sample-variance) of the $a$ laboratory means,
+The laboratory [mean square](#def-nested-mean-squares) is $br$ times the [sample variance](@sds:def-sample-variance) of the $a$ laboratory [sample means](@sds:def-sample-mean),
 and a sample variance is an [unbiased estimator](@sds:def-unbiased),
 so:
 
@@ -47,6 +47,6 @@ $$
 &= br\sigma_L^2 + r\sigma_B^2 + \sigma^2
 && \text{(distribute)}
 \ea
-$$ {#eq-prf-ems-nested-lab}
+$$ {#eq-prf-ems-nested-top}
 
 :::

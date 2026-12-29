@@ -12,7 +12,7 @@ coop_f_error <- round(coop_ms_lab / coop_ms_error, 1)
 ```
 
 In @exm-nested-mean-squares,
-the $F$ statistic that `anova()` prints for `Lab` is `r coop_f_error`.
+the $F$ [statistic](@sds:def-test-statistic) that `anova()` prints for `Lab` is `r coop_f_error`.
 It has $\text{MS}_E$ as its [denominator](@mds:def-denominator),
 which is wrong here.
 According to @cor-nested-f-denominator, the denominator is $\text{MS}_B$,

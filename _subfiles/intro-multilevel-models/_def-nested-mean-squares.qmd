@@ -6,7 +6,7 @@
 
 In the [two-level nested random-effects model](#def-nested-re),
 let $\samplemean{\Outvar}{ij\cdot}$, $\samplemean{\Outvar}{i\cdot\cdot}$, and $\samplemean{\Outvar}{\cdot\cdot\cdot}$ [denote](@mcs:def-denotes) the [sample means](@sds:def-sample-mean) of one batch, of one laboratory, and of all the measurements.
-The **mean squares of the nested analysis of variance** are the [mean squares](@sds:def-mean-squares) between laboratories, between the batches of a laboratory, and between the replicates of a batch
+The **mean squares of the nested analysis of variance** are the [mean squares](@sds:def-mean-squares) between laboratories, between the batches of a laboratory, and between the measurements of a batch in an [analysis of variance](@sds:def-one-way-anova) with [nested effects](#def-nested-effects)
 [@rocke2021epi204]:
 
 $$
