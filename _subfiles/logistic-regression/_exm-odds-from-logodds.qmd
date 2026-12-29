@@ -9,10 +9,8 @@
 #| label: odds-from-logodds-calc
 #| code-fold: show
 log_odds <- -2:2 * 2
-odds_table <- tibble::tibble(
-  log_odds,
-  odds = exp(log_odds)
-)
+odds_values <- exp(log_odds)
+odds_table <- tibble::tibble(log_odds, odds = odds_values)
 odds_table_names <- c("Log-odds", "Odds")
 odds_table |>
   knitr::kable(digits = 3, col.names = odds_table_names)
