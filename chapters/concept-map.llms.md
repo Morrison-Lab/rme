@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 6:15:25 (UTC)
+Last modified: 2026-12-29: 7:06:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 679 labeled definitions and results in the notes. They use 83 prerequisites from other sites, and there are 1481 direct dependency links in all.
+There are 683 labeled definitions and results in the notes. They use 83 prerequisites from other sites, and there are 1499 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -313,20 +313,20 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 >
 > | Result | Type | Site | Direct descendants | Total descendants |
 > |:---|:---|:---|---:|---:|
-> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 78 | 382 |
-> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 20 | 326 |
-> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 87 | 300 |
-> | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 78 | 166 |
-> | [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) | Definition | pds | 8 | 87 |
+> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 78 | 386 |
+> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 23 | 330 |
+> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 88 | 304 |
+> | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 79 | 167 |
+> | [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) | Definition | pds | 8 | 88 |
 > | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 30 | 78 |
 > | [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) | Definition | pds | 2 | 77 |
 > | [Right censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) | Definition | rme | 7 | 74 |
+> | [Predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) | Definition | rme | 11 | 71 |
 > | [Conditional hazard function, conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) | Definition | rme | 6 | 71 |
-> | [Predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) | Definition | rme | 10 | 70 |
 > | [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) | Definition | pds | 1 | 67 |
 > | [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) | Definition | pds | 1 | 67 |
 > | [Odds](../chapters/binary-outcome-associations.llms.md#def-odds) | Definition | rme | 34 | 66 |
-> | [Fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) | Definition | rme | 23 | 64 |
+> | [Fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) | Definition | rme | 24 | 65 |
 > | [Risk set, at-risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) | Definition | rme | 13 | 60 |
 > | [Baseline hazard, base hazard, reference hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) | Definition | rme | 16 | 60 |
 > | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Definition | pds | 2 | 59 |
@@ -344,43 +344,43 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) | Definition | rme | 22 | 35 |
 > | [Risk score, hazard multiplier, partial hazard](../chapters/proportional-hazards-models.llms.md#def-risk-score) | Definition | rme | 14 | 34 |
 > | [Number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) | Definition | rme | 17 | 33 |
-> | [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) | Definition | rme | 22 | 31 |
+> | [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) | Definition | rme | 23 | 32 |
+> | [Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) | Definition | rme | 9 | 30 |
 > | [Outcome event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) | Definition | rme | 4 | 30 |
-> | [Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) | Definition | rme | 9 | 29 |
+> | [Outcome distribution, random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) | Definition | rme | 2 | 29 |
 > | [Cumulative hazard function, cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | Definition | rme | 14 | 28 |
 > | [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) | Definition | rme | 15 | 26 |
-> | [Outcome distribution, random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) | Definition | rme | 2 | 26 |
 > | [Risk (incidence proportion, cumulative incidence)](../chapters/binary-outcome-associations.llms.md#def-risk-epi) | Definition | rme | 11 | 25 |
-> | [Generalized linear model, GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) | Definition | rme | 10 | 24 |
+> | [Generalized linear model, GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) | Definition | rme | 10 | 25 |
+> | [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) | Definition | sds | 2 | 23 |
+> | [pdf](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | Definition | pds | 1 | 22 |
+> | [pmf](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) | Definition | pds | 1 | 22 |
 > | [Confounder](../chapters/causal-inference.llms.md#def-confounder) | Definition | rme | 2 | 22 |
-> | [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) | Definition | sds | 2 | 22 |
-> | [pdf](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | Definition | pds | 1 | 20 |
-> | [pmf](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) | Definition | pds | 1 | 20 |
+> | [Exponential dispersion family](../chapters/canonical-links.llms.md#def-exponential-dispersion-family) | Definition | rme | 7 | 21 |
 > | [Confounding](../chapters/causal-inference.llms.md#def-confounding-obs) | Definition | rme | 2 | 20 |
 > | [Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) | Definition | rme | 11 | 20 |
-> | [Exponential dispersion family](../chapters/canonical-links.llms.md#def-exponential-dispersion-family) | Definition | rme | 7 | 19 |
 > | [Observed outcome](../chapters/causal-inference.llms.md#def-observed-outcome) | Definition | rme | 2 | 19 |
 > | [Risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score) | Definition | rme | 10 | 19 |
+> | [Random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) | Definition | rme | 10 | 19 |
 > | [indpt](https://morrison-lab.github.io/pds/independence.html#def-indpt) | Definition | pds | 7 | 18 |
 > | [Exchangeability, no unmeasured confounding, ignorability](../chapters/causal-inference.llms.md#def-exchangeability) | Definition | rme | 8 | 18 |
-> | [Random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) | Definition | rme | 10 | 18 |
 > | [Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) | Definition | rme | 6 | 18 |
 > | [Conditional predicted risk, conditional risk](../chapters/odds-ratio-alternatives.llms.md#def-cond-predicted-risk) | Definition | rme | 9 | 18 |
+> | [Dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) | Definition | rme | 3 | 17 |
 > | [Consistency](../chapters/causal-inference.llms.md#def-consistency) | Definition | rme | 10 | 17 |
 > | [Causal marginal risk, counterfactual risk, potential probability, potential marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-causal-marginal-risk) | Definition | rme | 8 | 17 |
-> | [Dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) | Definition | rme | 3 | 15 |
 > | [Positivity](../chapters/causal-inference.llms.md#def-positivity) | Definition | rme | 8 | 15 |
+> | [glm saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model) | Definition | sds | 1 | 14 |
 > | [Partial likelihood contribution](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik-contribution) | Definition | rme | 2 | 13 |
+> | [Saturated model (full model, maximal model)](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) | Definition | rme | 9 | 13 |
 > | [risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio) | Definition | sds | 1 | 13 |
 > | [Relative risk ratio (risk ratio, probability ratio)](../chapters/binary-outcome-associations.llms.md#def-RR) | Definition | rme | 10 | 12 |
 > | [Individual causal effect](../chapters/causal-inference.llms.md#def-individual-causal-effect) | Definition | rme | 5 | 12 |
 > | [Reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) | Definition | rme | 6 | 12 |
 > | [Baseline cumulative hazard, base cumulative hazard, reference cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) | Definition | rme | 7 | 12 |
-> | [glm saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model) | Definition | sds | 1 | 12 |
 > | [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) | Definition | mds | 2 | 11 |
 > | [Partial likelihood, Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) | Definition | rme | 3 | 11 |
 > | [Full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) | Definition | rme | 4 | 11 |
-> | [Saturated model (full model, maximal model)](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model) | Definition | rme | 8 | 11 |
 > | [Zero-truncated Poisson distribution](../chapters/overdispersion-excess-zeros.llms.md#def-zero-truncated-poisson) | Definition | rme | 6 | 11 |
 > | [Conditional odds](../chapters/binary-outcome-associations.llms.md#def-c-odds) | Definition | rme | 1 | 10 |
 > | [Odds function](../chapters/binary-outcome-associations.llms.md#def-odds-fn) | Definition | rme | 3 | 10 |
@@ -388,12 +388,14 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) | Definition | rme | 4 | 10 |
 > | [odds ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio) | Definition | sds | 1 | 10 |
 > | [risk difference](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference) | Definition | sds | 1 | 10 |
+> | [glm deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance) | Definition | sds | 1 | 10 |
 > | [discrete hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard) | Definition | pds | 1 | 9 |
 > | [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) | Definition | rme | 9 | 9 |
 > | [Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) | Definition | rme | 8 | 9 |
 > | [Variance function](../chapters/canonical-links.llms.md#def-variance-function) | Definition | rme | 1 | 9 |
 > | [Risk-set covariate mean](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-mean) | Definition | rme | 6 | 9 |
 > | [Survival function from the cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz) | Corollary | rme | 5 | 9 |
+> | [Deviance and residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) | Definition | rme | 9 | 9 |
 > | [Interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) | Definition | rme | 4 | 9 |
 > | [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) | Definition | cie | 2 | 8 |
 > | [summation](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) | Definition | mds | 2 | 8 |
@@ -408,7 +410,6 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Hurdle Poisson regression model](../chapters/overdispersion-excess-zeros.llms.md#def-hurdle-reg) | Definition | rme | 8 | 8 |
 > | [Acceleration factor](../chapters/parametric-survival-models.llms.md#def-acceleration-factor) | Definition | rme | 7 | 8 |
 > | [Hazard ratio versus baseline](../chapters/proportional-hazards-models.llms.md#def-hr-vs-baseline) | Definition | rme | 4 | 8 |
-> | [glm deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance) | Definition | sds | 1 | 8 |
 > | [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) | Definition | pds | 6 | 7 |
 > | [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) | Definition | rme | 4 | 7 |
 > | [Estimated risk score](../chapters/building-cox-models.llms.md#def-estimated-risk-score) | Definition | rme | 3 | 7 |
@@ -417,7 +418,6 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Knot](../chapters/generalized-additive-models.llms.md#def-knot) | Definition | rme | 3 | 7 |
 > | [Imputation](../chapters/incomplete-data.llms.md#def-imputation) | Definition | rme | 3 | 7 |
 > | [One-way random-effects model](../chapters/intro-multilevel-models.llms.md#def-one-way-re) | Definition | rme | 7 | 7 |
-> | [Deviance and residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) | Definition | rme | 7 | 7 |
 > | [The estimator](../chapters/linear-models-inference.llms.md#thm-ols-mean-cov) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is unbiased, with covariance matrix $\sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$ | Theorem | rme | 5 | 7 |
 > | [Derivative of probability w.r.t. log-odds](../chapters/logistic-regression.llms.md#thm-d_prob-d_logodds) | Theorem | rme | 4 | 7 |
 > | [G-computation, g-formula](../chapters/odds-ratio-alternatives.llms.md#def-g-computation) | Definition | rme | 4 | 7 |
@@ -442,6 +442,7 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [The first-order probability is a shared baseline factor times a hazard ratio](../chapters/fitting-proportional-hazards-models.llms.md#cor-ph-first-order-interval-fail-prob) | Corollary | rme | 1 | 5 |
 > | [Risk-set covariate covariance matrix](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-cov) | Definition | rme | 2 | 5 |
 > | [The first-order probability approximates the interval failure probability](../chapters/fitting-proportional-hazards-models.llms.md#lem-first-order-interval-fail-approx) | Lemma | rme | 1 | 5 |
+> | [Basis expansion](../chapters/generalized-additive-models.llms.md#def-basis-expansion) | Definition | rme | 2 | 5 |
 > | [Spline](../chapters/generalized-additive-models.llms.md#def-spline) | Definition | rme | 4 | 5 |
 > | [Multiple imputation](../chapters/incomplete-data.llms.md#def-multiple-imputation) | Definition | rme | 3 | 5 |
 > | [Interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) | Definition | rme | 2 | 5 |
@@ -465,7 +466,6 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Classical measurement error](../chapters/causal-inference.llms.md#def-classical-error) | Definition | rme | 4 | 4 |
 > | [The failure probability of one subject is a shared factor times a hazard ratio](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-single-subj-fail) | Lemma | rme | 1 | 4 |
 > | [The partial Hessian is minus the sum of the risk-set covariance matrices](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-hessian) | Theorem | rme | 4 | 4 |
-> | [Basis expansion](../chapters/generalized-additive-models.llms.md#def-basis-expansion) | Definition | rme | 2 | 4 |
 > | [Smoothing spline](../chapters/generalized-additive-models.llms.md#def-smoothing-spline) | Definition | rme | 2 | 4 |
 > | [Complete case](../chapters/incomplete-data.llms.md#def-complete-case) | Definition | rme | 3 | 4 |
 > | [Missing at random, MAR](../chapters/incomplete-data.llms.md#def-mar) | Definition | rme | 4 | 4 |
@@ -476,6 +476,7 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Logistic model for matched sets](../chapters/study-designs.llms.md#def-set-logistic) | Definition | rme | 2 | 4 |
 > | [rss](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) | Definition | sds | 2 | 4 |
 > | [slr covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) | Definition | sds | 1 | 4 |
+> | [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) | Definition | sds | 3 | 4 |
 > | [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) | Definition | sds | 3 | 4 |
 > | [mle](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) | Definition | sds | 4 | 4 |
 > | [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) | Definition | sds | 1 | 4 |
@@ -500,7 +501,9 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [The probability of one failure is a shared factor times the risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#lem-ph-whether-failure) | Lemma | rme | 2 | 3 |
 > | [The partial score is a sum of observed minus expected covariates](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-score) | Theorem | rme | 3 | 3 |
 > | [Cutpoint](../chapters/generalized-additive-models.llms.md#def-cutpoint) | Definition | rme | 1 | 3 |
+> | [Penalized least squares has a closed-form solution](../chapters/generalized-additive-models.llms.md#thm-penalized-least-squares) | Theorem | rme | 3 | 3 |
 > | [Breusch-Godfrey regression](../chapters/independence-diagnostics.llms.md#def-breusch-godfrey-regression) | Definition | rme | 1 | 3 |
+> | [Working correlation](../chapters/intro-multilevel-models.llms.md#def-working-correlation) | Definition | rme | 2 | 3 |
 > | [Interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) | Definition | rme | 3 | 3 |
 > | [Conditional survival probability at an event time](../chapters/intro-to-survival-analysis.llms.md#def-kappa) | Definition | rme | 2 | 3 |
 > | [Mean as the integral of the survival function](../chapters/intro-to-survival-analysis.llms.md#thm-surv-and-mean) | Theorem | rme | 3 | 3 |
@@ -514,7 +517,6 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Pearson dispersion estimate](../chapters/overdispersion-excess-zeros.llms.md#def-pearson-dispersion) | Definition | rme | 1 | 3 |
 > | [Given one case per set, the case probabilities don’t depend on the set intercept term](../chapters/study-designs.llms.md#thm-matched-set-prob) | Theorem | rme | 2 | 3 |
 > | [r squared](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) | Definition | sds | 1 | 3 |
-> | [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) | Definition | sds | 3 | 3 |
 > | [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) | Definition | sds | 2 | 3 |
 > | [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) | Definition | sds | 2 | 3 |
 > | [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) | Definition | mds | 2 | 2 |
@@ -537,14 +539,13 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Bin indicator](../chapters/generalized-additive-models.llms.md#def-bin-indicator) | Definition | rme | 2 | 2 |
 > | [Natural cubic spline](../chapters/generalized-additive-models.llms.md#def-natural-cubic-spline) | Definition | rme | 2 | 2 |
 > | [Tricube kernel](../chapters/generalized-additive-models.llms.md#def-tricube-kernel) | Definition | rme | 1 | 2 |
-> | [Penalized least squares has a closed-form solution](../chapters/generalized-additive-models.llms.md#thm-penalized-least-squares) | Theorem | rme | 2 | 2 |
 > | [Reference grid](../chapters/hers-linear-models.llms.md#def-reference-grid) | Definition | rme | 1 | 2 |
 > | [Pooled estimate](../chapters/incomplete-data.llms.md#def-pooled-estimate) | Definition | rme | 2 | 2 |
 > | [Proxy variable](../chapters/incomplete-data.llms.md#def-proxy-variable) | Definition | rme | 1 | 2 |
 > | [Breusch-Godfrey statistic](../chapters/independence-diagnostics.llms.md#def-breusch-godfrey-diagnostic) | Definition | rme | 2 | 2 |
 > | [Durbin-Watson statistic](../chapters/independence-diagnostics.llms.md#def-durbin-watson-diagnostic) | Definition | rme | 2 | 2 |
 > | [Crossed random effects](../chapters/intro-multilevel-models.llms.md#def-crossed-effects) | Definition | rme | 1 | 2 |
-> | [Working correlation](../chapters/intro-multilevel-models.llms.md#def-working-correlation) | Definition | rme | 2 | 2 |
+> | [Marginal model, population-averaged model](../chapters/intro-multilevel-models.llms.md#def-marginal-model) | Definition | rme | 2 | 2 |
 > | [Interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) | Definition | rme | 2 | 2 |
 > | [Inverse survival function (survival quantile function)](../chapters/intro-to-survival-analysis.llms.md#def-inv-surv-fn) | Definition | rme | 1 | 2 |
 > | [The estimated hazard of an exponential distribution is events divided by follow-up time](../chapters/intro-to-survival-analysis.llms.md#thm-mle-exp) | Theorem | rme | 2 | 2 |
@@ -552,6 +553,7 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Levene’s test](../chapters/linear-model-diagnostics.llms.md#def-levene-test) | Definition | rme | 2 | 2 |
 > | [Null model](../chapters/linear-models-fit-and-selection.llms.md#def-null-model) | Definition | rme | 1 | 2 |
 > | [Partial F-statistic](../chapters/linear-models-fit-and-selection.llms.md#def-partial-F-statistic) | Definition | rme | 2 | 2 |
+> | [Subject-specific saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-subject-specific-saturated-model) | Definition | rme | 2 | 2 |
 > | [The deviance of a Gaussian linear model is its residual sum of squares in excess of the saturated model’s, divided by the variance](../chapters/linear-models-fit-and-selection.llms.md#thm-gaussian-deviance) | Theorem | rme | 2 | 2 |
 > | [The prediction error has mean zero](../chapters/linear-models-inference.llms.md#thm-prediction-error-mean) | Theorem | rme | 2 | 2 |
 > | [General formula for odds ratios in logistic regression](../chapters/logistic-regression.llms.md#lem-logistic-OR) | Lemma | rme | 1 | 2 |
@@ -584,6 +586,7 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [glm null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance) | Definition | sds | 1 | 2 |
 > | [lik](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) | Definition | sds | 1 | 2 |
 > | [oinf](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) | Definition | sds | 2 | 2 |
+> | [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) | Definition | sds | 1 | 2 |
 > | [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) | Definition | sds | 1 | 2 |
 > | [blocked path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) | Definition | cie | 1 | 1 |
 > | [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) | Definition | cie | 1 | 1 |
@@ -654,7 +657,7 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Lag-1 residual autocorrelation](../chapters/independence-diagnostics.llms.md#def-resid-autocorrelation) | Definition | rme | 1 | 1 |
 > | [Two-way crossed random-effects model](../chapters/intro-multilevel-models.llms.md#def-crossed-re) | Definition | rme | 1 | 1 |
 > | [Fixed effect](../chapters/intro-multilevel-models.llms.md#def-fixed-effect) | Definition | rme | 1 | 1 |
-> | [Marginal model, population-averaged model](../chapters/intro-multilevel-models.llms.md#def-marginal-model) | Definition | rme | 1 | 1 |
+> | [Generalized estimating equations](../chapters/intro-multilevel-models.llms.md#def-gee) | Definition | rme | 1 | 1 |
 > | [Two-level nested random-effects model](../chapters/intro-multilevel-models.llms.md#def-nested-re) | Definition | rme | 1 | 1 |
 > | [Discrete-time risk](../chapters/intro-to-survival-analysis.llms.md#def-discrete-risk) | Definition | rme | 1 | 1 |
 > | [Incidence rate](../chapters/intro-to-survival-analysis.llms.md#def-incidence-rate) | Definition | rme | 1 | 1 |
@@ -665,10 +668,12 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [Leaving out one observation shifts the coefficient estimates by a multiple of its residual](../chapters/linear-model-diagnostics.llms.md#lem-loo-coef-change) | Lemma | rme | 1 | 1 |
 > | [Residuals are orthogonal to the covariates](../chapters/linear-model-diagnostics.llms.md#thm-ols-resid-orthogonal) | Theorem | rme | 1 | 1 |
 > | [Null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) | Definition | rme | 1 | 1 |
+> | [Replicates](../chapters/linear-models-fit-and-selection.llms.md#def-replicates) | Definition | rme | 1 | 1 |
 > | [Rotating independent Gaussian errors gives independent standard Gaussian variables](../chapters/linear-models-fit-and-selection.llms.md#lem-rotated-errors) | Lemma | rme | 1 | 1 |
 > | [Setting one coefficient to a chosen value raises the residual sum of squares](../chapters/linear-models-fit-and-selection.llms.md#lem-rss-one-coef) | Lemma | rme | 1 | 1 |
 > | [If the reduced model holds, each model’s residual sum of squares is a sum of squared rotated errors](../chapters/linear-models-fit-and-selection.llms.md#lem-rss-rotated) | Lemma | rme | 1 | 1 |
 > | [Adding predictors never increases the RSS](../chapters/linear-models-fit-and-selection.llms.md#thm-rss-added-predictors) | Theorem | rme | 1 | 1 |
+> | [The deviance of ungrouped binary data is minus twice the log-likelihood](../chapters/linear-models-fit-and-selection.llms.md#thm-ungrouped-binary-deviance) | Theorem | rme | 1 | 1 |
 > | [Centered term](../chapters/linear-models-inference.llms.md#def-centered-term) | Definition | rme | 1 | 1 |
 > | [Confidence interval for a predicted mean](../chapters/linear-models-inference.llms.md#thm-ci-mean) | Theorem | rme | 1 | 1 |
 > | [The Fisher information for](../chapters/linear-models-inference.llms.md#thm-lm-fisher-info) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is proportional to ${\mathbf{X}}^{\top} \mathbf{X}$ | Theorem | rme | 1 | 1 |
@@ -726,7 +731,6 @@ There are 679 labeled definitions and results in the notes. They use 83 prerequi
 > | [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) | Definition | sds | 1 | 1 |
 > | [chi square dist](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) | Definition | sds | 1 | 1 |
 > | [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) | Definition | sds | 1 | 1 |
-> | [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) | Definition | sds | 1 | 1 |
 > | [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) | Definition | sds | 1 | 1 |
 > | [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) | Definition | sds | 1 | 1 |
 > | [empirical cdf](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) | Definition | sds | 1 | 1 |

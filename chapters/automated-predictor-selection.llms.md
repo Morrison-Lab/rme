@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-29: 6:15:25 (UTC)
+Last modified: 2026-12-29: 7:06:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -906,6 +906,167 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 
 `HT` is the first predictor that the LASSO drops. `LDL` was measured before treatment started, so hormone therapy cannot have changed it. The [hormone therapy and LDL example](../chapters/causal-inference.llms.md#sec-pred-sel-hers-ldl) uses the year 1 value instead.
 
+## 4.3 Leave-one-out error of a penalized fit
+
+The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) of a [cross-validation](../chapters/predictor-selection.llms.md#def-kfold). Fits with a [quadratic](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) penalty do not, because the [PRESS shortcut](#thm-press-shortcut) extends to them. Two examples are [ridge regression](https://morrison-lab.github.io/lds/chapters/regularization.html#def-ridge-regression) and [smoothing splines](../chapters/generalized-additive-models.llms.md#def-smoothing-spline).
+
+> **NOTE:**
+>
+> **Theorem 5 (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)** Let $\mathbf{X}$ be an $n\times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) whose [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, let $\mathbf{P}$ be a [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) $p \times p$ penalty [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), and let $\lambda$ be a nonnegative [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter). Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda}$ minimize the penalized [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square)
+>
+> $$\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{11}$$
+>
+> and suppose that this [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) is unique. The [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{y}_1, \ldots, \hat{y}_{n}$ are then the entries of [the product](../chapters/generalized-additive-models.llms.md#thm-penalized-least-squares) $\mathbf{S}_{\lambda} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ for a smoother matrix $\mathbf{S}_{\lambda}$. Choose an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ whose [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) $(\mathbf{S}_{\lambda})_{ii}$ is less than one. Suppose that the minimizer without observation $i$ is unique too.
+>
+> Then the left-out [error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) $y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}$ is the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_{i}- \hat{y}_i$ divided by one minus that diagonal entry:
+>
+> $$y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{12}$$
+>
+> [\[8, pp. 256–257\]](#ref-wood2017generalized).
+
+> **NOTE:**
+>
+> *Proof*. Let $u \stackrel{\text{def}}{=}{\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}$ be the [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) for [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ from the fit without it. Replace $y_{i}$ by $u$ and leave the other [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) as they are.
+>
+> The penalized fit to these modified [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the fit without observation $i$. That fit minimizes the other $n- 1$ [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) plus the penalty, which does not depend on the number of observations. It also makes the added term for observation $i$, ${\mathopen{}\left(u - u\right)\mathclose{}}^{2}$, equal to zero. So the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) for observation $i$ in the modified data is $u$.
+>
+> The smoother [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) does not depend on the outcomes, so both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have the same one. Let $s_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its entry $(\mathbf{S}_{\lambda})_{ij}$. The two data sets have different values only for outcome $i$, so the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two fitted values for observation $i$ is
+>
+> $$\begin{aligned}
+> \hat{y}_i - u
+> &= \sum_{j=1}^{n} s_{ij} y_j
+> - \mathopen{}\left(\sum_{j=1,\, j \ne i}^{n} s_{ij} y_j + s_{ii} u\right)\mathclose{}
+> \\ &\quad \text{(row } i \text{ of the smoother matrix, for each data set)}
+> \\ &= s_{ii} y_{i}- s_{ii} u
+> \\ &\quad \text{(cancel the terms with } j \ne i \text{)}
+> \\ &= s_{ii} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
+> \\ &\quad \text{(factor out } s_{ii} \text{)}
+> \end{aligned}
+> \tag{13}$$
+>
+> The [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) is then
+>
+> $$\begin{aligned}
+> y_{i}- \hat{y}_i
+> &= y_{i}- \mathopen{}\left(u + s_{ii} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(solve the previous equation for } \hat{y}_i \text{)}
+> \\ &= y_{i}- u - s_{ii} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
+> \\ &\quad \text{(distribute the minus sign)}
+> \\ &= {\mathopen{}\left(1 - s_{ii}\right)\mathclose{}} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
+> \\ &\quad \text{(factor out } y_{i}- u \text{)}
+> \end{aligned}
+> \tag{14}$$
+>
+> Dividing both sides of [Equation 14](#eq-penalized-leave-one-out-residual) by $1 - s_{ii}$, which is not zero, gives [Equation 12](#eq-penalized-leave-one-out).
+
+> **NOTE:**
+>
+> **Example 7 (Leaving out one of three observations)**
+>
+> A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), $(x_{i}, y_{i})$: $(-1, 1)$, $(0, 0)$, and $(1, 2)$. Fit a line with a penalty on its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) only, and take $\lambda= 2$. The [penalized fit](../chapters/generalized-additive-models.llms.md#exm-penalized-least-squares) is $1 + x/4$, and the [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of its [smoother matrix](../chapters/generalized-additive-models.llms.md#exm-edf-sensitivity) are $1/3 + x_{i}^2/4$.
+>
+> For the third observation, $\hat{y}_3 = 5/4$ and $(\mathbf{S}_2)_{33} = 7/12$. [Theorem 5](#thm-penalized-leave-one-out) gives its left-out [error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error):
+>
+> $$\begin{aligned}
+> y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_3\right)\mathclose{}}
+> &= \frac{2 - 5/4}{1 - 7/12}
+> && \text{(residual over one minus the diagonal entry)}
+> \\ &= \frac{3/4}{5/12}
+> && \text{(subtract)}
+> \\ &= \frac{9}{5}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{15}$$
+>
+> To check this value, fit the line to the first two observations alone, with the same penalty:
+>
+> $$\begin{aligned}
+> \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{2}
+> &= {\mathopen{}\left(\begin{bmatrix}2 & -1 \\ -1 & 1 + 2\end{bmatrix}\right)\mathclose{}}^{-1} \begin{bmatrix}1 \\ -1\end{bmatrix}
+> && \text{(closed form of the penalized fit)}
+> \\ &= \frac{1}{5} \begin{bmatrix}3 & 1 \\ 1 & 2\end{bmatrix} \begin{bmatrix}1 \\ -1\end{bmatrix}
+> && \text{(invert the matrix)}
+> \\ &= \begin{bmatrix}2/5 \\ -1/5\end{bmatrix}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{16}$$
+>
+> Its [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) at $x= 1$ is $2/5 - 1/5 = 1/5$, and $2 - 1/5 = 9/5$ again.
+
+> **NOTE:**
+>
+> **Example 8 (Choosing the smoothness of a curve for LDL)** Fit a [smoothing spline](../chapters/generalized-additive-models.llms.md#def-smoothing-spline) of LDL cholesterol on body mass index to the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), at several values of $\lambda$. At each value, [Theorem 5](#thm-penalized-leave-one-out) gives the [leave-one-out cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-loocv) [error](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) from one fit, with the same [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) and penalty [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for every fit:
+>
+> $$\text{CV}(\lambda) \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n{\mathopen{}\left(\frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}}\right)\mathclose{}}^{2}
+> \tag{17}$$
+>
+> [Generalized cross-validation](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-gcv) replaces every $(\mathbf{S}_{\lambda})_{ii}$ by their [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), which is the [effective degrees of freedom](../chapters/generalized-additive-models.llms.md#def-effective-degrees-of-freedom) divided by $n$.
+>
+> Show R code
+>
+> ``` downlit
+> library(mgcv)
+>
+> # from almost no smoothing to almost a straight line
+> penalties <- 10^seq(-4, 6, by = 0.25)
+> n_penalties <- length(penalties)
+>
+> score_penalty <- function(penalty) {
+>   smooth_fit <- gam(LDL ~ s(BMI, k = 20), data = hers_ldl_bmi, sp = penalty)
+>   stopifnot(smooth_fit$converged)
+>   error <- resid(smooth_fit)
+>   diagonal <- smooth_fit$hat
+>   edf <- sum(diagonal)
+>   residual_mean_square <- mean(error^2)
+>   leave_one_out <- mean((error / (1 - diagonal))^2)
+>   generalized <- residual_mean_square / (1 - mean(diagonal))^2
+>   tibble::tibble(
+>     edf,
+>     `Residual mean square` = residual_mean_square,
+>     `Leave-one-out` = leave_one_out,
+>     `Generalized cross-validation` = generalized
+>   )
+> }
+>
+> smooth_scores <- penalties |>
+>   purrr::map(score_penalty) |>
+>   purrr::list_rbind()
+> best_loo <- smooth_scores |>
+>   dplyr::slice_min(`Leave-one-out`, n = 1)
+> best_gcv <- smooth_scores |>
+>   dplyr::slice_min(`Generalized cross-validation`, n = 1)
+>
+> best_loo
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > smooth_scores |>
+> >   tidyr::pivot_longer(-edf, names_to = "score", values_to = "value") |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = edf, y = value, color = score, linetype = score) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom") +
+> >   ggplot2::labs(
+> >     x = "Effective degrees of freedom",
+> >     y = "Mean squared error (mg²/dL²)",
+> >     color = "",
+> >     linetype = ""
+> >   )
+> > ```
+> >
+> > [![Three curves of mean squared error against effective degrees of freedom, from 2 to 20. The residual mean square falls the whole way, from about 1424 to 1413. The leave-one-out and generalized cross-validation curves both start near 1426, dip to about 1424 between 3 and 4, and then climb past 1430. They stay close together, with the generalized one slightly higher.](automated-predictor-selection_files/figure-revealjs/penalized-leave-one-out-plot-1.png)](automated-predictor-selection_files/figure-revealjs/penalized-leave-one-out-plot-1.png "Figure 5: Residual mean square and two cross-validation scores for smoothing splines of LDL cholesterol on body mass index in HERS,  fitted with 41 values of the smoothing parameter.")
+> >
+> > Figure 5: [Residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) mean [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) and two [cross-validation](../chapters/predictor-selection.llms.md#def-kfold) scores for [smoothing splines](../chapters/generalized-additive-models.llms.md#def-smoothing-spline) of LDL cholesterol on body mass index in HERS, [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with 41 values of the smoothing parameter.
+>
+> In [Figure 5](#fig-penalized-leave-one-out), the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) mean [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) always prefers a more flexible curve, so it cannot choose $\lambda$. Both [cross-validation](../chapters/predictor-selection.llms.md#def-kfold) scores can: the leave-one-out score is smallest at 3.3 effective degrees of freedom, and the generalized score at 3.3.
+>
+> The 41 scores needed 41 fits. Without [Theorem 5](#thm-penalized-leave-one-out), each score would need 2747 fits of its own.
+
 # Learning Objectives
 
 After completing this chapter, students should be able to:
@@ -943,5 +1104,9 @@ C. L. Mallows, “Some comments on $C_p$,” *Technometrics*, vol. 15, no. 4, pp
 \[7\]
 
 T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
+
+\[8\]
+
+S. N. Wood, *Generalized additive models: An introduction with r*, 2nd ed. Chapman; Hall/CRC, 2017.
 
 Back to top

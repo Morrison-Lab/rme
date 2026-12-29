@@ -1466,7 +1466,7 @@ title-only slide. -->
 <p>We don’t pick <span class="math inline">\(\lambda\)</span> by hand — we pick it from the data using one of:</p>
 <ul>
 <li>
-<strong>Cross-validation</strong> (typically leave-one-out for smoothing splines, which has a closed-form formula avoiding an actual leave-one-out loop).</li>
+<strong>Cross-validation</strong> (typically leave-one-out for smoothing splines, which <a href="../chapters/automated-predictor-selection.html#thm-penalized-leave-one-out">needs only one fit per value of <span class="math inline">\(\lambda\)</span></a>).</li>
 <li>
 <strong>Generalized cross-validation</strong> (GCV), a fast computational approximation to LOO-CV.</li>
 <li>

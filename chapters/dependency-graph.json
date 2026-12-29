@@ -1026,6 +1026,16 @@
    "position": 6
   },
   {
+   "id": "rme/automated-predictor-selection#thm-penalized-leave-one-out",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "thm-penalized-leave-one-out",
+   "kind": "thm",
+   "title": "The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "rme/automated-predictor-selection#thm-press-shortcut",
    "site": "rme",
    "page": "automated-predictor-selection",
@@ -4106,6 +4116,16 @@
    "position": 11
   },
   {
+   "id": "rme/intro-multilevel-models#thm-gee-mean-zero",
+   "site": "rme",
+   "page": "intro-multilevel-models",
+   "div": "thm-gee-mean-zero",
+   "kind": "thm",
+   "title": "The generalized estimating equations have mean zero under any working correlation",
+   "external": false,
+   "position": 31
+  },
+  {
    "id": "rme/intro-multilevel-models#thm-nested-re-cov",
    "site": "rme",
    "page": "intro-multilevel-models",
@@ -4753,6 +4773,16 @@
    "kind": "cor",
    "title": "Adding predictors never decreases $R^2$",
    "external": false,
+   "position": 12
+  },
+  {
+   "id": "rme/linear-models-fit-and-selection#cor-ungrouped-deviance-excess",
+   "site": "rme",
+   "page": "linear-models-fit-and-selection",
+   "div": "cor-ungrouped-deviance-excess",
+   "kind": "cor",
+   "title": "Ungrouping binary data adds a constant to the deviance",
+   "external": false,
    "position": 10
   },
   {
@@ -4773,7 +4803,7 @@
    "kind": "def",
    "title": "Full model",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/linear-models-fit-and-selection#def-nested-lm",
@@ -4783,7 +4813,7 @@
    "kind": "def",
    "title": "Nested linear models",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/linear-models-fit-and-selection#def-null-deviance",
@@ -4813,7 +4843,7 @@
    "kind": "def",
    "title": "Partial F-statistic",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/linear-models-fit-and-selection#def-reduced-model",
@@ -4823,7 +4853,7 @@
    "kind": "def",
    "title": "Reduced model",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/linear-models-fit-and-selection#def-replicates",
@@ -4863,7 +4893,7 @@
    "kind": "lem",
    "title": "Rotating independent Gaussian errors gives independent standard Gaussian variables",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/linear-models-fit-and-selection#lem-rss-one-coef",
@@ -4873,7 +4903,7 @@
    "kind": "lem",
    "title": "Setting one coefficient to a chosen value raises the residual sum of squares",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/linear-models-fit-and-selection#lem-rss-rotated",
@@ -4883,7 +4913,7 @@
    "kind": "lem",
    "title": "If the reduced model holds, each model's residual sum of squares is a sum of squared rotated errors",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/linear-models-fit-and-selection#thm-gaussian-deviance",
@@ -4903,7 +4933,7 @@
    "kind": "thm",
    "title": "If the reduced model holds, the partial F-statistic has an F-distribution",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/linear-models-fit-and-selection#thm-partial-f-t",
@@ -4913,7 +4943,7 @@
    "kind": "thm",
    "title": "With one extra coefficient, the partial F-statistic is the squared t-statistic",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "rme/linear-models-fit-and-selection#thm-rss-added-predictors",
@@ -4922,6 +4952,16 @@
    "div": "thm-rss-added-predictors",
    "kind": "thm",
    "title": "Adding predictors never increases the RSS",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "rme/linear-models-fit-and-selection#thm-ungrouped-binary-deviance",
+   "site": "rme",
+   "page": "linear-models-fit-and-selection",
+   "div": "thm-ungrouped-binary-deviance",
+   "kind": "thm",
+   "title": "The deviance of ungrouped binary data is minus twice the log-likelihood",
    "external": false,
    "position": 9
   },
@@ -8134,6 +8174,22 @@
    "sds/correlation-regression#def-ols"
   ],
   [
+   "rme/automated-predictor-selection#thm-penalized-leave-one-out",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-penalized-leave-one-out",
+   "rme/Linear-models-overview#def-predicted-value"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-penalized-leave-one-out",
+   "rme/generalized-additive-models#thm-penalized-least-squares"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-penalized-leave-one-out",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
    "rme/automated-predictor-selection#thm-press-shortcut",
    "rme/Linear-models-overview#def-fitted-value"
   ],
@@ -10879,6 +10935,10 @@
   ],
   [
    "rme/intro-multilevel-models#def-mixed-model",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/intro-multilevel-models#def-mixed-model",
    "rme/intro-multilevel-models#def-fixed-effect"
   ],
   [
@@ -10976,6 +11036,22 @@
   [
    "rme/intro-multilevel-models#thm-ems-one-way",
    "rme/intro-multilevel-models#def-one-way-re"
+  ],
+  [
+   "rme/intro-multilevel-models#thm-gee-mean-zero",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/intro-multilevel-models#thm-gee-mean-zero",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/intro-multilevel-models#thm-gee-mean-zero",
+   "rme/intro-multilevel-models#def-gee"
+  ],
+  [
+   "rme/intro-multilevel-models#thm-gee-mean-zero",
+   "rme/intro-multilevel-models#def-marginal-model"
   ],
   [
    "rme/intro-multilevel-models#thm-nested-re-cov",
@@ -11402,6 +11478,30 @@
    "rme/linear-models-fit-and-selection#thm-rss-added-predictors"
   ],
   [
+   "rme/linear-models-fit-and-selection#cor-ungrouped-deviance-excess",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-ungrouped-deviance-excess",
+   "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-ungrouped-deviance-excess",
+   "rme/linear-models-fit-and-selection#def-replicates"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-ungrouped-deviance-excess",
+   "rme/linear-models-fit-and-selection#def-saturated-model"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-ungrouped-deviance-excess",
+   "rme/linear-models-fit-and-selection#def-subject-specific-saturated-model"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-ungrouped-deviance-excess",
+   "rme/linear-models-fit-and-selection#thm-ungrouped-binary-deviance"
+  ],
+  [
    "rme/linear-models-fit-and-selection#def-deviance",
    "rme/linear-models-fit-and-selection#def-saturated-model"
   ],
@@ -11560,6 +11660,18 @@
   [
    "rme/linear-models-fit-and-selection#thm-rss-added-predictors",
    "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-ungrouped-binary-deviance",
+   "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-ungrouped-binary-deviance",
+   "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-ungrouped-binary-deviance",
+   "rme/linear-models-fit-and-selection#def-subject-specific-saturated-model"
   ],
   [
    "rme/linear-models-inference#cor-ols-cov-inverse-info",

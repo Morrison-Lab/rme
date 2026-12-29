@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 6:15:25 (UTC)
+Last modified: 2026-12-29: 7:06:13 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1129,7 +1129,7 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 
 We don’t pick $\lambda$ by hand — we pick it from the data using one of:
 
-- **Cross-validation** (typically leave-one-out for smoothing splines, which has a closed-form formula avoiding an actual leave-one-out loop).
+- **Cross-validation** (typically leave-one-out for smoothing splines, which [needs only one fit per value of](../chapters/automated-predictor-selection.llms.md#thm-penalized-leave-one-out) $\lambda$).
 - **Generalized cross-validation** (GCV), a fast computational approximation to LOO-CV.
 - **REML** (restricted maximum likelihood), which treats the penalty as arising from a normal-prior [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) and selects $\lambda$ by likelihood. REML is not the default in [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) (which uses `method = "GCV.Cp"`), but it is generally preferred for its better statistical properties [\[2, Sec. 6.2\]](#ref-wood2017generalized); pass `method = "REML"` explicitly.
 
