@@ -1,12 +1,12 @@
 :::{#cor-logistic-mean-fitted}
 #### The average fitted probability of a logistic regression model is the observed proportion of events
 
-Suppose that a [logistic regression model](#def-logistic-regression) with an [intercept](@mds:def-intercept-term) has [maximum likelihood estimate](@sds:def-mle) $\evb$,
+Suppose that a [logistic regression model](#def-logistic-regression) with an [intercept term](@mds:def-intercept-term) has [maximum likelihood estimate](@sds:def-mle) $\evb$,
 with [fitted values](#def-fitted-value) $\eprob_1, \ldots, \eprob_{\nobs}$.
 According to @thm-logistic-score-equations,
 the [average](@sds:def-sample-mean) of the fitted values $\eprob_i$ is the [proportion](@mds:def-proportion) of the [outcomes](#def-outcome) $\outvar_i$ that are 1:
 
-$$\avgiN \eprob_i = \avgiN \outvar_i$$ {#eq-logistic-mean-fitted}
+$$\avgto{i}{\nobs} \eprob_i = \avgto{i}{\nobs} \outvar_i$$ {#eq-logistic-mean-fitted}
 
 :::
 

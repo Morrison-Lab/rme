@@ -45,6 +45,6 @@ $$ {#eq-prf-logistic-score-equations}
 
 Every entry of the last vector is zero.
 Entry $j$ is the [dot product](@lads:def-dot-product) $\mX_{\cdot j} \cdot \vresid$,
-where $\mX_{\cdot j} \eqdef \paren{\predvar_{1j}, \ldots, \predvar_{\nobs j}}$ [denotes](@mcs:def-denotes) the $j$th [column](@lads:def-matrix-column) of the [design matrix](@sds:def-design-matrix) $\mX$. <!-- check-informal-definitions: allow: names one column of a matrix for this proof only -->
+where $\mX_{\cdot j} \eqdef \paren{\predvar_{1j}, \ldots, \predvar_{\nobs j}}$ [denotes](@mcs:def-denotes) the $j$th [column of the design matrix](@sds:def-design-matrix) $\mX$. <!-- check-informal-definitions: allow: names one column of a matrix for this proof only -->
 
 :::

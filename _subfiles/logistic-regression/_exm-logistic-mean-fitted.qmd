@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example compares two averages, so there is no curve or data to plot -->
 
-The model of @exm-score-beetles has an [intercept](@mds:def-intercept-term),
+The model of @exm-score-beetles has an [intercept term](@mds:def-intercept-term),
 so @cor-logistic-mean-fitted applies to it.
 This code uses `beetles_scores` from that example:
 
