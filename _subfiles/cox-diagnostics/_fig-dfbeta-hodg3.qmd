@@ -21,7 +21,6 @@ hodg3_dfb |>
   geom_point() +
   geom_hline(yintercept = 0, linetype = "dashed") +
   facet_wrap(~coefficient, scales = "free_y") +
-  theme_bw() +
   labs(x = "Observation index", y = "dfbeta")
 ```
 

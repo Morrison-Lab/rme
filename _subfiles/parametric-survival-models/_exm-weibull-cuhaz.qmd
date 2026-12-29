@@ -46,7 +46,6 @@ ggplot(weibull_cuhaz) +
     color = "p",
     linetype = "p"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

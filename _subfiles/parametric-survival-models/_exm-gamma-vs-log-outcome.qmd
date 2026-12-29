@@ -71,7 +71,6 @@ ggplot2::ggplot(copper_long) +
     y = "Urinary copper (micrograms/day)",
     color = NULL, shape = NULL
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom") +
   ggplot2::guides(
     color = ggplot2::guide_legend(nrow = 2),

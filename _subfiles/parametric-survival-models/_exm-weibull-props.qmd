@@ -46,7 +46,6 @@ tidyr::expand_grid(shape = relapse_shapes, time = relapse_months) |>
     color = "p",
     linetype = "p"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

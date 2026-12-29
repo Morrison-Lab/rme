@@ -11,7 +11,6 @@ plot_dfbeta <- function(dfbeta, term) {
     ggplot(aes(x = obs, y = dfbeta)) +
     geom_point() +
     geom_hline(yintercept = 0, linetype = "dashed") +
-    theme_bw() +
     labs(x = "Observation index", y = y_label)
 }
 

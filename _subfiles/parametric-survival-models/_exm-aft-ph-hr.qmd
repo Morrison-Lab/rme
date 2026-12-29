@@ -107,7 +107,6 @@ ggplot2::ggplot() +
     values = c(Weibull = "#0072B2", Exponential = "#D55E00")
   ) +
   ggplot2::labs(x = "Time (weeks)", y = "Probability of remission") +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

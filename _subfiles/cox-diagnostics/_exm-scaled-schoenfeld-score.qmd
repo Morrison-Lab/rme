@@ -100,7 +100,6 @@ ggplot2::ggplot(scaled_score) +
     linetype = NULL,
     colour = NULL
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

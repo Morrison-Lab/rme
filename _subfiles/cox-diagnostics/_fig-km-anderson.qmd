@@ -11,7 +11,6 @@ anderson_km_model <- survfit(
 
 anderson_km_model |>
   autoplot(conf.int = FALSE) +
-  theme_bw() +
   theme(legend.position = "bottom") +
   labs(
     x = "Time (weeks)",
