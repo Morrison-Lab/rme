@@ -1,0 +1,7 @@
+:::{#rem-pseudo-population}
+#### Weighting removes confounding by the covariates
+
+@prp-pseudo-population-balance makes the [treatment](@pds:def-exposure) [independent](@pds:def-indpt) of the [covariates](#def-predictors) in the [pseudo-population](#def-pseudo-population),
+so there is no [confounding](#def-confounding-obs) by them.
+With [estimated propensity scores](#def-estimated-propensity-score), treatment can still depend on the covariates there.
+:::

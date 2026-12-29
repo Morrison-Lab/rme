@@ -95,6 +95,18 @@ There are four main ways to use the propensity score:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/causal-inference/_prp-pseudo-population-balance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_exm-pseudo-population-balance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-pseudo-population.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/causal-inference/_thm-ipw-identification.qmd >}}
 
 {{< slidebreak >}}
