@@ -32,10 +32,10 @@ the [hazard ratio](#def-hazard-ratio) after recovery is `r round(recovery_hr$est
 #|   It is 1 until the day of platelet recovery and then drops well below 1,
 #|   where it stays. A band shows the confidence interval after recovery.
 recovery_day <- tdc_patient$tp
-recovery_steps <- tibble::tibble(
-  start = c(0, recovery_day),
-  end = c(recovery_day, 100),
-  hr = c(1, recovery_hr$estimate)
+recovery_steps <- tibble::tribble(
+  ~start, ~end, ~hr,
+  0, recovery_day, 1,
+  recovery_day, 100, recovery_hr$estimate
 )
 ggplot2::ggplot(recovery_steps) +
   ggplot2::annotate(
