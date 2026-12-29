@@ -1,0 +1,51 @@
+:::{#thm-weibull-survfn}
+#### The log of a Weibull survival function is a negative power of time
+
+Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) in @eq-weibull-density.
+For $t \ge 0$, its [survival function](#def-surv-fn) is:
+
+$$
+\surv(t) = \ef{-(\lambda t)^p}
+$$ {#eq-weibull-survfn}
+
+:::
+
+::: proof
+Here, $\cdf$ [denotes](@mcs:def-denotes) the [cumulative distribution function](@pds:def-cdf) of $T$:
+
+$$
+\ba
+\cdf(t)
+&= \int_{u=0}^{t} \pdf(u) \, du
+&& \text{(integrate the density function)}
+\\
+&= \int_{u=0}^{t} \lambda p (\lambda u)^{p-1} \ef{-(\lambda u)^p} \, du
+&& \text{(Weibull density)}
+\\
+&= \sb{-\ef{-(\lambda u)^p}}_{u=0}^{t}
+&& \text{(antiderivative)}
+\\
+&= -\ef{-(\lambda t)^p} + 1
+&& \text{(evaluate at both ends)}
+\\
+&= 1 - \ef{-(\lambda t)^p}
+&& \text{(reorder)}
+\ea
+$$ {#eq-prf-weibull-cdf}
+
+Then find the [survival function](#def-surv-fn):
+
+$$
+\ba
+\surv(t)
+&= 1 - \cdf(t)
+&& \text{(survival function from the CDF)}
+\\
+&= 1 - \paren{1 - \ef{-(\lambda t)^p}} % <!-- check-macro-expansions: allow: a derivation step, not a deviation -->
+&& \text{(substitute the CDF)}
+\\
+&= \ef{-(\lambda t)^p}
+&& \text{(simplify)}
+\ea
+$$ {#eq-prf-weibull-survfn}
+:::
