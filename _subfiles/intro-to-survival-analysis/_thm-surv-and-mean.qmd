@@ -1,0 +1,53 @@
+:::{#thm-surv-and-mean}
+#### Mean as the integral of the survival function
+
+If $T$ is a nonnegative [random variable](@pds:def-random-variable) with [survival function](#def-surv-fn) $\surv(t)$,
+then its [mean](@pds:def-expectation) $\E{T}$ is the [integral](@mds:def-riemann-integral) of $\surv(t)$ from 0 to infinity:
+
+$$
+\E{T} = \int_{t=0}^{\infty} \surv(t) \, dt
+$$ {#eq-surv-and-mean}
+
+:::
+
+::: proof
+This proof covers a $T$ with a [density](@pds:def-pdf) $\pdf(t)$.
+It is adapted from the StatProofBook proof
+"Mean of non-negative random variable"
+[@statproofbook]
+at
+<https://statproofbook.github.io/P/mean-nnrvar.html>.
+
+{{< include _subfiles/intro-to-survival-analysis/_fig-surv-and-mean-integration-bounds.qmd >}}
+
+@fig-surv-and-mean-integration-bounds shows the same region of [integration](@mds:def-riemann-integral) in two equivalent orders.
+@fig-integration-before fixes $u$ first,
+and @fig-integration-after fixes $t$ first.
+
+$$
+\ba
+\E{T}
+&= \int_{u=0}^{\infty} u \, \pdf(u) \, du
+&& \text{(mean from the density function)}
+\\
+&= \int_{u=0}^{\infty} \paren{\int_{t=0}^{u} 1 \, dt} \pdf(u) \, du
+&& \text{(write } u \text{ as an integral)}
+\\
+&= \int_{u=0}^{\infty} \int_{t=0}^{u} \pdf(u) \, dt \, du
+&& \text{(move the density inside)}
+\\
+&= \int_{t=0}^{\infty} \int_{u=t}^{\infty} \pdf(u) \, du \, dt
+&& \text{(swap the order of integration)}
+\\
+&= \int_{t=0}^{\infty} \Prf{T > t} \, dt
+&& \text{(integrate the density function)}
+\\
+&= \int_{t=0}^{\infty} \surv(t) \, dt
+&& \text{(survival function)}
+\ea
+$$ {#eq-prf-surv-and-mean}
+
+The fourth step uses [Tonelli's theorem](@mds:thm-fubini-tonelli),
+which applies because $\pdf(u) \ge 0$.
+The proof of the [survival-function mean theorem](@pds:thm-surv-mean) gives the details of that step.
+:::

@@ -1,0 +1,58 @@
+::: {#exm-surv-and-mean}
+#### Mean of an event time spread evenly over 10 years
+
+Suppose that the [event](@pds:def-event) time $T$, in years, has a [uniform distribution](@pds:def-uniform) from 0 to 10.
+Its [survival function](#def-surv-fn) is $\surv(t) = 1 - t/10$ up to 10 years,
+and 0 at later times.
+@thm-surv-and-mean gives its [mean](@pds:def-expectation):
+
+$$
+\ba
+\E{T}
+&= \int_{t=0}^{10} \paren{1 - \frac{t}{10}} \, dt % <!-- check-macro-expansions: allow: a survival function, not a deviation -->
+&& \text{(mean from survival)}
+\\
+&= \sb{t - \frac{t^2}{20}}_{t=0}^{10}
+&& \text{(antiderivative)}
+\\
+&= 10 - \frac{100}{20}
+&& \text{(evaluate at both ends)}
+\\
+&= 5
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-surv-and-mean}
+
+The mean is 5 years.
+It equals the area of the triangle in @fig-exm-surv-and-mean,
+which has width 10 and height 1.
+
+:::: {#fig-exm-surv-and-mean}
+
+```{r}
+#| label: exm-surv-and-mean-area
+#| code-fold: true
+#| fig-alt: >
+#|   A straight line falls from 1 at 0 years to 0 at 10 years.
+#|   The triangle under the line is shaded.
+library(ggplot2)
+uniform_years <- c(0, 10)
+uniform_survival <- tibble::tibble(year = uniform_years, survival = 1 - year / 10)
+
+ggplot(uniform_survival) +
+  aes(x = year, y = survival) +
+  geom_area(fill = "steelblue", alpha = 0.4) +
+  geom_line() +
+  labs(
+    x = "Time (years)",
+    y = "Probability of survival"
+  ) +
+  theme_bw()
+```
+
+[Survival function](#def-surv-fn) of a [uniform](@pds:def-uniform) [event](@pds:def-event) time from 0 to 10 years.
+The shaded area is the [mean](@pds:def-expectation), in years.
+
+::::
+
+:::
