@@ -1,3 +1,4 @@
+<!-- The definition moved to sds. The empty anchor keeps older links to this id working. -->
 []{#def-hat-matrix}
 
 The [fitted values](#def-fitted-value) of an [ordinary least squares](@sds:def-ols) [linear model](#def-lm-general-form)
