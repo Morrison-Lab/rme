@@ -3,16 +3,20 @@
 
 Suppose 60% of patients are cured and never experience the event,
 while the other 40% have exponentially distributed event times with [rate](@mds:def-rate) $\rate = 1$ per year,
-so that
-$\surv(t) = 0.6 + 0.4\,\ef{-t}$.
-To find $t_{\text{med}}$ (@def-median-survival),
-we look for times $t$ with $\surv(t) \le 0.5$:
+so that the [survival function](#def-surv-fn) is:
+
+$$
+\survf{t} = 0.6 + 0.4\,\ef{-t}
+$$ {#eq-surv-cure}
+
+The [median survival time](#def-median-survival) $t_{\text{med}}$ is the smallest time $t$ with $\survf{t} \le 0.5$,
+so we look for such times:
 
 $$
 \ba
-\surv(t) \le 0.5
+\survf{t} \le 0.5
 &\iff 0.6 + 0.4\,\ef{-t} \le 0.5
-&& \text{(substitute $\surv(t)$)}
+&& \text{(substitute $\survf{t}$)}
 \\
 &\iff 0.4\,\ef{-t} \le -0.1
 && \text{(subtract 0.6 from both sides)}
@@ -20,11 +24,11 @@ $$
 &\iff \ef{-t} \le -0.25
 && \text{(divide both sides by $0.4 > 0$)}
 \ea
-$$
+$$ {#eq-surv-cure-no-median}
 
 No $t$ satisfies $\ef{-t} \le -0.25$, because $\ef{-t} > 0$ for every $t$.
-The set $\cb{t \ge 0 : \surv(t) \le 0.5}$ is empty,
-so this population has no finite [median survival time](#def-median-survival)
+The set $\cb{t \ge 0 : \survf{t} \le 0.5}$ is empty,
+so this population has no finite median survival time
 (by the convention $\inf \emptyset = \infty$, $t_{\text{med}} = \infty$).
 @fig-surv-cure shows that the curve levels off above the line at 0.5.
 
