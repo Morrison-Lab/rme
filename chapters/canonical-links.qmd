@@ -2,7 +2,10 @@
 title: "Canonical Links"
 subtitle: "The link that each outcome distribution singles out"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-canonical-links.html
+      - ../moved-anchors.html
   revealjs:
     output-file: canonical-links-slides.html
   pdf:

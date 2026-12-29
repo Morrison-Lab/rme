@@ -1,13 +1,13 @@
 <!-- check-literal-math-letters: ignore-file: b is the function in the exponential dispersion family's density -->
 :::{#exm-edf-mean-variance}
-#### Means and variances of the Gaussian, Poisson and Bernoulli distributions
+#### Means and variances of the Gaussian, Poisson, and Bernoulli distributions
 
 <!-- no-figure: the example differentiates three functions and evaluates each at one point -->
 
 We apply @thm-edf-mean-variance
 to the [distributions](@pds:def-distribution) in @exm-edf-poisson-bernoulli and @exm-edf-gaussian.
 
-For the [Gaussian](@pds:def-normal) distribution, $b(\param) = \param^2/2$ and $\phi = \ss$, so:
+For the [Gaussian distribution](@pds:def-normal), $b(\param) = \param^2/2$ and $\phi = \ss$, so:
 
 $$
 \ba
@@ -19,10 +19,10 @@ b'(\param) &= \param
 $$ {#eq-edf-gaussian-derivs}
 
 With $\mean = 2$ and $\ss = 4$,
-the natural parameter is $\param = \mean = 2$.
-Then $\E{\Outvar} = 2$ and $\Varf{\Outvar} = 4 \cdot 1 = 4$.
+the [natural parameter](#def-natural-parameter) is $\param = 2$.
+Then the mean is $b'(2) = 2$ and the variance is $4 \cdot 1 = 4$.
 
-For the [Poisson](@pds:def-poisson) distribution, $b(\param) = \expf{\param}$ and $\phi = 1$, so:
+For the [Poisson distribution](@pds:def-poisson), $b(\param) = \expf{\param}$ and $\phi = 1$, so:
 
 $$
 \ba
@@ -35,9 +35,9 @@ $$ {#eq-edf-poisson-derivs}
 
 With $\mean = 3$,
 the natural parameter is $\param = \logf{3}$.
-Then $\E{\Outvar} = \expf{\logf{3}} = 3$ and $\Varf{\Outvar} = 1 \cdot \expf{\logf{3}} = 3$.
+Then the mean is $\expf{\logf{3}} = 3$ and the variance is $1 \cdot 3 = 3$.
 
-For the [Bernoulli](@pds:def-bernoulli) distribution, $b(\param) = \logf{1 + \expf{\param}}$ and $\phi = 1$, so:
+For the [Bernoulli distribution](@pds:def-bernoulli), $b(\param) = \logf{1 + \expf{\param}}$ and $\phi = 1$, so:
 
 $$
 \ba
@@ -57,14 +57,14 @@ b'(\param)
 && \text{(split into two fractions)}
 \\ &= \expitf{\param} \cdot \frac{1}{1 + \expf{\param}}
 && \text{(first expression for expit)}
-\\ &= \expitf{\param} \paren{1 - \expitf{\param}}
-&& \text{(complement of expit)} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &= \expitf{\param} \paren{1 - \expitf{\param}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(complement of expit)}
 \ea
 $$ {#eq-edf-bernoulli-derivs}
 
 With $\prob = 0.25$,
 the natural parameter is $\param = \logitf{0.25}$, so $\expitf{\param} = 0.25$.
-Then $\E{\Outvar} = 0.25$ and $\Varf{\Outvar} = 0.25 \cdot 0.75 = 0.1875$.
+Then the mean is 0.25 and the variance is $0.25 \cdot 0.75 = 0.1875$.
 
 Each result matches the familiar [mean](@pds:def-expectation) and [variance](@pds:def-variance) of that distribution.
 :::

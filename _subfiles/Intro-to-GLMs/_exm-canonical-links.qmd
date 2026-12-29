@@ -1,5 +1,5 @@
-:::{#exm-canonical-links}
-#### The canonical links of the Gaussian, Poisson and Bernoulli distributions are the identity, log and logit links
+:::{#exm-canonical-links-by-family}
+#### The canonical links of the Gaussian, Poisson, and Bernoulli distributions are the identity, log, and logit links
 
 <!-- no-figure: the example solves three equations and evaluates each solution at one point -->
 
@@ -7,14 +7,14 @@ We apply @thm-canonical-link-inverse,
 using the [derivatives](@mds:def-derivative) $b'(\param)$ from @exm-edf-mean-variance.
 In each family we solve $\mean = b'(\param)$ for $\param$.
 
-For the [Gaussian](@pds:def-normal) distribution, @eq-edf-gaussian-derivs says that $\mean = \param$,
+For the [Gaussian distribution](@pds:def-normal), @eq-edf-gaussian-derivs says that $\mean = \param$,
 so the [canonical link](#def-canonical-link) is the [identity link](#def-link-function):
 
 $$
 \linkf{\mean} = \mean
 $$ {#eq-canonical-link-gaussian}
 
-For the [Poisson](@pds:def-poisson) distribution, @eq-edf-poisson-derivs says that $\mean = \expf{\param}$.
+For the [Poisson distribution](@pds:def-poisson), @eq-edf-poisson-derivs says that $\mean = \expf{\param}$.
 Taking the [logarithm](@mds:def-natural-log) of both sides shows that the canonical link is the [log link](#def-link-function):
 
 $$
@@ -23,33 +23,19 @@ $$ {#eq-canonical-link-poisson}
 
 At $\mean = 3$, $\linkf{3} = \logf{3} \approx 1.0986$.
 
-For the [Bernoulli](@pds:def-bernoulli) distribution, @eq-edf-bernoulli-derivs says that $\mean = \expitf{\param}$:
+For the [Bernoulli distribution](@pds:def-bernoulli), @eq-edf-bernoulli-derivs says that $\mean = \expitf{\param}$.
+The Bernoulli part of @sds:exm-canonical-links solves this equation one step at a time:
 
 $$
-\ba
-\mean &= \frac{\expf{\param}}{1 + \expf{\param}}
-&& \text{(first expression for expit)}
-\\ \mean \paren{1 + \expf{\param}} &= \expf{\param}
-&& \text{(multiply both sides by } 1 + \expf{\param}\text{)}
-\\ \mean + \mean \expf{\param} &= \expf{\param}
-&& \text{(distribute)}
-\\ \mean &= \expf{\param} - \mean \expf{\param}
-&& \text{(subtract } \mean \expf{\param} \text{ from both sides)}
-\\ &= \expf{\param} \paren{1 - \mean}
-&& \text{(factor out } \expf{\param}\text{)} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-\\ \frac{\mean}{1 - \mean} &= \expf{\param}
-&& \text{(divide both sides by } 1 - \mean\text{)}
-\\ \logf{\frac{\mean}{1 - \mean}} &= \param
-&& \text{(take logarithms)}
-\ea
-$$ {#eq-canonical-link-bernoulli-solve}
+\param = \logf{\frac{\mean}{1 - \mean}}
+$$ {#eq-canonical-link-bernoulli-solved}
 
-So the canonical link is the [logit link](#def-logit-fn):
+So the canonical link is the [logit link](#def-logit-fn): <!-- check-forward-crossrefs: allow: the introduction already uses this link by name -->
 
 $$
 \linkf{\mean} = \logitf{\mean}
 $$ {#eq-canonical-link-bernoulli}
 
-At $\mean = 0.25$,
-$\linkf{0.25} = \logf{0.25 / 0.75} = \logf{1/3} \approx -1.0986$.
+At $\mean = 0.25$ the [odds](#def-odds) are $0.25 / 0.75 = 1/3$, <!-- check-forward-crossrefs: allow: the introduction already uses this link by name -->
+so $\linkf{0.25} = \logf{1/3} \approx -1.0986$.
 :::
