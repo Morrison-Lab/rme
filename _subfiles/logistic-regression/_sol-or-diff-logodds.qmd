@@ -25,7 +25,7 @@ $$
 \\ &\quad \text{(standard Gaussian quantiles)}
 \\ &= \Prf{\devof{\edifflogodds}{\difflogodds} \in 0 \pm 1.96 \, \eSEf{\edifflogodds}}
 \\ &\quad \text{(multiply by the estimated standard error)}
-\\ &= \Prf{\devof{\difflogodds}{\edifflogodds} \in 0 \pm 1.96 \, \eSEf{\edifflogodds}}
+\\ &= \Prf{\paren{\difflogodds - \edifflogodds} \in 0 \pm 1.96 \, \eSEf{\edifflogodds}} % <!-- check-macro-expansions: allow: the estimand minus the estimate, not a deviation -->
 \\ &\quad \text{(multiply by } -1 \text{; the interval is symmetric around 0)}
 \\ &= \Prf{\difflogodds \in \edifflogodds \pm 1.96 \, \eSEf{\edifflogodds}}
 \\ &\quad \text{(add the estimated difference)}
