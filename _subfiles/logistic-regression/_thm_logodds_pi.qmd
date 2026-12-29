@@ -1,13 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: A is any event -->
 :::{#thm-logodds-pi}
 
-#### Log-odds as a function of probability
+#### The log-odds is the logarithm of the probability divided by one minus the probability
 
-If $\prob$ is the probability of an event $A$,
-$\odds$ is the corresponding [odds](#def-odds) of $A$,
-and $\eta$ is the corresponding [log-odds](#def-logodds) of $A$,
-then:
+Let $\prob$ be the [probability](@pds:def-probability) of an [event](@pds:def-event) $A$,
+neither 0 nor 1.
+Then the [log-odds](#def-logodds) $\logodds$ of $A$ is the [natural logarithm](@mds:def-natural-log)
+of $\prob$ divided by $1 - \prob$:
 
-$$\logodds = \logf{\frac{\prob}{1-\prob}}$${#eq-logodds-from-prob}
+$$
+\logodds = \logf{\frac{\prob}{1-\prob}}
+$$ {#eq-logodds-from-prob}
 
 :::
 
@@ -23,5 +26,5 @@ $$
 \\ &= \logf{\frac{\prob}{1-\prob}}
 && \text{(odds as a function of probability)}
 \ea
-$$
+$$ {#eq-prf-logodds-from-prob}
 :::

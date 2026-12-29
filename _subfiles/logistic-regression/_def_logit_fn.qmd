@@ -2,11 +2,13 @@
 
 #### logit function
 
-::: notes
-The **logit function**  of a probability $\prob$ is
-the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds function](#def-odds-fn) of $\prob$:
-:::
+<!-- no-graph: @fig-logit graphs it later in this section -->
+The **logit function**, [denoted](@mcs:def-denotes) $\logitf{\prob}$,
+is the [natural logarithm](@mds:def-natural-log) of the [odds function](#def-odds-fn) of a [probability](@pds:def-probability) $\prob$ that is neither 0 nor 1
+[@wiktionary_logit; @wikipedia_log-odds]:
 
-$$\logit(\prob) \eqdef \logf{\oddsf{\prob}}$$
+$$
+\logitf{\prob} \eqdef \logf{\oddsf{\prob}}
+$$ {#eq-def-logit-fn}
 
 :::

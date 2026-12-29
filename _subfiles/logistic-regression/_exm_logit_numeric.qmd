@@ -1,18 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: A is any event -->
 :::{#exm-logit-numeric}
 
 #### Log-odds of an event with probability 0.75
 
-Suppose the probability of an event $A$ is $\prob = 0.75$.
-Then, by @thm-prob-to-odds,
-the corresponding [odds](#def-odds) of $A$ are
-$\odds = \frac{0.75}{1-0.75} = \frac{0.75}{0.25} = 3$,
-and by @cor-logodds-logit and @thm-logit-function,
-the corresponding [log-odds](#def-logodds) of $A$ are:
+<!-- no-figure: the example puts one probability into a formula -->
+
+Suppose the [probability](@pds:def-probability) of an [event](@pds:def-event) $A$ is $\prob = 0.75$.
+@thm-prob-to-odds gives the [odds](#def-odds) of $A$:
 
 $$
 \ba
-\logodds = \logitf{0.75}
-&= \logf{\frac{0.75}{1-0.75}}
+\odds
+&= \frac{0.75}{1-0.75}
+&& \text{(odds as a function of probability)}
+\\ &= \frac{0.75}{0.25}
+&& \text{(subtract)}
+\\ &= 3
+&& \text{(divide)}
+\ea
+$$ {#eq-logit-numeric-odds}
+
+@cor-logodds-logit and @thm-logit-function give the [log-odds](#def-logodds) of $A$:
+
+$$
+\ba
+\logodds
+&= \logitf{0.75}
+&& \text{(log-odds as the logit of the probability)}
+\\ &= \logf{\frac{0.75}{1-0.75}}
 && \text{(expanded expression for logit)}
 \\ &= \logf{\frac{0.75}{0.25}}
 && \text{(subtract: } 1 - 0.75 = 0.25\text{)}
@@ -21,6 +36,6 @@ $$
 \\ &\approx 1.0986
 && \text{(evaluate the natural logarithm)}
 \ea
-$$
+$$ {#eq-logit-numeric}
 
 :::

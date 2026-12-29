@@ -1,0 +1,7 @@
+:::{#rem-logit-composition}
+#### The logit function is a composite function
+
+The [logit function](#def-logit-fn) is a [composite function](@mcs:def-composition):
+it applies the [odds function](#def-odds-fn) first,
+and then the [natural logarithm](@mds:def-natural-log).
+:::

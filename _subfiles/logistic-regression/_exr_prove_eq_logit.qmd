@@ -1,7 +1,7 @@
 :::{#exr-prove-eq-logit}
 
-#### Compose the logit function
+#### Expand the logit function
 
-Mathematically expand the definition of the [logit function](#def-logit-fn).
+Write the [logit function](#def-logit-fn) as an [expression](@mcs:def-expression) in the [probability](@pds:def-probability) $\prob$ alone.
 
 :::
