@@ -5,6 +5,6 @@
 @eq-g-computation-standardization has the same form as @eq-standardization,
 with [estimates](@sds:def-estimate) in place of the [population](@sds:def-population) quantities.
 The [fitted values](#def-fitted-value) replace the [conditional means](@pds:def-cond-expectation),
-and the [sample proportions](@sds:def-sample-proportion) replace the [probabilities](@pds:def-probability) of the covariate values.
+and the [sample proportions](@sds:def-sample-proportion) replace the [probabilities](@pds:def-probability) of the [covariate](#def-predictors) values.
 
 :::
