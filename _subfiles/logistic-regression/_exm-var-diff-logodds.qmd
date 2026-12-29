@@ -2,24 +2,28 @@
 
 #### Variance of an estimated difference in beetle log-odds
 
+<!-- no-figure: the example computes one variance in two ways, so there is no curve or data to plot -->
+
 For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
-let $\vx = (1, 1.8)\'$ and $\vxs = (1, 1.7)\'$,
-so that $\diffvx = (0, 0.1)\'$.
+compare a dose of 1.8 with a dose of 1.7:
+$\vx = \tp{(1, 1.8)}$ and $\vxs = \tp{(1, 1.7)}$,
+so $\diffvx = \tp{(0, 0.1)}$.
 The code below applies @thm-var-diff-logodds,
-using the estimated covariance matrix of the coefficients in place of $\Sigma$:
+using the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) $\eSigma$ in place of $\covmat$:
 
 ```{r}
 #| label: exm-var-diff-logodds-calc
 #| code-fold: show
 ex_dx <- c(0, 1.8 - 1.7)
 ex_sigma <- vcov(beetles_glm_ungrouped)
-ex_var_quadratic <- drop(t(ex_dx) %*% ex_sigma %*% ex_dx)
-ex_var_slope <- 0.1^2 * ex_sigma["dose", "dose"]
+ex_var_quadratic <- drop(t(ex_dx) %*% ex_sigma %*% ex_dx) |> round(4)
+ex_var_slope <- round(0.1^2 * ex_sigma["dose", "dose"], 4)
+c(quadratic_form = ex_var_quadratic, from_dose = ex_var_slope)
 ```
 
-The quadratic form gives `r round(ex_var_quadratic, 6)`.
-Because $\diffvx$ has a zero in the intercept position,
-the variance should equal $0.1^2$ times the estimated variance of the dose coefficient,
-which is `r round(ex_var_slope, 6)`.
+The [quadratic form](@lads:def-quadratic-form) gives `r ex_var_quadratic`.
+Because $\diffvx$ has a zero in the [intercept](@mds:def-intercept-term) position,
+this [variance](@pds:def-variance) equals $0.1^2$ times the estimated variance of the dose [coefficient](#def-linear-predictor),
+which is `r ex_var_slope`.
 
 :::
