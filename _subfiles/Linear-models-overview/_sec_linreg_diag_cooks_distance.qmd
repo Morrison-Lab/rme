@@ -39,7 +39,8 @@ That [theorem](@mcs:def-theorem) follows from the size of the change in the [coe
   high leverage amplifies the effect of even a moderate residual.
 
 The two parts multiply,
-so an [observation](@sds:def-observation) that the model fits exactly has a Cook's distance of zero, whatever its [leverage](@sds:def-leverage).
+so an [observation](@sds:def-observation) that the model fits exactly has a Cook's distance of zero,
+whatever its [leverage](@sds:def-leverage).
 An observation does not need to be unusual in both ways to have a large Cook's distance.
 
 {{< slidebreak >}}

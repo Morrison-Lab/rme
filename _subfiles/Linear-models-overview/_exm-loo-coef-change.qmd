@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example compares four pairs of numbers that agree, so a plot would show identical points. -->
 
-@tbl-loo-coef-change leaves out the first baby
+@tbl-loo-coef-change leaves out the first baby in the birthweight [data set](@sds:def-data-set)
 and compares two calculations of the change in each [coefficient](#def-linear-predictor)
 of the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact).
 One refits the model to the other babies.

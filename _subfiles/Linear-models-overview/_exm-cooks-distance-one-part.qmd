@@ -44,8 +44,10 @@ D_A &= \frac{1^2}{2} \cdot \frac{0.9}{1 - 0.9}
 $$ {#eq-cooks-one-part}
 
 Both are larger than 1.
-Observation A is influential although the model fits it well,
-and observation B is influential although its leverage is less than twice the mean.
+Observation A is influential
+although the model fits it well.
+Observation B is influential
+although its leverage is less than twice the mean.
 @fig-cooks-one-part shows both observations beyond the curve where Cook's distance equals 1.
 
 ::: {#fig-cooks-one-part}
