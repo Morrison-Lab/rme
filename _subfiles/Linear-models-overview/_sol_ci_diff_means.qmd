@@ -1,11 +1,40 @@
 :::{#sol-ci-diff-means}
 
-::: notes
+The steps match those of @sol-ci-mean, with $\diffvx$ in place of $\vx$.
 
-We can construct the confidence interval directly:
+According to @thm-ols-mean-cov,
+$\evb$ is [unbiased](@sds:def-unbiased) for $\vb$,
+so $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ is centered at $\dprodf{\diffvx}{\vb} = \diff \mean$.
+It is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](@sds:def-ols),
+which are jointly [Gaussian](@pds:def-mvn),
+so it is also [Gaussian](@pds:def-normal).
 
-:::
+Dividing its [error](@pds:def-deviation-pop-mean) by its [estimated standard error](@sds:def-estimated-standard-error)
+gives a [random variable](@pds:def-random-variable) with a [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist):
 
-$$\Delta \mu \in \widehat{\Delta \mu} \pm t_{n-p}(0.975) \cdot \HSE{\widehat{\Delta \mu}}$$
+$$
+\frac{\devof{\Est{\diff \mean}}{\diff \mean}}{\eSEf{\Est{\diff \mean}}} \sim t_{\nobs - p}
+$$ {#eq-ci-diff-means-pivot}
+
+Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of that distribution. <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
+Then:
+
+$$
+\ba
+0.95
+&= \Prf{\frac{\devof{\Est{\diff \mean}}{\diff \mean}}{\eSEf{\Est{\diff \mean}}} \in 0 \pm \quantilef{0.975}}
+\\ &\quad \text{(the } t \text{ distribution is symmetric around 0)}
+\\ &= \Prf{\devof{\Est{\diff \mean}}{\diff \mean} \in 0 \pm \quantilef{0.975} \cd \eSEf{\Est{\diff \mean}}}
+\\ &\quad \text{(multiply by the estimated standard error)}
+\\ &= \Prf{\devof{\diff \mean}{\Est{\diff \mean}} \in 0 \pm \quantilef{0.975} \cd \eSEf{\Est{\diff \mean}}}
+\\ &\quad \text{(multiply by } -1 \text{; the interval is symmetric around 0)}
+\\ &= \Prf{\diff \mean \in \Est{\diff \mean} \pm \quantilef{0.975} \cd \eSEf{\Est{\diff \mean}}}
+\\ &\quad \text{(add the estimated difference)}
+\ea
+$$ {#eq-ci-diff-means-derivation}
+
+A 95% [confidence interval](@sds:def-confidence-interval) for the [difference](@mds:def-signed-difference) in [means](@pds:def-expectation) is therefore:
+
+$$\Est{\diff \mean} \pm \quantilef{0.975} \cd \eSEf{\Est{\diff \mean}}$$ {#eq-sol-ci-diff-means}
 
 :::

@@ -1,13 +1,19 @@
 :::{#thm-ci-mean}
 
-#### Confidence interval for a predicted mean
+#### A 95% interval for a mean is the estimate plus or minus a $t$ quantile times its standard error
 
-In a linear regression model with $n$ observations and $p$ coefficients,
-let $\evb$ be the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate of $\vb$,
-and let $\hat\mu(\vx) = \dprodf{\vx}{\evb}$ be the estimated mean at covariate pattern $\vx$.
-A 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\mu(\vx) = \E{Y|\vX=\vx}$ is:
+In a [Gaussian linear regression model](#def-lm-general-form) with $\nobs$ [observations](@sds:def-observation) and $p$ [coefficients](#def-linear-predictor),
+suppose that the [design matrix](@sds:def-design-matrix) has [full column rank](@lads:def-full-column-rank).
+Let $\evb$ be the [ordinary least squares estimate](@sds:def-ols) of the [coefficient vector](#def-linear-predictor) $\vb$.
+Let $\emean(\vx) = \dprodf{\vx}{\evb}$ be the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+with [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\emean(\vx)}$.
+Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
 
-$$\mu(\vx) \in \paren{\hat\mu(\vx) \pm t_{n-p}(0.975) \cdot \HSE{\hat\mu(\vx)}}$$
+The [interval](@mcs:def-interval) from the estimated mean minus $\quantilef{0.975}$ estimated standard errors
+to the estimated mean plus the same amount
+is a 95% [confidence interval](@sds:def-confidence-interval) for the mean $\mean(\vx) = \condE{\Outvar}{\vX = \vx}$:
+
+$$\Prf{\mean(\vx) \in \emean(\vx) \pm \quantilef{0.975} \cd \eSEf{\emean(\vx)}} = 0.95$$ {#eq-ci-mean}
 
 :::
 

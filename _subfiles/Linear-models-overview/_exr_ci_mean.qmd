@@ -1,11 +1,11 @@
 :::{#exr-ci-mean}
 
-Given
-a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\evb$
-and
-a corresponding estimated [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x)
-$\eS \eqdef \widehat{\Covt}(\evb)$,
-calculate a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the predicted mean
-$\mu(\vx) = \E{Y|\vX=\vx}$.
+In a [Gaussian linear regression model](#def-lm-general-form) with $\nobs$ [observations](@sds:def-observation) and $p$ [coefficients](#def-linear-predictor),
+suppose that the [design matrix](@sds:def-design-matrix) has [full column rank](@lads:def-full-column-rank).
+Let $\evb$ be the [ordinary least squares estimate](@sds:def-ols) of the [coefficient vector](#def-linear-predictor) $\vb$.
+Let $\emean(\vx) = \dprodf{\vx}{\evb}$ be the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+with [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\emean(\vx)}$.
+
+Derive a 95% [confidence interval](@sds:def-confidence-interval) for the mean $\mean(\vx) = \condE{\Outvar}{\vX = \vx}$.
 
 :::

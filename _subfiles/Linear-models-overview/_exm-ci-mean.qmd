@@ -2,9 +2,11 @@
 
 #### Confidence interval for the mean birthweight of 40-week males
 
-For the `birthweight` model with an interaction (`bw_lm2`),
-the code below applies @thm-ci-mean at sex male and gestational age 40 weeks,
-and compares the result with the interval from `predict(interval = "confidence")`:
+<!-- no-figure: the example computes one estimate and one interval, so there is no curve or data to plot -->
+
+For the `birthweight` model with an [interaction](#def-interaction-term) (`bw_lm2`),
+this code applies @thm-ci-mean at sex male and gestational age 40 weeks,
+and compares the result with the [confidence interval](@sds:def-confidence-interval) from `predict()`:
 
 ```{r}
 #| label: exm-ci-mean-calc
@@ -12,15 +14,17 @@ and compares the result with the interval from `predict(interval = "confidence")
 ex_new <- data.frame(sex = "male", age = 40)
 ex_pred <- predict(bw_lm2, newdata = ex_new, se.fit = TRUE)
 ex_tcrit <- qt(0.975, df = bw_lm2$df.residual)
-ex_ci <- ex_pred$fit + c(-1, 1) * ex_tcrit * ex_pred$se.fit
-ex_ci_predict <- predict(bw_lm2, newdata = ex_new, interval = "confidence")
+ex_ci <- round(ex_pred$fit + c(-1, 1) * ex_tcrit * ex_pred$se.fit, 1)
+ex_mean <- round(ex_pred$fit[[1]], 1)
+ex_ci_predict <- bw_lm2 |>
+  predict(newdata = ex_new, interval = "confidence") |>
+  round(1)
+c(estimate = ex_mean, lower = ex_ci[1], upper = ex_ci[2])
+ex_ci_predict
 ```
 
-The estimated mean is `r round(ex_pred$fit, 1)` grams,
-with 95% confidence interval
-(`r round(ex_ci[1], 1)`, `r round(ex_ci[2], 1)`).
-The interval from `predict()` is
-(`r round(ex_ci_predict[, "lwr"], 1)`, `r round(ex_ci_predict[, "upr"], 1)`),
-which agrees.
+The [estimated](@sds:def-estimate) [mean](@pds:def-expectation) is `r ex_mean` g,
+with 95% confidence interval $\sb{`r ex_ci[1]`, `r ex_ci[2]`}$.
+`predict()` gives the same [interval](@mcs:def-interval).
 
 :::
