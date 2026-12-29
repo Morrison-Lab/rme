@@ -1,26 +1,30 @@
 :::{#exm-d-odds-d-beta}
 
-#### Evaluating gradient of odds w.r.t. coefficients
+#### Derivative of the odds when the odds are 1
 
-Consider a subject with covariate vector $\vx = (1, 2)'$
-and [linear predictor](#def-linear-predictor) $\eta = \vx'\vb = 0$,
-so $\odds = \expf{0} = 1$.
+<!-- no-figure: the example computes one vector of two numbers -->
 
-By @thm-d_odds_d_beta:
+Consider a subject with [covariate vector](#def-predictors) $\vx = \tp{(1, 2)}$,
+whose first number, 1, belongs to the [intercept term](@mds:def-intercept-term).
+Suppose that the subject's [log-odds](#def-logodds) are $\logodds = 0$.
+Because $\expf{0} = 1$, the [odds](#def-odds) are $\odds = 1$.
+Then @thm-d_odds_d_beta gives:
 
 $$
 \ba
 \derivf{\odds}{\vb}
 &= \vx \cdot \odds
-&& \text{(gradient of odds w.r.t. coefficients)}
+&& \text{(derivative of the odds)}
 \\
-&= \ub{\pmat{1 \\ 2}}_{2 \times 1} \cdot 1
-&& \text{(substitute } \vx = (1,2)' \text{ and } \odds = 1 \text{)}
+&= \ubf{\pmat{1 \\ 2}}{2 \times 1} \cdot 1
+&& \text{(substitute } \vx \text{ and } \odds \text{)}
 \\
-&= \ub{\pmat{1 \\ 2}}_{2 \times 1}
-&& \text{(scalar multiplication)}
+&= \ubf{\pmat{1 \\ 2}}{2 \times 1}
+&& \text{(multiply)}
 \ea
 $$ {#eq-d-odds-d-beta-example}
 
-The gradient vector indicates that increasing $\beta_0$ or $\beta_1$ increases the [odds](#def-odds) at rates 1 and 2, respectively.
+So the odds increase at a [rate](@mds:def-rate) of 1 per unit increase in $\b_0$,
+and at a rate of 2 per unit increase in $\b_1$.
+
 :::

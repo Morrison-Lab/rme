@@ -1,39 +1,39 @@
 :::{#thm-d_odds_d_beta}
-#### Gradient of odds w.r.t. coefficients
+
+#### The derivative of the odds with respect to the coefficients is the covariate vector times the odds
+
+In a [logistic regression model](#def-logistic-regression),
+the [derivative of](@mds:def-derivative) the [odds](#def-odds) $\odds$
+with respect to the [coefficients](#def-linear-predictor) $\vb$
+is the [covariate vector](#def-predictors) $\vx$ times the odds:
 
 $$
-\ub{\derivf{\odds}{\vb}}_{(p+1) \times 1}
-= \ub{\vx}_{(p+1) \times 1} \cdot \odds
+\ubf{\derivf{\odds}{\vb}}{(p+1) \times 1}
+= \ubf{\vx}{(p+1) \times 1} \cdot \odds
 $$ {#eq-d-odds-d-beta}
 
 :::
 
 ::: proof
-Applying the [vector chain rule](@vcods:thm-chain-vec) along with [the derivative of the odds with respect to the log-odds](#lem-deriv-invodds) and @lem-d_logodds-d_vb:
+
+The [odds](#def-odds) depend on $\vb$ only through the [log-odds](#def-logodds) $\logodds$.
+The [vector chain rule](@vcods:thm-chain-vec) therefore gives:
 
 $$
 \ba
 \derivf{\odds}{\vb}
-&= \red{\derivf{\eta}{\vb}} \teal{\dif{\odds}{\logodds}}
-&& \text{(vector chain rule, through } \logodds = \eta \text{)}
-\\
-&= \red{\vx} \teal{\dif{\odds}{\logodds}}
-&& \text{(gradient of log-odds w.r.t. coefficients: } \derivf{\eta}{\vb} = \vx \text{)}
-\\
-&= \red{\vx} \teal{\odds}
-&& \text{(derivative of odds w.r.t. log-odds: } \dif{\odds}{\logodds} = \odds \text{)}
+&= \red{\derivf{\logodds}{\vb}} \teal{\derivf{\odds}{\logodds}}
+&& \text{(vector chain rule, through } \logodds \text{)}
+\\[0.5em]
+&= \red{\vx} \teal{\derivf{\odds}{\logodds}}
+&& \text{(derivative of the log-odds: } \derivf{\logodds}{\vb} = \vx \text{)}
+\\[0.5em]
+&= \red{\vx} \cdot \teal{\odds}
+&& \text{(derivative of the odds: } \derivf{\odds}{\logodds} = \odds \text{)}
 \ea
 $$ {#eq-d-odds-d-beta-proof}
+
+The second step is @lem-d_logodds-d_vb,
+and the third is the [derivative of the odds with respect to the log-odds](#lem-deriv-invodds).
+
 :::
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_thm-d_odds_d_beta_exm-d-odds-d-beta.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_thm-d_odds_d_beta_cor-d_odds_d_beta.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_thm-d_odds_d_beta_exm-cor-d-odds-d-beta.qmd >}}
