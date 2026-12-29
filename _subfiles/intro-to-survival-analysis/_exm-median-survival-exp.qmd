@@ -3,7 +3,7 @@
 
 Suppose patients in a clinical trial have exponentially distributed
 [survival](#def-surv-fn) times with [rate](@mds:def-rate) $\rate = 2$ events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-What is the median survival time (@def-median-survival)?
+What is the [median survival time](#def-median-survival)?
 
 @prp-inv-surv-exp gives the [inverse survival function](#def-inv-surv-fn) at 0.5:
 
@@ -19,19 +19,19 @@ t_{\text{med}}
 &= \frac{\logf{2}}{2}
 && \text{($-\logf{1/2} = \logf{2}$)}
 \\
-&\approx \frac{0.693}{2}
-&& \text{($\logf{2} \approx 0.693$)}
+&\approx \frac{`r round(log(2), 3)`}{2}
+&& \text{(evaluate $\logf{2}$)}
 \\
-&\approx 0.347 \text{ years.}
+&\approx `r round(log(2) / 2, 3)` \text{ years}
 && \text{(arithmetic)}
 \ea
 $$ {#eq-median-survival-exp}
 
 @fig-isf-exp-median has two panels.
 @fig-isf-surv-exp-median and @fig-isf-isf-exp-median show the survival
-function $\surv(t) = \ef{-2t}$ and the inverse survival function
-$\surv^{-1}(p) = -\log(p)/2$, each with the median survival point
-highlighted.
+function $\survf{t} = \ef{-2t}$ and the inverse survival function
+$\surv^{-1}(p) = -\logf{p}/2$, <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+each with the median survival time marked in red.
 
 ::::{#fig-isf-exp-median layout-ncol=2}
 
@@ -70,7 +70,7 @@ ggplot(
   )
 ```
 
-Survival function $\surv(t)$.
+[Survival function](#def-surv-fn) $\survf{t}$.
 :::
 
 :::{#fig-isf-isf-exp-median}
@@ -104,9 +104,9 @@ ggplot(
 Inverse survival function $\surv^{-1}(p)$.
 :::
 
-For $\rate = 2$, the [survival function](#def-surv-fn) $\surv(t)$ (@fig-isf-surv-exp-median) and
+For $\rate = 2$, the [survival function](#def-surv-fn) $\survf{t}$ (@fig-isf-surv-exp-median) and
 inverse survival function $\surv^{-1}(p)$ (@fig-isf-isf-exp-median),
-with the median survival time $\surv^{-1}(0.5) \approx 0.347$ years
+with the [median survival time](#def-median-survival) $\surv^{-1}(0.5) \approx `r round(t_med, 3)`$ years <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
 shown as a red point.
 ::::
 

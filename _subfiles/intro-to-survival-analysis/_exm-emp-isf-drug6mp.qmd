@@ -134,21 +134,27 @@ from the KM and Nelson-Aalen estimators.
 :::
 
 The rightmost step is drawn out to $p = 1$ for visual continuity only.
-The [inverse survival function](#def-inv-surv-fn) is defined for $0 < p < 1$;
-at the boundary, $\esurv^{-1}(1) = \inf\cb{t \ge 0 : \esurv(t) \le 1} = 0$,
-since $\esurv(0) = 1$.
+The [inverse survival function](#def-inv-surv-fn) is defined for a probability $p$ that is neither 0 nor 1.
+If we applied its rule at $p = 1$, we would get 0 weeks,
+because $\esurv(0) = 1$ and so 0 is the smallest time $t \ge 0$ with $\esurv(t) \le 1$.
 
 The empirical [median survival time](#def-median-survival) is the smallest event time $t$
 at which the estimated survival probability falls to or below 0.5.
 
+```{r}
+#| include: false
+emp_week_22 <- tbl |> filter(time == 22)
+emp_week_23 <- tbl |> filter(time == 23)
+```
+
 From @tbl-emp-surv-drug6mp:
 
-- $\eskmf{22} \approx 0.538 > 0.5$
-  and $\eskmf{23} \approx 0.448 \le 0.5$,
+- $\eskmf{22} \approx `r round(emp_week_22$surv_km, 3)` > 0.5$
+  and $\eskmf{23} \approx `r round(emp_week_23$surv_km, 3)` \le 0.5$,
   so $\eskm^{-1}(0.5) = 23$ weeks.
 
-- $\esnaaf{22} \approx 0.557 > 0.5$
-  and $\esnaaf{23} \approx 0.471 \le 0.5$,
+- $\esnaaf{22} \approx `r round(emp_week_22$surv_na, 3)` > 0.5$
+  and $\esnaaf{23} \approx `r round(emp_week_23$surv_na, 3)` \le 0.5$,
   so $\esnaa^{-1}(0.5) = 23$ weeks.
 
 In R:
