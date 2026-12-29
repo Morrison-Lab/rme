@@ -83,18 +83,23 @@ $\p(Y), \p(D)$, and the likelihood reduces to:
 $$
 \begin{aligned}
 \Lik(y,d)
-&= \sb{\p(T=y,C> y)}^d\cdot
-\sb{\p(T>y,C=y)}^{1-d}\\
-&= \sb{\p(T=y)\p(C> y)}^d\cdot
-\sb{\p(T>y)\p(C=y)}^{1-d}\\
-&= \sb{\pdf_T(y)\surv_C(y)}^d\cdot
-\sb{\surv(y)\pdf_C(y)}^{1-d}\\
-&= \sb{\pdf_T(y)^d \surv_C(y)^d}\cdot
-\sb{\surv_T(y)^{1-d} \pdf_C(y)^{1-d}}\\
-&= \paren{\pdf_T(y)^d \cdot \surv_T(y)^{1-d}}\cdot
-\paren{\pdf_C(y)^{1-d} \cdot \surv_C(y)^{d}}
+&= \sb{\p(T=\outvar,C> \outvar)}^d\cdot
+\sb{\p(T>\outvar,C=\outvar)}^{1-d}
+&& \text{(joint likelihood from the previous display)}\\
+&= \sb{\p(T=\outvar)\P(C> \outvar)}^d\cdot
+\sb{\P(T>\outvar)\p(C=\outvar)}^{1-d}
+&& \text{(independence of $T$ and $C$)}\\
+&= \sb{\pdf_T(\outvar)\surv_C(\outvar)}^d\cdot
+\sb{\surv(\outvar)\pdf_C(\outvar)}^{1-d}
+&& \text{(definitions of the density and survival functions)}\\
+&= \sb{\pdf_T(\outvar)^d \surv_C(\outvar)^d}\cdot
+\sb{\surv_T(\outvar)^{1-d} \pdf_C(\outvar)^{1-d}}
+&& \text{(power of a product)}\\
+&= \paren{\pdf_T(\outvar)^d \cdot \surv_T(\outvar)^{1-d}}\cdot
+\paren{\pdf_C(\outvar)^{1-d} \cdot \surv_C(\outvar)^{d}}
+&& \text{(regroup factors by variable)}
 \end{aligned}
-$$
+$$ {#eq-likelihood-noninformative-factorization}
 
 ---
 
