@@ -1,20 +1,28 @@
 :::{#thm-resid-gaussian}
-#### Conditional distribution of residuals in Gaussian models
+#### Residuals are Gaussian in Gaussian linear models
 
-In a [Gaussian linear regression model](#def-lm-general-form),
-the [residuals](#def-resid-fitted) $\resid_i$,
-conditional on the design matrix $\mX$,
-are normally distributed:
+Fit a [Gaussian linear regression model](#def-lm-general-form) by [ordinary least squares](@sds:def-ols),
+with a [design matrix](@sds:def-design-matrix) $\mX$ that has [full column rank](@lads:def-full-column-rank).
+Suppose that the model is correct,
+and that [observation](@sds:def-observation) $i$ has [leverage](@sds:def-leverage) $\leverage{ii}$ less than 1.
+Then,
+given $\mX$,
+the [residual](#def-resid-fitted) $\resid_i$ is [Gaussian](@pds:def-normal) with mean 0 and [variance](@pds:def-variance) $\ss\paren{1 - \leverage{ii}}$:
 
 $$
-\resid_i \mid \mX \sim \Normal\paren{0,\; \ss(1 - \leverage{ii})}
+\resid_i \given \mX \sim \Normal\paren{0,\; \ss\paren{1 - \leverage{ii}}}
 $$ {#eq-resid-dist-exact}
+:::
 
-where $\leverage{ii}$ is the $i$-th [diagonal entry](@lads:def-diagonal-entry) of the [hat matrix](@sds:def-hat-matrix).
-When leverage is roughly uniform,
-$\ss(1-\leverage{ii}) \approx \ss$ for a large [sample size](@sds:def-sample) $\nobs$.
-Replacing the unknown $\ss$ with its [estimate](@sds:def-estimate) $\es^2$ gives:
-
-$$\resid_i \approx \Normal(0, \es^2)$$ {#eq-resid-dist-approx}
-
+::: proof
+According to @eq-resid-hat-matrix,
+$\vresid = \devof{\idmat_{\nobs}}{\hatmat}\vY$,
+so $\resid_i$ is a [linear combination](@lads:def-linear-combination) of $\Outvar_1, \ldots, \Outvar_{\nobs}$.
+Given $\mX$,
+these [outcomes](#def-outcome) are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+so $\resid_i$ is Gaussian too.
+@thm-resid-unbiased gives its [mean](@pds:def-expectation), 0,
+and @thm-resid-variance gives its [variance](@pds:def-variance), $\ss\paren{1 - \leverage{ii}}$.
+This variance is positive,
+because $\leverage{ii}$ is less than 1.
 :::

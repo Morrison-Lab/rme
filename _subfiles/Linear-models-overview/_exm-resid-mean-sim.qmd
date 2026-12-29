@@ -1,0 +1,70 @@
+::::{#exm-resid-mean-sim}
+#### Mean of the residuals by simulation
+
+We treat the [fitted](@sds:def-fitted-model) [coefficients](#def-linear-predictor) and $\es$ of the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact) as the true values,
+simulate 10,000 new sets of birthweights with the same [covariates](@sds:def-covariate),
+and compute the [residuals](#def-resid-fitted) each time:
+
+```{r}
+#| label: exm-resid-mean-sim-calc
+#| code-fold: show
+set.seed(1)
+sim_sd <- sigma(bw_lm2)
+sim_x <- model.matrix(bw_lm2)
+sim_mean <- fitted(bw_lm2)
+sim_n <- nrow(bw)
+sim_resid <- replicate(10000, {
+  sim_y <- rnorm(sim_n, mean = sim_mean, sd = sim_sd)
+  lm.fit(sim_x, sim_y)$residuals
+})
+sim_resid_mean <- rowMeans(sim_resid)
+resid_mean_range <- sim_resid_mean |>
+  range() |>
+  round(1)
+resid_mean_range
+```
+
+The babies are sorted by sex (girls first) and then by gestational age,
+so the first baby is the girl born at `r bw$age[[1]]` weeks who weighed `r bw$weight[[1]]` g.
+For her,
+the simulated [mean](@sds:def-sample-mean) is `r round(sim_resid_mean[[1]], 1)` g,
+close to the 0 g that @eq-mean-resid-unbiased gives.
+The `r nrow(bw)` simulated [means](@sds:def-sample-mean) are all between `r resid_mean_range[[1]]` g and `r resid_mean_range[[2]]` g.
+
+@fig-resid-mean-sim shows that single residuals are often far from 0,
+while each baby's mean is close to 0.
+
+:::{#fig-resid-mean-sim}
+
+```{r}
+#| label: resid-mean-sim-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Simulated residuals of the 24 babies, one column of gray dots per baby.
+#|   The dots spread to about 500 grams on each side of 0.
+#|   The mean of each column is a blue dot,
+#|   and all 24 blue dots lie on the horizontal line at 0.
+baby <- seq_len(sim_n)
+baby_shown <- rep(baby, times = 200)
+sim_resid_shown <- as.vector(sim_resid[, 1:200])
+sim_resid_points <- tibble::tibble(
+  baby = baby_shown,
+  resid = sim_resid_shown
+)
+sim_resid_means <- tibble::tibble(baby, resid = sim_resid_mean)
+ggplot(sim_resid_points, aes(x = baby, y = resid)) +
+  geom_point(colour = "gray60", size = 0.5) +
+  geom_hline(yintercept = 0) +
+  geom_point(data = sim_resid_means, colour = "blue", size = 2) +
+  labs(
+    x = "Baby, in sorted order",
+    y = "Simulated residual (grams)"
+  )
+```
+
+The first 200 simulated [residuals](#def-resid-fitted) of each baby (gray dots),
+and the [mean](@sds:def-sample-mean) of all 10,000 (blue dots)
+
+:::
+
+::::

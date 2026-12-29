@@ -1,38 +1,68 @@
 :::{#thm-resid-unbiased}
-#### Mean and variance of residuals
+#### Residuals have mean zero when the linear predictor is correct
 
-For an ordinary least squares linear model
-with fitted values $\hat y_i = \dprodf{\vx_i}{\vb}$
-(and fitted-value vector $\hat{\vY}$),
-if the [conditional mean](@pds:def-cond-expectation) is correctly specified so that:
+Fit a [linear model](#def-lm-general-form) by [ordinary least squares](@sds:def-ols),
+with an $\nobs \times p$ [design matrix](@sds:def-design-matrix) $\mX$ that has [full column rank](@lads:def-full-column-rank).
+Suppose that the [outcomes](#def-outcome) $\vY$ have the [conditional mean](@pds:def-cond-expectation) $\condE{\vY}{\mX}$ that the model says:
 
-$$ \E{\vY \mid \mX} = \mX\b$$
+$$
+\condE{\dims{\vY}{\nobs \times 1}}{\mX} = \dims{\mX}{\nobs \times p} \dims{\vb}{p \times 1}
+$$ {#eq-resid-mean-model}
 
-equivalently:
+Then every [residual](#def-resid-fitted) has conditional mean zero:
 
-$$ \E{\hat{\vY} \mid \mX} = \E{\vY \mid \mX}$$
+$$
+\condE{\vresid}{\mX} = \dims{\vzero}{\nobs \times 1}
+$$ {#eq-mean-resid-unbiased}
+:::
 
-and if the errors are [homoskedastic](@pds:def-homosked) so that
-$\Var{\vY \mid \mX} = \ss \idmat_n$ where $\idmat_n$ is the $n \times n$ [identity matrix](@lads:def-identity-matrix),
-then,
-treating $\mX$ as fixed in this derivation,
-the residual moments are:
+::: proof
+Let $\hatmat$ be the [hat matrix](@sds:def-hat-matrix) of $\mX$.
+According to @eq-hat-matrix-fitted,
+the [vector](@lads:def-column-vector) of [fitted values](#def-fitted-value) is $\hatmat\vY$,
+so the vector of [residuals](#def-resid-fitted) is:
 
-$$\E{\vec{\resid} \mid \mX} = 0$$ {#eq-mean-resid-unbiased}
-$$\Var{\resid_i \mid \mX} = \ss(1-\leverage{ii})$$ {#eq-var-resid-leverage}
+$$
+\ba
+\dims{\vresid}{\nobs \times 1}
+&= \vY - \hatmat\vY
+&& \text{(outcomes minus fitted values)}
+\\ &= \dims{\devof{\idmat_{\nobs}}{\hatmat}}{\nobs \times \nobs} \dims{\vY}{\nobs \times 1}
+&& \text{(factor out } \vY \text{)}
+\ea
+$$ {#eq-resid-hat-matrix}
 
-The conditional mean result (@eq-mean-resid-unbiased)
-uses unbiasedness of fitted values.
-The [conditional variance](@pds:def-cond-variance) result (@eq-var-resid-leverage)
-uses the homoskedasticity condition
-with the OLS hat-matrix representation.
+The hat matrix leaves $\mX$ unchanged:
 
-When [leverage](@sds:def-leverage) is roughly uniform,
-$\leverage{ii} \approx k/n$,
-where $k = \mathrm{rank}(\mX)$
-(so $k = p + 1$ for a full-rank model
-with an intercept and $p$ [predictors](#def-predictors)),
-so $\Var{\resid_i} \approx \ss$
-as $n$ grows.
+$$
+\ba
+\hatmat\mX
+&= \mX\inv{\stprod{\mX}}\stprod{\mX}
+&& \text{(definition of } \hatmat \text{)}
+\\ &= \mX\idmat_{p}
+&& \text{(a matrix inverse times the matrix)}
+\\ &= \mX
+&& \text{(identity matrix)}
+\ea
+$$ {#eq-hat-matrix-keeps-design}
 
+Therefore:
+
+$$
+\ba
+\condE{\vresid}{\mX}
+&= \condE{\devof{\idmat_{\nobs}}{\hatmat}\vY}{\mX}
+&& \text{(substitute } \vresid \text{)}
+\\ &= \devof{\idmat_{\nobs}}{\hatmat}\condE{\vY}{\mX}
+&& \text{(linearity of expectation)}
+\\ &= \devof{\idmat_{\nobs}}{\hatmat}\mX\vb
+&& \text{(substitute } \condE{\vY}{\mX} \text{)}
+\\ &= \devof{\mX}{\hatmat\mX}\vb
+&& \text{(distribute } \mX \text{)}
+\\ &= \devof{\mX}{\mX}\vb
+&& \text{(} \hatmat\mX = \mX \text{)}
+\\ &= \vzero
+&& \text{(subtract)}
+\ea
+$$ {#eq-mean-resid-unbiased-steps}
 :::

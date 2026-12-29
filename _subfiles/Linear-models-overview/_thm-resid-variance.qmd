@@ -1,0 +1,71 @@
+:::{#thm-resid-variance}
+#### Residuals at high-leverage observations have smaller variances
+
+Under the assumptions of @thm-resid-unbiased,
+suppose also that the [outcomes](#def-outcome) are [uncorrelated](@pds:def-uncorrelated) given $\mX$
+and that they all have the same [conditional variance](@pds:def-cond-variance) $\ss$:
+
+$$
+\Cov{\vY \given \mX} = \ss \dims{\idmat_{\nobs}}{\nobs \times \nobs}
+$$ {#eq-resid-cov-model}
+
+Then the conditional variance of the $i$th [residual](#def-resid-fitted) is $\ss$ times 1 minus the [leverage](@sds:def-leverage) of [observation](@sds:def-observation) $i$:
+
+$$
+\condVar{\resid_i}{\mX} = \ss\paren{1-\leverage{ii}}
+$$ {#eq-var-resid-leverage}
+:::
+
+::: proof
+Let $\matr{M} \eqdef \idmat_{\nobs} - \hatmat$,
+so that $\vresid = \matr{M}\vY$,
+according to @eq-resid-hat-matrix.
+The [hat matrix](@sds:def-hat-matrix) $\hatmat$ is a [projection matrix onto a column space](@lads:def-column-space-projector),
+so it is [symmetric](@lads:def-symmetric-matrix)
+and [idempotent](@lads:def-idempotent-matrix).
+Therefore $\matr{M}$ is symmetric,
+and it is idempotent too:
+
+$$
+\ba
+\matr{M}\matr{M}
+&= \devof{\idmat_{\nobs}}{\hatmat}\devof{\idmat_{\nobs}}{\hatmat}
+&& \text{(definition of } \matr{M} \text{)}
+\\ &= \idmat_{\nobs} - \hatmat - \hatmat + \hatmat\hatmat
+&& \text{(multiply out)}
+\\ &= \idmat_{\nobs} - \hatmat - \hatmat + \hatmat
+&& \text{(} \hatmat \text{ is idempotent)}
+\\ &= \idmat_{\nobs} - \hatmat
+&& \text{(cancel)}
+\\ &= \matr{M}
+&& \text{(definition of } \matr{M} \text{)}
+\ea
+$$ {#eq-resid-maker-idempotent}
+
+The [covariance matrix](@pds:def-cov-vec-x) of the [residuals](#def-resid-fitted) is therefore:
+
+$$
+\ba
+\Cov{\vresid \given \mX}
+&= \Cov{\matr{M}\vY \given \mX}
+&& \text{(substitute } \vresid \text{)}
+\\ &= \matr{M} \Cov{\vY \given \mX} \tp{\matr{M}}
+&& \text{(linear transformation)}
+\\ &= \matr{M} \paren{\ss \idmat_{\nobs}} \tp{\matr{M}}
+&& \text{(substitute } \Cov{\vY \given \mX} \text{)}
+\\ &= \ss \matr{M} \tp{\matr{M}}
+&& \text{(move the scalar } \ss \text{ to the front)}
+\\ &= \ss \matr{M} \matr{M}
+&& \text{(} \matr{M} \text{ is symmetric)}
+\\ &= \ss \matr{M}
+&& \text{(} \matr{M} \text{ is idempotent)}
+\\ &= \ss \devof{\idmat_{\nobs}}{\hatmat}
+&& \text{(definition of } \matr{M} \text{)}
+\ea
+$$ {#eq-cov-resid}
+
+The [variance](@pds:def-variance) of $\resid_i$ is the $i$th [diagonal entry](@lads:def-diagonal-entry) of this matrix.
+The $i$th diagonal entry of $\idmat_{\nobs}$ is 1,
+and the $i$th diagonal entry of $\hatmat$ is $\leverage{ii}$,
+which gives @eq-var-resid-leverage.
+:::
