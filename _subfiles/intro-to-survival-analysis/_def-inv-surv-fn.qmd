@@ -3,6 +3,7 @@
 #### Inverse survival function (survival quantile function)
 
 <!-- check-example-placement: allow: the example needs the formula that the proposition right after this definition proves -->
+<!-- no-graph: @fig-isf-exp-rates graphs four inverse survival functions right after the proposition that gives their formula -->
 
 Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\surv$,
 and let $p$ be a [probability](@pds:def-probability) that is neither 0 nor 1.
