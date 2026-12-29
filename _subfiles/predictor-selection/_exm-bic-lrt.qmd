@@ -3,22 +3,23 @@
 
 ```{r}
 #| label: bic-lrt-threshold
-#| code-fold: show
+#| include: false
 bic_threshold <- 2 * log(100)
-bic_threshold
 ```
 
-Compare models A and B from @exm-aic-lrt again,
+Compare models A and B from @exm-aic-bic-compare again,
 now by [BIC](@sds:def-bic).
 They were [fitted](@sds:def-fitted-model) to $\nobs = 100$ [observations](@sds:def-observation),
 and model B adds $k = 2$ [parameters](@sds:def-population-parameter).
 According to @thm-bic-lrt,
-BIC prefers model B only if the [likelihood ratio test statistic](#def-lrt-statistic) $\lrstat$ is greater than $2 \logf{100}$, about `r round(bic_threshold, 2)`.
+BIC prefers model B only if
+the [likelihood ratio test statistic](#def-lrt-statistic) $\lrstat$ is greater than $2 \logf{100}$, about `r round(bic_threshold, 2)`.
 It is 3,
 so BIC prefers model A too.
 
 As in @exm-aic-lrt,
-$\lrstat$ approximately follows the [exponential distribution](@pds:def-exponential) with [mean](@pds:def-expectation) 2 if the two extra parameters are 0.
+$\lrstat$ approximately follows the [exponential distribution](@pds:def-exponential) with [mean](@pds:def-expectation) 2
+if the two extra parameters are 0.
 Choosing model B whenever BIC prefers it therefore acts like a [likelihood ratio test](#def-lrt) at this [significance level](@sds:def-significance-level):
 
 $$

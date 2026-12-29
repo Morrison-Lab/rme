@@ -5,7 +5,8 @@ Suppose that model $M_0$ is [nested](@sds:def-nested-regression-models) in model
 which has $k$ more [parameters](@sds:def-population-parameter),
 and that both are [fitted](@sds:def-fitted-model) by [maximum likelihood](@sds:def-mle) to the same $\nobs$ [observations](@sds:def-observation).
 Let $\lrstat$ be their [likelihood ratio test statistic](#def-lrt-statistic).
-Then $M_1$ has the smaller [BIC](@sds:def-bic) exactly when $\lrstat$ is greater than $k$ times the [natural logarithm](@mds:def-natural-log) of $\nobs$:
+Then $M_1$ has the smaller [BIC](@sds:def-bic)
+exactly when $\lrstat$ is greater than $k$ times the [natural logarithm](@mds:def-natural-log) of $\nobs$:
 
 $$\paren{\text{BIC}_1 < \text{BIC}_0} \iff \paren{\lrstat > k \logf{\nobs}}$$ {#eq-bic-lrt}
 
@@ -35,7 +36,9 @@ $$
 \ea
 $$ {#eq-prf-bic-lrt}
 
-$M_1$ has the smaller [BIC](@sds:def-bic) exactly when this [difference](@mds:def-signed-difference) is positive,
-and that happens exactly when $\lrstat$ is greater than $k \logf{\nobs}$.
+$M_1$ has the smaller [BIC](@sds:def-bic)
+exactly when this [difference](@mds:def-signed-difference) is positive.
+The difference is positive
+exactly when $\lrstat$ is greater than $k \logf{\nobs}$.
 
 :::

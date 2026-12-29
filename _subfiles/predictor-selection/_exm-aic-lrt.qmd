@@ -25,14 +25,17 @@ $$
 $$ {#eq-aic-lrt-statistic}
 
 According to @thm-aic-lrt,
-[AIC](@sds:def-aic) prefers model B only if $\lrstat$ is greater than $2k = 4$.
+[AIC](@sds:def-aic) prefers model B only if
+$\lrstat$ is greater than $2k = 4$.
 It is 3,
 so AIC prefers model A,
 as in @exm-aic-bic-compare.
 
-Suppose that the [null hypothesis](@sds:def-null-hypothesis) holds, so that the two extra parameters are 0.
-Then [Wilks' theorem](@sds:thm-wilks) says that $\lrstat$ approximately follows a [$\chi^2$ distribution](@sds:def-chi-square-dist) with 2 [degrees of freedom](@sds:def-chi-square-dist),
-which is the [exponential distribution](@pds:def-exponential) with [mean](@pds:def-expectation) 2.
+Suppose that the [null hypothesis](@sds:def-null-hypothesis) holds,
+so that the two extra parameters are 0.
+Then [Wilks' theorem](@sds:thm-wilks) says that $\lrstat$ approximately follows a [$\chi^2$ distribution](@sds:def-chi-square-dist)
+with 2 [degrees of freedom](@sds:def-chi-square-dist).
+That distribution is the [exponential distribution](@pds:def-exponential) with [mean](@pds:def-expectation) 2.
 Choosing model B whenever AIC prefers it therefore acts like a [likelihood ratio test](#def-lrt) at this [significance level](@sds:def-significance-level):
 
 $$

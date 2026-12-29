@@ -5,7 +5,8 @@ Suppose that model $M_0$ is [nested](@sds:def-nested-regression-models) in model
 which has $k$ more [parameters](@sds:def-population-parameter),
 and that both are [fitted](@sds:def-fitted-model) by [maximum likelihood](@sds:def-mle) to the same [observations](@sds:def-observation).
 Let $\lrstat$ be their [likelihood ratio test statistic](#def-lrt-statistic).
-Then $M_1$ has the smaller [AIC](@sds:def-aic) exactly when $\lrstat$ is greater than twice $k$:
+Then $M_1$ has the smaller [AIC](@sds:def-aic)
+exactly when $\lrstat$ is greater than twice $k$:
 
 $$\paren{\text{AIC}_1 < \text{AIC}_0} \iff \paren{\lrstat > 2k}$$ {#eq-aic-lrt}
 
@@ -35,7 +36,9 @@ $$
 \ea
 $$ {#eq-prf-aic-lrt}
 
-$M_1$ has the smaller [AIC](@sds:def-aic) exactly when this [difference](@mds:def-signed-difference) is positive,
-and that happens exactly when $\lrstat$ is greater than $2k$.
+$M_1$ has the smaller [AIC](@sds:def-aic)
+exactly when this [difference](@mds:def-signed-difference) is positive.
+The difference is positive
+exactly when $\lrstat$ is greater than $2k$.
 
 :::
