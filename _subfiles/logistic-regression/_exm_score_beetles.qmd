@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example checks that two sums are zero, so there is no curve or data to plot -->
 
-The [logistic regression model](#def-logistic-regression) for the `beetles` data has an [intercept](@mds:def-intercept-term) and one [covariate](@sds:def-covariate),
+The [logistic regression model](#def-logistic-regression) for the `beetles` [data](@sds:def-data-set) has an [intercept](@mds:def-intercept-term) and one [covariate](@sds:def-covariate),
 the gas concentration $c_i$ that beetle $i$ received.
 Its [score function](@sds:def-score) has two entries:
 the [sum](@mds:def-summation) of the [errors](@pds:def-deviation-pop-mean),

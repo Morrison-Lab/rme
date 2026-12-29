@@ -18,7 +18,7 @@ beetles_scores |>
 ```
 
 The [average](@sds:def-sample-mean) [fitted value](#def-fitted-value) and the [proportion](@mds:def-proportion) of beetles that died are the same number.
-This agreement is no evidence that the model describes the data well:
-every logistic regression model with an intercept has it.
+This agreement does not show that the model describes the [data](@sds:def-data-set) well:
+every [logistic regression model](#def-logistic-regression) with an intercept term has it.
 
 :::
