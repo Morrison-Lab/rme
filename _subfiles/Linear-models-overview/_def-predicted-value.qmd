@@ -4,7 +4,7 @@
 <!-- wiktionary-link: no-entry: predicted value -->
 
 The **predicted value** $\eoutvar$ of an [outcome](#def-outcome) $\Outvar$ at the [covariate pattern](@sds:def-covariate-pattern) $\vx$
-is the [estimate](@sds:def-estimate) of its [conditional mean](@pds:def-cond-expectation) from a [fitted](@sds:def-fitted-model) [regression model](#def-regression-model):
+is the [estimate](@sds:def-estimate) of its [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vX = \vx}$ from a [fitted](@sds:def-fitted-model) [regression model](#def-regression-model):
 
 $$\eoutvar \eqdef \eE{\Outvar \given \vX = \vx}$$ {#eq-def-predicted-value}
 
