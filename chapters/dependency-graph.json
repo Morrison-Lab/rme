@@ -1943,7 +1943,7 @@
    "kind": "def",
    "title": "Average Treatment Effect (ATE)",
    "external": false,
-   "position": 3
+   "position": 6
   },
   {
    "id": "rme/causal-inference#def-att",
@@ -1953,7 +1953,7 @@
    "kind": "def",
    "title": "Average Treatment Effect on the Treated (ATT)",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "rme/causal-inference#def-atu",
@@ -1963,7 +1963,7 @@
    "kind": "def",
    "title": "Average Treatment Effect on the Untreated (ATU)",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "rme/causal-inference#def-backdoor-criterion",
@@ -1973,7 +1973,7 @@
    "kind": "def",
    "title": "Backdoor criterion",
    "external": false,
-   "position": 25
+   "position": 28
   },
   {
    "id": "rme/causal-inference#def-balancing-score",
@@ -1983,7 +1983,7 @@
    "kind": "def",
    "title": "Balancing score",
    "external": false,
-   "position": 38
+   "position": 41
   },
   {
    "id": "rme/causal-inference#def-classical-error",
@@ -1993,7 +1993,7 @@
    "kind": "def",
    "title": "Classical measurement error",
    "external": false,
-   "position": 30
+   "position": 33
   },
   {
    "id": "rme/causal-inference#def-collider",
@@ -2003,7 +2003,7 @@
    "kind": "def",
    "title": "Collider",
    "external": false,
-   "position": 23
+   "position": 26
   },
   {
    "id": "rme/causal-inference#def-collider-bias",
@@ -2013,7 +2013,7 @@
    "kind": "def",
    "title": "Collider bias",
    "external": false,
-   "position": 24
+   "position": 27
   },
   {
    "id": "rme/causal-inference#def-confounder",
@@ -2023,7 +2023,7 @@
    "kind": "def",
    "title": "Confounder",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "rme/causal-inference#def-confounding-obs",
@@ -2033,7 +2033,7 @@
    "kind": "def",
    "title": "Confounding",
    "external": false,
-   "position": 12
+   "position": 15
   },
   {
    "id": "rme/causal-inference#def-consistency",
@@ -2043,7 +2043,7 @@
    "kind": "def",
    "title": "Consistency",
    "external": false,
-   "position": 13
+   "position": 16
   },
   {
    "id": "rme/causal-inference#def-effect-measure-modification",
@@ -2053,7 +2053,7 @@
    "kind": "def",
    "title": "Effect measure modification, effect modification",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "rme/causal-inference#def-exchangeability",
@@ -2063,7 +2063,27 @@
    "kind": "def",
    "title": "Exchangeability, no unmeasured confounding, ignorability",
    "external": false,
-   "position": 15
+   "position": 18
+  },
+  {
+   "id": "rme/causal-inference#def-fundamental-problem",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "def-fundamental-problem",
+   "kind": "def",
+   "title": "Fundamental problem of causal inference",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/causal-inference#def-identified",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "def-identified",
+   "kind": "def",
+   "title": "Identified",
+   "external": false,
+   "position": 4
   },
   {
    "id": "rme/causal-inference#def-individual-causal-effect",
@@ -2073,7 +2093,7 @@
    "kind": "def",
    "title": "Individual causal effect",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/causal-inference#def-interference",
@@ -2083,7 +2103,7 @@
    "kind": "def",
    "title": "Interference",
    "external": false,
-   "position": 20
+   "position": 23
   },
   {
    "id": "rme/causal-inference#def-ipw",
@@ -2093,7 +2113,7 @@
    "kind": "def",
    "title": "Inverse probability weighting (IPW)",
    "external": false,
-   "position": 41
+   "position": 44
   },
   {
    "id": "rme/causal-inference#def-mediator",
@@ -2103,7 +2123,7 @@
    "kind": "def",
    "title": "Mediator",
    "external": false,
-   "position": 22
+   "position": 25
   },
   {
    "id": "rme/causal-inference#def-observed-outcome",
@@ -2123,7 +2143,7 @@
    "kind": "def",
    "title": "Population least squares slope",
    "external": false,
-   "position": 29
+   "position": 32
   },
   {
    "id": "rme/causal-inference#def-positivity",
@@ -2133,7 +2153,7 @@
    "kind": "def",
    "title": "Positivity",
    "external": false,
-   "position": 17
+   "position": 20
   },
   {
    "id": "rme/causal-inference#def-positivity-violation",
@@ -2143,7 +2163,7 @@
    "kind": "def",
    "title": "Positivity violation",
    "external": false,
-   "position": 18
+   "position": 21
   },
   {
    "id": "rme/causal-inference#def-potential-outcomes",
@@ -2163,7 +2183,7 @@
    "kind": "def",
    "title": "Practical positivity violation",
    "external": false,
-   "position": 19
+   "position": 22
   },
   {
    "id": "rme/causal-inference#def-propensity-score",
@@ -2173,7 +2193,7 @@
    "kind": "def",
    "title": "Propensity score",
    "external": false,
-   "position": 37
+   "position": 40
   },
   {
    "id": "rme/causal-inference#def-pseudo-population",
@@ -2183,7 +2203,7 @@
    "kind": "def",
    "title": "Pseudo-population",
    "external": false,
-   "position": 42
+   "position": 45
   },
   {
    "id": "rme/causal-inference#def-regression-dilution",
@@ -2193,7 +2213,7 @@
    "kind": "def",
    "title": "Regression dilution bias",
    "external": false,
-   "position": 31
+   "position": 34
   },
   {
    "id": "rme/causal-inference#def-reliability-ratio",
@@ -2203,7 +2223,7 @@
    "kind": "def",
    "title": "Reliability ratio",
    "external": false,
-   "position": 32
+   "position": 35
   },
   {
    "id": "rme/causal-inference#def-unconditional-exchangeability",
@@ -2213,7 +2233,7 @@
    "kind": "def",
    "title": "Unconditional exchangeability",
    "external": false,
-   "position": 16
+   "position": 19
   },
   {
    "id": "rme/causal-inference#lem-reliability-ratio",
@@ -2223,7 +2243,7 @@
    "kind": "lem",
    "title": "The reliability ratio is at most 1",
    "external": false,
-   "position": 33
+   "position": 36
   },
   {
    "id": "rme/causal-inference#thm-ate-weighted",
@@ -2233,7 +2253,7 @@
    "kind": "thm",
    "title": "The ATE is a weighted average of the ATT and the ATU",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "rme/causal-inference#thm-average-effect-difference",
@@ -2243,7 +2263,7 @@
    "kind": "thm",
    "title": "An average effect is a difference of two mean potential outcomes",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "rme/causal-inference#thm-consistency-binary",
@@ -2253,7 +2273,7 @@
    "kind": "thm",
    "title": "The observed outcome is the potential outcome that the treatment selects",
    "external": false,
-   "position": 14
+   "position": 17
   },
   {
    "id": "rme/causal-inference#thm-emm-scale",
@@ -2263,7 +2283,7 @@
    "kind": "thm",
    "title": "A constant nonzero risk difference implies that the risk ratio varies with the baseline risk",
    "external": false,
-   "position": 10
+   "position": 13
   },
   {
    "id": "rme/causal-inference#thm-estimands-equal",
@@ -2273,7 +2293,17 @@
    "kind": "thm",
    "title": "The ATE, ATT, and ATU are equal when treatment is independent of the potential outcomes",
    "external": false,
-   "position": 8
+   "position": 11
+  },
+  {
+   "id": "rme/causal-inference#thm-individual-effect-not-identified",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "thm-individual-effect-not-identified",
+   "kind": "thm",
+   "title": "A unit's observed outcome is compatible with every individual causal effect",
+   "external": false,
+   "position": 5
   },
   {
    "id": "rme/causal-inference#thm-ipw-identification",
@@ -2283,7 +2313,7 @@
    "kind": "thm",
    "title": "Identification by inverse probability weighting",
    "external": false,
-   "position": 43
+   "position": 46
   },
   {
    "id": "rme/causal-inference#thm-linear-adjustment",
@@ -2293,7 +2323,7 @@
    "kind": "thm",
    "title": "Without interactions, the treatment coefficient is the average treatment effect",
    "external": false,
-   "position": 27
+   "position": 30
   },
   {
    "id": "rme/causal-inference#thm-linear-adjustment-interaction",
@@ -2303,7 +2333,7 @@
    "kind": "thm",
    "title": "With interactions, the average treatment effect also depends on the covariate means",
    "external": false,
-   "position": 28
+   "position": 31
   },
   {
    "id": "rme/causal-inference#thm-outcome-error",
@@ -2313,7 +2343,7 @@
    "kind": "thm",
    "title": "The slope does not change when the outcome has classical error",
    "external": false,
-   "position": 35
+   "position": 38
   },
   {
    "id": "rme/causal-inference#thm-ps-balances",
@@ -2323,7 +2353,7 @@
    "kind": "thm",
    "title": "The propensity score is a balancing score",
    "external": false,
-   "position": 39
+   "position": 42
   },
   {
    "id": "rme/causal-inference#thm-ps-exchangeability",
@@ -2333,7 +2363,7 @@
    "kind": "thm",
    "title": "Exchangeability holds given the propensity score",
    "external": false,
-   "position": 40
+   "position": 43
   },
   {
    "id": "rme/causal-inference#thm-rct-identification",
@@ -2343,7 +2373,7 @@
    "kind": "thm",
    "title": "Identification of the ATE under randomization",
    "external": false,
-   "position": 21
+   "position": 24
   },
   {
    "id": "rme/causal-inference#thm-regression-dilution",
@@ -2353,7 +2383,7 @@
    "kind": "thm",
    "title": "Classical error multiplies the slope by the reliability ratio",
    "external": false,
-   "position": 34
+   "position": 37
   },
   {
    "id": "rme/causal-inference#thm-reliability-correlation",
@@ -2363,7 +2393,7 @@
    "kind": "thm",
    "title": "The correlation between repeated measurements equals the reliability ratio",
    "external": false,
-   "position": 36
+   "position": 39
   },
   {
    "id": "rme/causal-inference#thm-standardization",
@@ -2373,7 +2403,7 @@
    "kind": "thm",
    "title": "Identification by standardization",
    "external": false,
-   "position": 26
+   "position": 29
   },
   {
    "id": "rme/common-mistakes#def-equation-cascade",
@@ -8778,6 +8808,10 @@
    "rme/causal-inference#def-potential-outcomes"
   ],
   [
+   "rme/causal-inference#def-fundamental-problem",
+   "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
    "rme/causal-inference#def-individual-causal-effect",
    "rme/causal-inference#def-potential-outcomes"
   ],
@@ -8979,6 +9013,26 @@
   ],
   [
    "rme/causal-inference#thm-estimands-equal",
+   "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
+   "rme/causal-inference#thm-individual-effect-not-identified",
+   "rme/causal-inference#def-fundamental-problem"
+  ],
+  [
+   "rme/causal-inference#thm-individual-effect-not-identified",
+   "rme/causal-inference#def-identified"
+  ],
+  [
+   "rme/causal-inference#thm-individual-effect-not-identified",
+   "rme/causal-inference#def-individual-causal-effect"
+  ],
+  [
+   "rme/causal-inference#thm-individual-effect-not-identified",
+   "rme/causal-inference#def-observed-outcome"
+  ],
+  [
+   "rme/causal-inference#thm-individual-effect-not-identified",
    "rme/causal-inference#def-potential-outcomes"
   ],
   [
