@@ -1,64 +1,179 @@
-:::{#exm-deviance}
+:::{#exm-deviance-small-data}
 #### Residual and null deviance for a small dataset
 
-Use the data from @exm-saturated-model,
-and suppose that the variance $\sigma^2 = 1$ is known.
-With $\sigma^2$ fixed, a Gaussian log-likelihood depends on the data
-only through the residual sum of squares (RSS):
-$\llik = -\frac{n}{2}\logf{2\pi\sigma^2} - \frac{\text{RSS}}{2\sigma^2}$.
-For a model $M$ with residual sum of squares $\text{RSS}_M$:
+Use the six [observations](@sds:def-observation) from @exm-saturated-model,
+and suppose that the [residual variance](@sds:def-irreducible-error) is known to be $\varpar = 1$.
+@fig-deviance-small-data shows the [fitted values](#def-fitted-value) of three models for them:
+the [saturated model](#def-saturated-model), a [simple linear regression model](@sds:def-slr), and the [null model](#def-null-model).
+
+:::: {#fig-deviance-small-data}
+
+```{r}
+#| label: deviance-small-data-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Three panels with the same six dots, two at each covariate value.
+#|   A vertical line joins each dot to its fitted value.
+#|   The lines are short in the saturated panel, where the fitted
+#|   values are 2, 6, and 7, a little longer for the straight line,
+#|   and longest in the null panel, where every fitted value is 5.
+library(ggplot2)
+model_names <- c("Saturated", "Straight line", "Null")
+deviance_example <- tibble::tribble(
+  ~x, ~y, ~fit_saturated, ~fit_line, ~fit_null,
+  0, 1, 2, 2.5, 5,
+  0, 3, 2, 2.5, 5,
+  1, 5, 6, 5, 5,
+  1, 7, 6, 5, 5,
+  2, 6, 7, 7.5, 5,
+  2, 8, 7, 7.5, 5
+)
+deviance_fits <- deviance_example |>
+  tidyr::pivot_longer(
+    cols = tidyselect::starts_with("fit_"),
+    names_to = "model",
+    values_to = "fitted"
+  ) |>
+  dplyr::mutate(
+    model = dplyr::case_match(
+      model,
+      "fit_saturated" ~ "Saturated",
+      "fit_line" ~ "Straight line",
+      "fit_null" ~ "Null"
+    ),
+    model = model |> factor(levels = model_names)
+  )
+dodge <- position_dodge2(width = 0.3)
+
+deviance_fits |>
+  ggplot() +
+  aes(x = x, y = y) +
+  geom_linerange(
+    aes(ymin = pmin(y, fitted), ymax = pmax(y, fitted)),
+    position = dodge,
+    color = "gray50"
+  ) +
+  geom_point(aes(y = fitted), shape = 95, size = 8, color = "#D55E00") +
+  geom_point(position = dodge, size = 2) +
+  facet_wrap(~model) +
+  labs(x = "Covariate x", y = "Outcome y") +
+  theme_bw()
+```
+
+Six hypothetical [observations](@sds:def-observation) (dots)
+and their [fitted values](#def-fitted-value) in three models (bars).
+The [residual sum of squares](@sds:def-rss) of a model adds the squared lengths of its vertical lines.
+
+::::
+
+For a fixed $\varpar$, <!-- check-term-links: allow: "fixed" here means "held at one value", not a fixed effect -->
+the [Gaussian](@pds:def-normal) [log-likelihood](@sds:def-loglik) depends on the model
+only through its [residual sum of squares](@sds:def-rss) $\RSS$,
+as @sds:thm-gaussian-loglik-rss says:
+
+$$
+\llik = -\frac{\nobs}{2}\logf{2\pi\varpar} - \frac{\RSS}{2\varpar}
+$$ {#eq-exm-deviance-loglik}
+
+So the [deviance](#def-deviance) of each model is:
 
 $$
 \ba
 D
-&= 2\paren{\llik_{\text{sat}} - \llik(\evb)}
-&& \text{(definition of deviance)}
+&= 2\devof{\satllik}{\llikf{\evb}}
+\\ &\quad \text{(definition of deviance)}
 \\
-&= 2\paren{\sb{-\frac{n}{2}\logf{2\pi\sigma^2} - \frac{\text{RSS}_{\text{sat}}}{2\sigma^2}}
-- \sb{-\frac{n}{2}\logf{2\pi\sigma^2} - \frac{\text{RSS}_M}{2\sigma^2}}}
-&& \text{(substitute log-likelihoods)}
+&= 2\devof{\sb{-\frac{\nobs}{2}\logf{2\pi\varpar} - \frac{\RSS_{\mathrm{sat}}}{2\varpar}}}
+{\sb{-\frac{\nobs}{2}\logf{2\pi\varpar} - \frac{\RSS}{2\varpar}}}
+\\ &\quad \text{(substitute)}
 \\
-&= 2\paren{\frac{\text{RSS}_M}{2\sigma^2} - \frac{\text{RSS}_{\text{sat}}}{2\sigma^2}}
-&& \text{(cancel log terms)}
+&= 2\paren{\frac{\RSS}{2\varpar} - \frac{\RSS_{\mathrm{sat}}}{2\varpar}}
+\\ &\quad \text{(cancel the logs)}
 \\
-&= \frac{\text{RSS}_M - \text{RSS}_{\text{sat}}}{\sigma^2}
-&& \text{(simplify)}
+&= \frac{\RSS - \RSS_{\mathrm{sat}}}{\varpar}
+\\ &\quad \text{(cancel the 2s)}
 \ea
-$$
+$$ {#eq-exm-deviance-rss}
 
-**Saturated model:** the fitted values are the pattern means $2$, $6$, and $7$, so
-$\text{RSS}_{\text{sat}} = (1-2)^2 + (3-2)^2 + (5-6)^2 + (7-6)^2 + (6-7)^2 + (8-7)^2 = 6$.
+**Saturated model:** the [fitted values](#def-fitted-value) are the pattern [means](@sds:def-sample-mean) $2$, $6$, and $7$:
+
+$$
+\ba
+\RSS_{\mathrm{sat}}
+&= (1-2)^2 + (3-2)^2 + (5-6)^2 + (7-6)^2 + (6-7)^2 + (8-7)^2
+\\ &\quad \text{(add the squared residuals)}
+\\
+&= 6
+\\ &\quad \text{(arithmetic)}
+\ea
+$$ {#eq-exm-deviance-rss-sat}
 
 **Simple linear regression model:**
-the least-squares estimates use $\xbar = 1$ and $\bar{y} = 30/6 = 5$:
+the [least-squares estimates](@sds:def-ols) use $\xbar = 1$ and $\outbar = 30/6$, which is 5:
 
 $$
 \ba
 \eb_1
-&= \frac{\sumin (x_i - \xbar)(y_i - \bar{y})}{\sumin (x_i - \xbar)^2}
+&= \frac{\sumin (\predvar_i - \xbar)(\outvar_i - \outbar)}{\sumin (\predvar_i - \xbar)^2}
 && \text{(least-squares slope)}
 \\
 &= \frac{(-1)(-4) + (-1)(-2) + 0 + 0 + (1)(1) + (1)(3)}{1 + 1 + 0 + 0 + 1 + 1}
-&& \text{(substitute data)}
+&& \text{(substitute the data)}
 \\
-&= \frac{10}{4} = 2.5
-&& \text{(arithmetic)}
+&= \frac{10}{4}
+&& \text{(add)}
 \\
-\eb_0
-&= \bar{y} - \eb_1 \xbar = 5 - 2.5 \cdot 1 = 2.5
-&& \text{(least-squares intercept)}
+&= 2.5
+&& \text{(divide)}
 \ea
+$$ {#eq-exm-deviance-slope}
+
 $$
+\ba
+\eb_0
+&= \outbar - \eb_1 \xbar
+&& \text{(least-squares intercept)}
+\\
+&= 5 - 2.5 \cdot 1
+&& \text{(substitute)}
+\\
+&= 2.5
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-deviance-intercept}
 
-The fitted values are $2.5$, $5$, and $7.5$ at $x = 0, 1, 2$, so
-$\text{RSS}_M = (1-2.5)^2 + (3-2.5)^2 + (5-5)^2 + (7-5)^2 + (6-7.5)^2 + (8-7.5)^2 = 9$,
-and the residual deviance is $D = (9 - 6)/1 = 3$.
+The [fitted values](#def-fitted-value) are $2.5$, $5$, and $7.5$ at $\predvar = 0, 1, 2$:
 
-**Null model:** the fitted value is $\bar{y} = 5$ for every observation, so
-$\text{RSS}_0 = (1-5)^2 + (3-5)^2 + (5-5)^2 + (7-5)^2 + (6-5)^2 + (8-5)^2 = 34$,
-and the null deviance is $D_0 = (34 - 6)/1 = 28$.
+$$
+\ba
+\RSS
+&= (1-2.5)^2 + (3-2.5)^2 + (5-5)^2 + (7-5)^2 + (6-7.5)^2 + (8-7.5)^2
+\\ &\quad \text{(add the squared residuals)}
+\\
+&= 9
+\\ &\quad \text{(arithmetic)}
+\ea
+$$ {#eq-exm-deviance-rss-line}
 
-The linear model's residual deviance ($3$) is much smaller than the null deviance ($28$):
-the linear model captures most of the variation in pattern means
-that the null model misses.
+By @eq-exm-deviance-rss, the [residual deviance](#def-deviance) is $(9 - 6)/1$, which is 3.
+
+**Null model:** the [fitted value](#def-fitted-value) is $\outbar = 5$ for every [observation](@sds:def-observation):
+
+$$
+\ba
+\RSS_0
+&= (1-5)^2 + (3-5)^2 + (5-5)^2 + (7-5)^2 + (6-5)^2 + (8-5)^2
+\\ &\quad \text{(add the squared residuals)}
+\\
+&= 34
+\\ &\quad \text{(arithmetic)}
+\ea
+$$ {#eq-exm-deviance-rss-null}
+
+By @eq-exm-deviance-rss, the [null deviance](#def-null-deviance) is $(34 - 6)/1$, which is 28.
+
+The straight line's [residual deviance](#def-deviance) (3) is much smaller than the [null deviance](#def-null-deviance) (28):
+the straight line captures most of the variation in pattern [means](@sds:def-sample-mean)
+that the [null model](#def-null-model) misses.
 :::

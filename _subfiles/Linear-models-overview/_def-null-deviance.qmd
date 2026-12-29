@@ -6,8 +6,8 @@
 The **[null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance)** $D_0$ is the [deviance](#def-deviance) of the [null model](#def-null-model):
 
 $$
-D_0 \eqdef 2\paren{\llik_{\text{sat}} - \llik_0}
-$$
+D_0 \eqdef 2\devof{\satllik}{\llik_0}
+$$ {#eq-null-deviance}
 
 where $\llik_0$ is the maximized log-likelihood of the null model
 [@dobson4e, Chapter 5;

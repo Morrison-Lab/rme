@@ -129,11 +129,22 @@ library(lmtest)
 lrtest(lm_max, bw_lm2)
 ```
 
-The [likelihood ratio statistic](@sds:def-lrt-stat) for this test is 
-$$\lambda = 2 * (\llik_{\text{full}} - \llik) = `r 2 * (logLik(lm_max) - logLik(bw_lm2))`$$ 
+The [likelihood ratio statistic](@sds:def-lrt-stat) for this test is
+
+$$
+\ba
+\lambda
+&= 2\devof{\satllik}{\llik}
+&& \text{(definition)}
+\\
+&= `r 2 * (logLik(lm_max) - logLik(bw_lm2))`
+&& \text{(substitute)}
+\ea
+$$ {#eq-lrt-stat-saturated-slopes}
+
 where:
 
--   $\llik_{\text{full}}$ is the log-likelihood of the full model: `r logLik(lm_max)`
+-   $\satllik$ is the log-likelihood of the [full model](#def-saturated-model): `r logLik(lm_max)`
 -   $\llik$ is the log-likelihood of our comparison model (two slopes, two intercepts): `r logLik(bw_lm2)`
 
 This statistic is called the **deviance** or **residual deviance** for our two-slopes and two-intercepts model; it tells us how much the likelihood of that model deviates from the likelihood of the maximal model.
@@ -193,10 +204,24 @@ And we can compare it to more complicated models using a likelihood ratio test:
 lrtest(bw_lm2, lm0)
 ```
 
-The likelihood ratio statistic for the test comparing the null model to the maximal model is $$\lambda = 2 * (\llik_{\text{full}} - \llik_{0}) = `r 2 * (logLik(lm_max) - logLik(lm0))`$$ where:
+The [likelihood ratio statistic](@sds:def-lrt-stat) for the [test](@sds:sec-hypothesis-tests)
+that compares the [null model](#def-null-model) to the [maximal model](#def-saturated-model) is
 
--   $\llik_{\text{0}}$ is the log-likelihood of the null model: `r logLik(lm0)`
--   $\llik_{\text{full}}$ is the log-likelihood of the maximal model: `r logLik(lm_max)`
+$$
+\ba
+\lambda
+&= 2\devof{\satllik}{\llik_0}
+&& \text{(definition)}
+\\
+&= `r 2 * (logLik(lm_max) - logLik(lm0))`
+&& \text{(substitute)}
+\ea
+$$ {#eq-lrt-stat-saturated-null}
+
+where:
+
+-   $\llik_0$ is the [log-likelihood](@sds:def-loglik) of the null model: `r logLik(lm0)`
+-   $\satllik$ is the log-likelihood of the maximal model: `r logLik(lm_max)`
 
 In R, this test is:
 

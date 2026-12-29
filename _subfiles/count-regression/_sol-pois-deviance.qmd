@@ -1,11 +1,11 @@
 :::{#sol-pois-deviance}
-Let $\llik_{\text{full}}(\outvar_\iobs)$ be the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $\iobs$ in the [saturated model](#def-saturated-model),
+Let $\satllik(\outvar_\iobs)$ be the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $\iobs$ in the [saturated model](#def-saturated-model),
 and let $\emean_\iobs$ be the [fitted value](#def-fitted-value) of the observation in the [Poisson regression model](#def-poisson-reg).
 As in @thm-pois-deviance-residual, $\outvar_\iobs \logf{\outvar_\iobs / \emean_\iobs}$ is taken to be 0 when $\outvar_\iobs = 0$.
 
 $$
 \ba
-D &= 2 \sumto{\iobs}{\nobs} \sb{\llik_{\text{full}}(\outvar_\iobs) - \llik(\evb; \outvar_\iobs)}
+D &= 2 \sumto{\iobs}{\nobs} \sb{\satllik(\outvar_\iobs) - \llik(\evb; \outvar_\iobs)}
 \\ &\quad \text{(definition of the deviance)}
 \\ &= \sumto{\iobs}{\nobs} d_\iobs^2
 \\ &\quad \text{(definition of the deviance residual)}

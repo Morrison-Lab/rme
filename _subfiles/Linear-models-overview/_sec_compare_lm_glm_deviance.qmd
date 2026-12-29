@@ -233,7 +233,7 @@ deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (variance times deviance)
 For a Binomial GLM fit to data **grouped by covariate pattern**
 (with $y_k$ events and $n_k$ observations for pattern $k$),
 the saturated model sets $\hat\pi_k^{\text{sat}} = y_k / n_k$ for each pattern $k$.
-R's `deviance()` correctly computes $2(\llik_{\text{sat}} - \llik(\hat\beta))$
+R's `deviance()` correctly computes $2\devof{\satllik}{\llikf{\evb}}$
 using this grouping:
 
 $$
