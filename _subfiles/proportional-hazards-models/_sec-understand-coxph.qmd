@@ -26,7 +26,7 @@ we will indicate this dependence by extending our notation for hazard:
 {{< slidebreak >}}
 
 The [hazard ratio](#def-hazard-ratio) in a [proportional hazards model](#def-ph-model) is the same at every time $t$,
-so we can write it without $t$:
+so we can [denote](@mcs:def-denotes) it without $t$:
 
 $$\hrf{t \given \vx : \vxs} = \hrf{\vx : \vxs}$$ {#eq-hr-ph-shorthand}
 

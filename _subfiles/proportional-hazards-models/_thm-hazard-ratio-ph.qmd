@@ -1,6 +1,6 @@
 :::{#thm-hazard-ratio-ph}
 
-#### The hazard ratio is the exponential of $\diffvx \cdot \vb$ at every time
+#### The hazard ratio is the exponential of $\dprod{\diffvx}{\vb}$ at every time
 
 In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
 the [hazard ratio](#def-hazard-ratio) comparing [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
@@ -39,7 +39,7 @@ $$
 \ea
 $$ {#eq-hazard-ratio-under-proportional-hazards-2}
 
-The second and third steps prove @cor-hazard-ratio-diffloghaz again,
+The second and third steps repeat the proof of @cor-hazard-ratio-diffloghaz,
 and the fourth step uses @lem-diffloghaz-ph.
 
 :::
