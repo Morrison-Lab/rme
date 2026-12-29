@@ -12,7 +12,9 @@ $$ {#eq-exm-mixed-model}
 
 The [fixed effects](#def-fixed-effect) are $\b_0 = 120$ and $\b_1 = -8$ mmHg,
 and the patients' [random effects](#def-random-effect) are $\alpha_i \siid \ndist{0, 10^2}$.
-Suppose that patient 3 takes the drug, so that $\predvar_{3j} = 1$,
+The [errors](@sds:def-noise) $\epsilon_{ij}$ have mean zero.
+Suppose that patient 3 takes the drug,
+so that $\predvar_{3j} = 1$,
 and that this patient's random effect is $\alpha_3 = 7$ mmHg.
 Then the [mean](@pds:def-expectation) blood pressure of patient 3 is
 
