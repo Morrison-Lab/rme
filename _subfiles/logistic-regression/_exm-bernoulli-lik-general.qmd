@@ -3,8 +3,8 @@
 
 <!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
 
-Suppose that three [observations](@sds:def-observation) have the outcomes 1, 0 and 1,
-and that their event [probabilities](@pds:def-probability) are 0.8, 0.3 and 0.6.
+Suppose that three [observations](@sds:def-observation) have the [outcomes](#def-outcome) 1, 0, and 1,
+and that their [event probabilities](@pds:def-probability) are 0.8, 0.3, and 0.6.
 The second observation is a non-event,
 so its [likelihood factor](@sds:def-lik-factor) is $1 - 0.3 = 0.7$.
 According to @eq-bernoulli-lik-general,
@@ -13,7 +13,7 @@ the [likelihood](@sds:def-lik) is:
 $$
 \ba
 \Likf{\vprob}
-&= \prob_1 \paren{1 - \prob_2} \prob_3
+&= \prob_1 \devof{1}{\prob_2} \prob_3
 && \text{(one factor per observation)}
 \\ &= 0.8 \times 0.7 \times 0.6
 && \text{(substitute the probabilities)}

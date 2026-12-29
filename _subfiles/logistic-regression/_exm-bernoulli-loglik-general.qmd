@@ -3,8 +3,8 @@
 
 <!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
 
-Take the three outcomes and event [probabilities](@pds:def-probability) of @exm-bernoulli-lik-general.
-R computes the logarithms of the three [likelihood factors](@sds:def-lik-factor):
+Take the three [outcomes](#def-outcome) and [event probabilities](@pds:def-probability) of @exm-bernoulli-lik-general.
+R computes the [logarithms](@mds:def-natural-log) of the three [likelihood factors](@sds:def-lik-factor):
 
 ```{r}
 #| label: exm-bernoulli-loglik-general-calc
@@ -14,6 +14,9 @@ ex_log_factors <- log(ex_factors) |>
   round(4)
 ex_log_factors
 ex_loglik <- sum(ex_log_factors)
+ex_lik <- prod(ex_factors)
+log_of_lik <- log(ex_lik) |>
+  round(4)
 ```
 
 According to @eq-bernoulli-loglik-general,
@@ -33,6 +36,6 @@ $$
 \ea
 $$ {#eq-bernoulli-loglik-exm}
 
-The logarithm of the [likelihood](@sds:def-lik) 0.336 is the same number,
-up to rounding: `r round(log(0.336), 4)`.
+The logarithm of the [likelihood](@sds:def-lik) `r ex_lik` is the same number,
+up to rounding: `r log_of_lik`.
 :::

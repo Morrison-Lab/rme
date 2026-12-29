@@ -7,11 +7,11 @@ Then:
 $$
 \ba
 \llik_i\paren{\prob_i}
-&= \logf{\prob_i^{\outvar_i} \paren{1-\prob_i}^{1-\outvar_i}}
+&= \logf{\prob_i^{\outvar_i} \devof{1}{\prob_i}^{1-\outvar_i}}
 \\ &\quad \text{(substitute the likelihood factor)}
-\\ &= \logf{\prob_i^{\outvar_i}} + \logf{\paren{1-\prob_i}^{1-\outvar_i}}
+\\ &= \logf{\prob_i^{\outvar_i}} + \logf{\devof{1}{\prob_i}^{1-\outvar_i}}
 \\ &\quad \text{(log of a product)}
-\\ &= \outvar_i \logf{\prob_i} + \paren{1-\outvar_i} \logf{1-\prob_i}
+\\ &= \outvar_i \logf{\prob_i} + \devof{1}{\outvar_i} \logf{1-\prob_i}
 \\ &\quad \text{(log of a power)}
 \ea
 $$ {#eq-bernoulli-loglik-component}
@@ -29,7 +29,7 @@ $$
 \\ &\quad \text{(log of a product)}
 \\ &= \sumin \llik_i\paren{\prob_i}
 \\ &\quad \text{(definition of } \llik_i \text{)}
-\\ &= \sumin \paren{\outvar_i \logf{\prob_i} + \paren{1-\outvar_i} \logf{1-\prob_i}}
+\\ &= \sumin \paren{\outvar_i \logf{\prob_i} + \devof{1}{\outvar_i} \logf{1-\prob_i}}
 \\ &\quad \text{(substitute } \llik_i\paren{\prob_i} \text{)}
 \ea
 $$ {#eq-sol-bernoulli-loglik}

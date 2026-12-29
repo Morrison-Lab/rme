@@ -9,7 +9,7 @@ $\logf{\prob_i}$ for each [event](@pds:def-event),
 and $\logf{1 - \prob_i}$ for each non-event:
 
 $$
-\llikf{\vprob} = \sumin \paren{\outvar_i \logf{\prob_i} + \paren{1-\outvar_i} \logf{1-\prob_i}}
+\llikf{\vprob} = \sumin \paren{\outvar_i \logf{\prob_i} + \devof{1}{\outvar_i} \logf{1-\prob_i}}
 $$ {#eq-bernoulli-loglik-general}
 :::
 

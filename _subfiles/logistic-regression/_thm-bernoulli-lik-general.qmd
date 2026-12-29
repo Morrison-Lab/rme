@@ -1,16 +1,16 @@
 :::{#thm-bernoulli-lik-general}
 #### The likelihood of independent binary outcomes is a product of event and non-event probabilities
 
-Let $\Outvar_1, \ldots, \Outvar_{\nobs}$ be mutually [independent](@pds:def-indpt) [binary outcomes](@sds:def-binary-var),
+Let $\Outvar_1, \ldots, \Outvar_{\nobs}$ be [mutually independent](@pds:def-indpt) [binary outcomes](@sds:def-binary-var),
 and let $\prob_i$ be the [probability](@pds:def-probability) that $\Outvar_i = 1$,
 which can be different for each [observation](@sds:def-observation) $i$.
-Then the [likelihood](@sds:def-lik) of the observed values $\outvar_1, \ldots, \outvar_{\nobs}$
+Then the [likelihood](@sds:def-lik) of the [observed values](@pds:def-realization) $\outvar_1, \ldots, \outvar_{\nobs}$
 is the product of one factor per observation:
 $\prob_i$ for each [event](@pds:def-event),
 and $1 - \prob_i$ for each non-event:
 
 $$
-\Likf{\vprob} = \prodin \prob_i^{\outvar_i} \paren{1-\prob_i}^{1-\outvar_i}
+\Likf{\vprob} = \prodin \prob_i^{\outvar_i} \devof{1}{\prob_i}^{1-\outvar_i}
 $$ {#eq-bernoulli-lik-general}
 :::
 
