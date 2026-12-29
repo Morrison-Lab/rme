@@ -1,0 +1,3 @@
+::: notes
+The corresponding log-likelihood is:
+:::

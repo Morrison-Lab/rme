@@ -1,0 +1,9 @@
+::: notes
+Typically, survival analyses assume that censoring is non-informative
+(@def-noninformative-censoring);
+in particular, $C$ and $T$ are mutually
+[independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+
+Then the joint likelihood $\p(Y,D)$ factors into the product
+$\p(Y), \p(D)$, and the likelihood reduces to:
+:::

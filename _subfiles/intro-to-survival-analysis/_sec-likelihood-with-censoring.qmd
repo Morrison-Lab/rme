@@ -35,22 +35,7 @@ $$
 
 ---
 
-::: notes
-The simplified likelihood formulation is incomplete because it omits the censoring mechanism. We also observed whether or not the
-observation was censored. Let $C$ denote the time when censoring would
-occur (if the event did not occur first); let $f_C(y)$ and $S_C(y)$ be
-the corresponding density and survival functions for the censoring
-event.
-
-Let $Y$ denote the time when observation ended (either by censoring or
-by the event of interest occurring), and let $D$ be an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable)
-variable for the event occurring at $Y$ (so $D=0$ represents a censored
-observation and $D=1$ represents an uncensored observation). In other
-words, let $Y \eqdef  \min(T,C)$ and
-$D \eqdef  \indiccb{T \le C}$.
-
-Then the complete likelihood of the observed data $(Y,D)$ is:
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-1.qmd >}}
 
 $$
 \begin{aligned}
@@ -70,37 +55,32 @@ $$
 
 {{< slidebreak >}}
 
-::: notes
-Typically, survival analyses assume that censoring is non-informative
-(@def-noninformative-censoring);
-in particular, $C$ and $T$ are mutually
-[independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
-
-Then the joint likelihood $\p(Y,D)$ factors into the product
-$\p(Y), \p(D)$, and the likelihood reduces to:
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-2.qmd >}}
 
 $$
 \begin{aligned}
-\Lik(y,d)
-&= \sb{\p(T=y,C> y)}^d\cdot
-\sb{\p(T>y,C=y)}^{1-d}\\
-&= \sb{\p(T=y)\p(C> y)}^d\cdot
-\sb{\p(T>y)\p(C=y)}^{1-d}\\
-&= \sb{\pdf_T(y)\surv_C(y)}^d\cdot
-\sb{\surv(y)\pdf_C(y)}^{1-d}\\
-&= \sb{\pdf_T(y)^d \surv_C(y)^d}\cdot
-\sb{\surv_T(y)^{1-d} \pdf_C(y)^{1-d}}\\
-&= \paren{\pdf_T(y)^d \cdot \surv_T(y)^{1-d}}\cdot
-\paren{\pdf_C(y)^{1-d} \cdot \surv_C(y)^{d}}
+\Lik(\outvar,d)
+&= \sb{\p(T=\outvar,C> \outvar)}^d\cdot
+\sb{\p(T>\outvar,C=\outvar)}^{1-d}
+&& \text{(joint likelihood from the previous display)}\\
+&= \sb{\p(T=\outvar)\P(C> \outvar)}^d\cdot
+\sb{\P(T>\outvar)\p(C=\outvar)}^{1-d}
+&& \text{(independence of $T$ and $C$)}\\
+&= \sb{\pdf_T(\outvar)\surv_C(\outvar)}^d\cdot
+\sb{\surv(\outvar)\pdf_C(\outvar)}^{1-d}
+&& \text{(definitions of the density and survival functions)}\\
+&= \sb{\pdf_T(\outvar)^d \surv_C(\outvar)^d}\cdot
+\sb{\surv_T(\outvar)^{1-d} \pdf_C(\outvar)^{1-d}}
+&& \text{(power of a product)}\\
+&= \paren{\pdf_T(\outvar)^d \cdot \surv_T(\outvar)^{1-d}}\cdot
+\paren{\pdf_C(\outvar)^{1-d} \cdot \surv_C(\outvar)^{d}}
+&& \text{(regroup factors by variable)}
 \end{aligned}
-$$
+$$ {#eq-likelihood-noninformative-factorization}
 
 ---
 
-::: notes
-The corresponding [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is:
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-3.qmd >}}
 
 $$
 \begin{aligned}
@@ -125,9 +105,7 @@ parameters.
 
 ---
 
-::: notes
-The corresponding [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is:
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-4.qmd >}}
 
 $$
 \begin{aligned}
@@ -158,11 +136,7 @@ $$
 
 ---
 
-::: notes
-As long as $\theta_C$ and $\theta_T$ don't share any parameters, then if
-censoring is non-informative, the [partial derivative](https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative) with respect to
-$\theta_T$ is:
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-5.qmd >}}
 
 $$
 \begin{aligned}
@@ -199,11 +173,7 @@ $$
 
 ---
 
-::: notes
-Thus, the [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for $\theta_T$ won't depend on $\theta_C$, and we can
-ignore the distribution of $C$ when estimating the parameters of
-$f_T(t)=p(T=t)$.
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-6.qmd >}}
 
 Then:
 
@@ -218,18 +188,11 @@ $$
 \end{aligned}
 $$
 
-::: notes
-Specifically, if the event occurred at time $y$ (i.e., if $d=1$), then the
-likelihood of $(Y,D) = (y,d)$ is equal to the [hazard function](#def-hazard) at $y$
-times the survival function at $y$. Otherwise, the likelihood is equal
-to just the survival function at $y$.
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-7.qmd >}}
 
 ---
 
-::: notes
-The corresponding log-likelihood is:
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-8.qmd >}}
 
 $$
 \begin{aligned}
@@ -242,9 +205,4 @@ $$
 \end{aligned}
 $$
 
-::: notes
-In other words, the log-likelihood contribution from a single
-observation $(Y,D) = (y,d)$ is equal to the negative [cumulative hazard](#def-cuhaz)
-at $y$, plus the log of the hazard at $y$ if the event occurred at time
-$y$.
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-9.qmd >}}
