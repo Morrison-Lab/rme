@@ -117,7 +117,8 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
 - Use the short forms on lines that you write or edit.
   Do not sweep the older links.
 - `_extensions/Morrison-Lab/qwx/` is vendored: fix a filter in `qwx`, not here,
-  and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here.
+  and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here:
+  each gha list it names also updates the lab extensions that this site has.
 
 ### Math Notation
 - Use custom macros from `latex-macros/macros.qmd` instead of raw LaTeX
