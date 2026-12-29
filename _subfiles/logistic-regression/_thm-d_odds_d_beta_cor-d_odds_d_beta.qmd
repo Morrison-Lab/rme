@@ -17,6 +17,9 @@ $$ {#eq-d-odds-d-beta-prob}
 
 ::: proof
 
+The first step is @thm-d_odds_d_beta,
+and the second writes the [odds](#def-odds) in terms of the [probability](@pds:def-probability):
+
 $$
 \ba
 \derivf{\odds}{\vb}
