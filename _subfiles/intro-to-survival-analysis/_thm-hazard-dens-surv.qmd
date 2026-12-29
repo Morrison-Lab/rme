@@ -4,7 +4,7 @@
 <!-- local-definition-ok: rme's survival chapters state the hazard as a conditional density of the event time, and this proof starts from that definition; pds proves the version for any continuous random variable -->
 
 Suppose that the [event](@pds:def-event) time $T$ is a [continuous random variable](@pds:def-continuous-rv)
-whose [density function](@pds:def-pdf) $\pdf$ is [continuous at](@mds:def-continuous) time $t$.
+with [density function](@pds:def-pdf) $\pdf$.
 Suppose also that the [survival function](#def-surv-fn) $\surv(t)$ is positive.
 Then the [hazard](#def-hazard) at time $t$ is the [density](@pds:def-pdf) $\pdf(t)$
 divided by $\surv(t)$:
@@ -18,32 +18,25 @@ $$ {#eq-hazard-dens-surv}
 {{< slidebreak >}}
 
 ::: proof
-The first step reads the [conditional density](@pds:def-cond-pdf) in @def-hazard
-as a [limit](@mds:def-limit) of [conditional probabilities](@pds:def-conditional-prob).
-The third uses @lem-joint-prob-same-var,
-and the fifth uses the [density as a limit](@pds:thm-density-limit).
+In this proof, $\p$ is a [density](@pds:def-pdf) and $\Pr$ is a [probability](@pds:def-probability).
+The second step uses the [conditional density given an event](@pds:def-cond-mixed),
+and the third uses @lem-joint-prob-same-var.
 
 $$
 \ba
 \haz(t)
 &\eqdef \condp{T = t}{T \ge t}
 \\ &\quad \text{(definition of the hazard)}
-\\ &= \lim_{\change \downarrow 0} \frac{\condPr{T \in [t, t + \change)}{T \ge t}}{\change}
-\\ &\quad \text{(conditional density as a limit)}
-\\ &= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Prf{T \in [t, t + \change),\ T \ge t}}{\Prf{T \ge t}}
-\\ &\quad \text{(definition of conditional probability)}
-\\ &= \lim_{\change \downarrow 0} \frac{1}{\change} \cd \frac{\Prf{T \in [t, t + \change)}}{\Prf{T \ge t}}
-\\ &\quad \text{(the interval is part of } T \ge t \text{)}
-\\ &= \frac{1}{\Prf{T \ge t}} \cd \lim_{\change \downarrow 0} \frac{\Prf{T \in [t, t + \change)}}{\change}
-\\ &\quad \text{(} \Prf{T \ge t} \text{ does not depend on } \change \text{)}
-\\ &= \frac{1}{\Prf{T \ge t}} \cd \pdf(t)
-\\ &\quad \text{(density as a limit)}
-\\ &= \frac{1}{\Prf{T > t}} \cd \pdf(t)
+\\ &= \frac{\p(T = t,\ T \ge t)}{\Prf{T \ge t}}
+\\ &\quad \text{(definition of conditional density)}
+\\ &= \frac{\p(T = t)}{\Prf{T \ge t}}
+\\ &\quad \text{(} T = t \text{ gives } T \ge t \text{)}
+\\ &= \frac{\pdf(t)}{\Prf{T \ge t}}
+\\ &\quad \text{(notation for the density)}
+\\ &= \frac{\pdf(t)}{\Prf{T > t}}
 \\ &\quad \text{(} \Prf{T = t} = 0 \text{ for a continuous } T \text{)}
-\\ &= \frac{1}{\surv(t)} \cd \pdf(t)
-\\ &\quad \text{(definition of the survival function)}
 \\ &= \frac{\pdf(t)}{\surv(t)}
-\\ &\quad \text{(multiply)}
+\\ &\quad \text{(definition of the survival function)}
 \ea
 $$ {#eq-prf-hazard-dens-surv}
 

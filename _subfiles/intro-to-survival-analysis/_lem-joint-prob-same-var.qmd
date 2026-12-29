@@ -1,20 +1,32 @@
 :::{#lem-joint-prob-same-var}
 
-#### An interval that starts at time $t$ is part of the event $T \ge t$
+#### Adding $T \ge t$ to $T = t$ does not change the density
 
-Let $T$ be an [event](@pds:def-event) time,
-and let $\change$ be a positive number.
-The [probability](@pds:def-probability) that $T$ is in the [interval](@mcs:def-interval) from $t$ up to $t + \change$ and is also at least $t$
-is the probability that it is in the interval:
+Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event).
+The [joint density](@pds:def-joint-density-mass) of $T = t$ and $T \ge t$
+is the [density](@pds:def-pdf) of $T$ at $t$:
 
 $$
-\Prf{T \in [t, t + \change),\ T \ge t} = \Prf{T \in [t, t + \change)}
+\p(T = t,\ T \ge t) = \p(T = t)
 $$ {#eq-joint-prob-same-var}
 
 :::
 
 ::: proof
-Every time in the [interval](@mcs:def-interval) $[t, t + \change)$ is at least $t$,
-so the first [event](@pds:def-event) is a [subset of](@mcs:def-subset) the second.
-The [subset property](@pds:thm-prob-subset) then gives @eq-joint-prob-same-var.
+Whenever $T = t$ holds, $T \ge t$ holds too.
+So $\set{T = t}$ is a [subset of](@mcs:def-subset) $\set{T \ge t}$,
+and requiring both is the same as requiring $T = t$:
+
+$$
+\ba
+\p(T = t,\ T \ge t)
+&= \p(\set{T = t} \cap \set{T \ge t})
+\\ &\quad \text{(the comma means "and")}
+\\ &= \p(\set{T = t})
+\\ &\quad \text{(} \set{T = t} \text{ is a subset of } \set{T \ge t} \text{)}
+\\ &= \p(T = t)
+\\ &\quad \text{(notation for the density)}
+\ea
+$$ {#eq-prf-joint-prob-same-var}
+
 :::
