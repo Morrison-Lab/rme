@@ -69,8 +69,7 @@ ggplot2::ggplot(us_hazard_ratios) +
   ggplot2::labs(
     x = "Age (years)",
     y = "Hazard ratio, males to females"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Hazard ratio](#def-hazard-ratio) of death by age, comparing males to females at 2004 US death [rates](@mds:def-rate).

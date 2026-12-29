@@ -67,8 +67,7 @@ ggplot(
   labs(
     x = "Time, t (years)",
     y = expression("Survival probability, " * S(t))
-  ) +
-  theme_bw()
+  )
 ```
 
 Survival function $\surv(t)$.
@@ -99,8 +98,7 @@ ggplot(
   labs(
     x = "Probability, p",
     y = expression("Survival time, " * S^-1 * (p))
-  ) +
-  theme_bw()
+  )
 ```
 
 Inverse survival function $\surv^{-1}(p)$.

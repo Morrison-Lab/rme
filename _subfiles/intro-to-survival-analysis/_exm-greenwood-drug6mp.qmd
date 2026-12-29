@@ -43,8 +43,7 @@ ggplot2::ggplot(km_drug_arm_steps) +
     linewidth = 1
   ) +
   ggplot2::expand_limits(y = 0) +
-  ggplot2::labs(x = "Time in remission (weeks)", y = "Survival probability") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Time in remission (weeks)", y = "Survival probability")
 ```
 
 [Kaplan-Meier estimate](#def-KM-estimator) of the time in remission for the 6-MP patients.

@@ -16,8 +16,7 @@ tidyr::expand_grid(rate = rates, time = times) |>
   ggplot() +
   aes(x = time, y = survival, color = rate) +
   geom_line() +
-  labs(x = "Time (t)", y = "Survival probability, S(t)", color = rate_symbol) +
-  theme_bw()
+  labs(x = "Time (t)", y = "Survival probability, S(t)", color = rate_symbol)
 ```
 
 [Survival functions](#def-surv-fn) $\surv(t) = \ef{-\rate t}$

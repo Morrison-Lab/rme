@@ -49,8 +49,7 @@ ggplot() +
   ) +
   annotate("point", x = touch_time, y = touch_surv, size = 3) +
   xlim(0, 3) +
-  labs(x = "Time (t)", y = "Survival probability, S(t)") +
-  theme_bw()
+  labs(x = "Time (t)", y = "Survival probability, S(t)")
 ```
 
 [Survival function](#def-surv-fn) of an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) 1,

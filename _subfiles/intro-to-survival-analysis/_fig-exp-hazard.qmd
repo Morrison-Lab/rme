@@ -15,8 +15,7 @@ tidyr::expand_grid(rate = rates, time = times) |>
   ggplot() +
   aes(x = time, y = hazard, color = rate) +
   geom_line() +
-  labs(x = "Time (t)", y = "Hazard, h(t)", color = rate_symbol) +
-  theme_bw()
+  labs(x = "Time (t)", y = "Hazard, h(t)", color = rate_symbol)
 ```
 
 [Hazard functions](#def-hazard) $\haz(t) = \rate$

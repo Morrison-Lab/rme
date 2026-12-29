@@ -38,8 +38,7 @@ na_6mp_steps |>
   ggplot2::labs(
     x = "Time in remission (weeks)",
     y = "Estimated probability of remission"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Nelson-Aalen estimate of the survival function](#def-na-surv-est) for the 21 patients who received 6-MP.

@@ -35,8 +35,7 @@ ggplot(drug6mp) +
     color = "white"
   ) +
   scale_x_continuous(breaks = relapse_breaks) +
-  labs(x = "Time in remission (weeks)", y = "Number of children") +
-  theme_bw()
+  labs(x = "Time in remission (weeks)", y = "Number of children")
 ```
 
 Time in remission for the `r nrow(drug6mp)` children who took the placebo.

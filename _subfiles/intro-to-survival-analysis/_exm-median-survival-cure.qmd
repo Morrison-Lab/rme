@@ -46,8 +46,7 @@ ggplot2::ggplot() +
   ) +
   ggplot2::geom_hline(yintercept = 0.5, linetype = "dashed") +
   ggplot2::ylim(0, 1) +
-  ggplot2::labs(x = "Time, t (years)", y = "Survival probability, S(t)") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Time, t (years)", y = "Survival probability, S(t)")
 ```
 
 [Survival function](#def-surv-fn) of the [population](@sds:def-population) in @exm-median-survival-cure,

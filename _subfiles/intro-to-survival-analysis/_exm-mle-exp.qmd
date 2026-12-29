@@ -52,8 +52,7 @@ exp_loglik <- function(haz) log(haz) * exp_events - haz * exp_time
 ggplot2::ggplot() +
   ggplot2::geom_function(fun = exp_loglik, xlim = c(0.01, 0.3)) +
   ggplot2::geom_vline(xintercept = exp_mle, linetype = "dotted") +
-  ggplot2::labs(x = "Hazard (events per year)", y = "Log-likelihood") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Hazard (events per year)", y = "Log-likelihood")
 ```
 
 [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [hazard](#def-hazard) for the five people in @exm-mle-exp.
