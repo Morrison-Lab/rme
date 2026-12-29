@@ -69,16 +69,7 @@ we first look at a model with gestational age $a$ as its only [covariate](@sds:d
 
 {{< slidebreak >}}
 
-The [standard error](@sds:def-SE) of $\emean(a)$ is the [square root](@mds:def-square-root) of the [variance](@pds:def-variance) in @eq-var-fitted-slr.
-Replacing $\s$ with its [estimate](@sds:def-estimate) $\es$ gives the [estimated standard error](@sds:def-estimated-standard-error):
-
-$$
-\HSE{\emean(a)}
-= \es \sqrt{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}
-$$ {#eq-se-fitted-slr}
-
-It increases as $a$ moves away from $\smean{a}$ in either direction,
-because $\sqf{a - \smean{a}}$ does.
+{{< include _subfiles/Linear-models-overview/_prp-se-fitted-slr.qmd >}}
 
 {{< slidebreak >}}
 
@@ -90,15 +81,23 @@ because $\sqf{a - \smean{a}}$ does.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_prp-slr-line-through-means.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-slr-line-through-means-bw.qmd >}}
+
+{{< slidebreak >}}
+
 Intuitively, the fitted line is "anchored" at the center of the data:
-in simple linear regression with an intercept,
-the OLS fitted line passes exactly through the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) point $(\bar{a}, \bar{y})$,
-so the estimated mean at $\bar{a}$ is relatively stable across different samples.
-Moving away from $\bar{a}$,
+according to @prp-slr-line-through-means,
+the line passes exactly through $(\smean{a}, \outbar)$, whose coordinates are the two [sample means](@sds:def-sample-mean),
+so the [estimated](@sds:def-estimate) mean at $\smean{a}$ is relatively stable across different [samples](@sds:def-sample).
+Moving away from $\smean{a}$,
 small changes in the estimated slope
 cause the fitted line to "pivot" around that anchor,
 producing larger changes in the predicted mean
-the further $a$ is from $\bar{a}$.
+the further $a$ is from $\smean{a}$.
 
 Additionally, there is typically more nearby data near the center of the covariate range,
 so we have more information about the true mean response there.

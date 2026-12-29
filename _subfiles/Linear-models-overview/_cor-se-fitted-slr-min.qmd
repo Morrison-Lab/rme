@@ -1,15 +1,15 @@
 :::{#cor-se-fitted-slr-min}
 #### The confidence band of a simple linear regression is narrowest at the average covariate value
 
-Suppose that the conditions of @thm-var-fitted-slr hold,
-and that there are at least three [observations](@sds:def-observation).
+Suppose that the conditions of @prp-se-fitted-slr hold in a [Gaussian linear regression model](#def-lm-general-form).
+Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of the [$t$ distribution](@sds:def-t-dist) with $\nobs - 2$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
 Then the 95% [confidence interval](#thm-ci-mean) for the [mean](@pds:def-expectation) $\mean(a)$ is narrowest at the average [covariate](@sds:def-covariate) value.
 In symbols, its [half-width](@sds:def-margin-error) at every value $a$ is at least its half-width at $\smean{a}$:
 
 $$
-t_{\nobs-2}(0.975) \cdot \HSE{\emean(a)}
+\quantilef{0.975} \cd \eSEf{\emean(a)}
 \ge
-t_{\nobs-2}(0.975) \cdot \HSE{\emean(\smean{a})}
+\quantilef{0.975} \cd \eSEf{\emean(\smean{a})}
 $$ {#eq-ci-narrowest}
 :::
 
