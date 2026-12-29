@@ -2,32 +2,84 @@
 
 #### A marginal mean under an identity link with an interaction
 
-Suppose
-$\eta_0 = 0.1$, $\b_X = 0.05$, $\b_C = 0.1$ and $\b_{XC} = 0.02$,
-and $\Ef{C|X=x} = 1 + 0.5 x$,
-so that $\gamma_0 = 1$ and $\gamma_x = 0.5$.
-The code below computes $\Ef{Y|X=2}$ by substituting $\Ef{C|X=2}$ into the model,
-and from the formula of @thm-marginal-mean-nonindep-interaction:
-
 ```{r}
 #| label: exm-marginal-mean-nonindep-interaction-calc
-#| code-fold: show
-ex_eta0 <- 0.1
-ex_bX <- 0.05
-ex_bC <- 0.1
+#| include: false
 ex_bXC <- 0.02
-ex_g0 <- 1
-ex_gx <- 0.5
-ex_x <- 2
-ex_ec <- ex_g0 + ex_gx * ex_x
-ex_direct <- ex_eta0 + ex_bX * ex_x + ex_bC * ex_ec + ex_bXC * ex_x * ex_ec
-ex_formula <- (ex_eta0 + ex_bC * ex_g0) +
-  (ex_bX + ex_bC * ex_gx + ex_bXC * ex_g0) * ex_x +
-  ex_bXC * ex_gx * ex_x^2
+ex_slope0 <- ex_slope + ex_bXC * ex_g0
+ex_quad <- ex_bXC * ex_gx
+ex_x_sq <- ex_x^2
+ex_prod_int <- ex_slope0 * ex_x
+ex_quad_term <- ex_quad * ex_x_sq
+ex_formula_int <- ex_int + ex_prod_int + ex_quad_term
+ex_direct_int <- ex_direct + ex_bXC * ex_x * ex_ec
 ```
 
-The direct calculation gives `r ex_direct`
-and the formula gives `r ex_formula`,
-so the two agree.
+Take the values of @exm-marginal-mean-nonindep,
+and add an [interaction term](#def-interaction-term)
+with [coefficient](#def-interaction-coefficient) $\b_{\Predvar C} = `r ex_bXC`$.
+Then @thm-marginal-mean-nonindep-interaction gives the [marginal](@pds:def-marginal) mean at $\predvar = `r ex_x`$:
+
+$$
+\ba
+&\condE{\Outvar}{\Predvar=`r ex_x`}
+\\ &= (\eta_0 + \b_C\gamma_0)
++ (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) \cdot `r ex_x`
++ \b_{\Predvar C}\gamma_\predvar \cdot `r ex_x`^2
+\\ &\quad \text{(marginal mean)}
+\\ &= (`r ex_eta0` + `r ex_bC` \cdot `r ex_g0`)
++ (`r ex_bX` + `r ex_bC` \cdot `r ex_gx` + `r ex_bXC` \cdot `r ex_g0`) \cdot `r ex_x`
++ `r ex_bXC` \cdot `r ex_gx` \cdot `r ex_x`^2
+\\ &\quad \text{(substitute the values)}
+\\ &= `r ex_int` + `r ex_slope0` \cdot `r ex_x` + `r ex_quad` \cdot `r ex_x_sq`
+\\ &\quad \text{(simplify each coefficient and the square)}
+\\ &= `r ex_int` + `r ex_prod_int` + `r ex_quad_term`
+\\ &\quad \text{(multiply)}
+\\ &= `r ex_formula_int`
+\\ &\quad \text{(add)}
+\ea
+$$ {#eq-exm-marginal-mean-nonindep-interaction}
+
+We can check this value in the model itself.
+At $\predvar = `r ex_x`$, the mean of $C$ is `r ex_ec`.
+The [risk](#def-risk-epi) at $c = `r ex_ec`$ is
+$`r ex_eta0` + `r ex_bX` \cdot `r ex_x` + `r ex_bC` \cdot `r ex_ec` + `r ex_bXC` \cdot `r ex_x` \cdot `r ex_ec` = `r ex_direct_int`$,
+the same number.
+
+In @fig-marginal-mean-nonindep-interaction,
+the mean is a straight line at each value of $c$,
+but it curves upward after averaging over $C$.
+
+:::{#fig-marginal-mean-nonindep-interaction}
+
+```{r}
+#| label: marginal-mean-nonindep-interaction-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Mean outcome against x from 0 to 4. Three straight lines fan out:
+#|   at c = 1 from 0.2 to 0.48, at c = 2 from 0.3 to 0.66, and at
+#|   c = 3 from 0.4 to 0.84. A fourth, solid curve, averaged
+#|   over C, bends upward. It starts on the c = 1 line at x = 0, crosses the c = 2
+#|   line at x = 2, and ends on the c = 3 line at x = 4.
+marg_lines_int <- marg_lines |>
+  dplyr::mutate(mean = mean + ex_bXC * x * c)
+marg_average_int <- marg_average |>
+  dplyr::mutate(mean = ex_int + ex_slope0 * x + ex_quad * x^2)
+dplyr::bind_rows(marg_lines_int, marg_average_int) |>
+  ggplot() +
+  aes(x = x, y = mean, color = line, linetype = line) +
+  geom_line(linewidth = 1) +
+  expand_limits(y = 0) +
+  scale_linetype_manual(values = marg_linetypes) +
+  labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Mean of $\Outvar$ against $\predvar$ in an [identity-link](#def-link-function) model with an [interaction](#def-interaction-term),
+at three values of $C$ and averaged over $C$.
+The mean of $C$ rises from 1 at $\predvar = 0$ to 3 at $\predvar = 4$.
+
+:::
 
 :::

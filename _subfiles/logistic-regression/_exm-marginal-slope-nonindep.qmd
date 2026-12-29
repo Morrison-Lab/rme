@@ -2,26 +2,27 @@
 
 #### A marginal slope under an identity link
 
-Take the parameter values of @exm-marginal-mean-nonindep.
-Because the marginal mean is linear in $x$,
-the change in $\Ef{Y|X=x}$ from $x = 2$ to $x = 3$ equals its slope.
-The code below computes that change,
-and the slope from @cor-marginal-slope-nonindep:
+<!-- no-figure: the example computes one number, a slope, from three given numbers -->
 
-```{r}
-#| label: exm-marginal-slope-nonindep-calc
-#| code-fold: show
-ex_marginal_mean <- function(x) {
-  (0.1 + 0.1 * 1) + (0.05 + 0.1 * 0.5) * x
-}
-ex_change <- ex_marginal_mean(3) - ex_marginal_mean(2)
-ex_slope <- 0.05 + 0.1 * 0.5
-```
+Take the values of @exm-marginal-mean-nonindep,
+where $\b_\Predvar = `r ex_bX`$, $\b_C = `r ex_bC`$, and $\gamma_\predvar = `r ex_gx`$.
+Then @cor-marginal-slope-nonindep gives the [marginal](@pds:def-marginal) [slope](@mds:def-slope):
 
-The change is `r round(ex_change, 4)`
-and the slope formula gives `r ex_slope`,
-so the two agree.
-The slope exceeds the conditional slope $\b_X = 0.05$,
-because $\b_C \gamma_x = 0.05$ is positive.
+$$
+\ba
+\deriv{\predvar}\condE{\Outvar}{\Predvar=\predvar}
+&= \b_\Predvar + \b_C \gamma_\predvar
+&& \text{(marginal slope)}
+\\ &= `r ex_bX` + `r ex_bC` \cdot `r ex_gx`
+&& \text{(substitute the values)}
+\\ &= `r ex_bX` + `r ex_extra`
+&& \text{(multiply)}
+\\ &= `r ex_slope`
+&& \text{(add)}
+\ea
+$$ {#eq-exm-marginal-slope-nonindep}
+
+The marginal slope is larger than the slope $\b_\Predvar = `r ex_bX`$,
+because $\b_C \gamma_\predvar = `r ex_extra`$ is positive.
 
 :::

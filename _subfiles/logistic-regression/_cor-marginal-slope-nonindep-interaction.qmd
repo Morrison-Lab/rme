@@ -1,18 +1,22 @@
 :::{#cor-marginal-slope-nonindep-interaction}
 
-#### Marginal slope under an identity link with an interaction
+#### An interaction can make the marginal slope change with the covariate
 
-Under the assumptions of @thm-marginal-mean-nonindep-interaction:
+Under its assumptions,
+@thm-marginal-mean-nonindep-interaction implies that
+the [marginal](@pds:def-marginal) [slope](@mds:def-slope) $\deriv{\predvar}\condE{\Outvar}{\Predvar=\predvar}$ is linear in $\predvar$:
 
 $$
-\deriv{x}\Ef{Y|X=x}
-= (\b_X + \b_C\gamma_x + \b_{XC}\gamma_0) + 2\b_{XC}\gamma_x x
-$$
+\deriv{\predvar}\condE{\Outvar}{\Predvar=\predvar}
+= (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) + 2\b_{\Predvar C}\gamma_\predvar \predvar
+$$ {#eq-marginal-slope-nonindep-interaction}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-This proof is the solution to @exr-marginal-model-non-indep-interaction, worked in @sol-marginal-model-non-indep-interaction.
+This proof is the solution to @exr-marginal-model-non-indep-interaction, worked in @sol-marginal-model-non-indep-interaction. <!-- check-solution-citations: allow -->
 
 :::
