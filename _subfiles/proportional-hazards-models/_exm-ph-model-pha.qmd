@@ -1,0 +1,38 @@
+:::{#exm-ph-model-pha}
+
+#### One hazard ratio for all times
+
+<!-- no-figure: the example puts two covariate patterns into a formula -->
+
+In @exm-risk-score, $\ef{\regcoef_1} = 2$ for exposure
+and $\ef{\regcoef_2} = 1.5$ for each decade of age above 50.
+An exposed subject aged 60 has the [covariate pattern](@sds:def-covariate-pattern) $\vx_1 = \tp{(1, 1)}$,
+and an unexposed subject aged 70 has $\vx_2 = \tp{(0, 2)}$.
+According to @cor-ph-model-pha,
+the [hazard ratio](#def-hazard-ratio) between these two subjects is:
+
+$$
+\ba
+\hrf{\vx_1, \vx_2}
+&= \expf{\regcoef_1 \cd \paren{1 - 0} + \regcoef_2 \cd \paren{1 - 2}}
+&& \text{(substitute the two patterns)}
+\\
+&= \expf{\regcoef_1 - \regcoef_2}
+&& \text{(subtract and multiply)}
+\\
+&= \frac{\ef{\regcoef_1}}{\ef{\regcoef_2}}
+&& \text{(exponential of a difference)}
+\\
+&= \frac{2}{1.5}
+&& \text{(substitute the two values)}
+\\
+&\approx 1.33
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-ph-model-pha}
+
+At every time,
+the [hazard](#def-hazard) of the exposed subject is 1.33 times the hazard of the unexposed subject,
+whatever the [baseline hazard](#def-base-hazard) is.
+
+:::

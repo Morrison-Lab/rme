@@ -3,25 +3,3 @@ Alternatively, we could define $\regcoef_0(t) \eqdef \logf{\basehazf{t}}$, and t
 $$
 \condloghaz{t}{\vx} = \regcoef_0(t) + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p
 $$ {#eq-ph-time-varying-intercept}
-
-{{< slidebreak >}}
-
-For two different individuals
-with [covariate patterns](@sds:def-covariate-pattern) $\vx_1$ and $\vx_2$,
-the [hazard ratio](#def-hazard-ratio) is:
-
-$$
-\ba
-\hr(t|\vx_1 : \vx_2)
-&=\frac{\condhaz{t}{\vx_1}}{\condhaz{t}{\vx_2}} && \text{(definition of the hazard ratio)} \\
-&=\frac{\basehazf{t}\hazfactor(\vx_1)}{\basehazf{t}\hazfactor(\vx_2)} && \text{(hazard decomposition)} \\
-&=\frac{\hazfactor(\vx_1)}{\hazfactor(\vx_2)} && \text{(cancel } \basehazf{t}\text{)}
-\ea
-$$ {#eq-ph-hazard-ratio-two-patterns}
-
-::: notes
-Under the proportional hazards model,
-this ratio (a.k.a. proportion) does not depend on $t$.
-This property is a structural limitation of the model;
-it is called the [**proportional hazards assumption**](#def-pha).
-:::

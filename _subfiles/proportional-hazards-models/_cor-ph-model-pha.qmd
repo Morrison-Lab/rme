@@ -1,0 +1,51 @@
+:::{#cor-ph-model-pha}
+
+#### A proportional hazards model has proportional hazards
+
+In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [event time](#def-time-to-event) has [proportional hazards](#def-pha).
+According to @thm-hazard-ratio-ph,
+the [hazard ratio](#def-hazard-ratio) between any two [covariate patterns](@sds:def-covariate-pattern) $\vx_1$ and $\vx_2$ is the same at every time:
+
+$$
+\hrf{\vx_1, \vx_2} = \expf{\dprod{(\vx_1 - \vx_2)}{\vb}}
+$$ {#eq-ph-hazard-ratio-two-patterns}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+At any time $t$:
+
+$$
+\ba
+\hrf{t \given \vx_1 : \vx_2}
+&\eqdef \frac{\condhaz{t}{\vx_1}}{\condhaz{t}{\vx_2}}
+&& \text{(definition of the hazard ratio)}
+\\
+&= \frac{\basehazf{t} \hazfactorf{\vx_1}}{\basehazf{t} \hazfactorf{\vx_2}}
+&& \text{(hazard decomposition)}
+\\
+&= \frac{\hazfactorf{\vx_1}}{\hazfactorf{\vx_2}}
+&& \text{(cancel } \basehazf{t} \text{)}
+\\
+&= \frac{\expf{\dprod{\vx_1}{\vb}}}{\expf{\dprod{\vx_2}{\vb}}}
+&& \text{(hazard factor in the model)}
+\\
+&= \expf{\dprod{\vx_1}{\vb} - \dprod{\vx_2}{\vb}}
+&& \text{(quotient of exponentials)}
+\\
+&= \expf{\dprod{(\vx_1 - \vx_2)}{\vb}}
+&& \text{(factor out } \vb \text{)}
+\ea
+$$ {#eq-relating-the-hazard-ratio-and-3}
+
+The second step uses @thm-ph-haz-decomp,
+and the fourth step uses @thm-hazard-ratio-vs-baseline-ph.
+The last row does not depend on $t$,
+because the [baseline hazard](#def-base-hazard) is the only part of the model that depends on time,
+and it cancels.
+
+:::
