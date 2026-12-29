@@ -1,9 +1,12 @@
 :::{#def-incidence-rate}
 #### Incidence rate
 
-Given a [population](@sds:def-population) of $N$ individuals indexed by $i$,
+The **incidence rate** of a [population](@sds:def-population)
+measures how often new [cases](@sds:def-case) occur in it [@wikipedia_incidence_rate].
+
+For $N$ individuals indexed by $i$,
 each with their own [hazard rate](#def-hazard) $\haz_i(t)$,
-the **incidence rate** for that population is the mean hazard rate [@wikipedia_incidence_rate]:
+we define the incidence rate as the mean hazard rate:
 
 $$\incidence(t) \eqdef \avgiN \haz_i(t)$$ {#eq-def-incidence-rate}
 
