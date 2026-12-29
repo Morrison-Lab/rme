@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 17:07:51 (UTC)
+Last modified: 2026-12-29: 17:51:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3478,7 +3478,7 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> *Proof*. Everyone with $t \in (V, T]$ has $T > V$, so these people are all in the study. Then:
+> *Proof*. Everyone with $t \in (V, T]$ has $T > V$, so these people are all in the study. The last step also uses [Lemma: An interval that starts at time](../chapters/intro-to-survival-analysis.llms.md#lem-interval-joint-prob) $t$ is part of the event $T \ge t$. Then:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}}

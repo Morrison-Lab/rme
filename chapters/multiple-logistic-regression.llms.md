@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 17:07:51 (UTC)
+Last modified: 2026-12-29: 17:51:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1393,7 +1393,9 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> **Theorem 1.5 (Converting between the corner-point and stratified parametrizations)** Let $\beta_0$, $\beta_P$, $\beta_A$ and $\beta_{PA}$ be the coefficients of the corner-point parametrization ([Equation 1.1](#eq-wcgs-model-1)). Let $\gamma_B$ and $\gamma_A$ be the stratum-specific intercepts, and $\delta_B$ and $\delta_A$ the stratum-specific age slopes, of the stratified parametrization of the same linear predictor ([Equation 1.24](#eq-wcgs-model-strat)). Then:
+> **Theorem 1.5 (The coefficients of the corner-point and stratified parametrizations determine each other)** Let $\beta_0$, $\beta_P$, $\beta_A$, and $\beta_{PA}$ be the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [corner-point parametrization](../chapters/Linear-models-overview.llms.md#def-corner-point-parametrization) ([Equation 1.1](#eq-wcgs-model-1)). Let $\gamma_B$ and $\gamma_A$ be the stratum-specific [intercept terms](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let $\delta_B$ and $\delta_A$ be the stratum-specific age [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), of the stratified parametrization of the same [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) ([Equation 1.24](#eq-wcgs-model-strat)).
+>
+> Each Type B coefficient of the stratified parametrization is a corner-point coefficient, and each Type A coefficient is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two corner-point coefficients:
 >
 > $$\begin{aligned}
 > \gamma_B &= \beta_0
@@ -1403,9 +1405,10 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 > \delta_B &= \beta_A
 > \\
 > \delta_A &= \beta_A + \beta_{PA}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1.27}$$
 >
-> Equivalently:
+> Equivalently, the corner-point coefficients of personality type and of its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) with age are the [differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the Type A and Type B coefficients:
 >
 > $$\begin{aligned}
 > \beta_0 &= \gamma_B
@@ -1415,7 +1418,8 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 > \beta_A &= \delta_B
 > \\
 > \beta_{PA} &= \delta_A - \delta_B
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1.28}$$
 
 > **NOTE:**
 >

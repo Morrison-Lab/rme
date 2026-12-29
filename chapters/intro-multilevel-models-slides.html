@@ -1688,13 +1688,19 @@ Figure&nbsp;8: <a href="#/def-partial-pooling">Partial pooling</a> moves the <a 
 <p>The no-pooling interval is the widest in every county, because its estimate uses only that county’s houses. The complete-pooling interval is the narrowest, but it treats all the houses as <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> and assumes that every county has the same mean. If the counties differ, it is too narrow even for the overall mean, and it does not describe any one county’s mean. The partial-pooling interval treats <span class="math inline">\(\hat{\mu}\)</span>, <span class="math inline">\(\hat{\sigma}^2\)</span>, and <span class="math inline">\(\hat{\sigma}_\alpha^2\)</span> as known, so it leaves out the uncertainty from <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimating</a> them.</p>
 </div>
 </section><section class="slide level2"><div id="thm-partial-pooling" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (The partial-pooling estimate of a group mean is a weighted average)</strong></span> In the random-intercept model with known <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma_\alpha^2\)</span>, and <span class="math inline">\(\sigma^2\)</span>, let <span class="math inline">\(\bar{y}_j\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of the <span class="math inline">\(n_j\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in group <span class="math inline">\(j\)</span>. Then the predicted mean of group <span class="math inline">\(j\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mu+ \alpha_j \mid\text{data}\right]\mathclose{}}\)</span>, is</p>
-<p><span id="eq-partial-pooling"><span class="math display">\[
-\hat{\mu}_j = w_j\bar{y}_j + (1 - w_j)\mu,
-\qquad
-w_j \stackrel{\text{def}}{=}\frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\alpha^2},
+<p><span class="theorem-title"><strong>Theorem 7 (The partial-pooling estimate of a group mean is a weighted average)</strong></span> In the <a href="#/def-one-way-re">random-intercept model</a> with known overall <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> and known <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a> <span class="math inline">\(\sigma_\alpha^2 &gt; 0\)</span> and <span class="math inline">\(\sigma^2&gt; 0\)</span>, let <span class="math inline">\({{\bar{y}}_{j}}\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of the <span class="math inline">\({n_{j}}\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in group <span class="math inline">\(j\)</span>. Let <span class="math inline">\(w_j\)</span> be the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precision</a> of that sample mean around the group’s mean, divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of that precision and the precision of the group <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> around <span class="math inline">\(\mu\)</span>:</p>
+<p><span id="eq-partial-pooling-precision-weight"><span class="math display">\[
+w_j \stackrel{\text{def}}{=}\frac{{n_{j}} / \sigma^2}{{n_{j}} / \sigma^2+ 1 / \sigma_\alpha^2}
 \tag{47}\]</span></span></p>
-<p>a weighted average of the group’s sample mean and the overall mean, with weights proportional to their <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision" class="cross-site-xref">precisions</a> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 12]</a></span>.</p>
+<p>Then the <a href="#/def-partial-pooling">partial-pooling</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\mu}_j\)</span> of the mean of group <span class="math inline">\(j\)</span> is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of the group’s sample mean and the overall mean, with weights <span class="math inline">\(w_j\)</span> and <span class="math inline">\(1 - w_j\)</span> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 12]</a></span>:</p>
+<p><span id="eq-partial-pooling"><span class="math display">\[
+\begin{aligned}
+\hat{\mu}_j
+&amp;\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\mu+ \alpha_j \mid\text{data}\right]\mathclose{}}}
+\\
+&amp;= w_j {{\bar{y}}_{j}} + (1 - w_j)\mu
+\end{aligned}
+\tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>In the <a href="#/def-one-way-re">random-intercept model</a>, different groups are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, and the parameters are known. Only the <span class="math inline">\(n_j\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> of group <span class="math inline">\(j\)</span>, <span class="math inline">\(y_{1j}, \ldots, y_{n_j j}\)</span>, depend on its mean <span class="math inline">\(\mu_j\)</span>. Given <span class="math inline">\(\mu_j\)</span>, those outcomes are independent with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu_j, \sigma^2\right)\mathclose{}}\)</span>, and <span class="math inline">\(\mu_j\)</span> itself has distribution <span class="math inline">\({\operatorname{N}\mathopen{}\left(\mu, \sigma_\alpha^2\right)\mathclose{}}\)</span>.</p>
@@ -1726,7 +1732,7 @@ w_j \stackrel{\text{def}}{=}\frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\a
 &amp;= k_2 - \frac{1}{2}\mathopen{}\left((a + b)\mu_j^2 - 2(a\bar{y}_j + b\mu)\mu_j\right)\mathclose{}
 &amp;&amp; \text{(collect)}
 \end{aligned}
-\tag{48}\]</span></span></p>
+\tag{49}\]</span></span></p>
 <hr>
 <p>Let <span class="math inline">\(m \stackrel{\text{def}}{=}\frac{a\bar{y}_j + b\mu}{a + b}\)</span>. <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-completing-the-square" class="cross-site-xref">Completing the square</a> in <span class="math inline">\(\mu_j\)</span>:</p>
 <p><span id="eq-prf-partial-pooling-square"><span class="math display">\[
@@ -1741,7 +1747,7 @@ w_j \stackrel{\text{def}}{=}\frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\a
 &amp;= k_3 - \frac{a + b}{2}{\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2
 &amp;&amp; \text{(constants)}
 \end{aligned}
-\tag{49}\]</span></span></p>
+\tag{50}\]</span></span></p>
 <p>This function of <span class="math inline">\(\mu_j\)</span> is the logarithm of a <a href="https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density" class="cross-site-xref">normal density</a> with mean <span class="math inline">\(m\)</span>, so <span class="math inline">\(m\)</span> is the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> of <span class="math inline">\(\mu_j\)</span>:</p>
 <p><span id="eq-prf-partial-pooling-mean"><span class="math display">\[
 \begin{aligned}
@@ -1758,8 +1764,8 @@ w_j \stackrel{\text{def}}{=}\frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\a
 &amp;= w_j\bar{y}_j + (1 - w_j)\mu
 &amp;&amp; \text{(} w_j + \tfrac{b}{a + b} = 1\text{)}
 \end{aligned}
-\tag{50}\]</span></span></p>
-<p>In <a href="#/eq-prf-partial-pooling-square" class="quarto-xref">Equation&nbsp;49</a>, <span class="math inline">\({\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2\)</span> is multiplied by <span class="math inline">\(-(a + b) / 2\)</span>, so this normal density has <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(1 / (a + b)\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance" class="cross-site-xref">conditional variance</a> of <span class="math inline">\(\mu_j\)</span> is:</p>
+\tag{51}\]</span></span></p>
+<p>In <a href="#/eq-prf-partial-pooling-square" class="quarto-xref">Equation&nbsp;50</a>, <span class="math inline">\({\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2\)</span> is multiplied by <span class="math inline">\(-(a + b) / 2\)</span>, so this normal density has <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(1 / (a + b)\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance" class="cross-site-xref">conditional variance</a> of <span class="math inline">\(\mu_j\)</span> is:</p>
 <p><span id="eq-prf-partial-pooling-variance"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\mu_j \mid\text{data}\right)\mathclose{}}
@@ -1769,7 +1775,7 @@ w_j \stackrel{\text{def}}{=}\frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\a
 &amp;= \frac{1}{n_j / \sigma^2 + 1 / \sigma_\alpha^2}
 &amp;&amp; \text{(definitions of } a, b\text{)}
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 <p>The weight <span class="math inline">\(w_j\)</span> increases with the group size <span class="math inline">\(n_j\)</span>: large groups keep estimates close to their own sample means, and small groups are pulled toward the overall mean.</p>
 </section><section class="slide level2"><div id="def-shrinkage" class="theorem definition">
@@ -1810,7 +1816,7 @@ w_j
 &amp;\approx 0.377
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <p>and its <a href="#/def-partial-pooling">partial-pooling</a> estimate is</p>
 <p><span id="eq-radon-shrinkage"><span class="math display">\[
 \begin{aligned}
@@ -1824,7 +1830,7 @@ w_j
 &amp;\approx 1.111
 &amp;&amp; \text{(multiply and add)}
 \end{aligned}
-\tag{53}\]</span></span></p>
+\tag{54}\]</span></span></p>
 <p>Aitkin County’s estimate moves most of the way from its own mean toward the overall mean. The same calculation for every county reproduces the estimates that <code>lme4</code> reports, apart from rounding in the computer:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>radon_w <span class="ot">&lt;-</span> (radon_n <span class="sc">/</span> radon_vc[<span class="dv">2</span>]) <span class="sc">/</span></span>
@@ -1892,94 +1898,85 @@ Figure&nbsp;9: <a href="#/def-partial-pooling">Partial pooling</a> moves the <a 
 </div>
 <p>The weight <span class="math inline">\(w_j\)</span> is not arbitrary: even without the normality assumptions, it is the best choice among predictors that move <span class="math inline">\(\bar{y}_j\)</span> toward <span class="math inline">\(\mu\)</span> by a fixed fraction.</p>
 </section><section class="slide level2"><div id="lem-partial-pooling-blp" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 1 (The partial-pooling weight minimizes mean squared error)</strong></span> In the random-intercept model with known <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma_\alpha^2\)</span>, and <span class="math inline">\(\sigma^2\)</span>, consider predictors of the group mean <span class="math inline">\(\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j\)</span> of the form</p>
-<p><span id="eqn-e650eea5" class="equation-anchor-auto"><span class="math display">\[
-\tilde\mu_j(c) \stackrel{\text{def}}{=}\mu + c\,(\bar{y}_j - \mu)
-\]</span></span></p>
-<p>for a constant <span class="math inline">\(c\)</span>. The mean squared error <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathopen{}\left(\tilde\mu_j(c) - \mu_j\right)\mathclose{}^2\right]\mathclose{}}\)</span> is minimized at <span class="math inline">\(c = w_j\)</span>, the weight in <a href="#/eq-partial-pooling" class="quarto-xref">Equation&nbsp;47</a>, which can also be written as</p>
+<p><span class="theorem-title"><strong>Lemma 1 (The partial-pooling weight minimizes the mean squared error)</strong></span> In the <a href="#/def-one-way-re">random-intercept model</a> with known overall <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> and known <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a> <span class="math inline">\(\sigma_\alpha^2 &gt; 0\)</span> and <span class="math inline">\(\sigma^2&gt; 0\)</span>, whose <a href="#/def-random-effect">random effects</a> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">errors</a> need not be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a>, let <span class="math inline">\({{\bar{y}}_{j}}\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of the <span class="math inline">\({n_{j}}\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in group <span class="math inline">\(j\)</span>. For each constant <span class="math inline">\(c\)</span>, consider the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictor</a> of the group’s mean <span class="math inline">\(\mu_j = \mu+ \alpha_j\)</span> that moves from <span class="math inline">\(\mu\)</span> toward <span class="math inline">\({{\bar{y}}_{j}}\)</span> by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> <span class="math inline">\(c\)</span> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> between them:</p>
+<p><span id="eq-pooling-predictor"><span class="math display">\[
+\hat{\mu}_j\mathopen{}\left(c\right)\mathclose{} \stackrel{\text{def}}{=}\mu+ c {\mathopen{}\left({{\bar{y}}_{j}} - \mu\right)\mathclose{}}
+\tag{55}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse" class="cross-site-xref">mean squared error</a> <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(\hat{\mu}_j\mathopen{}\left(c\right)\mathclose{} - \mu_j\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}\)</span> of this predictor is smallest when <span class="math inline">\(c\)</span> is the <a href="#/def-partial-pooling">partial-pooling</a> weight <span class="math inline">\(w_j\)</span> in <a href="#/eq-partial-pooling-precision-weight" class="quarto-xref">Equation&nbsp;47</a>, which also equals the variance <span class="math inline">\(\sigma_\alpha^2\)</span> of the random effects divided by its <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> with the variance <span class="math inline">\(\sigma^2/ {n_{j}}\)</span> of the group’s average error:</p>
 <p><span id="eq-partial-pooling-weight"><span class="math display">\[
-w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}.
-\tag{54}\]</span></span></p>
-<aside class="notes"><p>This lemma does not need the normality assumptions of the model, only the means, variances, and independence of its terms.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
+\tag{56}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The sample mean of group <span class="math inline">\(j\)</span> is <span class="math inline">\(\bar{y}_j = \mu + \alpha_j + \bar\epsilon_j\)</span>, where <span class="math inline">\(\bar\epsilon_j \stackrel{\text{def}}{=}\frac{1}{n_j}\sum_{i=1}^{n_j}\epsilon_{ij}\)</span> has mean 0 and variance <span class="math inline">\(\sigma^2 / n_j\)</span> and is independent of <span class="math inline">\(\alpha_j\)</span>. The prediction error is</p>
-<p><span id="eqn-cb47deb1" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\({{\bar{\epsilon}}_{j}}\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">errors</a> <span class="math inline">\(\epsilon_{1j}, \ldots, \epsilon_{{n_{j}} j}\)</span> in group <span class="math inline">\(j\)</span>. It has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> 0 and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2/ {n_{j}}\)</span>, and it is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of <span class="math inline">\(\alpha_j\)</span>. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> is <span class="math inline">\({{\bar{y}}_{j}} = \mu+ \alpha_j + {{\bar{\epsilon}}_{j}}\)</span>, so the error of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictor</a> is:</p>
+<p><span id="eq-prf-pooling-error"><span class="math display">\[
 \begin{aligned}
-\tilde\mu_j(c) - \mu_j
-&amp;= \mu + c\,(\alpha_j + \bar\epsilon_j) - (\mu + \alpha_j)
-&amp;&amp; \text{(substitute } \bar{y}_j \text{ and } \mu_j \text{)}
-\\
-&amp;= \mu + c\,\alpha_j + c\,\bar\epsilon_j - \mu - \alpha_j
-&amp;&amp; \text{(distribute)}
-\\
-&amp;= c\,\alpha_j + c\,\bar\epsilon_j - \alpha_j
-&amp;&amp; \text{(cancel } \mu \text{)}
-\\
-&amp;= (c - 1)\,\alpha_j + c\,\bar\epsilon_j
-&amp;&amp; \text{(collect the } \alpha_j \text{ terms)}
+{\mathopen{}\left(\hat{\mu}_j\mathopen{}\left(c\right)\mathclose{} - \mu_j\right)\mathclose{}}
+&amp;= {\mathopen{}\left(\mu+ c {\mathopen{}\left({{\bar{y}}_{j}} - \mu\right)\mathclose{}} - \mu_j\right)\mathclose{}}
+\\ &amp;\quad \text{(definition of the predictor)}
+\\ &amp;= {\mathopen{}\left(\mu+ c \mathopen{}\left(\alpha_j + {{\bar{\epsilon}}_{j}}\right)\mathclose{} - \mathopen{}\left(\mu+ \alpha_j\right)\mathclose{}\right)\mathclose{}}
+\\ &amp;\quad \text{(substitute the sample mean and the group mean)}
+\\ &amp;= c \mathopen{}\left(\alpha_j + {{\bar{\epsilon}}_{j}}\right)\mathclose{} - \alpha_j
+\\ &amp;\quad \text{(cancel } \mu\text{)}
+\\ &amp;= c \alpha_j + c {{\bar{\epsilon}}_{j}} - \alpha_j
+\\ &amp;\quad \text{(distribute } c \text{)}
+\\ &amp;= {\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}
+\\ &amp;\quad \text{(collect the } \alpha_j \text{ terms)}
 \end{aligned}
-\]</span></span></p>
-<p>Both terms have mean 0 and are independent, so</p>
-<p><span id="eqn-c412d144" class="equation-anchor-auto"><span class="math display">\[
+\tag{57}\]</span></span></p>
+<p>Both terms have mean 0, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse" class="cross-site-xref">mean squared error</a> is the variance of this error:</p>
+<p><span id="eq-prf-pooling-mse"><span class="math display">\[
 \begin{aligned}
 {\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}
-&amp;= {\operatorname{Var}\mathopen{}\left((c - 1)\,\alpha_j + c\,\bar\epsilon_j\right)\mathclose{}}
-&amp;&amp; \text{(the error has mean 0)}
-\\
-&amp;= (c - 1)^2 \sigma_\alpha^2 + c^2 \sigma^2 / n_j
-&amp;&amp; \text{(variance of a sum of independent terms)}
+&amp;= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+\\ &amp;\quad \text{(the error has mean 0)}
+\\ &amp;= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+\\ &amp;\quad \text{(variance of a sum of independent terms)}
+\\ &amp;= {\mathopen{}\left(c - 1\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(\alpha_j\right)\mathclose{}} + c^2 {\operatorname{Var}\mathopen{}\left({{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+\\ &amp;\quad \text{(variance of a constant times a variable)}
+\\ &amp;= {\mathopen{}\left(c - 1\right)\mathclose{}}^{2} \sigma_\alpha^2 + c^2 \frac{\sigma^2}{{n_{j}}}
+\\ &amp;\quad \text{(variances of } \alpha_j \text{ and } {{\bar{\epsilon}}_{j}} \text{)}
 \end{aligned}
-\]</span></span></p>
+\tag{58}\]</span></span></p>
 <hr>
-<p>Setting the derivative with respect to <span class="math inline">\(c\)</span> to zero:</p>
-<p><span id="eqn-bec1cce0" class="equation-anchor-auto"><span class="math display">\[
+<p>To minimize it, we set its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> with respect to <span class="math inline">\(c\)</span> to 0:</p>
+<p><span id="eq-prf-pooling-solve"><span class="math display">\[
 \begin{aligned}
-0 &amp;= 2 (c - 1) \sigma_\alpha^2 + 2 c\, \sigma^2 / n_j
+0 &amp;= 2 {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + 2 c \frac{\sigma^2}{{n_{j}}}
 &amp;&amp; \text{(differentiate)}
 \\
-0 &amp;= (c - 1) \sigma_\alpha^2 + c\, \sigma^2 / n_j
+0 &amp;= {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
 &amp;&amp; \text{(divide by 2)}
 \\
-0 &amp;= c\,\sigma_\alpha^2 - \sigma_\alpha^2 + c\, \sigma^2 / n_j
+0 &amp;= c \sigma_\alpha^2 - \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
 &amp;&amp; \text{(distribute)}
 \\
-\sigma_\alpha^2 &amp;= c\,\sigma_\alpha^2 + c\, \sigma^2 / n_j
-&amp;&amp; \text{(add } \sigma_\alpha^2 \text{ to both sides)}
+\sigma_\alpha^2 &amp;= c \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
+&amp;&amp; \text{(add } \sigma_\alpha^2 \text{)}
 \\
-\sigma_\alpha^2 &amp;= c\,\mathopen{}\left(\sigma_\alpha^2 + \sigma^2 / n_j\right)\mathclose{}
+\sigma_\alpha^2 &amp;= c \mathopen{}\left(\sigma_\alpha^2 + \frac{\sigma^2}{{n_{j}}}\right)\mathclose{}
 &amp;&amp; \text{(factor out } c \text{)}
 \\
-c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
+c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\]</span></span></p>
-<p>The second derivative, <span class="math inline">\(2\sigma_\alpha^2 + 2\sigma^2 / n_j\)</span>, is positive, so this value of <span class="math inline">\(c\)</span> is the minimizer. Dividing its numerator and denominator by <span class="math inline">\(\sigma_\alpha^2 \sigma^2 / n_j\)</span> gives</p>
-<p><span id="eqn-11418e1d" class="equation-anchor-auto"><span class="math display">\[
+\tag{59}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a>, <span class="math inline">\(2\sigma_\alpha^2 + 2\sigma^2/ {n_{j}}\)</span>, is positive for every <span class="math inline">\(c\)</span>, so this value of <span class="math inline">\(c\)</span> is the only <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimizer</a>.</p>
+<hr>
+<p>It equals the weight <span class="math inline">\(w_j\)</span> in <a href="#/eq-partial-pooling-precision-weight" class="quarto-xref">Equation&nbsp;47</a>:</p>
+<p><span id="eq-prf-pooling-weight"><span class="math display">\[
 \begin{aligned}
-\frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
-&amp;= \frac{\sigma_\alpha^2 / (\sigma_\alpha^2 \sigma^2 / n_j)}
-{\sigma_\alpha^2 / (\sigma_\alpha^2 \sigma^2 / n_j) + (\sigma^2 / n_j) / (\sigma_\alpha^2 \sigma^2 / n_j)}
-&amp;&amp; \text{(divide each term)}
+\frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
+&amp;= \frac{1}{1 + \sigma^2/ \mathopen{}\left({n_{j}} \sigma_\alpha^2\right)\mathclose{}}
+&amp;&amp; \text{(divide top and bottom by } \sigma_\alpha^2 \text{)}
 \\
-&amp;= \frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\alpha^2}
-&amp;&amp; \text{(cancel)}
+&amp;= \frac{{n_{j}} / \sigma^2}{{n_{j}} / \sigma^2+ 1 / \sigma_\alpha^2}
+&amp;&amp; \text{(multiply top and bottom by } {n_{j}} / \sigma^2\text{)}
 \\
-&amp;= w_j
+&amp;\stackrel{\text{def}}{=}w_j
 &amp;&amp; \text{(definition of } w_j \text{)}
 \end{aligned}
-\]</span></span></p>
+\tag{60}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-partial-pooling-blp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 29 (Mean squared errors for Aitkin County)</strong></span> Use the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> from <a href="#/exm-radon-shrinkage" class="quarto-xref">Example&nbsp;28</a> as if they were the true values. The proof of <a href="#/lem-partial-pooling-blp" class="quarto-xref">Lemma&nbsp;1</a> then gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse" class="cross-site-xref">mean squared error</a> of each <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictor</a>:</p>
@@ -1991,7 +1988,7 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 \\ &amp;= (c - 1)^2 \cdot 0.0886 + c^2 \cdot \frac{0.587}{4}
 &amp;&amp; \text{(substitute)}
 \end{aligned}
-\tag{55}\]</span></span></p>
+\tag{61}\]</span></span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>between_var <span class="ot">&lt;-</span> radon_vc[<span class="dv">1</span>]</span>
 <span id="cb29-2"><a aria-label="2"></a>within_var <span class="ot">&lt;-</span> radon_vc[<span class="dv">2</span>] <span class="sc">/</span> aitkin_n</span>
@@ -2106,7 +2103,7 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <p>Let <span class="math inline">\(Y_{ij}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in group <span class="math inline">\(j\)</span>, and let <span class="math inline">\(x_{ij}\)</span> be the value of its <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a>. A <strong>varying-intercept model</strong> gives each group its own <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept</a>, <span class="math inline">\(\beta_{0} + \alpha_j\)</span>, and gives all groups the same <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>, <span class="math inline">\(\beta_{1}\)</span> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 12]</a></span>:</p>
 <p><span id="eq-varying-intercept"><span class="math display">\[
 Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \beta_{1} x_{ij} + \epsilon_{ij}
-\tag{56}\]</span></span></p>
+\tag{62}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -2141,7 +2138,7 @@ Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \beta_{1} x_{ij} + \epsilo
 <p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is <span class="math inline">\(\hat{\beta}_{1} \approx -0.66\)</span>. So within a county, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> first-floor mean of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> radon level equals the basement <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> minus 0.66. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the first-floor geometric mean to the basement geometric mean is:</p>
 <p><span id="eq-radon-floor-ratio"><span class="math display">\[
 {\operatorname{exp}\mathopen{}\left\{-0.66\right\}\mathclose{}} \approx 0.52
-\tag{57}\]</span></span></p>
+\tag{63}\]</span></span></p>
 <p><a href="#/fig-varying-intercept" class="quarto-xref">Figure&nbsp;11</a> shows the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> of three counties.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>floor_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Basement"</span>, <span class="st">"First floor"</span>)</span>
 <span id="cb33-2"><a aria-label="2"></a>county_lines <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
@@ -2190,7 +2187,7 @@ Figure&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <p>Let <span class="math inline">\(Y_{ij}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in group <span class="math inline">\(j\)</span>, and let <span class="math inline">\(x_{ij}\)</span> be the value of its <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a>. A <strong>varying-intercept, varying-slope model</strong> gives each group its own <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept</a>, <span class="math inline">\(\beta_{0} + \alpha_j\)</span>, and its own <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>, <span class="math inline">\(\beta_{1} + \gamma_j\)</span> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 13]</a></span>:</p>
 <p><span id="eq-varying-slope"><span class="math display">\[
 Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \mathopen{}\left(\beta_{1} + \gamma_j\right)\mathclose{} x_{ij} + \epsilon_{ij}
-\tag{58}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -2263,7 +2260,7 @@ Figure&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <p>A <strong>group-level predictor</strong> is a <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> that has the same value, <span class="math inline">\(u_j\)</span>, for every <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in group <span class="math inline">\(j\)</span> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 12]</a></span>:</p>
 <p><span id="eq-group-level-predictor"><span class="math display">\[
 x_{ij} = u_j \quad \text{for every observation } i \text{ in group } j
-\tag{59}\]</span></span></p>
+\tag{65}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-radon-uranium" class="theorem example">
 <p><span class="theorem-title"><strong>Example 33 (A county-level predictor)</strong></span> Soil uranium is measured once per county, so it is a <a href="#/def-group-level-predictor">group-level predictor</a>. The floor of the measurement is not: it differs between houses in the same county. We add uranium to the <a href="#/def-varying-intercept">varying-intercept model</a> of <a href="#/exm-radon-floor" class="quarto-xref">Example&nbsp;30</a>:</p>
@@ -2348,7 +2345,7 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 {\operatorname{log}\mathopen{}\left\{\frac{\pi_{ij}}{1 - \pi_{ij}}\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \alpha_j,
 \qquad
 \alpha_j \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}
-\tag{60}\]</span></span></p>
+\tag{66}\]</span></span></p>
 <p><span class="citation" data-cites="dobson4e gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 14]</a></span>. Each group’s <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> are multiplied by <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\)</span>, so about 95% of groups have odds within a factor of <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\pm 2\sigma_\alpha\right\}\mathclose{}}\)</span> of the odds for a typical group <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </section><section class="slide level2"><div id="exm-cbpp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 34 (Contagious bovine pleuropneumonia)</strong></span> The <code>cbpp</code> data in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> record the number of new cases of contagious bovine pleuropneumonia in 15 herds of zebu cattle in Ethiopia, each observed in up to four periods. The herds are a sample of all herds, so we model herd as a random effect and period as a <a href="#/def-fixed-effect">fixed effect</a>:</p>
@@ -2378,7 +2375,7 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 </section><section class="slide level2"><p>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of a <a href="#/def-mixed-model">mixed-effects</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> compare <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> within one group. Some questions are about the whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> instead, such as how much an intervention would reduce the average <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> across all herds.</p>
 </section><section class="slide level2"><div id="def-marginal-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Marginal model, population-averaged model)</strong></span> Let <span class="math inline">\(Y_{ij}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(j\)</span> in cluster <span class="math inline">\(i\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\)</span> be its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, and let <span class="math inline">\(g\)</span> be a <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a>. A <strong>marginal model</strong> (or <strong><a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>-averaged model</strong>) is a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> for the mean outcome averaged over the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of clusters, with no <a href="#/def-random-effect">random effects</a>:</p>
-<p><span id="eq-marginal-model"><span class="math display">\[g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{61}\]</span></span></p>
+<p><span id="eq-marginal-model"><span class="math display">\[g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{67}\]</span></span></p>
 <p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-model" class="theorem example">
@@ -2489,7 +2486,7 @@ Figure&nbsp;15: <a href="https://morrison-lab.github.io/pds/independence.html#de
 </div>
 </section><section class="slide level2"><div id="def-exchangeable-correlation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 22 (Exchangeable working correlation)</strong></span> An <strong><a href="https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable" class="cross-site-xref">exchangeable</a> working <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is a <a href="#/def-working-correlation">working correlation</a> that gives every pair of <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in a cluster the same <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\(\rho\)</span>. For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> of cluster <span class="math inline">\(i\)</span>, with <span class="math inline">\(j \ne k\)</span>:</p>
-<p><span id="eq-exchangeable-correlation"><span class="math display">\[{\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{62}\]</span></span></p>
+<p><span id="eq-exchangeable-correlation"><span class="math display">\[{\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{68}\]</span></span></p>
 <p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exchangeable-correlation" class="theorem example">
@@ -2524,7 +2521,7 @@ Figure&nbsp;16: <a href="#/def-exchangeable-correlation">Exchangeable working co
 \underbrace{{\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1}}_{n_i \times n_i}
 \underbrace{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i)}_{n_i \times 1}
 = \mathbf{0}_{p \times 1}
-\tag{63}\]</span></span></p>
+\tag{69}\]</span></span></p>
 <p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gee" class="theorem example">
@@ -2611,13 +2608,13 @@ Figure&nbsp;17: <a href="../chapters/binary-outcome-associations.html#def-OR">Od
 </div>
 </section><section class="slide level2"><div id="thm-gee-mean-zero" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (The generalized estimating equations have mean zero under any working correlation)</strong></span> Let the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> <span class="math inline">\(\mathbf{X}_i\)</span> hold the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> of every <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> in cluster <span class="math inline">\(i\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i\)</span> be the cluster’s <a href="https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector" class="cross-site-xref">outcome vector</a>. Suppose that the <a href="#/def-marginal-model">marginal model</a> is right at the true <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, so that each cluster’s outcome vector has mean <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\)</span> given the covariates <span class="math inline">\(\mathbf{X}\)</span> of all the clusters:</p>
-<p><span id="eq-gee-mean-model"><span class="math display">\[{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i \mid\mathbf{X}\right]\mathclose{}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i \tag{64}\]</span></span></p>
+<p><span id="eq-gee-mean-model"><span class="math display">\[{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i \mid\mathbf{X}\right]\mathclose{}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i \tag{70}\]</span></span></p>
 <p>Suppose also that each working <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> <span class="math inline">\(\mathbf{V}_i\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix" class="cross-site-xref">invertible</a> and depends only on <span class="math inline">\(\mathbf{X}_i\)</span>. It does not have to be the true covariance matrix.</p>
 <p>Then, at the true coefficients, the left side of the <a href="#/def-gee">generalized estimating equations</a> has mean zero given <span class="math inline">\(\mathbf{X}\)</span>:</p>
 <p><span id="eq-gee-mean-zero"><span class="math display">\[
 {{\mathbb{E}\mathopen{}\left[\sum_{i=1}^n{\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top} {\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}} \mid\mathbf{X}\right]\mathclose{}}} % &lt;!-- check-macro-expansions: allow: the derivative of the mean, not a product --&gt;
 = \mathbf{0}_{p \times 1}
-\tag{65}\]</span></span></p>
+\tag{71}\]</span></span></p>
 <p><span class="citation" data-cites="liang1986longitudinal vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[4, p. 281]</a>, <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>.</p>
 </div>
 <div class="proof">
@@ -2636,7 +2633,7 @@ Figure&nbsp;17: <a href="../chapters/binary-outcome-associations.html#def-OR">Od
 \\ &amp;= \mathbf{0}_{p \times 1}
 &amp;&amp; \text{(every term is zero)}
 \end{aligned}
-\tag{66}\]</span></span></p>
+\tag{72}\]</span></span></p>
 <p>No step used the true <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gee-mean-zero" class="theorem example">

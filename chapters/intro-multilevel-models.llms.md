@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 17:07:51 (UTC)
+Last modified: 2026-12-29: 17:51:18 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1409,14 +1409,20 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 
 > **NOTE:**
 >
-> **Theorem 3.1 (The partial-pooling estimate of a group mean is a weighted average)** In the random-intercept model with known $\mu$, $\sigma_\alpha^2$, and $\sigma^2$, let $\bar{y}_j$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $j$. Then the predicted mean of group $j$, ${\mathbb{E}\mathopen{}\left[\mu+ \alpha_j \mid\text{data}\right]\mathclose{}}$, is
+> **Theorem 3.1 (The partial-pooling estimate of a group mean is a weighted average)** In the [random-intercept model](#def-one-way-re) with known overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ and known [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_\alpha^2 > 0$ and $\sigma^2> 0$, let ${{\bar{y}}_{j}}$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the ${n_{j}}$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $j$. Let $w_j$ be the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of that sample mean around the group’s mean, divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of that precision and the precision of the group [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) around $\mu$:
 >
-> $$\hat{\mu}_j = w_j\bar{y}_j + (1 - w_j)\mu,
-> \qquad
-> w_j \stackrel{\text{def}}{=}\frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\alpha^2},
+> $$w_j \stackrel{\text{def}}{=}\frac{{n_{j}} / \sigma^2}{{n_{j}} / \sigma^2+ 1 / \sigma_\alpha^2}
 > \tag{3.5}$$
 >
-> a weighted average of the group’s sample mean and the overall mean, with weights proportional to their [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) [\[13, Ch. 12\]](#ref-gelman2006data).
+> Then the [partial-pooling](#def-partial-pooling) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mu}_j$ of the mean of group $j$ is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the group’s sample mean and the overall mean, with weights $w_j$ and $1 - w_j$ [\[13, Ch. 12\]](#ref-gelman2006data):
+>
+> $$\begin{aligned}
+> \hat{\mu}_j
+> &\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\mu+ \alpha_j \mid\text{data}\right]\mathclose{}}}
+> \\
+> &= w_j {{\bar{y}}_{j}} + (1 - w_j)\mu
+> \end{aligned}
+> \tag{3.6}$$
 
 > **NOTE:**
 >
@@ -1450,7 +1456,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > &= k_2 - \frac{1}{2}\mathopen{}\left((a + b)\mu_j^2 - 2(a\bar{y}_j + b\mu)\mu_j\right)\mathclose{}
 > && \text{(collect)}
 > \end{aligned}
-> \tag{3.6}$$
+> \tag{3.7}$$
 >
 > Let $m \stackrel{\text{def}}{=}\frac{a\bar{y}_j + b\mu}{a + b}$. [Completing the square](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-completing-the-square) in $\mu_j$:
 >
@@ -1465,7 +1471,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > &= k_3 - \frac{a + b}{2}{\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2
 > && \text{(constants)}
 > \end{aligned}
-> \tag{3.7}$$
+> \tag{3.8}$$
 >
 > This function of $\mu_j$ is the logarithm of a [normal density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density) with mean $m$, so $m$ is the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $\mu_j$:
 >
@@ -1483,9 +1489,9 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > &= w_j\bar{y}_j + (1 - w_j)\mu
 > && \text{(} w_j + \tfrac{b}{a + b} = 1\text{)}
 > \end{aligned}
-> \tag{3.8}$$
+> \tag{3.9}$$
 >
-> In [Equation 3.7](#eq-prf-partial-pooling-square), ${\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2$ is multiplied by $-(a + b) / 2$, so this normal density has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1 / (a + b)$. The [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of $\mu_j$ is:
+> In [Equation 3.8](#eq-prf-partial-pooling-square), ${\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2$ is multiplied by $-(a + b) / 2$, so this normal density has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1 / (a + b)$. The [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of $\mu_j$ is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\mu_j \mid\text{data}\right)\mathclose{}}
@@ -1495,7 +1501,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > &= \frac{1}{n_j / \sigma^2 + 1 / \sigma_\alpha^2}
 > && \text{(definitions of } a, b\text{)}
 > \end{aligned}
-> \tag{3.9}$$
+> \tag{3.10}$$
 
 The weight $w_j$ increases with the group size $n_j$: large groups keep estimates close to their own sample means, and small groups are pulled toward the overall mean.
 
@@ -1542,7 +1548,7 @@ The weight $w_j$ increases with the group size $n_j$: large groups keep estimate
 > &\approx 0.377
 > && \text{(divide)}
 > \end{aligned}
-> \tag{3.10}$$
+> \tag{3.11}$$
 >
 > and its [partial-pooling](#def-partial-pooling) estimate is
 >
@@ -1557,7 +1563,7 @@ The weight $w_j$ increases with the group size $n_j$: large groups keep estimate
 > &\approx 1.111
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{3.11}$$
+> \tag{3.12}$$
 >
 > Aitkin County’s estimate moves most of the way from its own mean toward the overall mean. The same calculation for every county reproduces the estimates that `lme4` reports, apart from rounding in the computer:
 >
@@ -1630,83 +1636,89 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 
 > **NOTE:**
 >
-> **Lemma 3.1 (The partial-pooling weight minimizes mean squared error)** In the random-intercept model with known $\mu$, $\sigma_\alpha^2$, and $\sigma^2$, consider predictors of the group mean $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ of the form
+> **Lemma 3.1 (The partial-pooling weight minimizes the mean squared error)** In the [random-intercept model](#def-one-way-re) with known overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ and known [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_\alpha^2 > 0$ and $\sigma^2> 0$, whose [random effects](#def-random-effect) and [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) need not be [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), let ${{\bar{y}}_{j}}$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the ${n_{j}}$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $j$. For each constant $c$, consider the [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) of the group’s mean $\mu_j = \mu+ \alpha_j$ that moves from $\mu$ toward ${{\bar{y}}_{j}}$ by the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) $c$ of the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between them:
 >
-> $$\tilde\mu_j(c) \stackrel{\text{def}}{=}\mu + c\,(\bar{y}_j - \mu)$$
+> $$\hat{\mu}_j\mathopen{}\left(c\right)\mathclose{} \stackrel{\text{def}}{=}\mu+ c {\mathopen{}\left({{\bar{y}}_{j}} - \mu\right)\mathclose{}}
+> \tag{3.13}$$
 >
-> for a constant $c$. The mean squared error ${\mathbb{E}\mathopen{}\left[\mathopen{}\left(\tilde\mu_j(c) - \mu_j\right)\mathclose{}^2\right]\mathclose{}}$ is minimized at $c = w_j$, the weight in [Equation 3.5](#eq-partial-pooling), which can also be written as
+> The [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) ${\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(\hat{\mu}_j\mathopen{}\left(c\right)\mathclose{} - \mu_j\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$ of this predictor is smallest when $c$ is the [partial-pooling](#def-partial-pooling) weight $w_j$ in [Equation 3.5](#eq-partial-pooling-precision-weight), which also equals the variance $\sigma_\alpha^2$ of the random effects divided by its [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with the variance $\sigma^2/ {n_{j}}$ of the group’s average error:
 >
-> $$w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}.
-> \tag{3.12}$$
->
-> This lemma does not need the normality assumptions of the model, only the means, variances, and independence of its terms.
+> $$w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
+> \tag{3.14}$$
 
 > **NOTE:**
 >
-> *Proof*. The sample mean of group $j$ is $\bar{y}_j = \mu + \alpha_j + \bar\epsilon_j$, where $\bar\epsilon_j \stackrel{\text{def}}{=}\frac{1}{n_j}\sum_{i=1}^{n_j}\epsilon_{ij}$ has mean 0 and variance $\sigma^2 / n_j$ and is independent of $\alpha_j$. The prediction error is
+> *Proof*. Let ${{\bar{\epsilon}}_{j}}$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\epsilon_{1j}, \ldots, \epsilon_{{n_{j}} j}$ in group $j$. It has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2/ {n_{j}}$, and it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\alpha_j$. The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) is ${{\bar{y}}_{j}} = \mu+ \alpha_j + {{\bar{\epsilon}}_{j}}$, so the error of the [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) is:
 >
 > $$\begin{aligned}
-> \tilde\mu_j(c) - \mu_j
-> &= \mu + c\,(\alpha_j + \bar\epsilon_j) - (\mu + \alpha_j)
-> && \text{(substitute } \bar{y}_j \text{ and } \mu_j \text{)}
-> \\
-> &= \mu + c\,\alpha_j + c\,\bar\epsilon_j - \mu - \alpha_j
-> && \text{(distribute)}
-> \\
-> &= c\,\alpha_j + c\,\bar\epsilon_j - \alpha_j
-> && \text{(cancel } \mu \text{)}
-> \\
-> &= (c - 1)\,\alpha_j + c\,\bar\epsilon_j
-> && \text{(collect the } \alpha_j \text{ terms)}
-> \end{aligned}$$
+> {\mathopen{}\left(\hat{\mu}_j\mathopen{}\left(c\right)\mathclose{} - \mu_j\right)\mathclose{}}
+> &= {\mathopen{}\left(\mu+ c {\mathopen{}\left({{\bar{y}}_{j}} - \mu\right)\mathclose{}} - \mu_j\right)\mathclose{}}
+> \\ &\quad \text{(definition of the predictor)}
+> \\ &= {\mathopen{}\left(\mu+ c \mathopen{}\left(\alpha_j + {{\bar{\epsilon}}_{j}}\right)\mathclose{} - \mathopen{}\left(\mu+ \alpha_j\right)\mathclose{}\right)\mathclose{}}
+> \\ &\quad \text{(substitute the sample mean and the group mean)}
+> \\ &= c \mathopen{}\left(\alpha_j + {{\bar{\epsilon}}_{j}}\right)\mathclose{} - \alpha_j
+> \\ &\quad \text{(cancel } \mu\text{)}
+> \\ &= c \alpha_j + c {{\bar{\epsilon}}_{j}} - \alpha_j
+> \\ &\quad \text{(distribute } c \text{)}
+> \\ &= {\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}
+> \\ &\quad \text{(collect the } \alpha_j \text{ terms)}
+> \end{aligned}
+> \tag{3.15}$$
 >
-> Both terms have mean 0 and are independent, so
+> Both terms have mean 0, so the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) is the variance of this error:
 >
 > $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}
-> &= {\operatorname{Var}\mathopen{}\left((c - 1)\,\alpha_j + c\,\bar\epsilon_j\right)\mathclose{}}
-> && \text{(the error has mean 0)}
-> \\
-> &= (c - 1)^2 \sigma_\alpha^2 + c^2 \sigma^2 / n_j
-> && \text{(variance of a sum of independent terms)}
-> \end{aligned}$$
+> &= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+> \\ &\quad \text{(the error has mean 0)}
+> \\ &= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+> \\ &\quad \text{(variance of a sum of independent terms)}
+> \\ &= {\mathopen{}\left(c - 1\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(\alpha_j\right)\mathclose{}} + c^2 {\operatorname{Var}\mathopen{}\left({{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+> \\ &\quad \text{(variance of a constant times a variable)}
+> \\ &= {\mathopen{}\left(c - 1\right)\mathclose{}}^{2} \sigma_\alpha^2 + c^2 \frac{\sigma^2}{{n_{j}}}
+> \\ &\quad \text{(variances of } \alpha_j \text{ and } {{\bar{\epsilon}}_{j}} \text{)}
+> \end{aligned}
+> \tag{3.16}$$
 >
-> Setting the derivative with respect to $c$ to zero:
+> To minimize it, we set its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $c$ to 0:
 >
 > $$\begin{aligned}
-> 0 &= 2 (c - 1) \sigma_\alpha^2 + 2 c\, \sigma^2 / n_j
+> 0 &= 2 {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + 2 c \frac{\sigma^2}{{n_{j}}}
 > && \text{(differentiate)}
 > \\
-> 0 &= (c - 1) \sigma_\alpha^2 + c\, \sigma^2 / n_j
+> 0 &= {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
 > && \text{(divide by 2)}
 > \\
-> 0 &= c\,\sigma_\alpha^2 - \sigma_\alpha^2 + c\, \sigma^2 / n_j
+> 0 &= c \sigma_\alpha^2 - \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
 > && \text{(distribute)}
 > \\
-> \sigma_\alpha^2 &= c\,\sigma_\alpha^2 + c\, \sigma^2 / n_j
-> && \text{(add } \sigma_\alpha^2 \text{ to both sides)}
+> \sigma_\alpha^2 &= c \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
+> && \text{(add } \sigma_\alpha^2 \text{)}
 > \\
-> \sigma_\alpha^2 &= c\,\mathopen{}\left(\sigma_\alpha^2 + \sigma^2 / n_j\right)\mathclose{}
+> \sigma_\alpha^2 &= c \mathopen{}\left(\sigma_\alpha^2 + \frac{\sigma^2}{{n_{j}}}\right)\mathclose{}
 > && \text{(factor out } c \text{)}
 > \\
-> c &= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
+> c &= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
 > && \text{(divide)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3.17}$$
 >
-> The second derivative, $2\sigma_\alpha^2 + 2\sigma^2 / n_j$, is positive, so this value of $c$ is the minimizer. Dividing its numerator and denominator by $\sigma_\alpha^2 \sigma^2 / n_j$ gives
+> The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative), $2\sigma_\alpha^2 + 2\sigma^2/ {n_{j}}$, is positive for every $c$, so this value of $c$ is the only [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum).
+>
+> It equals the weight $w_j$ in [Equation 3.5](#eq-partial-pooling-precision-weight):
 >
 > $$\begin{aligned}
-> \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
-> &= \frac{\sigma_\alpha^2 / (\sigma_\alpha^2 \sigma^2 / n_j)}
-> {\sigma_\alpha^2 / (\sigma_\alpha^2 \sigma^2 / n_j) + (\sigma^2 / n_j) / (\sigma_\alpha^2 \sigma^2 / n_j)}
-> && \text{(divide each term)}
+> \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
+> &= \frac{1}{1 + \sigma^2/ \mathopen{}\left({n_{j}} \sigma_\alpha^2\right)\mathclose{}}
+> && \text{(divide top and bottom by } \sigma_\alpha^2 \text{)}
 > \\
-> &= \frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\alpha^2}
-> && \text{(cancel)}
+> &= \frac{{n_{j}} / \sigma^2}{{n_{j}} / \sigma^2+ 1 / \sigma_\alpha^2}
+> && \text{(multiply top and bottom by } {n_{j}} / \sigma^2\text{)}
 > \\
-> &= w_j
+> &\stackrel{\text{def}}{=}w_j
 > && \text{(definition of } w_j \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3.18}$$
 
 > **NOTE:**
 >
@@ -1719,7 +1731,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > \\ &= (c - 1)^2 \cdot 0.0886 + c^2 \cdot \frac{0.587}{4}
 > && \text{(substitute)}
 > \end{aligned}
-> \tag{3.13}$$
+> \tag{3.19}$$
 >
 > Show R code
 >
