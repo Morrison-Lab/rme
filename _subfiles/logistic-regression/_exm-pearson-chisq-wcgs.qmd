@@ -27,7 +27,8 @@ c(
 
 The [p-value](@sds:def-p-value) is `r round(pval, 2)`,
 so the [test](@sds:sec-hypothesis-tests) finds no [statistically significant](@sds:def-statistically-significant) lack of fit at the 0.05 level.
-The smallest [expected count](@sds:def-expected-count) of CHD [events](@pds:def-event) in a pattern is `r round(smallest_expected_chd, 1)`,
-so the $\chi^2$ approximation is adequate only
-if we accept expected counts of that size.
+The $\chi^2$ approximation is likely to be poor
+if some [expected counts](@sds:def-expected-count) are less than 1 [@dobson4e, p. 163].
+The smallest expected count of CHD [events](@pds:def-event) in a pattern is `r round(smallest_expected_chd, 1)`,
+so our CHD model meets that condition.
 :::
