@@ -2,14 +2,16 @@
 
 #### Inverse survival function (survival quantile function)
 
-Given a [random time-to-event variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ with
-survival function $\surv(t)$ (@def-surv-fn),
-the **inverse survival function** (ISF),
+Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\surv$,
+and let $p$ be a [probability](@pds:def-probability) that is neither 0 nor 1.
+The **inverse survival function** (ISF) of $T$ at $p$,
 also called the **survival quantile function** (SQF),
-$\surv^{-1}(p)$
-is the earliest time $t$ at which the survival probability
-has fallen to or below $p$:
+is the earliest time at which the survival probability is at most $p$
+[@klein2003survival, p. 33]:
 
-$$\surv^{-1}(p) \eqdef \inf\cb{t \ge 0 : \surv(t) \le p}, \quad 0 < p < 1.$$
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$\surv^{-1}(p) \eqdef \inf\cb{t \ge 0 : \survf{t} \le p}$$ {#eq-def-inv-surv-fn}
+
+The symbol $\inf$ [denotes](@mcs:def-denotes) the [infimum](@mds:def-infimum) of a set.
 
 :::

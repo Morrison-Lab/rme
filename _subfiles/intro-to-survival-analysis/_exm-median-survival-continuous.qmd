@@ -1,0 +1,25 @@
+:::{#exm-median-survival-continuous}
+#### Half of the patients survive past the median of an exponential distribution
+
+<!-- no-figure: the example puts one time into a formula -->
+
+@exm-median-survival-exp found the [median survival time](#def-median-survival) $t_{\text{med}} = \logf{2}/2$ years of an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) 2 per year.
+Its [survival function](#def-surv-fn), $\survf{t} = \ef{-2t}$, is [continuous](@mds:def-continuous) and strictly decreasing. <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+As @prp-median-survival-continuous says,
+the survival probability at $t_{\text{med}}$ is one half:
+
+$$
+\ba
+\survf{t_{\text{med}}}
+&= \ef{-2 t_{\text{med}}}
+&& \text{(exponential survival function)}
+\\
+&= \ef{-\logf{2}}
+&& \text{(substitute the median)}
+\\
+&= \frac{1}{2}
+&& \text{(the exponential inverts the logarithm)}
+\ea
+$$ {#eq-exm-median-survival-continuous}
+
+:::

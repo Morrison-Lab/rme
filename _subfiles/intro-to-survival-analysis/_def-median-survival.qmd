@@ -1,21 +1,20 @@
 :::{#def-median-survival}
 #### Median survival time
 
-Given a random time-to-event variable $T$ with
-survival function $\surv(t)$ (@def-surv-fn)
-and inverse survival function $\surv^{-1}(p)$ (@def-inv-surv-fn),
-the **median survival time** $t_{\text{med}}$
-is the earliest time by which the survival probability
-has fallen to or below one half:
+Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\surv$.
+The **median survival time** $t_{\text{med}}$ of $T$
+is the earliest time at which the survival probability is at most one half
+[@klein2003survival, p. 33].
+It is the [inverse survival function](#def-inv-surv-fn) of $T$ at 0.5:
 
-$$t_{\text{med}} \eqdef \surv^{-1}(0.5) = \inf\cb{t \ge 0 : \surv(t) \le 0.5}.$$
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$
+\ba
+t_{\text{med}}
+&\eqdef \surv^{-1}(0.5)
+\\
+&\eqdef \inf\cb{t \ge 0 : \survf{t} \le 0.5}
+\ea
+$$ {#eq-def-median-survival}
 
-[@klein2003survival, Chapter 2]
-:::
-
-::: notes
-When $\surv(t)$ is continuous and strictly decreasing,
-$t_{\text{med}}$ is the unique time at which $\surv(t_{\text{med}}) = 0.5$:
-half of the population has experienced the event by $t_{\text{med}}$,
-and half has not.
 :::
