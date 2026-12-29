@@ -1,18 +1,29 @@
 ::: {#exm-choose-family}
 #### Matching outcomes to families and links
 
-Each of the following outcomes calls for a different choice of family and link:
+<!-- no-figure: the example is a lookup from the type of outcome to a family, with no numbers to draw -->
+
+Each [outcome](#def-outcome) in @tbl-choose-family calls for a different choice of family and [link](#def-link-function).
+
+::: {#tbl-choose-family}
 
 | Outcome | Data type | Family | Link |
-|---------|-----------|--------|------|
+|:--------|:----------|:-------|:-----|
 | systolic blood pressure (mmHg) | continuous, unbounded in practice | Gaussian | identity |
 | whether a participant develops diabetes during follow-up | binary | binomial | logit |
 | number of chronic medical conditions (@exm-chronic-spec) | count | Poisson | log |
 | hospital length of stay (days), measured continuously | positive and right-skewed | gamma | log |
 
+Four [outcomes](#def-outcome),
+with a suitable family and [link](#def-link-function) for each.
+
+:::
+
 For the last outcome,
-the canonical inverse link of the gamma family would also be allowed,
-but the log link keeps the fitted means positive for every value of the linear predictor
-and makes $\expf{\beta_j}$ a ratio of means,
-just as in @exm-chronic-spec.
+`glm()` also accepts the [reciprocal](@mcs:def-reciprocal) [link](#def-link-function), `"inverse"`,
+which is the [canonical link](#def-canonical-link) of the [gamma](@pds:def-gamma) family. <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+But the [log link](#def-link-function) keeps the [fitted values](#def-fitted-value) positive <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition -->
+for every value of the [linear predictor](#def-linear-predictor)
+and makes $\expf{\b_j}$ a [ratio](@mds:def-ratio) of [means](@pds:def-expectation),
+as in @exm-chronic-spec.
 :::

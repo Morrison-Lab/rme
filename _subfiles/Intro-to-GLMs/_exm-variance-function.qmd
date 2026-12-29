@@ -1,21 +1,34 @@
+<!-- check-literal-math-letters: ignore-file -->
 :::{#exm-variance-function}
 #### Variance functions of three families
 
-Rewriting each $b''(\theta)$ from @exm-edf-mean-variance
-as a function of the mean $\mu = b'(\theta)$
-gives each family's variance function:
+@exm-edf-mean-variance gives $b''(\theta)$ for three families.
+Rewriting each one in terms of the [mean](@pds:def-expectation) $\mean = b'(\theta)$
+gives the family's [variance function](#def-variance-function),
+as in @tbl-variance-function.
 
-| Family    | $b''(\theta)$                              | $V(\mu)$       | $\mu$ | $V(\mu)$ |
-|-----------|--------------------------------------------|----------------|-------|----------|
-| Gaussian  | $1$                                        | $1$            | 2     | 1        |
-| Poisson   | $e^\theta$                                 | $\mu$          | 3     | 3        |
-| Poisson   | $e^\theta$                                 | $\mu$          | 10    | 10       |
-| Bernoulli | $\expit(\theta)\paren{1 - \expit(\theta)}$ | $\mu(1 - \mu)$ | 0.25  | 0.1875   |
-| Bernoulli | $\expit(\theta)\paren{1 - \expit(\theta)}$ | $\mu(1 - \mu)$ | 0.5   | 0.25     |
+:::{#tbl-variance-function}
 
+| Family    | $b''(\theta)$                              | $V(\mean)$       | $\mean$ | Value of $V(\mean)$ |
+|:----------|:-------------------------------------------|:---------------|------:|---------:|
+| [Gaussian](@pds:def-normal)  | $1$                                        | $1$            | 2     | 1        |
+| [Poisson](@pds:def-poisson)   | $\expf{\theta}$                                 | $\mean$          | 3     | 3        |
+| Poisson   | $\expf{\theta}$                                 | $\mean$          | 10    | 10       |
+| [Bernoulli](@pds:def-bernoulli) | $\expitf{\theta} \devof{1}{\expitf{\theta}}$ | $\mean(1 - \mean)$ | 0.25  | 0.1875   | <!-- check-hardcoded-values: allow: arithmetic on the hypothetical mean beside it -->
+| Bernoulli | $\expitf{\theta} \devof{1}{\expitf{\theta}}$ | $\mean(1 - \mean)$ | 0.5   | 0.25     |
+
+[Variance functions](#def-variance-function) of three families,
+each with its value at one or two [means](@pds:def-expectation).
+
+:::
+
+@fig-variance-functions draws all three.
 The Gaussian variance function is constant,
-so the variance does not depend on the mean.
+so the [variance](@pds:def-variance) does not depend on the mean.
 The Poisson variance function grows with the mean.
-The Bernoulli variance function is largest at $\mu = 0.5$
-and shrinks toward 0 as $\mu$ approaches 0 or 1.
+The [Bernoulli](@pds:def-bernoulli) variance function is largest when the mean is one half,
+and it shrinks toward zero as the mean approaches zero or one.
+
+{{< include _subfiles/Intro-to-GLMs/_fig-variance-functions.qmd >}}
+
 :::

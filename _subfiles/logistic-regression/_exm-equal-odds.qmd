@@ -1,0 +1,11 @@
+:::{#exm-equal-odds}
+#### Comparing odds in the OC-MI study
+
+<!-- no-figure: the example compares two numbers. -->
+
+In @exm-oc-mi, the [estimated](@sds:def-estimate) [probability](@pds:def-probability) of an MI is `r pi_OC` for OC users and `r pi_nOC |> format(scientific = FALSE)` for OC non-users.
+These probabilities differ,
+so @cor-equal-odds says that the two [odds](#def-odds) differ too.
+The odds are `r odds_OC |> round(7)` and `r odds_nOC |> round(7) |> format(scientific = FALSE)`.
+The [odds ratio](#def-OR) is therefore not 1.
+:::

@@ -1,0 +1,68 @@
+:::{#exm-gam-band-coverage}
+#### Coverage of a 95% band, by simulation
+
+We choose a [true mean function](@lds:def-true-mean-function): a straight line plus a hill centered at $\predvar = 0.5$.
+We then [simulate](@sds:def-simulation-study) 300 [data sets](@sds:def-data-set) of 200 [observations](@sds:def-observation) each, with [Gaussian](@pds:def-normal) [noise](@sds:def-noise).
+In each data set, we [fit](@sds:def-fitted-model) a [GAM](#def-gam) and check whether its 95% band contains the true mean at each $\predvar$.
+@fig-gam-band-coverage shows the true mean and the [estimated](@sds:def-estimate) [coverage probability](@sds:def-coverage-probability) at each $\predvar$.
+
+::: {#fig-gam-band-coverage}
+
+```{r}
+#| label: gam-band-coverage
+#| code-fold: true
+#| fig-alt: |
+#|   Two panels against x.
+#|   The upper panel is a rising line with a hill in the middle.
+#|   The lower panel is the coverage of the band.
+#|   It stays near 0.97 except near the hill, where it drops.
+set.seed(1)
+n_obs <- 200
+n_sims <- 300
+band_x <- (seq_len(n_obs) - 0.5) / n_obs
+band_truth <- band_x + 2 * exp(-60 * (band_x - 0.5)^2)
+z_band <- qnorm(0.975)
+covers_truth <- function(sim) {
+  band_noise <- rnorm(n_obs, sd = 0.5)
+  band_data <- data.frame(x = band_x, y = band_truth + band_noise)
+  band_fit <- gam(y ~ s(x, k = 20), data = band_data, method = "REML")
+  band_pred <- predict(band_fit, se.fit = TRUE)
+  band_error <- abs(band_pred$fit - band_truth)
+  band_error <= z_band * band_pred$se.fit
+}
+sims <- seq_len(n_sims)
+hit_type <- logical(n_obs)
+band_hits <- vapply(sims, covers_truth, FUN.VALUE = hit_type)
+band_coverage <- rowMeans(band_hits)
+truth_panel <- data.frame(
+  x = band_x, value = band_truth, panel = "True mean"
+)
+coverage_panel <- data.frame(
+  x = band_x, value = band_coverage, panel = "Coverage probability"
+)
+band_panels <- rbind(truth_panel, coverage_panel)
+panel_names <- c("True mean", "Coverage probability")
+band_panels$panel <- factor(band_panels$panel, levels = panel_names)
+target_panel <- factor("Coverage probability", levels = panel_names)
+target_line <- data.frame(target = 0.95, panel = target_panel)
+ggplot(band_panels) +
+  aes(x = x, y = value) +
+  geom_hline(
+    data = target_line,
+    aes(yintercept = target),
+    linetype = "dashed"
+  ) +
+  geom_line(color = "#0072B2") +
+  facet_wrap(vars(panel), ncol = 1, scales = "free_y") +
+  labs(x = "Predictor x", y = "Value") +
+  theme_bw()
+```
+
+True [mean](@pds:def-expectation) and [estimated](@sds:def-estimate) [coverage probability](@sds:def-coverage-probability) of a 95% band for a [GAM](#def-gam), with a dashed line at 0.95
+
+:::
+
+Averaged over $\predvar$, the [coverage probability](@sds:def-coverage-probability) is `r mean(band_coverage) |> round(2)`, close to 0.95.
+At a single $\predvar$, it goes from `r min(band_coverage) |> round(2)` to `r max(band_coverage) |> round(2)`.
+It is least near the top of the hill, at $\predvar = `r band_x[which.min(band_coverage)] |> round(2)`$.
+:::

@@ -1,0 +1,90 @@
+:::{#exm-bw-wald-p-value}
+#### P-value of the interaction coefficient, by hand
+
+We [test](@sds:sec-hypothesis-tests) $H_0: \coef{AM} = 0$ for the [interaction coefficient](#def-interaction-coefficient) $\coef{AM}$ of the `birthweight` model `bw_lm2`.
+The test needs the [estimate](@sds:def-estimate), its [estimated standard error](@sds:def-estimated-standard-error),
+and the model's [degrees of freedom](@sds:def-t-dist):
+
+```{r}
+#| label: bw-wald-parts
+#| code-fold: show
+coef_table <- bw_lm2 |> summary() |> coef()
+intxn_row <- coef_table["sexmale:age", ]
+beta_hat <- intxn_row[["Estimate"]]
+se_hat <- intxn_row[["Std. Error"]]
+dfresid <- bw_lm2$df.residual
+c(estimate = beta_hat, std_error = se_hat, df = dfresid)
+```
+
+The [$t$-statistic](@sds:def-coef-t-test) divides the estimate by its [standard error](@sds:def-estimated-standard-error):
+
+$$
+\ba
+t_{AM}
+&= \frac{\ecoef{AM} - 0}{\ese{\ecoef{AM}}}
+&& \text{(} t \text{-statistic for } \coef{AM} = 0 \text{)}
+\\
+&= \frac{`r beta_hat |> round(3)`}{`r se_hat |> round(3)`}
+&& \text{(substitute the estimates)}
+\\
+&\approx `r (beta_hat / se_hat) |> round(3)`
+&& \text{(divide)}
+\ea
+$$ {#eq-bw-wald-t}
+
+The [p-value](@sds:def-p-value) is [twice a tail probability](@sds:thm-coef-t-test-p-value) of the [$t$ distribution](@sds:def-t-dist):
+
+```{r}
+#| label: bw-wald-p-value
+#| code-fold: show
+t_stat <- beta_hat / se_hat
+t_size <- abs(t_stat)
+pval_t <- 2 * pt(t_size, df = dfresid, lower.tail = FALSE)
+pval_t
+```
+
+$$
+\ba
+\Prf{\abs{T_{`r dfresid`}} \ge \abs{t_{AM}}}
+&= 2 \, \Prf{T_{`r dfresid`} \ge `r t_size |> round(3)`}
+&& \text{(the density is symmetric around 0)}
+\\
+&\approx `r pval_t |> round(3)`
+&& \text{(compute with } \texttt{pt()} \text{)}
+\ea
+$$ {#eq-bw-wald-p-value}
+
+@fig-bw-wald-p-value shows this [probability](@pds:def-probability) as a shaded area.
+
+::: {#fig-bw-wald-p-value}
+
+```{r}
+#| label: bw-wald-p-value-plot
+#| code-fold: true
+#| fig-alt: |
+#|   Bell-shaped curve centered at 0.
+#|   The two tails beyond the observed statistic are shaded.
+t_args <- list(df = dfresid)
+lower_tail <- c(-4, -t_size)
+upper_tail <- c(t_size, 4)
+ggplot() +
+  xlim(-4, 4) +
+  stat_function(
+    fun = dt, args = t_args, xlim = lower_tail,
+    geom = "area", fill = "#0072B2", alpha = 0.5
+  ) +
+  stat_function(
+    fun = dt, args = t_args, xlim = upper_tail,
+    geom = "area", fill = "#0072B2", alpha = 0.5
+  ) +
+  stat_function(fun = dt, args = t_args) +
+  labs(x = "Value of the t-statistic", y = "Density") +
+  theme_bw()
+```
+
+[Density](@pds:def-pdf) of the [$t$ distribution](@sds:def-t-dist) with `r dfresid` [degrees of freedom](@sds:def-t-dist), with the [p-value](@sds:def-p-value) of the [interaction coefficient](#def-interaction-coefficient) shaded
+
+:::
+
+The result matches the p-value in @tbl-bw-wald-tests.
+:::

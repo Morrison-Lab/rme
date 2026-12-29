@@ -1,9 +1,12 @@
+<!-- check-literal-math-letters: ignore-file -->
 :::{#exm-ipw}
 #### The pseudo-population in the severity example
 
-In the population of @exm-exchangeability-strata,
-with the propensity scores of @exm-propensity-score,
-the weights of @def-ipw are:
+@tbl-ipw-weights has the weights of @def-ipw
+for the [population](@sds:def-population) of @exm-exchangeability-strata,
+with the [propensity scores](#def-propensity-score) of @exm-propensity-score.
+
+:::{#tbl-ipw-weights}
 
 | Group | patients | weight $w_i$ | weighted count |
 |:---|:---:|:---:|:---:|
@@ -12,34 +15,88 @@ the weights of @def-ipw are:
 | untreated, $L = 0$ | 480 | $1/0.8 = 1.25$ | 600 |
 | untreated, $L = 1$ | 120 | $1/0.3 \approx 3.33$ | 400 |
 
+[Inverse probability weights](#def-ipw) in the [population](@sds:def-population) of @exm-exchangeability-strata.
+The weighted count is the number of patients times their weight.
+
+:::
+
 In the [pseudo-population](#def-pseudo-population),
-each treatment group has 1000 members,
+each [treatment group](#def-treatment-group) has 1000 members,
 600 non-severe and 400 severe:
 the same severity mix as the whole population,
 so $L$ no longer predicts treatment.
-The weighted means are:
+@fig-ipw-pseudo-population shows the change.
+
+::::{#fig-ipw-pseudo-population}
+
+```{r}
+#| label: ipw-pseudo-population-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Stacked bars of the severity mix of treated and untreated patients,
+#|   in two panels. Before weighting, 70 percent of the treated patients
+#|   and 20 percent of the untreated patients are severe.
+#|   After weighting, 40 percent of each group is severe.
+weighting_levels <- c("Population", "Pseudo-population")
+severity_counts <- tibble::tribble(
+  ~group,      ~severity,    ~patients, ~propensity,
+  "Treated",   "Non-severe", 120,       0.2,
+  "Treated",   "Severe",     280,       0.7,
+  "Untreated", "Non-severe", 480,       0.8,
+  "Untreated", "Severe",     120,       0.3
+) |>
+  dplyr::mutate(
+    Population = patients,
+    `Pseudo-population` = patients / propensity
+  ) |>
+  tidyr::pivot_longer(
+    cols = tidyselect::all_of(weighting_levels),
+    names_to = "weighting",
+    values_to = "count"
+  )
+ggplot2::ggplot(severity_counts) +
+  ggplot2::aes(x = group, y = count, fill = severity) +
+  ggplot2::geom_col(position = "fill", width = 0.6) +
+  ggplot2::facet_wrap(ggplot2::vars(weighting)) +
+  ggplot2::scale_fill_viridis_d(end = 0.8) +
+  ggplot2::labs(x = "", y = "Proportion of the group", fill = "") +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Severity mix of each [treatment group](#def-treatment-group) in the [population](@sds:def-population) of @exm-exchangeability-strata
+and in the [pseudo-population](#def-pseudo-population) that the weights of @exm-ipw create.
+
+::::
+
+The [weighted means](@lads:def-weighted-average) are:
 
 $$
 \ba
-\Est{\E{Y(1)}}_{\text{IPW}}
+\Est{\E{\Outvar(1)}}_{\text{IPW}}
 &= \frac{600 \cdot 10 + 400 \cdot 20}{600 + 400}
 && \text{(IPW estimator, treated)} \\
 &= \frac{6000 + 8000}{1000}
 && \text{(multiply)} \\
+&= \frac{14000}{1000}
+&& \text{(add)} \\
 &= 14
-&& \text{(add and divide)} \\
-\Est{\E{Y(0)}}_{\text{IPW}}
+&& \text{(divide)} \\
+\Est{\E{\Outvar(0)}}_{\text{IPW}}
 &= \frac{600 \cdot 8 + 400 \cdot 18}{600 + 400}
 && \text{(IPW estimator, untreated)} \\
 &= \frac{4800 + 7200}{1000}
 && \text{(multiply)} \\
+&= \frac{12000}{1000}
+&& \text{(add)} \\
 &= 12
-&& \text{(add and divide)}
+&& \text{(divide)}
 \ea
-$$
+$$ {#eq-ipw-severity}
 
 These weighted means match @exm-standardization,
 as @thm-ipw-identification says they should,
-and their difference recovers the ATE of 2.
+and their difference recovers the [ATE](#def-ate) of 2.
 
 :::

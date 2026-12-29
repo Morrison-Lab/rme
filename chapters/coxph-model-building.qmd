@@ -729,18 +729,10 @@ This behavior may have to do with the discretization of waiting time.
 The two largest values in @fig-dfbeta-interaction are [observations](@sds:def-observation) 1 and 16.
 The smallest value is observation 35.
 
+@tbl-obs-to-examine lists the observations that stand out in each diagnostic.
 
-| Diagnostic                 | Observations to Examine |
-|----------------------------|-------------------------|
-| Martingale Residuals       | 1, 29, 18               |
-| Deviance Residuals         | 1, 29                   |
-| Graft Type Influence       | 1                       |
-| Disease Type Influence     | 1, 16                   |
-| Karnofsky Score Influence  | 1, 18 (17, 29, 19)      |
-| Waiting Time Influence     | 15, 16                  |
-| Graft by Disease Influence | 1, 16, 35               |
 
-: Observations to Examine by Residuals and Influence {#tbl-obs-to-examine}
+{{< include _subfiles/cox-diagnostics/_tbl-obs-to-examine.qmd >}}
 
 The most important observations to examine seem to be 1, 15, 16, 18, and
 29.
@@ -1497,19 +1489,9 @@ related to cow tuberculosis.
 
 #### Data dictionary
 
-| Variable   | Definition                                         |
-|------------|----------------------------------------------------|
-| `id`       | Patient unique ID                                  |
-| `status`   | for each time interval: 1 = recurred, 0 = censored |
-| `interval` | 1 = first recurrence, etc.                         |
-| `intime`   | \``tstop - tstart` (all times in months)           |
-| `tstart`   | start of interval                                  |
-| `tstop`    | end of interval                                    |
-| `tx`       | treatment code, 1 = thiotepa                       |
-| `num`      | number of initial tumors                           |
-| `size`     | size of initial tumors (cm)                        |
+@tbl-bladder-variables lists the variables.
 
-: Variables in the `bladder` dataset
+{{< include _subfiles/cox-diagnostics/_tbl-bladder-variables.qmd >}}
 
 -   There are 85 patients and 190 lines in the dataset, meaning that
     many patients have more than one line.

@@ -1,8 +1,9 @@
-:::{#fig-surv-and-mean-integration-bounds layout-ncol=2}
+:::::{#fig-surv-and-mean-integration-bounds layout-ncol=2}
+
+::::{#fig-integration-before}
 
 ```{r}
-#| label: fig-integration-before
-#| fig-cap: "Original order: for each $u$, $t$ ranges over $[0, u]$."
+#| label: integration-before
 #| fig-alt: >
 #|   The region above the diagonal line u = t,
 #|   with t on the horizontal axis and u on the vertical axis.
@@ -33,9 +34,14 @@ ggplot(tri_df, aes(x = t, y = u)) +
   labs(x = "Time, t", y = "Integration variable, u")
 ```
 
+Original order: for each $u$, $t$ goes from 0 to $u$.
+
+::::
+
+::::{#fig-integration-after}
+
 ```{r}
-#| label: fig-integration-after
-#| fig-cap: "Reversed order: for each $t$, $u$ ranges over $[t, \\infty)$."
+#| label: integration-after
 #| fig-alt: >
 #|   The same region above the diagonal line u = t, in another color.
 #|   Labels say that t runs from 0 to infinity
@@ -66,8 +72,12 @@ ggplot(tri_df, aes(x = t, y = u)) +
   labs(x = "Time, t", y = "Integration variable, u")
 ```
 
+Reversed order: for each $t$, $u$ goes from $t$ to infinity.
+
+::::
+
 The same triangular region in the $(t, u)$-plane, described in two orders:
 $t$ inside $u$ (@fig-integration-before)
 and $u$ inside $t$ (@fig-integration-after).
 
-:::
+:::::

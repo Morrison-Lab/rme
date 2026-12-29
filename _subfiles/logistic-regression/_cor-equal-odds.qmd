@@ -1,0 +1,47 @@
+:::{#cor-equal-odds}
+#### Odds are equal exactly when probabilities are equal
+
+Let $\prob_1$ and $\prob_2$ be two [probabilities](@pds:def-probability) less than 1,
+and let $\odds_1$ and $\odds_2$ be the corresponding [odds](#def-odds).
+The odds are equal [if and only if](@mcs:def-biconditional) the probabilities are equal:
+
+$$
+\paren{\odds_1 = \odds_2} \iff \paren{\prob_1 = \prob_2}
+$$ {#eq-equal-odds}
+:::
+
+::: proof
+Suppose first that $\prob_1 = \prob_2$.
+@thm-prob-to-odds gives the [odds](#def-odds) as a [function](@mcs:def-function) of the [probability](@pds:def-probability):
+
+$$
+\ba
+\odds_1
+&= \frac{\prob_1}{1 - \prob_1}
+&& \text{(odds as a function of probability)}
+\\
+&= \frac{\prob_2}{1 - \prob_2}
+&& \text{(substitute } \prob_1 = \prob_2 \text{)}
+\\
+&= \odds_2
+&& \text{(odds as a function of probability)}
+\ea
+$$ {#eq-prf-equal-odds-forward}
+
+Now suppose that $\odds_1 = \odds_2$.
+@thm-odds-to-prob gives the probability as a function of the odds:
+
+$$
+\ba
+\prob_1
+&= \frac{\odds_1}{1 + \odds_1}
+&& \text{(probability as a function of odds)}
+\\
+&= \frac{\odds_2}{1 + \odds_2}
+&& \text{(substitute } \odds_1 = \odds_2 \text{)}
+\\
+&= \prob_2
+&& \text{(probability as a function of odds)}
+\ea
+$$ {#eq-prf-equal-odds-back}
+:::

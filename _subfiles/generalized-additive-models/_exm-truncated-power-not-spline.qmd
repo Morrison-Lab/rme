@@ -1,0 +1,55 @@
+::::{#exm-truncated-power-not-spline}
+#### A truncated square breaks smoothness (counterexample)
+
+Replacing the truncated cubic in @exm-truncated-power-spline
+with a truncated square gives
+
+$$u(\predvar) \eqdef 1 + \predvar + 0.5 \pospart{\predvar - 2}^2.$$ {#eq-truncated-power-not-spline}
+
+The function $u$ is [piecewise cubic](#def-piecewise-polynomial), since each piece has [degree](@mds:def-polynomial-degree) at most 3,
+but it is not a [cubic spline](@lds:def-cubic-spline).
+Its [second derivative](@mds:def-second-derivative) is zero to the left of the [knot](#def-knot)
+and one to the right,
+so the second derivative jumps at the knot,
+as @fig-truncated-power-not-spline shows.
+@def-spline requires the [derivatives](@mds:def-derivative) of a cubic spline to be [continuous](@mds:def-continuous) through order 2.
+
+::: {#fig-truncated-power-not-spline}
+
+```{r}
+#| label: truncated-power-not-spline-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Two panels of second derivatives against x, with a knot at x = 2.
+#|   In the truncated cubic panel, the curve is 0 up to the knot,
+#|   then rises in a straight line from 0.
+#|   In the truncated square panel, it is 0 up to the knot,
+#|   then jumps to 1 and stays there.
+second_derivatives <- tibble::tribble(
+  ~term, ~side, ~x, ~value,
+  "Truncated cubic", "left", 0, 0,
+  "Truncated cubic", "left", 2, 0,
+  "Truncated cubic", "right", 2, 0,
+  "Truncated cubic", "right", 3, 3,
+  "Truncated square", "left", 0, 0,
+  "Truncated square", "left", 2, 0,
+  "Truncated square", "right", 2, 1,
+  "Truncated square", "right", 3, 1
+)
+ggplot2::ggplot(second_derivatives) +
+  ggplot2::aes(x = x, y = value, group = side) +
+  ggplot2::geom_vline(xintercept = 2, linetype = "dotted") +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::facet_wrap(ggplot2::vars(term)) +
+  ggplot2::labs(x = "Covariate x", y = "Second derivative") +
+  ggplot2::theme_bw()
+```
+
+[Second derivatives](@mds:def-second-derivative) of $1 + \predvar + 0.5\pospart{\predvar - 2}^3$ (left panel)
+and $1 + \predvar + 0.5\pospart{\predvar - 2}^2$ (right panel).
+The dotted line marks the [knot](#def-knot).
+
+:::
+
+::::

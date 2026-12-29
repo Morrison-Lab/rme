@@ -1,0 +1,21 @@
+:::{#def-varying-intercept}
+#### Varying-intercept model
+
+<!-- wiktionary-link: no-entry: Varying-intercept model -->
+
+Let $\Outvar_{ij}$ be the [outcome](#def-outcome) of [observation](@sds:def-observation) $i$ in group $j$,
+and let $\predvar_{ij}$ be the value of its [covariate](#def-predictors).
+A **varying-intercept model** gives each group its own [intercept](@mds:def-intercept), $\coef{0} + \alpha_j$,
+and gives all groups the same [slope](@mds:def-slope), $\coef{1}$
+[@gelman2006data, Chapter 12]:
+
+$$
+\Outvar_{ij} \eqdef \coef{0} + \alpha_j + \coef{1} \predvar_{ij} + \epsilon_{ij}
+$$ {#eq-varying-intercept}
+
+where:
+
+- $\alpha_j \siid \ndist{0, \sigma_\alpha^2}$ is the [random effect](#def-random-effect) of group $j$;
+- $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is the [error](@pds:def-deviation-pop-mean),
+  [independent](@pds:def-indpt) of the random effects.
+:::

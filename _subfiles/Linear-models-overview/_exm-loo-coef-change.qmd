@@ -1,0 +1,44 @@
+:::{#exm-loo-coef-change}
+#### Leaving one baby out of the birthweight model
+
+<!-- no-figure: the example compares four pairs of numbers that agree, so a plot would show identical points. -->
+
+@tbl-loo-coef-change leaves out the first baby in the birthweight [data set](@sds:def-data-set)
+and compares two calculations of the change in each [coefficient](#def-linear-predictor)
+of the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact).
+One refits the model to the other babies.
+The other uses @eq-loo-coef-change, with no refitting.
+
+::: {#tbl-loo-coef-change}
+
+```{r}
+#| label: loo-coef-change
+#| code-fold: true
+x_mat <- model.matrix(bw_lm2)
+bw_without_1 <- dplyr::slice(bw, -1)
+bw_refit <- update(bw_lm2, data = bw_without_1)
+change_refit <- coef(bw_refit) - coef(bw_lm2)
+
+xtx_inverse <- crossprod(x_mat) |> solve()
+loo_scale <- resid(bw_lm2)[[1]] / (1 - hatvalues(bw_lm2)[[1]])
+change_matrix <- -loo_scale * xtx_inverse %*% x_mat[1, ]
+change_formula <- drop(change_matrix)
+change_errors <- abs(change_refit - change_formula)
+change_gap <- max(change_errors)
+stopifnot(change_gap < 1e-6)
+coef_names <- names(change_refit)
+
+loo_columns <- c("Coefficient", "By refitting", "By the formula")
+tibble::tibble(
+  term = coef_names,
+  refit = change_refit,
+  formula = change_formula
+) |>
+  knitr::kable(digits = 2, col.names = loo_columns)
+```
+
+Change in each [coefficient](#def-linear-predictor) of the birthweight model when the first baby is left out,
+in g for the first two coefficients and in g per week for the other two.
+The two calculations agree.
+:::
+:::

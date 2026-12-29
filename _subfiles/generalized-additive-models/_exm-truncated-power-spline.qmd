@@ -1,56 +1,76 @@
 ::::{#exm-truncated-power-spline}
 #### A cubic spline with one knot
 
-Take $d = 3$, one knot at $\xi = 2$, and
+Take [degree](@mds:def-polynomial-degree) 3, one [knot](#def-knot) at $\xi = 2$, and
 
-$$s(x) = 1 + x + 0.5 (x - 2)_+^3.$$
+$$s(\predvar) \eqdef 1 + \predvar + 0.5 \pospart{\predvar - 2}^3.$$ {#eq-truncated-power-spline-example}
 
-By @thm-truncated-power-spline, $s$ is a cubic spline.
-The table gives each derivative of the truncated term $0.5(x - 2)_+^3$
+@thm-truncated-power-spline shows that $s$ is a [cubic spline](@lds:def-cubic-spline).
+@tbl-truncated-power-spline gives each [derivative of](@mds:def-derivative) the truncated term $0.5\pospart{\predvar - 2}^3$
 on each side of the knot,
-using $0.5\, h^{(j)}(x) = 0.5 \cdot \frac{3!}{(3-j)!}(x - 2)^{3-j}$ for $x > 2$,
-where $h(x) = (x - 2)_+^3$ as in @thm-truncated-power-spline:
+and @fig-truncated-power-spline draws $s$.
+Right of the knot, the derivative of order $j$ is:
 
-| Derivative order $j$ | Left of $\xi = 2$ | Right of $\xi = 2$ | Limit at $\xi$ from the right |
-|---|---|---|---|
-| 0 | 0 | $0.5(x - 2)^3$ | 0 |
-| 1 | 0 | $1.5(x - 2)^2$ | 0 |
-| 2 | 0 | $3(x - 2)$ | 0 |
+$$\frac{0.5 \cdot \factorial{3}}{\factorial{(3 - j)}} (\predvar - 2)^{3 - j}$$ {#eq-truncated-power-derivative}
+
+:::{#tbl-truncated-power-spline}
+
+| Order | Left of the [knot](#def-knot) | Right of the knot | [Right-hand limit](@mds:def-right-hand-limit) at the knot |
+|:---:|:---:|:---:|:---:|
+| 0 | 0 | $0.5(\predvar - 2)^3$ | 0 |
+| 1 | 0 | $1.5(\predvar - 2)^2$ | 0 |
+| 2 | 0 | $3(\predvar - 2)$ | 0 |
 | 3 | 0 | $3$ | 3 |
 
+[Derivatives](@mds:def-derivative) of $0.5\pospart{\predvar - 2}^3$ on each side of its [knot](#def-knot) at 2,
+with their [right-hand limits](@mds:def-right-hand-limit) there.
+Order 0 is the term itself.
+
+:::
+
+::: {#fig-truncated-power-spline}
+
+```{r}
+#| label: truncated-power-spline-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   A straight line up to x = 2 that then curves smoothly upward.
+#|   A dashed line continues the straight line past x = 2.
+#|   A dotted vertical line marks the knot at x = 2.
+cubic_example <- function(x) {
+  1 + x + 0.5 * pmax(x - 2, 0)^3
+}
+ggplot2::ggplot() +
+  ggplot2::geom_abline(intercept = 1, slope = 1, linetype = "dashed") +
+  ggplot2::geom_vline(xintercept = 2, linetype = "dotted") +
+  ggplot2::geom_function(fun = cubic_example, linewidth = 1) +
+  ggplot2::xlim(0, 4) +
+  ggplot2::labs(x = "Covariate x", y = "Spline s(x)") +
+  ggplot2::theme_bw()
+```
+
+The [cubic spline](@lds:def-cubic-spline) $s(\predvar) = 1 + \predvar + 0.5\pospart{\predvar - 2}^3$ (solid),
+which leaves the line $1 + \predvar$ (dashed) at its [knot](#def-knot) (dotted).
+
+:::
+
 The function and its first two derivatives agree on both sides of the knot,
-but the third derivative jumps by $0.5 \cdot 3! = 3$.
-At $x = 3$:
+but the third derivative jumps by $0.5 \cdot \factorial{3} = 3$.
+At $\predvar = 3$:
 
 $$
 \ba
-s(3) &= 1 + 3 + 0.5 (3 - 2)_+^3
-&& \text{(substitute } x = 3\text{)}
+s(3) &= 1 + 3 + 0.5 \pospart{3 - 2}^3
+&& \text{(substitute)}
 \\ &= 1 + 3 + 0.5 \cdot 1
-&& \text{(} (1)_+^3 = 1\text{)}
+&& \text{(cube)}
+\\ &= 1 + 3 + 0.5
+&& \text{(multiply)}
 \\ &= 4.5
 && \text{(add)}
 \ea
-$$
+$$ {#eq-truncated-power-spline-value}
 
-whereas at $x = 1$ the truncated term is 0 and $s(1) = 2$.
-::::
-
-{{< slidebreak >}}
-
-::::{#exm-truncated-power-not-spline}
-#### A lower-degree truncated term breaks smoothness (counterexample)
-
-Replacing the truncated cubic in @exm-truncated-power-spline
-with a truncated square gives
-
-$$u(x) = 1 + x + 0.5 (x - 2)_+^2.$$
-
-The function $u$ is piecewise cubic (each piece has degree at most 3),
-but it is not a cubic spline.
-Its second derivative is 0 to the left of $\xi = 2$
-and $0.5 \cdot 2 = 1$ to the right of $\xi = 2$,
-so the second derivative jumps at the knot,
-violating the continuity of derivatives through order $d - 1 = 2$
-required by @def-spline.
+At $\predvar = 1$ the truncated term is 0, so $s(1) = 2$.
 ::::

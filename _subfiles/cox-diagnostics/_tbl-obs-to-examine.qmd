@@ -1,0 +1,15 @@
+:::{#tbl-obs-to-examine}
+
+| Diagnostic                 | Observations to Examine |
+|----------------------------|-------------------------|
+| Martingale Residuals       | 1, 29, 18               |
+| Deviance Residuals         | 1, 29                   |
+| Graft Type Influence       | 1                       |
+| Disease Type Influence     | 1, 16                   |
+| Karnofsky Score Influence  | 1, 18 (17, 29, 19)      |
+| Waiting Time Influence     | 15, 16                  |
+| Graft by Disease Influence | 1, 16, 35               |
+
+[Observations](@sds:def-observation) to examine, by [residuals](#def-resid-fitted) and influence.
+
+:::

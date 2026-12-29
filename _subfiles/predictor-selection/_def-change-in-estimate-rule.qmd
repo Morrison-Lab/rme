@@ -1,0 +1,14 @@
+:::{#def-change-in-estimate-rule}
+#### Change-in-estimate rule
+
+<!-- def-prose-ok: a rule for choosing covariates -->
+<!-- wiktionary-link: no-entry: change-in-estimate rule -->
+The **change-in-estimate rule** keeps a candidate [confounder](#def-confounder) in the model
+when the [change in estimate](#def-change-in-estimate)
+$\abs{\paren{\ecoef{\text{full}} - \ecoef{\text{reduced}}} / \ecoef{\text{full}}}$
+from dropping it is larger than a chosen threshold,
+usually 10% or 15% [@vittinghoff2e, p. 409].
+With a threshold of 10%,
+it is called the **10% rule**.
+
+:::

@@ -1,0 +1,17 @@
+:::{#tbl-ph-model-formulas}
+
+| Formula | Description |
+|:--------|:------------|
+| $\haz(t \given \vx) = \haz_0(t)\cdot\hazfactor(\vx)$ | [Proportional hazards assumption](#def-pha) |
+| $\cuhaz(t \given \vx) = \cuhaz_0(t)\cdot\hazfactor(\vx)$ | [Cumulative hazard factorization](#thm-ph-cuhaz) |
+| $\loghaz(t \given \vx) = \loghaz_0(t) + \Delta\eta(\vx)$ | [Log-hazard decomposition](#thm-loghaz-decomp) |
+| $\Delta\eta(\vx) = \dprod{\vx}{\vb}$ | [Linear predictor](#def-linear-predictor) |
+| $\dprod{\vx}{\vb} = \b_1 \predvar_1 + \cdots + \b_p \predvar_p$ | The same [dot product](@lads:def-dot-product), written out |
+| $\hazfactor(\vx) = \expf{\Delta\eta(\vx)}$ | [Hazard multiplier](#def-risk-score) |
+| $\defHR$ | [Hazard ratio definition](#def-hazard-ratio) |
+| $\hr(t \given \vx : \vxs) = \expf{\Delta\eta(\vx) - \Delta\eta(\vxs)}$ | [Hazard ratio](#def-hazard-ratio) from two linear predictors |
+| $\hr(t \given \vx : \vxs) = \expf{\dprod{(\vx-\vxs)}{\vb}}$ | [Hazard ratio formula](#thm-hazard-ratio-ph) |
+
+Formulas of the [proportional hazards model](#def-ph-model).
+
+:::

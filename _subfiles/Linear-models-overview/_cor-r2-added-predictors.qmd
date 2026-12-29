@@ -1,0 +1,34 @@
+:::{#cor-r2-added-predictors}
+#### Adding predictors never decreases $R^2$
+
+Make the assumptions of @thm-rss-added-predictors,
+and suppose that the [outcomes](#def-outcome) are not all equal.
+Let $R^2_1$ and $R^2_2$ be the [coefficients of determination](@sds:def-r-squared) of the smaller model and the [larger model](@sds:def-nested-regression-models).
+The larger model's $R^2$ is never less than the smaller model's:
+
+$$
+R^2_2 \ge R^2_1
+$$ {#eq-r2-added-predictors}
+
+[@james2021islr2e, p. 235]
+:::
+
+::: proof
+The [total sum of squares](@sds:def-tss) $\TSS$ depends only on the [outcomes](#def-outcome),
+so it is the same positive number for both models.
+@thm-rss-added-predictors gives the second step:
+
+$$
+\ba
+R^2_2
+&= 1 - \frac{\RSS_2}{\TSS}
+&& \text{(definition of } R^2 \text{)}
+\\
+&\ge 1 - \frac{\RSS_1}{\TSS}
+&& \text{(the larger model's RSS is no greater)}
+\\
+&= R^2_1
+&& \text{(definition of } R^2 \text{)}
+\ea
+$$ {#eq-prf-r2-added-predictors}
+:::

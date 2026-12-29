@@ -56,10 +56,9 @@ Together, they balance **goodness of fit** against **parsimony**.
 
 ### AIC vs. BIC
 
-| Criterion | Penalty per parameter | Tends to select |
-|-----------|----------------------|-----------------|
-| AIC       | $2$                  | larger models   |
-| BIC       | $\log(n)$            | smaller models  |
+@tbl-aic-bic compares the two criteria.
+
+{{< include _subfiles/Linear-models-overview/_tbl-aic-bic.qmd >}}
 
 The BIC penalty exceeds the AIC penalty whenever $\log(n) > 2$,
 i.e., when $n > e^2 \approx 7.4$.

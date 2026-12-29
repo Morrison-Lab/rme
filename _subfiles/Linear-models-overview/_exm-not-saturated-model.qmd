@@ -1,0 +1,16 @@
+:::{#exm-not-saturated-model}
+#### A model that is not saturated (counterexample)
+
+<!-- no-figure: the dashed line in @fig-saturated-model is this model -->
+
+For the same [data](@sds:def-data-set) as @exm-saturated-model,
+the [simple linear regression model](@sds:def-slr) $\condE{\Outvar}{\Predvar = \predvar} = \b_0 + \b_1 \predvar$
+has only two mean [parameters](@sds:def-population-parameter),
+fewer than the three [covariate patterns](@sds:def-covariate-pattern).
+The three [means](@sds:def-sample-mean) in @tbl-saturated-model do not lie on a straight line:
+the first two [differ](@mds:def-signed-difference) by 4,
+and the last two differ by 1.
+So no choice of $\b_0$ and $\b_1$ reproduces all three means,
+and this model is not saturated.
+The dashed line in @fig-saturated-model shows its [least-squares](@sds:def-ols) fit.
+:::

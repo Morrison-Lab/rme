@@ -1,0 +1,17 @@
+:::{#def-event-type-indicator}
+#### Event type indicator
+
+<!-- wiktionary-link: no-entry: event type indicator -->
+Let $\Outvar$ be the time at which a participant's [follow-up](@mds:def-follow-up) ends,
+in a study with $K$ types of event. <!-- check-term-links: allow: a happening such as a death, not a probability event -->
+The **event type indicator** $\event$ is the code for what happened at time $\Outvar$ [@vittinghoff2e, p. 240]:
+
+$$
+\event \eqdef
+\begin{cases}
+k & \text{if an event of type } k \text{ happened, for } k = 1, \ldots, K \\
+0 & \text{if the participant was censored}
+\end{cases}
+$$ {#eq-event-type-indicator}
+
+:::

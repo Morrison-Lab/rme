@@ -1,0 +1,14 @@
+:::{#tbl-midterm-2-risk-sets}
+
+| time | what happens | number at risk *before* this time |
+|:----:|:-------------|:---------------------------------:|
+| 10   | 1 death      | 7 |
+| 14   | 1 death **and** 1 censored | 6 |
+| 15   | 1 censored   | 4 |
+| 18   | 1 death      | 3 |
+| 21   | 1 death      | 2 |
+| 25   | 1 death      | 1 |
+
+[Number at risk](#def-number-at-risk) just before each time in the exam's cohort of 7.
+
+:::
