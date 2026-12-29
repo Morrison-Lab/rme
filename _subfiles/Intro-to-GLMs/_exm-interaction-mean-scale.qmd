@@ -1,8 +1,8 @@
 :::{#exm-interaction-mean-scale}
 #### Differences in the mean without an interaction term
 
-Let $\predvar$ be a numeric [covariate](@sds:def-covariate) and $z$ a binary covariate that equals 0 or 1.
-Suppose a [logistic regression](#def-logistic-regression) has no [interaction term](#def-interaction-term),
+Let $\predvar$ be a numeric [covariate](@sds:def-covariate) and $z$ a [binary covariate](@sds:def-binary-var) that equals 0 or 1.
+Suppose a [logistic regression](#def-logistic-regression) has no [interaction term](#def-interaction-term), <!-- check-forward-crossrefs: allow: the example uses only the model's equation, which it states -->
 and its [linear predictor](#def-linear-predictor) is:
 
 $$
@@ -28,10 +28,10 @@ mean_z1_x1 <- plogis(0)
 
 The difference in the mean between $\predvar = 0$ and $\predvar = 1$ is not the same for both values of $z$: <!-- check-term-links: allow: "difference" is the ordinary subtraction of two values -->
 
-- **For $z = 0$:** the mean rises from `r round(mean_z0_x0, 3)` to `r round(mean_z0_x1, 3)`,
-  a difference of `r round(mean_z0_x1 - mean_z0_x0, 3)`.
-- **For $z = 1$:** the mean rises from `r round(mean_z1_x0, 3)` to `r round(mean_z1_x1, 3)`,
-  a difference of `r round(mean_z1_x1 - mean_z1_x0, 3)`.
+- **For $z = 0$:** the mean rises from `r sprintf("%.3f", mean_z0_x0)` to `r sprintf("%.3f", mean_z0_x1)`,
+  an increase of `r sprintf("%.3f", mean_z0_x1 - mean_z0_x0)`.
+- **For $z = 1$:** the mean rises from `r sprintf("%.3f", mean_z1_x0)` to `r sprintf("%.3f", mean_z1_x1)`,
+  an increase of `r sprintf("%.3f", mean_z1_x1 - mean_z1_x0)`.
 
 On the scale of the mean, then, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
 the curves for $z = 0$ and $z = 1$ in @fig-interaction-mean-scale are not parallel,
