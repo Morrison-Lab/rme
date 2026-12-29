@@ -3,7 +3,9 @@
 #### The intraclass correlation is the random effect's share of an observation's variance
 
 In the [one-way random-effects model](#def-one-way-re),
-@thm-re-cov implies that the [intraclass correlation](#def-icc) $\rho$ is the [variance](@pds:def-variance) of the [random effect](#def-random-effect)
+@thm-re-cov implies that
+the [intraclass correlation](#def-icc) $\rho$
+is the [variance](@pds:def-variance) of the [random effect](#def-random-effect)
 divided by the variance of an [observation](@sds:def-observation):
 
 $$
