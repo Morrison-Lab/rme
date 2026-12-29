@@ -28,7 +28,7 @@ odds_OC_nMI <- n_nMI_OC / n_nMI_nOC # nolint: object_name_linter
 ror_OC_given_MI <- odds_OC_MI / odds_OC_nMI # nolint: object_name_linter
 ```
 
-The **disease** odds ratio
+The first [odds ratio](#def-OR)
 compares the [odds](#def-odds) of MI between OC users and non-users.
 Using @def-OR and @thm-est-odds, its [estimate](@sds:def-estimate) is:
 
@@ -49,7 +49,7 @@ $$
 \ea
 $$ {#eq-or-mi-given-oc}
 
-The **exposure** odds ratio
+The second odds ratio
 compares the odds of OC use between MI [cases](@sds:def-case) and non-cases.
 Its estimate is:
 

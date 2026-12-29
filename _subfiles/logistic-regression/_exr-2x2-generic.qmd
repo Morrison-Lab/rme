@@ -5,6 +5,6 @@
 @tbl-2x2-generic gives the [counts](@sds:def-count) of [events](@pds:def-event) and non-events
 for exposed and unexposed people.
 
-Show that $\eror(Exposed, Unexposed) = \eror(Event, \neg Event)$.
+Show that $\eror(Event \given Exposed) = \eror(Exposed \given Event)$.
 
 :::

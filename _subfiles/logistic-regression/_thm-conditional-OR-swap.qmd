@@ -3,7 +3,8 @@
 #### Swapping the outcome and the condition does not change a conditional odds ratio
 
 Let $A$, $B$, and $C$ be three [events](@pds:def-event).
-Suppose that, given $C$, the four combinations of the first two ($A$ or not, with $B$ or not)
+Suppose that $C$ has positive [probability](@pds:def-probability).
+Suppose also that, given $C$, the four combinations of the first two ($A$ or not, with $B$ or not)
 all have positive [conditional probability](@pds:def-conditional-prob).
 Then, given $C$,
 the [odds ratio](#def-OR) of $A$ comparing $B$ with not $B$
