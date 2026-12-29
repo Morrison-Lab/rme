@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 19:55:42 (UTC)
+Last modified: 2026-12-29: 20:36:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -806,61 +806,129 @@ This last expression is essentially the same as we found in [linear regression](
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) in [Example 1.3](#exm-logistic-score-comp) is the same vector. The second element is negative, so lowering the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) a little increases the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 
-The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is vector-valued; its components are:
-
-$$\frac{\partial \ell}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-= \begin{pmatrix}
-\frac{\partial \ell}{\partial \beta_0}
-\\
-\frac{\partial \ell}{\partial \beta_1}
-\\
-\vdots
-\\
-\frac{\partial \ell}{\partial \beta_p}
-\end{pmatrix}
-= \begin{pmatrix}
-\sum_{i=1}^n1 \varepsilon_i
-\\
-\sum_{i=1}^nx_{i,1}\varepsilon_i
-\\
-\vdots
-\\
-\sum_{i=1}^nx_{i,p} \varepsilon_i
-\end{pmatrix}
-= \begin{pmatrix}
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
-\\
-\mathbf{X}_{\cdot 1} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
-\\
-\vdots
-\\
-\mathbf{X}_{\cdot p} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\end{pmatrix}$$
-
-Here, $\mathbf{X}_{\cdot j} \stackrel{\text{def}}{=}(x_{1j}, \ldots, x_{nj})$ denotes the $j^{th}$ [column of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column) the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ (the $n$-vector of covariate $j$’s values across all observations), in contrast with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$, which denotes observation $i$’s covariate row vector (a $p$-vector).
-
-Thus, the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}} = \mathbf{0}_{(p+1) \times 1}$ means that for the [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
-
-1.  the sum of the errors (aka deviations) equals 0:
-
-$$\sum_{i=1}^n\varepsilon_i = 0$$
-
-2.  the sums of the errors times each covariate also equal 0:
-
-$$\mathbf{X}_{\cdot j} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \sum_{i=1}^nx_{ij} \varepsilon_i = 0, \forall j \in {\mathopen{}\left\{1:p\right\}\mathclose{}}$$
+> **NOTE:**
+>
+> **Theorem 1.4 (At the maximum likelihood estimate, the residuals times each covariate sum to zero)** Suppose that a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Let $x_{ij}$ be the value of [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $j$ for observation $i$, with $x_{i0} = 1$ for the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let $\hat{\varepsilon}_i$ be the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of observation $i$, which is its [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_i$ minus its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\pi}_i$. Then for every $j$ from 0 to $p$, the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the residuals, each times its value of covariate $j$, is zero:
+>
+> $$\sum_{i=1}^nx_{ij} \hat{\varepsilon}_i = 0 \tag{1.24}$$
 
 > **NOTE:**
 >
-> **Example 1.5** In our model for the `beetles` data, we only have an intercept plus one covariate, gas concentration ($c$): $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, c)$$
+> *Proof*. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) everywhere, so its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) is a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point), and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation). The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) holds one [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) for each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 >
-> If $c_i$ is the gas concentration for the beetle in observation $i$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = (c_1, c_2, ...c_n)$, then the score equation $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}} = \mathbf{0}_{2 \times 1}$ means that for the MLE $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> = \begin{pmatrix}
+> \frac{\partial \ell}{\partial \beta_0}
+> \\
+> \frac{\partial \ell}{\partial \beta_1}
+> \\
+> \vdots
+> \\
+> \frac{\partial \ell}{\partial \beta_p}
+> \end{pmatrix}
+> \tag{1.25}$$
 >
-> 1.  the sum of the errors (aka deviations) equals 0:
+> At $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, the [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in [Theorem 1.3](#thm-logistic-score-fn) is its [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the residuals:
 >
-> $$\sum_{i=1}^n\varepsilon_i = 0$$
+> $$\begin{aligned}
+> \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})
+> && \text{(score equation)}
+> \\
+> &= \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}}_{n\times 1}
+> && \text{(logistic score function at } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+> \\
+> &= \underbrace{\begin{pmatrix}
+> \sum_{i=1}^n1 \hat{\varepsilon}_i
+> \\
+> \sum_{i=1}^nx_{i1} \hat{\varepsilon}_i
+> \\
+> \vdots
+> \\
+> \sum_{i=1}^nx_{ip} \hat{\varepsilon}_i
+> \end{pmatrix}}_{(p+1) \times 1}
+> && \text{(matrix-vector multiplication)}
+> \end{aligned}
+> \tag{1.26}$$
 >
-> 2.  the weighted sum of the error times the gas concentrations equals 0:
+> Every entry of the last vector is zero. Entry $j$ is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) $\mathbf{X}_{\cdot j} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$, where $\mathbf{X}_{\cdot j} \stackrel{\text{def}}{=}\mathopen{}\left(x_{1j}, \ldots, x_{nj}\right)\mathclose{}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the $j$th [column of the design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$.
+
+> **NOTE:**
 >
-> $$\sum_{i=1}^nc_i \varepsilon_i = 0$$
+> **Example 1.5 (The two score equations of the beetles model)**
+>
+> The [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for the `beetles` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and one [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), the gas concentration $c_i$ that beetle $i$ received, which is `dose` in the data. Its [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) has two entries: the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), and the sum of the errors times the concentrations. At the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), the errors are the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $\hat{\varepsilon}_i$, and [Theorem 1.4](#thm-logistic-score-equations) says that both sums are zero:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^n\hat{\varepsilon}_i &= 0
+> \\
+> \sum_{i=1}^nc_i \hat{\varepsilon}_i &= 0
+> \end{aligned}
+> \tag{1.27}$$
+>
+> This code [fits](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the model to one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per beetle and computes both sums. It also shows that the fitting algorithm converged:
+>
+> Show R code
+>
+> ``` downlit
+> beetles_model <- glm(outcome ~ dose, family = "binomial", data = beetles_long)
+> beetles_scores <-
+>   beetles_long |>
+>   dplyr::mutate(
+>     fitted = fitted(beetles_model),
+>     residual = outcome - fitted
+>   )
+> beetles_scores |>
+>   dplyr::summarize(
+>     residual_sum = sum(residual),
+>     dose_residual_sum = sum(dose * residual)
+>   ) |>
+>   round(6) |>
+>   dplyr::mutate(converged = beetles_model$converged)
+> ```
+
+> **NOTE:**
+>
+> **Corollary 1.2 (With an intercept term, the average fitted probability of a logistic regression model is the observed proportion of events)** Suppose that a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) has [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, with [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\pi}_1, \ldots, \hat{\pi}_{n}$. According to [Theorem 1.4](#thm-logistic-score-equations), the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the fitted values $\hat{\pi}_i$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_i$ that are 1:
+>
+> $$\frac{1}{n}\sum_{i=1}^{n} \hat{\pi}_i = \frac{1}{n}\sum_{i=1}^{n} y_i \tag{1.28}$$
+
+> **NOTE:**
+>
+> *Proof*. The [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with $j = 0$ is the constant 1, so [Equation 1.24](#eq-logistic-score-equations) says that the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to zero:
+>
+> $$\begin{aligned}
+> 0
+> &= \sum_{i=1}^n\hat{\varepsilon}_i
+> && \text{(score equation for the intercept)}
+> \\
+> &= \sum_{i=1}^n{\mathopen{}\left(y_i - \hat{\pi}_i\right)\mathclose{}}
+> && \text{(definition of the residual)}
+> \\
+> &= \sum_{i=1}^ny_i - \sum_{i=1}^n\hat{\pi}_i
+> && \text{(sum of a difference)}
+> \end{aligned}
+> \tag{1.29}$$
+>
+> Adding $\sum_{i=1}^n\hat{\pi}_i$ to both sides and dividing both sides by $n$ gives [Equation 1.28](#eq-logistic-mean-fitted). Every [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is 0 or 1, so the average of the outcomes is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) that are 1.
+
+> **NOTE:**
+>
+> **Example 1.6 (The beetles model predicts the observed proportion of deaths)**
+>
+> The model of [Example 1.5](#exm-score-beetles) has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), so [Corollary 1.2](#cor-logistic-mean-fitted) applies to it. This code uses `beetles_scores` from that example:
+>
+> Show R code
+>
+> ``` downlit
+> beetles_scores |>
+>   dplyr::summarize(
+>     mean_fitted = mean(fitted),
+>     proportion_dead = mean(outcome)
+>   )
+> ```
+>
+> The [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) and the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of beetles that died are the same number. This agreement does not show that the model describes the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) well: every [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with an intercept term has it.
 
 > **NOTE:**
 >
@@ -999,7 +1067,7 @@ $$\mathbf{X}_{\cdot j} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scri
 ## 1.5 Hessian function
 
 $$\underbrace{\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{(p+1) \times (p+1)} = \sum_{i=1}^n\underbrace{{{\color{olive}{\ell''_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}}}}_{(p+1) \times (p+1)}
-\tag{1.24}$$
+\tag{1.30}$$
 
 $$\begin{aligned}
 {{\color{olive}{\ell''_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}}} &\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^{\top}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}
@@ -1014,15 +1082,15 @@ $$\begin{aligned}
 &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {{\color{violet}{\varepsilon_i'}}}
 && \text{(definition: } {{\color{violet}{\varepsilon_i'}}} \stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^{\top}}\varepsilon_i \text{)}
 \end{aligned}
-\tag{1.25}$$
+\tag{1.31}$$
 
 > **NOTE:**
 >
-> **Theorem 1.4 (Gradient of fitted probability w.r.t. coefficients)** The gradient $\frac{\partial \pi}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ with respect to the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ times $\pi(1-\pi)$:
+> **Theorem 1.5 (Gradient of fitted probability w.r.t. coefficients)** The gradient $\frac{\partial \pi}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ of the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ with respect to the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ times $\pi(1-\pi)$:
 >
 > $$\underbrace{\frac{\partial \pi}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{(p+1) \times 1}
 > = \underbrace{{{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}}_{(p+1) \times 1} \underbrace{{{\color{teal}{\pi(1-\pi)}}}}_{1 \times 1}
-> \tag{1.26}$$
+> \tag{1.32}$$
 
 > **NOTE:**
 >
@@ -1039,13 +1107,13 @@ $$\begin{aligned}
 > &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\pi(1-\pi)}}}
 > && \text{(derivative of probability w.r.t. log-odds: } \frac{d \pi}{d \eta} = \pi(1-\pi) \text{)}
 > \end{aligned}
-> \tag{1.27}$$
+> \tag{1.33}$$
 
 > **NOTE:**
 >
-> **Example 1.6 (Gradient of a fitted probability)**
+> **Example 1.7 (Gradient of a fitted probability)**
 >
-> Consider a model with an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and one [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors), and a person with a covariate value of 2. That person has [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 2)}^{\top}$. Suppose that the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give the person [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta= 0$, so that $\pi= {\operatorname{expit}\mathopen{}\left\{0\right\}\mathclose{}} = 1/2$. By [Theorem 1.4](#thm-d_pi_d_beta):
+> Consider a model with an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and one [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors), and a person with a covariate value of 2. That person has [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 2)}^{\top}$. Suppose that the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give the person [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta= 0$, so that $\pi= {\operatorname{expit}\mathopen{}\left\{0\right\}\mathclose{}} = 1/2$. By [Theorem 1.5](#thm-d_pi_d_beta):
 >
 > $$\begin{aligned}
 > \frac{\partial \pi}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
@@ -1058,11 +1126,11 @@ $$\begin{aligned}
 > &= \underbrace{\begin{pmatrix}1/4 \\ 1/2\end{pmatrix}}_{2 \times 1}
 > && \text{(multiplication)}
 > \end{aligned}
-> \tag{1.28}$$
+> \tag{1.34}$$
 >
 > To first order, an increase of 0.01 in the coefficient of the covariate raises this person’s [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by $0.01 \cdot 1/2 = 0.005$.
 
-Using [Theorem 1.4](#thm-d_pi_d_beta):
+Using [Theorem 1.5](#thm-d_pi_d_beta):
 
 $$\begin{aligned}
 {{\color{violet}{\varepsilon'_i}}} &\stackrel{\text{def}}{=}\frac{\partial \varepsilon_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^{\top}}
@@ -1088,7 +1156,7 @@ $$\begin{aligned}
 && \text{(Bernoulli conditional variance: } {\operatorname{Var}\mathopen{}\left(Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \pi_i(1-\pi_i) \text{)}
 \end{aligned}$$
 
-Returning to [Equation 1.25](#eq-logit-hessian-i):
+Returning to [Equation 1.31](#eq-logit-hessian-i):
 
 $$\begin{aligned}
 {{\color{olive}{\ell''_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}}} &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {{\color{violet}{\varepsilon_i'}}}
@@ -1098,9 +1166,9 @@ $$\begin{aligned}
 \\ &= {{\color{olive}{-\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{{{\operatorname{Var}\mathopen{}\left(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}}}_{1 \times 1} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i^{\top}}_{1 \times (p+1)}}}}
 \\ &\quad \text{(move the scalar factor } -{{\operatorname{Var}\mathopen{}\left(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}} \text{ between the vectors)}
 \end{aligned}
-\tag{1.29}$$
+\tag{1.35}$$
 
-Returning to [Equation 1.24](#eq-logit-hessian):
+Returning to [Equation 1.30](#eq-logit-hessian):
 
 $$\begin{aligned}
 {\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})} &= \sum_{i=1}^n{{\color{olive}{\ell''_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}}}
@@ -1110,20 +1178,20 @@ $$\begin{aligned}
 \\ &= {- \underbrace{\mathbf{X}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{D}}_{n\times n} \underbrace{\mathbf{X}}_{n\times (p+1)}}
 \\ &\quad \text{(matrix form, with the diagonal matrix } \mathbf{D} \text{)}
 \end{aligned}
-\tag{1.30}$$
+\tag{1.36}$$
 
 where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathopen{}\left(Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}})$ is the [diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) whose $i^{th}$ diagonal element is ${\operatorname{Var}\mathopen{}\left(Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Theorem 1.5 (The logistic log-likelihood is concave)** The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. [For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_2 \in \mathbb{R}^{p+1}$ and every $t \in \mathopen{}\left[0, 1\right]\mathclose{}$:
+> **Theorem 1.6 (The logistic log-likelihood is concave)** The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. [For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_2 \in \mathbb{R}^{p+1}$ and every $t \in \mathopen{}\left[0, 1\right]\mathclose{}$:
 >
 > $${\ell\mathopen{}\left((1-t)\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_1 + t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_2\right)\mathclose{}} \geq (1-t){\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_1\right)\mathclose{}} + t{\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_2\right)\mathclose{}}
-> \tag{1.31}$$
+> \tag{1.37}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Equation 1.30](#eq-logistic-hess), the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) is $\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = -\mathbf{X}^{\top}\mathbf{D}\mathbf{X}$. The [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of $\mathbf{D}$ are $\pi_i(1-\pi_i) \geq 0$, so $\mathbf{D}^{1/2} \stackrel{\text{def}}{=}{\operatorname{diag}\mathopen{}\left(\sqrt{\pi_i(1-\pi_i)}\right)\mathclose{}}$ is well-defined. For any [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\in \mathbb{R}^{p+1}$:
+> *Proof*. By [Equation 1.36](#eq-logistic-hess), the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) is $\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = -\mathbf{X}^{\top}\mathbf{D}\mathbf{X}$. The [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of $\mathbf{D}$ are $\pi_i(1-\pi_i) \geq 0$, so $\mathbf{D}^{1/2} \stackrel{\text{def}}{=}{\operatorname{diag}\mathopen{}\left(\sqrt{\pi_i(1-\pi_i)}\right)\mathclose{}}$ is well-defined. For any [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\in \mathbb{R}^{p+1}$:
 >
 > $$\begin{aligned}
 > &\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}}_{1 \times (p+1)} \mathopen{}\left(-\underbrace{\mathbf{X}^{\top}}_{(p+1) \times n}\underbrace{\mathbf{D}}_{n\times n}\underbrace{\mathbf{X}}_{n\times (p+1)}\right)\mathclose{} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}_{(p+1) \times 1}
@@ -1138,13 +1206,13 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > \\ &\quad\leq 0
 > && \text{(squares are} \geq 0 \text{)}
 > \end{aligned}
-> \tag{1.32}$$
+> \tag{1.38}$$
 >
 > The third step uses that $\mathbf{D}^{1/2}$ is diagonal, hence [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix). So $-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Its entries are [continuous](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-continuous-several) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, because each $\pi_i = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ is. Then $\ell$ is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) by the [second-derivative test for concavity](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-concave-hessian) see also [\[4, Sec. 3.1.4\]](#ref-boyd2004convex).
 
 > **NOTE:**
 >
-> **Example 1.7 (A chord of the beetles log-likelihood)** [Figure 1.7](#fig-beetles-llik-chord) holds the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) of the centered `beetles` model at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and varies the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_1$. The [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) between two places on the curve lies below the curve, as [Theorem 1.5](#thm-logistic-loglik-concave) says that every chord does.
+> **Example 1.8 (A chord of the beetles log-likelihood)** [Figure 1.7](#fig-beetles-llik-chord) holds the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) of the centered `beetles` model at its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and varies the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_1$. The [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) between two places on the curve lies below the curve, as [Theorem 1.6](#thm-logistic-loglik-concave) says that every chord does.
 >
 > > **NOTE:**
 > >
@@ -1183,18 +1251,18 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 
 > **NOTE:**
 >
-> **Corollary 1.2 (Every solution of the logistic score equation is a global maximum)** Suppose that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression). Then $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle): no other [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give a higher [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+> **Corollary 1.3 (Every solution of the logistic score equation is a global maximum)** Suppose that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression). Then $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle): no other [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give a higher [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 >
 > $${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} \geq {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \qquad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^{p+1}
-> \tag{1.33}$$
+> \tag{1.39}$$
 
 > **NOTE:**
 >
-> *Proof*. A [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point) of $\ell$, so it is also a stationary point of $-\ell$. By [Theorem 1.5](#thm-logistic-loglik-concave), $\ell$ is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), so $-\ell$ is a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function). Every stationary point of a convex function is a [global minimizer](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-convex-stationary) see also [\[4, Sec. 4.2.2\]](#ref-boyd2004convex), so $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ minimizes $-\ell$, and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ maximizes $\ell$.
+> *Proof*. A [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point) of $\ell$, so it is also a stationary point of $-\ell$. By [Theorem 1.6](#thm-logistic-loglik-concave), $\ell$ is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), so $-\ell$ is a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function). Every stationary point of a convex function is a [global minimizer](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-convex-stationary) see also [\[4, Sec. 4.2.2\]](#ref-boyd2004convex), so $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ minimizes $-\ell$, and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ maximizes $\ell$.
 
 > **NOTE:**
 >
-> **Example 1.8 (The fitted beetles coefficients solve the score equation)**
+> **Example 1.9 (The fitted beetles coefficients solve the score equation)**
 >
 > This code evaluates the `beetles` [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) at the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Both of its entries round to zero.
 >
@@ -1211,18 +1279,18 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > #>            0            0
 > ```
 >
-> By [Corollary 1.2](#cor-logistic-score-global-max), no other coefficients give a higher [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). No search over other starting values is needed.
+> By [Corollary 1.3](#cor-logistic-score-global-max), no other coefficients give a higher [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). No search over other starting values is needed.
 
 > **NOTE:**
 >
-> **Corollary 1.3 (A logistic model with full column rank has at most one maximum likelihood estimate)** If the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), then the model has at most one [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). If $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ maximizes the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell$, all other [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give a smaller log-likelihood:
+> **Corollary 1.4 (A logistic model with full column rank has at most one maximum likelihood estimate)** If the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), then the model has at most one [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). If $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ maximizes the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell$, all other [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) give a smaller log-likelihood:
 >
 > $${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} < {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} \qquad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\neq \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-> \tag{1.34}$$
+> \tag{1.40}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Equation 1.32](#eq-logistic-hess-quadratic-form), ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = -{\mathopen{}\left\lVert\mathbf{D}^{1/2}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}}^2$. This [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) is zero only if $\mathbf{D}^{1/2}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> *Proof*. By [Equation 1.38](#eq-logistic-hess-quadratic-form), ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = -{\mathopen{}\left\lVert\mathbf{D}^{1/2}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}}^2$. This [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) is zero only if $\mathbf{D}^{1/2}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 >
 > Each $\pi_i = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ is strictly between 0 and 1, so every [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) $\sqrt{\pi_i(1-\pi_i)}$ of $\mathbf{D}^{1/2}$ is positive. If $\mathbf{D}^{1/2}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, then $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ too. Because $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), the only such [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ itself.
 >
@@ -1231,13 +1299,13 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > Suppose that two different [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_2$ both reached the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) $m$. Strict concavity would put the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) at their midpoint above the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) between them:
 >
 > $${\ell\mathopen{}\left(\frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_1 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_2}{2}\right)\mathclose{}} > \frac{{\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_1\right)\mathclose{}} + {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_2\right)\mathclose{}}}{2} = m
-> \tag{1.35}$$
+> \tag{1.41}$$
 >
 > No value of $\ell$ exceeds the maximum $m$, so two such vectors cannot exist.
 
 > **NOTE:**
 >
-> **Example 1.9 (Two copies of the dose leave the maximum likelihood estimate undetermined)** The `dose` variable is the base-10 [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the carbon disulphide concentration. Suppose that we also add the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the concentration, centered, as a second [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_2$. It equals the first predictor times ${\operatorname{log}\mathopen{}\left\{10\right\}\mathclose{}}$, the natural logarithm of 10, so the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{X}$ are not [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent), $\mathbf{X}$ does not have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), and [Corollary 1.3](#cor-logistic-mle-unique) does not apply.
+> **Example 1.10 (Two copies of the dose leave the maximum likelihood estimate undetermined)** The `dose` variable is the base-10 [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the carbon disulphide concentration. Suppose that we also add the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the concentration, centered, as a second [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_2$. It equals the first predictor times ${\operatorname{log}\mathopen{}\left\{10\right\}\mathclose{}}$, the natural logarithm of 10, so the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{X}$ are not [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent), $\mathbf{X}$ does not have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), and [Corollary 1.4](#cor-logistic-mle-unique) does not apply.
 >
 > [Figure 1.8](#fig-beetles-llik-ridge) shows the consequence: every pair of coefficients on a line gives the same, highest [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 >
@@ -1299,7 +1367,7 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 
 > **NOTE:**
 >
-> *Remark 1.1* (Every solution that Newton-Raphson reaches is a global maximum). By [Corollary 1.2](#cor-logistic-score-global-max), when the [Newton-Raphson algorithm](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson) reaches a [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation), that solution is a global [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), not merely a local optimum.
+> *Remark 1.1* (Every solution that Newton-Raphson reaches is a global maximum). By [Corollary 1.3](#cor-logistic-score-global-max), when the [Newton-Raphson algorithm](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson) reaches a [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation), that solution is a global [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), not merely a local optimum.
 
 Compare with [the linear regression Hessian](../chapters/Linear-models-overview.llms.md#eq-lm-hess):
 
@@ -1309,7 +1377,7 @@ $$\begin{aligned}
 \\ &= -\underbrace{\mathbf{X}^{\top}}_{(p+1) \times n} \underbrace{{\mathbf{D}^{-1}}}_{n\times n} \underbrace{\mathbf{X}}_{n\times (p+1)}
 \\ &\quad \text{(matrix form: here } \mathbf{D} = \sigma^2\mathbb{I}_{n\times n} \text{, so } {\mathbf{D}^{-1}} = \frac{1}{\sigma^2}\mathbb{I}_{n\times n} \text{)}
 \end{aligned}
-\tag{1.36}$$
+\tag{1.42}$$
 
 > **NOTE:**
 >
@@ -1406,7 +1474,7 @@ $$\begin{aligned}
 
 Setting the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) to zero gives the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
 
-$$\sum_{i=1}^n\mathopen{}\left\{\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{\mathopen{}\left(y_i - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right)\mathclose{}}_{1 \times 1} \right\}\mathclose{} = \mathbf{0}_{(p+1) \times 1} \tag{1.37}$$
+$$\sum_{i=1}^n\mathopen{}\left\{\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{\mathopen{}\left(y_i - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right)\mathclose{}}_{1 \times 1} \right\}\mathclose{} = \mathbf{0}_{(p+1) \times 1} \tag{1.43}$$
 
 > **NOTE:**
 >
@@ -1414,7 +1482,7 @@ $$\sum_{i=1}^n\mathopen{}\left\{\underbrace{\mathord{\smash[b]{\underset{\raise.
 >
 > In [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is [linear in](../chapters/Linear-models-overview.llms.md#eq-scorefun-linreg) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Rearranging a linear system isolates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, which gives the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
 >
-> In [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ appears inside ${\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in every term of [Equation 1.37](#eq-score-logistic). The equations are therefore non-linear in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. No rearrangement isolates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ on one side. A system of $p+1$ non-linear equations in $p+1$ unknowns has no general solution formula.
+> In [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ appears inside ${\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in every term of [Equation 1.43](#eq-score-logistic). The equations are therefore non-linear in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. No rearrangement isolates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ on one side. A system of $p+1$ non-linear equations in $p+1$ unknowns has no general solution formula.
 >
 > The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](#thm-logistic-loglik-concave), so every [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the score equation is a [global maximum](#cor-logistic-score-global-max). Concavity does not give a formula for such a solution.
 >
@@ -1710,7 +1778,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.1 (Confidence interval for a beetle mortality probability)** For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), the code below first computes a 95% confidence interval for the log-odds at dose 1.8, then applies $\operatorname{expit}$ to its endpoints as in [Theorem 2.1](#thm-ci-prob):
+> **Example 2.1 (Confidence interval for a beetle mortality probability)**
+>
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code first computes a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at dose 1.8. Then it applies the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) to the two [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), according to [Theorem 2.1](#thm-ci-prob):
 >
 > Show R code
 >
@@ -1721,11 +1791,18 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 >   type = "link",
 >   se.fit = TRUE
 > )
-> ex_ci_logodds <- ex_pred$fit + c(-1, 1) * 1.96 * ex_pred$se.fit
-> ex_ci_prob <- plogis(ex_ci_logodds)
+> ex_ci_logodds_exact <- ex_pred$fit + c(-1, 1) * 1.96 * ex_pred$se.fit
+> ex_ci_logodds <- round(ex_ci_logodds_exact, 3)
+> ex_ci_prob <- plogis(ex_ci_logodds_exact) |> round(3)
+> ex_prob <- plogis(ex_pred$fit) |> round(3)
+> rbind(ex_ci_logodds, ex_ci_prob)
+> #>                [,1]  [,2]
+> #> ex_ci_logodds 0.685 1.253
+> #> ex_ci_prob    0.665 0.778
 > ```
 >
-> The 95% confidence interval for the log-odds is (0.685, 1.253), so the 95% confidence interval for the probability of death is (0.665, 0.778), which stays inside $(0, 1)$ and contains the estimate 0.725.
+> - The 95% confidence interval for the log-odds is $\mathopen{}\left[0.685, 1.253\right]\mathclose{}$.
+> - The 95% confidence interval for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death is $\mathopen{}\left[0.665, 0.778\right]\mathclose{}$. It lies between 0 and 1, and it contains the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) probability, 0.725.
 
 > **NOTE:**
 >
@@ -1770,7 +1847,9 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.2 (Confidence interval for a beetle log-odds)** For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), the code below applies [Theorem 2.2](#thm-ci-logodds) at dose 1.8, using the standard error from [`predict()`](https://rdrr.io/r/stats/predict.html) and, as a check, the standard error from the estimated covariance matrix:
+> **Example 2.2 (Confidence interval for a beetle log-odds)**
+>
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code applies [Theorem 2.2](#thm-ci-logodds) at dose 1.8. It uses the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from [`predict()`](https://rdrr.io/r/stats/predict.html). As a check, it also computes the standard error from the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x):
 >
 > Show R code
 >
@@ -1781,13 +1860,19 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 >   type = "link",
 >   se.fit = TRUE
 > )
-> ex_ci_predict <- ex_pred$fit + c(-1, 1) * 1.96 * ex_pred$se.fit
+> ex_logodds <- round(ex_pred$fit, 3)
+> ex_ci_predict <- round(ex_pred$fit + c(-1, 1) * 1.96 * ex_pred$se.fit, 3)
 > ex_x <- c(1, 1.8)
+> ex_logodds_vcov <- sum(ex_x * coef(beetles_glm_ungrouped))
 > ex_se_vcov <- sqrt(drop(t(ex_x) %*% vcov(beetles_glm_ungrouped) %*% ex_x))
-> ex_ci_vcov <- sum(ex_x * coef(beetles_glm_ungrouped)) + c(-1, 1) * 1.96 * ex_se_vcov
+> ex_ci_vcov <- round(ex_logodds_vcov + c(-1, 1) * 1.96 * ex_se_vcov, 3)
+> rbind(ex_ci_predict, ex_ci_vcov)
+> #>                [,1]  [,2]
+> #> ex_ci_predict 0.685 1.253
+> #> ex_ci_vcov    0.685 1.253
 > ```
 >
-> The estimated log-odds is 0.969, with 95% confidence interval (0.685, 1.253). The covariance-matrix calculation gives (0.685, 1.253), which agrees.
+> The estimated [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is 0.969, with 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) $\mathopen{}\left[0.685, 1.253\right]\mathclose{}$. The covariance matrix gives the same [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval).
 
 > **NOTE:**
 >
@@ -1860,22 +1945,29 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.3 (Variance of an estimated beetle log-odds)** For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), the code below applies [Theorem 2.3](#thm-var-logodds) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1.8)^{\top}$, using the estimated covariance matrix of the coefficients in place of $\Sigma$, and compares the result with the squared standard error from [`predict()`](https://rdrr.io/r/stats/predict.html):
+> **Example 2.3 (Variance of an estimated beetle log-odds)**
+>
+> For the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) (`beetles_glm_ungrouped`), this code applies [Theorem 2.3](#thm-var-logodds) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$, with the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\hat{\Sigma}$ in place of $\Sigma$. As a check, it also [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from [`predict()`](https://rdrr.io/r/stats/predict.html):
 >
 > Show R code
 >
 > ``` downlit
 > ex_x <- c(1, 1.8)
-> ex_var_quadratic <- drop(t(ex_x) %*% vcov(beetles_glm_ungrouped) %*% ex_x)
-> ex_se_predict <- predict(
+> ex_var_exact <- drop(t(ex_x) %*% vcov(beetles_glm_ungrouped) %*% ex_x)
+> ex_pred <- predict(
 >   beetles_glm_ungrouped,
 >   newdata = data.frame(dose = 1.8),
 >   type = "link",
 >   se.fit = TRUE
-> )$se.fit
+> )
+> ex_var_quadratic <- round(ex_var_exact, 5)
+> ex_var_predict <- round(ex_pred$se.fit^2, 5)
+> c(quadratic_form = ex_var_quadratic, predict = ex_var_predict)
+> #> quadratic_form        predict 
+> #>        0.02104        0.02104
 > ```
 >
-> The quadratic form gives 0.02104, and the squared standard error from [`predict()`](https://rdrr.io/r/stats/predict.html) is 0.02104, so the two agree.
+> Both calculations give an estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of 0.02104.
 
 > **NOTE:**
 >
@@ -1891,27 +1983,35 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Example 2.4 (Standard error and CI for a beetle log-odds)**
+> **Example 2.4 (Standard error and confidence interval for a beetle log-odds)**
 >
-> We instantiate [Theorem 2.4](#thm-est-se-logodds) for the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) ([fitted here](../chapters/logistic-regression.llms.md#tbl-beetles-model-ungrouped)).
->
-> Consider the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1.8)^{\top}$, representing the intercept and a dose of 1.8.
+> This example applies [Theorem 2.4](#thm-est-se-logodds) to the `beetles` [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) ([fitted here](../chapters/logistic-regression.llms.md#tbl-beetles-model-ungrouped)). Consider the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1.8)}^{\top}$, for the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and a dose of 1.8:
 >
 > Show R code
 >
 > ``` downlit
 > x_vec <- c(1, 1.8)
 > sigma_hat <- vcov(beetles_glm_ungrouped)
-> logodds_hat <- as.numeric(x_vec %*% coef(beetles_glm_ungrouped))
-> se_logodds <- sqrt(as.numeric(t(x_vec) %*% sigma_hat %*% x_vec))
+> logodds_hat <- sum(x_vec * coef(beetles_glm_ungrouped))
+> var_logodds <- t(x_vec) %*% sigma_hat %*% x_vec
+> se_logodds <- drop(var_logodds) |> sqrt()
 > ci_logodds <- logodds_hat + c(-1, 1) * 1.96 * se_logodds
+> logodds_rounded <- round(logodds_hat, 3)
+> se_logodds_rounded <- round(se_logodds, 3)
+> ci_logodds_rounded <- round(ci_logodds, 3)
+> ci_prob_rounded <- plogis(ci_logodds) |> round(3)
+> rbind(ci_logodds_rounded, ci_prob_rounded)
+> #>                     [,1]  [,2]
+> #> ci_logodds_rounded 0.685 1.253
+> #> ci_prob_rounded    0.665 0.778
 > ```
 >
-> By [Equation 2.14](#eq-est-se-logodds), the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = 0.145056$, while the estimated log-odds itself is $\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\hat{\beta}= 0.969132$.
+> - The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta} \approx 0.969$.
+> - Its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}} = \sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \approx 0.145$.
+> - The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is $\mathopen{}\left[0.685, 1.253\right]\mathclose{}$.
+> - According to [Theorem 2.1](#thm-ci-prob), the [expits](../chapters/binary-outcome-associations.llms.md#def-expit) of its [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) give a 95% confidence interval for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$: $\mathopen{}\left[0.665, 0.778\right]\mathclose{}$.
 >
-> The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is $(0.684823, 1.253441)$, and applying $\operatorname{expit}$ to its endpoints ([Equation 2.3](#eq-ci-prob-exp)) gives a 95% confidence interval for $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of $(0.664814, 0.777895)$.
->
-> These values match [Table 2.3](#tbl-beetles-pred-logodds) at a dose of 1.8. That table uses [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "link"` and `se.fit = TRUE`. It has the estimated log-odds and its estimated standard error for each covariate pattern.
+> These values match the dose of 1.8 in [Table 2.3](#tbl-beetles-pred-logodds). That table uses [`predict()`](https://rdrr.io/r/stats/predict.html) with `type = "link"` and `se.fit = TRUE`. It has the estimated log-odds and its estimated standard error for each covariate pattern.
 >
 > > **NOTE:**
 > >
@@ -2047,7 +2147,7 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 > \\ &\quad \text{(standard Gaussian quantiles)}
 > \\ &= {\Pr\mathopen{}\left({\mathopen{}\left(\widehat{\Delta\eta} - \Delta\eta\right)\mathclose{}} \in 0 \pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}\right)\mathclose{}}
 > \\ &\quad \text{(multiply by the estimated standard error)}
-> \\ &= {\Pr\mathopen{}\left({\mathopen{}\left(\Delta\eta - \widehat{\Delta\eta}\right)\mathclose{}} \in 0 \pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}\right)\mathclose{}}
+> \\ &= {\Pr\mathopen{}\left(\mathopen{}\left(\Delta\eta- \widehat{\Delta\eta}\right)\mathclose{} \in 0 \pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: the estimand minus the estimate, not a deviation -->
 > \\ &\quad \text{(multiply by } -1 \text{; the interval is symmetric around 0)}
 > \\ &= {\Pr\mathopen{}\left(\Delta\eta\in \widehat{\Delta\eta}\pm 1.96 \, {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}\right)\mathclose{}}
 > \\ &\quad \text{(add the estimated difference)}

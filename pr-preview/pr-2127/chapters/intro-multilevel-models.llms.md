@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 19:55:42 (UTC)
+Last modified: 2026-12-29: 20:36:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1660,7 +1660,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > \\ &\quad \text{(cancel } \mu\text{)}
 > \\ &= c \alpha_j + c {{\bar{\epsilon}}_{j}} - \alpha_j
 > \\ &\quad \text{(distribute } c \text{)}
-> \\ &= {\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}
+> \\ &= \mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > \\ &\quad \text{(collect the } \alpha_j \text{ terms)}
 > \end{aligned}
 > \tag{3.15}$$
@@ -1669,9 +1669,9 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}
-> &= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(\mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > \\ &\quad \text{(the error has mean 0)}
-> \\ &= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+> \\ &= {\operatorname{Var}\mathopen{}\left(\mathopen{}\left(c - 1\right)\mathclose{} \alpha_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(c {{\bar{\epsilon}}_{j}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > \\ &\quad \text{(variance of a sum of independent terms)}
 > \\ &= {\mathopen{}\left(c - 1\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(\alpha_j\right)\mathclose{}} + c^2 {\operatorname{Var}\mathopen{}\left({{\bar{\epsilon}}_{j}}\right)\mathclose{}}
 > \\ &\quad \text{(variance of a constant times a variable)}
@@ -1683,10 +1683,10 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > To minimize it, we set its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $c$ to 0:
 >
 > $$\begin{aligned}
-> 0 &= 2 {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + 2 c \frac{\sigma^2}{{n_{j}}}
+> 0 &= 2 \mathopen{}\left(c - 1\right)\mathclose{} \sigma_\alpha^2 + 2 c \frac{\sigma^2}{{n_{j}}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > && \text{(differentiate)}
 > \\
-> 0 &= {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
+> 0 &= \mathopen{}\left(c - 1\right)\mathclose{} \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > && \text{(divide by 2)}
 > \\
 > 0 &= c \sigma_\alpha^2 - \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}

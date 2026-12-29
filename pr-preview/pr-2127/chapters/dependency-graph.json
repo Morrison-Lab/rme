@@ -2676,6 +2676,16 @@
    "position": 5
   },
   {
+   "id": "rme/fitting-logistic-regression-models#cor-logistic-mean-fitted",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "cor-logistic-mean-fitted",
+   "kind": "cor",
+   "title": "With an intercept term, the average fitted probability of a logistic regression model is the observed proportion of events",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "rme/fitting-logistic-regression-models#cor-logistic-mle-unique",
    "site": "rme",
    "page": "fitting-logistic-regression-models",
@@ -2683,7 +2693,7 @@
    "kind": "cor",
    "title": "A logistic model with full column rank has at most one maximum likelihood estimate",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
@@ -2693,7 +2703,7 @@
    "kind": "cor",
    "title": "Every solution of the logistic score equation is a global maximum",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "rme/fitting-logistic-regression-models#lem-d_logodds-d_vb",
@@ -2743,7 +2753,7 @@
    "kind": "thm",
    "title": "Exponentiating an interval for the log odds ratio gives an interval for the odds ratio",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-log-OR",
@@ -2753,7 +2763,7 @@
    "kind": "thm",
    "title": "An approximate interval for the log odds ratio is the estimate plus or minus 1.96 standard errors",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-logodds",
@@ -2763,7 +2773,7 @@
    "kind": "thm",
    "title": "An approximate interval for the log-odds is the estimate plus or minus 1.96 standard errors",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-prob",
@@ -2773,7 +2783,7 @@
    "kind": "thm",
    "title": "Applying expit to an interval for the log-odds gives an interval for the probability",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-d_odds_d_beta",
@@ -2793,7 +2803,7 @@
    "kind": "thm",
    "title": "Gradient of fitted probability w.r.t. coefficients",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-est-se-diff-logodds",
@@ -2803,7 +2813,7 @@
    "kind": "thm",
    "title": "The estimated standard error of a difference in log-odds is the square root of a quadratic form",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-est-se-logodds",
@@ -2813,7 +2823,7 @@
    "kind": "thm",
    "title": "The estimated standard error of log-odds is the square root of a quadratic form",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
@@ -2823,7 +2833,7 @@
    "kind": "thm",
    "title": "The logistic log-likelihood is concave",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-score-comp",
@@ -2834,6 +2844,16 @@
    "title": "An observation's score component is its covariate vector times its error",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#thm-logistic-score-equations",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "thm-logistic-score-equations",
+   "kind": "thm",
+   "title": "At the maximum likelihood estimate, the residuals times each covariate sum to zero",
+   "external": false,
+   "position": 8
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-score-fn",
@@ -2853,7 +2873,7 @@
    "kind": "thm",
    "title": "The variance of an estimated difference in log-odds is a quadratic form",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-var-logodds",
@@ -2863,7 +2883,7 @@
    "kind": "thm",
    "title": "The variance of the estimated log-odds is a quadratic form in the covariate pattern",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
@@ -4173,7 +4193,7 @@
    "kind": "cor",
    "title": "The estimated mean survival time is follow-up time divided by events",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-surv-int-haz",
@@ -4183,7 +4203,7 @@
    "kind": "cor",
    "title": "Survival function from the cumulative hazard",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/intro-to-survival-analysis#def-cuhaz",
@@ -4193,7 +4213,7 @@
    "kind": "def",
    "title": "Cumulative hazard function, cumulative hazard",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/intro-to-survival-analysis#def-discrete-haz-risk",
@@ -4203,7 +4223,7 @@
    "kind": "def",
    "title": "Discrete-time hazard",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/intro-to-survival-analysis#def-discrete-risk",
@@ -4213,7 +4233,7 @@
    "kind": "def",
    "title": "Discrete-time risk",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/intro-to-survival-analysis#def-hazard",
@@ -4223,7 +4243,7 @@
    "kind": "def",
    "title": "Hazard function, hazard rate, hazard rate function",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/intro-to-survival-analysis#def-hazard-ratio",
@@ -4233,7 +4253,7 @@
    "kind": "def",
    "title": "Hazard ratio",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/intro-to-survival-analysis#def-incidence-rate",
@@ -4243,7 +4263,7 @@
    "kind": "def",
    "title": "Incidence rate",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/intro-to-survival-analysis#def-inv-surv-fn",
@@ -4263,7 +4283,7 @@
    "kind": "def",
    "title": "Conditional survival probability at an event time",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/intro-to-survival-analysis#def-left-censor",
@@ -4283,7 +4303,7 @@
    "kind": "def",
    "title": "Log-logistic distribution",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/intro-to-survival-analysis#def-lognormal",
@@ -4293,7 +4313,7 @@
    "kind": "def",
    "title": "Log-normal distribution",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/intro-to-survival-analysis#def-median-survival",
@@ -4313,7 +4333,7 @@
    "kind": "def",
    "title": "Non-informative censoring",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/intro-to-survival-analysis#def-right-censor",
@@ -4353,7 +4373,7 @@
    "kind": "lem",
    "title": "An interval that starts at time $t$ is part of the event $T \\ge t$",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/intro-to-survival-analysis#lem-joint-prob-same-var",
@@ -4363,7 +4383,17 @@
    "kind": "lem",
    "title": "Adding $T \\ge t$ to $T = t$ does not change the density",
    "external": false,
-   "position": 13
+   "position": 14
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-median-survival-continuous",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-median-survival-continuous",
+   "kind": "prp",
+   "title": "A continuous, strictly decreasing survival function equals one half only at the median survival time",
+   "external": false,
+   "position": 9
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-h-logS",
@@ -4373,7 +4403,7 @@
    "kind": "thm",
    "title": "The hazard is minus the derivative of the log of survival",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-hazard-dens-surv",
@@ -4383,7 +4413,7 @@
    "kind": "thm",
    "title": "Hazard equals density over survival",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-homogenous-incidence",
@@ -4393,7 +4423,7 @@
    "kind": "thm",
    "title": "The incidence rate in a homogeneous population is the common hazard rate",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-inv-surv-is-quantile",
@@ -4403,7 +4433,7 @@
    "kind": "thm",
    "title": "The inverse survival function is a reversed quantile function",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-kappa-complement",
@@ -4413,7 +4443,7 @@
    "kind": "thm",
    "title": "Conditional survival is the complement of the discrete-time hazard",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-mle-exp",
@@ -4423,7 +4453,7 @@
    "kind": "thm",
    "title": "The estimated hazard of an exponential distribution is events divided by follow-up time",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-risk-from-haz",
@@ -4433,7 +4463,7 @@
    "kind": "thm",
    "title": "Risk in terms of discrete-time hazards",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-surv-and-mean",
@@ -4453,7 +4483,7 @@
    "kind": "thm",
    "title": "The derivative of the survival function is minus the density",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-surv-fn-as-mean-status",
@@ -5321,7 +5351,7 @@
    "page": "logistic-regression",
    "div": "thm-bernoulli-lik-general",
    "kind": "thm",
-   "title": "Likelihood of independent binary outcomes",
+   "title": "The likelihood of independent binary outcomes is a product of event and non-event probabilities",
    "external": false,
    "position": 1
   },
@@ -5331,7 +5361,7 @@
    "page": "logistic-regression",
    "div": "thm-bernoulli-loglik-general",
    "kind": "thm",
-   "title": "Log-likelihood of independent binary outcomes",
+   "title": "The log-likelihood of independent binary outcomes is a sum over the observations",
    "external": false,
    "position": 2
   },
@@ -7756,16 +7786,6 @@
    "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector"
   },
   {
-   "id": "sds/data#def-binary-var",
-   "site": "sds",
-   "page": "data",
-   "div": "def-binary-var",
-   "kind": "def",
-   "title": "binary var",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/data.html#def-binary-var"
-  },
-  {
    "id": "sds/data#def-indicator-variable",
    "site": "sds",
    "page": "data",
@@ -7894,16 +7914,6 @@
    "title": "hessian",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian"
-  },
-  {
-   "id": "sds/intro-MLEs#def-lik",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-lik",
-   "kind": "def",
-   "title": "lik",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik"
   },
   {
    "id": "sds/intro-MLEs#def-loglik",
@@ -10090,6 +10100,26 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
+   "rme/fitting-logistic-regression-models#cor-logistic-mean-fitted",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-mean-fitted",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-mean-fitted",
+   "rme/fitting-logistic-regression-models#thm-logistic-score-equations"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-mean-fitted",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#cor-logistic-mean-fitted",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
    "rme/fitting-logistic-regression-models#cor-logistic-mle-unique",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -10299,6 +10329,30 @@
   ],
   [
    "rme/fitting-logistic-regression-models#thm-logistic-score-comp",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-score-equations",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-score-equations",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-score-equations",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-score-equations",
+   "rme/fitting-logistic-regression-models#thm-logistic-score-fn"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-score-equations",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-score-equations",
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
@@ -11507,11 +11561,11 @@
   ],
   [
    "rme/intro-to-survival-analysis#def-inv-surv-fn",
-   "pds/random-variables#def-random-variable"
+   "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
    "rme/intro-to-survival-analysis#def-inv-surv-fn",
-   "rme/intro-to-survival-analysis#def-surv-fn"
+   "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
    "rme/intro-to-survival-analysis#def-loglogistic",
@@ -11546,6 +11600,10 @@
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
+   "rme/intro-to-survival-analysis#def-median-survival",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
    "rme/intro-to-survival-analysis#def-noninformative-censoring",
    "rme/intro-to-survival-analysis#def-right-censor"
   ],
@@ -11559,6 +11617,18 @@
   ],
   [
    "rme/intro-to-survival-analysis#lem-joint-prob-same-var",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-median-survival-continuous",
+   "rme/intro-to-survival-analysis#def-median-survival"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-median-survival-continuous",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-median-survival-continuous",
    "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
@@ -12446,24 +12516,8 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
-   "rme/logistic-regression#thm-bernoulli-lik-general",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/logistic-regression#thm-bernoulli-lik-general",
-   "sds/data#def-binary-var"
-  ],
-  [
-   "rme/logistic-regression#thm-bernoulli-lik-general",
-   "sds/intro-MLEs#def-lik"
-  ],
-  [
    "rme/logistic-regression#thm-bernoulli-loglik-general",
    "rme/logistic-regression#thm-bernoulli-lik-general"
-  ],
-  [
-   "rme/logistic-regression#thm-bernoulli-loglik-general",
-   "sds/intro-MLEs#def-loglik"
   ],
   [
    "rme/logistic-regression#thm-d_logodds-d_odds",

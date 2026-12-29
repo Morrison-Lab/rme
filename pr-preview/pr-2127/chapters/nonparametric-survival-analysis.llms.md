@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 19:55:42 (UTC)
+Last modified: 2026-12-29: 20:36:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3478,14 +3478,14 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> *Proof*. Everyone with $t \in (V, T]$ has $T > V$, so these people are all in the study. The last step also uses [Lemma: An interval that starts at time](../chapters/intro-to-survival-analysis.llms.md#lem-interval-joint-prob) $t$ is part of the event $T \ge t$. Then:
+> *Proof*. Everyone with $t \in (V, T]$ has $T > V$, so these people are all in the study. Saying that $t \in (V, T]$ is the same as saying that $V < t$ and $T \ge t$, and every $T \in [t, t + \Delta)$ already has $T \ge t$. The last step also uses [Lemma: An interval that starts at time](../chapters/intro-to-survival-analysis.llms.md#lem-interval-joint-prob) $t$ is part of the event $T \ge t$. Then:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}}
 > &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta), t \in (V, T]\right)\mathclose{}}}{{\Pr\mathopen{}\left(t \in (V, T]\right)\mathclose{}}}
 > \\ &\quad \text{(definition of conditional probability)}
 > \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta), V < t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t, V < t\right)\mathclose{}}}
-> \\ &\quad \text{(} t \in (V, T] \text{ means } V < t \text{ and } T \ge t \text{; the first event already has } T \ge t \text{)}
+> \\ &\quad \text{(rewrite both events)}
 > \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}} {\Pr\mathopen{}\left(V < t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}} {\Pr\mathopen{}\left(V < t\right)\mathclose{}}}
 > \\ &\quad \text{(independence of } T \text{ and } V \text{)}
 > \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}

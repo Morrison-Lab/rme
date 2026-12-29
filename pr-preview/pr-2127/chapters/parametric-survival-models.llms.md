@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 19:55:42 (UTC)
+Last modified: 2026-12-29: 20:36:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -403,7 +403,6 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > >     color = "",
 > >     linetype = ""
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -494,7 +493,6 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > >     color = "",
 > >     linetype = ""
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -580,7 +578,6 @@ The linked definition uses one symbol for $\lambda^p$.
 >   geom_line() +
 >   coord_cartesian(ylim = c(0, 3)) +
 >   labs(x = "Time, t", y = "Density,\nf(t)", color = "p") +
->   theme_bw() +
 >   theme(
 >     axis.title.y = element_text(angle = 0),
 >     legend.position = "bottom"
@@ -685,7 +682,6 @@ The linked definition uses one symbol for $\lambda^p$.
 > >     color = "p",
 > >     linetype = "p"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -760,7 +756,6 @@ The linked definition uses one symbol for $\lambda^p$.
 > >     color = "p",
 > >     linetype = "p"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -837,7 +832,6 @@ The linked definition uses one symbol for $\lambda^p$.
 > >     color = "p",
 > >     linetype = "p"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -898,7 +892,6 @@ The linked definition uses one symbol for $\lambda^p$.
 > >   geom_point() +
 > >   expand_limits(y = 0) +
 > >   labs(x = "Argument, t", y = "Gamma function,\nΓ(t)") +
-> >   theme_bw() +
 > >   theme(axis.title.y = element_text(angle = 0))
 > > ```
 > >
@@ -1091,7 +1084,6 @@ The linked definition uses one symbol for $\lambda^p$.
 > >     color = "p",
 > >     linetype = "p"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1151,7 +1143,6 @@ The Weibull distribution provides more flexibility than the exponential. [Figure
 >   aes(x = time, y = hazard, color = shape) +
 >   geom_line() +
 >   labs(x = "Time (t)", y = "Hazard, h(t)", color = "p") +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -1183,7 +1174,6 @@ The Weibull distribution provides more flexibility than the exponential. [Figure
 >   aes(x = time, y = survival, color = shape) +
 >   geom_line() +
 >   labs(x = "Time (t)", y = "Survival probability, S(t)", color = "p") +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -1343,7 +1333,6 @@ Exponential regression models the hazard rate using a log [link function](../cha
 > >     color = "Treatment",
 > >     linetype = "Treatment"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2662,7 +2651,6 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 > >     values = c(Weibull = "#0072B2", Exponential = "#D55E00")
 > >   ) +
 > >   ggplot2::labs(x = "Time (weeks)", y = "Probability of remission") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -3151,7 +3139,6 @@ The other models on this page describe times, which may be [censored](../chapter
 > >     y = "Urinary copper (micrograms/day)",
 > >     color = NULL, shape = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom") +
 > >   ggplot2::guides(
 > >     color = ggplot2::guide_legend(nrow = 2),

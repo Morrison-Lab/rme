@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 19:55:42 (UTC)
+Last modified: 2026-12-29: 20:36:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -348,7 +348,7 @@ $${{\color{red}{\pi(x,c)}}} = \eta_0 + \beta_Xx+ \beta_Cc \tag{1.6}$$
 >
 > In the first situation of [Example 1.2](#exm-marginal-slope-independent), both [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var), and they are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Leaving out $C$, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y$ is 0.19 at $X= 1$ and 0.14 at $X= 0$. According to [Corollary 1.2](#cor-marginal-difference-independent), their [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is $\beta_X(1 - 0) = 0.05$.
 
-The same result holds for a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var): the model then has one term for each of its [indicator variables](https://morrison-lab.github.io/sds/data.html#def-indicator-variable), and the terms in $C$ cancel in the same way.
+The same proof, up to its last step, covers a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var): replace $\beta_Xa$ and $\beta_Xb$ by the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [indicator variables](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for the two levels (zero for the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level)), and the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is the first coefficient minus the second.
 
 > **NOTE:**
 >
@@ -1838,7 +1838,8 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 2.14
 > && \text{[definition]}
 > \\
 > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
-> + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
+> \\
+> &\quad + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
 > && \text{[split each fitted risk]}
 > \end{aligned}
 > \tag{2.52}$$
