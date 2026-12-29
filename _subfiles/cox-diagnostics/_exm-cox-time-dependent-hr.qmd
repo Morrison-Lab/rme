@@ -1,0 +1,66 @@
+:::{#exm-cox-time-dependent-hr}
+#### Hazard ratio before and after platelet recovery
+
+```{r}
+#| label: tdc-recovery-hr
+#| code-fold: true
+recovery_hr <- bmt_coxph_TV2 |>
+  broom::tidy(exponentiate = TRUE, conf.int = TRUE) |>
+  dplyr::filter(term == "precovery") |>
+  dplyr::select(estimate, conf.low, conf.high)
+recovery_hr
+```
+
+Compare the first patient, whose platelets recovered on day `r tdc_patient$tp`,
+with a patient whose platelets have not recovered and whose other [covariates](#def-predictors) are the same.
+The two patients have the same [covariate](#def-predictors) values until day `r tdc_patient$tp`,
+so @thm-cox-time-dependent-hr gives a [hazard ratio](#def-hazard-ratio) of 1.
+After that day, the values [differ](@mds:def-signed-difference) only in platelet recovery.
+In the final model,
+the [hazard ratio](#def-hazard-ratio) after recovery is `r round(recovery_hr$estimate, 2)`
+(95% [confidence interval](@sds:def-confidence-interval) `r round(recovery_hr$conf.low, 2)` to `r round(recovery_hr$conf.high, 2)`).
+@fig-cox-time-dependent-hr shows both periods.
+
+:::: {#fig-cox-time-dependent-hr}
+
+```{r}
+#| label: tdc-recovery-hr-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: |
+#|   A step curve of the hazard ratio against days since transplant.
+#|   It is 1 until the day of platelet recovery and then drops well below 1,
+#|   where it stays. A band shows the confidence interval after recovery.
+recovery_day <- tdc_patient$tp
+recovery_steps <- tibble::tibble(
+  start = c(0, recovery_day),
+  end = c(recovery_day, 100),
+  hr = c(1, recovery_hr$estimate)
+)
+ggplot2::ggplot(recovery_steps) +
+  ggplot2::annotate(
+    "rect",
+    xmin = recovery_day,
+    xmax = 100,
+    ymin = recovery_hr$conf.low,
+    ymax = recovery_hr$conf.high,
+    alpha = 0.2
+  ) +
+  ggplot2::aes(x = start, xend = end, y = hr, yend = hr) +
+  ggplot2::geom_segment(linewidth = 1) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Days since transplant",
+    y = "Hazard ratio, recovered vs. not recovered"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Hazard ratio](#def-hazard-ratio) of relapse or death, [estimated](@sds:def-estimate) from the final model,
+for a patient whose platelets recover on day `r recovery_day`,
+versus a patient with no recovery and the same other [covariates](#def-predictors).
+The band is the 95% [confidence interval](@sds:def-confidence-interval).
+
+::::
+
+:::

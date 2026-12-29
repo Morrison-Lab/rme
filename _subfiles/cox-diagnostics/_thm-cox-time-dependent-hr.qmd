@@ -1,0 +1,11 @@
+:::{#thm-cox-time-dependent-hr}
+#### The hazard ratio depends on the covariate values at that time
+
+In a [Cox model with time-dependent covariates](#def-cox-time-dependent),
+two people with [covariate](#def-predictors) values $\vx(t)$ and $\vxs(t)$ at time $t$
+have a [hazard ratio](#def-hazard-ratio) that depends on time only through those values:
+
+$$
+\hr(t \given \vx(t) : \vxs(t)) = \expf{\tp{\devof{\vx(t)}{\vxs(t)}}\vb}
+$$ {#eq-cox-time-dependent-hr}
+:::

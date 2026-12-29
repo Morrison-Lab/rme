@@ -1151,9 +1151,9 @@ and lets its [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) cha
 
 ::: {.callout-tip title="Video lecture"}
 David Rocke's Epi 204 lecture
-[*Time-Dependent Covariates and Multiple Events*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-18.mp4)
+[*Time-Dependent Covariates and Multiple Events*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-18.mp4) <!-- check-forward-crossrefs: allow: the title of a lecture; the definition follows in this section -->
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture14TimeDepVars.pdf))
-covers time-dependent covariates in the `bmt` data
+covers time-dependent covariates in the `bmt` [data](@sds:def-data-set) <!-- check-forward-crossrefs: allow: a description of the lecture; the definition follows in this section -->
 with the counting-process formulation,
 and recurrent events in the bladder cancer data
 with robust variance estimates
@@ -1198,7 +1198,17 @@ One or the other, both in either order, or neither may occur.
 -   We are interested in possibly using the [covariates](Intro-to-GLMs.qmd#def-predictors) `z1`-`z10` to
     adjust for other factors.
 
--   In addition, the time-varying covariates for acute GVHD, chronic
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_def-time-dependent-covariate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-time-dependent-covariate.qmd >}}
+
+{{< slidebreak >}}
+
+-   In addition, the [time-varying covariates](#def-time-dependent-covariate) for acute GVHD, chronic
     GVHD, and platelet recovery may be useful.
 
 #### Preprocessing
@@ -1276,8 +1286,6 @@ results of adding or removing variables.
 
 ### Time-Dependent Covariates
 
--   A **time-dependent covariate** ("**TDC**") is a covariate whose
-    value changes during the course of the study.
 -   For variables like age that change in a linear manner with time, we
     can just use the value at the start.
 -   But it may be plausible that when and if GVHD occurs, the risk of
@@ -1432,6 +1440,16 @@ bmt2 |>
 
 ### Model with Time-Dependent Covariates
 
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_def-cox-time-dependent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-cox-time-dependent.qmd >}}
+
+{{< slidebreak >}}
+
 ```{r}
 bmt_coxph_TV <- coxph(
   formula = surv ~
@@ -1459,6 +1477,16 @@ Let's drop them both:
 bmt_coxph_TV2 <- update(bmt_coxph_TV, . ~ . - agvhd - cgvhd)
 bmt_coxph_TV2 |> summary()
 ```
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_thm-cox-time-dependent-hr.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-cox-time-dependent-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-cox-time-dependent-hr.qmd >}}
 
 ## Recurrent Events
 

@@ -1,0 +1,13 @@
+:::{#def-time-dependent-covariate}
+#### Time-dependent covariate, time-varying covariate
+
+<!-- wiktionary-link: no-entry: Time-dependent covariate -->
+<!-- wiktionary-link: no-entry: time-varying covariate -->
+<!-- def-prose-ok: the definition says what the value may do over time; there is no formula for it -->
+<!-- no-graph: the example after this definition graphs three time-dependent covariates -->
+
+A **time-dependent covariate** (also called a **time-varying covariate**, or **TDC**)
+is a [covariate](#def-predictors) whose value can change during a person's [follow-up](@mds:def-follow-up)
+[@klein2003survival, p. 296].
+We [denote](@mcs:def-denotes) its value at time $t$ by $\predvar(t)$.
+:::

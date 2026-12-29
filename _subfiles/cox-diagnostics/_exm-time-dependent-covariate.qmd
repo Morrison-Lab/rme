@@ -1,0 +1,66 @@
+:::{#exm-time-dependent-covariate}
+#### Three time-dependent covariates of one transplant patient
+
+```{r}
+#| label: tdc-patient
+#| code-fold: true
+tdc_patient <- bmt |>
+  dplyr::slice(1) |>
+  dplyr::select(tp, ta, tc)
+tdc_patient
+```
+
+The first patient's platelets recovered on day `r tdc_patient$tp`.
+The patient's platelet recovery [indicator](@sds:def-indicator-variable) is then a [time-dependent covariate](#def-time-dependent-covariate):
+
+$$
+\predvar(t) = \indicp{t > `r tdc_patient$tp`}
+$$ {#eq-tdc-patient}
+
+Acute GVHD started on day `r tdc_patient$ta` and chronic GVHD on day `r tdc_patient$tc`.
+@fig-time-dependent-covariate shows all three indicators.
+
+:::: {#fig-time-dependent-covariate}
+
+```{r}
+#| label: tdc-patient-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: |
+#|   Three step curves against days since transplant, one panel each.
+#|   Each is 0 at first and jumps once to 1: platelet recovery first,
+#|   then acute GVHD, then chronic GVHD.
+tdc_last_day <- 200
+tdc_names <- c(
+  tp = "Platelet recovery",
+  ta = "Acute GVHD",
+  tc = "Chronic GVHD"
+)
+tdc_steps <- tdc_patient |>
+  tidyr::pivot_longer(
+    cols = dplyr::everything(),
+    names_to = "event",
+    values_to = "start"
+  ) |>
+  tidyr::expand_grid(day = 0:tdc_last_day) |>
+  dplyr::mutate(
+    value = dplyr::if_else(day > start, "1", "0"),
+    event = factor(tdc_names[event], levels = tdc_names)
+  )
+ggplot2::ggplot(tdc_steps) +
+  ggplot2::aes(x = day, y = value, group = event) +
+  ggplot2::geom_step() +
+  ggplot2::facet_wrap(facets = "event", ncol = 1) +
+  ggplot2::labs(x = "Days since transplant", y = "Value of the indicator") +
+  ggplot2::theme_bw()
+```
+
+Three [time-dependent covariates](#def-time-dependent-covariate) of one bone marrow transplant patient,
+in the first `r tdc_last_day` days after the transplant.
+Each [indicator](@sds:def-indicator-variable) is 0 until its condition starts and 1 afterward.
+
+::::
+
+The patient's age at transplant is not time-dependent:
+it is one number, measured once.
+:::
