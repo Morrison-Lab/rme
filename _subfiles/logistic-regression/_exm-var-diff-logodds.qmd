@@ -8,7 +8,7 @@ For the `beetles` [logistic regression model](#def-logistic-regression) (`beetle
 compare a dose of 1.8 with a dose of 1.7:
 $\vx = \tp{(1, 1.8)}$ and $\vxs = \tp{(1, 1.7)}$,
 so $\diffvx = \tp{(0, 0.1)}$.
-The code below applies @thm-var-diff-logodds,
+This code applies @thm-var-diff-logodds,
 using the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) $\eSigma$ in place of $\covmat$:
 
 ```{r}

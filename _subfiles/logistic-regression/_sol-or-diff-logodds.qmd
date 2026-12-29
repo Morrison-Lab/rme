@@ -5,7 +5,7 @@ the [natural logarithm](@mds:def-natural-log) of the [odds ratio](#def-OR) is th
 
 $$\logf{\ror(\vx,\vxs)} = \difflogodds$$ {#eq-sol-log-or}
 
-So we need an interval for $\difflogodds$.
+So we need an [interval](@mcs:def-interval) for $\difflogodds$.
 
 According to the [central limit theorem for maximum likelihood estimates](@sds:thm-dist-mle),
 $\eb$ has approximately a [Gaussian distribution](@pds:def-mvn) centered at $\vb$ in large [samples](@sds:def-sample).
@@ -34,7 +34,7 @@ $$
 \ea
 $$ {#eq-ci-log-OR-derivation}
 
-An approximate 95% [confidence interval](@sds:def-confidence-interval) for the logarithm of the odds ratio is therefore:
+An approximate 95% [confidence interval](@sds:def-confidence-interval) for the [logarithm](@mds:def-natural-log) of the odds ratio is therefore:
 
 $$\edifflogodds \pm 1.96 \, \teal{\eSEf{\edifflogodds}}$$ {#eq-sol-ci-log-OR}
 

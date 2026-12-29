@@ -8,9 +8,9 @@ For the `beetles` [logistic regression model](#def-logistic-regression) (`beetle
 compare a dose of 1.8 with a dose of 1.7:
 $\vx = \tp{(1, 1.8)}$ and $\vxs = \tp{(1, 1.7)}$,
 so $\diffvx = \tp{(0, 0.1)}$.
-The code below applies @thm-ci-log-OR.
+This code applies @thm-ci-log-OR.
 Only the dose [coefficient](#def-linear-predictor) enters $\edifflogodds$,
-so the same [interval](@mcs:def-interval) should come from multiplying the [confidence interval](@sds:def-confidence-interval) for that coefficient by 0.1:
+so the same [interval](@mcs:def-interval) should equal 0.1 times the [confidence interval](@sds:def-confidence-interval) for that coefficient:
 
 ```{r}
 #| label: exm-ci-log-OR-calc
@@ -25,8 +25,8 @@ ex_logor_rounded <- round(ex_est, 3)
 rbind(ex_ci, ex_ci_scaled)
 ```
 
-The [estimated](@sds:def-estimate) logarithm of the [odds ratio](#def-OR) is `r ex_logor_rounded`,
+The [estimated](@sds:def-estimate) [logarithm](@mds:def-natural-log) of the [odds ratio](#def-OR) is `r ex_logor_rounded`,
 with 95% confidence interval $\sb{`r ex_ci[1]`, `r ex_ci[2]`}$.
-Multiplying the interval for the dose coefficient by 0.1 gives $\sb{`r ex_ci_scaled[1]`, `r ex_ci_scaled[2]`}$.
+The interval for the dose coefficient, times 0.1, is $\sb{`r ex_ci_scaled[1]`, `r ex_ci_scaled[2]`}$.
 
 :::
