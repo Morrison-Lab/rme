@@ -1,20 +1,31 @@
 :::{#lem-joint-prob-same-var}
 
-#### An interval that starts at time $t$ is part of the event $T \ge t$
+#### Adding $T \ge t$ to $T = t$ does not change the density
 
-Let $T$ be an [event](@pds:def-event) time,
-and let $\change$ be a positive number.
-The [probability](@pds:def-probability) that $T$ is in the [interval](@mcs:def-interval) from $t$ up to $t + \change$ and is also at least $t$
-is the probability that it is in the interval:
+Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event).
+Its [density](@pds:def-pdf) at $t$, $\p(T = t)$,
+does not change when we add the [event](@pds:def-event) that $T$ is at least $t$:
 
 $$
-\Prf{T \in [t, t + \change),\ T \ge t} = \Prf{T \in [t, t + \change)}
+\p(T = t,\ T \ge t) = \p(T = t)
 $$ {#eq-joint-prob-same-var}
 
 :::
 
 ::: proof
-Every time in the [interval](@mcs:def-interval) $[t, t + \change)$ is at least $t$,
-so the first [event](@pds:def-event) is a [subset of](@mcs:def-subset) the second.
-The [subset property](@pds:thm-prob-subset) then gives @eq-joint-prob-same-var.
+A time that equals $t$ is also at least $t$,
+so the first [event](@pds:def-event) is a [subset of](@mcs:def-subset) the second:
+
+$$
+\set{T = t} \subseteq \set{T \ge t}
+$$ {#eq-prf-joint-subset}
+
+The [intersection](@mcs:def-intersection) of the two [events](@pds:def-event)
+[is then the first one](@mcs:thm-subset-intersection):
+
+$$
+\set{T = t} \cap \set{T \ge t} = \set{T = t}
+$$ {#eq-prf-joint-same-event}
+
+Substituting $\set{T = t}$ for the [intersection](@mcs:def-intersection) gives @eq-joint-prob-same-var.
 :::

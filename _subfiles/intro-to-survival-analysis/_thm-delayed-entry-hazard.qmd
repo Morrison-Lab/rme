@@ -16,6 +16,7 @@ $$ {#eq-delayed-entry-hazard}
 ::: proof
 Everyone with $t \in (V, T]$ has $T > V$,
 so these people are all in the study.
+The last step also uses @lem-interval-joint-prob.
 Then:
 
 $$

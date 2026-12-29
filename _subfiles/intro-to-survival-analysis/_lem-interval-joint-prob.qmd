@@ -1,0 +1,22 @@
+:::{#lem-interval-joint-prob}
+
+#### An interval that starts at time $t$ is part of the event $T \ge t$
+
+<!-- check-example-placement: allow: the delayed-entry proof, thm-delayed-entry-hazard, is the worked use of this lemma -->
+
+Let $T$ be an [event](@pds:def-event) time,
+and let $\change$ be a positive number.
+The [probability](@pds:def-probability) that $T$ is in the [interval](@mcs:def-interval) from $t$ up to $t + \change$ and is also at least $t$
+is the probability that it is in the interval:
+
+$$
+\Prf{T \in [t, t + \change),\ T \ge t} = \Prf{T \in [t, t + \change)}
+$$ {#eq-interval-joint-prob}
+
+:::
+
+::: proof
+Every time in the [interval](@mcs:def-interval) $[t, t + \change)$ is at least $t$,
+so the first [event](@pds:def-event) is a [subset of](@mcs:def-subset) the second.
+The [subset property](@pds:thm-prob-subset) then gives @eq-interval-joint-prob.
+:::
