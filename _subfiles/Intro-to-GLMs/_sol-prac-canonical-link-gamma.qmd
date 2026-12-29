@@ -15,7 +15,8 @@ $$
 \ea
 $$ {#eq-prac-canonical-link-gamma-edf}
 
-The terms in teal do not contain $\mean$: they are $c(\outvar, \phi)$ in the exponential dispersion form.
+The terms in teal do not contain $\mean$.
+They are the term $c(\outvar, \phi)$ of the [general form](#eq-edf-density).
 The [natural parameter](#def-natural-parameter) is the factor $-1/\mean$ that multiplies the [outcome](#def-outcome) $\outvar$.
 The [canonical link](#def-canonical-link) is therefore:
 
