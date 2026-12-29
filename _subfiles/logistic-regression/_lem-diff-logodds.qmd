@@ -1,0 +1,15 @@
+:::{#lem-diff-logodds}
+
+#### The difference in log-odds is linear in the covariates
+
+In a [logistic regression model](#def-logistic-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [difference in log-odds](#def-difflogodds) between [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+is the [dot product](@lads:def-dot-product) of $\vx - \vxs$ and $\vb$:
+
+$$\red{\difflogodds}= (\teal{\vx - \vxs})\cdot\vb$$ {#eq-diff-logodds-covs}
+
+:::
+
+::: proof
+This proof is the solution to @exr-diff-logodds, worked in @sol-diff-logodds. <!-- check-solution-citations: allow -->
+:::

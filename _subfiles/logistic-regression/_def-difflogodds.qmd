@@ -1,0 +1,13 @@
+:::{#def-difflogodds}
+
+#### Difference in log-odds
+
+The **difference in log-odds** between two [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+is the [log-odds](#def-logodds) at $\vx$ minus the log-odds at $\vxs$:
+
+$$\red{\difflogodds} \eqdef \red{\logodds(\vx) - \logodds(\vxs)}$$ {#eq-def-difflogodds}
+
+It is [denoted](@mcs:def-denotes) $\difflogodds(\vx, \vxs)$,
+or $\difflogodds$ for short.
+
+:::

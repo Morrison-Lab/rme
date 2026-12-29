@@ -1,0 +1,72 @@
+:::{#exm-cor-log-or}
+
+#### Log odds ratio between adjacent beetle dose levels
+
+@fig-log-or-beetles shows the [estimated](@sds:def-estimate) [log-odds](#def-logodds) of death
+from the `beetles` model (@tbl-beetles-model-grouped),
+with the two lowest dose levels marked.
+
+::: {#fig-log-or-beetles}
+
+```{r}
+#| label: log-or-beetles
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: |
+#|   A straight line rises from log-odds of about -2.8 at dose 1.69
+#|   to about 3.9 at dose 1.88. Two points mark the lowest two
+#|   doses, 1.6907 and 1.7242. A vertical red segment at dose 1.7242
+#|   runs from the height of the first point to the second point.
+log_or_doses <- beetles |> dplyr::slice(1:2)
+log_or_doses$logodds <- predict(
+  beetles_glm_grouped,
+  newdata = log_or_doses,
+  type = "link"
+)
+log_or_line <- beetles
+log_or_line$logodds <- predict(beetles_glm_grouped, type = "link")
+log_or_low <- log_or_doses$logodds[1]
+log_or_next <- log_or_doses$logodds[2]
+log_or_dose_low <- log_or_doses$dose[1]
+log_or_dose_next <- log_or_doses$dose[2]
+diff_logodds_beetles <- log_or_next - log_or_low
+
+ggplot(log_or_line) +
+  aes(x = dose, y = logodds) +
+  geom_line() +
+  annotate(
+    "segment",
+    x = log_or_dose_low, xend = log_or_dose_next,
+    y = log_or_low, yend = log_or_low,
+    linetype = "dashed"
+  ) +
+  annotate(
+    "segment",
+    x = log_or_dose_next, xend = log_or_dose_next,
+    y = log_or_low, yend = log_or_next,
+    color = "red", linewidth = 1
+  ) +
+  geom_point(data = log_or_doses, size = 3) +
+  labs(
+    x = "Dose (log10 mg/L)",
+    y = "Estimated log-odds of death"
+  ) +
+  theme_bw()
+```
+
+[Estimated](@sds:def-estimate) [log-odds](#def-logodds) of death for flour beetles, by dose of carbon disulfide.
+The red segment is the [difference in log-odds](#def-difflogodds) between the two lowest dose levels.
+
+:::
+
+The red segment runs from $`r round(log_or_low, 2)`$ to $`r round(log_or_next, 2)`$,
+so the estimated [difference in log-odds](#def-difflogodds) is
+$\edifflogodds \approx `r round(diff_logodds_beetles, 2)`$.
+
+@exm-logistic-or-beetles gives an estimated [odds ratio](#def-OR) of about
+$`r round(exp(diff_logodds_beetles), 2)`$ for the same two dose levels.
+Its [natural logarithm](@mds:def-natural-log) is
+$\logf{`r round(exp(diff_logodds_beetles), 2)`} \approx `r round(log(round(exp(diff_logodds_beetles), 2)), 2)`$,
+which is that same difference in log-odds.
+
+:::

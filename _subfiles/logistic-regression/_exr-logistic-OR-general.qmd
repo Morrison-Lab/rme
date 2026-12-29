@@ -1,0 +1,21 @@
+:::{#exr-logistic-OR-general}
+
+#### Odds ratio between two covariate patterns
+
+Consider the generic [logistic regression model](#def-logistic-regression):
+
+- $Y_i|\vX_i \simind \Ber(\pi(\vX_i))$
+- $\logitf{\pi(\vx)} = \logodds(\vx)$
+- $\logodds(\vx) = \vx'\vb$
+
+Let $\vx$ and $\vxs$ [denote](@mcs:def-denotes) two [covariate patterns](@sds:def-covariate-pattern),
+representing
+two individuals
+or two subpopulations.
+The [odds ratio](#def-OR) comparing them is:
+
+$$\ror(\vx,\vxs) \eqdef \frac{\odds(\vx)}{\odds(\vxs)}$${#eq-def-ror} <!-- check-informal-definitions: allow: the general definition is def-OR; this display writes it for two covariate patterns -->
+
+Express this odds ratio in terms of the [log-odds](#def-logodds) $\logodds(\vx)$ and $\logodds(\vxs)$.
+
+:::

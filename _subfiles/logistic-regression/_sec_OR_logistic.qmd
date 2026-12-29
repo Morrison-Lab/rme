@@ -1,299 +1,61 @@
-:::{#exr-logistic-OR-general}
-
-#### General formula for odds ratios in logistic regression
-
-Consider the generic [logistic regression model](#def-logistic-regression):
-
-- $Y_i|\vX_i \simind \Ber(\pi(\vX_i))$
-- $\logitf{\pi(\vx)} = \logodds(\vx)$
-- $\logodds(\vx) = \vx'\vb$
-
-Let $\vx$ and $\vxs$ be two covariate patterns,
-representing 
-two individuals 
-or two subpopulations.
-
-Find a concise formula to compute 
-the [odds ratio](#def-OR) comparing covariate patterns $\vx$ and $\vxs$:
-
-$$\ror(\vx,\vxs) \eqdef \frac{\odds(\vx)}{\odds(\vxs)}$${#eq-def-ror}
-
-:::
+{{< include _subfiles/logistic-regression/_exr-logistic-OR-general.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-logistic-OR}
-#### General formula for odds ratios in logistic regression
-$$
-\ba
-\ror(\vx,\vxs) 
-&\eqdef \frac{\odds(\vx)}{\odds(\vxs)}
-\\ 
-&= \frac{\expf{\logodds(\vx)}}{\expf{\logodds(\vxs)}}
-\\
-&= \expf{\red{\logodds(\vx) - \logodds(\vxs)}}
-\ea
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_sol-logistic-OR.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-@sol-logistic-OR is more concrete than @eq-def-ror,
-but it doesn't yet completely explain how to compute $\ror(\vx,\vxs)$,
-so let's mark it as a lemma:
-:::
-
-:::{#lem-logistic-OR}
-
-#### General formula for odds ratios in logistic regression
-
-$$\ror(\vx,\vxs) = \expf{\red{\logodds(\vx) - \logodds(\vxs)}}$${#eq-logistic-ror}
-:::
-
-::: proof
-By @sol-logistic-OR. <!-- check-solution-citations: allow -->
-:::
+{{< include _subfiles/logistic-regression/_lem-logistic-OR.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-difflogodds}
-#### Difference in log-odds
-
-::: notes
-Let $\vx$ and $\vxs$ be two covariate patterns,
-representing 
-two individuals 
-or two subpopulations.
-
-Then we can define the difference in log-odds between $\vx$ and $\vxs$,
-denoted 
-$\difflogodds(\vx, \vxs)$ or 
-$\difflogodds$ for short,
-as:
-
-:::
-
-$$\red{\difflogodds} \eqdef \red{\logodds(\vx) - \logodds(\vxs)}$$
-
-:::
+{{< include _subfiles/logistic-regression/_def-difflogodds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#cor-logistic-OR}
-#### Shorthand general formula for odds ratios in logistic regression
-$$\ror(\vx,\vxs) = \expf{\red{\difflogodds}}$${#eq-logistic-ror-diff}
-:::
-
-::: proof
-By @lem-logistic-OR and @def-difflogodds.
-:::
+{{< include _subfiles/logistic-regression/_cor-logistic-OR.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-diff-logodds}
-#### Difference in log-odds
-Find a concise expression for 
-the [difference in log-odds](#def-difflogodds):
-$$\difflogodds \eqdef \red{\logodds(\vx) - \logodds(\vxs)}$$
-:::
+{{< include _subfiles/logistic-regression/_exr-diff-logodds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-diff-logodds}
-#### Difference in log-odds
-$$
-\ba
-\red{\difflogodds}
-&\eqdef \red{\logodds(\vx) - \logodds(\vxs)}
-\\
-&= (\vx\cd\vb) - (\vxs\cd\vb)
-\\
-&= (\vx\'\vb) - (\pt{\vxs}\vb)
-\\
-&= (\vx\' - \pt{\vxs})\vb
-\\
-&= (\vx - \vxs)\'\vb
-\\
-&= (\teal{\vx - \vxs})\cdot\vb
-\ea
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_sol-diff-logodds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#lem-diff-logodds}
-#### Difference in log-odds
-$$\red{\difflogodds}= (\teal{\vx - \vxs})\cdot\vb$$
-:::
-
-::: proof
-By @sol-diff-logodds. <!-- check-solution-citations: allow -->
-:::
+{{< include _subfiles/logistic-regression/_lem-diff-logodds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-diff-covs}
-#### Difference in covariate patterns
-
-::: notes
-
-Let $\vx$ and $\vxs$ be two covariate patterns,
-representing 
-two individuals 
-or two subpopulations.
-The difference in covariate patterns, 
-denoted $\diffvx$,
-is defined as:
-
-:::
-
-$$\teal{\diffvx} \eqdef \teal{\vx - \vxs}$$
-:::
+{{< include _subfiles/logistic-regression/_def-diff-covs.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#cor-diff-logodds}
-#### Difference in log-odds
-$$\red{\difflogodds}= (\teal{\diffvx}) \cdot \vb$$
-
-:::
-
-::: proof
-By @lem-diff-logodds and @def-diff-covs.
-:::
+{{< include _subfiles/logistic-regression/_cor-diff-logodds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-simplify-logistic-OR}
-
-Find an expression for the [odds ratio](#def-OR) $\ror(\vx,\vxs)$ 
-in terms of $\diffvx$ and $\vb$.
-
-:::
+{{< include _subfiles/logistic-regression/_exr-simplify-logistic-OR.qmd >}}
 
 {{< slidebreak >}}
 
-::: {#sol-simplify-logistic-OR}
-
-Combine @cor-logistic-OR and @cor-diff-logodds:
-
-$$
-\ba
-\ror(\vx,\vxs) 
-&= \expf{\difflogodds}
-\\
-&= \expf{\diffvx \cdot \vb}
-\ea
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_sol-simplify-logistic-OR.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-logistic-OR}
-
-#### Odds ratio from difference in covariate patterns
-
-The [odds ratio](#def-OR) comparing covariate patterns $\vx$ and $\vxs$ is:
-
-{{< include _subfiles/logistic-regression/_eq_OR_delta.qmd >}}
-
-:::
-
-::: proof
-By @sol-simplify-logistic-OR. <!-- check-solution-citations: allow -->
-:::
+{{< include _subfiles/logistic-regression/_thm-logistic-OR.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-logistic-or-beetles}
-
-#### Odds ratio between adjacent beetle dose levels
-
-::: notes
-We can apply @thm-logistic-OR to the `beetles` [logistic regression model](#def-logistic-regression)
-(@tbl-beetles-model-grouped).
-:::
-
-The estimated dose coefficient for that model is
-$\eb_1 = `r coef(beetles_glm_grouped)["dose"]`$.
-
-Consider the two covariate patterns
-given by the two lowest dose levels in the `beetles` data:
-$\vx = (1, `r beetles$dose[2]`)\'$
-and
-$\vxs = (1, `r beetles$dose[1]`)\'$
-(intercept and dose).
-Their difference is
-$\diffvx = \vx - \vxs = (0, `r beetles$dose[2] - beetles$dose[1]`)\'$.
-
-By @thm-logistic-OR,
-the estimated [odds ratio](#def-OR) comparing these two dose levels is:
-
-$$
-\ba
-\eror(\vx,\vxs)
-&= \expf{(\diffvx)\cdot \eb}
-&& \text{(odds ratio from difference in covariate patterns)}
-\\
-&= \expf{0\cdot\eb_0 + (`r beetles$dose[2] - beetles$dose[1]`)\cdot \eb_1}
-&& \text{(expand the dot product)}
-\\
-&= \expf{(`r beetles$dose[2] - beetles$dose[1]`)\cdot (`r coef(beetles_glm_grouped)["dose"]`)}
-&& \text{(substitute } \eb_1\text{)}
-\\
-&= `r exp(coef(beetles_glm_grouped)["dose"] * (beetles$dose[2] - beetles$dose[1]))`
-&& \text{(evaluate the exponential)}
-\ea
-$$
-
-::: notes
-So an increase of $`r beetles$dose[2] - beetles$dose[1]`$ units in dose
-(the gap between the two lowest dose levels)
-multiplies the estimated [odds](#def-odds) of death
-by about $`r round(exp(coef(beetles_glm_grouped)["dose"] * (beetles$dose[2] - beetles$dose[1])), 2)`$.
-:::
-
-:::
+{{< include _subfiles/logistic-regression/_exm-logistic-or-beetles.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#cor-log-or}
-
-#### Log odds ratio equals the difference in log-odds
-
-$$\logf {\ror(\vx,\vxs)} = \difflogodds$$
-
-:::
-
-::: proof
-Taking the [natural logarithm](@mds:def-natural-log) of both sides of @cor-logistic-OR:
-
-$$
-\ba
-\logf{\ror(\vx,\vxs)} &= \logf{\expf{\difflogodds}}
-&& \text{(take the logarithm of both sides of the odds-ratio corollary)}
-\\
-&= \difflogodds
-&& \text{(natural logarithm and exponential are inverse functions)}
-\ea
-$$ {#eq-log-or-diff-logodds-proof}
-:::
+{{< include _subfiles/logistic-regression/_cor-log-or.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-cor-log-or}
-
-#### Log odds ratio example
-
-If the [difference in log-odds](#def-difflogodds) between two subjects is $\difflogodds = 0.693$,
-then by @cor-logistic-OR,
-the [odds ratio](#def-OR) is $\ror = \expf{0.693} \approx 2.0$.
-
-Taking the logarithm yields $\logf{\ror} = \logf{\expf{0.693}} = 0.693 = \difflogodds$,
-illustrating @cor-log-or;
-the rounded odds ratio gives $\logf{2.0} \approx 0.693$.
-:::
+{{< include _subfiles/logistic-regression/_exm-cor-log-or.qmd >}}
