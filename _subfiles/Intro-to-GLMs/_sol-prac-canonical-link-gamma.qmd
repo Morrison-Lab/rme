@@ -28,6 +28,6 @@ which changes only the sign of each [coefficient](#def-linear-predictor).
 R's `Gamma()` family uses $1/\mean$ as its default [link function](#def-link-function) and calls it `"inverse"`.
 Either way, the [linear predictor](#def-linear-predictor) can produce a negative $\mean$.
 
-The [log link](#def-link-function) is often used for [gamma regression](#def-gamma-regression) in practice instead,
+The [log link](#def-link-function) is often used for [gamma regression](#def-gamma-regression) in practice instead, <!-- check-forward-crossrefs: allow: this note only names the model that a later chapter defines -->
 because it ensures a positive [mean](@pds:def-expectation) and gives interpretable multiplicative effects.
 :::
