@@ -414,6 +414,10 @@ format:
     html-math-method: mathjax
     number-sections: true
     number-depth: 3
+    # In HTML only, prefix theorem-type div numbers with the section number (rme#507).
+    # The top-level crossref block below keeps continuous numbering for the other formats.
+    crossref:
+      chapters: true
     df-print: paged
     date: last-modified
     date-format: "[Last modified:] YYYY-MM-DD: H:mm:ss (z)"
