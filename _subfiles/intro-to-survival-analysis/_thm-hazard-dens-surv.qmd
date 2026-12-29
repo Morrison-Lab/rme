@@ -5,9 +5,9 @@
 
 Suppose that the [event](@pds:def-event) time $T$ is a [continuous random variable](@pds:def-continuous-rv)
 whose [density function](@pds:def-pdf) $\pdf$ is [continuous at](@mds:def-continuous) time $t$.
-Suppose also that some people survive past time $t$.
+Suppose also that the [survival function](#def-surv-fn) $\surv(t)$ is positive.
 Then the [hazard](#def-hazard) at time $t$ is the [density](@pds:def-pdf) $\pdf(t)$
-divided by the [survival function](#def-surv-fn) $\surv(t)$:
+divided by $\surv(t)$:
 
 $$
 \haz(t) = \frac{\pdf(t)}{\surv(t)}
@@ -38,8 +38,10 @@ $$
 \\ &\quad \text{(} \Prf{T \ge t} \text{ does not depend on } \change \text{)}
 \\ &= \frac{1}{\Prf{T \ge t}} \cd \pdf(t)
 \\ &\quad \text{(density as a limit)}
-\\ &= \frac{1}{\surv(t)} \cd \pdf(t)
+\\ &= \frac{1}{\Prf{T > t}} \cd \pdf(t)
 \\ &\quad \text{(} \Prf{T = t} = 0 \text{ for a continuous } T \text{)}
+\\ &= \frac{1}{\surv(t)} \cd \pdf(t)
+\\ &\quad \text{(definition of the survival function)}
 \\ &= \frac{\pdf(t)}{\surv(t)}
 \\ &\quad \text{(multiply)}
 \ea

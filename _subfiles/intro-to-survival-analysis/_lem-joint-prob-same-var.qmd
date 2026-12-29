@@ -1,6 +1,6 @@
 :::{#lem-joint-prob-same-var}
 
-#### The joint probability of an interval from $t$ on and the times from $t$ on is the probability of the interval
+#### An interval that starts at time $t$ is part of the event $T \ge t$
 
 Let $T$ be an [event](@pds:def-event) time,
 and let $\change$ be a positive number.
