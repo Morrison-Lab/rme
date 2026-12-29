@@ -116,7 +116,8 @@ Fix each finding, or mark a false alarm with the check's own `allow` comment and
   so the link survives when the definition moves to another page.
 - Use the short forms on lines that you write or edit.
   Do not sweep the older links.
-- `_extensions/Morrison-Lab/qwx/` is vendored: update it with `quarto update Morrison-Lab/qwx`, and fix a filter in `qwx`, not here.
+- `_extensions/Morrison-Lab/qwx/` is vendored: fix a filter in `qwx`, not here,
+  and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here.
 
 ### Math Notation
 - Use custom macros from `latex-macros/macros.qmd` instead of raw LaTeX
