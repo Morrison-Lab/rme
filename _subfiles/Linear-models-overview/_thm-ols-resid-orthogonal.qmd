@@ -2,8 +2,9 @@
 #### Residuals are orthogonal to the covariates
 
 Suppose that a [linear regression model](@sds:def-linear-regression) for $\nobs$ [observations](@sds:def-observation) has a [design matrix](@sds:def-design-matrix) $\mX$ of [full column rank](@lads:def-full-column-rank)
-and [least squares estimates](@sds:def-ols) $\evb$ of its [coefficients](#def-linear-predictor).
-Let $\est{\vy} \eqdef \mX\evb$ be the [vector](@lads:def-column-vector) of the [fitted values](#def-fitted-value), <!-- check-informal-definitions: allow: vector form of a defined term -->
+and [least squares estimates](@sds:def-ols) $\evb$ of its [coefficients](#def-linear-predictor) $\vb$.
+Let $\vy$ [denote](@mcs:def-denotes) the [vector](@lads:def-column-vector) of the [outcomes](#def-outcome).
+Let $\est{\vy} \eqdef \mX\evb$ be the vector of the [fitted values](#def-fitted-value) $\eoutvar_i$, <!-- check-informal-definitions: allow: vector form of a defined term -->
 and let $\vresid \eqdef \vy - \est{\vy}$ be the vector of the [residuals](#def-resid-fitted) $\resid_i$. <!-- check-informal-definitions: allow: vector form of a defined term -->
 Then the [dot product](@lads:def-dot-product) of $\vresid$ with every [column of the design matrix](@sds:def-design-matrix) is zero:
 
