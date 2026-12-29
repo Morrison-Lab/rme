@@ -20,7 +20,7 @@ $$ {#eq-exm-cloglog-link-half}
 
 The [logit link](#def-logit-fn) gives the same mean a linear predictor of 0. <!-- check-forward-crossrefs: allow: a later chapter defines the logit function, and @exm-link-function writes it out -->
 
-We fit the flour beetle [data](@sds:def-data-set) in @fig-beetles-mortality with each of the two links:
+We fit the flour beetle [data](@sds:def-data-set) in @fig-beetles-mortality with each of the two [links](#def-link-function):
 
 ```{r}
 #| label: beetles-cloglog-link
@@ -33,14 +33,13 @@ beetles_logit_link <- glm(
 cloglog_link <- binomial(link = "cloglog")
 beetles_cloglog_link <- update(beetles_logit_link, family = cloglog_link)
 stopifnot(beetles_logit_link$converged, beetles_cloglog_link$converged)
-c(
-  logit = deviance(beetles_logit_link),
-  cloglog = deviance(beetles_cloglog_link)
-)
+logit_deviance <- deviance(beetles_logit_link)
+cloglog_deviance <- deviance(beetles_cloglog_link)
+c(logit = logit_deviance, cloglog = cloglog_deviance)
 ```
 
-The [deviance](#def-deviance) measures how far each [fitted](@sds:def-fitted-model) model is from the data, <!-- check-forward-crossrefs: allow: the sentence says what the number measures; a later chapter defines it -->
-so the complementary log-log link fits these data better.
+The [deviance](#def-deviance) is smaller with the [complementary log-log link](#def-cloglog-link), <!-- check-forward-crossrefs: allow: a later chapter defines the deviance, and the next line says what a smaller one means -->
+so that link fits these data better.
 @fig-exm-cloglog-link shows the two curves.
 
 ::: {#fig-exm-cloglog-link}
@@ -77,7 +76,7 @@ ggplot2::ggplot(link_curves) +
 ```
 
 Mortality [rates](@mds:def-rate) of the flour beetles (dots),
-with the [fitted](@sds:def-fitted-model) curves for two [link functions](#def-link-function).
+with the [fitted curves](#def-fitted-value) for two [link functions](#def-link-function).
 
 :::
 
