@@ -18,11 +18,19 @@ For every [set](@mcs:def-set) $B$ of times,
 $T$ is in $B$ and also at least $t$ when it is in the part of $B$ from $t$ on:
 
 $$
-\Prf{T \in B,\ T \ge t} = \int_{B \cap [t, \infty)} \p(T = y)\,dy
+\Prf{T \in B,\ T \ge t} = \int_{B \cap [t, \infty)} \p(T = u)\,du
 $$ {#eq-prf-joint-prob-same-var}
 
-So the [joint density](@pds:def-joint-density-mass) $\p(T = y,\ T \ge t)$ is $\p(T = y)$ at every time $y \ge t$,
-and 0 at every earlier time.
-The time $y = t$ is one of the times $y \ge t$,
-which gives @eq-joint-prob-same-var.
+So the [joint density](@pds:def-joint-density-mass) equals the density of $T$ from time $t$ on,
+and it is 0 before then:
+
+$$
+\p(T = u,\ T \ge t) =
+\begin{cases}
+\p(T = u), & u \ge t
+\\ 0, & u < t
+\end{cases}
+$$ {#eq-prf-joint-density-cases}
+
+Setting $u = t$ in @eq-prf-joint-density-cases gives @eq-joint-prob-same-var.
 :::
