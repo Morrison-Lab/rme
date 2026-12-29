@@ -1,0 +1,35 @@
+**[Likelihood](@sds:def-lik) of the [data](@sds:def-data-set):**
+
+$$
+\ba
+\Lik &\eqdef \condp{\vY = \vy, \vD = \vd}{\mX = \mx} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\ea
+$$ {#eq-coxph-structure-joint-lik}
+
+**[Likelihood factor](@sds:def-lik-factor) of [observation](@sds:def-observation) $i$:**
+
+$$
+\ba
+\Lik_i &\eqdef \condp{\Outvar_i = \outvar_i, D_i = d_i}{\vX_i = \vx_i} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\ea
+$$ {#eq-coxph-structure-lik-factor}
+
+**[Independent](@pds:def-indpt) observations assumption:** the likelihood is the product of the factors.
+
+$$
+\Lik = \prodto{i}{\nobs} \Lik_i
+$$ {#eq-coxph-structure-independence}
+
+**[Non-informative censoring](#def-noninformative-censoring) assumption:** $T_i \ind C_i \given \vX_i$.
+Each likelihood factor then depends on the model only through the [survival function](#def-surv-fn) and the [hazard](#def-hazard):
+
+$$
+\ba
+\Lik_i
+&\propto \sb{\condpdf{\outvar_i}{\vx_i}}^{d_i} \cd \sb{\condsurvf{\outvar_i}{\vx_i}}^{1 - d_i}
+\\ &\quad \text{(censored-data likelihood)}
+\\
+&= \condsurvf{\outvar_i}{\vx_i} \cd \sb{\condhaz{\outvar_i}{\vx_i}}^{d_i}
+\\ &\quad \text{(the density is the hazard times the survival function)}
+\ea
+$$ {#eq-coxph-structure-censored-lik}
