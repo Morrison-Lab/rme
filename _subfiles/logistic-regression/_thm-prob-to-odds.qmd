@@ -1,0 +1,16 @@
+:::{#thm-prob-to-odds}
+
+#### The odds are the probability divided by 1 minus the probability
+
+If an [event](@pds:def-event) $A$ has [probability](@pds:def-probability) $\prob$, which is less than 1,
+then its [odds](#def-odds) $\odds$ are $\prob$ divided by $1 - \prob$:
+
+$$\odds = \frac{\prob}{1-\prob}$$ {#eq-odds-prob}
+
+:::
+
+::: proof
+
+This proof is the solution to @exr-prob-to-odds, worked in @sol-prob-to-odds.
+
+:::

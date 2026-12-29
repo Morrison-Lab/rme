@@ -1,0 +1,26 @@
+:::{#cor-oddsf-to-odds}
+
+#### The odds are the odds function of the probability
+
+@thm-prob-to-odds implies that
+if an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob < 1$,
+then its [odds](#def-odds) $\odds$ are the [odds function](#def-odds-fn) of that probability:
+
+$$\odds = \oddsf{\prob}$$ {#eq-odds-odds-fn}
+
+:::
+
+::: proof
+
+$$
+\ba
+\odds
+&= \frac{\prob}{1 - \prob}
+&& \text{(odds in terms of probability)}
+\\
+&\eqdef \oddsf{\prob}
+&& \text{(definition of the odds function)}
+\ea
+$$ {#eq-odds-odds-fn-proof}
+
+:::

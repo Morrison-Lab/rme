@@ -1,0 +1,7 @@
+:::{#exr-prob-to-odds}
+
+Suppose an [event](@pds:def-event) $A$ has [probability](@pds:def-probability) $\prob$, which is less than 1.
+
+Express the [odds](#def-odds) $\odds$ of $A$ in terms of $\prob$.
+
+:::

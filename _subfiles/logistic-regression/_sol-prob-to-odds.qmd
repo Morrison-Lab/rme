@@ -1,0 +1,20 @@
+:::{#sol-prob-to-odds}
+
+Start from @def-odds,
+and apply the [complement rule](@pds:cor-p-neg) to the [denominator](@mds:def-denominator):
+
+$$
+\ba
+\odds
+&\eqdef \frac{\Prf{A}}{\Prf{\neg A}}
+&& \text{(definition of the odds)}
+\\
+&= \frac{\Prf{A}}{1 - \Prf{A}}
+&& \text{(complement rule)}
+\\
+&= \frac{\prob}{1 - \prob}
+&& \text{(notation } \prob = \Prf{A} \text{)}
+\ea
+$$ {#eq-sol-prob-to-odds}
+
+:::

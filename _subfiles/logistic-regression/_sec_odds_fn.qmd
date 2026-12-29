@@ -1,92 +1,36 @@
-::: {#exr-prob-to-odds}
-Find a general formula for converting probabilities into [odds](#def-odds).
-:::
+{{< include _subfiles/logistic-regression/_exr-prob-to-odds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-prob-to-odds}
-
-Using @def-odds and [the complementary probability](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg):
-
-$$
-\ba
-\odds &\eqdef \frac{\Pr(A)}{\Pr(\neg A)}
-\\ &= \frac{\pi}{1-\pi}
-\ea
-$$
-
-:::
+{{< include _subfiles/logistic-regression/_sol-prob-to-odds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-prob-to-odds}
-#### Odds as a function of probability
-If $\prob$ is the probability of an event $A$
-and $\odds$ is the corresponding [odds](#def-odds) of $A$,
-then:
+{{< include _subfiles/logistic-regression/_thm-prob-to-odds.qmd >}}
 
-$$\odds = \frac{\prob}{1-\prob}$${#eq-odds-prob}
+{{< slidebreak >}}
 
-:::
-
-::: proof
-By @sol-prob-to-odds. <!-- check-solution-citations: allow -->
-:::
+{{< include _subfiles/logistic-regression/_exm-prob-to-odds.qmd >}}
 
 {{< slidebreak >}}
 
 ::: notes
-The mathematical relationship between odds $\odds$ and probabilities $\pi$, 
-which is represented in @eq-odds-prob,
-is a core component of [logistic regression models](logistic-regression.qmd#def-logistic-regression),
-as we will see in the rest of this chapter.
-Let's give the expression on the righthand side of @eq-odds-prob
-its own name and symbol,
-so that we can refer to it concisely:
+The relationship between a [probability](@pds:def-probability) and its [odds](#def-odds) in @eq-odds-prob
+is a core component of [logistic regression models](@sds:def-logistic-regression).
+We give the [expression](@mcs:def-expression) on the right side its own name and symbol,
+so that we can refer to it concisely.
 :::
 
-:::{#def-odds-fn}
-#### Odds function
-
-The **odds function** is defined as:
-$$\oddsf{\pi} \eqdef \frac{\pi}{1-\pi}$$ {#eq-def-odds-fn}
-
-:::
+{{< include _subfiles/logistic-regression/_def-odds-fn.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-We can use the odds function (@def-odds-fn) 
-to simplify @eq-odds-prob (in @thm-prob-to-odds)
-into a more concise expression,
-which is easier to remember and manipulate:
-:::
-
-:::{#cor-oddsf-to-odds}
-#### Odds via the odds function
-If $\prob$ is the probability of an outcome $A$
-and $\odds$ is the corresponding [odds](#def-odds) of $A$,
-then:
-
-$$\odds = \oddsf{\prob}$${#eq-odds-odds-fn}
-
-:::
-
-::: notes
-In other words,
-the [odds function](#def-odds-fn) rescales probabilities into odds. 
-:::
+{{< include _subfiles/logistic-regression/_cor-oddsf-to-odds.qmd >}}
 
 {{< slidebreak >}}
 
-::: proof
-
-By @thm-prob-to-odds and @def-odds-fn.
-
-:::
+{{< include _subfiles/logistic-regression/_exm-oddsf-to-odds.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-graph-odds-fn}
-Graph the odds function.
-:::
+{{< include _subfiles/logistic-regression/_exr-graph-odds-fn.qmd >}}
