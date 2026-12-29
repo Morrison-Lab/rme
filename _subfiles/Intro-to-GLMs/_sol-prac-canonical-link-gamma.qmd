@@ -23,11 +23,11 @@ $$
 \linkf{\mean} = -\frac{1}{\mean}
 $$ {#eq-prac-canonical-link-gamma}
 
-The minus sign is often dropped.
-R's `Gamma()` family uses $1/\mean$ as its default [link function](#def-link-function) and calls it `"inverse"`,
+The minus sign is often dropped,
 which changes only the sign of each [coefficient](#def-linear-predictor).
+R's `Gamma()` family uses $1/\mean$ as its default [link function](#def-link-function) and calls it `"inverse"`.
 Either way, the [linear predictor](#def-linear-predictor) can produce a negative $\mean$.
 
-The [log link](#def-link-function) is often used for [gamma regression](#def-glm) in practice instead,
+The [log link](#def-link-function) is often used for [gamma regression](#def-gamma-regression) in practice instead,
 because it ensures a positive [mean](@pds:def-expectation) and gives interpretable multiplicative effects.
 :::
