@@ -4,7 +4,7 @@
 
 A large dispersion [estimate](@sds:def-estimate) can also come from a wrong [link function](#def-link-function)
 or a missing [covariate](@sds:def-covariate) [@dobson4e, p. 167].
-For the flour beetles, we replace the [logit link](#def-logit-fn) with the complementary log-log [link](#def-link-function):
+For the flour beetles, we replace the [logit link](#def-logit-fn) with the [complementary log-log link](#def-cloglog-link):
 
 ```{r}
 #| code-fold: show

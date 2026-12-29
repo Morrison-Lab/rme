@@ -39,7 +39,7 @@ to the linear component, typically through the [conditional mean](@pds:def-cond-
 * [logit function](#def-logit-fn): $\logf{\frac{\mean(\vx)}{1-\mean(\vx)}} = \lincomp(\vx)$ <!-- check-forward-crossrefs: allow: the formula beside the link is all that this list needs -->
 * [log](@mds:def-natural-log): $\logf{\mean(\vx)} = \lincomp(\vx)$
 * inverse: $\invf{\mean(\vx)} = \lincomp(\vx)$ <!-- check-term-links: allow: the reciprocal, not an inverse function -->
-* clog-log: $\logf{-\logf{1-\mean(\vx)}} = \lincomp(\vx)$
+* [complementary log-log link](#def-cloglog-link): $\logf{-\logf{1-\mean(\vx)}} = \lincomp(\vx)$ <!-- check-forward-crossrefs: allow: the formula beside the link is all that this list needs -->
 
 Later in this chapter, @fig-glm-links draws the inverses of these [links](#def-link-function) <!-- check-forward-crossrefs: allow: the figure needs @tbl-glm-links, which is in a later section -->
 and of the `probit`, `sqrt`, and `1/mu^2` links.

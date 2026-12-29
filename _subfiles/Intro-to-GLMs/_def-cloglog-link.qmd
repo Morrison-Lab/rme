@@ -1,0 +1,18 @@
+:::{#def-cloglog-link}
+#### Complementary log-log link, cloglog link
+
+<!-- wiktionary-link: no-entry: complementary log-log link, cloglog link -->
+
+The **complementary log-log link** (also called the **cloglog link**)
+is a [link function](#def-link-function) for a [mean](@pds:def-cond-expectation) $\mean$ between 0 and 1.
+It takes the [logarithm](@mds:def-natural-log) of $1 - \mean$,
+changes the sign,
+and takes the logarithm again
+[@dunn2018generalized, p. 336;
+@dobson4e, p. 153]:
+
+$$
+\linkf{\mean} \eqdef \logf{-\logf{1 - \mean}}
+$$ {#eq-cloglog-link}
+
+:::

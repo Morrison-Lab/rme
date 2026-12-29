@@ -11,3 +11,11 @@
 {{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_not-link-function_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_def-cloglog-link.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-cloglog-link.qmd >}}
