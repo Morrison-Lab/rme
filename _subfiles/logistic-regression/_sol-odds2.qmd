@@ -24,7 +24,7 @@ $$
 && \text{(simplify } \prob \invn{\prob}=1 \text{ in denominator)}
 \\
 &= \invf{\invn{\prob}-1}
-&& \text{(write the reciprocal as a power)}
+&& \text{(express the reciprocal as a power)}
 \ea
 $$ {#eq-odds-simplified-proof}
 

@@ -33,7 +33,7 @@ $$
 \\ &= \frac{1}{\prob} - 1
 && \text{(cancel: } \prob/\prob = 1\text{)}
 \\ &= \invn{\prob} - 1
-&& \text{(write the reciprocal as a power)}
+&& \text{(express the reciprocal as a power)}
 \ea
 $$ {#eq-odds-neg-proof}
 
