@@ -46,7 +46,7 @@ $$
 \ea
 $$ {#eq-lrt-stat-saturated-slopes}
 
-The [p-value](@sds:def-p-value) tells us how much [evidence](@sds:def-p-value) we have that the model with interactions fits worse than the saturated model.
+The [p-value](@sds:def-p-value) tells us how much [evidence](@sds:sec-hypothesis-tests) we have that the model with interactions fits worse than the saturated model.
 In other words, it tells us whether we have evidence that we missed an important pattern.
 
 A large p-value has two possible explanations.

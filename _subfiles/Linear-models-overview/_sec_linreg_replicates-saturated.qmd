@@ -18,14 +18,14 @@ so this model has the structure:
 
 $$
 \ba
-Y \mid S=s, A=a &\sim \ndist{\mu_{s,a}, \sigma^2}
+\Outvar \given S=s, A=a &\dsim \ndist{\mean_{s,a}, \varpar}
 \\
-\mu_{s,a} &\eqdef \E{Y \mid S=s, A=a}
+\mean_{s,a} &\eqdef \condE{\Outvar}{S=s, A=a}
 \ea
-$$
+$$ {#eq-saturated-bw-structure}
 
-with a separate mean parameter $\mu_{s,a}$ for each observed pattern $(s, a)$
-and a single variance parameter $\sigma^2$ shared by all patterns.
+Each observed pattern $(s, a)$ has its own mean parameter $\mean_{s,a}$,
+and all patterns share one variance parameter $\varpar$.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_notes.qmd >}}
 
@@ -152,9 +152,8 @@ with the [saturated model](#def-saturated-model) (@fig-max-vs-intxn-fits-max) fo
 
 ### Null Deviance
 
-Similarly, the *least* complicated model we could fit would have only one mean parameter, an intercept:
-
-$$\E{Y|X=x} = \b_0$$
+Similarly, the *least* complicated model we could fit is the [null model](#def-null-model) in @eq-null-model,
+which has only one mean parameter, an [intercept](@mds:def-intercept-term).
 
 We can fit this model in R like so:
 
@@ -175,13 +174,13 @@ with the [interaction](#def-interaction) model (@fig-fit-intxn-null-compare).
 
 ---
 
-This model also has a likelihood:
+The null model has this maximized [log-likelihood](@sds:def-loglik):
 
 ```{r}
 logLik(lm0)
 ```
 
-And we can compare it to more complicated models using a likelihood ratio test:
+A [likelihood ratio test](@sds:def-lrt-stat) compares the null model with the model with interactions:
 
 ```{r}
 lrtest(bw_lm2, lm0)
