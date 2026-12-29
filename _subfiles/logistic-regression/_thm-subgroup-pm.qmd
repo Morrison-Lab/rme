@@ -18,6 +18,8 @@ $$
 \eprob_a(a) \inprob \obsprob{a}
 $$ {#eq-subgroup-pm-consistent}
 
+:::
+
 ::: {.proof}
 
 Split the [estimator](@sds:def-estimator) into the average of the **true** conditional risks
@@ -66,7 +68,5 @@ $$
 $$ {#eq-subgroup-pm-identify}
 
 Combining the three steps gives @eq-subgroup-pm-consistent.
-
-:::
 
 :::
