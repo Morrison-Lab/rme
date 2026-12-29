@@ -1,0 +1,39 @@
+:::{#exm-bw-wald-gaussian}
+#### Gaussian approximation for the interaction coefficient
+
+<!-- no-figure: the example compares three pairs of numbers. -->
+
+For large [samples](@sds:def-sample), the [$t$ distribution](@sds:def-t-dist) is close to the [standard Gaussian distribution](@pds:def-std-normal).
+@tbl-bw-wald-gaussian repeats @exm-bw-wald-p-value and @exm-bw-wald-ci with the [standard Gaussian distribution](@pds:def-std-normal) in place of the $t$ distribution.
+
+::: {#tbl-bw-wald-gaussian}
+
+```{r}
+#| label: bw-wald-gaussian
+#| code-fold: show
+q_z_upper <- qnorm(0.975)
+pval_z <- 2 * pnorm(t_size, lower.tail = FALSE)
+column_names <- c(
+  "Distribution", "P-value", "0.975 quantile", "Lower end", "Upper end"
+)
+tribble(
+  ~distribution, ~p_value, ~quantile,
+  "t", pval_t, q_t_upper,
+  "Standard Gaussian", pval_z, q_z_upper
+) |>
+  mutate(
+    lower = beta_hat - se_hat * quantile,
+    upper = beta_hat + se_hat * quantile
+  ) |>
+  knitr::kable(digits = 3, col.names = column_names)
+```
+
+[P-value](@sds:def-p-value) and 95% [confidence interval](@sds:def-confidence-interval) of the [interaction coefficient](#def-interaction-coefficient) from two [distributions](@pds:def-distribution)
+
+:::
+
+The [Gaussian](@pds:def-normal) [confidence interval](@sds:def-confidence-interval) is narrower,
+because the [standard Gaussian](@pds:def-std-normal) [quantile](@pds:def-quantile-function) is less than the $t$ quantile.
+With `r dfresid` [degrees of freedom](@sds:def-t-dist),
+the two [p-values](@sds:def-p-value) differ by `r abs(pval_t - pval_z) |> round(3)`.
+:::
