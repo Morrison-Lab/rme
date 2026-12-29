@@ -32,7 +32,8 @@ $$
 && \text{[definition]}
 \\
 &= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\probf{a, z_i}}
-+ \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\probf{a, z_i}}}
+\\
+&\quad + \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\probf{a, z_i}}}
 && \text{[split each fitted risk]}
 \ea
 $$ {#eq-subgroup-pm-split}
