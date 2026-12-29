@@ -34,6 +34,7 @@ Its [slope](@mds:def-slope) is $-\ef{-1} \approx `r round(-exp(-1), 2)`$.
 #|   where the curve is at about 0.37.
 library(ggplot2)
 touch_time <- 1
+tangent_range <- c(0, 2)
 touch_surv <- exp(-touch_time)
 exp_surv <- function(t) exp(-t)
 tangent <- function(t) touch_surv - touch_surv * (t - touch_time)
@@ -42,7 +43,7 @@ ggplot() +
   geom_function(fun = exp_surv, linewidth = 1) +
   geom_function(
     fun = tangent,
-    xlim = c(0, 2),
+    xlim = tangent_range,
     linetype = "dashed",
     color = "steelblue"
   ) +
