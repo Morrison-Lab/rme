@@ -23,7 +23,8 @@ $$
 \ea
 $$ {#eq-exm-exp-memoryless}
 
-A new subject lasts 5 weeks with the same [probability](@pds:def-probability), as @thm-exp-memoryless says:
+A new subject lasts 5 weeks with the same [probability](@pds:def-probability),
+as @thm-exp-memoryless says:
 
 $$
 \ba
