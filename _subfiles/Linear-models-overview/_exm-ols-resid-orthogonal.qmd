@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example checks that four sums are zero, so there is no curve or data to plot -->
 
-This code computes $\tp{\mX}\vresid$ for the `birthweight` model with an [interaction term](#def-interaction-term), `bw_lm2`:
+This code computes $\tprod{\mX}{\vresid}$ for the `birthweight` model with an [interaction term](#def-interaction-term), `bw_lm2`:
 
 ```{r}
 #| label: bw-resid-orthogonal
@@ -13,7 +13,7 @@ bw_design <- model.matrix(bw_lm2)
 crossprod(bw_design, bw_resid)
 ```
 
-All four entries are zero up to rounding error,
+All four entries are zero, apart from rounding,
 as @thm-ols-resid-orthogonal says.
 One [covariate](@sds:def-covariate) is the [indicator](@sds:def-indicator-variable) for male babies,
 so its entry is the [sum](@mds:def-summation) of the [residuals](#def-resid-fitted) of the male babies.

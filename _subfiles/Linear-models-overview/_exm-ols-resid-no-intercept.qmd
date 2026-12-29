@@ -12,14 +12,17 @@ This code compares their [residual](#def-resid-fitted) [sums](@mds:def-summation
 #| code-fold: show
 bw_lm0 <- lm(weight ~ 0 + age, data = bw)
 bw_resid0 <- resid(bw_lm0)
+sum_with <- sum(bw_resid)
+sum_without <- sum(bw_resid0)
+sum_by_age <- sum(bw$age * bw_resid0)
 tibble::tibble(
-  with_intercept = sum(bw_resid),
-  without_intercept = sum(bw_resid0),
-  age_weighted = sum(bw$age * bw_resid0)
+  with_intercept = sum_with,
+  without_intercept = sum_without,
+  age_weighted = sum_by_age
 )
 ```
 
-- **With an intercept term:** the sum is zero up to rounding error,
+- **With an intercept term:** the sum is zero, apart from rounding,
   as @cor-ols-resid-sum-zero says.
 - **Without an intercept term:** the sum is not zero.
   The only [column of the design matrix](@sds:def-design-matrix) holds the ages,

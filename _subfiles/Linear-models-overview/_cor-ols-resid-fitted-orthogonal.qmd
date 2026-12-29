@@ -1,7 +1,7 @@
 :::{#cor-ols-resid-fitted-orthogonal}
 #### Residuals are orthogonal to the fitted values
 
-Suppose that a [linear regression model](@sds:def-linear-regression) is fitted by [least squares](@sds:def-ols).
+Suppose that a [linear regression model](@sds:def-linear-regression) is [fitted](@sds:def-fitted-model) by [least squares](@sds:def-ols).
 According to @thm-ols-resid-orthogonal,
 the [sum](@mds:def-summation) of its [residuals](#def-resid-fitted) $\resid_i$, each times its [fitted value](#def-fitted-value) $\eoutvar_i$, is zero:
 
@@ -10,12 +10,12 @@ $$\sumin \eoutvar_i \resid_i = 0$$ {#eq-ols-resid-fitted-orthogonal}
 :::
 
 ::: proof
-Let $\est{\vy} \eqdef \mX\evb$ be the [vector](@lads:def-column-vector) of the [fitted values](#def-fitted-value): <!-- check-informal-definitions: allow: names the vector for this proof only -->
+The [sum](@mds:def-summation) is the [dot product](@lads:def-dot-product) of the [vectors](@lads:def-column-vector) $\est{\vy}$ and $\vresid$ in @thm-ols-resid-orthogonal:
 
 $$
 \ba
 \sumin \eoutvar_i \resid_i
-&= \tp{\est{\vy}} \vresid
+&= \tprod{\est{\vy}}{\vresid}
 && \text{(definition of the dot product)}
 \\
 &= \tp{\paren{\mX\evb}} \vresid

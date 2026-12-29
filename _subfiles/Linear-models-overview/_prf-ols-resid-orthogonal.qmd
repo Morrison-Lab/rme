@@ -1,5 +1,5 @@
 ::: proof
-The [least squares](@sds:def-ols) [estimate](@sds:def-estimate) $\evb$ solves the [normal equations](@lads:def-normal-equations),
+The [least squares estimate](@sds:def-ols) $\evb$ solves the [normal equations](@lads:def-normal-equations),
 $\tp{\mX}\mX\evb = \tp{\mX}\vy$.
 Then:
 
