@@ -1,58 +1,86 @@
 :::{#exm-aic-bic-compare}
 #### Comparing two models by AIC and BIC
 
-Suppose two candidate models are fit to the same $n = 100$ observations.
-Model A has $p = 3$ parameters
-and maximized log-likelihood $\est{\llik}_A = -120.0$,
-while model B has $p = 5$ parameters and $\est{\llik}_B = -118.5$.
-Then
+<!-- no-figure: arithmetic with four numbers, so there is no curve or data to plot -->
+
+Suppose that two candidate models are [fitted](@sds:def-fitted-model) to the same $\nobs = 100$ [observations](@sds:def-observation):
+
+- Model A has 3 [parameters](@sds:def-population-parameter) and [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik) $\est{\llik}_A = -120.0$.
+- Model B has 5 parameters and maximized log-likelihood $\est{\llik}_B = -118.5$.
+
+The [AIC](@sds:def-aic) of model A is
 
 $$
 \ba
 \text{AIC}_A
-&= -2(-120.0) + 2 \cdot 3
-&& \text{(AIC formula)} \\
+&= -2 \paren{-120.0} + 2 \cd 3
+&& \text{(AIC, with 3 parameters)}
+\\
 &= 240 + 6
-&& \text{(multiply)} \\
+&& \text{(multiply)}
+\\
 &= 246
-&& \text{(add)} \\
+&& \text{(add)}
+\ea
+$$ {#eq-aic-model-a}
+
+and the AIC of model B is
+
+$$
+\ba
 \text{AIC}_B
-&= -2(-118.5) + 2 \cdot 5
-&& \text{(AIC formula)} \\
+&= -2 \paren{-118.5} + 2 \cd 5
+&& \text{(AIC, with 5 parameters)}
+\\
 &= 237 + 10
-&& \text{(multiply)} \\
+&& \text{(multiply)}
+\\
 &= 247
 && \text{(add)}
 \ea
-$$
+$$ {#eq-aic-model-b}
 
-and, with $\logf{100} \approx 4.605$,
+The [BIC](@sds:def-bic) replaces the factor 2 in the penalty with $\logf{\nobs} = \logf{100}$,
+which is about 4.605.
+For model A,
 
 $$
 \ba
 \text{BIC}_A
 &= 240 + 3 \logf{100}
-&& \text{(BIC formula)} \\
+&& \text{(BIC, with 3 parameters)}
+\\
 &\approx 240 + 13.82
-&& \text{(multiply)} \\
+&& \text{(multiply)}
+\\
 &= 253.82
-&& \text{(add)} \\
+&& \text{(add)}
+\ea
+$$ {#eq-bic-model-a}
+
+and for model B,
+
+$$
+\ba
 \text{BIC}_B
 &= 237 + 5 \logf{100}
-&& \text{(BIC formula)} \\
+&& \text{(BIC, with 5 parameters)}
+\\
 &\approx 237 + 23.03
-&& \text{(multiply)} \\
+&& \text{(multiply)}
+\\
 &= 260.03
 && \text{(add)}
 \ea
-$$
+$$ {#eq-bic-model-b}
 
-Both criteria prefer model A.
+Lower values are better,
+so both criteria prefer model A.
 Model B fits better ($\est{\llik}_B > \est{\llik}_A$),
 but the penalty for its two extra parameters is larger than the gain from that better fit.
-The AIC difference is only 1,
-which is negligible,
-while the BIC difference of about 6.2 favors model A more clearly,
-because BIC charges $\logf{100} \approx 4.6$ per parameter instead of 2.
+The AIC [difference](@mds:def-signed-difference) is only 1,
+which is negligible.
+The BIC [difference of](@mds:def-signed-difference) about 6.2 favors model A more clearly,
+because BIC charges $\logf{100} \approx 4.6$ for each parameter instead of 2.
 
 :::
