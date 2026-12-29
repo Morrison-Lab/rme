@@ -23,7 +23,8 @@ Suppose that $C = 1$ for 40% of people, whatever their value of $\Predvar$.
 Then @thm-marginal-mean-identity gives the [marginal](@pds:def-marginal) mean,
 which is $`r omit_eta0` + `r omit_bC` \cdot `r omit_ec` = `r omit_indep_x0`$ at $\predvar = 0$
 and $`r omit_indep_x0` + `r omit_bX` = `r omit_indep_x1`$ at $\predvar = 1$.
-The mean rises by `r omit_bX`, which is $\b_\Predvar$.
+The mean rises by `r omit_bX`,
+which is $\b_\Predvar$.
 This agrees with @cor-marginal-slope-independent.
 
 Now suppose instead that $C = 1$ for 20% of the people with $\Predvar = 0$
