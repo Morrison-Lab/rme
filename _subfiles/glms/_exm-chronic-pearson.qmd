@@ -57,8 +57,7 @@ chronic$pearson <- r_pearson
 ggplot(chronic, aes(x = residence, y = pearson)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_jitter(width = 0.1, height = 0) +
-  labs(x = "Residence", y = "Pearson residual") +
-  theme_bw()
+  labs(x = "Residence", y = "Pearson residual")
 ```
 
 Pearson residuals from the Poisson model for the chronic medical conditions data,

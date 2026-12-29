@@ -51,8 +51,7 @@ ggplot2::ggplot(tdc_steps) +
   ggplot2::aes(x = day, y = value, group = event) +
   ggplot2::geom_step() +
   ggplot2::facet_wrap(facets = "event", ncol = 1) +
-  ggplot2::labs(x = "Days since transplant", y = "Value of the indicator") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Days since transplant", y = "Value of the indicator")
 ```
 
 Three [time-dependent covariates](#def-time-dependent-covariate) of one bone marrow transplant patient,

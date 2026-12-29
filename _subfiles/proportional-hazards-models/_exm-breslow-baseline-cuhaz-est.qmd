@@ -54,8 +54,7 @@ ggplot2::ggplot(breslow_two_events) +
   ggplot2::labs(
     x = "Years",
     y = "Estimated baseline\ncumulative hazard"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](#def-base-cuhaz)

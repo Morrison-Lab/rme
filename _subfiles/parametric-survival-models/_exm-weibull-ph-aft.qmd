@@ -81,8 +81,7 @@ ggplot() +
     x = "Time (weeks)",
     y = "Probability of survival",
     col = "Risk score"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Weibull](@pds:def-weibull) [survival functions](#def-surv-fn) with [risk scores](#def-risk-score) 1 and 4.

@@ -46,8 +46,7 @@ ggplot() +
     x = "Risk score",
     y = "Acceleration factor",
     col = "Weibull shape p"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Acceleration factor](#def-acceleration-factor) of a [Weibull](@pds:def-weibull) model against its [risk score](#def-risk-score).

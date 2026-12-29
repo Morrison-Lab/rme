@@ -50,8 +50,7 @@ ggplot() +
   ) +
   geom_step(aes(x = t, y = surv), data = curve, linewidth = 0.8) +
   geom_vline(xintercept = horizon, linetype = "dashed") +
-  labs(x = "Years", y = "Survival probability") +
-  theme_bw()
+  labs(x = "Years", y = "Survival probability")
 ```
 
 Event-free time before 10 years for five hypothetical people, one bar per person.

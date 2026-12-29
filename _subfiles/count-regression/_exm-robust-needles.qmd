@@ -67,8 +67,7 @@ ggplot(homeless_se) +
   geom_vline(xintercept = 1, linetype = "dashed") +
   geom_pointrange() +
   scale_x_log10() +
-  labs(x = "Rate ratio for homelessness", y = NULL) +
-  theme_bw()
+  labs(x = "Rate ratio for homelessness", y = NULL)
 ```
 
 [Rate ratio](#def-rate-ratio-patterns) for homelessness and its 95% [confidence interval](@sds:def-confidence-interval), by method

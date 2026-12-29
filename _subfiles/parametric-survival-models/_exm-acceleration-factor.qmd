@@ -54,8 +54,7 @@ ggplot() +
   labs(
     x = "Covariate",
     y = "Acceleration factor"
-  ) +
-  theme_bw()
+  )
 ```
 
 The [acceleration factor](#def-acceleration-factor) for one [covariate](#def-predictors) with [coefficient](#def-linear-predictor) $\logf{2}$.

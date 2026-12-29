@@ -51,8 +51,7 @@ ggplot(eight) +
   aes(x = factor(group), y = y) +
   stat_summary(fun = mean, geom = "crossbar", width = 0.4, color = "red") +
   geom_count(show.legend = FALSE) +
-  labs(x = "Group", y = "Count") +
-  theme_bw()
+  labs(x = "Group", y = "Count")
 ```
 
 [Counts](@sds:def-count) in two groups of four people, with the [mean](@sds:def-sample-mean) of each group as a red line

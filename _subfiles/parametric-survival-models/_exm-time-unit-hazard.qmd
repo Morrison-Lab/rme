@@ -37,8 +37,7 @@ ggplot(time_unit_curves) +
   labs(
     x = "Time since the start of follow-up (weeks or years)",
     y = "Estimated hazard\n(relapses per week or per year)"
-  ) +
-  theme_bw()
+  )
 ```
 
 The [estimated hazard](@sds:def-estimate) has the same shape in both units of time.
