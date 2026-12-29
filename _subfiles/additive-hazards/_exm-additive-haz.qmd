@@ -55,7 +55,6 @@ ggplot2::ggplot(additive_vs_ph) +
     colour = NULL,
     linetype = NULL
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

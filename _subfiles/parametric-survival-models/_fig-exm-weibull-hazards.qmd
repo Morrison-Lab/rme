@@ -19,7 +19,6 @@ tidyr::expand_grid(shape = shapes, time = times) |>
   aes(x = time, y = hazard, color = shape) +
   geom_line() +
   labs(x = "Time (t)", y = "Hazard, h(t)", color = "p") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

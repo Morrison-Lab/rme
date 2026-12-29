@@ -24,7 +24,6 @@ tidyr::expand_grid(shape = shapes, time = times) |>
   aes(x = time, y = survival, color = shape) +
   geom_line() +
   labs(x = "Time (t)", y = "Survival probability, S(t)", color = "p") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

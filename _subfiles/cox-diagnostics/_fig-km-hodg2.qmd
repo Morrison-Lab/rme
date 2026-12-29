@@ -15,7 +15,6 @@ legend_text <- element_text(size = legend_text_size)
 legend_guide <- guide_legend(ncol = 2)
 km_model |>
   autoplot(conf.int = FALSE) +
-  theme_bw() +
   theme(
     legend.position = "bottom",
     legend.text = legend_text

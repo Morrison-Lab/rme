@@ -11,7 +11,6 @@ ggplot(gamma_points) +
   geom_point() +
   expand_limits(y = 0) +
   labs(x = "Argument, t", y = "Gamma function,\nΓ(t)") +
-  theme_bw() +
   theme(axis.title.y = element_text(angle = 0))
 ```
 

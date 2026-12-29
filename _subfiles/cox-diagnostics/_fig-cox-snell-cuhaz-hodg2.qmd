@@ -15,7 +15,6 @@ surv_csr <- survfit(
 
 autoplot(surv_csr, fun = "cumhaz") +
   geom_abline(intercept = 0, slope = 1, col = "red") +
-  theme_bw() +
   labs(x = "Cox-Snell residual", y = "Cumulative hazard")
 ```
 

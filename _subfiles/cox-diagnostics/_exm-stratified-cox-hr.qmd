@@ -71,7 +71,6 @@ hodg_periods |>
     colour = "Disease",
     linetype = "Disease"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

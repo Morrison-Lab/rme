@@ -29,7 +29,6 @@ na_and_cph |>
   ) +
   geom_step() +
   facet_wrap(~strata) +
-  theme_bw() +
   scale_y_continuous(
     trans = "log10",
     name = "Cumulative hazard H(t) (log scale)"

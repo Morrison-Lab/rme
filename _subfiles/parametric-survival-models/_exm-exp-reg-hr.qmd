@@ -52,7 +52,6 @@ ggplot(treatment_hazards) +
     color = "Treatment",
     linetype = "Treatment"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

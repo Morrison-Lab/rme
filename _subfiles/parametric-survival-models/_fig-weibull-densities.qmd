@@ -18,7 +18,6 @@ ggplot(weibull_densities) +
   geom_line() +
   coord_cartesian(ylim = c(0, 3)) +
   labs(x = "Time, t", y = "Density,\nf(t)", color = "p") +
-  theme_bw() +
   theme(
     axis.title.y = element_text(angle = 0),
     legend.position = "bottom"

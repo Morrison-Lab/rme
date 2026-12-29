@@ -61,7 +61,6 @@ ggplot2::ggplot(wtime_resid) +
     name = "Waiting time"
   ) +
   ggplot2::labs(x = "Waiting time (months)", y = "Martingale residual") +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

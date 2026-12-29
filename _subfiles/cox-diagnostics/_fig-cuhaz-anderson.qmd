@@ -15,7 +15,6 @@ anderson_na_model |>
     fun = "cumhaz",
     conf.int = FALSE
   ) +
-  theme_bw() +
   theme(legend.position = "bottom") +
   scale_y_log10(name = "Cumulative hazard H(t) (log scale)") +
   scale_x_log10(name = "Time (weeks, log scale)") +

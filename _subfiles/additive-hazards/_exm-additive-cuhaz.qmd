@@ -48,7 +48,6 @@ expand.grid(year = seq(0, 5, by = 0.1), exposed = 0:1) |>
     colour = NULL,
     linetype = NULL
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
