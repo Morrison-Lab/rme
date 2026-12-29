@@ -1,7 +1,7 @@
 :::{#thm-weibull-scale-mean}
 #### The Weibull mean is a gamma function value divided by the rate
 
-Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) in @eq-weibull-density.
+Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) $\pdf(t)$ in @eq-weibull-density.
 Then its [mean](@pds:def-expectation) $\E{T}$ is:
 
 $$

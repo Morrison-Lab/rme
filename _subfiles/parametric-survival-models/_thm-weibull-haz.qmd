@@ -1,7 +1,7 @@
 :::{#thm-weibull-haz}
 #### The Weibull hazard is a constant times a power of time
 
-Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) in @eq-weibull-density.
+Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) $\pdf(t)$ in @eq-weibull-density.
 For $t > 0$, its [hazard](#def-hazard) is:
 
 $$

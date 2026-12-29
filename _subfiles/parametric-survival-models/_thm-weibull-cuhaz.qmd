@@ -1,7 +1,7 @@
 :::{#thm-weibull-cuhaz}
 #### The Weibull cumulative hazard is a power of time
 
-Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) in @eq-weibull-density.
+Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) $\pdf(t)$ in @eq-weibull-density.
 For $t \ge 0$, its [cumulative hazard](#def-cuhaz) is:
 
 $$
