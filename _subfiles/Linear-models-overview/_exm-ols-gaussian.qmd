@@ -1,0 +1,54 @@
+:::{#exm-ols-gaussian}
+#### Distribution of the interaction coefficient in the `birthweight` model
+
+@exm-ols-mean-cov simulated 10,000 [data sets](@sds:def-data-set) and [estimated](@sds:def-estimate) the [coefficients](#def-linear-predictor) in each one.
+@fig-ols-gaussian compares the 10,000 simulated values of the [interaction coefficient](#def-interaction-coefficient)
+with the [Gaussian density](@pds:thm-normal-density) that @eq-ols-gaussian gives for this coefficient.
+The [histogram](@sds:def-histogram) has 50 [bins](@sds:def-bin)
+because 10,000 values are enough to fill them:
+an average of 200 values per bin.
+Fewer bins would hide the shape of the curve.
+
+::: {#fig-ols-gaussian}
+
+```{r}
+#| label: ols-gaussian-plot
+#| code-fold: true
+#| fig-alt: |
+#|   Histogram of simulated estimates of the interaction coefficient,
+#|   with a bell-shaped curve that follows the tops of its bars.
+intxn_name <- "sexmale:age"
+intxn_true <- bw_beta[[intxn_name]]
+intxn_var <- diag(bw_vcov_by_hand)[[intxn_name]]
+intxn_se <- sqrt(intxn_var)
+intxn_args <- list(mean = intxn_true, sd = intxn_se)
+intxn_estimates <- bw_sims[intxn_name, ]
+tibble(estimate = intxn_estimates) |>
+  ggplot() +
+  aes(x = estimate) +
+  geom_histogram(
+    aes(y = after_stat(density)),
+    bins = 50,
+    fill = "gray80",
+    color = "gray50"
+  ) +
+  stat_function(
+    fun = dnorm,
+    args = intxn_args,
+    color = "#0072B2",
+    linewidth = 1
+  ) +
+  labs(
+    x = "Estimated interaction coefficient (grams per week)",
+    y = "Density"
+  ) +
+  theme_bw()
+```
+
+Simulated [estimates](@sds:def-estimate) of the [interaction coefficient](#def-interaction-coefficient) in the `birthweight` model, with the [Gaussian density](@pds:thm-normal-density) of the [estimator](@sds:def-estimator) as a curve
+
+:::
+
+The curve follows the histogram,
+although the data set has only `r nrow(bw)` babies.
+:::

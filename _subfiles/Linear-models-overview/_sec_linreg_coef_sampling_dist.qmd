@@ -1,37 +1,32 @@
-### Sampling distribution of $\hat\beta$ {#sec-linreg-sampling-dist}
+### Sampling distribution of $\evb$ {#sec-linreg-sampling-dist}
 
-The [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) for $\beta$ is:
+This section finds the [distribution](@pds:def-distribution) of the [estimator](@sds:def-estimator) $\evb$ of the [coefficients](#def-linear-predictor) $\vb$.
+The first step is their [Fisher information matrix](@sds:def-einf).
 
-$$
-\ba
-\mathcal I_{\beta} &= \E{-\llik_{\beta, \beta'}''(Y|X,\beta, \sigma^2)}\\
-&= \frac{1}{\sigma^2}\mX'\mX
-\ea
-$$
+{{< slidebreak >}}
 
----
+{{< include _subfiles/Linear-models-overview/_thm-lm-fisher-info.qmd >}}
 
-Therefore:
+{{< slidebreak >}}
 
-$$
-\Var{\hat \beta} \approx (\mathcal I_{\beta})^{-1} = \sigma^2 (\mX'\mX)^{-1}
-$$
+{{< include _subfiles/Linear-models-overview/_exm-lm-fisher-info.qmd >}}
 
-and
+{{< slidebreak >}}
+
+For most [parametric models](@lds:def-parametric-model),
+[a maximum likelihood estimator is approximately Gaussian in large samples](@sds:thm-dist-mle),
+and its approximate [covariance matrix](@pds:def-cov-vec-x) is the [inverse](@lads:def-matrix-inverse) of the Fisher information matrix:
 
 $$
-\hat\beta \dot \sim N(\beta, \mathcal I_{\beta}^{-1})
-$$
+\evb \dot \sim \Normal_p\paren{\vb, \inv{\einff{\vb}}}
+$$ {#eq-ols-approx-dist}
 
-:::{.notes}
-
-These distribution properties are all results you have hopefully seen before.
-
-:::
-
-For Gaussian linear regression,
-the covariance formula holds exactly rather than approximately,
-and $\evb$ is unbiased:
+For [Gaussian linear regression](#def-lm-general-form),
+this distribution holds exactly, for every [sample size](@sds:def-sample).
+Three steps show it:
+the [mean](@pds:def-expectation) and covariance matrix of $\evb$,
+the relation between that covariance matrix and the Fisher information matrix,
+and the Gaussian shape.
 
 {{< slidebreak >}}
 
@@ -43,11 +38,30 @@ and $\evb$ is unbiased:
 
 {{< include _subfiles/Linear-models-overview/_exm-ols-mean-cov.qmd >}}
 
----
+{{< slidebreak >}}
 
-In the Gaussian linear regression case, we also have exact results.
-To test $H_0: \beta_j = \beta_{j,0}$ (typically $\beta_{j,0} = 0$):
+{{< include _subfiles/Linear-models-overview/_cor-ols-cov-inverse-info.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ols-cov-inverse-info.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-ols-gaussian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ols-gaussian.qmd >}}
+
+{{< slidebreak >}}
+
+The [residual variance](@lds:def-residual-variance) $\ss$ is unknown in practice,
+so a [test](@sds:sec-hypothesis-tests) of $H_0: \coef{j} = \coef{j,0}$ (typically $\coef{j,0} = 0$) uses the [estimated standard error](@sds:def-estimated-standard-error) of $\ecoef{j}$.
+Under $H_0$,
+[this statistic has a $t$ distribution](@sds:thm-coef-t-distribution)
+with $\nobs - p$ [degrees of freedom](@sds:def-t-dist):
 
 $$
-\frac{\hat\beta_j - \beta_{j,0}}{\ese{\hat\beta_j}} \dist t_{n-p}
-$$
+\frac{\ecoef{j} - \coef{j,0}}{\ese{\ecoef{j}}} \sim t_{\nobs-p}
+$$ {#eq-ols-t-dist}

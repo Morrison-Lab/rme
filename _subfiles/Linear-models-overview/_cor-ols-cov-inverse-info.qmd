@@ -1,0 +1,31 @@
+:::{#cor-ols-cov-inverse-info}
+#### The covariance matrix of $\evb$ is the inverse of the Fisher information
+
+Under the assumptions of @thm-ols-mean-cov,
+the [covariance matrix](@pds:def-cov-vec-x) of the [estimator](@sds:def-estimator) $\evb$ is the [inverse](@lads:def-matrix-inverse) of the [Fisher information matrix](@sds:def-einf) for $\vb$:
+
+$$
+\Cov{\evb \given \mX} = \inv{\einff{\vb}}
+$$ {#eq-ols-cov-inverse-info}
+
+[@dobson4e, p. 86]
+:::
+
+::: proof
+$$
+\ba
+\inv{\einff{\vb}}
+&= \inv{\frac{1}{\ss}\tprod{\mX}{\mX}}
+&& \text{(Fisher information of } \vb \text{)}
+\\
+&= \ss\inv{\tprod{\mX}{\mX}}
+&& \text{(inverse of a scalar times a matrix)}
+\\
+&= \Cov{\evb \given \mX}
+&& \text{(covariance matrix of } \evb \text{)}
+\ea
+$$ {#eq-prf-ols-cov-inverse-info}
+
+The first step uses @thm-lm-fisher-info,
+and the last step uses @thm-ols-mean-cov.
+:::
