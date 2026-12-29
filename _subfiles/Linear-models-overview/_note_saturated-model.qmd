@@ -6,5 +6,5 @@ That model is generally smaller than the saturated model,
 which has one free mean parameter per covariate pattern.
 
 @def-saturated-model describes a model structure.
-It does not say how to estimate the mean parameters.
+It does not say how to [estimate](@sds:def-estimate) the mean parameters.
 :::

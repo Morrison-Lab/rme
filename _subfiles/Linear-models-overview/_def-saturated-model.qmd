@@ -15,7 +15,7 @@ $$
 \quad k = 1, \ldots, q
 $$ {#eq-def-saturated-model}
 
-Any dispersion parameter of the family,
+Any [dispersion parameter](#def-dispersion-parameter) of the family,
 such as $\varpar$ for the Gaussian family,
 is shared by all patterns.
 

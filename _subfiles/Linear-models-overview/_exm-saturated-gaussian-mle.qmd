@@ -1,7 +1,5 @@
-:::{#exm-saturated-gaussian-mle}
+::::{#exm-saturated-gaussian-mle}
 #### The saturated birthweight model reproduces every pattern's mean weight
-
-<!-- no-figure: @fig-max-vs-intxn-fits plots these fitted values -->
 
 @tbl-bw-model-sat shows the [saturated model](#def-saturated-model) for the `birthweight` [data](@sds:def-data-set), `lm_max`.
 This code compares its [fitted values](#def-fitted-value) with the [sample mean](@sds:def-sample-mean) weight
@@ -11,8 +9,10 @@ at each [covariate pattern](@sds:def-covariate-pattern) of sex and gestational a
 #| label: bw-saturated-means
 #| code-fold: show
 bw_fitted <- fitted(lm_max)
-bw |>
-  dplyr::mutate(fitted_value = bw_fitted) |>
+bw_saturated <-
+  bw |>
+  dplyr::mutate(fitted_value = bw_fitted)
+bw_saturated |>
   dplyr::summarize(
     .by = c(sex, age),
     babies = dplyr::n(),
@@ -22,7 +22,36 @@ bw |>
   dplyr::arrange(sex, age)
 ```
 
-The last two columns agree at every pattern,
+The mean weight and the fitted value agree at every pattern,
 as @thm-saturated-gaussian-mle says.
+@fig-bw-saturated-means shows the fitted values among the weights they average.
+
+:::{#fig-bw-saturated-means}
+
+```{r}
+#| label: bw-saturated-means-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Two panels, one for each sex, with birth weight against gestational age.
+#|   Dots show single babies.
+#|   A short bar at each age sits at the middle of that age's dots,
+#|   and the heights of the bars do not follow a straight line.
+ggplot2::ggplot(bw_saturated) +
+  ggplot2::aes(x = age) +
+  ggplot2::geom_errorbar(
+    ggplot2::aes(ymin = fitted_value, ymax = fitted_value),
+    color = "#D55E00",
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(ggplot2::aes(y = weight)) +
+  ggplot2::facet_wrap(~sex) +
+  ggplot2::labs(x = "Gestational age (weeks)", y = "Birth weight (g)")
+```
+
+Weights of the `birthweight` babies (dots).
+Each bar marks the [fitted value](#def-fitted-value) of the [saturated model](#def-saturated-model) for one [covariate pattern](@sds:def-covariate-pattern).
 
 :::
+
+::::

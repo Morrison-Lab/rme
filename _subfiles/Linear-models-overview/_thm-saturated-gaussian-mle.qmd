@@ -19,7 +19,7 @@ $$\RSS\paren{\mean_1, \ldots, \mean_q} = \sumto{k}{q} \sumto{j}{\nreps_k} \sqf{\
 
 Each part contains only its own mean $\mean_k$,
 so each part can be minimized separately.
-The [derivative](@mds:def-derivative) of part $k$ is
+Part $k$ has this [derivative](@mds:def-derivative):
 
 $$
 \ba
@@ -39,7 +39,7 @@ $$
 &= -2 \paren{\nreps_k \samplemean{\outvar}{k} - \nreps_k \mean_k}
 && \text{(definition of the sample mean)}
 \\
-&= 2 \nreps_k \paren{\mean_k - \samplemean{\outvar}{k}}
+&= 2 \nreps_k \paren{\mean_k - \samplemean{\outvar}{k}} % <!-- check-macro-expansions: allow: a subtraction whose sign matters, not a deviation -->
 && \text{(factor out } -\nreps_k \text{)}
 \ea
 $$ {#eq-prf-saturated-gaussian-mle}
