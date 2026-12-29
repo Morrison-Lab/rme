@@ -18,9 +18,9 @@ It is at most $p$ at these times:
 $$
 \ba
 \paren{\survf{t} \le p}
-&\iff \paren{\ef{-\rate t} \le p}
+&\iff \paren{\ef{-\rate t} \le p} % <!-- check-macro-expansions: allow: a negative exponent, not a deviation -->
 && \text{(exponential survival function)}
-\\ % <!-- check-macro-expansions: allow: a negative exponent, not a deviation -->
+\\
 &\iff \paren{-\rate t \le \logf{p}}
 && \text{(take logarithms)}
 \\
