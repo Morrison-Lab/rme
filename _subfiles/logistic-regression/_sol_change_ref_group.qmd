@@ -14,46 +14,4 @@ $$
 \ea
 $$ {#eq-rd-switch-ref-steps}
 
-For the [risk ratio](#def-RR):
-
-$$
-\ba
-\rho(\prob_2,\prob_1)
-&\eqdef \frac{\prob_2}{\prob_1}
-&& \text{(definition of risk ratio)}
-\\ &= \invp{\frac{\prob_1}{\prob_2}}
-&& \text{(reciprocal of the inverted fraction)}
-\\ &= \inv{\rho(\prob_1,\prob_2)}
-&& \text{(definition of risk ratio)}
-\ea
-$$ {#eq-rr-switch-ref-steps}
-
-For the [relative risk difference](#def-RRD),
-first use @thm-rrd-vs-rr to express the risk ratio
-in terms of the relative risk difference:
-
-$$
-\ba
-\xi(\prob_1,\prob_2) + 1
-&= \paren{\rho(\prob_1,\prob_2) - 1} + 1
-&& \text{(risk ratio minus 1)}
-\\ &= \rho(\prob_1,\prob_2)
-&& \text{(cancel the ones)}
-\ea
-$$ {#eq-rr-from-rrd}
-
-Then apply @thm-rrd-vs-rr to the switched pair $(\prob_2, \prob_1)$:
-
-$$
-\ba
-\xi(\prob_2,\prob_1)
-&= \rho(\prob_2,\prob_1) - 1
-&& \text{(risk ratio minus 1)}
-\\ &= \inv{\rho(\prob_1,\prob_2)} - 1
-&& \text{(risk ratio with the reference switched)}
-\\ &= \invp{\xi(\prob_1,\prob_2) + 1} - 1
-&& \text{(substitute for the risk ratio)}
-\ea
-$$ {#eq-rrd-switch-ref-steps}
-
 :::

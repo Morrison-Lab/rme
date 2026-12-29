@@ -10,8 +10,6 @@ $$\delta(\prob_2,\prob_1) = -\delta(\prob_1, \prob_2)$$ {#eq-rd-switch-ref}
 
 :::
 
-{{< slidebreak >}}
-
 ::: proof
 
 This proof is the solution to @exr-change-ref-group, worked in @sol-change-ref-group. <!-- check-solution-citations: allow -->

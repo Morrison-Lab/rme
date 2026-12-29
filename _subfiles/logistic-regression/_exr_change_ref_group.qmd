@@ -1,15 +1,11 @@
 :::{#exr-change-ref-group}
 
-#### Switching the reference group
+#### Switching the reference group of a risk difference
 
-Let $\prob_1$ and $\prob_2$ be two nonzero [probabilities](@pds:def-probability).
+Let $\prob_1$ and $\prob_2$ be two [probabilities](@pds:def-probability).
 A comparison of $\prob_1$ with $\prob_2$ uses $\prob_2$ as the reference.
 Switching the [reference group](@sds:def-reference-level) swaps the two probabilities.
 
-Express each switched comparison in terms of the original one:
-
-- the [risk difference](#def-RD) $\delta(\prob_2,\prob_1)$, in terms of $\delta(\prob_1,\prob_2)$
-- the [risk ratio](#def-RR) $\rho(\prob_2,\prob_1)$, in terms of $\rho(\prob_1,\prob_2)$
-- the [relative risk difference](#def-RRD) $\xi(\prob_2,\prob_1)$, in terms of $\xi(\prob_1,\prob_2)$
+Express the [risk difference](#def-RD) $\delta(\prob_2,\prob_1)$ in terms of $\delta(\prob_1,\prob_2)$.
 
 :::

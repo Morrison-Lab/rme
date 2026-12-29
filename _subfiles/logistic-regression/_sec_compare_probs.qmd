@@ -88,6 +88,14 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_exr_change_ref_group_rr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol_change_ref_group_rr.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_thm-rr-switch-ref.qmd >}}
 
 {{< slidebreak >}}
@@ -96,9 +104,16 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_exr_change_ref_group_rrd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol_change_ref_group_rrd.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_thm-rrd-switch-ref.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exm_ref_rrd.qmd >}}
-

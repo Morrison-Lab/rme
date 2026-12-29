@@ -7,6 +7,7 @@
 ```{r}
 #| label: exm-ref-rr-calc
 #| include: false
+# ref_risk_OC and ref_risk_nOC, used below, are made in _exm_ref_rd.qmd
 ref_rr <- p_MI_OC / p_MI_nOC
 ref_rr_switched <- p_MI_nOC / p_MI_OC
 ```
