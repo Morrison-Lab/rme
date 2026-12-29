@@ -526,16 +526,6 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
   },
   {
-   "id": "pds/random-variables#def-bernoulli",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-bernoulli",
-   "kind": "def",
-   "title": "bernoulli",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli"
-  },
-  {
    "id": "pds/random-variables#def-discrete-hazard",
    "site": "pds",
    "page": "random-variables",
@@ -933,7 +923,7 @@
    "kind": "def",
    "title": "Grouped binomial data",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/automated-predictor-selection#def-lasso",
@@ -943,7 +933,7 @@
    "kind": "def",
    "title": "LASSO estimate",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/automated-predictor-selection#def-press",
@@ -953,7 +943,7 @@
    "kind": "def",
    "title": "Prediction sum of squares (predicted residual sum of squares, PRESS)",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/automated-predictor-selection#thm-aic-lrt",
@@ -961,9 +951,19 @@
    "page": "automated-predictor-selection",
    "div": "thm-aic-lrt",
    "kind": "thm",
-   "title": "Information criteria as likelihood ratio thresholds",
+   "title": "AIC compares nested models as a likelihood ratio test does",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "rme/automated-predictor-selection#thm-bic-lrt",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "thm-bic-lrt",
+   "kind": "thm",
+   "title": "BIC compares nested models as a likelihood ratio test does",
+   "external": false,
+   "position": 1
   },
   {
    "id": "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
@@ -973,7 +973,7 @@
    "kind": "thm",
    "title": "Grouping binary data adds a constant to the log-likelihood",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/automated-predictor-selection#thm-lasso-soft-threshold",
@@ -983,7 +983,7 @@
    "kind": "thm",
    "title": "The LASSO with one predictor soft-thresholds",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/automated-predictor-selection#thm-penalized-leave-one-out",
@@ -993,7 +993,7 @@
    "kind": "thm",
    "title": "The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/automated-predictor-selection#thm-press-shortcut",
@@ -1003,7 +1003,7 @@
    "kind": "thm",
    "title": "PRESS shortcut: each left-out error is the residual divided by one minus the leverage",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/binary-outcome-associations#cor-equal-odds",
@@ -1281,7 +1281,7 @@
    "page": "binary-outcome-associations",
    "div": "thm-est-odds",
    "kind": "thm",
-   "title": "One-sample MLE for odds",
+   "title": "The estimated odds are the number of events divided by the number of non-events",
    "external": false,
    "position": 15
   },
@@ -2761,7 +2761,7 @@
    "page": "fitting-logistic-regression-models",
    "div": "thm-ci-logodds",
    "kind": "thm",
-   "title": "Confidence interval for the log-odds",
+   "title": "An approximate interval for the log-odds is the estimate plus or minus 1.96 standard errors",
    "external": false,
    "position": 13
   },
@@ -2771,7 +2771,7 @@
    "page": "fitting-logistic-regression-models",
    "div": "thm-ci-prob",
    "kind": "thm",
-   "title": "Confidence interval for a predicted probability",
+   "title": "Applying expit to an interval for the log-odds gives an interval for the probability",
    "external": false,
    "position": 12
   },
@@ -2861,7 +2861,7 @@
    "page": "fitting-logistic-regression-models",
    "div": "thm-var-logodds",
    "kind": "thm",
-   "title": "Variance of the estimated log-odds",
+   "title": "The variance of the estimated log-odds is a quadratic form in the covariate pattern",
    "external": false,
    "position": 14
   },
@@ -4381,7 +4381,7 @@
    "page": "intro-to-survival-analysis",
    "div": "thm-homogenous-incidence",
    "kind": "thm",
-   "title": "Incidence rate in a homogenous population",
+   "title": "The incidence rate in a homogeneous population is the common hazard rate",
    "external": false,
    "position": 12
   },
@@ -7053,7 +7053,17 @@
    "kind": "cor",
    "title": "The log of the negative log of survival is linear in the covariates",
    "external": false,
-   "position": 34
+   "position": 36
+  },
+  {
+   "id": "rme/proportional-hazards-models#cor-ph-one-unit",
+   "site": "rme",
+   "page": "proportional-hazards-models",
+   "div": "cor-ph-one-unit",
+   "kind": "cor",
+   "title": "The exponential of a coefficient is the hazard ratio for a one-unit difference",
+   "external": false,
+   "position": 33
   },
   {
    "id": "rme/proportional-hazards-models#def-base-cuhaz",
@@ -7123,7 +7133,7 @@
    "kind": "def",
    "title": "Depletion of susceptibles",
    "external": false,
-   "position": 37
+   "position": 39
   },
   {
    "id": "rme/proportional-hazards-models#def-difflog-hazard-from-baseline",
@@ -7203,7 +7213,7 @@
    "kind": "def",
    "title": "Restricted mean survival time",
    "external": false,
-   "position": 38
+   "position": 40
   },
   {
    "id": "rme/proportional-hazards-models#def-semi-parametric-model",
@@ -7343,7 +7353,7 @@
    "kind": "thm",
    "title": "Log cumulative hazards are parallel under proportional hazards",
    "external": false,
-   "position": 33
+   "position": 35
   },
   {
    "id": "rme/proportional-hazards-models#thm-loghaz-decomp",
@@ -7373,7 +7383,7 @@
    "kind": "thm",
    "title": "The cumulative hazard is the hazard factor times the baseline cumulative hazard",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "rme/proportional-hazards-models#thm-ph-haz-decomp",
@@ -7386,6 +7396,16 @@
    "position": 24
   },
   {
+   "id": "rme/proportional-hazards-models#thm-ph-one-covariate",
+   "site": "rme",
+   "page": "proportional-hazards-models",
+   "div": "thm-ph-one-covariate",
+   "kind": "thm",
+   "title": "The log hazard ratio for one covariate is the covariate's difference times its coefficient",
+   "external": false,
+   "position": 32
+  },
+  {
    "id": "rme/proportional-hazards-models#thm-ph-surv",
    "site": "rme",
    "page": "proportional-hazards-models",
@@ -7393,7 +7413,7 @@
    "kind": "thm",
    "title": "Survival functions are powers of the baseline survival function",
    "external": false,
-   "position": 35
+   "position": 37
   },
   {
    "id": "rme/proportional-hazards-models#thm-population-hazard",
@@ -7403,7 +7423,7 @@
    "kind": "thm",
    "title": "The population hazard is a mean over the people still at risk",
    "external": false,
-   "position": 36
+   "position": 38
   },
   {
    "id": "rme/proportional-hazards-models#thm-rmst-area",
@@ -7413,7 +7433,7 @@
    "kind": "thm",
    "title": "The restricted mean is an area under the survival curve",
    "external": false,
-   "position": 39
+   "position": 41
   },
   {
    "id": "rme/spatial-statistics#def-exponential-correlation",
@@ -7744,16 +7764,6 @@
    "title": "observation",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
-  },
-  {
-   "id": "sds/exploratory-descriptive#def-population",
-   "site": "sds",
-   "page": "exploratory-descriptive",
-   "div": "def-population",
-   "kind": "def",
-   "title": "population",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population"
   },
   {
    "id": "sds/exploratory-descriptive#def-sample",
@@ -8242,6 +8252,10 @@
    "rme/multiple-logistic-regression#def-lrt-statistic"
   ],
   [
+   "rme/automated-predictor-selection#thm-bic-lrt",
+   "rme/multiple-logistic-regression#def-lrt-statistic"
+  ],
+  [
    "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -8467,15 +8481,7 @@
   ],
   [
    "rme/binary-outcome-associations#thm-est-odds",
-   "pds/random-variables#def-bernoulli"
-  ],
-  [
-   "rme/binary-outcome-associations#thm-est-odds",
    "rme/binary-outcome-associations#def-odds"
-  ],
-  [
-   "rme/binary-outcome-associations#thm-est-odds",
-   "sds/intro-MLEs#def-mle"
   ],
   [
    "rme/binary-outcome-associations#thm-expit-prob-logodds",
@@ -10103,7 +10109,23 @@
   ],
   [
    "rme/fitting-logistic-regression-models#thm-ci-logodds",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-ci-logodds",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-ci-logodds",
    "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-ci-prob",
+   "rme/binary-outcome-associations#def-expit"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-ci-prob",
+   "rme/binary-outcome-associations#def-logodds"
   ],
   [
    "rme/fitting-logistic-regression-models#thm-ci-prob",
@@ -10204,6 +10226,10 @@
   [
    "rme/fitting-logistic-regression-models#thm-var-diff-logodds",
    "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-var-logodds",
+   "rme/binary-outcome-associations#def-logodds"
   ],
   [
    "rme/fitting-logistic-regression-models#thm-var-logodds",
@@ -11358,10 +11384,6 @@
    "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
-   "rme/intro-to-survival-analysis#def-incidence-rate",
-   "sds/exploratory-descriptive#def-population"
-  ],
-  [
    "rme/intro-to-survival-analysis#def-inv-surv-fn",
    "pds/random-variables#def-random-variable"
   ],
@@ -11428,6 +11450,10 @@
   [
    "rme/intro-to-survival-analysis#thm-hazard-dens-surv",
    "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-homogenous-incidence",
+   "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
    "rme/intro-to-survival-analysis#thm-homogenous-incidence",
@@ -14134,6 +14160,18 @@
    "rme/proportional-hazards-models#thm-log-cuhaz-parallel"
   ],
   [
+   "rme/proportional-hazards-models#cor-ph-one-unit",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/proportional-hazards-models#cor-ph-one-unit",
+   "rme/intro-to-survival-analysis#def-hazard-ratio"
+  ],
+  [
+   "rme/proportional-hazards-models#cor-ph-one-unit",
+   "rme/proportional-hazards-models#thm-ph-one-covariate"
+  ],
+  [
    "rme/proportional-hazards-models#def-base-cuhaz",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -14431,6 +14469,18 @@
   ],
   [
    "rme/proportional-hazards-models#thm-ph-haz-decomp",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-ph-one-covariate",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-ph-one-covariate",
+   "rme/proportional-hazards-models#def-diffloghaz"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-ph-one-covariate",
    "rme/proportional-hazards-models#def-ph-model"
   ],
   [

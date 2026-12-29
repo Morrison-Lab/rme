@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-29: 15:16:48 (UTC)
+Last modified: 2026-12-29: 16:22:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -786,50 +786,55 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 
 > **NOTE:**
 >
-> **Theorem 1.6 (One-sample MLE for odds)** Let $X_1,...X_n$ be a set of $n$ $\operatorname{iid}$ [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) trials, and let $X = \sum_{i=1}^nX_i$ be their sum.
+> **Theorem 1.6 (The estimated odds are the number of events divided by the number of non-events)** Let $Y_1, \dots, Y_n$ be [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [event probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$. Suppose that $s$ of the $n$ [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) are [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event), with at least one event and at least one non-event.
 >
-> Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the common per-trial success [odds](#def-odds) $\omega$ (specifically, the odds of $X_i=1$) is:
+> Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [odds](#def-odds) $\omega= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}$ is the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) divided by the number of non-events:
 >
-> $$\hat{\omega}= \frac{x}{n-x}$$
+> $$\hat{\omega}= \frac{s}{n- s} \tag{1.19}$$
 
 > **NOTE:**
 >
-> *Proof*. $$\begin{aligned}
-> 1-\hat\pi
-> &= 1-\frac{x}{n}\\
-> &= \frac{n}{n} - \frac{x}{n}\\
-> &= \frac{n - x}{n}
-> \end{aligned}$$
+> *Proof*. According to the [sample mean theorem for binary samples](https://morrison-lab.github.io/sds/mle-models.html#thm-bernoulli-mle), the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of $\pi$ is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome). That sample mean is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event):
 >
-> Thus, the estimated odds is:
+> $$\hat{\pi}= \frac{s}{n} \tag{1.20}$$
+>
+> A function of a maximum likelihood estimate is the maximum likelihood estimate of that function of the parameter, by the invariance property [\[1, p. 14\]](#ref-dobson4e). Therefore:
 >
 > $$\begin{aligned}
-> \frac{\hat\pi}{1-\hat\pi}
-> &= \frac{\mathopen{}\left(\frac{x}{n}\right)\mathclose{}}{\mathopen{}\left(\frac{n-x}{n}\right)\mathclose{}}\\
-> &= \frac{x}{n-x}
+> \hat{\omega}
+> &= {\operatorname{odds}\mathopen{}\left\{\hat{\pi}\right\}\mathclose{}}
+> && \text{(invariance property)}
+> \\ &= \frac{\hat{\pi}}{1 - \hat{\pi}}
+> && \text{(definition of the odds function)}
+> \\ &= \frac{\frac{s}{n}}{1 - \frac{s}{n}}
+> && \text{(substitute the estimated probability)}
+> \\ &= \frac{\frac{s}{n}}{\frac{n- s}{n}}
+> && \text{(common denominator)}
+> \\ &= \frac{s}{n- s}
+> && \text{(cancel the common factor } 1/n\text{)}
 > \end{aligned}
-> \tag{1.19}$$
->
-> This calculation shows that the odds estimate can be computed directly as “# events” divided by “# nonevents”, without needing to compute $\hat\pi$ and $1-\hat\pi$ first.
+> \tag{1.21}$$
 
 > **NOTE:**
 >
-> **Example 1.12 (Calculating odds using the shortcut)** In [Example 1.11](#exm-odds), we calculated $$\begin{aligned}
-> \omega(OC)
-> &=0.002607
-> \end{aligned}$$
+> **Example 1.12 (Calculating the odds of a heart attack from the counts)**
 >
-> Let’s recalculate $\omega(OC)$ using our shortcut.
-
-> **NOTE:**
+> In [Example 1.11](#exm-odds), we first [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a heart attack among OC users, and then converted that value to [odds](#def-odds) of 0.002607.
 >
-> *Solution 1.14*. $$\begin{aligned}
-> \omega(OC)
-> &=\frac{13}{5000-13}\\
-> &=0.002607
-> \end{aligned}$$
+> [Theorem 1.6](#thm-est-odds) needs only the [counts](https://morrison-lab.github.io/sds/data.html#def-count), without computing the estimated probability first. Of the 5,000 OC users, 13 had a heart attack and 4,987 did not:
 >
-> Same answer as in [Example 1.11](#exm-odds)!
+> $$\begin{aligned}
+> \hat{\omega}(OC)
+> &= \frac{s}{n- s}
+> && \text{(estimated odds from the counts)}
+> \\ &= \frac{13}{4987}
+> && \text{(substitute the counts)}
+> \\ &\approx 0.002607
+> && \text{(divide)}
+> \end{aligned}
+> \tag{1.22}$$
+>
+> Both calculations give the same estimated odds.
 
 > **NOTE:**
 >
@@ -839,11 +844,11 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} &= \frac{1}{{\pi^{-1}}-1}
 > \\ &= {\mathopen{}\left({\pi^{-1}}-1\right)\mathclose{}}^{-1}
 > \end{aligned}
-> \tag{1.20}$$
+> \tag{1.23}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 1.14](#exr-odds2), worked in [Solution 1.15](#sol-odds2).
+> *Proof*. This proof is the solution to [Exercise 1.14](#exr-odds2), worked in [Solution 1.14](#sol-odds2).
 
 > **NOTE:**
 >
@@ -851,7 +856,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 
 > **NOTE:**
 >
-> *Solution 1.15*. Let $\pi$ be a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that is neither 0 nor 1. Then $\pi$ has a [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal), ${\pi^{-1}}$. Starting from [Definition 1.9](#def-odds-fn):
+> *Solution 1.14*. Let $\pi$ be a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that is neither 0 nor 1. Then $\pi$ has a [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal), ${\pi^{-1}}$. Starting from [Definition 1.9](#def-odds-fn):
 >
 > $$\begin{aligned}
 > {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} &\stackrel{\text{def}}{=}\frac{\pi}{1-\pi}
@@ -875,7 +880,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > &= {\mathopen{}\left({\pi^{-1}}-1\right)\mathclose{}}^{-1}
 > && \text{(express the reciprocal as a power)}
 > \end{aligned}
-> \tag{1.21}$$
+> \tag{1.24}$$
 
 > **NOTE:**
 >
@@ -896,7 +901,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > &= \frac{1}{3}
 > && \text{(reciprocal)}
 > \end{aligned}
-> \tag{1.22}$$
+> \tag{1.25}$$
 >
 > Putting 0.25 into the [odds function](#def-odds-fn) gives the same number:
 >
@@ -910,7 +915,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > &= \frac{1}{3}
 > && \text{(divide numerator and denominator by 0.25)}
 > \end{aligned}
-> \tag{1.23}$$
+> \tag{1.26}$$
 
 > **NOTE:**
 >
@@ -920,7 +925,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > {\operatorname{odds}\mathopen{}\left\{\neg A\right\}\mathclose{}} &= \frac{1-\pi}{\pi}
 > \\&= {\pi^{-1}}-1
 > \end{aligned}
-> \tag{1.24}$$
+> \tag{1.27}$$
 
 > **NOTE:**
 >
@@ -941,7 +946,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > \\ &= {\pi^{-1}} - 1
 > && \text{(express the reciprocal as a power)}
 > \end{aligned}
-> \tag{1.25}$$
+> \tag{1.28}$$
 
 > **NOTE:**
 >
@@ -959,7 +964,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > &= 3
 > && \text{(subtraction)}
 > \end{aligned}
-> \tag{1.26}$$
+> \tag{1.29}$$
 >
 > The event is three times as likely not to happen as to happen, since $0.75 / 0.25 = 3$.
 
@@ -971,7 +976,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 
 > **NOTE:**
 >
-> *Solution 1.16*. The [odds](#def-odds) are the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the event divided by the probability of the non-event:
+> *Solution 1.15*. The [odds](#def-odds) are the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the event divided by the probability of the non-event:
 >
 > $$\begin{aligned}
 > \omega
@@ -983,7 +988,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > \\
 > &= 0.25
 > \end{aligned}
-> \tag{1.27}$$
+> \tag{1.30}$$
 
 > **NOTE:**
 >
@@ -991,7 +996,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 
 > **NOTE:**
 >
-> *Solution 1.17*. The [odds](#def-odds) minus the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is:
+> *Solution 1.16*. The [odds](#def-odds) minus the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is:
 >
 > $$\begin{aligned}
 > \omega- \pi
@@ -999,7 +1004,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > \\
 > &= 0.05
 > \end{aligned}
-> \tag{1.28}$$
+> \tag{1.31}$$
 
 > **NOTE:**
 >
@@ -1007,7 +1012,7 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 
 > **NOTE:**
 >
-> *Solution 1.18*. $$\begin{aligned}
+> *Solution 1.17*. $$\begin{aligned}
 > \omega- \pi
 > &= \frac{\pi}{1-\pi} - \pi
 > \\ &= \frac{\pi}{1-\pi} - \frac{\pi(1-\pi)}{1-\pi}
@@ -1018,17 +1023,17 @@ In other words, the [odds function](#def-odds-fn) rescales probabilities into od
 > \\ &= \frac{\pi}{1-\pi} \pi
 > \\ &= \omega\pi
 > \end{aligned}
-> \tag{1.29}$$
+> \tag{1.32}$$
 
 > **NOTE:**
 >
 > **Theorem 1.8 (Difference between odds and probability)** Let $\omega= \frac{\pi}{1-\pi}$ be the [odds](#def-odds) that correspond to the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$. The odds exceed the probability by:
 >
-> $$\omega- \pi = \frac{\pi^2}{1-\pi} \tag{1.30}$$
+> $$\omega- \pi = \frac{\pi^2}{1-\pi} \tag{1.33}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 1.18](#sol-odds-minus-probs).
+> *Proof*. By [Solution 1.17](#sol-odds-minus-probs).
 
 For rare events (small $\pi$), [odds](#def-odds) and probabilities are nearly equal (see [Figure 1.1](#fig-odds-probs)), because $1-\pi \approx 1$ and $\pi^2 \approx 0$.
 
@@ -1044,7 +1049,7 @@ For example, in [Example 1.11](#exm-odds), the probability and odds differ by $
 
 > **NOTE:**
 >
-> *Solution 1.19* (Solving for the probability). Start from [Theorem 1.5](#thm-prob-to-odds), and solve [Equation 1.16](#eq-odds-prob) for $\pi$:
+> *Solution 1.18* (Solving for the probability). Start from [Theorem 1.5](#thm-prob-to-odds), and solve [Equation 1.16](#eq-odds-prob) for $\pi$:
 >
 > $$\begin{aligned}
 > \omega&= \frac{\pi}{1-\pi}
@@ -1065,17 +1070,17 @@ For example, in [Example 1.11](#exm-odds), the probability and odds differ by $
 > \frac{\omega}{1 + \omega} &= \pi
 > && \text{(divide both sides by } 1 + \omega\text{)}
 > \end{aligned}
-> \tag{1.31}$$
+> \tag{1.34}$$
 
 > **NOTE:**
 >
 > **Theorem 1.9 (Probability as a function of odds)** If $\pi$ is the probability of an event and $\omega$ is the corresponding [odds](#def-odds) of that event, then:
 >
-> $$\pi = \frac{\omega}{1+\omega} \tag{1.32}$$
+> $$\pi = \frac{\omega}{1+\omega} \tag{1.35}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 1.5](#thm-prob-to-odds) and [Solution 1.19](#sol-odds-to-prob).
+> *Proof*. By [Theorem 1.5](#thm-prob-to-odds) and [Solution 1.18](#sol-odds-to-prob).
 
 > **NOTE:**
 >
@@ -1097,7 +1102,7 @@ For example, in [Example 1.11](#exm-odds), the probability and odds differ by $
 > &= \frac{3}{5}
 > && \text{(multiply top and bottom by 2)}
 > \end{aligned}
-> \tag{1.33}$$
+> \tag{1.36}$$
 
 > **NOTE:**
 >
@@ -1106,14 +1111,14 @@ For example, in [Example 1.11](#exm-odds), the probability and odds differ by $
 > The **inverse-odds function**, denoted ${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}$, divides the [odds](#def-odds) $\omega$ by 1 plus the odds:
 >
 > $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \stackrel{\text{def}}{=}\frac{\omega}{1 + \omega}
-> \tag{1.34}$$
+> \tag{1.37}$$
 
 > **NOTE:**
 >
 > **Corollary 1.3 (The probability is the inverse-odds function of the odds)** [Theorem 1.9](#thm-odds-to-prob) implies that if $\omega$ is the [odds](#def-odds) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi< 1$, then that probability is the [inverse-odds function](#def-inv-odds) of the odds:
 >
 > $$\pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}
-> \tag{1.35}$$
+> \tag{1.38}$$
 
 > **NOTE:**
 >
@@ -1125,13 +1130,13 @@ For example, in [Example 1.11](#exm-odds), the probability and odds differ by $
 > &\stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}
 > && \text{(definition of the inverse-odds function)}
 > \end{aligned}
-> \tag{1.36}$$
+> \tag{1.39}$$
 
 > **NOTE:**
 >
 > **Corollary 1.4 (Inverse-odds function inverts the odds function)** By [Theorem 1.9](#thm-odds-to-prob), the [inverse-odds function](#def-inv-odds) is the [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) of the [odds function](#def-odds-fn):
 >
-> $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = {\operatorname{odds}^{-1}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{1.37}$$
+> $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = {\operatorname{odds}^{-1}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{1.40}$$
 
 > **NOTE:**
 >
@@ -1152,7 +1157,7 @@ For example, in [Example 1.11](#exm-odds), the probability and odds differ by $
 > &= \pi
 > && \text{(probability as a function of odds)}
 > \end{aligned}
-> \tag{1.38}$$
+> \tag{1.41}$$
 >
 > For $\omega\geq 0$:
 >
@@ -1179,7 +1184,7 @@ For example, in [Example 1.11](#exm-odds), the probability and odds differ by $
 > &= \omega
 > && \text{(cancel } 1 + \omega\text{)}
 > \end{aligned}
-> \tag{1.39}$$
+> \tag{1.42}$$
 
 The [inverse-odds function](#def-inv-odds) converts [odds](#def-odds) into their corresponding probabilities ([Figure 1.2](#fig-inv-odds)). Its [domain](https://morrison-lab.github.io/mcs/chapters/functions.html#def-domain) is $\omega\in [0,\infty)$ and its [range](https://morrison-lab.github.io/mcs/chapters/functions.html#def-range) is $\pi\in [0, 1)$.
 
@@ -1211,7 +1216,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 
 > **NOTE:**
 >
-> *Solution 1.20* (Probability of an event with odds of 1). Apply the [inverse-odds function](#def-inv-odds) to $\omega= 1$:
+> *Solution 1.19* (Probability of an event with odds of 1). Apply the [inverse-odds function](#def-inv-odds) to $\omega= 1$:
 >
 > $$\begin{aligned}
 > \pi
@@ -1227,7 +1232,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > &= 0.5
 > && \text{(division)}
 > \end{aligned}
-> \tag{1.40}$$
+> \tag{1.43}$$
 
 > **NOTE:**
 >
@@ -1237,7 +1242,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 
 > **NOTE:**
 >
-> *Solution 1.21* (Gap between an odds of 1 and its probability). [Solution 1.20](#sol-odds-probs) gives $\pi= 0.5$ for $\omega= 1$.
+> *Solution 1.20* (Gap between an odds of 1 and its probability). [Solution 1.19](#sol-odds-probs) gives $\pi= 0.5$ for $\omega= 1$.
 >
 > $$\begin{aligned}
 > \omega- \pi
@@ -1247,7 +1252,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > &= 0.5
 > && \text{(subtraction)}
 > \end{aligned}
-> \tag{1.41}$$
+> \tag{1.44}$$
 
 > **NOTE:**
 >
@@ -1259,19 +1264,19 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > \\
 > &= {\mathopen{}\left(1+{\omega^{-1}}\right)\mathclose{}}^{-1}
 > \end{aligned}
-> \tag{1.42}$$
+> \tag{1.45}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 1.21](#exr-inv-odds2), worked in [Solution 1.22](#sol-inv-odds2).
+> *Proof*. This proof is the solution to [Exercise 1.21](#exr-inv-odds2), worked in [Solution 1.21](#sol-inv-odds2).
 
 > **NOTE:**
 >
-> **Exercise 1.21** Prove that [Equation 1.42](#eq-inv-odds-reduced) is equivalent to [Definition 1.10](#def-inv-odds).
+> **Exercise 1.21** Prove that [Equation 1.45](#eq-inv-odds-reduced) is equivalent to [Definition 1.10](#def-inv-odds).
 
 > **NOTE:**
 >
-> *Solution 1.22*. Let $\omega> 0$, so that $\omega$ has a [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal), ${\omega^{-1}}$. Starting from [Definition 1.10](#def-inv-odds):
+> *Solution 1.21*. Let $\omega> 0$, so that $\omega$ has a [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal), ${\omega^{-1}}$. Starting from [Definition 1.10](#def-inv-odds):
 >
 > $$\begin{aligned}
 > {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} &\stackrel{\text{def}}{=}\frac{\omega}{1 + \omega}
@@ -1298,7 +1303,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > &= {\mathopen{}\left(1 + {\omega^{-1}}\right)\mathclose{}}^{-1}
 > && \text{(express the reciprocal as a power)}
 > \end{aligned}
-> \tag{1.43}$$
+> \tag{1.46}$$
 
 > **NOTE:**
 >
@@ -1319,14 +1324,14 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > &= \frac{3}{5}
 > && \text{(reciprocal)}
 > \end{aligned}
-> \tag{1.44}$$
+> \tag{1.47}$$
 
 > **NOTE:**
 >
 > **Lemma 1.2 (The probability of a non-event is one over one plus the odds)** If $\omega$ is the [odds](#def-odds) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi< 1$, then the probability that the event does not [occur](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of one plus the odds:
 >
 > $$1 - \pi= \frac{1}{1+\omega}
-> \tag{1.45}$$
+> \tag{1.48}$$
 
 > **NOTE:**
 >
@@ -1344,7 +1349,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > &= \frac{1}{1 + \omega}
 > && \text{(cancel } \omega\text{)}
 > \end{aligned}
-> \tag{1.46}$$
+> \tag{1.49}$$
 >
 > The first step uses [Theorem 1.9](#thm-odds-to-prob).
 
@@ -1352,7 +1357,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 >
 > **Corollary 1.5 (One plus odds in terms of non-event probability)** If an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi\in [0, 1)$ and [odds](#def-odds) $\omega$, then by [Lemma 1.2](#lem-one-minus-odds-inv), one plus the odds is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the probability of no event:
 >
-> $$1+\omega= \frac{1}{1-\pi} \tag{1.47}$$
+> $$1+\omega= \frac{1}{1-\pi} \tag{1.50}$$
 
 > **NOTE:**
 >
@@ -1365,7 +1370,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > &= 1 + \omega
 > && \text{(reciprocal of a reciprocal)}
 > \end{aligned}
-> \tag{1.48}$$
+> \tag{1.51}$$
 
 > **NOTE:**
 >
@@ -1383,7 +1388,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > &= \frac{5}{2}
 > && \text{(reciprocal)}
 > \end{aligned}
-> \tag{1.49}$$
+> \tag{1.52}$$
 
 ### 1.3.3 Odds ratios
 
@@ -1408,7 +1413,7 @@ Two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.h
 > **Corollary 1.6 (Odds are equal exactly when probabilities are equal)** Let $\pi_1$ and $\pi_2$ be two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) less than 1, and let $\omega_1$ and $\omega_2$ be the corresponding [odds](#def-odds). The odds are equal [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) the probabilities are equal:
 >
 > $$\mathopen{}\left(\omega_1 = \omega_2\right)\mathclose{} \iff \mathopen{}\left(\pi_1 = \pi_2\right)\mathclose{}
-> \tag{1.50}$$
+> \tag{1.53}$$
 
 > **NOTE:**
 >
@@ -1425,7 +1430,7 @@ Two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.h
 > &= \omega_2
 > && \text{(odds as a function of probability)}
 > \end{aligned}
-> \tag{1.51}$$
+> \tag{1.54}$$
 >
 > Now suppose that $\omega_1 = \omega_2$. [Theorem 1.9](#thm-odds-to-prob) gives the probability as a function of the odds:
 >
@@ -1440,7 +1445,7 @@ Two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.h
 > &= \pi_2
 > && \text{(probability as a function of odds)}
 > \end{aligned}
-> \tag{1.52}$$
+> \tag{1.55}$$
 
 > **NOTE:**
 >
@@ -1456,7 +1461,7 @@ An *[odds ratio](#def-OR)* is a *ratio of [odds](#def-odds)*. An odds is a ratio
 >
 > $$\text{ϙ}(\omega_1, \omega_2)
 > = \frac{\mathopen{}\left(\frac{\pi_1}{1-\pi_1}\right)\mathclose{}}{\mathopen{}\left(\frac{\pi_2}{1-\pi_2}\right)\mathclose{}}
-> \tag{1.53}$$
+> \tag{1.56}$$
 
 > **NOTE:**
 >
@@ -1470,7 +1475,7 @@ An *[odds ratio](#def-OR)* is a *ratio of [odds](#def-odds)*. An odds is a ratio
 > &= \frac{\mathopen{}\left(\frac{\pi_1}{1-\pi_1}\right)\mathclose{}}{\mathopen{}\left(\frac{\pi_2}{1-\pi_2}\right)\mathclose{}}
 > && \text{(each odds from its probability)}
 > \end{aligned}
-> \tag{1.54}$$
+> \tag{1.57}$$
 
 > **NOTE:**
 >
@@ -1495,7 +1500,7 @@ An *[odds ratio](#def-OR)* is a *ratio of [odds](#def-odds)*. An odds is a ratio
 > &\approx 3.72
 > && \text{(divide)}
 > \end{aligned}
-> \tag{1.55}$$
+> \tag{1.58}$$
 
 > **NOTE:**
 >
@@ -1517,7 +1522,7 @@ An *[odds ratio](#def-OR)* is a *ratio of [odds](#def-odds)*. An odds is a ratio
 > &\approx 3.721
 > && \text{(divide)}
 > \end{aligned}
-> \tag{1.56}$$
+> \tag{1.59}$$
 
 #### A shortcut for calculating odds ratio estimates
 
@@ -1557,7 +1562,7 @@ From this table, we have:
 >
 > **Theorem 1.11 (Swapping the outcome and the condition does not change an odds ratio)** Let $A$ and $B$ be two [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) whose four combinations ($A$ or not, with $B$ or not) all have positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Then the [odds ratio](#def-OR) of $A$ comparing $B$ with not $B$ equals the odds ratio of $B$ comparing $A$ with not $A$:
 >
-> $$\text{ϙ}_{\omega}(A \mid B) = \text{ϙ}_{\omega}(B \mid A) \tag{1.57}$$
+> $$\text{ϙ}_{\omega}(A \mid B) = \text{ϙ}_{\omega}(B \mid A) \tag{1.60}$$
 
 > **NOTE:**
 >
@@ -1638,7 +1643,7 @@ From this table, we have:
 > &\approx 3.72
 > && \text{(divide)}
 > \end{aligned}
-> \tag{1.58}$$
+> \tag{1.61}$$
 >
 > The second odds ratio compares the odds of OC use between MI [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) and non-cases. Its estimate is:
 >
@@ -1656,7 +1661,7 @@ From this table, we have:
 > &\approx 3.72
 > && \text{(divide)}
 > \end{aligned}
-> \tag{1.59}$$
+> \tag{1.62}$$
 >
 > Both are equal to $\frac{13 \cdot 9993}{7 \cdot 4987}$, or about 3.72.
 
@@ -1672,7 +1677,7 @@ Conditional odds ratios have the same reversibility property:
 >
 > **Theorem 1.12 (Swapping the outcome and the condition does not change a conditional odds ratio)** Let $A$, $B$, and $C$ be three [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event). Suppose that $C$ has positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Suppose also that, given $C$, the four combinations of the first two ($A$ or not, with $B$ or not) all have positive [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob). Then, given $C$, the [odds ratio](#def-OR) of $A$ comparing $B$ with not $B$ equals the odds ratio of $B$ comparing $A$ with not $A$:
 >
-> $$\text{ϙ}_{\omega}(A \mid B,C) = \text{ϙ}_{\omega}(B \mid A,C) \tag{1.60}$$
+> $$\text{ϙ}_{\omega}(A \mid B,C) = \text{ϙ}_{\omega}(B \mid A,C) \tag{1.63}$$
 
 > **NOTE:**
 >
@@ -1833,7 +1838,7 @@ The relationship between the two spot-checks is captured by a simple algebraic i
 > **Theorem 1.13 (Odds ratio as risk ratio times a correction factor)** For two probabilities $\pi_1$ and $\pi_2$, the [odds ratio](#def-OR) equals the [risk ratio](#def-RR) times a correction factor:
 >
 > $$\text{ϙ}(\omega_1, \omega_2)
-> = \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{1.61}$$
+> = \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{1.64}$$
 >
 > When $\pi_1$ and $\pi_2$ are both small, the correction factor $\frac{1-\pi_2}{1-\pi_1}$ is close to 1, so the odds ratio is close to the risk ratio.
 
@@ -2054,13 +2059,13 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 >
 > If $\omega$ is the [odds](#def-odds) of an event $A$, then the **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of $A$, which we will represent by $\eta$ (“eta”), is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$ [\[16\]](#ref-wikipedia_log-odds):
 >
-> $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{1.62}$$
+> $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{1.65}$$
 
 > **NOTE:**
 >
 > **Theorem 1.14 (Log-odds as a function of probability)** If $\pi$ is the probability of an event $A$, $\omega$ is the corresponding [odds](#def-odds) of $A$, and $\eta$ is the corresponding [log-odds](#def-logodds) of $A$, then:
 >
-> $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{1.63}$$
+> $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{1.66}$$
 
 > **NOTE:**
 >
@@ -2089,7 +2094,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 
 > **NOTE:**
 >
-> *Solution 1.23* (Compose the logit function). Using [Definition 1.15](#def-logit-fn) and [Definition 1.9](#def-odds-fn):
+> *Solution 1.22* (Compose the logit function). Using [Definition 1.15](#def-logit-fn) and [Definition 1.9](#def-odds-fn):
 >
 > $$\begin{aligned}
 > \operatorname{logit}(\pi)
@@ -2104,18 +2109,18 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > **Theorem 1.15 (The logit function is the log of the probability divided by one minus the probability)** For a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ that is neither 0 nor 1, the [logit function](#def-logit-fn) is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $\pi$ divided by $1 - \pi$:
 >
 > $${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
-> \tag{1.64}$$
+> \tag{1.67}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 1.25](#exr-prove-eq-logit), worked in [Solution 1.23](#sol-prove-eq-logit).
+> *Proof*. This proof is the solution to [Exercise 1.25](#exr-prove-eq-logit), worked in [Solution 1.22](#sol-prove-eq-logit).
 
 > **NOTE:**
 >
 > **Corollary 1.7 (The log-odds is the logit of the probability)** [Theorem 1.15](#thm-logit-function) implies that if $\pi$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), neither 0 nor 1, and $\eta$ is the corresponding [log-odds](#def-logodds), then the log-odds is the [logit](#def-logit-fn) of the probability:
 >
 > $$\eta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}
-> \tag{1.65}$$
+> \tag{1.68}$$
 
 > **NOTE:**
 >
@@ -2127,7 +2132,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}
 > && \text{(expanded expression for logit, read right-to-left)}
 > \end{aligned}
-> \tag{1.66}$$
+> \tag{1.69}$$
 
 > **NOTE:**
 >
@@ -2323,7 +2328,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= 0.75
 > && \text{(divide: } 3/4 = 0.75\text{)}
 > \end{aligned}
-> \tag{1.67}$$
+> \tag{1.70}$$
 >
 > [Figure 1.6](#fig-expit-numeric) marks this pair of values on the curve of the [expit](#def-expit) function.
 >
@@ -2364,7 +2369,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\
 > {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} &= \pi
 > \end{aligned}
-> \tag{1.68}$$
+> \tag{1.71}$$
 
 > **NOTE:**
 >
@@ -2384,7 +2389,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > &= \eta
 > && \text{(logarithm inverts exponential)}
 > \end{aligned}
-> \tag{1.69}$$
+> \tag{1.72}$$
 >
 > The expit of the logit of a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is that probability:
 >
@@ -2402,9 +2407,9 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > &= \pi
 > && \text{(inverse-odds inverts odds)}
 > \end{aligned}
-> \tag{1.70}$$
+> \tag{1.73}$$
 >
-> The third step of [Equation 1.69](#eq-logit-of-expit) and the last step of [Equation 1.70](#eq-expit-of-logit) use [Corollary 1.4](#cor-invodds-odds-inv). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) and the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) are [inverses of each other](https://morrison-lab.github.io/mds/algebra-exponentials.html#thm-exp-log-inverse).
+> The third step of [Equation 1.72](#eq-logit-of-expit) and the last step of [Equation 1.73](#eq-expit-of-logit) use [Corollary 1.4](#cor-invodds-odds-inv). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) and the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) are [inverses of each other](https://morrison-lab.github.io/mds/algebra-exponentials.html#thm-exp-log-inverse).
 
 > **NOTE:**
 >
@@ -2420,7 +2425,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > &= 0.75
 > && \text{(the expit of } {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{1.71}$$
+> \tag{1.74}$$
 >
 > In the other order, the starting number is ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$:
 >
@@ -2432,7 +2437,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > &= {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}
 > && \text{(the logit of 0.75)}
 > \end{aligned}
-> \tag{1.72}$$
+> \tag{1.75}$$
 
 ### 1.4.3 Diagram of expit and logit
 

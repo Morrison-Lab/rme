@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 15:16:48 (UTC)
+Last modified: 2026-12-29: 16:22:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -700,20 +700,20 @@ As the second generalization, we let the base hazard, cumulative hazard, and sur
 >
 > **Lemma 2.1 (The log-hazard is the baseline log-hazard plus a linear combination)** In a [proportional hazards model](#def-ph-model) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [conditional log-hazard](#def-cond-loghaz) at any time $t$ is the [baseline log-hazard](#def-base-loghaz) plus the [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
-> $${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> $${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \tag{2.28}$$
 
 > **NOTE:**
 >
 > *Proof*. $$\begin{aligned}
 > {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
-> &= \eta_0(t) + {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
 > && \text{(log-hazard decomposition)}
 > \\
-> &= \eta_0(t) + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(definition of the model)}
 > \\
-> &= \eta_0(t) + \beta_1 x_1+ \dots + \beta_p x_p
+> &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \beta_1 x_1+ \dots + \beta_p x_p
 > && \text{(definition of the dot product)}
 > \end{aligned}
 > \tag{2.29}$$
@@ -726,10 +726,10 @@ As the second generalization, we let the base hazard, cumulative hazard, and sur
 >
 > $$\begin{aligned}
 > {\eta\mathopen{}\left(t \mid x= 1\right)\mathclose{}}
-> &= \eta_0(t) + \beta\cdot 1
+> &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \beta\cdot 1
 > && \text{(substitute } x= 1 \text{)}
 > \\
-> &= \eta_0(t) + {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}
+> &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}
 > && \text{(substitute } \beta\text{)}
 > \end{aligned}
 > \tag{2.30}$$
@@ -1130,11 +1130,11 @@ Cox’s proportional hazards model has this property, with $\text{ϙ}_{{\mathbb{
 > &\stackrel{\text{def}}{=}\frac{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
 > && \text{(definition of the hazard ratio)}
 > \\
-> &= \frac{{\mathbb{h}}_0(t) {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{\mathbb{h}}_0(t) {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
+> &= \frac{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
 > && \text{(hazard decomposition)}
 > \\
 > &= \frac{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
-> && \text{(cancel } {\mathbb{h}}_0(t) \text{)}
+> && \text{(cancel } {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{2.52}$$
 >
@@ -1235,39 +1235,169 @@ Hence on the log scale, we have:
 >
 > Exponentiating gives [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of 0.22 for 6-MP compared with placebo and 4.6 for placebo compared with 6-MP.
 
-Applying the [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) to the log-hazard linear predictor $\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (differentiating or differencing with respect to $x_j$, depending on whether $x_j$ is continuous or discrete, with all other covariates held fixed) yields the following interpretation of $\beta_j$:
+> **NOTE:**
+>
+> **Theorem 2.10 (The log hazard ratio for one covariate is the covariate’s difference times its coefficient)** In a [proportional hazards model](#def-ph-model) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) that have different values of only one [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), $x_j$. Then the [log hazard ratio](#def-diffloghaz) is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $x_j$ times the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$:
+>
+> $${\operatorname{log}\mathopen{}\left\{{\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}} = {\mathopen{}\left(x_j - x^*_j\right)\mathclose{}} \cdot\beta_j
+> \tag{2.59}$$
+>
+> That is, the log hazard ratio is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the difference in $x_j$, and the constant of proportionality is $\beta_j$.
 
-If only one covariate $x_j$ is changing, then:
+> **NOTE:**
+>
+> *Proof*. The second step uses [Theorem 2.9](#thm-diff-loghaz-lincom). Here, $p$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the number of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+>
+> $$\begin{aligned}
+> {\operatorname{log}\mathopen{}\left\{{\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{\frac{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}\right\}\mathclose{}}
+> \\ &\quad \text{(definition of the hazard ratio)}
+> \\
+> &= {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &\quad \text{(log hazard ratio in a proportional hazards model)}
+> \\
+> &= {\sum_{k=1}^{p} \mathopen{}\left({\mathopen{}\left(x_k - x^*_k\right)\mathclose{}} \cdot\beta_k\right)\mathclose{}}
+> \\ &\quad \text{(definition of the dot product)}
+> \\
+> &= {\mathopen{}\left(x_j - x^*_j\right)\mathclose{}} \cdot\beta_j
+> \\ &\quad \text{(every other difference is 0)}
+> \end{aligned}
+> \tag{2.60}$$
 
-$$\begin{aligned}
-{\operatorname{log}\mathopen{}\left\{\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1)}{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2)}\right\}\mathclose{}}
-&=  (x_{1j} - x_{2j}) \cdot \beta_j\\
-&\propto (x_{1j} - x_{2j})
-\end{aligned}$$
+> **NOTE:**
+>
+> **Example 2.14 (White blood cells and leukemia relapse)** The `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) come from the [6-MP leukemia trial](../chapters/nonparametric-survival-analysis.llms.md#exm-6mp-leukemia). They record two [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) for each patient:
+>
+> - `rx`: the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), which is `standard` for placebo and `new` for 6-MP
+> - `logwbc`: the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the patient’s white blood cell measurement
+>
+> A [proportional hazards model](#def-ph-model) with both covariates has these [estimated coefficients](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle):
+>
+> Show R code
+>
+> ``` downlit
+> wbc_cox <- survival::coxph(surv ~ rx + logwbc, data = anderson)
+> coef(wbc_cox) |> round(3)
+> #>  rxnew logwbc 
+> #> -1.386  1.691
+> ```
+>
+> Show R code
+>
+> ``` downlit
+> beta_new <- unname(coef(wbc_cox)["rxnew"])
+> beta_wbc <- unname(coef(wbc_cox)["logwbc"])
+> log_hr_half <- 0.5 * beta_wbc
+> c(half_unit = log_hr_half, one_unit = beta_wbc) |> round(2)
+> #> half_unit  one_unit 
+> #>      0.85      1.69
+> ```
+>
+> Consider two patients on the same treatment, one with `logwbc` equal to 3.5 and the other with `logwbc` equal to 3. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log hazard ratio](#def-diffloghaz) of relapse for the first patient compared with the second is:
+>
+> $$\begin{aligned}
+> {\mathopen{}\left(3.5 - 3\right)\mathclose{}} \cdot 1.69
+> &= 0.5 \cdot 1.69
+> && \text{(subtract)}
+> \\
+> &\approx 0.85
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{2.61}$$
+>
+> [Figure 2.9](#fig-ph-one-covariate) shows the log hazard ratio as a straight line in `logwbc`.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > wbc_values <- seq(1.5, 5, by = 0.5)
+> > wbc_arms <- c("placebo", "6-MP")
+> > wbc_lines <- tidyr::expand_grid(logwbc = wbc_values, arm = wbc_arms) |>
+> >   dplyr::mutate(
+> >     log_hr = beta_wbc * (logwbc - 3) + beta_new * (arm == "6-MP")
+> >   )
+> > ggplot2::ggplot(wbc_lines) +
+> >   ggplot2::aes(x = logwbc, y = log_hr, color = arm, linetype = arm) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::labs(
+> >     x = "Log of the white blood cell measurement",
+> >     y = "Log hazard ratio of relapse",
+> >     color = "Treatment",
+> >     linetype = "Treatment"
+> >   )
+> > ```
+> >
+> > [![Log hazard ratio of relapse compared with a placebo patient whose log white blood cell measurement is 3, against that log measurement from 1.5 to 5. Two parallel rising lines cross the plot, one for placebo and a lower one for 6-MP.](proportional-hazards-models_files/figure-revealjs/ph-wbc-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-wbc-plot-1.png "Figure 2.9: Estimated log hazard ratio of leukemia relapse, compared with a patient on placebo whose logwbc is 3. Both lines have slope 1.69, the coefficient of logwbc.")
+> >
+> > Figure 2.9: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log hazard ratio](#def-diffloghaz) of leukemia relapse, compared with a patient on placebo whose `logwbc` is 3. Both lines have [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) 1.69, the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of `logwbc`.
 
-Specifically, under Cox’s model ${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}_0(t){\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$, the log of the hazard ratio is proportional to the difference in $x_j$, with the proportionality coefficient equal to $\beta_j$.
+> **NOTE:**
+>
+> **Corollary 2.4 (The exponential of a coefficient is the hazard ratio for a one-unit difference)** Under the conditions of [Theorem 2.10](#thm-ph-one-covariate), suppose that $x_j$ is one unit larger in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ than in $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. Then the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$:
+>
+> $${\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}
+> \tag{2.62}$$
 
-Further,
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> {\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}
+> &= {\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(the exponential function inverts the logarithm)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{{\mathopen{}\left(x_j - x^*_j\right)\mathclose{}} \cdot\beta_j\right\}\mathclose{}}
+> \\ &\quad \text{(log hazard ratio for one covariate)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{1 \cdot\beta_j\right\}\mathclose{}}
+> \\ &\quad \text{(the difference is one unit)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}
+> \\ &\quad \text{(multiply by 1)}
+> \end{aligned}
+> \tag{2.63}$$
 
-$$\begin{aligned}
-{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
-&={\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_0(t)\right\}\mathclose{}}  + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\end{aligned}$$
+> **NOTE:**
+>
+> **Example 2.15 (Hazard ratios of leukemia relapse from two coefficients)** [Example 2.14](#exm-ph-one-covariate) gives the [estimated coefficients](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $-1.39$ for 6-MP and $1.69$ for `logwbc`. Their [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) are [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio):
+>
+> Show R code
+>
+> ``` downlit
+> hr_new <- exp(beta_new)
+> hr_wbc <- exp(beta_wbc)
+> c(six_mp = hr_new, logwbc = hr_wbc) |> round(2)
+> #> six_mp logwbc 
+> #>   0.25   5.42
+> ```
+>
+> - **[Treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure):** at every time, the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of relapse for a patient on 6-MP is 0.25 times that of a patient on placebo with the same `logwbc`.
+> - **White blood cells:** at every time, the estimated hazard of relapse is 5.4 times as high for a patient whose `logwbc` is one unit larger than that of another patient on the same treatment.
 
-Under this structure, covariate effects combine by addition on the [log-hazard](#def-loghaz) scale; log-hazard functions for different covariate patterns should be vertical shifts of each other.
+> **NOTE:**
+>
+> *Remark 2.3* (Reading a coefficient with the general procedure). The [general procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) leads to the same reading of $\beta_j$ as [Theorem 2.10](#thm-ph-one-covariate). Its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) here is ${\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. If the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $x_j$ is [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with respect to $x_j$. If $x_j$ is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), take the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) for one unit. Either way, the values of the other covariates stay the same.
 
-See also:
-
-<https://en.wikipedia.org/wiki/Proportional_hazards_model#Why_it_is_called_%22proportional%22>
+> **NOTE:**
+>
+> *Remark 2.4* (Covariates shift the log-hazard curve up or down).
+>
+> In a [proportional hazards model](#def-ph-model), [Equation 2.28](#eq-ph-lincomp) shows that [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) effects combine by addition in the [log-hazard](#def-loghaz):
+>
+> $${\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \tag{2.64}$$
+>
+> The term $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ does not depend on time. The log-hazard curves for two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) are therefore vertical shifts of each other, as in [Figure 2.6](#fig-ph-lincomp). Wikipedia’s article on the model explains [why it is called “proportional”](https://en.wikipedia.org/wiki/Proportional_hazards_model#Why_it_is_called_%22proportional%22).
 
 ## 2.1 Additional properties of the proportional hazards model
 
 > **NOTE:**
 >
-> **Theorem 2.10 (The cumulative hazard is the hazard factor times the baseline cumulative hazard)** In a [proportional hazards model](#def-ph-model) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [hazard factor](#def-hr-vs-baseline) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ times the [baseline cumulative hazard](#def-base-cuhaz) ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$:
+> **Theorem 2.11 (The cumulative hazard is the hazard factor times the baseline cumulative hazard)** In a [proportional hazards model](#def-ph-model) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [hazard factor](#def-hr-vs-baseline) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ times the [baseline cumulative hazard](#def-base-cuhaz) ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$:
 >
 > $${{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} {{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}
-> \tag{2.59}$$
+> \tag{2.65}$$
 
 > **NOTE:**
 >
@@ -1285,13 +1415,13 @@ See also:
 > &\stackrel{\text{def}}{=}{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}
 > && \text{(definition of } {{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\text{)}
 > \end{aligned}
-> \tag{2.60}$$
+> \tag{2.66}$$
 >
 > The second step uses [Theorem 2.6](#thm-ph-haz-decomp).
 
 > **NOTE:**
 >
-> **Example 2.14 (Cumulative hazards of relapse with and without 6-MP)** In [Example 2.8](#exm-ph-also), the baseline (placebo) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is constant, so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 weeks is $10 \cdot 0.115 = 1.15$. The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor for 6-MP is ${\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217$. By [Theorem 2.10](#thm-ph-cuhaz), the estimated [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at 10 weeks on 6-MP is $0.217 \cdot 1.15 = 0.25$. In [Figure 2.9](#fig-ph-cuhaz), the height of the 6-MP line is the same [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the placebo line at every time.
+> **Example 2.16 (Cumulative hazards of relapse with and without 6-MP)** In [Example 2.8](#exm-ph-also), the baseline (placebo) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is constant, so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 weeks is $10 \cdot 0.115 = 1.15$. The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor for 6-MP is ${\operatorname{exp}\mathopen{}\left\{-1.53\right\}\mathclose{}} = 0.217$. By [Theorem 2.11](#thm-ph-cuhaz), the estimated [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at 10 weeks on 6-MP is $0.217 \cdot 1.15 = 0.25$. In [Figure 2.10](#fig-ph-cuhaz), the height of the 6-MP line is the same [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the placebo line at every time.
 >
 > > **NOTE:**
 > >
@@ -1331,20 +1461,20 @@ See also:
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Cumulative hazard of relapse against weeks since randomization, from 0 to 35. The straight line for placebo rises from 0 to 2.7 at 23 weeks, and its step curve runs a little below it until a last jump to 3.5. The straight line for 6-MP rises from 0 to 0.9 at 35 weeks, with its step curve close to it.](proportional-hazards-models_files/figure-revealjs/ph-6mp-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-6mp-cuhaz-plot-1.png "Figure 2.9: The cumulative hazard of relapse on 6-MP is a constant fraction of the cumulative hazard on placebo in the exponential model. Solid lines show that model, and dashed steps show Nelson-Aalen estimates.")
+> > [![Cumulative hazard of relapse against weeks since randomization, from 0 to 35. The straight line for placebo rises from 0 to 2.7 at 23 weeks, and its step curve runs a little below it until a last jump to 3.5. The straight line for 6-MP rises from 0 to 0.9 at 35 weeks, with its step curve close to it.](proportional-hazards-models_files/figure-revealjs/ph-6mp-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-6mp-cuhaz-plot-1.png "Figure 2.10: The cumulative hazard of relapse on 6-MP is a constant fraction of the cumulative hazard on placebo in the exponential model. Solid lines show that model, and dashed steps show Nelson-Aalen estimates.")
 > >
-> > Figure 2.9: The [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse on 6-MP is a constant [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the cumulative hazard on placebo in the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). Solid lines show that model, and dashed steps show [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est).
+> > Figure 2.10: The [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse on 6-MP is a constant [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the cumulative hazard on placebo in the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). Solid lines show that model, and dashed steps show [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est).
 
 > **NOTE:**
 >
-> **Theorem 2.11 (Log cumulative hazards are parallel under proportional hazards)** Suppose that a [proportional hazards model](#def-ph-model) holds, with [baseline cumulative hazard](#def-base-cuhaz) ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$ and [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Then at every time $t$ with a positive baseline cumulative hazard ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$, the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the log of the baseline cumulative hazard plus the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, which does not depend on $t$:
+> **Theorem 2.12 (Log cumulative hazards are parallel under proportional hazards)** Suppose that a [proportional hazards model](#def-ph-model) holds, with [baseline cumulative hazard](#def-base-cuhaz) ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$ and [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Then at every time $t$ with a positive baseline cumulative hazard ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$, the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the log of the baseline cumulative hazard plus the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, which does not depend on $t$:
 >
 > $${\operatorname{log}\mathopen{}\left\{{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \tag{2.61}$$
+> \tag{2.67}$$
 
 > **NOTE:**
 >
-> *Proof*. The first step uses [Theorem 2.10](#thm-ph-cuhaz), and the third uses [Theorem 2.5](#thm-hazard-ratio-vs-baseline-ph):
+> *Proof*. The first step uses [Theorem 2.11](#thm-ph-cuhaz), and the third uses [Theorem 2.5](#thm-hazard-ratio-vs-baseline-ph):
 >
 > $$\begin{aligned}
 > &{\operatorname{log}\mathopen{}\left\{{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
@@ -1361,11 +1491,11 @@ See also:
 > &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(the log inverts the exponential)}
 > \end{aligned}
-> \tag{2.62}$$
+> \tag{2.68}$$
 
 > **NOTE:**
 >
-> **Example 2.15 (Log cumulative hazards of relapse with and without 6-MP)** In [Example 2.14](#exm-ph-cuhaz), the [estimated coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for 6-MP is $-1.53$. [Theorem 2.11](#thm-log-cuhaz-parallel) then says that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) on 6-MP is 1.53 below its value on placebo, at every time. [Figure 2.10](#fig-log-cuhaz-parallel) shows this constant vertical gap.
+> **Example 2.17 (Log cumulative hazards of relapse with and without 6-MP)** In [Example 2.16](#exm-ph-cuhaz), the [estimated coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for 6-MP is $-1.53$. [Theorem 2.12](#thm-log-cuhaz-parallel) then says that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) on 6-MP is 1.53 below its value on placebo, at every time. [Figure 2.11](#fig-log-cuhaz-parallel) shows this constant vertical gap.
 >
 > > **NOTE:**
 > >
@@ -1393,24 +1523,24 @@ See also:
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Log cumulative hazard of relapse against weeks since randomization, from 1 to 35. Two smooth curves rise steeply at first and then flatten. The 6-MP curve stays the same distance below the placebo curve. Each arm's step curve stays near its smooth curve after the first few weeks.](proportional-hazards-models_files/figure-revealjs/ph-6mp-log-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-6mp-log-cuhaz-plot-1.png "Figure 2.10: The log cumulative hazards of relapse on 6-MP and on placebo are parallel in the exponential model. Solid curves show that model, and dashed steps show the logs of the Nelson-Aalen estimates.")
+> > [![Log cumulative hazard of relapse against weeks since randomization, from 1 to 35. Two smooth curves rise steeply at first and then flatten. The 6-MP curve stays the same distance below the placebo curve. Each arm's step curve stays near its smooth curve after the first few weeks.](proportional-hazards-models_files/figure-revealjs/ph-6mp-log-cuhaz-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-6mp-log-cuhaz-plot-1.png "Figure 2.11: The log cumulative hazards of relapse on 6-MP and on placebo are parallel in the exponential model. Solid curves show that model, and dashed steps show the logs of the Nelson-Aalen estimates.")
 > >
-> > Figure 2.10: The [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse on 6-MP and on placebo are parallel in the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). Solid curves show that model, and dashed steps show the logs of the [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est).
+> > Figure 2.11: The [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) of relapse on 6-MP and on placebo are parallel in the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). Solid curves show that model, and dashed steps show the logs of the [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est).
 
 > **NOTE:**
 >
-> **Corollary 2.4 (The log of the negative log of survival is linear in the covariates)** Let the [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $T$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). Suppose that a [proportional hazards model](#def-ph-model) holds, with [baseline survival function](#def-baseline-surv) ${{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}$ and [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. [Theorem 2.11](#thm-log-cuhaz-parallel) then implies the following equation. At every time $t$ where the baseline survival function is more than 0 and less than 1, the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the negative log of the [survival function](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) is the same quantity for the baseline survival function plus the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+> **Corollary 2.5 (The log of the negative log of survival is linear in the covariates)** Let the [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $T$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). Suppose that a [proportional hazards model](#def-ph-model) holds, with [baseline survival function](#def-baseline-surv) ${{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}$ and [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. [Theorem 2.12](#thm-log-cuhaz-parallel) then implies the following equation. At every time $t$ where the baseline survival function is more than 0 and less than 1, the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the negative log of the [survival function](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) is the same quantity for the baseline survival function plus the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
 > $$\begin{aligned}
 > &{\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}\right\}\mathclose{}}
 > \\
 > &\quad = {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \end{aligned}
-> \tag{2.63}$$
+> \tag{2.69}$$
 
 > **NOTE:**
 >
-> *Proof*. The first and last steps use the [cumulative hazard in terms of the survival function](https://morrison-lab.github.io/pds/survival-hazard.html#cor-surv-int-haz), and the second uses [Theorem 2.11](#thm-log-cuhaz-parallel):
+> *Proof*. The first and last steps use the [cumulative hazard in terms of the survival function](https://morrison-lab.github.io/pds/survival-hazard.html#cor-surv-int-haz), and the second uses [Theorem 2.12](#thm-log-cuhaz-parallel):
 >
 > $$\begin{aligned}
 > &{\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}\right\}\mathclose{}}
@@ -1424,11 +1554,11 @@ See also:
 > &= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(cumulative hazard from survival)}
 > \end{aligned}
-> \tag{2.64}$$
+> \tag{2.70}$$
 
 > **NOTE:**
 >
-> **Example 2.16 (Log of the negative log of survival at 10 weeks)** In the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) of [Example 2.14](#exm-ph-cuhaz), the [survival function](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) in each arm is $\text{e}^{-{\lambda}t}$ with that arm’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) as ${\lambda}$. Take the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the negative log of each arm’s value at 10 weeks:
+> **Example 2.18 (Log of the negative log of survival at 10 weeks)** In the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) of [Example 2.16](#exm-ph-cuhaz), the [survival function](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) in each arm is $\text{e}^{-{\lambda}t}$ with that arm’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) as ${\lambda}$. Take the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the negative log of each arm’s value at 10 weeks:
 >
 > Show R code
 >
@@ -1442,18 +1572,18 @@ See also:
 > #>    0.14   -1.38
 > ```
 >
-> The value on 6-MP minus the value on placebo is $-1.53$. This [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is the [estimated coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for 6-MP, as [Corollary 2.4](#cor-log-nlog-surv) says.
+> The value on 6-MP minus the value on placebo is $-1.53$. This [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is the [estimated coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for 6-MP, as [Corollary 2.5](#cor-log-nlog-surv) says.
 
 > **NOTE:**
 >
-> **Theorem 2.12 (Survival functions are powers of the baseline survival function)** Let the [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $T$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). Suppose that a [proportional hazards model](#def-ph-model) holds, with [baseline survival function](#def-baseline-surv) ${{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}$ and [risk score](#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. Then the [survival function](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the baseline survival function raised to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the risk score:
+> **Theorem 2.13 (Survival functions are powers of the baseline survival function)** Let the [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $T$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). Suppose that a [proportional hazards model](#def-ph-model) holds, with [baseline survival function](#def-baseline-surv) ${{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}$ and [risk score](#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. Then the [survival function](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the baseline survival function raised to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the risk score:
 >
 > $${{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
-> \tag{2.65}$$
+> \tag{2.71}$$
 
 > **NOTE:**
 >
-> *Proof*. The first and last steps use the [survival function in terms of the cumulative hazard](https://morrison-lab.github.io/pds/survival-hazard.html#cor-surv-int-haz), and the second uses [Theorem 2.10](#thm-ph-cuhaz):
+> *Proof*. The first and last steps use the [survival function in terms of the cumulative hazard](https://morrison-lab.github.io/pds/survival-hazard.html#cor-surv-int-haz), and the second uses [Theorem 2.11](#thm-ph-cuhaz):
 >
 > $$\begin{aligned}
 > {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
@@ -1469,11 +1599,11 @@ See also:
 > &= \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 > && \text{(survival from cumulative hazard)}
 > \end{aligned}
-> \tag{2.66}$$
+> \tag{2.72}$$
 
 > **NOTE:**
 >
-> **Example 2.17 (Staying in remission with and without 6-MP)** In [Example 2.14](#exm-ph-cuhaz), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 weeks is $1.15$, and the [estimated risk score](#def-risk-score) for 6-MP is $0.217$.
+> **Example 2.19 (Staying in remission with and without 6-MP)** In [Example 2.16](#exm-ph-cuhaz), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 weeks is $1.15$, and the [estimated risk score](#def-risk-score) for 6-MP is $0.217$.
 >
 > Show R code
 >
@@ -1485,12 +1615,12 @@ See also:
 > #>   0.315   0.778
 > ```
 >
-> The estimated [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of staying in remission for 10 weeks on placebo is 0.315. [Equation 2.65](#eq-ph-surv) raises it to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the [risk score](#def-risk-score), which gives the probability on 6-MP:
+> The estimated [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of staying in remission for 10 weeks on placebo is 0.315. [Equation 2.71](#eq-ph-surv) raises it to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the [risk score](#def-risk-score), which gives the probability on 6-MP:
 >
 > $$0.315^{0.217} \approx 0.778
-> \tag{2.67}$$
+> \tag{2.73}$$
 >
-> The risk score is less than 1, so the result is closer to 1 than the probability on placebo is. [Figure 2.11](#fig-ph-surv) shows both [survival curves](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn).
+> The risk score is less than 1, so the result is closer to 1 than the probability on placebo is. [Figure 2.12](#fig-ph-surv) shows both [survival curves](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn).
 >
 > > **NOTE:**
 > >
@@ -1526,61 +1656,146 @@ See also:
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Probability of staying in remission against weeks since randomization, from 0 to 35. The placebo curve falls quickly from 1 to near 0, and the 6-MP curve falls slowly from 1 to about 0.4. Each arm's step curve stays close to its smooth curve.](proportional-hazards-models_files/figure-revealjs/ph-6mp-surv-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-6mp-surv-plot-1.png "Figure 2.11: In the exponential model, the survival curve for 6-MP is a power of the curve for placebo. Solid curves show that model, and dashed steps show Kaplan-Meier estimates.")
+> > [![Probability of staying in remission against weeks since randomization, from 0 to 35. The placebo curve falls quickly from 1 to near 0, and the 6-MP curve falls slowly from 1 to about 0.4. Each arm's step curve stays close to its smooth curve.](proportional-hazards-models_files/figure-revealjs/ph-6mp-surv-plot-1.png)](proportional-hazards-models_files/figure-revealjs/ph-6mp-surv-plot-1.png "Figure 2.12: In the exponential model, the survival curve for 6-MP is a power of the curve for placebo. Solid curves show that model, and dashed steps show Kaplan-Meier estimates.")
 > >
-> > Figure 2.11: In the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), the [survival curve](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) for 6-MP is a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the curve for placebo. Solid curves show that model, and dashed steps show [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
+> > Figure 2.12: In the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), the [survival curve](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) for 6-MP is a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the curve for placebo. Solid curves show that model, and dashed steps show [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
 
 ## 2.2 Summary of proportional hazards model structure and assumptions
 
-**Joint [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of data set**: $\mathcal{L}\stackrel{\text{def}}{=}\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}| \mathbf{X}= \mathbf{x})$
-
-**Marginal likelihood contribution of obs. *i*** : $\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i= y_i, D_i = d_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)$
-
-*[Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) Observations Assumption:* $\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i$
-
-*[Non-Informative Censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) Assumption:* $T_i\perp\!\!\!\perp C_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i$
-
-$$\mathcal{L}_i \propto [\mathbb{f}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{d_i} [\mathbb{S}_T(y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{1-d_i}
-= \mathbb{S}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i) \cdot [{\mathbb{h}}_T(y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)]^{d_i}$$
-
-**[Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn)**: $\mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{P}(T > t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \int_{u=t}^{\infty} \mathbb{f}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})du = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$
-
-**[Probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)**: $\mathbb{f}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\mathbb{S}'(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \mathbb{S}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
-
-**[Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz)**: ${\mathbb{H}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})du = -{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$
-
-**[Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard)**: ${\mathbb{h}}(t |\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{H}}'(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\mathbb{f}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$
-
-**[Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio)**: $\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}$
-
-**[Log-Hazard function](#def-loghaz)**: ${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} = \eta_0(t) + {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$
-
-*[Proportional Hazards Assumption](#def-pha):*
+**[Likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):**
 
 $$\begin{aligned}
-{\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {{\color{teal}{{\mathbb{h}}_0(t)}}} \cdot{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
-\\
-{\mathbb{H}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {{\color{teal}{{\mathbb{H}}_0(t)}}} \cdot{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
-\\
-\eta(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {{\color{teal}{\eta_0(t)}}} + {{\color{red}{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
+\mathcal{L}&\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \mid\mathbf{X}= \mathbf{x}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
 \end{aligned}
-\tag{2.68}$$
+\tag{2.74}$$
+
+**[Likelihood factor](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)** $i$:
+
+$$\begin{aligned}
+\mathcal{L}_i &\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(Y_i = y_i, D_i = d_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\end{aligned}
+\tag{2.75}$$
+
+**[Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) observations assumption:** the likelihood is the product of the factors.
+
+$$\mathcal{L}= \prod_{i=1}^{n} \mathcal{L}_i
+\tag{2.76}$$
+
+**[Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) assumption:** $T_i \perp\!\!\!\perp C_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i$. Each likelihood factor then depends on the model only through the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) and the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard):
+
+$$\begin{aligned}
+\mathcal{L}_i
+&\propto \mathopen{}\left[{\mathbb{f}\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right]\mathclose{}^{d_i} \cdot\mathopen{}\left[{{\mathbb{S}\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}}\right]\mathclose{}^{1 - d_i}
+\\ &\quad \text{(censored-data likelihood)}
+\\
+&= {{\mathbb{S}\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}} \cdot\mathopen{}\left[{{\mathbb{h}}\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right]\mathclose{}^{d_i}
+\\ &\quad \text{(the density is the hazard times the survival function)}
+\end{aligned}
+\tag{2.77}$$
+
+**[Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn):**
+
+$$\begin{aligned}
+{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} &\stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\\
+&= \int_{u=t}^{\infty} {\mathbb{f}\mathopen{}\left(u \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\,du
+&& \text{(integrate the density function)}
+\\
+&= {\operatorname{exp}\mathopen{}\left\{-{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
+&& \text{(survival from cumulative hazard)}
+\end{aligned}
+\tag{2.78}$$
+
+**[Probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):**
+
+$$\begin{aligned}
+{\mathbb{f}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\\
+&= -\mathbb{S}'\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
+&& \text{(differentiate the survival function)}
+\\
+&= {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+&& \text{(density from hazard and survival)}
+\end{aligned}
+\tag{2.79}$$
+
+**[Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz):**
+
+$$\begin{aligned}
+{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &\stackrel{\text{def}}{=}\int_{u=0}^t {{\mathbb{h}}\mathopen{}\left(u \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\,du % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\\
+&= -{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}
+\end{aligned}
+\tag{2.80}$$
+
+**[Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard):**
+
+$$\begin{aligned}
+{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\\
+&= {\mathbb{H}}'\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
+\\ &\quad \text{(derivative of } {\mathbb{H}}\text{)}
+\\
+&= \frac{{\mathbb{f}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+\\ &\quad \text{(hazard from density and survival)}
+\end{aligned}
+\tag{2.81}$$
+
+**[Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio):**
+
+$$\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+\tag{2.82}$$
+
+**[Log-hazard function](#def-loghaz):**
+
+$${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} % <!-- check-informal-definitions: allow: this summary repeats a definition that the linked div gives -->
+\tag{2.83}$$
+
+**[Proportional hazards assumption](#def-pha):**
+
+$$\begin{aligned}
+{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}}}} \cdot{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
+\\
+{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}}}} \cdot{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
+\\
+{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{\color{teal}{{{\eta_0}\mathopen{}\left(t\right)\mathclose{}}}}} + {{\color{red}{\Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+\end{aligned}
+\tag{2.84}$$
 
 Here and throughout this chapter, we color the ${{\color{teal}{\text{baseline hazard}}}}$ — the part shared by every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) — and the ${{\color{red}{\text{covariate hazard ratio}}}}$ — the part specific to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ — so the eye can follow each piece through the algebra.
 
-*Logarithmic Link Function Assumption:*
+**[Logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) assumption:**
 
-- **Link function**: $${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$$ $${\operatorname{log}\mathopen{}\left\{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$$
+$$\begin{aligned}
+{\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} &= {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+\\
+{\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} &= \Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
+\end{aligned}
+\tag{2.85}$$
 
-- **Inverse link function**: $${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$$ $$\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$$
+The [inverse link function](../chapters/Intro-to-GLMs.llms.md#def-inverse-link) is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function):
 
-**Linear Predictor Component**:
+$$\begin{aligned}
+{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {\operatorname{exp}\mathopen{}\left\{{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
+\\
+{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {\operatorname{exp}\mathopen{}\left\{\Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right\}\mathclose{}}
+\end{aligned}
+\tag{2.86}$$
 
-$$\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$$ $$\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+**[Linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):**
 
-*Linear Predictor Component Functional Form Assumption:*
+$${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+\tag{2.87}$$
 
-$$\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}\beta_1 x_1 + \cdots + \beta_p x_p$$
+**Functional form assumption for the linear predictor:**
+
+$$\begin{aligned}
+{\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\\
+&= \beta_1 x_1+ \dots + \beta_p x_p
+\end{aligned}
+\tag{2.88}$$
 
 # 3 Testing the proportional hazards assumption
 
@@ -1604,8 +1819,8 @@ bmt =
 
 If the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of several groups are [proportional](#def-pha), their [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) stay constant over time. This section checks that assumption with [graphs](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph), in three ways:
 
-1.  [Theorem 2.10](#thm-ph-cuhaz) says that the [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) are proportional too, so their [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) should also be constant.
-2.  [Theorem 2.11](#thm-log-cuhaz-parallel) says that the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the cumulative hazards should be parallel.
+1.  [Theorem 2.11](#thm-ph-cuhaz) says that the [cumulative hazards](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) are proportional too, so their [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) should also be constant.
+2.  [Theorem 2.12](#thm-log-cuhaz-parallel) says that the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the cumulative hazards should be parallel.
 3.  The hazards themselves should keep the same ratio, once we smooth them enough to see them.
 
 The example is the `bmt` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) on people who had a bone marrow transplant for leukemia. The variable `t2` is the time in days until relapse, death, or the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), and `d3` is 1 for a relapse or death. The three groups are:

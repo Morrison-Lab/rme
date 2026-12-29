@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 15:16:48 (UTC)
+Last modified: 2026-12-29: 16:22:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1020,56 +1020,105 @@ The hazard function also has a [more general form](https://morrison-lab.github.i
 
 > **NOTE:**
 >
-> **Definition 4.5 (Incidence rate)** Given a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of $N$ individuals indexed by $i$, each with their own [hazard rate](#def-hazard) ${\mathbb{h}}_i(t)$, the **incidence rate** for that population is the mean hazard rate:
+> **Definition 4.5 (Incidence rate)** The **incidence rate** of a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) is the [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) at which new [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) arise in it [\[18\]](#ref-wikipedia_incidence_rate).
 >
-> $$\bar{{\mathbb{h}}}(t) \stackrel{\text{def}}{=}\frac{1}{N}\sum_{i=1}^N{\mathbb{h}}_i(t)$$
+> For $N$ individuals indexed by $i$, each with their own [hazard rate](#def-hazard) ${\mathbb{h}}_i(t)$, we define the incidence rate as the mean hazard rate:
+>
+> $$\bar{{\mathbb{h}}}(t) \stackrel{\text{def}}{=}\frac{1}{N}\sum_{i=1}^N{\mathbb{h}}_i(t) \tag{4.26}$$
 
 > **NOTE:**
 >
-> **Theorem 4.5 (Incidence rate in a homogenous population)** If a population of individuals indexed by $i$ all have identical hazard rates ${\mathbb{h}}_i(t) = {\mathbb{h}}(t)$, then the **incidence rate** for that population is equal to the hazard rate:
->
-> $$\bar{{\mathbb{h}}}(t) = {\mathbb{h}}(t)$$
-
-> **NOTE:**
->
-> *Proof*. By [Definition 4.5](#def-incidence-rate), the incidence rate is:
+> **Example 4.11 (Incidence rate in a heterogeneous population)** Suppose that a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has $N = 3$ individuals, with [hazard rates](#def-hazard) 0.01, 0.02, and 0.06 [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) at every time $t$. Their [incidence rate](#def-incidence-rate) is:
 >
 > $$\begin{aligned}
 > \bar{{\mathbb{h}}}(t)
-> &\stackrel{\text{def}}{=}\frac{1}{N}\sum_{i=1}^N{\mathbb{h}}_i(t) && \text{(definition of incidence rate)} \\
-> &= \frac{1}{N}\sum_{i=1}^N{\mathbb{h}}(t) && \text{(since } {\mathbb{h}}_i(t) = {\mathbb{h}}(t) \text{ for all } i \text{)} \\
-> &= \frac{1}{N} \cdot N {\mathbb{h}}(t) && \text{(summing } N \text{ identical terms)} \\
-> &= {\mathbb{h}}(t) && \text{(simplifying)}
-> \end{aligned}
-> \tag{4.26}$$
-
-> **NOTE:**
->
-> **Example 4.11 (Incidence rate in a homogenous population)** Suppose a population has $N = 3$ individuals, each with hazard rate ${\mathbb{h}}_i(t) = 0.02$ events per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). By [Definition 4.5](#def-incidence-rate):
->
-> $$\begin{aligned}
-> \bar{{\mathbb{h}}}(t)
-> &= \frac{1}{3}\mathopen{}\left(0.02 + 0.02 + 0.02\right)\mathclose{} && \text{(definition of incidence rate)} \\
-> &= \frac{1}{3} \cdot 0.06 && \text{(add)} \\
-> &= 0.02 && \text{(divide)}
+> &= \frac{1}{3}\mathopen{}\left(0.01 + 0.02 + 0.06\right)\mathclose{}
+> && \text{(definition of incidence rate)}
+> \\ &= \frac{1}{3} \cdot 0.09
+> && \text{(add)}
+> \\ &= 0.03
+> && \text{(divide)}
 > \end{aligned}
 > \tag{4.27}$$
 >
-> which equals the common hazard rate, as [Theorem 4.5](#thm-homogenous-incidence) says.
+> It is not equal to any individual’s hazard rate ([Figure 4.11](#fig-heterogeneous-incidence)).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > individual_hazards <- c(0.01, 0.02, 0.06)
+> > incidence_rate <- mean(individual_hazards)
+> > curve_labels <- c("Individual 1", "Individual 2", "Individual 3", "Incidence rate")
+> > curve_rates <- c(individual_hazards, incidence_rate)
+> > curve_types <- c("individual", "individual", "individual", "mean")
+> > incidence_curves <- tibble::tibble(
+> >   curve = curve_labels,
+> >   rate = curve_rates,
+> >   type = curve_types
+> > )
+> > line_types <- c(individual = "solid", mean = "dashed")
+> > rate_limits <- c(0, 0.07)
+> > year_limits <- c(0, 13)
+> >
+> > ggplot(incidence_curves) +
+> >   geom_segment(
+> >     aes(x = 0, xend = 10, y = rate, yend = rate, linetype = type)
+> >   ) +
+> >   geom_text(aes(x = 10.2, y = rate, label = curve), hjust = 0) +
+> >   scale_linetype_manual(values = line_types, guide = "none") +
+> >   coord_cartesian(xlim = year_limits, ylim = rate_limits) +
+> >   labs(
+> >     x = "Time, t (years)",
+> >     y = "Hazard rate, h(t) (events per person-year)"
+> >   )
+> > ```
+> >
+> > [![Four horizontal lines over 10 years. Three solid lines show individual hazard rates of 0.01, 0.02, and 0.06. A dashed line shows the incidence rate, 0.03, which lies between the second and third individuals' lines.](intro-to-survival-analysis_files/figure-revealjs/heterogeneous-incidence-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/heterogeneous-incidence-plot-1.png "Figure 4.11: Hazard rates of three individuals (solid lines) and the incidence rate of their population (dashed line).")
+> >
+> > Figure 4.11: [Hazard rates](#def-hazard) of three individuals (solid lines) and the [incidence rate](#def-incidence-rate) of their [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) (dashed line).
 
 > **NOTE:**
 >
-> **Example 4.12 (Incidence rate in a heterogeneous population)** If instead the three individuals have hazard rates $0.01$, $0.02$, and $0.06$ events per person-year, then:
+> **Theorem 4.5 (The incidence rate in a homogeneous population is the common hazard rate)** Suppose that every individual in a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of $N$ individuals has the same [hazard rate](#def-hazard) ${\mathbb{h}}(t)$. Then the [incidence rate](#def-incidence-rate) for that population is equal to that common hazard rate:
+>
+> $$\bar{{\mathbb{h}}}(t) = {\mathbb{h}}(t) \tag{4.28}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \bar{{\mathbb{h}}}(t)
+> &\stackrel{\text{def}}{=}\frac{1}{N}\sum_{i=1}^N{\mathbb{h}}_i(t)
+> && \text{(definition of incidence rate)}
+> \\ &= \frac{1}{N}\sum_{i=1}^N{\mathbb{h}}(t)
+> && \text{(every individual has hazard rate } {\mathbb{h}}(t) \text{)}
+> \\ &= \frac{1}{N} N {\mathbb{h}}(t)
+> && \text{(add } N \text{ identical terms)}
+> \\ &= {\mathbb{h}}(t)
+> && \text{(cancel } N \text{)}
+> \end{aligned}
+> \tag{4.29}$$
+
+> **NOTE:**
+>
+> **Example 4.12 (Incidence rate in a homogeneous population)**
+>
+> Suppose instead that a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) has $N = 3$ individuals, each with [hazard rate](#def-hazard) 0.02 [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). Their [incidence rate](#def-incidence-rate) is:
 >
 > $$\begin{aligned}
 > \bar{{\mathbb{h}}}(t)
-> &= \frac{1}{3}\mathopen{}\left(0.01 + 0.02 + 0.06\right)\mathclose{} && \text{(definition of incidence rate)} \\
-> &= \frac{1}{3} \cdot 0.09 && \text{(add)} \\
-> &= 0.03 && \text{(divide)}
+> &= \frac{1}{3}\mathopen{}\left(0.02 + 0.02 + 0.02\right)\mathclose{}
+> && \text{(definition of incidence rate)}
+> \\ &= \frac{1}{3} \cdot 0.06
+> && \text{(add)}
+> \\ &= 0.02
+> && \text{(divide)}
 > \end{aligned}
-> \tag{4.28}$$
+> \tag{4.30}$$
 >
-> which differs from every individual’s hazard rate, so the conclusion of [Theorem 4.5](#thm-homogenous-incidence) needs its assumption of identical hazards.
+> It equals the common hazard rate, as [Theorem 4.5](#thm-homogenous-incidence) says. That result does not apply in [Example 4.11](#exm-heterogeneous-incidence), where the individuals have three distinct hazard rates.
 
 ------------------------------------------------------------------------
 
@@ -1080,11 +1129,11 @@ The hazard function has an important relationship to the [density](https://morri
 > **Lemma 4.1 (An interval that starts at time** $t$ is part of the event $T \ge t$) Let $T$ be an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time, and let $\Delta$ be a positive number. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $T$ is in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $t$ up to $t + \Delta$ and is also at least $t$ is the probability that it is in the interval:
 >
 > $${\Pr\mathopen{}\left(T \in [t, t + \Delta),\ T \ge t\right)\mathclose{}} = {\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}
-> \tag{4.29}$$
+> \tag{4.31}$$
 
 > **NOTE:**
 >
-> *Proof*. Every time in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[t, t + \Delta)$ is at least $t$, so the first [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) the second. The [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset) then gives [Equation 4.29](#eq-joint-prob-same-var).
+> *Proof*. Every time in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[t, t + \Delta)$ is at least $t$, so the first [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) the second. The [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset) then gives [Equation 4.31](#eq-joint-prob-same-var).
 
 > **NOTE:**
 >
@@ -1093,7 +1142,7 @@ The hazard function has an important relationship to the [density](https://morri
 > Suppose that the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) time $t$. Suppose also that the [survival function](#def-surv-fn) $\mathbb{S}(t)$ is positive. Then the [hazard](#def-hazard) at time $t$ is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$ divided by $\mathbb{S}(t)$:
 >
 > $${\mathbb{h}}(t) = \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
-> \tag{4.30}$$
+> \tag{4.32}$$
 
 > **NOTE:**
 >
@@ -1120,7 +1169,7 @@ The hazard function has an important relationship to the [density](https://morri
 > \\ &= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
 > \\ &\quad \text{(multiply)}
 > \end{aligned}
-> \tag{4.31}$$
+> \tag{4.33}$$
 
 > **NOTE:**
 >
@@ -1137,13 +1186,13 @@ The hazard function has an important relationship to the [density](https://morri
 > &= {\lambda}
 > && \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
 > \end{aligned}
-> \tag{4.32}$$
+> \tag{4.34}$$
 >
-> The first step uses [Theorem 4.6](#thm-hazard-dens-surv). The [hazard](#def-hazard) is the same at every time $t \ge 0$. [Figure 4.11](#fig-exp-hazard) shows some examples of exponential hazard functions.
+> The first step uses [Theorem 4.6](#thm-hazard-dens-surv). The [hazard](#def-hazard) is the same at every time $t \ge 0$. [Figure 4.12](#fig-exp-hazard) shows some examples of exponential hazard functions.
 
 ------------------------------------------------------------------------
 
-In [Figure 4.11](#fig-exp-hazard), each line is horizontal, because the [hazard](#def-hazard) is the same at every time.
+In [Figure 4.12](#fig-exp-hazard), each line is horizontal, because the [hazard](#def-hazard) is the same at every time.
 
 > **NOTE:**
 >
@@ -1163,16 +1212,16 @@ In [Figure 4.11](#fig-exp-hazard), each line is horizontal, because the [hazard
 >   theme_bw()
 > ```
 >
-> [![Four horizontal lines of the hazard h(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. The height of each line equals its rate.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-8-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-8-1.png "Figure 4.11: Hazard functions {\mathbb{h}}(t) = {\lambda} of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5.")
+> [![Four horizontal lines of the hazard h(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. The height of each line equals its rate.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-8-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-8-1.png "Figure 4.12: Hazard functions {\mathbb{h}}(t) = {\lambda} of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5.")
 >
-> Figure 4.11: [Hazard functions](#def-hazard) ${\mathbb{h}}(t) = {\lambda}$ of four [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ of 0.5, 1, 1.5, and 5.
+> Figure 4.12: [Hazard functions](#def-hazard) ${\mathbb{h}}(t) = {\lambda}$ of four [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ of 0.5, 1, 1.5, and 5.
 
 > **NOTE:**
 >
 > **Theorem 4.7 (The derivative of the survival function is minus the density)** Suppose that the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) time $t$. Then the [survival function](#def-surv-fn) $\mathbb{S}$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{S}'(t)$ at that time, and it is minus the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$:
 >
 > $$\mathbb{S}'(t) = -\mathbb{f}(t)
-> \tag{4.33}$$
+> \tag{4.35}$$
 
 > **NOTE:**
 >
@@ -1186,7 +1235,7 @@ In [Figure 4.11](#fig-exp-hazard), each line is horizontal, because the [hazard
 > \\ &= -\mathbb{f}(t)
 > \\ &\quad \text{(the CDF's derivative is the density)}
 > \end{aligned}
-> \tag{4.34}$$
+> \tag{4.36}$$
 
 > **NOTE:**
 >
@@ -1200,9 +1249,9 @@ In [Figure 4.11](#fig-exp-hazard), each line is horizontal, because the [hazard
 > &= -{\lambda}\text{e}^{-{\lambda}t}
 > && \text{(chain rule)}
 > \end{aligned}
-> \tag{4.35}$$
+> \tag{4.37}$$
 >
-> This [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is minus the [exponential density](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), ${\lambda}\text{e}^{-{\lambda}t}$, as [Theorem 4.7](#thm-surv-deriv) says. In [Figure 4.12](#fig-surv-deriv), the rate is 1, and the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) touches the curve at time 1. Its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $-\text{e}^{-1} \approx -0.37$.
+> This [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is minus the [exponential density](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), ${\lambda}\text{e}^{-{\lambda}t}$, as [Theorem 4.7](#thm-surv-deriv) says. In [Figure 4.13](#fig-surv-deriv), the rate is 1, and the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) touches the curve at time 1. Its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $-\text{e}^{-1} \approx -0.37$.
 >
 > > **NOTE:**
 > >
@@ -1230,9 +1279,9 @@ In [Figure 4.11](#fig-exp-hazard), each line is horizontal, because the [hazard
 > >   theme_bw()
 > > ```
 > >
-> > [![Survival probability against time from 0 to 3. The curve falls from 1 to about 0.05. A dashed straight line touches it at time 1, where the curve is at about 0.37.](intro-to-survival-analysis_files/figure-revealjs/exp-surv-tangent-1.png)](intro-to-survival-analysis_files/figure-revealjs/exp-surv-tangent-1.png "Figure 4.12: Survival function of an exponential distribution with rate 1, with its tangent line at time 1. The slope of the dashed line is minus the density at time 1.")
+> > [![Survival probability against time from 0 to 3. The curve falls from 1 to about 0.05. A dashed straight line touches it at time 1, where the curve is at about 0.37.](intro-to-survival-analysis_files/figure-revealjs/exp-surv-tangent-1.png)](intro-to-survival-analysis_files/figure-revealjs/exp-surv-tangent-1.png "Figure 4.13: Survival function of an exponential distribution with rate 1, with its tangent line at time 1. The slope of the dashed line is minus the density at time 1.")
 > >
-> > Figure 4.12: [Survival function](#def-surv-fn) of an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) 1, with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at time 1. The [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) the dashed line is minus the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at time 1.
+> > Figure 4.13: [Survival function](#def-surv-fn) of an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) 1, with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at time 1. The [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) the dashed line is minus the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at time 1.
 
 We can also view the hazard function as the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the negative of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function:
 
@@ -1240,7 +1289,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 >
 > **Theorem 4.8 (The hazard is minus the derivative of the log of survival)** Suppose that the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) time $t$. Suppose also that some people survive past time $t$. Then the [hazard](#def-hazard) at time $t$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [survival function](#def-surv-fn):
 >
-> $${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{} \tag{4.36}$$
+> $${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{} \tag{4.38}$$
 
 ------------------------------------------------------------------------
 
@@ -1259,15 +1308,15 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > \\ &= \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}
 > \\ &\quad \text{(move the minus sign in)}
 > \end{aligned}
-> \tag{4.37}$$
+> \tag{4.39}$$
 
 > **NOTE:**
 >
-> **Definition 4.6 (Hazard ratio)** Let ${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [hazard](#def-hazard) at time $t$ among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and suppose that ${\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) > 0$. The **hazard ratio** at time $t$, comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, is the hazard at time $t$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ divided by the hazard at the same time $t$ for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [\[18\]](#ref-wiktionary_hazard_ratio):
+> **Definition 4.6 (Hazard ratio)** Let ${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [hazard](#def-hazard) at time $t$ among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and suppose that ${\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) > 0$. The **hazard ratio** at time $t$, comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, is the hazard at time $t$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ divided by the hazard at the same time $t$ for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [\[19\]](#ref-wiktionary_hazard_ratio):
 >
-> $$\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{4.38}$$
+> $$\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{4.40}$$
 >
-> Some papers call it the *relative hazard* [\[19\]](#ref-HulleyStephen1998RToE).
+> Some papers call it the *relative hazard* [\[20\]](#ref-HulleyStephen1998RToE).
 
 > **NOTE:**
 >
@@ -1309,11 +1358,11 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > &\approx 3.02
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{4.39}$$
+> \tag{4.41}$$
 >
 > Among people who reach age 22 in this population, males die at about 3 times the rate of females at that age.
 >
-> [Figure 4.13](#fig-hazard-ratio-us-sex) shows that this hazard ratio changes with age. Between ages 1 and 109, it is largest at age 22, and it falls to 1.45 at age 80. At age 10 it is 0.91, so the hazard is slightly lower for males than for females at that age.
+> [Figure 4.14](#fig-hazard-ratio-us-sex) shows that this hazard ratio changes with age. Between ages 1 and 109, it is largest at age 22, and it falls to 1.45 at age 80. At age 10 it is 0.91, so the hazard is slightly lower for males than for females at that age.
 >
 > > **NOTE:**
 > >
@@ -1331,9 +1380,9 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Line graph of the male-to-female hazard ratio of death against age from 1 to 109 years. The ratio dips just under 1 in late childhood, peaks in the early twenties, and then declines toward 1 at the oldest ages.](intro-to-survival-analysis_files/figure-revealjs/hazard-ratio-us-sex-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/hazard-ratio-us-sex-plot-1.png "Figure 4.13: Hazard ratio of death by age, comparing males to females at 2004 US death rates. The gray line marks a hazard ratio of 1, where the two hazards are equal.")
+> > [![Line graph of the male-to-female hazard ratio of death against age from 1 to 109 years. The ratio dips just under 1 in late childhood, peaks in the early twenties, and then declines toward 1 at the oldest ages.](intro-to-survival-analysis_files/figure-revealjs/hazard-ratio-us-sex-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/hazard-ratio-us-sex-plot-1.png "Figure 4.14: Hazard ratio of death by age, comparing males to females at 2004 US death rates. The gray line marks a hazard ratio of 1, where the two hazards are equal.")
 > >
-> > Figure 4.13: [Hazard ratio](#def-hazard-ratio) of death by age, comparing males to females at 2004 US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). The gray line marks a hazard ratio of 1, where the two [hazards](#def-hazard) are equal.
+> > Figure 4.14: [Hazard ratio](#def-hazard-ratio) of death by age, comparing males to females at 2004 US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). The gray line marks a hazard ratio of 1, where the two [hazards](#def-hazard) are equal.
 
 > **NOTE:**
 >
@@ -1375,9 +1424,9 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > text(3, .00015, "Rest of First Month", col = 4, adj = 0)
 > > ```
 > >
-> > [![Points joined by lines show the daily hazard rate against age, from birth to 109 years. The first day has the highest rate, about 0.003. The rate then drops close to 0, stays there until about age 60, and climbs to about 0.002 at age 109. Colored labels name the points for the first day, the rest of the first week, and the rest of the first month.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-9-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-9-1.png "Figure 4.14: Daily hazard rates by age for US females in 2004. The colored marks are the first day, the rest of the first week, and the rest of the first month of life.")
+> > [![Points joined by lines show the daily hazard rate against age, from birth to 109 years. The first day has the highest rate, about 0.003. The rate then drops close to 0, stays there until about age 60, and climbs to about 0.002 at age 109. Colored labels name the points for the first day, the rest of the first week, and the rest of the first month.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-9-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-9-1.png "Figure 4.15: Daily hazard rates by age for US females in 2004. The colored marks are the first day, the rest of the first week, and the rest of the first month of life.")
 > >
-> > Figure 4.14: Daily [hazard rates](#def-hazard) by age for US females in 2004. The colored marks are the first day, the rest of the first week, and the rest of the first month of life.
+> > Figure 4.15: Daily [hazard rates](#def-hazard) by age for US females in 2004. The colored marks are the first day, the rest of the first week, and the rest of the first month of life.
 >
 > > **NOTE:**
 > >
@@ -1401,9 +1450,9 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > legend("topleft", sexes, col = 1:2, lwd = 2, bty = "n")
 > > ```
 > >
-> > [![Two lines of the daily hazard rate against age from 1 to 40 years. Both fall from about 0.0000013 at age 1 to 0.0000003 at age 10. The line for males then climbs to about 0.0000039 at age 22, levels off until about age 30, and climbs again. The line for females climbs slowly and is about one third as high as the line for males at age 22.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-10-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 4.15: Daily hazard rates by age for US males and females aged 1 to 40 in 2004.")
+> > [![Two lines of the daily hazard rate against age from 1 to 40 years. Both fall from about 0.0000013 at age 1 to 0.0000003 at age 10. The line for males then climbs to about 0.0000039 at age 22, levels off until about age 30, and climbs again. The line for females climbs slowly and is about one third as high as the line for males at age 22.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-10-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 4.16: Daily hazard rates by age for US males and females aged 1 to 40 in 2004.")
 > >
-> > Figure 4.15: Daily [hazard rates](#def-hazard) by age for US males and females aged 1 to 40 in 2004.
+> > Figure 4.16: Daily [hazard rates](#def-hazard) by age for US males and females aged 1 to 40 in 2004.
 >
 > > **NOTE:**
 > >
@@ -1420,17 +1469,17 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > > plot(age2, surv, type = "l", lwd = 2, xlab = "Age (years)", ylab = "Survival")
 > > ```
 > >
-> > [![A survival curve against age from birth to 110 years. It stays above 0.95 until age 50, is about 0.81 at age 70 and 0.61 at age 80, and nearly reaches 0 at age 105.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-11-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-11-1.png "Figure 4.16: Survival curve for US females, computed from the 2004 hazard rates at each age.")
+> > [![A survival curve against age from birth to 110 years. It stays above 0.95 until age 50, is about 0.81 at age 70 and 0.61 at age 80, and nearly reaches 0 at age 105.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-11-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-11-1.png "Figure 4.17: Survival curve for US females, computed from the 2004 hazard rates at each age.")
 > >
-> > Figure 4.16: [Survival curve](#def-surv-fn) for US females, computed from the 2004 [hazard rates](#def-hazard) at each age.
+> > Figure 4.17: [Survival curve](#def-surv-fn) for US females, computed from the 2004 [hazard rates](#def-hazard) at each age.
 
 > **NOTE:**
 >
-> **Exercise 4.1** Why do the male and female hazard functions in [Figure 4.15](#fig-haz-mf) differ where they do?
+> **Exercise 4.1** Why do the male and female hazard functions in [Figure 4.16](#fig-haz-mf) differ where they do?
 
 > **NOTE:**
 >
-> **Exercise 4.2** Compare and contrast [Figure 4.16](#fig-surv-US-females) with [Figure 4.14](#fig-haz-female-US).
+> **Exercise 4.2** Compare and contrast [Figure 4.17](#fig-surv-US-females) with [Figure 4.15](#fig-haz-female-US).
 
 ## 4.6 The Cumulative Hazard Function
 
@@ -1442,17 +1491,17 @@ Since ${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\ri
 >
 > Suppose that $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) times. Suppose also that everyone survives past time 0, and that some people survive past time $t$:
 >
-> $${\mathbb{S}\mathopen{}\left(0\right)\mathclose{}} = 1, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} > 0 \tag{4.40}$$
+> $${\mathbb{S}\mathopen{}\left(0\right)\mathclose{}} = 1, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} > 0 \tag{4.42}$$
 >
 > Then, by [Theorem 4.8](#thm-h-logS), the [survival function](#def-surv-fn) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the [hazard function](#def-hazard):
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u)du\right\}\mathclose{}} \tag{4.41}$$
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u)du\right\}\mathclose{}} \tag{4.43}$$
 
 > **NOTE:**
 >
 > *Proof*. Surviving past time $t$ requires surviving past every earlier time $u$, so the [survival function](#def-surv-fn) is positive all the way from 0 to $t$:
 >
-> $${\mathbb{S}\mathopen{}\left(u\right)\mathclose{}} \ge {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} > 0 \tag{4.42}$$
+> $${\mathbb{S}\mathopen{}\left(u\right)\mathclose{}} \ge {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} > 0 \tag{4.44}$$
 >
 > The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of ${\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}$ is therefore defined at these times. It is also [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), because a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) has no single time with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). By [Theorem 4.8](#thm-h-logS), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}$ is ${\mathbb{h}}(u)$, except at the [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) times where the [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) isn’t [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Those times split the period from 0 to $t$ into stretches. On every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) inside a stretch, the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2) gives the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the [hazard](#def-hazard) as the change in $-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}$. Now let the ends of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) approach the ends of the stretch. The change in $-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}$ approaches its change over the whole stretch, because $-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}$ is continuous. The integral approaches the integral over the whole stretch, because the pieces left out shrink to zero width. If the hazard has no [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) near an end, this [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) defines the integral there. Adding the stretches cancels the values where they meet:
 >
@@ -1471,9 +1520,9 @@ Since ${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\ri
 > \\ &= -\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}}
 > \\ &\quad \text{(add 0)}
 > \end{aligned}
-> \tag{4.43}$$
+> \tag{4.45}$$
 >
-> Now solve [Equation 4.43](#eq-prf-surv-int-haz) for ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$:
+> Now solve [Equation 4.45](#eq-prf-surv-int-haz) for ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$:
 >
 > $$\begin{aligned}
 > -\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}} &= \int_{u=0}^t {\mathbb{h}}(u) du
@@ -1485,20 +1534,20 @@ Since ${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\ri
 > \\ {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} &= {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u) du\right\}\mathclose{}}
 > \\ &\quad \text{(exponentiating undoes the logarithm)}
 > \end{aligned}
-> \tag{4.44}$$
+> \tag{4.46}$$
 
 ------------------------------------------------------------------------
 
-The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) in [Equation 4.41](#eq-surv-int-haz) is important enough to have its own name: **cumulative hazard**.
+The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) in [Equation 4.43](#eq-surv-int-haz) is important enough to have its own name: **cumulative hazard**.
 
 > **NOTE:**
 >
 > **Definition 4.7 (Cumulative hazard function, cumulative hazard)**
 >
-> Let $T$ be a nonnegative [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time with [hazard function](#def-hazard) ${\mathbb{h}}(t)$. The **cumulative hazard function**, also called the **cumulative hazard**, of $T$ at time $t$ is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the hazard function from 0 to $t$ [\[20\]](#ref-wiktionary_cumulative), [\[21\]](#ref-wiktionary_hazard):[^3]
+> Let $T$ be a nonnegative [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time with [hazard function](#def-hazard) ${\mathbb{h}}(t)$. The **cumulative hazard function**, also called the **cumulative hazard**, of $T$ at time $t$ is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the hazard function from 0 to $t$ [\[21\]](#ref-wiktionary_cumulative), [\[22\]](#ref-wiktionary_hazard):[^3]
 >
 > $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}(u) \, du
-> \tag{4.45}$$
+> \tag{4.47}$$
 
 As shown in the [section on Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#sec-nelson-aalen), ${\mathbb{H}}(t)$ is tractable to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), and we can then derive an estimate of the [hazard function](#def-hazard) using an approximate [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the estimated cumulative hazard.
 
@@ -1507,13 +1556,13 @@ As shown in the [section on Nelson-Aalen estimates](../chapters/nonparametric-su
 > **Example 4.17** The cumulative hazard function for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate parameter](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ is:
 >
 > $${\mathbb{H}}(t) = \mathbb{1}_{t \ge 0}\cdot {\lambda}t
-> \tag{4.46}$$
+> \tag{4.48}$$
 >
-> [Figure 4.17](#fig-cuhaz-exp) shows some examples of exponential cumulative hazard functions.
+> [Figure 4.18](#fig-cuhaz-exp) shows some examples of exponential cumulative hazard functions.
 
 ------------------------------------------------------------------------
 
-In [Figure 4.17](#fig-cuhaz-exp), each line has a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) equal to its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
+In [Figure 4.18](#fig-cuhaz-exp), each line has a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) equal to its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate).
 
 > **NOTE:**
 >
@@ -1535,9 +1584,9 @@ In [Figure 4.17](#fig-cuhaz-exp), each line has a [slope](https://morrison-lab.
 >   coord_cartesian(ylim = y_range)
 > ```
 >
-> [![Four straight lines of the cumulative hazard H(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. All start at 0, and the slope of each line equals its rate.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-12-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 4.17: Cumulative hazard functions {\mathbb{H}}(t) = {\lambda}t of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5.")
+> [![Four straight lines of the cumulative hazard H(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. All start at 0, and the slope of each line equals its rate.](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-12-1.png)](intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 4.18: Cumulative hazard functions {\mathbb{H}}(t) = {\lambda}t of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5.")
 >
-> Figure 4.17: [Cumulative hazard functions](#def-cuhaz) ${\mathbb{H}}(t) = {\lambda}t$ of four [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ of 0.5, 1, 1.5, and 5.
+> Figure 4.18: [Cumulative hazard functions](#def-cuhaz) ${\mathbb{H}}(t) = {\lambda}t$ of four [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ of 0.5, 1, 1.5, and 5.
 
 ## 4.7 Some Key Mathematical Relationships among Survival Concepts
 
@@ -1584,7 +1633,7 @@ $$\mathbb{f}(t)
 
 ## 4.8 Hazard versus risk
 
-In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the [discrete-time hazard](#def-discrete-haz-risk) concerns a single interval (unlike the [continuous-time hazard](#def-hazard), which is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), not a probability). They answer different questions [\[22, Ch. 17\]](#ref-hernan2020causal), Section 17.2:
+In discrete time, where follow-up is split into intervals, the hazard and the risk are easy to confuse, because both are probabilities of an event during follow-up. The risk is cumulative from baseline, while the [discrete-time hazard](#def-discrete-haz-risk) concerns a single interval (unlike the [continuous-time hazard](#def-hazard), which is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), not a probability). They answer different questions [\[23, Ch. 17\]](#ref-hernan2020causal), Section 17.2:
 
 > The risk and the hazard are different measures. The denominator of the risk—the number of individuals at baseline—is constant across times $k$ and its numerator—all events between baseline and $k$—is cumulative. That is, the risk will stay flat or increase as $k$ increases. On the other hand, the denominator of the hazard—the number of individuals alive at $k$—varies over time $t$ and its numerator includes only recent events—those during interval $k$. That is, the hazard may increase or decrease over time.
 
@@ -1598,9 +1647,9 @@ To make that comparison precise, consider an event time $T$ that takes values in
 >
 > **Definition 4.9 (Discrete-time hazard)**
 >
-> For each $k$ with ${\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[21\]](#ref-wiktionary_hazard), [\[23\]](#ref-wiktionary_discrete-time):
+> For each $k$ with ${\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[22\]](#ref-wiktionary_hazard), [\[24\]](#ref-wiktionary_discrete-time):
 >
-> $${\mathbb{h}}_k \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T = k \mid T \ge k\right)\mathclose{}}} \tag{4.47}$$
+> $${\mathbb{h}}_k \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T = k \mid T \ge k\right)\mathclose{}}} \tag{4.49}$$
 
 > **NOTE:**
 >
@@ -1617,7 +1666,7 @@ To make that comparison precise, consider an event time $T$ that takes values in
 > >
 > > Table 4.2: [Hazard](#def-hazard) in each year and [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by the end of each year, in a hypothetical cohort of 1000 people.
 >
-> The hazard falls and then rises, while the risk increases every year. [Figure 4.18](#fig-haz-vs-risk) plots both.
+> The hazard falls and then rises, while the risk increases every year. [Figure 4.19](#fig-haz-vs-risk) plots both.
 >
 > > **NOTE:**
 > >
@@ -1648,9 +1697,9 @@ To make that comparison precise, consider an event time $T$ that takes values in
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two lines over years 1 to 4. The risk rises from 0.10 to 0.25. The hazard starts at 0.10, falls to 0.047 in year 3, and rises to 0.074 in year 4.](intro-to-survival-analysis_files/figure-revealjs/haz-vs-risk-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/haz-vs-risk-plot-1.png "Figure 4.18: Hazard in each year and risk by the end of each year, in the cohort of Example 4.18.")
+> > [![Two lines over years 1 to 4. The risk rises from 0.10 to 0.25. The hazard starts at 0.10, falls to 0.047 in year 3, and rises to 0.074 in year 4.](intro-to-survival-analysis_files/figure-revealjs/haz-vs-risk-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/haz-vs-risk-plot-1.png "Figure 4.19: Hazard in each year and risk by the end of each year, in the cohort of Example 4.18.")
 > >
-> > Figure 4.18: [Hazard](#def-hazard) in each year and [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by the end of each year, in the cohort of [Example 4.18](#exm-haz-vs-risk).
+> > Figure 4.19: [Hazard](#def-hazard) in each year and [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by the end of each year, in the cohort of [Example 4.18](#exm-haz-vs-risk).
 
 While anyone is still event-free, the risk can be recovered from the hazards, and [Theorem 4.9](#thm-risk-from-haz) shows why it can never decrease.
 
@@ -1659,7 +1708,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > **Theorem 4.9 (Risk in terms of discrete-time hazards)** Under [Definition 4.8](#def-discrete-risk) and [Definition 4.9](#def-discrete-haz-risk), for each $k$ with $\Pr(T \ge k) > 0$,
 >
 > $$\pi(k) = 1 - \prod_{j=1}^{k} (1 - {\mathbb{h}}_j).
-> \tag{4.48}$$
+> \tag{4.50}$$
 >
 > Since each factor $1 - {\mathbb{h}}_j$ lies in $[0, 1]$, the product can only shrink as $k$ grows, so $\pi(k)$ never decreases as $k$ grows.
 
@@ -1684,9 +1733,9 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= (1 - {\mathbb{h}}_j)\Pr(T > j - 1)
 > && \text{(definition of } {\mathbb{h}}_j\text{)}
 > \end{aligned}
-> \tag{4.49}$$
+> \tag{4.51}$$
 >
-> Applying [Equation 4.49](#eq-surv-recursion-haz) for $j = k, k - 1, \ldots, 1$, and using $\Pr(T > 0) = 1$:
+> Applying [Equation 4.51](#eq-surv-recursion-haz) for $j = k, k - 1, \ldots, 1$, and using $\Pr(T > 0) = 1$:
 >
 > $$\begin{aligned}
 > \pi(k)
@@ -1699,7 +1748,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)
 > && \text{(}\Pr(T > 0) = 1\text{)}
 > \end{aligned}
-> \tag{4.50}$$
+> \tag{4.52}$$
 
 > **NOTE:**
 >
@@ -1719,7 +1768,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= 0.25
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{4.51}$$
+> \tag{4.53}$$
 >
 > which matches the 250 events out of 1000 people in [Example 4.18](#exm-haz-vs-risk).
 
@@ -1729,13 +1778,13 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 >
 > The **conditional survival probability** $\kappa_i$ at event time $t_i$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) that a person’s event time $T$ is later than $t_i$, given that it is not earlier than $t_i$:
 >
-> $$\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t_i \mid T \ge t_i\right)\mathclose{}}} \tag{4.52}$$
+> $$\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t_i \mid T \ge t_i\right)\mathclose{}}} \tag{4.54}$$
 
 > **NOTE:**
 >
 > **Theorem 4.10 (Conditional survival is the complement of the discrete-time hazard)** Suppose that the [event time](#def-time-to-event) $T$ is a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and that some people are still event-free just before its possible value $t_i$, ${\Pr\mathopen{}\left(T \ge t_i\right)\mathclose{}} > 0$. Then the [conditional survival probability](#def-kappa) $\kappa_i$ at $t_i$ is 1 minus the [discrete-time hazard](#def-discrete-haz-risk) ${\mathbb{h}}_i$ at $t_i$:
 >
-> $$\kappa_i = 1 - {\mathbb{h}}_i \tag{4.53}$$
+> $$\kappa_i = 1 - {\mathbb{h}}_i \tag{4.55}$$
 
 > **NOTE:**
 >
@@ -1750,7 +1799,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > \\ &\stackrel{\text{def}}{=}1 - {\mathbb{h}}_i
 > \\ &\quad \text{(definition of the discrete-time hazard)}
 > \end{aligned}
-> \tag{4.54}$$
+> \tag{4.56}$$
 
 > **NOTE:**
 >
@@ -1772,7 +1821,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &\approx 0.944
 > && \text{(divide)}
 > \end{aligned}
-> \tag{4.55}$$
+> \tag{4.57}$$
 >
 > The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator), 850, is the number of people who are still event-free at the start of year 3 in [Table 4.2](#tbl-haz-vs-risk).
 
@@ -1890,7 +1939,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > &= 1,
 > \\ &\quad \text{(arithmetic)}
 > \end{aligned}
-> \tag{4.56}$$
+> \tag{4.58}$$
 >
 > which overstates the true value $0.5$.
 
@@ -2714,25 +2763,29 @@ Wikipedia contributors, “Proportional hazards model — Wikipedia, the free en
 
 \[18\]
 
-Wiktionary contributors, “Hazard ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard_ratio>
+Wikipedia contributors, “Incidence (epidemiology) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Incidence_(epidemiology)>
 
 \[19\]
 
-S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
+Wiktionary contributors, “Hazard ratio — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard_ratio>
 
 \[20\]
 
-Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
+S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
 
 \[21\]
 
-Wiktionary contributors, “Hazard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard>
+Wiktionary contributors, “Cumulative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cumulative>
 
 \[22\]
 
-M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+Wiktionary contributors, “Hazard — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/hazard>
 
 \[23\]
+
+M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+
+\[24\]
 
 Wiktionary contributors, “Discrete-time — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/discrete-time>
 

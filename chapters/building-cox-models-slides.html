@@ -3434,7 +3434,7 @@ Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na
 <p>This violation can be handled by using <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">strata</a> or possibly by other model alterations.</p>
 <h3 id="the-stratified-cox-model">The Stratified Cox Model</h3>
 <ul>
-<li>In a <a href="#/def-stratified-cox">stratified Cox model</a>, each stratum, defined by one or more factors, has its own <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> <span class="math inline">\({\mathbb{h}}_0(t)\)</span>.</li>
+<li>In a <a href="#/def-stratified-cox">stratified Cox model</a>, each stratum, defined by one or more factors, has its own <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> <span class="math inline">\({{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\)</span>.</li>
 <li>But the coefficients for each variable not used in the strata definitions are assumed to be the same across strata.</li>
 <li>To check if this assumption is reasonable one can include interactions with strata and see if they are <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">significant</a> (this specification may generate a warning and NA lines, but these warnings and NA lines can be ignored).</li>
 <li>Since the <code>sex</code> variable shows possible non-proportionality, we try stratifying on <code>sex</code>.</li>
