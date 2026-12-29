@@ -555,7 +555,7 @@ text-align: center;
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>bw_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
 <span id="cb4-2"><a aria-label="2"></a>bw_vcov_by_hand <span class="ot">&lt;-</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(bw_x))</span>
 <span id="cb4-3"><a aria-label="3"></a><span class="fu">max</span>(<span class="fu">abs</span>(bw_vcov_by_hand <span class="sc">-</span> <span class="fu">vcov</span>(bw_lm2)))</span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3.31085e-07</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] 2.65427e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The largest difference between the two matrices is zero, up to floating-point rounding error.</p>
@@ -658,8 +658,7 @@ text-align: center;
 <span id="cb6-22"><a aria-label="22"></a>  <span class="fu">labs</span>(</span>
 <span id="cb6-23"><a aria-label="23"></a>    <span class="at">x =</span> <span class="st">"Estimated interaction coefficient (grams per week)"</span>,</span>
 <span id="cb6-24"><a aria-label="24"></a>    <span class="at">y =</span> <span class="st">"Density"</span></span>
-<span id="cb6-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-26"><a aria-label="26"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-25"><a aria-label="25"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-ols-gaussian" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ols-gaussian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Simulated <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">interaction coefficient</a> in the <code>birthweight</code> model, with the <a href="https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density" class="cross-site-xref">Gaussian density</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> as a curve
@@ -1014,8 +1013,7 @@ t_{AM}
 <span id="cb13-12"><a aria-label="12"></a>    <span class="at">geom =</span> <span class="st">"area"</span>, <span class="at">fill =</span> <span class="st">"#0072B2"</span>, <span class="at">alpha =</span> <span class="fl">0.5</span></span>
 <span id="cb13-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
 <span id="cb13-14"><a aria-label="14"></a>  <span class="fu">stat_function</span>(<span class="at">fun =</span> dt, <span class="at">args =</span> t_args) <span class="sc">+</span></span>
-<span id="cb13-15"><a aria-label="15"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Value of the t-statistic"</span>, <span class="at">y =</span> <span class="st">"Density"</span>) <span class="sc">+</span></span>
-<span id="cb13-16"><a aria-label="16"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-15"><a aria-label="15"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Value of the t-statistic"</span>, <span class="at">y =</span> <span class="st">"Density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-bw-wald-p-value" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bw-wald-p-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">Density</a> of the <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref"><span class="math inline">\(t\)</span> distribution</a> with 20 <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref">degrees of freedom</a>, with the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> of the <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">interaction coefficient</a> shaded
@@ -1203,8 +1201,7 @@ z
 <span id="cb18-19"><a aria-label="19"></a>    <span class="at">guide =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">reverse =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb18-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
 <span id="cb18-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Chance"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"New p-value"</span>) <span class="sc">+</span></span>
-<span id="cb18-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb18-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-trending-significance" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-trending-significance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: More <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> can move a <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-value</a> of 0.08 in either direction. Each bar shows the chances for the p-value after doubling the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size.
@@ -2072,8 +2069,7 @@ Table&nbsp;7: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 <span id="cb32-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb32-24"><a aria-label="24"></a>    <span class="at">x =</span> <span class="st">"Predicted number for every woman (mg/dL)"</span>,</span>
 <span id="cb32-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="st">"Average error"</span></span>
-<span id="cb32-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
-<span id="cb32-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb32-26"><a aria-label="26"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mean-as-prediction" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mean-as-prediction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: Average error from <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">predicting</a> every woman’s triglycerides with the same number, for two <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss functions</a>. The dashed lines mark the number with the smallest average error.
@@ -2526,8 +2522,7 @@ c_A(40) = 120.9 \cdot {\mathopen{}\left(40 - 38.54\right)\mathclose{}} \approx 1
 <span id="cb41-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb41-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(baby)) <span class="sc">+</span></span>
 <span id="cb41-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Centered term (grams)"</span>, <span class="at">y =</span> <span class="st">"Covariate"</span>) <span class="sc">+</span></span>
-<span id="cb41-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb41-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">panel.spacing =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="dv">2</span>, <span class="st">"lines"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb41-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">panel.spacing =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="dv">2</span>, <span class="st">"lines"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-centered-terms-bw" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-centered-terms-bw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: Each <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> moves a baby’s predicted birthweight up or down from the average. The bars are the <a href="#/def-centered-term">centered terms</a> from the parallel-lines model for the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.

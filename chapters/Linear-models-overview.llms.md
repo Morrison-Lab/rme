@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -256,7 +256,6 @@ Terminology varies across texts:
 > >     colour = "Gestational age (weeks)",
 > >     linetype = "Gestational age (weeks)"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -342,7 +341,6 @@ In [Figure 2.2](#fig-plot-birthweight1), birthweight tends to increase with ges
 >     shape = sex,
 >     col = sex
 >   ) +
->   theme_bw() +
 >   xlab("Gestational age (weeks)") +
 >   ylab("Birthweight (grams)") +
 >   theme(legend.position = "bottom") +
@@ -1168,8 +1166,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 > >     x = "Gestational age (weeks)",
 > >     y = "Mean birthweight (grams)",
 > >     colour = "Sex"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two parallel rising lines of mean birthweight against gestational age from 35 to 42 weeks. The line for males is higher than the line for females. A dashed vertical segment joins the lines at 37 weeks. A step under the line for females runs from 39 to 40 weeks, then up to the line.](Linear-models-overview_files/figure-revealjs/coef-interp-procedure-1.png)](Linear-models-overview_files/figure-revealjs/coef-interp-procedure-1.png "Figure 2.5: Fitted parallel-lines model for birthweight. The dashed segment has length \hat{\beta}_M = 163 grams. The step rises by \hat{\beta}_A = 120.9 grams in one week.")
@@ -1671,7 +1668,6 @@ tibble::tibble(
 >     ggplot2::aes(y = fit)
 >   ) +
 >   ggplot2::facet_wrap(~model) +
->   ggplot2::theme_bw() +
 >   ggplot2::theme(legend.position = "bottom") +
 >   ggplot2::labs(
 >     x = "Gestational age (weeks)",
@@ -2303,7 +2299,6 @@ The solution to [Exercise 2.11](#exr-interaction-coef) reads the [interaction c
 > >   ) +
 > >   facet_wrap(~panel, scales = "free_y") +
 > >   labs(x = "Gestational age (weeks)", y = "Grams", colour = "Sex") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2936,19 +2931,39 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 > **NOTE:**
 >
-> **Definition 4.1 (Predicted value)** In a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) $\mathbb{p}(y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, the **predicted value** of $y$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the estimated mean of $Y$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Definition 4.1 (Predicted value)**
 >
-> $$\hat y \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$$
+> The **predicted value** $\hat{y}$ of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ at the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of its [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$ from a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model):
+>
+> $$\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \tag{4.8}$$
 
-------------------------------------------------------------------------
+> **NOTE:**
+>
+> **Proposition 4.1 (The predicted value of a linear regression model is a linear combination of the covariate values)** In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with [estimated coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, the [predicted value](#def-predicted-value) $\hat{y}$ at the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+>
+> $$\hat{y}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \tag{4.9}$$
+>
+> Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, x_1, \ldots, x_p)}^{\top}$ starts with a 1 for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {(\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_p)}^{\top}$.
 
-For linear models, the [predicted value](#def-predicted-value) can be straightforwardly calculated by multiplying each predictor value $x_j$ by its corresponding coefficient $\beta_j$ and adding up the results:
-
-$$\begin{aligned}
-\hat y &= {\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \\
-&= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat\beta \\
-&= \hat\beta_0\cdot 1 + \hat\beta_1 x_1 + ... + \hat\beta_p x_p
-\end{aligned}$$
+> **NOTE:**
+>
+> *Proof*. Start from [Definition 4.1](#def-predicted-value):
+>
+> $$\begin{aligned}
+> \hat{y}
+> &= {\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}
+> && \text{(definition of the predicted value)}
+> \\
+> &= \hat{\beta}_0 + \hat{\beta}_1 x_1 + \cdots + \hat{\beta}_p x_p
+> && \text{(linear model, estimated coefficients)}
+> \\
+> &= \hat{\beta}_0 \cdot 1 + \hat{\beta}_1 x_1 + \cdots + \hat{\beta}_p x_p
+> && \text{(multiply by 1)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> && \text{(definition of the dot product)}
+> \end{aligned}
+> \tag{4.10}$$
 
 > **NOTE:**
 >
@@ -2978,7 +2993,7 @@ $$\begin{aligned}
 > &= 3225.7
 > && \text{(add)}
 > \end{aligned}
-> \tag{4.8}$$
+> \tag{4.11}$$
 >
 > Without rounding the coefficients, the answer is 3225.5 grams.
 >
@@ -2995,9 +3010,11 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Definition 4.2 (Fitted value)** For a given dataset $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})$ and corresponding fitted model $\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})$, the **fitted value** of $y_i$ is the predicted value (see [Definition 4.1](#def-predicted-value)) of $y$ when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ using the estimated parameters $\hat{\beta}$:
+> **Definition 4.2 (Fitted value)**
 >
-> $$\hat y_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\hat{\beta}$$
+> The **fitted value** $\hat{y}_i$ of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is the [predicted value](#def-predicted-value) at that observation’s own [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$, from a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that includes the observation:
+>
+> $$\hat{y}_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} \tag{4.12}$$
 
 > **NOTE:**
 >
@@ -3035,7 +3052,7 @@ $$\begin{aligned}
 >
 > *Remark 4.1* (Fitted values versus predicted values).
 >
-> [Fitted values](#def-fitted-value) and predicted values use the same formula, but they answer different questions:
+> [Fitted values](#def-fitted-value) and [predicted values](#def-predicted-value) use the same formula, which is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ in a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), according to [Proposition 4.1](#prp-predicted-value-linear). However, they answer different questions:
 >
 > - A **fitted value** $\hat{y}_i$ describes an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that is already in the dataset. Its [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{i}$ helped determine $\hat{\beta}$, so the model has already “seen” $y_{i}$.
 > - A **predicted value** $\hat{y}$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to estimate $\hat{\beta}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
@@ -3073,7 +3090,7 @@ $$\begin{aligned}
 > *Solution*. $$\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-> \tag{4.9}$$
+> \tag{4.13}$$
 >
 > where $\mu_i = \beta_0 + \beta_1 x_i$.
 
@@ -3084,9 +3101,9 @@ $$\begin{aligned}
 > $$\ell
 > = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-> \tag{4.10}$$
+> \tag{4.14}$$
 >
-> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 4.10](#eq-prac-linreg-lik-simplified).
+> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 4.14](#eq-prac-linreg-lik-simplified).
 
 > **NOTE:**
 >
@@ -3100,7 +3117,7 @@ $$\begin{aligned}
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{\operatorname{RSS}}{2\sigma^2}
 > \end{aligned}
-> \tag{4.11}$$
+> \tag{4.15}$$
 
 > **NOTE:**
 >
@@ -3129,7 +3146,7 @@ $$\begin{aligned}
 > \\
 > \sum_{i=1}^nx_i y_i &= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
 > \end{aligned}
-> \tag{4.12}$$
+> \tag{4.16}$$
 
 > **NOTE:**
 >
@@ -3137,7 +3154,7 @@ $$\begin{aligned}
 >
 > $$\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-> \tag{4.13}$$
+> \tag{4.17}$$
 >
 > **Score with respect to** $\beta_0$:
 >
@@ -3152,7 +3169,7 @@ $$\begin{aligned}
 > &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
 > && \text{(cancel the 2 and the signs)}
 > \end{aligned}
-> \tag{4.14}$$
+> \tag{4.18}$$
 >
 > Setting this score to zero gives the first [normal equation](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
@@ -3169,7 +3186,7 @@ $$\begin{aligned}
 > \sum_{i=1}^ny_i &= n\beta_0 + \beta_1\sum_{i=1}^nx_i
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{4.15}$$
+> \tag{4.19}$$
 >
 > **Score with respect to** $\beta_1$:
 >
@@ -3184,7 +3201,7 @@ $$\begin{aligned}
 > &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
 > && \text{(cancel the 2 and the signs)}
 > \end{aligned}
-> \tag{4.16}$$
+> \tag{4.20}$$
 >
 > Setting this score to zero gives the second normal equation:
 >
@@ -3201,7 +3218,7 @@ $$\begin{aligned}
 > \sum_{i=1}^nx_i y_i &= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{4.17}$$
+> \tag{4.21}$$
 >
 > Each step can be reversed, so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) and the normal equations have the same solution. That solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) and [maximum likelihood estimators](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}_0$ and $\hat{\beta}_1$.
 
@@ -3225,7 +3242,7 @@ $$\begin{aligned}
 > $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 > \quad \Rightarrow \quad
 > \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-> \tag{4.18}$$
+> \tag{4.22}$$
 >
 > Substituting into the second normal equation:
 >
@@ -3240,14 +3257,14 @@ $$\begin{aligned}
 > \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 > &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 > \end{aligned}
-> \tag{4.19}$$
+> \tag{4.23}$$
 >
 > Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
 >
 > $$\hat{\beta}_{1}
 > = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
 >        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-> \tag{4.20}$$
+> \tag{4.24}$$
 
 ------------------------------------------------------------------------
 
@@ -3258,7 +3275,7 @@ $$\begin{aligned}
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{4.21}$$
+> \tag{4.25}$$
 >
 > where:
 >
@@ -3313,7 +3330,7 @@ $$\begin{aligned}
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{4.22}$$
+> \tag{4.26}$$
 
 > **NOTE:**
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -311,7 +311,6 @@ $${{\color{red}{\pi(x,c)}}} = \eta_0 + \beta_Xx+ \beta_Cc \tag{1.6}$$
 > >   scale_x_continuous(breaks = omit_breaks) +
 > >   scale_linetype_manual(values = omit_linetypes) +
 > >   labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -426,7 +425,6 @@ When $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independen
 > >   expand_limits(y = 0) +
 > >   scale_linetype_manual(values = marg_linetypes) +
 > >   labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -569,7 +567,6 @@ When $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independen
 > >   expand_limits(y = 0) +
 > >   scale_linetype_manual(values = marg_linetypes) +
 > >   labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -630,8 +627,7 @@ When $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independen
 > >   geom_line(linewidth = 1) +
 > >   geom_point(data = tangents, aes(x = at), size = 3) +
 > >   expand_limits(y = 0) +
-> >   labs(x = "Covariate, x", y = "Mean outcome, averaged over C") +
-> >   theme_bw()
+> >   labs(x = "Covariate, x", y = "Mean outcome, averaged over C")
 > > ```
 > >
 > > [![The marginal mean outcome against x from 0 to 4, a curve that bends upward from 0.2 to 0.84. Points mark x = 2, where the mean is 0.48, and x = 4. A dashed tangent line passes through each point, and the line at x = 4 is steeper than the line at x = 2.](odds-ratio-alternatives_files/figure-revealjs/marginal-slope-nonindep-interaction-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/marginal-slope-nonindep-interaction-plot-1.png "Figure 1.4: Marginal mean of Y against x (solid curve) in an identity-link model with an interaction, with its tangent lines (dashed) at x= 2 and x= 4.")
@@ -885,8 +881,7 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_point(data = contrasts_at_50, size = 3) +
 > >   ggplot2::expand_limits(y = 0) +
-> >   ggplot2::labs(x = "Age (years)", y = "Risk difference, Type A minus Type B") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Age (years)", y = "Risk difference, Type A minus Type B")
 > > ```
 > >
 > > [![Curve of the estimated conditional risk difference against age. It rises from about 0.03 at age 39 to about 0.11 at age 59. A dot marks the value at age 50, about 0.07.](odds-ratio-alternatives_files/figure-revealjs/cond-rd-by-age-1.png)](odds-ratio-alternatives_files/figure-revealjs/cond-rd-by-age-1.png "Figure 2.3: Estimated conditional risk difference between Type A and Type B men, by age. The dot marks age 50.")
@@ -956,8 +951,7 @@ To compute [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR)
 > >   ggplot2::aes(x = age, y = rr) +
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_point(data = contrasts_at_50, size = 3) +
-> >   ggplot2::labs(x = "Age (years)", y = "Risk ratio, Type A over Type B") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Age (years)", y = "Risk ratio, Type A over Type B")
 > > ```
 > >
 > > [![Curve of the estimated conditional risk ratio against age. It falls slowly from about 2.14 at age 39 to about 1.96 at age 59. A dot marks the value at age 50, about 2.07.](odds-ratio-alternatives_files/figure-revealjs/cond-rr-by-age-1.png)](odds-ratio-alternatives_files/figure-revealjs/cond-rr-by-age-1.png "Figure 2.4: Estimated conditional risk ratio of Type A to Type B men, by age. The dot marks age 50.")
@@ -1011,8 +1005,7 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 > > ggplot2::ggplot(direct_risks) +
 > >   ggplot2::aes(x = behavior, y = risk) +
 > >   ggplot2::geom_col(width = 0.5) +
-> >   ggplot2::labs(x = "Behavior pattern", y = "Estimated risk of CHD") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Behavior pattern", y = "Estimated risk of CHD")
 > > ```
 > >
 > > [![Two bars of the estimated risk of coronary heart disease by 1969. The bar for Type A men is at about 0.11. The bar for Type B men is about half as high, at about 0.05.](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-risk-direct-1.png)](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-risk-direct-1.png "Figure 2.5: Estimated observed marginal risks of CHD by 1969 for the two behavior patterns in the WCGS.")
@@ -1103,7 +1096,6 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 > >     y = "Estimated risk of CHD",
 > >     size = "Share of the Type A men"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1301,7 +1293,6 @@ Under three assumptions ([consistency](../chapters/causal-inference.llms.md#def-
 > >   ggplot2::aes(x = age_group, y = share, fill = men) +
 > >   ggplot2::geom_col(position = "dodge", width = 0.6) +
 > >   ggplot2::labs(x = "Age (years)", y = "Share of the men", fill = NULL) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1434,7 +1425,6 @@ We can now place the observed and causal marginal risks side by side:
 > >     colour = "Age distribution of",
 > >     shape = "Age distribution of"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1513,8 +1503,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 > > ggplot2::ggplot(causal_risks) +
 > >   ggplot2::aes(x = behavior, y = risk) +
 > >   ggplot2::geom_col(width = 0.5) +
-> >   ggplot2::labs(x = "Behavior pattern", y = "Estimated risk of CHD") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Behavior pattern", y = "Estimated risk of CHD")
 > > ```
 > >
 > > [![Two bars of the estimated causal marginal risk of coronary heart disease. The bar for Type A behavior is at about 0.11. The bar for Type B behavior is about half as high, at about 0.05.](odds-ratio-alternatives_files/figure-revealjs/wcgs-causal-marginal-risks-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/wcgs-causal-marginal-risks-plot-1.png "Figure 2.9: Estimated causal marginal risks of CHD by 1969 for the two behavior patterns in the WCGS.")
@@ -1647,8 +1636,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 > >   ggplot2::geom_hline(yintercept = pi1_hat, linetype = "dashed") +
 > >   ggplot2::geom_point(alpha = 0.5) +
 > >   ggplot2::scale_x_log10(breaks = sample_sizes) + # because sizes double
-> >   ggplot2::labs(x = "Number of men in the sample", y = "Estimate for Type A") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Number of men in the sample", y = "Estimate for Type A")
 > > ```
 > >
 > > [![Scatter plot of g-computation estimates against sample size, from 400 to 12,800 men on a log scale, with 20 dots at each size. A dashed line marks the value from the whole WCGS, about 0.11. At 400 men the dots spread from about 0.07 to 0.15. At 12,800 men they all lie within about 0.01 of the line.](odds-ratio-alternatives_files/figure-revealjs/g-computation-consistency-1.png)](odds-ratio-alternatives_files/figure-revealjs/g-computation-consistency-1.png "Figure 2.10: G-computation estimates of the causal marginal risk of CHD for Type A behavior, from random samples of the men in the WCGS. The dashed line marks the estimate from all of them.")
@@ -1703,8 +1691,7 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 > >   aes(x = risk) +
 > >   geom_histogram(binwidth = 0.01, boundary = 0, fill = "gray75", color = "gray30") +
 > >   geom_vline(xintercept = pi1_hat, color = "firebrick", linewidth = 1) +
-> >   labs(x = "Fitted risk of CHD under Type A", y = "Number of men") +
-> >   theme_bw()
+> >   labs(x = "Fitted risk of CHD under Type A", y = "Number of men")
 > > ```
 > >
 > > [![Histogram of the fitted risks of CHD for all men if each were Type A. The bars run from about 0.06 to 0.22. They are tallest at the lowest risks and shrink toward the highest ones. A red vertical line marks the average, about 0.11.](odds-ratio-alternatives_files/figure-revealjs/full-sample-pm-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/full-sample-pm-plot-1.png "Figure 2.11: Fitted risks of coronary heart disease if every man in the Western Collaborative Group Study were Type A. The red line marks their average, the full-sample predictive margin.")
@@ -1778,7 +1765,6 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 2.14
 > >   geom_rect(color = "gray30") +
 > >   geom_hline(yintercept = exposed_margin, color = "firebrick", linewidth = 1) +
 > >   labs(x = "Share of the Type A men", y = "Risk of CHD", fill = "Age") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1809,7 +1795,8 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 2.14
 > && \text{[definition]}
 > \\
 > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
-> + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
+> \\
+> &\quad + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
 > && \text{[split each fitted risk]}
 > \end{aligned}
 > \tag{2.52}$$
@@ -1986,7 +1973,6 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 2.14
 > >     colour = "Marginal risk",
 > >     shape = "Marginal risk"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -2048,8 +2034,7 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 > >   ggplot2::geom_point(size = 4) +
 > >   ggplot2::geom_text(ggplot2::aes(label = behavior), vjust = -1.5) +
 > >   ggplot2::xlim(0, 0.13) +
-> >   ggplot2::labs(x = "Estimated risk of CHD by 1969", y = NULL) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Estimated risk of CHD by 1969", y = NULL)
 > > ```
 > >
 > > [![Two dots on a horizontal axis for the estimated risk of CHD, joined by a line. The dot for Type B men is at about 0.05. The dot for Type A men is at about 0.11. The line between them is about 0.06 long.](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rd-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rd-plot-1.png "Figure 2.14: Estimated observed marginal risks of CHD in the WCGS. The line between them shows the observed marginal risk difference.")
@@ -2114,8 +2099,7 @@ Contrasting marginal risks across exposure levels gives the corresponding margin
 > >   ggplot2::aes(x = type, y = difference) +
 > >   ggplot2::geom_col(width = 0.5) +
 > >   ggplot2::scale_x_discrete(limits = rev) +
-> >   ggplot2::labs(x = "Marginal risk difference", y = "Estimate") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Marginal risk difference", y = "Estimate")
 > > ```
 > >
 > > [![Two bars of estimated risk differences between Type A and Type B behavior. The bar for the observed marginal risk difference is at about 0.062. The bar for the causal marginal risk difference is lower, at about 0.056.](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rd-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rd-plot-1.png "Figure 2.15: Estimated observed marginal risk difference and causal marginal risk difference of CHD, Type A minus Type B.")
@@ -2471,8 +2455,7 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 > >   ggplot2::aes(x = behavior, y = relative_risk) +
 > >   ggplot2::geom_col(width = 0.5) +
 > >   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
-> >   ggplot2::labs(x = "Behavior pattern", y = "Risk of CHD relative to Type B") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Behavior pattern", y = "Risk of CHD relative to Type B")
 > > ```
 > >
 > > [![Two bars of estimated risk of CHD, relative to Type B men. The bar for Type A men is at about 2.2. The bar for Type B men is at 1, where a dashed line crosses the plot.](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rr-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/observed-marginal-rr-plot-1.png "Figure 2.17: Estimated observed marginal risks of CHD in the WCGS, each divided by the one for Type B men.")
@@ -2530,8 +2513,7 @@ Contrasting marginal risks by ratio rather than by difference gives the correspo
 > >   ggplot2::geom_col(width = 0.5) +
 > >   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
 > >   ggplot2::scale_x_discrete(limits = rev) +
-> >   ggplot2::labs(x = "Marginal risk ratio", y = "Estimate") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Marginal risk ratio", y = "Estimate")
 > > ```
 > >
 > > [![Two bars of estimated risk ratios of Type A to Type B behavior. The bar for the observed marginal risk ratio is at about 2.2. The bar for the causal marginal risk ratio is lower, at about 2.1. A dashed line marks the ratio 1.](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rr-plot-1.png)](odds-ratio-alternatives_files/figure-revealjs/causal-marginal-rr-plot-1.png "Figure 2.18: Estimated observed marginal risk ratio and causal marginal risk ratio of CHD, Type A over Type B.")
@@ -2697,7 +2679,6 @@ cat("95% Percentile CI: (",
 > >   ggplot2::geom_rect(colour = "gray30") +
 > >   ggplot2::geom_hline(yintercept = rd_average, colour = "firebrick") +
 > >   ggplot2::labs(x = "Share of the cohort", y = "Risk difference", fill = "Age") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

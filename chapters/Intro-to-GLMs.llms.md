@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 # 1 Introduction
 
@@ -1287,7 +1287,6 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >     y = expression("Linear predictor, " * eta(x, z)),
 >     colour = "z"
 >   ) +
->   ggplot2::theme_bw() +
 >   ggplot2::theme(legend.position = "bottom")
 > ```
 >
@@ -1364,7 +1363,6 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >     y = expression("Linear predictor, " * eta(x, z)),
 >     colour = "z"
 >   ) +
->   ggplot2::theme_bw() +
 >   ggplot2::theme(legend.position = "bottom")
 > ```
 >
@@ -2234,7 +2232,6 @@ stopifnot(
 >     x = expression("Linear predictor, " * eta),
 >     y = expression("Mean, " * mu)
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "none")
 > ```
 >

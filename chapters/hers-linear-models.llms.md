@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -287,7 +287,6 @@ In [Figure 1.1](#fig-hers-scatter), each point is one patient. The two groups c
 >       "Age (yr)"
 >     )
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -841,8 +840,7 @@ We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equa
 >   geom_hline(yintercept = 0, linetype = "dashed") +
 >   facet_wrap(~statins, labeller = label_both) +
 >   xlab("Fitted values") +
->   ylab("Residuals") +
->   theme_bw()
+>   ylab("Residuals")
 > ```
 >
 > [![Residuals against fitted values, in one panel for patients not taking statins and one for patients taking statins. In both panels the points form a wide band with no curve. The band is centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-revealjs/unnamed-chunk-19-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-19-1.png "Figure 2.1: Residuals vs fitted values for hers_lm1 (parallel planes model)")
@@ -859,8 +857,7 @@ We check whether the assumptions of the parallel-planes model (`hers_lm1`, [Equa
 > ggplot(hers_diag, aes(sample = .resid)) +
 >   stat_qq() +
 >   stat_qq_line() +
->   facet_wrap(~statins, labeller = label_both) +
->   theme_bw()
+>   facet_wrap(~statins, labeller = label_both)
 > ```
 >
 > [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-revealjs/unnamed-chunk-20-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 2.2: QQ plot of residuals for hers_lm1 (parallel planes model)")
@@ -919,8 +916,7 @@ We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.m
 >   geom_hline(yintercept = 0, linetype = "dashed") +
 >   facet_wrap(~statins, labeller = label_both) +
 >   xlab("Fitted values") +
->   ylab("Residuals") +
->   theme_bw()
+>   ylab("Residuals")
 > ```
 >
 > [![Residuals against fitted values, by statin use, for the interaction model. The points form a wide band with no curve, centered slightly above zero without statins and clearly below zero with statins.](hers-linear-models_files/figure-revealjs/unnamed-chunk-22-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 2.3: Residuals vs fitted values for hers_lm2 (interaction model)")
@@ -937,8 +933,7 @@ We repeat the same checks for the [interaction](../chapters/Intro-to-GLMs.llms.m
 > ggplot(hers_diag2, aes(sample = .resid)) +
 >   stat_qq() +
 >   stat_qq_line() +
->   facet_wrap(~statins, labeller = label_both) +
->   theme_bw()
+>   facet_wrap(~statins, labeller = label_both)
 > ```
 >
 > [![Normal QQ plots of the residuals in two panels, by statin use. In both panels the points follow the reference line in the middle and rise far above it at the right end.](hers-linear-models_files/figure-revealjs/unnamed-chunk-23-1.png)](hers-linear-models_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 2.4: QQ plot of residuals for hers_lm2 (interaction model)")

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -295,7 +295,6 @@ hodg2 |> print()
 > legend_guide <- guide_legend(ncol = 2)
 > km_model |>
 >   autoplot(conf.int = FALSE) +
->   theme_bw() +
 >   theme(
 >     legend.position = "bottom",
 >     legend.text = legend_text
@@ -381,7 +380,6 @@ km_and_cph <-
 >   ggplot(aes(x = time, y = surv, col = model)) +
 >   geom_step() +
 >   facet_wrap(~strata) +
->   theme_bw() +
 >   ylab("Survival probability, S(t) = P(T > t)") +
 >   xlab("Survival time (t, days)") +
 >   theme(legend.position = "bottom")
@@ -415,7 +413,6 @@ Also known as “complementary log-log (clog-log) survival curves”. In [Figure
 >     ggplot() +
 >     aes(x = .data$time, y = .data$cumhaz, col = .data$strata) +
 >     geom_step(linewidth = .5) +
->     theme_bw() +
 >     scale_x_continuous(
 >       trans = "log10",
 >       labels = tick_labels,
@@ -497,7 +494,6 @@ Now let’s overlay these [cumulative hazard](../chapters/intro-to-survival-anal
 >   ) +
 >   geom_step() +
 >   facet_wrap(~strata) +
->   theme_bw() +
 >   scale_y_continuous(
 >     trans = "log10",
 >     name = "Cumulative hazard H(t) (log scale)"
@@ -614,7 +610,6 @@ The nature of time-to-event data results in very wide [prediction intervals](htt
 > >     color = NULL,
 > >     shape = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom") +
 > >   ggplot2::guides(
 > >     color = two_rows,
@@ -930,7 +925,6 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 > >     linetype = NULL,
 > >     colour = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1257,7 +1251,6 @@ If the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimat
 >
 > autoplot(surv_csr, fun = "cumhaz") +
 >   geom_abline(intercept = 0, slope = 1, col = "red") +
->   theme_bw() +
 >   labs(x = "Cox-Snell residual", y = "Cumulative hazard")
 > ```
 >
@@ -1595,7 +1588,6 @@ The new model has better (lower) [AIC](https://morrison-lab.github.io/sds/model-
 > >     name = "Waiting time"
 > >   ) +
 > >   ggplot2::labs(x = "Waiting time (months)", y = "Martingale residual") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1699,7 +1691,6 @@ hodg_preds <- predict(hodg_cox2) # linear predictor
 >     ggplot(aes(x = lp, y = resid)) +
 >     geom_point() +
 >     geom_hline(yintercept = 0, linetype = "dashed") +
->     theme_bw() +
 >     labs(x = "Linear predictor", y = y_label)
 > }
 >
@@ -1996,7 +1987,6 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 >     ggplot(aes(x = obs, y = dfbeta)) +
 >     geom_point() +
 >     geom_hline(yintercept = 0, linetype = "dashed") +
->     theme_bw() +
 >     labs(x = "Observation index", y = y_label)
 > }
 >
@@ -2319,7 +2309,6 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > >     colour = "Disease",
 > >     linetype = "Disease"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -2415,7 +2404,6 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 > >     colour = "Disease",
 > >     linetype = "Disease"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -2543,7 +2531,6 @@ hodg3_lp  <- predict(hodg_cox3)
 >   geom_point() +
 >   geom_hline(yintercept = 0, linetype = "dashed") +
 >   facet_wrap(~coefficient, scales = "free_y") +
->   theme_bw() +
 >   labs(x = "Observation index", y = "dfbeta")
 > ```
 >
@@ -2725,7 +2712,6 @@ cox.zph(anderson_cox1)
 >
 > anderson_km_model |>
 >   autoplot(conf.int = FALSE) +
->   theme_bw() +
 >   theme(legend.position = "bottom") +
 >   labs(
 >     x = "Time (weeks)",
@@ -2760,7 +2746,6 @@ We can also look at the [cumulative hazard](../chapters/intro-to-survival-analys
 >     fun = "cumhaz",
 >     conf.int = FALSE
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom") +
 >   scale_y_log10(name = "Cumulative hazard H(t) (log scale)") +
 >   scale_x_log10(name = "Time (weeks, log scale)") +
@@ -4223,7 +4208,6 @@ The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fr
 >     y = "Cumulative incidence",
 >     color = "Event type", fill = "Event type"
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -4304,7 +4288,6 @@ A naive approach treats competing events as censored and uses the standard Kapla
 >     y = "Estimated probability of fracture",
 >     color = "Method", fill = "Method"
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -4596,7 +4579,6 @@ The Fine-Gray model:
 > >     y = "Cumulative incidence",
 > >     color = NULL, linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom", legend.box = "vertical")
 > > ```
 > >

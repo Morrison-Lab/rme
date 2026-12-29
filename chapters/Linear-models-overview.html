@@ -401,75 +401,15 @@ window.movedAnchors = {
 </script><link href="../site_libs/table1-1.0/table1_defaults.css" rel="stylesheet">
 <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -481,15 +421,35 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -501,25 +461,65 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1396,7 +1396,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-29: 20:12:29 (UTC)</p>
+      <p class="date">Last modified: 2026-12-29: 22:06:27 (UTC)</p>
     </div>
   </div>
   
@@ -1705,7 +1705,6 @@ Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vp
 <span>    colour <span class="op">=</span> <span class="st">"Gestational age (weeks)"</span>,</span>
 <span>    linetype <span class="op">=</span> <span class="st">"Gestational age (weeks)"</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-lm-general-form" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lm-general-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1836,7 +1835,6 @@ Table&nbsp;2.2: The <code>birthweight</code> <a href="https://morrison-lab.githu
 <span>    shape <span class="op">=</span> <span class="va">sex</span>,</span>
 <span>    col <span class="op">=</span> <span class="va">sex</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">xlab</a></span><span class="op">(</span><span class="st">"Gestational age (weeks)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">ylab</a></span><span class="op">(</span><span class="st">"Birthweight (grams)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -3125,8 +3123,7 @@ Table&nbsp;2.5: Coefficient interpretations, by model structure
 <span>    x <span class="op">=</span> <span class="st">"Gestational age (weeks)"</span>,</span>
 <span>    y <span class="op">=</span> <span class="st">"Mean birthweight (grams)"</span>,</span>
 <span>    colour <span class="op">=</span> <span class="st">"Sex"</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-coef-interp-procedure" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-coef-interp-procedure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.5: <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">Fitted</a> parallel-lines model for birthweight. The dashed segment has length <span class="math inline">\(\hat{\beta}_M = 163\)</span> grams. The step rises by <span class="math inline">\(\hat{\beta}_A = 120.9\)</span> grams in one week.
@@ -4047,7 +4044,6 @@ Table&nbsp;2.8: Interpretations of the <a href="../chapters/Intro-to-GLMs.html#d
 <span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">fit</span><span class="op">)</span></span>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">model</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="st">"Gestational age (weeks)"</span>,</span>
@@ -5187,7 +5183,6 @@ Table&nbsp;2.18: Mean LDL by physical-activity level, using polynomial contrasts
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">panel</span>, scales <span class="op">=</span> <span class="st">"free_y"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Gestational age (weeks)"</span>, y <span class="op">=</span> <span class="st">"Grams"</span>, colour <span class="op">=</span> <span class="st">"Sex"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-intxn-two-readings" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-intxn-two-readings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5912,23 +5907,70 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-61" class="callout-61-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-predicted-value" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.1 (Predicted value)</strong></span> In a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> <span class="math inline">\(\mathbb{p}(y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, the <strong>predicted value</strong> of <span class="math inline">\(y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the estimated mean of <span class="math inline">\(Y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
-<p><span id="eqn-5c52db5c" class="equation-anchor-auto"><span class="math display">\[\hat y \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 4.1 (Predicted value)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- wiktionary-link: wrong-sense: predicted value -->
+<p>The <strong>predicted value</strong> <span class="math inline">\(\hat{y}\)</span> of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> at the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of its <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> from a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a>:</p>
+<p><span id="eq-def-predicted-value"><span class="math display">\[\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \tag{4.8}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
-<hr>
-<p>For linear models, the <a href="#def-predicted-value">predicted value</a> can be straightforwardly calculated by multiplying each predictor value <span class="math inline">\(x_j\)</span> by its corresponding coefficient <span class="math inline">\(\beta_j\)</span> and adding up the results:</p>
-<p><span id="eqn-a1a228c1" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\hat y &amp;= {\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \\
-&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat\beta \\
-&amp;= \hat\beta_0\cdot 1 + \hat\beta_1 x_1 + ... + \hat\beta_p x_p
-\end{aligned}
-\]</span></span></p>
-<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callouty-titled callout callout-style-default callout-prp callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Prp</span><a href="#prp-predicted-value-linear" class="quarto-xref">Proposition&nbsp;4.1</a> (The predicted value of a linear regression model is a linear combination of the covariate values)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="prp-predicted-value-linear" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.1 (The predicted value of a linear regression model is a linear combination of the covariate values)</strong></span> In a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a> with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">estimated coefficients</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, the <a href="#def-predicted-value">predicted value</a> <span class="math inline">\(\hat{y}\)</span> at the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
+<p><span id="eq-predicted-value-linear"><span class="math display">\[\hat{y}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \tag{4.9}\]</span></span></p>
+<p>Here <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, x_1, \ldots, x_p)}^{\top}\)</span> starts with a 1 for the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {(\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_p)}^{\top}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-63" class="callout-63-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Start from <a href="#def-predicted-value" class="quarto-xref">Definition&nbsp;4.1</a>:</p>
+<p><span id="eq-prf-predicted-value-linear"><span class="math display">\[
+\begin{aligned}
+\hat{y}
+&amp;= {\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}
+&amp;&amp; \text{(definition of the predicted value)}
+\\
+&amp;= \hat{\beta}_0 + \hat{\beta}_1 x_1 + \cdots + \hat{\beta}_p x_p
+&amp;&amp; \text{(linear model, estimated coefficients)}
+\\
+&amp;= \hat{\beta}_0 \cdot 1 + \hat{\beta}_1 x_1 + \cdots + \hat{\beta}_p x_p
+&amp;&amp; \text{(multiply by 1)}
+\\
+&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+&amp;&amp; \text{(definition of the dot product)}
+\end{aligned}
+\tag{4.10}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5937,7 +5979,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
+<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-predicted-value-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.5 (Predicted birthweight of a boy born at 40 weeks)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5963,7 +6005,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= 3225.7
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{4.8}\]</span></span></p>
+\tag{4.11}\]</span></span></p>
 <p>Without rounding the coefficients, the answer is 3225.5 grams.</p>
 <p><code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> does the same calculation:</p>
 <div class="cell">
@@ -5978,7 +6020,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-65-contents" aria-controls="callout-65" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5987,17 +6029,19 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-63" class="callout-63-contents callout-collapse collapse show">
+<div id="callout-65" class="callout-65-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-fitted-value" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.2 (Fitted value)</strong></span> For a given dataset <span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})\)</span> and corresponding fitted model <span class="math inline">\(\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})\)</span>, the <strong>fitted value</strong> of <span class="math inline">\(y_i\)</span> is the predicted value (see <a href="#def-predicted-value" class="quarto-xref">Definition&nbsp;4.1</a>) of <span class="math inline">\(y\)</span> when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> using the estimated parameters <span class="math inline">\(\hat{\beta}\)</span>:</p>
-<p><span id="eqn-da8242d1" class="equation-anchor-auto"><span class="math display">\[\hat y_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\hat{\beta}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 4.2 (Fitted value)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- wiktionary-link: wrong-sense: fitted value -->
+<p>The <strong>fitted value</strong> <span class="math inline">\(\hat{y}_i\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> is the <a href="#def-predicted-value">predicted value</a> at that observation’s own <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span>, from a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a> that includes the observation:</p>
+<p><span id="eq-def-fitted-value"><span class="math display">\[\hat{y}_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} \tag{4.12}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6006,7 +6050,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
+<div id="callout-66" class="callout-66-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-fitted-values-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.6 (Fitted values for the birthweight data)</strong></span> <span class="callouty-title-only"></span></p>
@@ -6038,7 +6082,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-65-contents" aria-controls="callout-65" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6047,12 +6091,12 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-65" class="callout-65-contents callout-collapse collapse show">
+<div id="callout-67" class="callout-67-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-fitted-vs-predicted" class="proof remark">
 <p><span class="proof-title"><em>Remark 4.1</em> (Fitted values versus predicted values). </span><span class="callouty-title-only"></span></p>
 <!-- one-point-remark-ok: the paragraphs all explain the single contrast between fitted and predicted values -->
-<p><a href="#def-fitted-value">Fitted values</a> and predicted values use the same formula, but they answer different questions:</p>
+<p><a href="#def-fitted-value">Fitted values</a> and <a href="#def-predicted-value">predicted values</a> use the same formula, which is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> in a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a>, according to <a href="#prp-predicted-value-linear" class="quarto-xref">Proposition&nbsp;4.1</a>. However, they answer different questions:</p>
 <ul>
 <li>A <strong>fitted value</strong> <span class="math inline">\(\hat{y}_i\)</span> describes an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> that is already in the dataset. Its <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y_{i}\)</span> helped determine <span class="math inline">\(\hat{\beta}\)</span>, so the model has already “seen” <span class="math inline">\(y_{i}\)</span>.</li>
 <li>A <strong>predicted value</strong> <span class="math inline">\(\hat{y}\)</span> describes a new or hypothetical observation with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose outcome was not used to estimate <span class="math inline">\(\hat{\beta}\)</span> (and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> need not match any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> in the data).</li>
@@ -6063,7 +6107,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-68-contents" aria-controls="callout-68" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6072,7 +6116,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-66" class="callout-66-contents callout-collapse collapse show">
+<div id="callout-68" class="callout-68-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-fitted-vs-predicted-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.7 (Fitted versus predicted value for one <code>birthweight</code> observation)</strong></span> Take the first observation in the <code>birthweight</code> data. Its fitted value comes from <code>bw_lm1</code>, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:</p>
@@ -6099,7 +6143,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 </section></section><section id="exercises" class="level1 unnumbered"><h1 class="unnumbered">Exercises</h1>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-69-contents" aria-controls="callout-69" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6108,59 +6152,12 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-67" class="callout-67-contents callout-collapse collapse show">
+<div id="callout-69" class="callout-69-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-linreg-lik" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4.1 (Likelihood for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#ref-kleinbaum2014applied" role="doc-biblioref">[7]</a></span>, Chapter 6, and <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[1]</a></span>, Chapter 6)</p>
 <p>Suppose <span class="math inline">\(y_i \mid x_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)\)</span>, where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 <p>State the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> <span class="math inline">\(\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for observed data <span class="math inline">\((y_i, x_i)\)</span>, <span class="math inline">\(i = 1, \ldots, n\)</span>. <!-- check-term-links: allow: "data" is ordinary English here --></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-68-contents" aria-controls="callout-68" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span>Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-68" class="callout-68-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-solution"><span class="math display">\[
-\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-= \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
-  {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-\tag{4.9}\]</span></span></p>
-<p>where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-69-contents" aria-controls="callout-69" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;4.2</a> (Log-likelihood for simple linear regression)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-69" class="callout-69-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-prac-linreg-lik-log" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.2 (Log-likelihood for simple linear regression)</strong></span> Consider the model and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of <a href="#exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;4.1</a>, and let <span class="math inline">\(\operatorname{RSS}= \sum_{i=1}^{n} (y_i - \mu_i)^2\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of this model simplifies to</p>
-<p><span id="eq-prac-linreg-lik-simplified"><span class="math display">\[
-\ell
-= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
-  - \frac{1}{2\sigma^2}\operatorname{RSS}.
-\tag{4.10}\]</span></span></p>
-<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;4.10</a>.</p>
 </div>
 </div>
 </div>
@@ -6178,18 +6175,12 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-70" class="callout-70-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-log-solution"><span class="math display">\[
-\begin{aligned}
-\ell
-&amp;= \sum_{i=1}^{n} {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}
-\\
-&amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
-   - \frac{1}{2\sigma^2}\sum_{i=1}^{n} (y_i - \mu_i)^2
-\\
-&amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
-   - \frac{\operatorname{RSS}}{2\sigma^2}
-\end{aligned}
-\tag{4.11}\]</span></span></p>
+<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-solution"><span class="math display">\[
+\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+= \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
+  {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
+\tag{4.13}\]</span></span></p>
+<p>where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 </div>
 </div>
 </div>
@@ -6200,15 +6191,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-linreg-lik-ols" class="quarto-xref">Exercise&nbsp;4.3</a> (Maximizing the log-likelihood over the coefficients)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;4.2</a> (Log-likelihood for simple linear regression)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-71" class="callout-71-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-linreg-lik-ols" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.3 (Maximizing the log-likelihood over the coefficients)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell\)</span> of <a href="#exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;4.2</a>, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
-<p>Explain why maximizing <span class="math inline">\(\ell\)</span> over the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\((\beta_0, \beta_1)\)</span> is equivalent to minimizing <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
+<div id="exr-prac-linreg-lik-log" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.2 (Log-likelihood for simple linear regression)</strong></span> Consider the model and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of <a href="#exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;4.1</a>, and let <span class="math inline">\(\operatorname{RSS}= \sum_{i=1}^{n} (y_i - \mu_i)^2\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of this model simplifies to</p>
+<p><span id="eq-prac-linreg-lik-simplified"><span class="math display">\[
+\ell
+= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
+  - \frac{1}{2\sigma^2}\operatorname{RSS}.
+\tag{4.14}\]</span></span></p>
+<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;4.14</a>.</p>
 </div>
 </div>
 </div>
@@ -6226,36 +6222,37 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-72" class="callout-72-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>Since <span class="math inline">\(-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\)</span> does not depend on <span class="math inline">\(\beta_0\)</span> or <span class="math inline">\(\beta_1\)</span>, and <span class="math inline">\(\sigma^2 &gt; 0\)</span>, maximizing <span class="math inline">\(\ell\)</span> over <span class="math inline">\((\beta_0, \beta_1)\)</span> is equivalent to maximizing <span class="math inline">\(-\frac{\operatorname{RSS}}{2\sigma^2}\)</span>, which is equivalent to minimizing <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
-<p>This equivalence shows that for Gaussian errors, the <strong><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimator</a></strong> equals the <strong><a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares</a> estimator</strong>.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-log-solution"><span class="math display">\[
+\begin{aligned}
+\ell
+&amp;= \sum_{i=1}^{n} {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}{\operatorname{exp}\mathopen{}\left\{-\frac{(y_i-\mu_i)^2}{2\sigma^2}\right\}\mathclose{}}\right\}\mathclose{}}
+\\
+&amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
+   - \frac{1}{2\sigma^2}\sum_{i=1}^{n} (y_i - \mu_i)^2
+\\
+&amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
+   - \frac{\operatorname{RSS}}{2\sigma^2}
+\end{aligned}
+\tag{4.15}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
-<hr>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-73-contents" aria-controls="callout-73" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;4.4</a> (Score equations for simple linear regression)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-linreg-lik-ols" class="quarto-xref">Exercise&nbsp;4.3</a> (Maximizing the log-likelihood over the coefficients)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-73" class="callout-73-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-linreg-score" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.4 (Score equations for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[1]</a></span>, Chapter 6)</p>
-<p>Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> from <a href="#exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;4.1</a>.</p>
-<p>Show that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> <span class="math inline">\(\frac{\partial \ell}{\partial \beta_0} = 0\)</span> and <span class="math inline">\(\frac{\partial \ell}{\partial \beta_1} = 0\)</span> are equivalent to the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a>:</p>
-<p><span id="eq-prac-linreg-normal-equations"><span class="math display">\[
-\begin{aligned}
-\sum_{i=1}^ny_i &amp;= n\hat{\beta}_0 + \hat{\beta}_1 \sum_{i=1}^nx_i
-\\
-\sum_{i=1}^nx_i y_i &amp;= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
-\end{aligned}
-\tag{4.12}\]</span></span></p>
+<div id="exr-prac-linreg-lik-ols" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.3 (Maximizing the log-likelihood over the coefficients)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell\)</span> of <a href="#exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;4.2</a>, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
+<p>Explain why maximizing <span class="math inline">\(\ell\)</span> over the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\((\beta_0, \beta_1)\)</span> is equivalent to minimizing <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -6273,72 +6270,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-74" class="callout-74-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><a href="#exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;4.1</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></p>
-<p><span id="eq-prac-linreg-score-loglik"><span class="math display">\[
-\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
-       - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-\tag{4.13}\]</span></span></p>
-<p><strong>Score with respect to <span class="math inline">\(\beta_0\)</span>:</strong></p>
-<p><span id="eq-prac-linreg-score-intercept"><span class="math display">\[
-\begin{aligned}
-\frac{\partial \ell}{\partial \beta_0}
-&amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-&amp;&amp; \text{(first term is free of } \beta_0 \text{)}
-\\
-&amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-1)
-&amp;&amp; \text{(chain rule)}
-\\
-&amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(cancel the 2 and the signs)}
-\end{aligned}
-\tag{4.14}\]</span></span></p>
-<p>Setting this score to zero gives the first <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equation</a>:</p>
-<p><span id="eq-prac-linreg-first-normal"><span class="math display">\[
-\begin{aligned}
-0 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(score equation)}
-\\
-0 &amp;= \sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(multiply by } \sigma^2\text{)}
-\\
-0 &amp;= \sum_{i=1}^ny_i - n\beta_0 - \beta_1\sum_{i=1}^nx_i
-&amp;&amp; \text{(split the sum)}
-\\
-\sum_{i=1}^ny_i &amp;= n\beta_0 + \beta_1\sum_{i=1}^nx_i
-&amp;&amp; \text{(rearrange)}
-\end{aligned}
-\tag{4.15}\]</span></span></p>
-<p><strong>Score with respect to <span class="math inline">\(\beta_1\)</span>:</strong></p>
-<p><span id="eq-prac-linreg-score-slope"><span class="math display">\[
-\begin{aligned}
-\frac{\partial \ell}{\partial \beta_1}
-&amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_1}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-&amp;&amp; \text{(first term is free of } \beta_1 \text{)}
-\\
-&amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-x_i)
-&amp;&amp; \text{(chain rule)}
-\\
-&amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(cancel the 2 and the signs)}
-\end{aligned}
-\tag{4.16}\]</span></span></p>
-<p>Setting this score to zero gives the second normal equation:</p>
-<p><span id="eq-prac-linreg-second-normal"><span class="math display">\[
-\begin{aligned}
-0 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(score equation)}
-\\
-0 &amp;= \sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(multiply by } \sigma^2\text{)}
-\\
-0 &amp;= \sum_{i=1}^nx_i y_i - \beta_0\sum_{i=1}^nx_i - \beta_1\sum_{i=1}^nx_i^2
-&amp;&amp; \text{(distribute and split the sum)}
-\\
-\sum_{i=1}^nx_i y_i &amp;= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
-&amp;&amp; \text{(rearrange)}
-\end{aligned}
-\tag{4.17}\]</span></span></p>
-<p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
+<p><span class="proof-title"><em>Solution</em>. </span>Since <span class="math inline">\(-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\)</span> does not depend on <span class="math inline">\(\beta_0\)</span> or <span class="math inline">\(\beta_1\)</span>, and <span class="math inline">\(\sigma^2 &gt; 0\)</span>, maximizing <span class="math inline">\(\ell\)</span> over <span class="math inline">\((\beta_0, \beta_1)\)</span> is equivalent to maximizing <span class="math inline">\(-\frac{\operatorname{RSS}}{2\sigma^2}\)</span>, which is equivalent to minimizing <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
+<p>This equivalence shows that for Gaussian errors, the <strong><a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimator</a></strong> equals the <strong><a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares</a> estimator</strong>.</p>
 </div>
 </div>
 </div>
@@ -6350,22 +6283,23 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-slr-closed-form" class="quarto-xref">Exercise&nbsp;4.5</a> (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[3]</a></span>, Chapter 4))
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;4.4</a> (Score equations for simple linear regression)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-75" class="callout-75-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-slr-closed-form" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.5 (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[3]</a></span>, Chapter 4))</strong></span> Using the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations">normal equations</a> from <a href="#exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;4.4</a>, show that the closed-form solutions are:</p>
-<p><span id="eqn-626322b0" class="equation-anchor-auto"><span class="math display">\[
+<div id="exr-prac-linreg-score" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.4 (Score equations for simple linear regression)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[1]</a></span>, Chapter 6)</p>
+<p>Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> from <a href="#exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;4.1</a>.</p>
+<p>Show that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> <span class="math inline">\(\frac{\partial \ell}{\partial \beta_0} = 0\)</span> and <span class="math inline">\(\frac{\partial \ell}{\partial \beta_1} = 0\)</span> are equivalent to the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a>:</p>
+<p><span id="eq-prac-linreg-normal-equations"><span class="math display">\[
 \begin{aligned}
-\hat\beta_1 &amp;= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
-                    {\sum_{i=1}^n (x_i - \bar{x})^2}
+\sum_{i=1}^ny_i &amp;= n\hat{\beta}_0 + \hat{\beta}_1 \sum_{i=1}^nx_i
 \\
-\hat\beta_0 &amp;= \bar{y} - \hat\beta_1\bar{x}
+\sum_{i=1}^nx_i y_i &amp;= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
 \end{aligned}
-\]</span></span></p>
+\tag{4.16}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6383,12 +6317,122 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-76" class="callout-76-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span><a href="#exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;4.1</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></p>
+<p><span id="eq-prac-linreg-score-loglik"><span class="math display">\[
+\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
+       - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+\tag{4.17}\]</span></span></p>
+<p><strong>Score with respect to <span class="math inline">\(\beta_0\)</span>:</strong></p>
+<p><span id="eq-prac-linreg-score-intercept"><span class="math display">\[
+\begin{aligned}
+\frac{\partial \ell}{\partial \beta_0}
+&amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+&amp;&amp; \text{(first term is free of } \beta_0 \text{)}
+\\
+&amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-1)
+&amp;&amp; \text{(chain rule)}
+\\
+&amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+&amp;&amp; \text{(cancel the 2 and the signs)}
+\end{aligned}
+\tag{4.18}\]</span></span></p>
+<p>Setting this score to zero gives the first <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equation</a>:</p>
+<p><span id="eq-prac-linreg-first-normal"><span class="math display">\[
+\begin{aligned}
+0 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+&amp;&amp; \text{(score equation)}
+\\
+0 &amp;= \sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
+&amp;&amp; \text{(multiply by } \sigma^2\text{)}
+\\
+0 &amp;= \sum_{i=1}^ny_i - n\beta_0 - \beta_1\sum_{i=1}^nx_i
+&amp;&amp; \text{(split the sum)}
+\\
+\sum_{i=1}^ny_i &amp;= n\beta_0 + \beta_1\sum_{i=1}^nx_i
+&amp;&amp; \text{(rearrange)}
+\end{aligned}
+\tag{4.19}\]</span></span></p>
+<p><strong>Score with respect to <span class="math inline">\(\beta_1\)</span>:</strong></p>
+<p><span id="eq-prac-linreg-score-slope"><span class="math display">\[
+\begin{aligned}
+\frac{\partial \ell}{\partial \beta_1}
+&amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_1}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
+&amp;&amp; \text{(first term is free of } \beta_1 \text{)}
+\\
+&amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-x_i)
+&amp;&amp; \text{(chain rule)}
+\\
+&amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+&amp;&amp; \text{(cancel the 2 and the signs)}
+\end{aligned}
+\tag{4.20}\]</span></span></p>
+<p>Setting this score to zero gives the second normal equation:</p>
+<p><span id="eq-prac-linreg-second-normal"><span class="math display">\[
+\begin{aligned}
+0 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+&amp;&amp; \text{(score equation)}
+\\
+0 &amp;= \sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
+&amp;&amp; \text{(multiply by } \sigma^2\text{)}
+\\
+0 &amp;= \sum_{i=1}^nx_i y_i - \beta_0\sum_{i=1}^nx_i - \beta_1\sum_{i=1}^nx_i^2
+&amp;&amp; \text{(distribute and split the sum)}
+\\
+\sum_{i=1}^nx_i y_i &amp;= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
+&amp;&amp; \text{(rearrange)}
+\end{aligned}
+\tag{4.21}\]</span></span></p>
+<p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-77-contents" aria-controls="callout-77" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-slr-closed-form" class="quarto-xref">Exercise&nbsp;4.5</a> (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[3]</a></span>, Chapter 4))
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-77" class="callout-77-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-prac-slr-closed-form" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.5 (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[3]</a></span>, Chapter 4))</strong></span> Using the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations">normal equations</a> from <a href="#exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;4.4</a>, show that the closed-form solutions are:</p>
+<p><span id="eqn-626322b0" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+\hat\beta_1 &amp;= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
+                    {\sum_{i=1}^n (x_i - \bar{x})^2}
+\\
+\hat\beta_0 &amp;= \bar{y} - \hat\beta_1\bar{x}
+\end{aligned}
+\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-78-contents" aria-controls="callout-78" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-78" class="callout-78-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>Start from the two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> in <a href="#exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;4.4</a>. Divide both sides of the first one by <span class="math inline">\(n\)</span>:</p>
 <p><span id="eq-slr-intercept-from-normal-eq"><span class="math display">\[
 {\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
 \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-\tag{4.18}\]</span></span></p>
+\tag{4.22}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
 <p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
@@ -6402,20 +6446,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 &amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\tag{4.19}\]</span></span></p>
+\tag{4.23}\]</span></span></p>
 <p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
 <p><span id="eq-slr-slope-closed-form"><span class="math display">\[
 \hat{\beta}_{1}
 = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-\tag{4.20}\]</span></span></p>
+\tag{4.24}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <hr>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-77-contents" aria-controls="callout-77" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-79-contents" aria-controls="callout-79" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6424,14 +6468,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-77" class="callout-77-contents callout-collapse collapse show">
+<div id="callout-79" class="callout-79-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4.6 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#ref-kleinbaum2014applied" role="doc-biblioref">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[3]</a></span>, Chapter 4)</p>
 <p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="#def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
 \mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-\tag{4.21}\]</span></span></p>
+\tag{4.25}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -6453,43 +6497,6 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-78-contents" aria-controls="callout-78" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span>Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-78" class="callout-78-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{0} = 55\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean diastolic blood pressure among non-smokers (<span class="math inline">\(C = 0\)</span>) aged zero (<span class="math inline">\(A = 0\)</span>). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-79-contents" aria-controls="callout-79" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-coef-interp-age" class="quarto-xref">Exercise&nbsp;4.7</a> (Interpreting the age coefficient)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-79" class="callout-79-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-prac-coef-interp-age" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.7 (Interpreting the age coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;4.6</a>.</p>
-<p>Interpret <span class="math inline">\(\hat{\beta}_{A}\)</span>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-80-contents" aria-controls="callout-80" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -6502,7 +6509,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-80" class="callout-80-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{A} = 0.4\)</span> mmHg/year is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{0} = 55\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean diastolic blood pressure among non-smokers (<span class="math inline">\(C = 0\)</span>) aged zero (<span class="math inline">\(A = 0\)</span>). This prediction is an extrapolation beyond the observed range of ages and may not be a meaningful quantity on its own.</p>
 </div>
 </div>
 </div>
@@ -6513,15 +6520,15 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-coef-interp-smoking" class="quarto-xref">Exercise&nbsp;4.8</a> (Interpreting the smoking coefficient)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-coef-interp-age" class="quarto-xref">Exercise&nbsp;4.7</a> (Interpreting the age coefficient)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-81" class="callout-81-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-coef-interp-smoking" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.8 (Interpreting the smoking coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;4.6</a>.</p>
-<p>Interpret <span class="math inline">\(\hat{\beta}_{C}\)</span>.</p>
+<div id="exr-prac-coef-interp-age" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.7 (Interpreting the age coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;4.6</a>.</p>
+<p>Interpret <span class="math inline">\(\hat{\beta}_{A}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -6539,7 +6546,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-82" class="callout-82-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{C} = 6\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean <a href="#def-coef-interp-procedure">difference</a> in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{A} = 0.4\)</span> mmHg/year is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean increase in diastolic blood pressure per one-year increase in age, holding smoking status constant. Or equivalently: among people of the same smoking status, those who are one year older have, on average, 0.4 mmHg higher diastolic blood pressure.</p>
 </div>
 </div>
 </div>
@@ -6550,15 +6557,15 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-coef-interp-predict" class="quarto-xref">Exercise&nbsp;4.9</a> (Predicting mean blood pressure)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-coef-interp-smoking" class="quarto-xref">Exercise&nbsp;4.8</a> (Interpreting the smoking coefficient)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-83" class="callout-83-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-coef-interp-predict" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.9 (Predicting mean blood pressure)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;4.6</a>.</p>
-<p><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">Predict</a> mean diastolic blood pressure for a 50-year-old smoker.</p>
+<div id="exr-prac-coef-interp-smoking" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.8 (Interpreting the smoking coefficient)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;4.6</a>.</p>
+<p>Interpret <span class="math inline">\(\hat{\beta}_{C}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -6576,15 +6583,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div id="callout-84" class="callout-84-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-coef-interp-predict-solution"><span class="math display">\[
-\begin{aligned}
-{\hat{\mu}\mathopen{}\left(a = 50, c = 1\right)\mathclose{}}
-&amp;= \hat{\beta}_{0} + \hat{\beta}_{A} \cdot 50 + \hat{\beta}_{C} \cdot 1 &amp;&amp; \text{(fitted model)}
-\\ &amp;= 55 + 0.4 \cdot 50 + 6 \cdot 1 &amp;&amp; \text{(substitute the estimates)}
-\\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
-\\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
-\end{aligned}
-\tag{4.22}\]</span></span></p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\hat{\beta}_{C} = 6\)</span> mmHg is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean <a href="#def-coef-interp-procedure">difference</a> in diastolic blood pressure between current smokers and non-smokers of the same age. Smokers have, on average, 6 mmHg higher diastolic blood pressure than non-smokers of the same age.</p>
 </div>
 </div>
 </div>
@@ -6595,15 +6594,15 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-coef-interp-assumption" class="quarto-xref">Exercise&nbsp;4.10</a> (Assumption about age and smoking)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-coef-interp-predict" class="quarto-xref">Exercise&nbsp;4.9</a> (Predicting mean blood pressure)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-85" class="callout-85-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-coef-interp-assumption" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.10 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;4.6</a>.</p>
-<p>What does the model assume about how the relationship between age and blood pressure differs between smokers and non-smokers?</p>
+<div id="exr-prac-coef-interp-predict" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.9 (Predicting mean blood pressure)</strong></span> Use the model and <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;4.6</a>.</p>
+<p><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">Predict</a> mean diastolic blood pressure for a 50-year-old smoker.</p>
 </div>
 </div>
 </div>
@@ -6619,6 +6618,51 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-86" class="callout-86-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-coef-interp-predict-solution"><span class="math display">\[
+\begin{aligned}
+{\hat{\mu}\mathopen{}\left(a = 50, c = 1\right)\mathclose{}}
+&amp;= \hat{\beta}_{0} + \hat{\beta}_{A} \cdot 50 + \hat{\beta}_{C} \cdot 1 &amp;&amp; \text{(fitted model)}
+\\ &amp;= 55 + 0.4 \cdot 50 + 6 \cdot 1 &amp;&amp; \text{(substitute the estimates)}
+\\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
+\\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
+\end{aligned}
+\tag{4.26}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-87-contents" aria-controls="callout-87" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-coef-interp-assumption" class="quarto-xref">Exercise&nbsp;4.10</a> (Assumption about age and smoking)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-87" class="callout-87-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-prac-coef-interp-assumption" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.10 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;4.6</a>.</p>
+<p>What does the model assume about how the relationship between age and blood pressure differs between smokers and non-smokers?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-88-contents" aria-controls="callout-88" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-88" class="callout-88-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="#def-lm-general-form">linear regression model</a> assumes that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope of</a> mean blood pressure with respect to age is the same (<span class="math inline">\(\beta_A\)</span>, <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> as 0.4 mmHg/year) for both smokers and non-smokers (<em>parallel slopes</em> or <em>no <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a></em>). An <a href="../chapters/Intro-to-GLMs.html#def-interaction-term">interaction term</a> <span class="math inline">\(a \cdot c\)</span>, with its own <a href="../chapters/Intro-to-GLMs.html#def-interaction-coefficient">interaction coefficient</a> <span class="math inline">\(\beta_{AC}\)</span>, would be needed to allow different slopes.</p>

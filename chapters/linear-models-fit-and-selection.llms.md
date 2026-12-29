@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -331,16 +331,17 @@ We call this model the **full**, **maximal**, or **saturated** model for this da
 >
 > **Definition 1.2 (Saturated model (full model, maximal model))**
 >
-> Consider a dataset with $q$ distinct covariate patterns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_q$, and an outcome distribution family (for example, Gaussian, Bernoulli, or Poisson). The **[saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model)** for that dataset and family (also called the **full model** or **maximal model**) gives each distinct covariate pattern its own free mean parameter:
+> Consider a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_q$, and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) family (for example, Gaussian, Bernoulli, or Poisson). The **[saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model)** for that dataset and family, also called the **full model** or **maximal model**, gives each distinct covariate pattern its own free [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) [\[7, p. 86\]](#ref-dobson4e):
 >
-> $${\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right]\mathclose{}} \stackrel{\text{def}}{=}\mu_k,
-> \quad k = 1, \ldots, q,$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right]\mathclose{}}} \stackrel{\text{def}}{=}\mu_k,
+> \quad k = 1, \ldots, q
+> \tag{1.3}$$
 >
-> plus any dispersion parameter of the family (such as $\sigma^2$ for the Gaussian family), shared by all patterns [\[7, Ch. 5\]](#ref-dobson4e).
+> Any [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) of the family, such as $\sigma^2$ for the Gaussian family, is shared by all patterns.
 
 The term “full model” has a second use: in model selection, it often means the model that includes all candidate predictors [\[7, Ch. 6\]](#ref-dobson4e). That model is generally smaller than the saturated model, which has one free mean parameter per covariate pattern.
 
-[Definition 1.2](#def-saturated-model) describes a model structure. When the saturated model is fit by maximum likelihood in the Gaussian, Bernoulli, or Poisson family, the estimate $\hat{\mu}_k$ is the sample mean of the outcomes among the observations with pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k$, so the saturated model reproduces every observed pattern mean exactly.
+[Definition 1.2](#def-saturated-model) describes a model structure. It does not say how to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean parameters.
 
 > **NOTE:**
 >
@@ -381,8 +382,7 @@ The term “full model” has a second use: in model selection, it often means t
 > >     fun = mean, geom = "crossbar", width = 0.3, color = "#D55E00"
 > >   ) +
 > >   ggplot2::geom_point(size = 2) +
-> >   ggplot2::labs(x = "Covariate x", y = "Outcome y") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Covariate x", y = "Outcome y")
 > > ```
 > >
 > > [![Six dots, two at each covariate value 0, 1, and 2. A short horizontal bar halfway between each pair marks its mean. The bars are at 2, 6, and 7, and a dashed straight line misses all three.](linear-models-fit-and-selection_files/figure-revealjs/saturated-model-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/saturated-model-plot-1.png "Figure 1.1: Six hypothetical observations (dots). The bars mark the fitted values of the saturated model, and the dashed line is the least-squares straight line.")
@@ -397,9 +397,101 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > For the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) as [Example 1.2](#exm-saturated-model), the [simple linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) ${{\mathbb{E}\mathopen{}\left[Y \mid X= x\right]\mathclose{}}} = \beta_0 + \beta_1 x$ has only two mean [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), fewer than the three [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The three [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) in [Table 1.4](#tbl-saturated-model) do not lie on a straight line: the first two [differ](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) by 4, and the last two differ by 1. So no choice of $\beta_0$ and $\beta_1$ reproduces all three means, and this model is not saturated. The dashed line in [Figure 1.1](#fig-saturated-model) shows its [least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit.
 
+> **NOTE:**
+>
+> **Theorem 1.1 (The Gaussian saturated model estimates each pattern’s mean by its sample mean)** Suppose that the [saturated model](#def-saturated-model) for a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) with a common [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let $y_{k1}, \ldots, y_{km_k}$ be the outcomes of the $m_k$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k$. Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu_k$ is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${{\bar{y}}_{k}}$ of those outcomes:
+>
+> $$\hat{\mu}_k = {{\bar{y}}_{k}} \tag{1.4}$$
+
+> **NOTE:**
+>
+> *Proof*. For [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) with a common [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) are the values that [minimize the residual sum of squares](https://morrison-lab.github.io/sds/least-squares-likelihood.html#cor-mle-ols). In the [saturated model](#def-saturated-model), that [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) has one part for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern):
+>
+> $$\operatorname{RSS}\mathopen{}\left(\mu_1, \ldots, \mu_q\right)\mathclose{} = \sum_{k=1}^{q} \sum_{j=1}^{m_k} {\mathopen{}\left(y_{kj} - \mu_k\right)\mathclose{}}^{2} \tag{1.5}$$
+>
+> Each part contains only its own mean $\mu_k$, so each part can be minimized separately. Part $k$ has this [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
+>
+> $$\begin{aligned}
+> &\frac{\partial}{\partial \mu_k} \sum_{j=1}^{m_k} {\mathopen{}\left(y_{kj} - \mu_k\right)\mathclose{}}^{2}
+> \\
+> &= \sum_{j=1}^{m_k} \frac{\partial}{\partial \mu_k} {\mathopen{}\left(y_{kj} - \mu_k\right)\mathclose{}}^{2}
+> && \text{(derivative of a sum)}
+> \\
+> &= \sum_{j=1}^{m_k} \mathopen{}\left(-2\right)\mathclose{} {\mathopen{}\left(y_{kj} - \mu_k\right)\mathclose{}}
+> && \text{(chain rule)}
+> \\
+> &= -2 \sum_{j=1}^{m_k} {\mathopen{}\left(y_{kj} - \mu_k\right)\mathclose{}}
+> && \text{(factor out } -2 \text{)}
+> \\
+> &= -2 \mathopen{}\left(\sum_{j=1}^{m_k} y_{kj} - m_k \mu_k\right)\mathclose{}
+> && \text{(sum of a difference)}
+> \\
+> &= -2 \mathopen{}\left(m_k {{\bar{y}}_{k}} - m_k \mu_k\right)\mathclose{}
+> && \text{(definition of the sample mean)}
+> \\
+> &= 2 m_k \mathopen{}\left(\mu_k - {{\bar{y}}_{k}}\right)\mathclose{} % <!-- check-macro-expansions: allow: a subtraction whose sign matters, not a deviation -->
+> && \text{(factor out } -m_k \text{)}
+> \end{aligned}
+> \tag{1.6}$$
+>
+> This derivative is negative when $\mu_k$ is less than ${{\bar{y}}_{k}}$, zero when they are equal, and positive when $\mu_k$ is greater. So part $k$ is smallest at $\mu_k = {{\bar{y}}_{k}}$.
+
+> **NOTE:**
+>
+> **Example 1.4 (The saturated birthweight model reproduces every pattern’s mean weight)** [Table 1.3](#tbl-bw-model-sat) shows the [saturated model](#def-saturated-model) for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), `lm_max`. This code compares its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) with the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) weight at each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) of sex and gestational age:
+>
+> Show R code
+>
+> ``` downlit
+> bw_fitted <- fitted(lm_max)
+> bw_saturated <-
+>   bw |>
+>   dplyr::mutate(fitted_value = bw_fitted)
+> bw_saturated |>
+>   dplyr::summarize(
+>     .by = c(sex, age),
+>     babies = dplyr::n(),
+>     mean_weight = mean(weight),
+>     fitted_value = dplyr::first(fitted_value)
+>   ) |>
+>   dplyr::arrange(sex, age)
+> ```
+>
+> The mean weight and the fitted value agree at every pattern, as [Theorem 1.1](#thm-saturated-gaussian-mle) says. [Figure 1.2](#fig-bw-saturated-means) shows the fitted values among the weights they average.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot2::ggplot(bw_saturated) +
+> >   ggplot2::aes(x = age) +
+> >   ggplot2::geom_errorbar(
+> >     ggplot2::aes(ymin = fitted_value, ymax = fitted_value),
+> >     color = "#D55E00",
+> >     linewidth = 1
+> >   ) +
+> >   ggplot2::geom_point(ggplot2::aes(y = weight)) +
+> >   ggplot2::facet_wrap(~sex) +
+> >   ggplot2::labs(x = "Gestational age (weeks)", y = "Birth weight (g)")
+> > ```
+> >
+> > [![Two panels, one for each sex, with birth weight against gestational age. Dots show single babies. A short bar at each age sits at the middle of that age's dots, and the heights of the bars do not follow a straight line.](linear-models-fit-and-selection_files/figure-revealjs/bw-saturated-means-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/bw-saturated-means-plot-1.png "Figure 1.2: Weights of the birthweight babies (dots). Each bar marks the fitted value of the saturated model for one covariate pattern.")
+> >
+> > Figure 1.2: Weights of the `birthweight` babies (dots). Each bar marks the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of the [saturated model](#def-saturated-model) for one [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+
+> **NOTE:**
+>
+> *Remark 1.1* (Bernoulli and Poisson saturated models also estimate each mean by a sample mean). [Theorem 1.1](#thm-saturated-gaussian-mle) is about the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) family, but the same [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in two other families:
+>
+> - **[Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli):** the estimate for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) is its [observed proportion of events](https://morrison-lab.github.io/sds/logistic-inference.html#thm-saturated-mle), which is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) that are 0 or 1.
+> - **[Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson):** the outcomes with one covariate pattern are a Poisson [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) with one mean, and the [estimate of that mean](https://morrison-lab.github.io/sds/intro-MLEs.html#exm-dist-mle-poisson) is the sample mean.
+>
+> So in all three families, the [saturated model](#def-saturated-model) reproduces every [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) pattern mean exactly.
+
 ------------------------------------------------------------------------
 
-[Figure 1.2](#fig-max-vs-intxn-fits) compares the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.2 (a)](#fig-max-vs-intxn-fits-intxn)) with the [saturated model](#def-saturated-model) ([Figure 1.2 (b)](#fig-max-vs-intxn-fits-max)) for the `birthweight` data.
+[Figure 1.3](#fig-max-vs-intxn-fits) compares the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.3 (a)](#fig-max-vs-intxn-fits-intxn)) with the [saturated model](#def-saturated-model) ([Figure 1.3 (b)](#fig-max-vs-intxn-fits-max)) for the `birthweight` data.
 
 > **NOTE:**
 >
@@ -409,7 +501,7 @@ The term “full model” has a second use: in model selection, it often means t
 > plot_PIs_and_CIs(bw, bw_lm2)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-10-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 1.2 (a): Model (linear with age:sex interaction)")
+> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-10-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-10-1.png "Figure 1.3 (a): Model (linear with age:sex interaction)")
 >
 > \(a\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
@@ -419,11 +511,11 @@ The term “full model” has a second use: in model selection, it often means t
 > plot_PIs_and_CIs(bw |> mutate(age = factor(age)), lm_max)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-11-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-11-1.png "Figure 1.2 (b): Saturated model")
+> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-11-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-11-1.png "Figure 1.3 (b): Saturated model")
 >
 > \(b\) Saturated model
 >
-> Figure 1.2: [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) and [saturated model](#def-saturated-model) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with confidence and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval)
+> Figure 1.3: [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) and [saturated model](#def-saturated-model) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with confidence and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval)
 
 ------------------------------------------------------------------------
 
@@ -455,7 +547,7 @@ $$\begin{aligned}
 &= 10.355374
 && \text{(substitute)}
 \end{aligned}
-\tag{1.3}$$
+\tag{1.7}$$
 
 where:
 
@@ -473,7 +565,7 @@ The corresponding p-value tells us whether there we have enough evidence to dete
 > Let $\ell_{\mathrm{sat}}$ be the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [saturated model](#def-saturated-model), and let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ be the maximized log-likelihood of a model $M$ with the same [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) family. The **[deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance)** of model $M$, also called the **residual deviance**, is:
 >
 > $$D \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}
-> \tag{1.4}$$
+> \tag{1.8}$$
 >
 > When the family has a dispersion parameter (such as $\sigma^2$ in a Gaussian model), both log-likelihoods are evaluated at the same value of that dispersion parameter.
 
@@ -485,7 +577,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 >
 > The **null model** is the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\beta_0$, the model’s [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) [\[7, p. 126\]](#ref-dobson4e):
 >
-> $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}} = \beta_0 \tag{1.5}$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}} = \beta_0 \tag{1.9}$$
 
 > **NOTE:**
 >
@@ -494,13 +586,13 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > The **[null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance)** $D_0$ is the [deviance](#def-deviance) of the [null model](#def-null-model):
 >
 > $$D_0 \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\mathrm{sat}} - \ell_0\right)\mathclose{}}
-> \tag{1.6}$$
+> \tag{1.10}$$
 >
 > where $\ell_0$ is the maximized log-likelihood of the null model [\[7, Ch. 5\]](#ref-dobson4e), [\[8\]](#ref-wiktionary_null), [\[9\]](#ref-wiktionary_deviance).
 
 > **NOTE:**
 >
-> **Example 1.4 (Residual and null deviance for a small dataset)** Use the six [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from [Example 1.2](#exm-saturated-model), and suppose that the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) is known to be $\sigma^2= 1$. [Figure 1.3](#fig-deviance-small-data) shows the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of three models for them: the [saturated model](#def-saturated-model), a [simple linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr), and the [null model](#def-null-model).
+> **Example 1.5 (Residual and null deviance for a small dataset)** Use the six [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from [Example 1.2](#exm-saturated-model), and suppose that the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) is known to be $\sigma^2= 1$. [Figure 1.4](#fig-deviance-small-data) shows the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of three models for them: the [saturated model](#def-saturated-model), a [simple linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr), and the [null model](#def-null-model).
 >
 > > **NOTE:**
 > >
@@ -546,18 +638,17 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > >   geom_point(aes(y = fitted), shape = 95, size = 8, color = "#D55E00") +
 > >   geom_point(position = dodge, size = 2) +
 > >   facet_wrap(~model) +
-> >   labs(x = "Covariate x", y = "Outcome y") +
-> >   theme_bw()
+> >   labs(x = "Covariate x", y = "Outcome y")
 > > ```
 > >
-> > [![Three panels with the same six dots, two at each covariate value. A vertical line joins each dot to its fitted value. The lines are short in the saturated panel, where the fitted values are 2, 6, and 7, a little longer for the straight line, and longest in the null panel, where every fitted value is 5.](linear-models-fit-and-selection_files/figure-revealjs/deviance-small-data-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/deviance-small-data-plot-1.png "Figure 1.3: Six hypothetical observations (dots) and their fitted values in three models (bars). The residual sum of squares of a model adds the squared lengths of its vertical lines.")
+> > [![Three panels with the same six dots, two at each covariate value. A vertical line joins each dot to its fitted value. The lines are short in the saturated panel, where the fitted values are 2, 6, and 7, a little longer for the straight line, and longest in the null panel, where every fitted value is 5.](linear-models-fit-and-selection_files/figure-revealjs/deviance-small-data-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/deviance-small-data-plot-1.png "Figure 1.4: Six hypothetical observations (dots) and their fitted values in three models (bars). The residual sum of squares of a model adds the squared lengths of its vertical lines.")
 > >
-> > Figure 1.3: Six hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) (dots) and their [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) in three models (bars). The [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of a model adds the squared lengths of its vertical lines.
+> > Figure 1.4: Six hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) (dots) and their [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) in three models (bars). The [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of a model adds the squared lengths of its vertical lines.
 >
 > For a fixed $\sigma^2$, the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) depends on the model only through its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$, as [Theorem 1 in Least Squares and Maximum Likelihood (Statistics for Data Science)](https://morrison-lab.github.io/sds/least-squares-likelihood.html#thm-gaussian-loglik-rss) says:
 >
 > $$\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{\operatorname{RSS}}{2\sigma^2}
-> \tag{1.7}$$
+> \tag{1.11}$$
 >
 > So the [deviance](#def-deviance) of each model is:
 >
@@ -575,7 +666,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > &= \frac{\operatorname{RSS}- \operatorname{RSS}_{\mathrm{sat}}}{\sigma^2}
 > \\ &\quad \text{(cancel the 2s)}
 > \end{aligned}
-> \tag{1.8}$$
+> \tag{1.12}$$
 >
 > **Saturated model:** the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are the pattern [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $2$, $6$, and $7$:
 >
@@ -587,7 +678,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > &= 6
 > \\ &\quad \text{(arithmetic)}
 > \end{aligned}
-> \tag{1.9}$$
+> \tag{1.13}$$
 >
 > **Simple linear regression model:** the [least-squares estimates](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) use ${\bar{x}}= 1$ and ${\bar{y}}= 30/6$, which is 5:
 >
@@ -605,7 +696,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > &= 2.5
 > && \text{(divide)}
 > \end{aligned}
-> \tag{1.10}$$
+> \tag{1.14}$$
 >
 > $$\begin{aligned}
 > \hat{\beta}_0
@@ -618,7 +709,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > &= 2.5
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{1.11}$$
+> \tag{1.15}$$
 >
 > The [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are $2.5$, $5$, and $7.5$ at $x= 0, 1, 2$:
 >
@@ -630,9 +721,9 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > &= 9
 > \\ &\quad \text{(arithmetic)}
 > \end{aligned}
-> \tag{1.12}$$
+> \tag{1.16}$$
 >
-> By [Equation 1.8](#eq-exm-deviance-rss), the [residual deviance](#def-deviance) is $(9 - 6)/1$, which is 3.
+> By [Equation 1.12](#eq-exm-deviance-rss), the [residual deviance](#def-deviance) is $(9 - 6)/1$, which is 3.
 >
 > **Null model:** the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) is ${\bar{y}}= 5$ for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation):
 >
@@ -644,9 +735,9 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > &= 34
 > \\ &\quad \text{(arithmetic)}
 > \end{aligned}
-> \tag{1.13}$$
+> \tag{1.17}$$
 >
-> By [Equation 1.8](#eq-exm-deviance-rss), the [null deviance](#def-null-deviance) is $(34 - 6)/1$, which is 28.
+> By [Equation 1.12](#eq-exm-deviance-rss), the [null deviance](#def-null-deviance) is $(34 - 6)/1$, which is 28.
 >
 > The straight line’s [residual deviance](#def-deviance) (3) is much smaller than the [null deviance](#def-null-deviance) (28): the straight line captures most of the variation in pattern [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) that the [null model](#def-null-model) misses.
 
@@ -674,7 +765,7 @@ lm0 |>
 
 ------------------------------------------------------------------------
 
-[Figure 1.4](#fig-null-model) compares the [null model](#def-null-model) ([Figure 1.4 (a)](#fig-fit-null-only)) with the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.4 (b)](#fig-fit-intxn-null-compare)).
+[Figure 1.5](#fig-null-model) compares the [null model](#def-null-model) ([Figure 1.5 (a)](#fig-fit-null-only)) with the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.5 (b)](#fig-fit-intxn-null-compare)).
 
 > **NOTE:**
 >
@@ -684,7 +775,7 @@ lm0 |>
 > plot_PIs_and_CIs(bw, lm0)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-15-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-15-1.png "Figure 1.4 (a): Null model")
+> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-15-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-15-1.png "Figure 1.5 (a): Null model")
 >
 > \(a\) Null model
 >
@@ -694,11 +785,11 @@ lm0 |>
 > plot_PIs_and_CIs(bw, bw_lm2)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-16-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-16-1.png "Figure 1.4 (b): Model (linear with age:sex interaction)")
+> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-16-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-16-1.png "Figure 1.5 (b): Model (linear with age:sex interaction)")
 >
 > \(b\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
-> Figure 1.4: [Null model](#def-null-model) and [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% confidence and prediction intervals.
+> Figure 1.5: [Null model](#def-null-model) and [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) for `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% confidence and prediction intervals.
 
 ------------------------------------------------------------------------
 
@@ -729,7 +820,7 @@ $$\begin{aligned}
 &= 35.106732
 && \text{(substitute)}
 \end{aligned}
-\tag{1.14}$$
+\tag{1.18}$$
 
 where:
 
@@ -748,7 +839,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 
 ------------------------------------------------------------------------
 
-[Figure 1.5](#fig-four-panel-bw-fits) shows four models for the `birthweight` data: the [null model](#def-null-model) ([Figure 1.5 (a)](#fig-fit-null)), the no-[interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.5 (b)](#fig-fit-nointxn)), the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.5 (c)](#fig-fit-intxn)), and the [saturated model](#def-saturated-model) ([Figure 1.5 (d)](#fig-fit-max)).
+[Figure 1.6](#fig-four-panel-bw-fits) shows four models for the `birthweight` data: the [null model](#def-null-model) ([Figure 1.6 (a)](#fig-fit-null)), the no-[interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.6 (b)](#fig-fit-nointxn)), the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model ([Figure 1.6 (c)](#fig-fit-intxn)), and the [saturated model](#def-saturated-model) ([Figure 1.6 (d)](#fig-fit-max)).
 
 > **NOTE:**
 >
@@ -758,7 +849,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 > plot_PIs_and_CIs(bw, lm0)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-20-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 1.5 (a): Null model")
+> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-20-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-20-1.png "Figure 1.6 (a): Null model")
 >
 > \(a\) Null model
 >
@@ -768,7 +859,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 > plot_PIs_and_CIs(bw, bw_lm1)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-21-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-21-1.png "Figure 1.5 (b): No-interactions model (parallel slopes)")
+> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-21-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-21-1.png "Figure 1.6 (b): No-interactions model (parallel slopes)")
 >
 > \(b\) No-interactions model (parallel slopes)
 >
@@ -778,7 +869,7 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 > plot_PIs_and_CIs(bw, bw_lm2)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-22-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 1.5 (c): Model (linear with age:sex interaction)")
+> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-22-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 1.6 (c): Model (linear with age:sex interaction)")
 >
 > \(c\) [Model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) (linear with age:sex [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction))
 >
@@ -788,19 +879,19 @@ This log-likelihood ratio statistic is called the **null deviance** ([Definition
 > plot_PIs_and_CIs(bw |> mutate(age = factor(age)), lm_max)
 > ```
 >
-> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-23-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 1.5 (d): Saturated model")
+> [![](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-23-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 1.6 (d): Saturated model")
 >
 > \(d\) Saturated model
 >
-> Figure 1.5: Four models for `birthweight` data, with 95% confidence and prediction intervals. The spectrum from null to saturated includes many other possible models, such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) models (with or without interactions) and generalized additive models (GAMs).
+> Figure 1.6: Four models for `birthweight` data, with 95% confidence and prediction intervals. The spectrum from null to saturated includes many other possible models, such as quadratic [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) models (with or without interactions) and generalized additive models (GAMs).
 
 ### 1.2.3 Gaussian Deviance vs. GLM Deviance
 
 The residual deviance is a general concept that applies to all [GLMs](../chapters/Intro-to-GLMs.llms.md#def-glm), including Gaussian linear regression. For any GLM, the [residual deviance](#def-deviance) is:
 
-$$D = 2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}} \tag{1.15}$$
+$$D = 2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}} \tag{1.19}$$
 
-where $\ell_{\mathrm{sat}}$ is the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [saturated model](#def-saturated-model) and ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ is the maximized log-likelihood of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model). However, [Equation 1.15](#eq-deviance-general) simplifies differently for each [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) family, and the resulting [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) have different null distributions.
+where $\ell_{\mathrm{sat}}$ is the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [saturated model](#def-saturated-model) and ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ is the maximized log-likelihood of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model). However, [Equation 1.19](#eq-deviance-general) simplifies differently for each [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) family, and the resulting [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) have different null distributions.
 
 #### Gaussian linear regression deviance
 
@@ -809,16 +900,16 @@ The maximized [Gaussian log-likelihood](../chapters/Linear-models-overview.llms.
 $${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}, \hat{\sigma}^2\right)\mathclose{}}
 = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}}
 - \frac{1}{2\hat{\sigma}^2} \sum_{i=1}^n{\mathopen{}\left(y_i - \hat{y}_i\right)\mathclose{}}^{2}
-\tag{1.16}$$
+\tag{1.20}$$
 
 The [saturated model](#def-saturated-model) has the same form, with its own [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
 
 > **NOTE:**
 >
-> **Theorem 1.1 (The deviance of a Gaussian linear model is its residual sum of squares in excess of the saturated model’s, divided by the variance)** Take a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$, and let $\operatorname{RSS}_{\text{sat}}$ be the residual sum of squares of the [saturated model](#def-saturated-model) for the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Evaluate both [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) at the same value $\hat{\sigma}^2$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error). Then the [deviance](#def-deviance) of the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) in excess of the [saturated model](#def-saturated-model)’s, divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
+> **Theorem 1.2 (The deviance of a Gaussian linear model is its residual sum of squares in excess of the saturated model’s, divided by the variance)** Take a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$, and let $\operatorname{RSS}_{\text{sat}}$ be the residual sum of squares of the [saturated model](#def-saturated-model) for the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Evaluate both [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) at the same value $\hat{\sigma}^2$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error). Then the [deviance](#def-deviance) of the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) in excess of the [saturated model](#def-saturated-model)’s, divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
 >
 > $$D = \frac{\operatorname{RSS}- \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
-> \tag{1.17}$$
+> \tag{1.21}$$
 
 > **NOTE:**
 >
@@ -850,11 +941,11 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > &= \frac{\operatorname{RSS}- \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
 > && \text{(combine the fractions)}
 > \end{aligned}
-> \tag{1.18}$$
+> \tag{1.22}$$
 
 > **NOTE:**
 >
-> **Example 1.5 (Deviances of the birthweight models)**
+> **Example 1.6 (Deviances of the birthweight models)**
 >
 > Show R code
 >
@@ -877,14 +968,14 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > #>          43.10           7.20           7.01           0.00
 > ```
 >
-> In the birthweight [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), some babies have the same sex and gestational age, so the [saturated model](#def-saturated-model) does not fit every baby exactly: its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is 423,783 squared grams. The [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) has a [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of 652,425 and a [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 32,621. By [Equation 1.17](#eq-gaussian-deviance), its [deviance](#def-deviance) is:
+> In the birthweight [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), some babies have the same sex and gestational age, so the [saturated model](#def-saturated-model) does not fit every baby exactly: its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is 423,783 squared grams. The [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) has a [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of 652,425 and a [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 32,621. By [Equation 1.21](#eq-gaussian-deviance), its [deviance](#def-deviance) is:
 >
 > $$D
 > = \frac{652{,}425 - 423{,}783}{32{,}621}
 > = 7.01
-> \tag{1.19}$$
+> \tag{1.23}$$
 >
-> [Figure 1.6](#fig-gaussian-deviance-bw) splits the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of four models into the two parts in [Theorem 1.1](#thm-gaussian-deviance). Only the upper part, which is $\hat{\sigma}^2 D$, differs between the models.
+> [Figure 1.7](#fig-gaussian-deviance-bw) splits the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of four models into the two parts in [Theorem 1.2](#thm-gaussian-deviance). Only the upper part, which is $\hat{\sigma}^2 D$, differs between the models.
 >
 > > **NOTE:**
 > >
@@ -909,20 +1000,20 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Stacked bar chart of the residual sum of squares of four birthweight models, in thousands of squared grams. Each bar has the same lower part, 424, for the saturated model. The whole bars are 1830, 659, 652, 424 for the null, no-interaction, interaction and saturated models.](linear-models-fit-and-selection_files/figure-revealjs/gaussian-deviance-bw-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/gaussian-deviance-bw-plot-1.png "Figure 1.6: Residual sums of squares of four birthweight models, split into the saturated model’s residual sum of squares and the excess over it")
+> > [![Stacked bar chart of the residual sum of squares of four birthweight models, in thousands of squared grams. Each bar has the same lower part, 424, for the saturated model. The whole bars are 1830, 659, 652, 424 for the null, no-interaction, interaction and saturated models.](linear-models-fit-and-selection_files/figure-revealjs/gaussian-deviance-bw-plot-1.png)](linear-models-fit-and-selection_files/figure-revealjs/gaussian-deviance-bw-plot-1.png "Figure 1.7: Residual sums of squares of four birthweight models, split into the saturated model’s residual sum of squares and the excess over it")
 > >
-> > Figure 1.6: [Residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of four birthweight models, split into the [saturated model](#def-saturated-model)’s [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and the excess over it
+> > Figure 1.7: [Residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of four birthweight models, split into the [saturated model](#def-saturated-model)’s [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and the excess over it
 
 > **NOTE:**
 >
-> **Corollary 1.1 (Without replicates, the deviance of a Gaussian linear model is its residual sum of squares divided by the variance)** If no two [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in [Theorem 1.1](#thm-gaussian-deviance) have the same [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), then the [deviance](#def-deviance) of the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
+> **Corollary 1.1 (Without replicates, the deviance of a Gaussian linear model is its residual sum of squares divided by the variance)** If no two [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in [Theorem 1.2](#thm-gaussian-deviance) have the same [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), then the [deviance](#def-deviance) of the [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
 >
 > $$D = \frac{\operatorname{RSS}}{\hat{\sigma}^2}
-> \tag{1.20}$$
+> \tag{1.24}$$
 
 > **NOTE:**
 >
-> *Proof*. The [saturated model](#def-saturated-model) then has one [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), so it fits every [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) exactly. Its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is therefore zero. Substituting this value into [Equation 1.17](#eq-gaussian-deviance):
+> *Proof*. The [saturated model](#def-saturated-model) then has one [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), so it fits every [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) exactly. Its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is therefore zero. Substituting this value into [Equation 1.21](#eq-gaussian-deviance):
 >
 > $$\begin{aligned}
 > D
@@ -935,11 +1026,11 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > &= \frac{\operatorname{RSS}}{\hat{\sigma}^2}
 > && \text{(subtract zero)}
 > \end{aligned}
-> \tag{1.21}$$
+> \tag{1.25}$$
 
 > **NOTE:**
 >
-> **Example 1.6 (The deviance of a line fitted to three points)**
+> **Example 1.7 (The deviance of a line fitted to three points)**
 >
 > Fit a line to the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $(x, y) = (0, 1), (1, 3), (2, 2)$, which have no [replicates](#def-replicates). The [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line is $\hat{y}= 1.5 + 0.5x$, so the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are $1.5$, $2$, and $2.5$, and:
 >
@@ -954,16 +1045,16 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > &= 1.5
 > && \text{(add)}
 > \end{aligned}
-> \tag{1.22}$$
+> \tag{1.26}$$
 >
-> If the known [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\sigma^2= 1$, then by [Equation 1.20](#eq-gaussian-deviance-no-replicates) the [deviance](#def-deviance) is $D = 1.5/1 = 1.5$.
+> If the known [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\sigma^2= 1$, then by [Equation 1.24](#eq-gaussian-deviance-no-replicates) the [deviance](#def-deviance) is $D = 1.5/1 = 1.5$.
 
 > **NOTE:**
 >
-> **Corollary 1.2 (The difference of two Gaussian deviances is the difference of the residual sums of squares divided by the variance)** Let two [Gaussian linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) have [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}_1$ and $\operatorname{RSS}_2$. Measure both models against one [saturated model](#def-saturated-model), with one [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) of all the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in the two models, and let their [deviances](#def-deviance) $D_1$ and $D_2$ use the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$. By [Theorem 1.1](#thm-gaussian-deviance), the difference of the two [deviances](#def-deviance) is the difference of the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss), divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
+> **Corollary 1.2 (The difference of two Gaussian deviances is the difference of the residual sums of squares divided by the variance)** Let two [Gaussian linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) have [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}_1$ and $\operatorname{RSS}_2$. Measure both models against one [saturated model](#def-saturated-model), with one [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) of all the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in the two models, and let their [deviances](#def-deviance) $D_1$ and $D_2$ use the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$. By [Theorem 1.2](#thm-gaussian-deviance), the difference of the two [deviances](#def-deviance) is the difference of the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss), divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$:
 >
 > $$D_1 - D_2 = \frac{\operatorname{RSS}_1 - \operatorname{RSS}_2}{\hat{\sigma}^2}
-> \tag{1.23}$$
+> \tag{1.27}$$
 
 > **NOTE:**
 >
@@ -978,7 +1069,7 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > &= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_2}{\hat{\sigma}^2}
 > && \text{(cancel } \operatorname{RSS}_{\text{sat}} \text{)}
 > \end{aligned}
-> \tag{1.24}$$
+> \tag{1.28}$$
 
 Because $\sigma^2$ is unknown and must be estimated, comparing deviances between two nested Gaussian models uses an **F-test**, which is exact under Gaussian assumptions. Let model 1 be the smaller model, with $p_1$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and let model 2 be the [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models), with $p_2$ coefficients. The F-test uses the [partial F-statistic](#def-partial-F-statistic), which is defined later on this page, where the two models are numbered 0 and 1. Dividing its [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) and [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) by $\hat{\sigma}^2$ brings in the two [deviances](#def-deviance), by [Corollary 1.2](#cor-gaussian-deviance-difference):
 
@@ -993,18 +1084,18 @@ F
 &= \frac{(D_1 - D_2) / (p_2 - p_1)}{\operatorname{RSS}_2 / \mathopen{}\left[(n- p_2)\,\hat{\sigma}^2\right]\mathclose{}}
 && \text{(substitute } D_1 - D_2 \text{)}
 \end{aligned}
-\tag{1.25}$$
+\tag{1.29}$$
 
 If the smaller model is correct, this [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist):
 
 $$F \ \sim \ F_{p_2 - p_1,\; n- p_2}
-\tag{1.26}$$
+\tag{1.30}$$
 
 The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) uses $\operatorname{RSS}_2$ and not $D_2$. By [Corollary 1.1](#cor-gaussian-deviance-no-replicates), we can replace $\operatorname{RSS}_2/\hat{\sigma}^2$ with $D_2$ when the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have no [replicates](#def-replicates).
 
 > **NOTE:**
 >
-> **Example 1.7 (The F-statistic of the birthweight interaction, from deviances)**
+> **Example 1.8 (The F-statistic of the birthweight interaction, from deviances)**
 >
 > Show R code
 >
@@ -1018,12 +1109,12 @@ The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denom
 > stopifnot(f_bw_agrees)
 > ```
 >
-> For the birthweight models without and with the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), the difference of the [deviances](#def-deviance) is 0.195. The [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) has one extra [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Here $n- p_2 = 24 - 4 = 20$. Substituting into [Equation 1.25](#eq-gaussian-f-from-deviances):
+> For the birthweight models without and with the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), the difference of the [deviances](#def-deviance) is 0.195. The [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) has one extra [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Here $n- p_2 = 24 - 4 = 20$. Substituting into [Equation 1.29](#eq-gaussian-f-from-deviances):
 >
 > $$F
 > = \frac{(D_1 - D_2)/1}{\operatorname{RSS}_2/(20\,\hat{\sigma}^2)}
 > = 0.195
-> \tag{1.27}$$
+> \tag{1.31}$$
 >
 > The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is exactly 1 here, because $\hat{\sigma}^2$ is the [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models)’s own [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error).
 >
@@ -1065,26 +1156,26 @@ For non-Gaussian GLMs, the [deviance](#def-deviance) does **not** simplify to a 
 
 $$D = 2\sum_{i=1}^n
 \mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{\mu}_i}\right\}\mathclose{}} - {\mathopen{}\left(y_i - \hat{\mu}_i\right)\mathclose{}}\right]\mathclose{}
-\tag{1.28}$$
+\tag{1.32}$$
 
 If the model has an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), the [differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) $y_i - \hat{\mu}_i$ add up to zero, and [only the log terms are left](../chapters/count-regression.llms.md#thm-pois-deviance).
 
 **Binomial:** Let $y_i$ be the number of successes among the $n_i$ trials in group $i$, and let $\hat{\pi}_i$ be the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). The fitted mean is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of successes:
 
-$$\hat{\mu}_i \stackrel{\text{def}}{=}n_i \hat{\pi}_i \tag{1.29}$$
+$$\hat{\mu}_i \stackrel{\text{def}}{=}n_i \hat{\pi}_i \tag{1.33}$$
 
 The deviance compares the observed and [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) of successes, and the observed and expected counts of failures:
 
 $$D = 2\sum_{i=1}^n
 \mathopen{}\left[y_i {\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{\mu}_i}\right\}\mathclose{}}
 + (n_i - y_i){\operatorname{log}\mathopen{}\left\{\frac{n_i - y_i}{n_i - \hat{\mu}_i}\right\}\mathclose{}}\right]\mathclose{}
-\tag{1.30}$$
+\tag{1.34}$$
 
 This formula is [proved from grouped counts](https://morrison-lab.github.io/sds/logistic-inference.html#thm-saturated-deviance) for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression).
 
 > **NOTE:**
 >
-> **Example 1.8 (Binomial deviance for the beetle mortality data)** In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the [beetle mortality data](../chapters/Intro-to-GLMs.llms.md#fig-beetles-mortality). [Figure 1.7](#fig-binomial-deviance) shows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to them. We compute the [deviance](#def-deviance) from [Equation 1.30](#eq-binomial-deviance), and compare it with the deviance that R reports:
+> **Example 1.9 (Binomial deviance for the beetle mortality data)** In an experiment on flour beetles, groups of beetles were exposed to different doses of carbon disulphide. The number that died in each group is in the [beetle mortality data](../chapters/Intro-to-GLMs.llms.md#fig-beetles-mortality). [Figure 1.8](#fig-binomial-deviance) shows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) and a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to them. We compute the [deviance](#def-deviance) from [Equation 1.34](#eq-binomial-deviance), and compare it with the deviance that R reports:
 >
 > Show R code
 >
@@ -1137,17 +1228,16 @@ This formula is [proved from grouped counts](https://morrison-lab.github.io/sds/
 > >   aes(x = dose) +
 > >   geom_line(aes(y = p_hat), data = beetle_grid, color = "#D55E00") +
 > >   geom_point(aes(y = died / n)) +
-> >   labs(x = "Dose (log10 CS2 mg/L)", y = "Proportion that died") +
-> >   theme_bw()
+> >   labs(x = "Dose (log10 CS2 mg/L)", y = "Proportion that died")
 > > ```
 > >
-> > [![Scatter plot of the proportion of beetles that died against dose, for eight dose groups, with an S-shaped fitted curve. The proportion rises from about 0.1 at the lowest dose to 1 at the highest dose. The points lie close to the curve. The third and fourth points lie below the curve, and the last four lie on or very near it.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-26-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-26-1.png "Figure 1.7: The fitted logistic regression curve follows  the observed proportions of beetles that died.")
+> > [![Scatter plot of the proportion of beetles that died against dose, for eight dose groups, with an S-shaped fitted curve. The proportion rises from about 0.1 at the lowest dose to 1 at the highest dose. The points lie close to the curve. The third and fourth points lie below the curve, and the last four lie on or very near it.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-26-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-26-1.png "Figure 1.8: The fitted logistic regression curve follows  the observed proportions of beetles that died.")
 > >
-> > Figure 1.7: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) curve follows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of beetles that died.
+> > Figure 1.8: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) curve follows the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of beetles that died.
 
 For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed** rather than estimated. Consequently, if the smaller of two [nested models](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) is correct, the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between their [deviances](#def-deviance) [approximately follows](https://morrison-lab.github.io/sds/logistic-inference.html#cor-deviance-drop-distribution) a $\chi^2$ distribution:
 
-$$D_1 - D_2 \ \dot{\sim} \ \chi^2_{p_2 - p_1} \tag{1.31}$$
+$$D_1 - D_2 \ \dot{\sim} \ \chi^2_{p_2 - p_1} \tag{1.35}$$
 
 This asymptotic result replaces the exact F-test used for Gaussian models.
 
@@ -1166,15 +1256,15 @@ When some covariate patterns appear more than once (i.e., when there are **repli
 >
 > $${\mathbb{E}\mathopen{}\left[Y_i\right]\mathclose{}} \stackrel{\text{def}}{=}\mu_i,
 > \quad i = 1, \ldots, n
-> \tag{1.32}$$
+> \tag{1.36}$$
 >
 > Any [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) of the family is shared by all observations.
 
 > **NOTE:**
 >
-> **Example 1.9 (Subject-specific saturated model for a small dataset)** [Figure 1.8](#fig-subject-specific-saturated-model) compares two models for the $n= 6$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in [Example 1.2](#exm-saturated-model). The [saturated model](#def-saturated-model) has 3 mean parameters, one for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The [subject-specific saturated model](#def-subject-specific-saturated-model) has 6 mean parameters, one for each observation. The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of each mean is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of that observation:
+> **Example 1.10 (Subject-specific saturated model for a small dataset)** [Figure 1.9](#fig-subject-specific-saturated-model) compares two models for the $n= 6$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in [Example 1.2](#exm-saturated-model). The [saturated model](#def-saturated-model) has 3 mean parameters, one for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The [subject-specific saturated model](#def-subject-specific-saturated-model) has 6 mean parameters, one for each observation. The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of each mean is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of that observation:
 >
-> $$\hat{\mu}_i = y_i \tag{1.33}$$
+> $$\hat{\mu}_i = y_i \tag{1.37}$$
 >
 > The two models differ here because each covariate pattern has two [replicates](#def-replicates).
 >
@@ -1203,21 +1293,20 @@ When some covariate patterns appear more than once (i.e., when there are **repli
 > >   scale_color_manual(values = c(Observed = "black", Fitted = "#D55E00")) +
 > >   scale_x_continuous(breaks = 0:2) +
 > >   labs(x = "Covariate, x", y = "Outcome, y", shape = NULL, color = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two panels plotting y against x at x equal to 0, 1 and 2. Both panels show the same six observations as black dots, two at each value of x. In the left panel, a single orange cross at each value of x lies halfway between its two dots. In the right panel, an orange cross lies on every dot.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-27-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 1.8: The saturated model fits the mean of each covariate pattern, and the subject-specific saturated model fits every observation exactly. The horizontal axis is marked only at the three covariate patterns.")
+> > [![Two panels plotting y against x at x equal to 0, 1 and 2. Both panels show the same six observations as black dots, two at each value of x. In the left panel, a single orange cross at each value of x lies halfway between its two dots. In the right panel, an orange cross lies on every dot.](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-27-1.png)](linear-models-fit-and-selection_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 1.9: The saturated model fits the mean of each covariate pattern, and the subject-specific saturated model fits every observation exactly. The horizontal axis is marked only at the three covariate patterns.")
 > >
-> > Figure 1.8: The [saturated model](#def-saturated-model) fits the mean of each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and the [subject-specific saturated model](#def-subject-specific-saturated-model) fits every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) exactly. The horizontal axis is marked only at the three covariate patterns.
+> > Figure 1.9: The [saturated model](#def-saturated-model) fits the mean of each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), and the [subject-specific saturated model](#def-subject-specific-saturated-model) fits every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) exactly. The horizontal axis is marked only at the three covariate patterns.
 
 When there are no replicates ($q = n$), these two coincide. When there are replicates ($q < n$), the saturated model constrains all observations sharing a covariate pattern to have the same mean, but places no constraint on means across different patterns.
 
-Our [deviance](#def-deviance) uses the [saturated model](#def-saturated-model), not the [subject-specific saturated model](#def-subject-specific-saturated-model). R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) uses the subject-specific one for ungrouped binary [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), as [Theorem 1.2](#thm-ungrouped-binary-deviance) describes.
+Our [deviance](#def-deviance) uses the [saturated model](#def-saturated-model), not the [subject-specific saturated model](#def-subject-specific-saturated-model). R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) uses the subject-specific one for ungrouped binary [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), as [Theorem 1.3](#thm-ungrouped-binary-deviance) describes.
 
 > **NOTE:**
 >
-> *Remark 1.1* (Other names for the two models). Books disagree about which model to call “saturated”. Our [saturated model](#def-saturated-model) follows Dobson and Barnett [\[7, Sec. 5.5\]](#ref-dobson4e), p. 86. Kleinbaum and Klein [\[10, Ch. 9\]](#ref-kleinbaum2010logistic), pp. 306–311 use different names, which [Table 1.5](#tbl-saturated-model-names) compares with ours.
+> *Remark 1.2* (Other names for the two models). Books disagree about which model to call “saturated”. Our [saturated model](#def-saturated-model) follows Dobson and Barnett [\[7, Sec. 5.5\]](#ref-dobson4e), p. 86. Kleinbaum and Klein [\[10, Ch. 9\]](#ref-kleinbaum2010logistic), pp. 306–311 use different names, which [Table 1.5](#tbl-saturated-model-names) compares with ours.
 >
 > > **NOTE:**
 > >
@@ -1234,13 +1323,13 @@ When covariate pattern $k$ has $n_k$ replicates with sample mean $\bar{y}_k$, th
 
 $$\operatorname{RSS}_{\mathrm{sat}}
 = \sum_{k=1}^{q} \sum_{i: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k} {\mathopen{}\left(y_i - {\bar{y}}_k\right)\mathclose{}}^{2}
-\tag{1.34}$$
+\tag{1.38}$$
 
-This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with different response values. This within-group [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the part that [Theorem 1.1](#thm-gaussian-deviance) subtracts from the model’s own [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
+This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with different response values. This within-group [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the part that [Theorem 1.2](#thm-gaussian-deviance) subtracts from the model’s own [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
 
 > **NOTE:**
 >
-> R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) applied to an `lm` object returns the **total fitted-model RSS**, not the deviance relative to the saturated model. To compute the deviance relative to the saturated model, subtract the saturated model’s RSS: `deviance(lm_fit) - deviance(lm_saturated)`. Then divide by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$, as in [Equation 1.17](#eq-gaussian-deviance).
+> R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) applied to an `lm` object returns the **total fitted-model RSS**, not the deviance relative to the saturated model. To compute the deviance relative to the saturated model, subtract the saturated model’s RSS: `deviance(lm_fit) - deviance(lm_saturated)`. Then divide by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{\sigma}^2$, as in [Equation 1.21](#eq-gaussian-deviance).
 
 For the `birthweight` data, we can verify this directly using `bw_lm2` (the interaction model) and `lm_max` (the saturated model):
 
@@ -1264,7 +1353,7 @@ $$D = 2\sum_{k=1}^{q}
   y_k {\operatorname{log}\mathopen{}\left\{\frac{y_k / {n_{k}}}{\hat{\pi}_k}\right\}\mathclose{}}
   + {\mathopen{}\left({n_{k}} - y_k\right)\mathclose{}}{\operatorname{log}\mathopen{}\left\{\frac{1 - y_k/{n_{k}}}{1 - \hat{\pi}_k}\right\}\mathclose{}}
 \right]\mathclose{}
-\tag{1.35}$$
+\tag{1.39}$$
 
 By convention, terms with $y_k = 0$ or $y_k = n_k$ contribute zero to the sum, since $0\log(0) = 0$ in the limit.
 
@@ -1272,12 +1361,12 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> **Theorem 1.2 (The deviance of ungrouped binary data is minus twice the log-likelihood)** Let $y_1, \ldots, y_{n}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), each with the value 0 or the value 1. Let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ be the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for them. Let $\ell_{\mathrm{ss}}$ be the maximized log-likelihood of the [subject-specific saturated model](#def-subject-specific-saturated-model).
+> **Theorem 1.3 (The deviance of ungrouped binary data is minus twice the log-likelihood)** Let $y_1, \ldots, y_{n}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), each with the value 0 or the value 1. Let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ be the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for them. Let $\ell_{\mathrm{ss}}$ be the maximized log-likelihood of the [subject-specific saturated model](#def-subject-specific-saturated-model).
 >
 > If we use the subject-specific saturated model as the reference, the [deviance](#def-deviance) of the regression model is minus twice its log-likelihood:
 >
 > $$2{\mathopen{}\left(\ell_{\mathrm{ss}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}} = -2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-> \tag{1.36}$$
+> \tag{1.40}$$
 
 > **NOTE:**
 >
@@ -1292,15 +1381,15 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 > \\ &= 0
 > && \text{(add)}
 > \end{aligned}
-> \tag{1.37}$$
+> \tag{1.41}$$
 >
-> Substituting $\ell_{\mathrm{ss}}= 0$ into $2{\mathopen{}\left(\ell_{\mathrm{ss}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}$ gives [Equation 1.36](#eq-ungrouped-binary-deviance).
+> Substituting $\ell_{\mathrm{ss}}= 0$ into $2{\mathopen{}\left(\ell_{\mathrm{ss}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}$ gives [Equation 1.40](#eq-ungrouped-binary-deviance).
 
 > **NOTE:**
 >
-> **Example 1.10 (Deviance of six binary outcomes)**
+> **Example 1.11 (Deviance of six binary outcomes)**
 >
-> Six [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) have one [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), which is 0 for three of them and 1 for the other three. By default, [`glm()`](https://rdrr.io/r/stats/glm.html) uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as the reference for ungrouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the [deviance](#def-deviance) that R reports is the one in [Theorem 1.2](#thm-ungrouped-binary-deviance):
+> Six [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) have one [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), which is 0 for three of them and 1 for the other three. By default, [`glm()`](https://rdrr.io/r/stats/glm.html) uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as the reference for ungrouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the [deviance](#def-deviance) that R reports is the one in [Theorem 1.3](#thm-ungrouped-binary-deviance):
 >
 > Show R code
 >
@@ -1318,10 +1407,10 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> **Corollary 1.3 (Ungrouping binary data adds a constant to the deviance)** Let $D$ be the [deviance](#def-deviance) of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), measured against the [saturated model](#def-saturated-model), which has the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell_{\mathrm{sat}}$. [Theorem 1.2](#thm-ungrouped-binary-deviance) implies that the deviance against the [subject-specific saturated model](#def-subject-specific-saturated-model) is $D$ plus $-2\ell_{\mathrm{sat}}$:
+> **Corollary 1.3 (Ungrouping binary data adds a constant to the deviance)** Let $D$ be the [deviance](#def-deviance) of a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), measured against the [saturated model](#def-saturated-model), which has the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell_{\mathrm{sat}}$. [Theorem 1.3](#thm-ungrouped-binary-deviance) implies that the deviance against the [subject-specific saturated model](#def-subject-specific-saturated-model) is $D$ plus $-2\ell_{\mathrm{sat}}$:
 >
 > $$-2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} = D - 2\ell_{\mathrm{sat}}
-> \tag{1.38}$$
+> \tag{1.42}$$
 >
 > The added constant $-2\ell_{\mathrm{sat}}$ is the same for two models that have the same [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). It is zero if all [replicates](#def-replicates) of each pattern have the same [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), and positive otherwise.
 
@@ -1336,17 +1425,17 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 > \\ &= -2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
 > && \text{(cancel } 2\ell_{\mathrm{sat}}\text{)}
 > \end{aligned}
-> \tag{1.39}$$
+> \tag{1.43}$$
 >
-> [Theorem 1.2](#thm-ungrouped-binary-deviance) says that $-2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ is the [deviance](#def-deviance) against the [subject-specific saturated model](#def-subject-specific-saturated-model).
+> [Theorem 1.3](#thm-ungrouped-binary-deviance) says that $-2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ is the [deviance](#def-deviance) against the [subject-specific saturated model](#def-subject-specific-saturated-model).
 >
 > The [saturated model](#def-saturated-model) fits pattern $k$ with its [observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of 1s. If that proportion is 0 or 1, every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with that pattern adds ${\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0$ to $\ell_{\mathrm{sat}}$. If the proportion is between 0 and 1, every observation with that pattern adds the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a number between 0 and 1, which is negative.
 
 > **NOTE:**
 >
-> **Example 1.11 (Grouped and ungrouped deviances for the beetle mortality data)**
+> **Example 1.12 (Grouped and ungrouped deviances for the beetle mortality data)**
 >
-> We fit the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Example 1.8](#exm-binomial-deviance) again, and a model that adds the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the dose. This time the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have one row for each beetle:
+> We fit the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) of [Example 1.9](#exm-binomial-deviance) again, and a model that adds the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the dose. This time the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have one row for each beetle:
 >
 > > **NOTE:**
 > >
@@ -1654,7 +1743,6 @@ This optimism in sample fit is one reason that $R^2$ is not enough for model sel
 > >     color = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >

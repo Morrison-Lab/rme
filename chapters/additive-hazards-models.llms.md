@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -183,7 +183,6 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >     colour = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -287,7 +286,6 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >     colour = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -363,7 +361,6 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >     colour = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

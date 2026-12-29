@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -225,7 +225,6 @@ The models in earlier chapters assumed that the outcomes $Y_1, \ldots, Y_n$ were
 > >     position = pair_dodge
 > >   ) +
 > >   ggplot2::labs(x = "Extra sleep (hours)", y = "", colour = "", shape = "") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -859,8 +858,7 @@ $$\begin{aligned}
 > >   ggplot2::stat_summary(
 > >     fun = mean, geom = "point", shape = 95, size = 12, color = "red"
 > >   ) +
-> >   ggplot2::labs(x = "Batch", y = "Yield (grams of standard color)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Batch", y = "Yield (grams of standard color)")
 > > ```
 > >
 > > [![Dot plot of dyestuff yield for six batches, with a dash at each batch's mean yield. The batch means range from about 1470 to 1600 grams. The yields within most batches are spread about as widely as the batch means.](intro-multilevel-models_files/figure-revealjs/dyestuff-vc-plot-1.png)](intro-multilevel-models_files/figure-revealjs/dyestuff-vc-plot-1.png "Figure 2.1: Dyestuff yields vary both between batches and within each batch. Each dot is one preparation, and each red dash is the mean yield of a batch.")
@@ -1077,7 +1075,6 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > >     x = "Plate", y = "Zone diameter (mm)",
 > >     color = "Solution", linetype = "Solution"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1397,7 +1394,6 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > >   ) +
 > >   ggplot2::scale_shape_manual(name = NULL, values = c(4, 1, 19)) +
 > >   ggplot2::labs(x = "Estimated mean log radon level", y = NULL) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1624,7 +1620,6 @@ The weight $w_j$ increases with the group size $n_j$: large groups keep estimate
 > >     x = "Houses sampled in the county (log scale)",
 > >     y = "Geometric mean radon\n(pCi/L, log scale)"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
 > > ```
 > >
@@ -1660,7 +1655,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > \\ &\quad \text{(cancel } \mu\text{)}
 > \\ &= c \alpha_j + c {{\bar{\epsilon}}_{j}} - \alpha_j
 > \\ &\quad \text{(distribute } c \text{)}
-> \\ &= {\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}
+> \\ &= \mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > \\ &\quad \text{(collect the } \alpha_j \text{ terms)}
 > \end{aligned}
 > \tag{3.15}$$
@@ -1669,9 +1664,9 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}
-> &= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(\mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > \\ &\quad \text{(the error has mean 0)}
-> \\ &= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+> \\ &= {\operatorname{Var}\mathopen{}\left(\mathopen{}\left(c - 1\right)\mathclose{} \alpha_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(c {{\bar{\epsilon}}_{j}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > \\ &\quad \text{(variance of a sum of independent terms)}
 > \\ &= {\mathopen{}\left(c - 1\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(\alpha_j\right)\mathclose{}} + c^2 {\operatorname{Var}\mathopen{}\left({{\bar{\epsilon}}_{j}}\right)\mathclose{}}
 > \\ &\quad \text{(variance of a constant times a variable)}
@@ -1683,10 +1678,10 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > To minimize it, we set its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $c$ to 0:
 >
 > $$\begin{aligned}
-> 0 &= 2 {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + 2 c \frac{\sigma^2}{{n_{j}}}
+> 0 &= 2 \mathopen{}\left(c - 1\right)\mathclose{} \sigma_\alpha^2 + 2 c \frac{\sigma^2}{{n_{j}}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > && \text{(differentiate)}
 > \\
-> 0 &= {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
+> 0 &= \mathopen{}\left(c - 1\right)\mathclose{} \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > && \text{(divide by 2)}
 > \\
 > 0 &= c \sigma_\alpha^2 - \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
@@ -2147,7 +2142,6 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > >     values = c("Typical herd" = "solid", "Population average" = "dashed")
 > >   ) +
 > >   ggplot2::labs(x = "Period", y = "Probability of a new case", linetype = "") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -2315,7 +2309,6 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > >     colour = "",
 > >     shape = ""
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

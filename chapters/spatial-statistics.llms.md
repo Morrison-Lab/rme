@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -350,7 +350,6 @@ A single number for the pattern on a map lets us ask whether the pattern could b
 > >   ggplot2::scale_fill_gradient(low = "grey95", high = "#D55E00") +
 > >   ggplot2::facet_wrap(ggplot2::vars(arrangement), ncol = 1) +
 > >   ggplot2::labs(x = "District", y = NULL) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(
 > >     axis.text.y = ggplot2::element_blank(),
 > >     axis.ticks.y = ggplot2::element_blank(),
@@ -614,7 +613,6 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > >     colour = "Average correlation",
 > >     linetype = "Average correlation"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -671,7 +669,6 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > >     x = "Distance (km)", y = "Correlation",
 > >     colour = expression(rho ~ "(km)"), linetype = expression(rho ~ "(km)")
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

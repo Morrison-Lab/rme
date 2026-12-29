@@ -2245,8 +2245,7 @@ r_2 &amp;= n- d_1
 <span id="cb24-27"><a aria-label="27"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
 <span id="cb24-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
 <span id="cb24-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb24-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time in remission (weeks)"</span>, <span class="at">y =</span> <span class="st">"Survival probability"</span>) <span class="sc">+</span></span>
-<span id="cb24-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time in remission (weeks)"</span>, <span class="at">y =</span> <span class="st">"Survival probability"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-greenwood-drug6mp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-greenwood-drug6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: <a href="#/def-KM-estimator">Kaplan-Meier estimate</a> of the time in remission for the 6-MP patients. The band extends 1.96 Greenwood <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> to each side, but never below 0 or over 1.
@@ -3548,8 +3547,7 @@ Figure&nbsp;12: Recovery process from a bone marrow transplant (Figure 1.1 of <s
 <span id="cb47-5"><a aria-label="5"></a>  <span class="at">ylab =</span> <span class="st">"Pr(disease-free survival)"</span>,</span>
 <span id="cb47-6"><a aria-label="6"></a>  <span class="at">xlab =</span> <span class="st">"Time since transplant (days)"</span></span>
 <span id="cb47-7"><a aria-label="7"></a>) <span class="sc">+</span></span>
-<span id="cb47-8"><a aria-label="8"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb47-9"><a aria-label="9"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb47-8"><a aria-label="8"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-km-bmt" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-km-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: <a href="#/def-KM-estimator">Kaplan-Meier curves</a> of disease-free <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> by disease group, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a>. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> patients.
@@ -3591,8 +3589,7 @@ Figure&nbsp;13: <a href="#/def-KM-estimator">Kaplan-Meier curves</a> of disease-
 <span id="cb49-5"><a aria-label="5"></a>  <span class="at">ylab =</span> <span class="st">"Cumulative hazard (disease-free survival)"</span>,</span>
 <span id="cb49-6"><a aria-label="6"></a>  <span class="at">xlab =</span> <span class="st">"Time since transplant (days)"</span></span>
 <span id="cb49-7"><a aria-label="7"></a>) <span class="sc">+</span></span>
-<span id="cb49-8"><a aria-label="8"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb49-9"><a aria-label="9"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb49-8"><a aria-label="8"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cuhaz-bmt-km" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cuhaz-bmt-km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> of relapse or death by disease group: minus the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of each <a href="#/def-KM-estimator">Kaplan-Meier curve</a>. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> patients.
@@ -3677,8 +3674,7 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb50-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb50-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="st">"Time in remission (weeks)"</span>,</span>
 <span id="cb50-21"><a aria-label="21"></a>    <span class="at">y =</span> <span class="st">"Estimated cumulative hazard of relapse"</span></span>
-<span id="cb50-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb50-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb50-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-na-cuhaz-est" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-na-cuhaz-est-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;15: <a href="#/def-na-cuhaz-est">Nelson-Aalen estimate</a> for the 21 patients who received 6-MP. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> marks week 7.
@@ -3779,8 +3775,7 @@ Figure&nbsp;15: <a href="#/def-na-cuhaz-est">Nelson-Aalen estimate</a> for the 2
 <span id="cb51-36"><a aria-label="36"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
 <span id="cb51-37"><a aria-label="37"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
 <span id="cb51-38"><a aria-label="38"></a>  ) <span class="sc">+</span></span>
-<span id="cb51-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb51-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb51-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-var-NA-drug6mp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-var-NA-drug6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">Standard errors</a> of the <a href="#/def-na-cuhaz-est">Nelson-Aalen estimate</a> for the 6-MP patients, from the two lines of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;55</a>.
@@ -3828,8 +3823,7 @@ Figure&nbsp;16: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb52-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb52-8"><a aria-label="8"></a>    <span class="at">x =</span> <span class="st">"Time in remission (weeks)"</span>,</span>
 <span id="cb52-9"><a aria-label="9"></a>    <span class="at">y =</span> <span class="st">"Estimated probability of remission"</span></span>
-<span id="cb52-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
-<span id="cb52-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb52-10"><a aria-label="10"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-na-surv-est" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-na-surv-est-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;17: <a href="#/def-na-surv-est">Nelson-Aalen estimate of the survival function</a> for the 21 patients who received 6-MP. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> marks week 7.
@@ -3941,13 +3935,12 @@ Figure&nbsp;17: <a href="#/def-na-surv-est">Nelson-Aalen estimate of the surviva
 <span id="cb54-3"><a aria-label="3"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> surv, <span class="at">col =</span> model) <span class="sc">+</span></span>
 <span id="cb54-4"><a aria-label="4"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
 <span id="cb54-5"><a aria-label="5"></a>  <span class="fu">facet_grid</span>(. <span class="sc">~</span> strata) <span class="sc">+</span></span>
-<span id="cb54-6"><a aria-label="6"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb54-7"><a aria-label="7"></a>  <span class="fu">labs</span>(</span>
-<span id="cb54-8"><a aria-label="8"></a>    <span class="at">x =</span> <span class="st">"Survival time (t, days)"</span>,</span>
-<span id="cb54-9"><a aria-label="9"></a>    <span class="at">y =</span> <span class="st">"Survival probability, S(t) = P(T&gt;t)"</span>,</span>
-<span id="cb54-10"><a aria-label="10"></a>    <span class="at">col =</span> <span class="cn">NULL</span></span>
-<span id="cb54-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb54-12"><a aria-label="12"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb54-6"><a aria-label="6"></a>  <span class="fu">labs</span>(</span>
+<span id="cb54-7"><a aria-label="7"></a>    <span class="at">x =</span> <span class="st">"Survival time (t, days)"</span>,</span>
+<span id="cb54-8"><a aria-label="8"></a>    <span class="at">y =</span> <span class="st">"Survival probability, S(t) = P(T&gt;t)"</span>,</span>
+<span id="cb54-9"><a aria-label="9"></a>    <span class="at">col =</span> <span class="cn">NULL</span></span>
+<span id="cb54-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
+<span id="cb54-11"><a aria-label="11"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-km-na-bmt" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-km-na-bmt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;18: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for each disease group.
@@ -4203,13 +4196,12 @@ Table&nbsp;19: Step 5: <a href="#/def-na-cuhaz-est">Nelson-Aalen</a> version of 
 <span id="cb59-12"><a aria-label="12"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb59-13"><a aria-label="13"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> surv, <span class="at">col =</span> model) <span class="sc">+</span></span>
 <span id="cb59-14"><a aria-label="14"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
-<span id="cb59-15"><a aria-label="15"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb59-16"><a aria-label="16"></a>  <span class="fu">labs</span>(</span>
-<span id="cb59-17"><a aria-label="17"></a>    <span class="at">x =</span> <span class="st">"Survival time (t, days)"</span>,</span>
-<span id="cb59-18"><a aria-label="18"></a>    <span class="at">y =</span> <span class="st">"Survival probability, S(t) = P(T&gt;t)"</span>,</span>
-<span id="cb59-19"><a aria-label="19"></a>    <span class="at">col =</span> <span class="cn">NULL</span></span>
-<span id="cb59-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
-<span id="cb59-21"><a aria-label="21"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb59-15"><a aria-label="15"></a>  <span class="fu">labs</span>(</span>
+<span id="cb59-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Survival time (t, days)"</span>,</span>
+<span id="cb59-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="st">"Survival probability, S(t) = P(T&gt;t)"</span>,</span>
+<span id="cb59-18"><a aria-label="18"></a>    <span class="at">col =</span> <span class="cn">NULL</span></span>
+<span id="cb59-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb59-20"><a aria-label="20"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-sol-km-na" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sol-km-na-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;19: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for the nine subjects of <a href="#/tbl-surv1" class="quarto-xref">Table&nbsp;7</a>.
@@ -4407,8 +4399,7 @@ Table&nbsp;20: <a href="#/def-KM-estimator">Kaplan-Meier</a> and <a href="#/def-
 <span id="cb62-29"><a aria-label="29"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Survival probability, "</span> <span class="sc">*</span> <span class="fu">widehat</span>(S)(t)),</span>
 <span id="cb62-30"><a aria-label="30"></a>    <span class="at">color =</span> <span class="cn">NULL</span></span>
 <span id="cb62-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
-<span id="cb62-32"><a aria-label="32"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb62-33"><a aria-label="33"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb62-32"><a aria-label="32"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-emp-surv-drug6mp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emp-surv-drug6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20: Estimated survival functions for 6-MP patients from the KM and Nelson-Aalen estimators.
@@ -4446,8 +4437,7 @@ Figure&nbsp;20: Estimated survival functions for 6-MP patients from the KM and N
 <span id="cb63-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Time in remission (weeks), "</span> <span class="sc">*</span> <span class="fu">widehat</span>(S)<span class="sc">^</span>{<span class="sc">-</span><span class="dv">1</span>} <span class="sc">*</span> (p)),</span>
 <span id="cb63-21"><a aria-label="21"></a>    <span class="at">color =</span> <span class="cn">NULL</span></span>
 <span id="cb63-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb63-23"><a aria-label="23"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb63-24"><a aria-label="24"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb63-23"><a aria-label="23"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-emp-isf-drug6mp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emp-isf-drug6mp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;21: Empirical inverse survival function <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)\)</span> for 6-MP patients from the KM and Nelson-Aalen estimators.
@@ -4807,8 +4797,7 @@ T \le W
 <span id="cb68-12"><a aria-label="12"></a>  <span class="fu">scale_y_discrete</span>(<span class="at">limits =</span> rev) <span class="sc">+</span></span>
 <span id="cb68-13"><a aria-label="13"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">9</span>) <span class="sc">+</span></span>
 <span id="cb68-14"><a aria-label="14"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years since diagnosis"</span>, <span class="at">y =</span> <span class="st">"Patient"</span>, <span class="at">shape =</span> <span class="st">"End of follow-up"</span>) <span class="sc">+</span></span>
-<span id="cb68-15"><a aria-label="15"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb68-16"><a aria-label="16"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb68-15"><a aria-label="15"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-delayed-entry-risk-set" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-delayed-entry-risk-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;22: Time from entry to exit for four patients, with dashed lines at the three death times
@@ -4851,14 +4840,14 @@ T \perp\!\!\!\perp V
 \tag{71}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Everyone with <span class="math inline">\(t \in (V, T]\)</span> has <span class="math inline">\(T &gt; V\)</span>, so these people are all in the study. The last step also uses <a href="../chapters/intro-to-survival-analysis.html#lem-interval-joint-prob">Lemma: An interval that starts at time <span class="math inline">\(t\)</span> is part of the event <span class="math inline">\(T \ge t\)</span></a>. Then:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Everyone with <span class="math inline">\(t \in (V, T]\)</span> has <span class="math inline">\(T &gt; V\)</span>, so these people are all in the study. Saying that <span class="math inline">\(t \in (V, T]\)</span> is the same as saying that <span class="math inline">\(V &lt; t\)</span> and <span class="math inline">\(T \ge t\)</span>, and every <span class="math inline">\(T \in [t, t + \Delta)\)</span> already has <span class="math inline">\(T \ge t\)</span>. The last step also uses <a href="../chapters/intro-to-survival-analysis.html#lem-interval-joint-prob">Lemma: An interval that starts at time <span class="math inline">\(t\)</span> is part of the event <span class="math inline">\(T \ge t\)</span></a>. Then:</p>
 <p><span id="eq-prf-delayed-entry-hazard"><span class="math display">\[
 \begin{aligned}
 {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}}
 &amp;= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta), t \in (V, T]\right)\mathclose{}}}{{\Pr\mathopen{}\left(t \in (V, T]\right)\mathclose{}}}
 \\ &amp;\quad \text{(definition of conditional probability)}
 \\ &amp;= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta), V &lt; t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t, V &lt; t\right)\mathclose{}}}
-\\ &amp;\quad \text{(} t \in (V, T] \text{ means } V &lt; t \text{ and } T \ge t \text{; the first event already has } T \ge t \text{)}
+\\ &amp;\quad \text{(rewrite both events)}
 \\ &amp;= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}} {\Pr\mathopen{}\left(V &lt; t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}} {\Pr\mathopen{}\left(V &lt; t\right)\mathclose{}}}
 \\ &amp;\quad \text{(independence of } T \text{ and } V \text{)}
 \\ &amp;= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
@@ -5026,8 +5015,7 @@ Table&nbsp;23: <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> for four 
 <span id="cb70-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Years since diagnosis"</span>, <span class="at">y =</span> <span class="st">"Estimated survival probability"</span>,</span>
 <span id="cb70-17"><a aria-label="17"></a>    <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span></span>
 <span id="cb70-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
-<span id="cb70-19"><a aria-label="19"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb70-20"><a aria-label="20"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb70-19"><a aria-label="19"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-ignored-delayed-entry" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ignored-delayed-entry-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;23: <a href="#/def-KM-estimator">Kaplan-Meier curves</a> for four patients, with and without their entry times
@@ -5093,8 +5081,7 @@ Figure&nbsp;23: <a href="#/def-KM-estimator">Kaplan-Meier curves</a> for four pa
 <span id="cb72-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Estimated survival probability"</span>,</span>
 <span id="cb72-16"><a aria-label="16"></a>    <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span></span>
 <span id="cb72-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb72-18"><a aria-label="18"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb72-19"><a aria-label="19"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb72-18"><a aria-label="18"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-pbc-km-truncation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pbc-km-truncation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;24: <a href="#/def-KM-estimator">Kaplan-Meier estimates</a> of <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> by age in the PBC study, with and without the ages at enrollment

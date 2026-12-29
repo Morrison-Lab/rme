@@ -530,49 +530,74 @@ text-align: center;
 <p>where <span class="math inline">\(\hat{\ell}\)</span> is the maximized <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>, <span class="math inline">\(p\)</span> is the number of model parameters, and <span class="math inline">\(n\)</span> is the sample size.</p>
 <p>Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty for model complexity, especially for large <span class="math inline">\(n\)</span>.</p>
 </section><section class="slide level2"><div id="exm-aic-bic-compare" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Comparing two models by AIC and BIC)</strong></span> Suppose two candidate models are fit to the same <span class="math inline">\(n = 100\)</span> observations. Model A has <span class="math inline">\(p = 3\)</span> parameters and maximized log-likelihood <span class="math inline">\(\hat{\ell}_A = -120.0\)</span>, while model B has <span class="math inline">\(p = 5\)</span> parameters and <span class="math inline">\(\hat{\ell}_B = -118.5\)</span>. Then</p>
-<p><span id="eqn-f0fc680a" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 1 (Comparing two models by AIC and BIC)</strong></span> &nbsp;</p>
+<!-- no-figure: arithmetic with four numbers, so there is no curve or data to plot -->
+<p>Suppose that two candidate models are <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the same <span class="math inline">\(n= 100\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>:</p>
+<ul>
+<li>Model A has 3 <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> and <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximized</a> <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\hat{\ell}_A = -120.0\)</span>.</li>
+<li>Model B has 5 parameters and maximized log-likelihood <span class="math inline">\(\hat{\ell}_B = -118.5\)</span>.</li>
+</ul>
+<p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> of model A is</p>
+<p><span id="eq-aic-model-a"><span class="math display">\[
 \begin{aligned}
 \text{AIC}_A
-&amp;= -2(-120.0) + 2 \cdot 3
-&amp;&amp; \text{(AIC formula)} \\
+&amp;= -2 \mathopen{}\left(-120.0\right)\mathclose{} + 2 \cdot 3
+&amp;&amp; \text{(AIC, with 3 parameters)}
+\\
 &amp;= 240 + 6
-&amp;&amp; \text{(multiply)} \\
+&amp;&amp; \text{(multiply)}
+\\
 &amp;= 246
-&amp;&amp; \text{(add)} \\
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p>and the AIC of model B is</p>
+<p><span id="eq-aic-model-b"><span class="math display">\[
+\begin{aligned}
 \text{AIC}_B
-&amp;= -2(-118.5) + 2 \cdot 5
-&amp;&amp; \text{(AIC formula)} \\
+&amp;= -2 \mathopen{}\left(-118.5\right)\mathclose{} + 2 \cdot 5
+&amp;&amp; \text{(AIC, with 5 parameters)}
+\\
 &amp;= 237 + 10
-&amp;&amp; \text{(multiply)} \\
+&amp;&amp; \text{(multiply)}
+\\
 &amp;= 247
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></span></p>
-<p>and, with <span class="math inline">\({\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 4.605\)</span>,</p>
-<p><span id="eqn-620a7466" class="equation-anchor-auto"><span class="math display">\[
+\tag{2}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> replaces the factor 2 in the penalty with <span class="math inline">\({\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\)</span>. Here, <span class="math inline">\({\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 4.605\)</span>. The BIC of model A is</p>
+<p><span id="eq-bic-model-a"><span class="math display">\[
 \begin{aligned}
 \text{BIC}_A
 &amp;= 240 + 3 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}
-&amp;&amp; \text{(BIC formula)} \\
+&amp;&amp; \text{(BIC, with 3 parameters)}
+\\
 &amp;\approx 240 + 13.82
-&amp;&amp; \text{(multiply)} \\
+&amp;&amp; \text{(multiply)}
+\\
 &amp;= 253.82
-&amp;&amp; \text{(add)} \\
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>and the BIC of model B is</p>
+<p><span id="eq-bic-model-b"><span class="math display">\[
+\begin{aligned}
 \text{BIC}_B
 &amp;= 237 + 5 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}
-&amp;&amp; \text{(BIC formula)} \\
+&amp;&amp; \text{(BIC, with 5 parameters)}
+\\
 &amp;\approx 237 + 23.03
-&amp;&amp; \text{(multiply)} \\
+&amp;&amp; \text{(multiply)}
+\\
 &amp;= 260.03
 &amp;&amp; \text{(add)}
 \end{aligned}
-\]</span></span></p>
-<p>Both criteria prefer model A. Model B fits better (<span class="math inline">\(\hat{\ell}_B &gt; \hat{\ell}_A\)</span>), but the penalty for its two extra parameters is larger than the gain from that better fit. The AIC difference is only 1, which is negligible, while the BIC difference of about 6.2 favors model A more clearly, because BIC charges <span class="math inline">\({\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} \approx 4.6\)</span> per parameter instead of 2.</p>
+\tag{4}\]</span></span></p>
+<p>Each criterion prefers the model with the smaller value, so both criteria prefer model A. Model B fits better (<span class="math inline">\(\hat{\ell}_B &gt; \hat{\ell}_A\)</span>), but the penalty for its two extra parameters is larger than the gain from that better fit. The AIC <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> is only 1, which is negligible. The BIC <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference of</a> about 6.2 favors model A more clearly, because BIC charges <span class="math inline">\({\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}\)</span> for each parameter instead of 2.</p>
 </div>
 </section><section class="slide level2"><div id="thm-aic-lrt" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (AIC compares nested models as a likelihood ratio test does)</strong></span> Suppose that model <span class="math inline">\(M_0\)</span> is <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models" class="cross-site-xref">nested</a> in model <span class="math inline">\(M_1\)</span>, which has <span class="math inline">\(k\)</span> more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>, and that both are <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood</a> to the same <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>. Let <span class="math inline">\(\Lambda\)</span> be their <a href="../chapters/multiple-logistic-regression.html#def-lrt-statistic">likelihood ratio test statistic</a>. Then <span class="math inline">\(M_1\)</span> has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> exactly when <span class="math inline">\(\Lambda\)</span> is greater than twice <span class="math inline">\(k\)</span>:</p>
-<p><span id="eq-aic-lrt"><span class="math display">\[\mathopen{}\left(\text{AIC}_1 &lt; \text{AIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda&gt; 2k\right)\mathclose{} \tag{1}\]</span></span></p>
+<p><span id="eq-aic-lrt"><span class="math display">\[\mathopen{}\left(\text{AIC}_1 &lt; \text{AIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda&gt; 2k\right)\mathclose{} \tag{5}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(p\)</span> be the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> in <span class="math inline">\(M_0\)</span>, so that <span class="math inline">\(M_1\)</span> has <span class="math inline">\(p + k\)</span>, and let <span class="math inline">\(\hat{\ell}_0\)</span> and <span class="math inline">\(\hat{\ell}_1\)</span> be the two maximized <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihoods</a>.</p>
@@ -592,7 +617,7 @@ text-align: center;
 \\ &amp;\stackrel{\text{def}}{=}\Lambda- 2k
 \\ &amp;\quad \text{(definition of the likelihood ratio test statistic)}
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p><span class="math inline">\(M_1\)</span> has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> exactly when this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> is positive. The difference is positive exactly when <span class="math inline">\(\Lambda\)</span> is greater than <span class="math inline">\(2k\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aic-lrt" class="theorem example">
@@ -614,7 +639,7 @@ text-align: center;
 &amp;= 3
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{3}\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p>According to <a href="#/thm-aic-lrt" class="quarto-xref">Theorem&nbsp;1</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> prefers model B only if <span class="math inline">\(\Lambda\)</span> is greater than <span class="math inline">\(2k = 4\)</span>. It is 3, so AIC prefers model A, as in <a href="#/exm-aic-bic-compare" class="quarto-xref">Example&nbsp;1</a>.</p>
 <p>Suppose that the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> holds, so that the two extra parameters are 0. Then <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#thm-wilks" class="cross-site-xref">Wilks’ theorem</a> says that <span class="math inline">\(\Lambda\)</span> approximately follows a <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref"><span class="math inline">\(\chi^2\)</span> distribution</a> with 2 <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">degrees of freedom</a>. That distribution is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> 2. Choosing model B whenever AIC prefers it therefore acts like a <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio test</a> at this <a href="https://morrison-lab.github.io/sds/inference.html#def-significance-level" class="cross-site-xref">significance level</a>:</p>
 <p><span id="eq-aic-implied-level"><span class="math display">\[
@@ -629,12 +654,12 @@ text-align: center;
 &amp;\approx 0.135
 &amp;&amp; \text{(evaluate)}
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p>This level is higher than the usual 0.05, which is one reason that AIC often selects <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models" class="cross-site-xref">larger models</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-bic-lrt" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (BIC compares nested models as a likelihood ratio test does)</strong></span> Suppose that model <span class="math inline">\(M_0\)</span> is <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models" class="cross-site-xref">nested</a> in model <span class="math inline">\(M_1\)</span>, which has <span class="math inline">\(k\)</span> more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>, and that both are <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood</a> to the same <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>. Let <span class="math inline">\(\Lambda\)</span> be their <a href="../chapters/multiple-logistic-regression.html#def-lrt-statistic">likelihood ratio test statistic</a>. Then <span class="math inline">\(M_1\)</span> has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> exactly when <span class="math inline">\(\Lambda\)</span> is greater than <span class="math inline">\(k\)</span> times the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">natural logarithm</a> of <span class="math inline">\(n\)</span>:</p>
-<p><span id="eq-bic-lrt"><span class="math display">\[\mathopen{}\left(\text{BIC}_1 &lt; \text{BIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda&gt; k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} \tag{5}\]</span></span></p>
+<p><span id="eq-bic-lrt"><span class="math display">\[\mathopen{}\left(\text{BIC}_1 &lt; \text{BIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda&gt; k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} \tag{9}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(p\)</span> be the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> in <span class="math inline">\(M_0\)</span>, so that <span class="math inline">\(M_1\)</span> has <span class="math inline">\(p + k\)</span>, and let <span class="math inline">\(\hat{\ell}_0\)</span> and <span class="math inline">\(\hat{\ell}_1\)</span> be the two maximized <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihoods</a>.</p>
@@ -654,7 +679,7 @@ text-align: center;
 \\ &amp;\stackrel{\text{def}}{=}\Lambda- k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 \\ &amp;\quad \text{(definition of the likelihood ratio test statistic)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p><span class="math inline">\(M_1\)</span> has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> exactly when this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> is positive. The difference is positive exactly when <span class="math inline">\(\Lambda\)</span> is greater than <span class="math inline">\(k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-bic-lrt" class="theorem example">
@@ -672,7 +697,7 @@ text-align: center;
 \\ &amp;= \frac{1}{100}
 \\ &amp;\quad \text{(exponential undoes logarithm)}
 \end{aligned}
-\tag{7}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>For two extra parameters, the same steps with any number of observations give the level <span class="math inline">\(1/n\)</span>, so the level that BIC implies shrinks as <span class="math inline">\(n\)</span> grows. <a href="#/fig-aic-bic-lrt-thresholds" class="quarto-xref">Figure&nbsp;1</a> shows both thresholds.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb4-2"><a aria-label="2"></a>criterion_thresholds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">AIC =</span> <span class="dv">4</span>, <span class="at">BIC =</span> bic_threshold)</span>
@@ -799,7 +824,7 @@ Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-v
 </div>
 </section><section class="slide level2"><div id="thm-grouped-binomial-loglik" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Grouping binary data adds a constant to the log-likelihood)</strong></span> Suppose that the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> and binary, and that the <span class="math inline">\(n_i\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(i\)</span> share the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of outcome 1, <span class="math inline">\(\pi_i\)</span>, for patterns <span class="math inline">\(i = 1, \ldots, G\)</span>. Let <span class="math inline">\(y_i\)</span> be the number of those observations with outcome 1. Let <span class="math inline">\(\ell_{\text{grouped}}\)</span> be the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> <span class="math inline">\(y_1, \ldots, y_G\)</span>, and let <span class="math inline">\(\ell_{\text{ungrouped}}\)</span> be the log-likelihood of the single outcomes. The two log-likelihoods differ by a constant that does not depend on the probabilities <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\)</span>:</p>
-<p><span id="eq-grouped-binomial-loglik"><span class="math display">\[\ell_{\text{grouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) + \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} \tag{8}\]</span></span></p>
+<p><span id="eq-grouped-binomial-loglik"><span class="math display">\[\ell_{\text{grouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) + \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} \tag{12}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(y_{ij}\)</span> be <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(j\)</span> with <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(i\)</span>, so that <span class="math inline">\(y_i = \sum_{j=1}^{n_i} y_{ij}\)</span> and <span class="math inline">\(n_i - y_i = \sum_{j=1}^{n_i} (1 - y_{ij})\)</span>. Each <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <span class="math inline">\(y_i\)</span> is <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a>, so:</p>
@@ -816,7 +841,7 @@ Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-v
 \\
 &amp;= \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} + \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}})
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>The counts are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, so the first line multiplies their binomial <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a>. The second line uses the rule that the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">log</a> of factors multiplied together is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of their logs. The third line uses the same rule within each pattern, and it brings each <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a> down as a factor. The fourth line writes the counts as sums over the single outcomes. The last line recognizes the sum of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihoods</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-grouped-binomial-loglik" class="theorem example">
@@ -964,7 +989,7 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 <p><a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> judge a model by its maximized <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>, less a penalty for its size. <a href="#/def-press">PRESS</a> instead is based on how far the model’s <a href="../chapters/Linear-models-overview.html#def-predicted-value">predictions</a> fall from <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> that were not used to fit it.</p>
 </section><section class="slide level2"><div id="def-press" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Prediction sum of squares (predicted residual sum of squares, PRESS))</strong></span> Let <span class="math inline">\({\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\)</span> be the <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(y_i\)</span> from the model <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> without <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span>. The <strong>prediction sum of squares</strong> (<strong>PRESS</strong>), also called the <strong>predicted residual sum of squares</strong>, is</p>
-<p><span id="eq-press"><span class="math display">\[\text{PRESS} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_i - {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right)\mathclose{}}^{2}. \tag{10}\]</span></span></p>
+<p><span id="eq-press"><span class="math display">\[\text{PRESS} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_i - {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right)\mathclose{}}^{2}. \tag{14}\]</span></span></p>
 <p>A smaller PRESS is better <span class="citation" data-cites="allen1974relationship"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-press-loocv" class="proof remark">
@@ -972,8 +997,8 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 </div>
 </section><section class="slide level2"><div id="thm-press-shortcut" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (PRESS shortcut: each left-out error is the residual divided by one minus the leverage)</strong></span> For a linear model whose <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a>, <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares</a>, with <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(\hat{\varepsilon}_i\)</span> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-leverage" class="cross-site-xref">leverages</a> <span class="math inline">\(h_{ii} &lt; 1\)</span>, each left-out error is the residual divided by one minus the leverage, and <a href="#/def-press">PRESS</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a>:</p>
-<p><span id="eq-press-shortcut"><span class="math display">\[\text{PRESS} = \sum_{i=1}^n{\mathopen{}\left(\frac{\hat{\varepsilon}_i}{1 - h_{ii}}\right)\mathclose{}}^{2}. \tag{11}\]</span></span></p>
-<p>The right side of <a href="#/eq-press-shortcut" class="quarto-xref">Equation&nbsp;11</a> needs only the fit to all <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 5.1.2]</a></span>.</p>
+<p><span id="eq-press-shortcut"><span class="math display">\[\text{PRESS} = \sum_{i=1}^n{\mathopen{}\left(\frac{\hat{\varepsilon}_i}{1 - h_{ii}}\right)\mathclose{}}^{2}. \tag{15}\]</span></span></p>
+<p>The right side of <a href="#/eq-press-shortcut" class="quarto-xref">Equation&nbsp;15</a> needs only the fit to all <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 5.1.2]</a></span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Choose an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span>, and let <span class="math inline">\(u \stackrel{\text{def}}{=}{\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\)</span> be its <a href="../chapters/Linear-models-overview.html#def-predicted-value">prediction</a> from the fit without it.</p>
@@ -981,7 +1006,7 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 <p>Next, a least squares fitted value is a sum of the outcomes, each multiplied by <span class="math inline">\(h_{ij}\)</span> from <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row <span class="math inline">\(i\)</span> of</a> the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix" class="cross-site-xref">hat matrix</a>. These multipliers depend only on the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>, so they are the same for both <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data sets</a>. In the modified data, outcome <span class="math inline">\(i\)</span> is <span class="math inline">\(u\)</span> and so is its fitted value:</p>
 <p><span id="eq-press-shortcut-modified"><span class="math display">\[
 u = \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} u
-\tag{12}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>In the original data, the fitted value is:</p>
 <p><span id="eq-press-shortcut-fitted"><span class="math display">\[
 \begin{aligned}
@@ -995,8 +1020,8 @@ u = \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} u
 \\ &amp;= u + h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out } h_{ii} \text{)}
 \end{aligned}
-\tag{13}\]</span></span></p>
-<p>Subtract both sides of <a href="#/eq-press-shortcut-fitted" class="quarto-xref">Equation&nbsp;13</a> from <span class="math inline">\(y_i\)</span>:</p>
+\tag{17}\]</span></span></p>
+<p>Subtract both sides of <a href="#/eq-press-shortcut-fitted" class="quarto-xref">Equation&nbsp;17</a> from <span class="math inline">\(y_i\)</span>:</p>
 <p><span id="eq-press-shortcut-deleted"><span class="math display">\[
 \begin{aligned}
 y_i - \hat{y}_i
@@ -1011,8 +1036,8 @@ y_i - \hat{y}_i
 &amp;= y_i - u
 \\ &amp;\quad \text{(divide by } 1 - h_{ii} &gt; 0 \text{)}
 \end{aligned}
-\tag{14}\]</span></span></p>
-<p>Squaring both sides of <a href="#/eq-press-shortcut-deleted" class="quarto-xref">Equation&nbsp;14</a> and summing over <span class="math inline">\(i\)</span> gives <a href="#/eq-press-shortcut" class="quarto-xref">Equation&nbsp;11</a>.</p>
+\tag{18}\]</span></span></p>
+<p>Squaring both sides of <a href="#/eq-press-shortcut-deleted" class="quarto-xref">Equation&nbsp;18</a> and summing over <span class="math inline">\(i\)</span> gives <a href="#/eq-press-shortcut" class="quarto-xref">Equation&nbsp;15</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-press" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (PRESS for a line through four points)</strong></span> &nbsp;</p>
@@ -1113,8 +1138,7 @@ Table&nbsp;3: Fit of a line to the four <a href="https://morrison-lab.github.io/
 <span id="cb11-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">"Covariate, x"</span>, <span class="at">y =</span> <span class="st">"Outcome, y"</span>, <span class="at">colour =</span> <span class="st">"Fitted to"</span>,</span>
 <span id="cb11-20"><a aria-label="20"></a>    <span class="at">linetype =</span> <span class="st">"Fitted to"</span></span>
 <span id="cb11-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb11-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-press" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-press-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">Least squares</a> lines for the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in <a href="#/exm-press" class="quarto-xref">Example&nbsp;6</a>: one <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to all four <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a>, the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it.
@@ -1137,7 +1161,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/correlation-regressio
 <p><a href="https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp" class="cross-site-xref">Mallows’s <span class="math inline">\(C_p\)</span></a> is the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> divided by <span class="math inline">\(n\)</span>, plus a penalty of <span class="math inline">\(2 \hat{\sigma}^2 / n\)</span> for each <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>. Here <span class="math inline">\(\hat{\sigma}^2\)</span> is the <a href="https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance" class="cross-site-xref">residual variance</a> of the largest model under consideration. A smaller value is better. If the residual variance is treated as known, it <a href="https://morrison-lab.github.io/sds/model-validation.html#rem-criteria-training-error" class="cross-site-xref">ranks linear models in the same order as AIC</a>.</p>
 </section><section class="slide level2"><div id="rem-mallows-cp-scales" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Two scales for Mallows’s <span class="math inline">\(C_p\)</span>). </span>Many books and programs report</p>
-<p><span id="eq-mallows-cp-star"><span class="math display">\[C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{15}\]</span></span></p>
+<p><span id="eq-mallows-cp-star"><span class="math display">\[C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{19}\]</span></span></p>
 <p>for a model with an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept</a> and <span class="math inline">\(p\)</span> <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>, where RSS is its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> and <span class="math inline">\(\hat{\sigma}^2\)</span> is the <a href="https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance" class="cross-site-xref">residual variance</a> of the largest model under consideration <span class="citation" data-cites="mallows1973some"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. The two versions are related by <span class="math inline">\(C_p^* = n C_p / \hat{\sigma}^2 - n + 2\)</span>. Since <span class="math inline">\(n\)</span> and <span class="math inline">\(\hat{\sigma}^2\)</span> are the same for every candidate model, both versions put the models in the same order.</p>
 <p>If a model leaves out no predictor that affects the mean <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a>, its residual sum of squares is <span class="math inline">\(n - p - 1\)</span> times the residual variance on average, so <span class="math inline">\(C_p^*\)</span> is close to <span class="math inline">\((n - p - 1) - n + 2(p + 1) = p + 1\)</span>.</p>
 </div>
@@ -1291,7 +1315,7 @@ Table&nbsp;4: Comparison of LDL models by <a href="https://morrison-lab.github.i
 \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda \stackrel{\text{def}}{=}\arg\max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left\{
 \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - \lambda \sum_{j=1}^p \mathopen{}\left|\beta_j\right|\mathclose{}
 \right\}\mathclose{}}
-\tag{16}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p>where <span class="math inline">\(\lambda \ge 0\)</span> is a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter">tuning parameter</a>. The intercept, if any, is not penalized.</p>
 </div>
 <p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">tuning parameter</a> <span class="math inline">\(\lambda\)</span> controls the strength of the penalty:</p>
@@ -1312,7 +1336,7 @@ z - \lambda &amp; \text{if } z &gt; \lambda \\
 0 &amp; \text{if } \mathopen{}\left|z\right|\mathclose{} \le \lambda \\
 z + \lambda &amp; \text{if } z &lt; -\lambda
 \end{cases}
-\tag{17}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Maximizing <span class="math inline">\(\ell(\beta) - \lambda \mathopen{}\left|\beta\right|\mathclose{}\)</span> is the same as minimizing its negative with <span class="math inline">\(c\)</span> dropped. Expanding the sum of squares:</p>
@@ -1347,7 +1371,7 @@ f'(\beta) &amp;= \beta - (z + \lambda)
 <li>If <span class="math inline">\(z &lt; -\lambda\)</span>, then <span class="math inline">\(z + \lambda &lt; 0\)</span> lies in the region <span class="math inline">\(\beta &lt; 0\)</span>, and <span class="math inline">\(f'(z + \lambda) = 0\)</span> there, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = z + \lambda\)</span>.</li>
 <li>If <span class="math inline">\(\mathopen{}\left|z\right|\mathclose{} \le \lambda\)</span>, then <span class="math inline">\(z - \lambda \le 0\)</span> and <span class="math inline">\(z + \lambda \ge 0\)</span>. So <span class="math inline">\(f'(\beta) = \beta - (z - \lambda) &gt; 0\)</span> for every <span class="math inline">\(\beta &gt; 0\)</span>, and <span class="math inline">\(f'(\beta) = \beta - (z + \lambda) &lt; 0\)</span> for every <span class="math inline">\(\beta &lt; 0\)</span>: <span class="math inline">\(f\)</span> decreases up to <span class="math inline">\(0\)</span> and increases after it, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = 0\)</span>.</li>
 </ul>
-<p>Together, these three cases give <a href="#/eq-lasso-soft-threshold" class="quarto-xref">Equation&nbsp;17</a>.</p>
+<p>Together, these three cases give <a href="#/eq-lasso-soft-threshold" class="quarto-xref">Equation&nbsp;21</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lasso-soft-threshold" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Soft-thresholding three estimates)</strong></span> Under the conditions of <a href="#/thm-lasso-soft-threshold" class="quarto-xref">Theorem&nbsp;5</a> with <span class="math inline">\(\lambda = 1\)</span>:</p>
@@ -1459,10 +1483,10 @@ Table&nbsp;5: LASSO coefficients at two values of the regularization parameter. 
 <p>The <a href="#/def-lasso">LASSO</a> needs a new fit for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref">fold</a> of a <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a>. Fits with a <a href="https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form" class="cross-site-xref">quadratic</a> penalty do not, because the <a href="#/thm-press-shortcut">PRESS shortcut</a> extends to them. Two examples are <a href="https://morrison-lab.github.io/lds/chapters/regularization.html#def-ridge-regression" class="cross-site-xref">ridge regression</a> and <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing splines</a>. <!-- check-forward-crossrefs: allow: links to the page on additive models --></p>
 </section><section class="slide level2"><div id="thm-penalized-leave-one-out" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be an <span class="math inline">\(n\times p\)</span> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> <span class="math inline">\(i\)</span> is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span>, let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a>, <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite" class="cross-site-xref">positive semidefinite</a> <span class="math inline">\(p \times p\)</span> penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>, and let <span class="math inline">\(\lambda\)</span> be a nonnegative <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">tuning parameter</a>. Let <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda}\)</span> minimize the penalized <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a></p>
-<p><span id="eq-penalized-leave-one-out-criterion"><span class="math display">\[\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{18}\]</span></span></p>
+<p><span id="eq-penalized-leave-one-out-criterion"><span class="math display">\[\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{22}\]</span></span></p>
 <p>and suppose that this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimizer</a> is unique. The <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> <span class="math inline">\(\hat{y}_1, \ldots, \hat{y}_{n}\)</span> are then the entries of <a href="../chapters/generalized-additive-models.html#thm-penalized-least-squares">the product <span class="math inline">\(\mathbf{S}_{\lambda} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span></a> for a smoother matrix <span class="math inline">\(\mathbf{S}_{\lambda}\)</span>. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> Choose an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry" class="cross-site-xref">diagonal entry</a> <span class="math inline">\((\mathbf{S}_{\lambda})_{ii}\)</span> is less than one. Suppose that the minimizer without observation <span class="math inline">\(i\)</span> is unique too.</p>
 <p>Then the left-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">error</a> <span class="math inline">\(y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\)</span> is the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> <span class="math inline">\(y_{i}- \hat{y}_i\)</span> divided by one minus that diagonal entry:</p>
-<p><span id="eq-penalized-leave-one-out"><span class="math display">\[y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{19}\]</span></span></p>
+<p><span id="eq-penalized-leave-one-out"><span class="math display">\[y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{23}\]</span></span></p>
 <p><span class="citation" data-cites="wood2017generalized"><a href="#/references" role="doc-biblioref" onclick="">[8, pp. 256–257]</a></span>.</p>
 </div>
 <div class="proof">
@@ -1480,7 +1504,7 @@ Table&nbsp;5: LASSO coefficients at two values of the regularization parameter. 
 \\ &amp;= s_{ii} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out } s_{ii} \text{)}
 \end{aligned}
-\tag{20}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>The <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> is then</p>
 <p><span id="eq-penalized-leave-one-out-residual"><span class="math display">\[
 \begin{aligned}
@@ -1492,8 +1516,8 @@ y_{i}- \hat{y}_i
 \\ &amp;= {\mathopen{}\left(1 - s_{ii}\right)\mathclose{}} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out } y_{i}- u \text{)}
 \end{aligned}
-\tag{21}\]</span></span></p>
-<p>Dividing both sides of <a href="#/eq-penalized-leave-one-out-residual" class="quarto-xref">Equation&nbsp;21</a> by <span class="math inline">\(1 - s_{ii}\)</span>, which is not zero, gives <a href="#/eq-penalized-leave-one-out" class="quarto-xref">Equation&nbsp;19</a>.</p>
+\tag{25}\]</span></span></p>
+<p>Dividing both sides of <a href="#/eq-penalized-leave-one-out-residual" class="quarto-xref">Equation&nbsp;25</a> by <span class="math inline">\(1 - s_{ii}\)</span>, which is not zero, gives <a href="#/eq-penalized-leave-one-out" class="quarto-xref">Equation&nbsp;23</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-penalized-leave-one-out" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Leaving out one of three observations)</strong></span> &nbsp;</p>
@@ -1510,7 +1534,7 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 \\ &amp;= \frac{9}{5}
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>To check this value, fit the line to the first two observations alone, with the same penalty:</p>
 <p><span id="eq-penalized-leave-one-out-refit"><span class="math display">\[
 \begin{aligned}
@@ -1522,14 +1546,14 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 \\ &amp;= \begin{bmatrix}2/5 \\ -1/5\end{bmatrix}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>Its <a href="../chapters/Linear-models-overview.html#def-predicted-value">prediction</a> at <span class="math inline">\(x= 1\)</span> is <span class="math inline">\(2/5 - 1/5 = 1/5\)</span>, and <span class="math inline">\(2 - 1/5 = 9/5\)</span> again.</p>
 </div>
 </section><section class="slide level2"><div id="exm-penalized-leave-one-out-bmi" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Choosing the smoothness of a curve for LDL)</strong></span> Fit a <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing spline</a> of LDL cholesterol on body mass index to the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, <!-- check-forward-crossrefs: allow: links to the page on additive models --> at several values of <span class="math inline">\(\lambda\)</span>. At each value, <a href="#/thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;6</a> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-loocv" class="cross-site-xref">leave-one-out cross-validation</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate" class="cross-site-xref">error</a> from one fit, with the same <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis" class="cross-site-xref">basis</a> and penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for every fit:</p>
 <p><span id="eq-penalized-loocv"><span class="math display">\[
 \text{CV}(\lambda) \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n{\mathopen{}\left(\frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}}\right)\mathclose{}}^{2}
-\tag{24}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p><a href="https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-gcv" class="cross-site-xref">Generalized cross-validation</a> replaces every <span class="math inline">\((\mathbf{S}_{\lambda})_{ii}\)</span> by their <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a>, which is the <a href="../chapters/generalized-additive-models.html#def-effective-degrees-of-freedom">effective degrees of freedom</a> divided by <span class="math inline">\(n\)</span>. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">library</span>(mgcv)</span>
@@ -1577,14 +1601,13 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 <span id="cb18-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb18-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> edf, <span class="at">y =</span> value, <span class="at">color =</span> score, <span class="at">linetype =</span> score) <span class="sc">+</span></span>
 <span id="cb18-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb18-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb18-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb18-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb18-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Effective degrees of freedom"</span>,</span>
-<span id="cb18-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Mean squared error (mg²/dL²)"</span>,</span>
-<span id="cb18-11"><a aria-label="11"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
-<span id="cb18-12"><a aria-label="12"></a>    <span class="at">linetype =</span> <span class="st">""</span></span>
-<span id="cb18-13"><a aria-label="13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb18-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb18-8"><a aria-label="8"></a>    <span class="at">x =</span> <span class="st">"Effective degrees of freedom"</span>,</span>
+<span id="cb18-9"><a aria-label="9"></a>    <span class="at">y =</span> <span class="st">"Mean squared error (mg²/dL²)"</span>,</span>
+<span id="cb18-10"><a aria-label="10"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
+<span id="cb18-11"><a aria-label="11"></a>    <span class="at">linetype =</span> <span class="st">""</span></span>
+<span id="cb18-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-penalized-leave-one-out" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-penalized-leave-one-out-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residual</a> mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> and two <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a> scores for <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing splines</a> of LDL cholesterol on body mass index in HERS, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> with 41 values of the smoothing parameter.

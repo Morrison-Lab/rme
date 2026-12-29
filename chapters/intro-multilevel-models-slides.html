@@ -499,8 +499,7 @@ text-align: center;
 <span id="cb4-19"><a aria-label="19"></a>    <span class="at">position =</span> pair_dodge</span>
 <span id="cb4-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
 <span id="cb4-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Extra sleep (hours)"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="at">colour =</span> <span class="st">""</span>, <span class="at">shape =</span> <span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb4-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb4-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cluster-pair-variance" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cluster-pair-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimates</a> from the sleep <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>, with and without the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between the two values of each patient.
@@ -1101,8 +1100,7 @@ Y_{ij} \perp\!\!\!\perp Y_{i'k} \quad \text{if } i' \ne i
 <span id="cb11-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">stat_summary</span>(</span>
 <span id="cb11-5"><a aria-label="5"></a>    <span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">shape =</span> <span class="dv">95</span>, <span class="at">size =</span> <span class="dv">12</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
 <span id="cb11-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Batch"</span>, <span class="at">y =</span> <span class="st">"Yield (grams of standard color)"</span>) <span class="sc">+</span></span>
-<span id="cb11-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Batch"</span>, <span class="at">y =</span> <span class="st">"Yield (grams of standard color)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-dyestuff-vc" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dyestuff-vc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: Dyestuff yields vary both between batches and within each batch. Each dot is one preparation, and each red dash is the mean yield of a batch.
@@ -1327,8 +1325,7 @@ Y_{ij} \stackrel{\text{def}}{=}\mu+ P_i + S_j + \epsilon_{ij}
 <span id="cb17-8"><a aria-label="8"></a>    <span class="at">x =</span> <span class="st">"Plate"</span>, <span class="at">y =</span> <span class="st">"Zone diameter (mm)"</span>,</span>
 <span id="cb17-9"><a aria-label="9"></a>    <span class="at">color =</span> <span class="st">"Solution"</span>, <span class="at">linetype =</span> <span class="st">"Solution"</span></span>
 <span id="cb17-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
-<span id="cb17-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb17-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-crossed-re" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-crossed-re-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: The diameters differ between solutions more than between plates. <!-- check-term-links: allow: the penicillin solutions are liquids, not solutions of an equation --> Each line is one penicillin solution.
@@ -1668,8 +1665,7 @@ Figure&nbsp;7: <a href="#/def-no-pooling">No-pooling</a> <a href="https://morris
 <span id="cb24-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
 <span id="cb24-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">19</span>)) <span class="sc">+</span></span>
 <span id="cb24-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Estimated mean log radon level"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb24-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb24-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-partial-pooling" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-partial-pooling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: <a href="#/def-partial-pooling">Partial pooling</a> moves the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> of a county with few houses much more than the estimate of a county with many houses. Each symbol is an estimate, and the line through it is its 95% <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a>.
@@ -1878,8 +1874,7 @@ w_j
 <span id="cb28-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="st">"Houses sampled in the county (log scale)"</span>,</span>
 <span id="cb28-21"><a aria-label="21"></a>    <span class="at">y =</span> <span class="st">"Geometric mean radon</span><span class="sc">\n</span><span class="st">(pCi/L, log scale)"</span></span>
 <span id="cb28-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb28-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb28-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.box =</span> <span class="st">"vertical"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.box =</span> <span class="st">"vertical"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-radon-shrinkage" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-radon-shrinkage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: <a href="#/def-partial-pooling">Partial pooling</a> moves the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimates</a> of counties with few houses toward the overall mean. Each dot is one county’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> geometric-mean radon level, which is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function">exponential</a> of its estimated mean <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">log</a> radon level.
@@ -1920,7 +1915,7 @@ w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
 \\ &amp;\quad \text{(cancel } \mu\text{)}
 \\ &amp;= c \alpha_j + c {{\bar{\epsilon}}_{j}} - \alpha_j
 \\ &amp;\quad \text{(distribute } c \text{)}
-\\ &amp;= {\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}
+\\ &amp;= \mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}} % &lt;!-- check-macro-expansions: allow: a weight minus one, not a deviation --&gt;
 \\ &amp;\quad \text{(collect the } \alpha_j \text{ terms)}
 \end{aligned}
 \tag{57}\]</span></span></p>
@@ -1928,9 +1923,9 @@ w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
 <p><span id="eq-prf-pooling-mse"><span class="math display">\[
 \begin{aligned}
 {\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}
-&amp;= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j + c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+&amp;= {\operatorname{Var}\mathopen{}\left(\mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}}\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: a weight minus one, not a deviation --&gt;
 \\ &amp;\quad \text{(the error has mean 0)}
-\\ &amp;= {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(c - 1\right)\mathclose{}} \alpha_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(c {{\bar{\epsilon}}_{j}}\right)\mathclose{}}
+\\ &amp;= {\operatorname{Var}\mathopen{}\left(\mathopen{}\left(c - 1\right)\mathclose{} \alpha_j\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(c {{\bar{\epsilon}}_{j}}\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: a weight minus one, not a deviation --&gt;
 \\ &amp;\quad \text{(variance of a sum of independent terms)}
 \\ &amp;= {\mathopen{}\left(c - 1\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(\alpha_j\right)\mathclose{}} + c^2 {\operatorname{Var}\mathopen{}\left({{\bar{\epsilon}}_{j}}\right)\mathclose{}}
 \\ &amp;\quad \text{(variance of a constant times a variable)}
@@ -1942,10 +1937,10 @@ w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
 <p>To minimize it, we set its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> with respect to <span class="math inline">\(c\)</span> to 0:</p>
 <p><span id="eq-prf-pooling-solve"><span class="math display">\[
 \begin{aligned}
-0 &amp;= 2 {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + 2 c \frac{\sigma^2}{{n_{j}}}
+0 &amp;= 2 \mathopen{}\left(c - 1\right)\mathclose{} \sigma_\alpha^2 + 2 c \frac{\sigma^2}{{n_{j}}} % &lt;!-- check-macro-expansions: allow: a weight minus one, not a deviation --&gt;
 &amp;&amp; \text{(differentiate)}
 \\
-0 &amp;= {\mathopen{}\left(c - 1\right)\mathclose{}} \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
+0 &amp;= \mathopen{}\left(c - 1\right)\mathclose{} \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}} % &lt;!-- check-macro-expansions: allow: a weight minus one, not a deviation --&gt;
 &amp;&amp; \text{(divide by 2)}
 \\
 0 &amp;= c \sigma_\alpha^2 - \sigma_\alpha^2 + c \frac{\sigma^2}{{n_{j}}}
@@ -2418,8 +2413,7 @@ Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb43-19"><a aria-label="19"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Typical herd"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"Population average"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)</span>
 <span id="cb43-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
 <span id="cb43-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Period"</span>, <span class="at">y =</span> <span class="st">"Probability of a new case"</span>, <span class="at">linetype =</span> <span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb43-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb43-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb43-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-marginal-model" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-marginal-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a new case by period. Each thin line is one herd.
@@ -2588,8 +2582,7 @@ Figure&nbsp;16: <a href="#/def-exchangeable-correlation">Exchangeable working co
 <span id="cb48-26"><a aria-label="26"></a>    <span class="at">colour =</span> <span class="st">""</span>,</span>
 <span id="cb48-27"><a aria-label="27"></a>    <span class="at">shape =</span> <span class="st">""</span></span>
 <span id="cb48-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb48-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb48-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gee" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gee-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;17: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratios</a> for a new case versus period 1, from the <a href="#/def-mixed-model">mixed model</a> and the <a href="#/def-marginal-model">marginal model</a>, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>.

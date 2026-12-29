@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -353,7 +353,6 @@ chd_grouped_data
 >   geom_point(aes(size = n), alpha = .7) +
 >   scale_size(range = size_range) +
 >   geom_line() +
->   theme_bw() +
 >   ylab("P(CHD Event by 1969)") +
 >   scale_y_continuous(labels = percent_labels, sec.axis = odds_axis) +
 >   theme(legend.position = "bottom")
@@ -1443,7 +1442,7 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 > ex_max_gap <- max(abs(ex_converted - ex_direct))
 > ```
 >
-> The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.
+> The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.
 
 # 2 Model comparisons for logistic models
 
@@ -1538,7 +1537,6 @@ If you have covariates measured on a continuous scale, you may not be able to us
 > >     y = "Risk of coronary heart disease",
 > >     size = "Men"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1750,7 +1748,6 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > >     col = "Count",
 > >     size = "Group size"
 > >   ) +
-> >   theme_bw() +
 > >   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 > > ```
 > >
@@ -1930,7 +1927,6 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 > >     color = "Personality",
 > >     linetype = "Model"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom", legend.box = "vertical")
 > > ```
 > >
@@ -2825,8 +2821,7 @@ stopifnot(chd_individual$converged)
 > >     linetype = "dashed"
 > >   ) +
 > >   ggplot2::coord_cartesian(xlim = c(150, 330), ylim = c(0, 5)) +
-> >   ggplot2::labs(x = "Cholesterol (mg/dL)", y = "Partial residual") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Cholesterol (mg/dL)", y = "Partial residual")
 > > ```
 > >
 > > [![A smooth curve of partial residuals against cholesterol from 150 to 330, with a grey band. A dashed straight line with the slope of the model stays inside the band over the whole range.](multiple-logistic-regression_files/figure-revealjs/partial-residual-cholesterol-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/partial-residual-cholesterol-plot-1.png "Figure 4.3: Loess curve through the partial residuals for cholesterol, with a 95% confidence interval at each cholesterol value. The dashed line is the straight term in the model.")
@@ -2869,8 +2864,7 @@ stopifnot(chd_individual$converged)
 > >   ) +
 > >   ggplot2::geom_line(colour = "#1F82C0") +
 > >   ggplot2::geom_point(colour = "#1F82C0", size = 2) +
-> >   ggplot2::labs(x = "Dose", y = "Partial residual") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Dose", y = "Partial residual")
 > > ```
 > >
 > > [![Eight dots of partial residual against dose, joined by a line. The dots lie over the dashed straight line at the two lowest doses, under it at the next two, close to it at the fifth and sixth, and over it at the two highest.](multiple-logistic-regression_files/figure-revealjs/partial-residual-beetles-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/partial-residual-beetles-plot-1.png "Figure 4.4: Partial residuals for dose, one dot per dose given to the beetles. The dashed line is the straight term in the model.")
@@ -2945,8 +2939,7 @@ stopifnot(chd_individual$converged)
 > >   ggplot2::labs(
 > >     x = "BMI (kg per square meter)", y = "dfbetas for BMI",
 > >     colour = "Heart\ndisease", shape = "Heart\ndisease"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Values of dfbetas for the BMI coefficient against BMI, one dot per man. Most dots for men without heart disease lie near zero, and they spread down to -0.1 at high BMI. Dots for men with heart disease rise with BMI, from about -0.14 at a BMI near 20 to 0.31 for one man with a BMI near 39.](multiple-logistic-regression_files/figure-revealjs/dfbetas-bmi-plot-1.png)](multiple-logistic-regression_files/figure-revealjs/dfbetas-bmi-plot-1.png "Figure 4.5: The dfbetas for the BMI coefficient of the chd_individual model, one dot per man.")

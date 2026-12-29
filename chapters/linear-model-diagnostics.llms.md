@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -451,89 +451,140 @@ $$y_i = {\mathbb{E}\mathopen{}\left[Y_i \mid X_i\right]\mathclose{}} + \mathbb{d
 
 > **NOTE:**
 >
-> **Theorem 2.2 (Residuals are orthogonal to the covariates)** Fit a linear regression model by maximum likelihood, with design matrix $\mathbf{X}$ of full column rank, coefficient estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, fitted values $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} \stackrel{\text{def}}{=}\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and residual vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}$. Then:
+> **Theorem 2.2 (Residuals are orthogonal to the covariates)** Suppose that a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has a [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ and [least squares estimates](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ of its [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} \stackrel{\text{def}}{=}\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the vector of the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{y}_i$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}$ be the vector of the [residuals](#def-resid-fitted) $\hat{\varepsilon}_i$. Then the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ with every [column of the design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) is zero:
 >
-> $$\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}}_{n \times 1} = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
+> $$\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}}_{n\times 1} = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
 > \tag{2.3}$$
->
-> In particular, if the model has an intercept, the residuals add up to zero, $\sum_{i=1}^n\hat{\varepsilon}_i = 0$, and the residuals are orthogonal to the fitted values, $\sum_{i=1}^n\hat y_i \hat{\varepsilon}_i = 0$.
 
 > **NOTE:**
 >
-> *Proof*. In the [fitting section](../chapters/Linear-models-overview.llms.md#sec-est-LMs), setting the score equal to zero showed that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves ${\mathbf{X}}^{\top}\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. Then:
+> *Proof*. The [least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations), ${\mathbf{X}}^{\top}\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. Then:
 >
 > $$\begin{aligned}
-> {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}}_{n\times 1}
 > &= {\mathbf{X}}^{\top}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}
-> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}\text{ and } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} \text{)}
+> && \text{(definition of the residuals)}
 > \\
 > &= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbf{X}}^{\top}\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-> && \text{(distribute } {\mathbf{X}}^{\top} \text{)}
+> && \text{(distribute ${\mathbf{X}}^{\top}$)}
 > \\
 > &= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ solves the score equation)}
+> && \text{(normal equations)}
 > \\
-> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{(p+1) \times 1}
+> &= \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
 > && \text{(subtract)}
-> \end{aligned}$$
->
-> If the model has an intercept, the first column of $\mathbf{X}$ is all ones, so the first entry of [Equation 2.3](#eq-ols-resid-orthogonal) is $\sum_{i=1}^n1 \cdot \hat{\varepsilon}_i = 0$. For the fitted values:
->
-> $$\begin{aligned}
-> \sum_{i=1}^n\hat y_i \hat{\varepsilon}_i
-> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
-> && \text{(sum of products as an inner product)}
-> \\
-> &= {\mathopen{}\left(\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
-> && \text{(definition of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} \text{)}
-> \\
-> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^{\top} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
-> && \text{(transpose of a product)}
-> \\
-> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{(p+1) \times 1}
-> && \text{(the orthogonality just shown)}
-> \\
-> &= 0
-> && \text{(multiply)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2.4}$$
 
 > **NOTE:**
 >
-> **Example 2.5 (Residual sums in the `birthweight` model)** For the `birthweight` model with an interaction term (`bw_lm2`), we can compute ${\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$, $\sum_{i=1}^n\hat{\varepsilon}_i$, and $\sum_{i=1}^n\hat y_i \hat{\varepsilon}_i$ directly:
+> **Example 2.5 (Residuals and covariates in the `birthweight` model)**
+>
+> This code computes ${\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ for the `birthweight` model with an [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), `bw_lm2`:
 >
 > Show R code
 >
 > ``` downlit
 > bw_resid <- resid(bw_lm2)
-> crossprod(model.matrix(bw_lm2), bw_resid)
+> bw_design <- model.matrix(bw_lm2)
+> crossprod(bw_design, bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     8.52651e-14
-> #> age         1.45519e-11
-> #> sexmale:age 3.63798e-12
-> sum(bw_resid)
-> #> [1] 2.61124e-13
-> sum(fitted(bw_lm2) * bw_resid)
-> #> [1] -5.02041e-10
+> #> sexmale     1.13687e-13
+> #> age         1.81899e-11
+> #> sexmale:age 6.36646e-12
 > ```
 >
-> All three are zero up to floating-point rounding error, as [Theorem 2.2](#thm-ols-resid-orthogonal) guarantees. Because the model includes an indicator for male babies, the entry of ${\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ for that indicator is zero too: the residuals for the male babies add up to zero, and so, subtracting from the overall sum, do the residuals for the female babies.
+> All four entries are zero, apart from rounding, as [Theorem 2.2](#thm-ols-resid-orthogonal) says. One [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for male babies, so its entry is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [residuals](#def-resid-fitted) of the male babies.
 
 > **NOTE:**
 >
-> **Example 2.6 (Without an intercept, the residuals need not add up to zero)** If we drop the intercept and regress birthweight on gestational age alone, $\mathbf{X}$ has a single column, the ages, so [Theorem 2.2](#thm-ols-resid-orthogonal) only guarantees $\sum_{i=1}^n\text{age}_i \hat{\varepsilon}_i = 0$:
+> **Corollary 2.1 (With an intercept term, the residuals sum to zero)** Suppose that a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). According to [Theorem 2.2](#thm-ols-resid-orthogonal), the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its [residuals](#def-resid-fitted) $\hat{\varepsilon}_i$ is zero:
+>
+> $$\sum_{i=1}^n\hat{\varepsilon}_i = 0 \tag{2.5}$$
+
+> **NOTE:**
+>
+> *Proof*. The [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) gives the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) a [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) whose entries are all 1, so one entry of [Equation 2.3](#eq-ols-resid-orthogonal) is:
+>
+> $$\begin{aligned}
+> 0
+> &= \sum_{i=1}^n1 \hat{\varepsilon}_i
+> && \text{(dot product with the column of ones)}
+> \\
+> &= \sum_{i=1}^n\hat{\varepsilon}_i
+> && \text{(multiply by 1)}
+> \end{aligned}
+> \tag{2.6}$$
+
+> **NOTE:**
+>
+> **Example 2.6 (The residual sum with and without an intercept term)**
+>
+> The `birthweight` model `bw_lm2` has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and `bw_lm0`, a [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of birth weight on gestational age alone, does not. This code compares their [residual](#def-resid-fitted) [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
 >
 > Show R code
 >
 > ``` downlit
 > bw_lm0 <- lm(weight ~ 0 + age, data = bw)
-> sum(resid(bw_lm0))
-> #> [1] -75.7726
-> sum(bw$age * resid(bw_lm0))
-> #> [1] -6.96332e-12
+> bw_resid0 <- resid(bw_lm0)
+> sum_with <- sum(bw_resid)
+> sum_without <- sum(bw_resid0)
+> sum_by_age <- sum(bw$age * bw_resid0)
+> tibble::tibble(
+>   with_intercept = sum_with,
+>   without_intercept = sum_without,
+>   age_weighted = sum_by_age
+> )
 > ```
 >
-> The age-weighted sum of the residuals is zero up to rounding error, but the residuals themselves do not add up to zero.
+> - **With an intercept term:** the sum is zero, apart from rounding, as [Corollary 2.1](#cor-ols-resid-sum-zero) says.
+> - **Without an intercept term:** the sum is not zero. The only [column of the design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) holds the ages, so [Theorem 2.2](#thm-ols-resid-orthogonal) says only that the age-weighted sum of the residuals is zero.
+
+> **NOTE:**
+>
+> **Corollary 2.2 (Residuals are orthogonal to the fitted values)** Suppose that a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). According to [Theorem 2.2](#thm-ols-resid-orthogonal), the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of its [residuals](#def-resid-fitted) $\hat{\varepsilon}_i$, each times its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{y}_i$, is zero:
+>
+> $$\sum_{i=1}^n\hat{y}_i \hat{\varepsilon}_i = 0 \tag{2.7}$$
+
+> **NOTE:**
+>
+> *Proof*. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ in [Theorem 2.2](#thm-ols-resid-orthogonal):
+>
+> $$\begin{aligned}
+> \sum_{i=1}^n\hat{y}_i \hat{\varepsilon}_i
+> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(definition of the dot product)}
+> \\
+> &= {\mathopen{}\left(\mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(definition of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}$)}
+> \\
+> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^{\top} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(transpose of a product)}
+> \\
+> &= {\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^{\top} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
+> && \text{(residuals are orthogonal to the covariates)}
+> \\
+> &= 0
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{2.8}$$
+
+> **NOTE:**
+>
+> **Example 2.7 (Residuals and fitted values in the `birthweight` model)**
+>
+> This code multiplies each [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of `bw_lm2` by its [residual](#def-resid-fitted) and adds up the products:
+>
+> Show R code
+>
+> ``` downlit
+> bw_fitted2 <- fitted(bw_lm2)
+> sum(bw_fitted2 * bw_resid)
+> #> [1] -5.09317e-10
+> ```
+>
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is zero, apart from rounding, as [Corollary 2.2](#cor-ols-resid-fitted-orthogonal) says.
 
 ------------------------------------------------------------------------
 
@@ -561,11 +612,11 @@ Different sources are not fully consistent about these terms. For terminology in
 
 The [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of an [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) come from [multiplying](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) by $\mathbf{H}= \mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}$, the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) of its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$:
 
-$$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}} = \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}} \tag{2.4}$$
+$$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}} = \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}} \tag{2.9}$$
 
 > **NOTE:**
 >
-> **Example 2.7 (Hat matrix of the birthweight model)** For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) has 24 [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and 24 [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
+> **Example 2.8 (Hat matrix of the birthweight model)** For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) has 24 [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and 24 [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
 >
 > Show R code
 >
@@ -578,7 +629,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > Here the babies are sorted by sex (girls first) and then by gestational age. The first baby in this order is the girl born at 36 weeks who weighed 2729 g. Her [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) is a weighted [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of all the birthweights, with the first [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\mathbf{H}$ as the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight):
 >
 > $$\hat{y}_1 = \sum_{j=1}^{24} h_{1j} y_j = 2553 \text{ g}
-> \tag{2.5}$$
+> \tag{2.10}$$
 >
 > `fitted(bw_lm2)` gives the same value, 2553 g. [Figure 2.2](#fig-hat-matrix-bw) shows the weights. The boys get weight 0, because this model fits a separate line for each sex. Girls born near 36 weeks get the largest weights, and girls born much later get negative weights.
 >
@@ -596,7 +647,6 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > >     x = "Gestational age (weeks)",
 > >     y = "Weight in the first fitted value"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -609,16 +659,16 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > **Theorem 2.3 (Residuals have mean zero when the linear predictor is correct)** Fit a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), with an $n\times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ that has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ have the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}} \mid\mathbf{X}\right]\mathclose{}}}$ that the model says:
 >
 > $${{\mathbb{E}\mathopen{}\left[\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}_{n\times 1} \mid\mathbf{X}\right]\mathclose{}}} = \underbrace{\mathbf{X}}_{n\times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{p \times 1}
-> \tag{2.6}$$
+> \tag{2.11}$$
 >
 > Then every [residual](#def-resid-fitted) has conditional mean zero:
 >
 > $${{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}} \mid\mathbf{X}\right]\mathclose{}}} = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{n\times 1}
-> \tag{2.7}$$
+> \tag{2.12}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $\mathbf{H}$ be the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) of $\mathbf{X}$. According to [Equation 2.4](#eq-hat-matrix-fitted), the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) is $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$, so the vector of [residuals](#def-resid-fitted) is:
+> *Proof*. Let $\mathbf{H}$ be the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) of $\mathbf{X}$. According to [Equation 2.9](#eq-hat-matrix-fitted), the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) is $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$, so the vector of [residuals](#def-resid-fitted) is:
 >
 > $$\begin{aligned}
 > \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}}_{n\times 1}
@@ -627,7 +677,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > \\ &= \underbrace{{\mathopen{}\left(\mathbb{I}_{n} - \mathbf{H}\right)\mathclose{}}}_{n\times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}_{n\times 1}
 > && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\text{)}
 > \end{aligned}
-> \tag{2.8}$$
+> \tag{2.13}$$
 >
 > The hat matrix leaves $\mathbf{X}$ unchanged:
 >
@@ -640,7 +690,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > \\ &= \mathbf{X}
 > && \text{(identity matrix)}
 > \end{aligned}
-> \tag{2.9}$$
+> \tag{2.14}$$
 >
 > Therefore:
 >
@@ -659,11 +709,11 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{2.10}$$
+> \tag{2.15}$$
 
 > **NOTE:**
 >
-> **Example 2.8 (Mean of the residuals by simulation)** We treat the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\hat{\sigma}$ of the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) as the true values, simulate 10,000 new sets of birthweights with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), and compute the [residuals](#def-resid-fitted) each time:
+> **Example 2.9 (Mean of the residuals by simulation)** We treat the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $\hat{\sigma}$ of the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) as the true values, simulate 10,000 new sets of birthweights with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), and compute the [residuals](#def-resid-fitted) each time:
 >
 > Show R code
 >
@@ -685,7 +735,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > #> [1] -3.0  4.6
 > ```
 >
-> The babies are sorted by sex (girls first) and then by gestational age, so the first baby is the girl born at 36 weeks who weighed 2729 g. For her, the simulated [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is -1.5 g, close to the 0 g that [Equation 2.7](#eq-mean-resid-unbiased) gives. The 24 simulated [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) are all between -3 g and 4.6 g.
+> The babies are sorted by sex (girls first) and then by gestational age, so the first baby is the girl born at 36 weeks who weighed 2729 g. For her, the simulated [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is -1.5 g, close to the 0 g that [Equation 2.12](#eq-mean-resid-unbiased) gives. The 24 simulated [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) are all between -3 g and 4.6 g.
 >
 > [Figure 2.3](#fig-resid-mean-sim) shows that single residuals are often far from 0, while each baby’s mean is close to 0.
 >
@@ -721,16 +771,16 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > **Theorem 2.4 (Residuals at high-leverage observations have smaller variances)** Under the assumptions of [Theorem 2.3](#thm-resid-unbiased), suppose also that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) given $\mathbf{X}$ and that they all have the same [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) $\sigma^2$:
 >
 > $${\operatorname{Cov}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid\mathbf{X}\right)\mathclose{}} = \sigma^2\underbrace{\mathbb{I}_{n}}_{n\times n}
-> \tag{2.11}$$
+> \tag{2.16}$$
 >
 > Then the conditional variance of the $i$th [residual](#def-resid-fitted) is $\sigma^2$ times 1 minus the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$:
 >
 > $${{\operatorname{Var}\mathopen{}\left(\hat{\varepsilon}_i \mid\mathbf{X}\right)\mathclose{}}} = \sigma^2\mathopen{}\left(1-h_{ii}\right)\mathclose{}
-> \tag{2.12}$$
+> \tag{2.17}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $\mathbf{M} \stackrel{\text{def}}{=}\mathbb{I}_{n} - \mathbf{H}$, so that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}= \mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$, according to [Equation 2.8](#eq-resid-hat-matrix). The [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) $\mathbf{H}$ is a [projection matrix onto a column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector), so it is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) and [idempotent](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-idempotent-matrix). Therefore $\mathbf{M}$ is symmetric, and it is idempotent too:
+> *Proof*. Let $\mathbf{M} \stackrel{\text{def}}{=}\mathbb{I}_{n} - \mathbf{H}$, so that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}= \mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$, according to [Equation 2.13](#eq-resid-hat-matrix). The [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix) $\mathbf{H}$ is a [projection matrix onto a column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector), so it is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) and [idempotent](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-idempotent-matrix). Therefore $\mathbf{M}$ is symmetric, and it is idempotent too:
 >
 > $$\begin{aligned}
 > \mathbf{M}\mathbf{M}
@@ -745,7 +795,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > \\ &= \mathbf{M}
 > && \text{(definition of } \mathbf{M} \text{)}
 > \end{aligned}
-> \tag{2.13}$$
+> \tag{2.18}$$
 >
 > The [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [residuals](#def-resid-fitted) is therefore:
 >
@@ -766,13 +816,13 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > \\ &= \sigma^2{\mathopen{}\left(\mathbb{I}_{n} - \mathbf{H}\right)\mathclose{}}
 > && \text{(definition of } \mathbf{M} \text{)}
 > \end{aligned}
-> \tag{2.14}$$
+> \tag{2.19}$$
 >
-> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\varepsilon}_i$ is the $i$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of this matrix. The $i$th diagonal entry of $\mathbb{I}_{n}$ is 1, and the $i$th diagonal entry of $\mathbf{H}$ is $h_{ii}$, which gives [Equation 2.12](#eq-var-resid-leverage).
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\varepsilon}_i$ is the $i$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of this matrix. The $i$th diagonal entry of $\mathbb{I}_{n}$ is 1, and the $i$th diagonal entry of $\mathbf{H}$ is $h_{ii}$, which gives [Equation 2.17](#eq-var-resid-leverage).
 
 > **NOTE:**
 >
-> **Example 2.9 (Standard deviation of the residuals by simulation)** We compute the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of each baby’s 10,000 simulated [residuals](#def-resid-fitted) from [Example 2.8](#exm-resid-mean-sim):
+> **Example 2.10 (Standard deviation of the residuals by simulation)** We compute the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of each baby’s 10,000 simulated [residuals](#def-resid-fitted) from [Example 2.9](#exm-resid-mean-sim):
 >
 > Show R code
 >
@@ -786,7 +836,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > #> [1] 143 174
 > ```
 >
-> The first baby is the girl born at 36 weeks who weighed 2729 g. Her [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is $h_{11} = 0.29$, so [Equation 2.12](#eq-var-resid-leverage) gives a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $180.6 \times \sqrt{1 - 0.29} = 152$ g, and the simulated one is 151 g. [Figure 2.4](#fig-resid-moments-sim) shows that the simulated standard deviations of all the babies follow [Equation 2.12](#eq-var-resid-leverage): they are smaller than $\hat{\sigma}= 181$ g, and smallest for the babies with the largest leverage.
+> The first baby is the girl born at 36 weeks who weighed 2729 g. Her [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is $h_{11} = 0.29$, so [Equation 2.17](#eq-var-resid-leverage) gives a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $180.6 \times \sqrt{1 - 0.29} = 152$ g, and the simulated one is 151 g. [Figure 2.4](#fig-resid-moments-sim) shows that the simulated standard deviations of all the babies follow [Equation 2.17](#eq-var-resid-leverage): they are smaller than $\hat{\sigma}= 181$ g, and smallest for the babies with the largest leverage.
 >
 > > **NOTE:**
 > >
@@ -804,13 +854,12 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > >   labs(
 > >     x = "Leverage",
 > >     y = "Standard deviation of the residual (grams)"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
-> > [![Standard deviation of the residual against leverage. The 24 points lie close to a falling curve, from about 173 grams at leverage 0.09 to about 143 grams at leverage 0.37. A dashed horizontal line at about 181 grams lies above all of them.](linear-model-diagnostics_files/figure-revealjs/resid-moments-sim-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/resid-moments-sim-plot-1.png "Figure 2.4: Simulated standard deviations of the residuals (dots), the values from Equation 2.12 (blue curve), and \hat{\sigma} (dashed line)")
+> > [![Standard deviation of the residual against leverage. The 24 points lie close to a falling curve, from about 173 grams at leverage 0.09 to about 143 grams at leverage 0.37. A dashed horizontal line at about 181 grams lies above all of them.](linear-model-diagnostics_files/figure-revealjs/resid-moments-sim-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/resid-moments-sim-plot-1.png "Figure 2.4: Simulated standard deviations of the residuals (dots), the values from Equation 2.17 (blue curve), and \hat{\sigma} (dashed line)")
 > >
-> > Figure 2.4: Simulated [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [residuals](#def-resid-fitted) (dots), the values from [Equation 2.12](#eq-var-resid-leverage) (blue curve), and $\hat{\sigma}$ (dashed line)
+> > Figure 2.4: Simulated [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [residuals](#def-resid-fitted) (dots), the values from [Equation 2.17](#eq-var-resid-leverage) (blue curve), and $\hat{\sigma}$ (dashed line)
 
 > **NOTE:**
 >
@@ -821,15 +870,15 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > **Theorem 2.5 (Residuals are Gaussian in Gaussian linear models)** Fit a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), with a [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ that has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Suppose that the model is correct, and that [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ has [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii}$ less than 1. Then, given $\mathbf{X}$, the [residual](#def-resid-fitted) $\hat{\varepsilon}_i$ is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2\mathopen{}\left(1 - h_{ii}\right)\mathclose{}$:
 >
 > $$\hat{\varepsilon}_i \mid\mathbf{X}\sim \operatorname{N}\mathopen{}\left(0,\; \sigma^2\mathopen{}\left(1 - h_{ii}\right)\mathclose{}\right)\mathclose{}
-> \tag{2.15}$$
+> \tag{2.20}$$
 
 > **NOTE:**
 >
-> *Proof*. According to [Equation 2.8](#eq-resid-hat-matrix), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}= {\mathopen{}\left(\mathbb{I}_{n} - \mathbf{H}\right)\mathclose{}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$, so $\hat{\varepsilon}_i$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of $Y_1, \ldots, Y_{n}$. Given $\mathbf{X}$, these [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), so $\hat{\varepsilon}_i$ is Gaussian too. [Theorem 2.3](#thm-resid-unbiased) gives its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), 0, and [Theorem 2.4](#thm-resid-variance) gives its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), $\sigma^2\mathopen{}\left(1 - h_{ii}\right)\mathclose{}$. This variance is positive, because $h_{ii}$ is less than 1.
+> *Proof*. According to [Equation 2.13](#eq-resid-hat-matrix), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}= {\mathopen{}\left(\mathbb{I}_{n} - \mathbf{H}\right)\mathclose{}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$, so $\hat{\varepsilon}_i$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of $Y_1, \ldots, Y_{n}$. Given $\mathbf{X}$, these [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), so $\hat{\varepsilon}_i$ is Gaussian too. [Theorem 2.3](#thm-resid-unbiased) gives its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), 0, and [Theorem 2.4](#thm-resid-variance) gives its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), $\sigma^2\mathopen{}\left(1 - h_{ii}\right)\mathclose{}$. This variance is positive, because $h_{ii}$ is less than 1.
 
 > **NOTE:**
 >
-> **Example 2.10 (Distribution of one residual)** In the birthweight [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), sorted by sex (girls first) and then by gestational age, the first baby is the girl born at 36 weeks who weighed 2729 g. [Figure 2.5](#fig-resid-gaussian-sim) compares her 10,000 simulated [residuals](#def-resid-fitted) from [Example 2.8](#exm-resid-mean-sim) with the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) from [Equation 2.15](#eq-resid-dist-exact). The two curves nearly coincide. According to [Equation 2.15](#eq-resid-dist-exact), the first baby’s residual exceeds 200 g in size with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.19, and the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the simulated residuals that do is 0.18.
+> **Example 2.11 (Distribution of one residual)** In the birthweight [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), sorted by sex (girls first) and then by gestational age, the first baby is the girl born at 36 weeks who weighed 2729 g. [Figure 2.5](#fig-resid-gaussian-sim) compares her 10,000 simulated [residuals](#def-resid-fitted) from [Example 2.9](#exm-resid-mean-sim) with the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) from [Equation 2.20](#eq-resid-dist-exact). The two curves nearly coincide. According to [Equation 2.20](#eq-resid-dist-exact), the first baby’s residual exceeds 200 g in size with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.19, and the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the simulated residuals that do is 0.18.
 >
 > > **NOTE:**
 > >
@@ -853,20 +902,19 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > >     colour = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two bell-shaped density curves centered at 0 grams, one for the simulated residuals and one for the Gaussian distribution. They nearly coincide, and both are close to 0 beyond 500 grams on each side.](linear-model-diagnostics_files/figure-revealjs/resid-gaussian-sim-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/resid-gaussian-sim-plot-1.png "Figure 2.5: Simulated distribution of the first baby’s residual, and the Gaussian distribution from Equation 2.15")
+> > [![Two bell-shaped density curves centered at 0 grams, one for the simulated residuals and one for the Gaussian distribution. They nearly coincide, and both are close to 0 beyond 500 grams on each side.](linear-model-diagnostics_files/figure-revealjs/resid-gaussian-sim-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/resid-gaussian-sim-plot-1.png "Figure 2.5: Simulated distribution of the first baby’s residual, and the Gaussian distribution from Equation 2.20")
 > >
-> > Figure 2.5: Simulated [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the first baby’s [residual](#def-resid-fitted), and the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) from [Equation 2.15](#eq-resid-dist-exact)
+> > Figure 2.5: Simulated [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the first baby’s [residual](#def-resid-fitted), and the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) from [Equation 2.20](#eq-resid-dist-exact)
 
 > **NOTE:**
 >
-> *Remark 2.2* (An approximate distribution for the residuals). When the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii}$ is close to 0 and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$ is close to $\sigma^2$, [Equation 2.15](#eq-resid-dist-exact) gives an approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that we can compute from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+> *Remark 2.2* (An approximate distribution for the residuals). When the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii}$ is close to 0 and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$ is close to $\sigma^2$, [Equation 2.20](#eq-resid-dist-exact) gives an approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that we can compute from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
 >
 > $$\hat{\varepsilon}_i \ \dot{\sim} \ \operatorname{N}\mathopen{}\left(0, \hat{\sigma}^2\right)\mathclose{}
-> \tag{2.16}$$
+> \tag{2.21}$$
 
 ------------------------------------------------------------------------
 
@@ -956,7 +1004,6 @@ resid(bw_lm2)
 >     shape = sex,
 >     col = sex
 >   )) +
->   theme_bw() +
 >   xlab("Gestational age (weeks)") +
 >   ylab("residuals (grams)") +
 >   theme(legend.position = "bottom") +
@@ -990,11 +1037,11 @@ resid(bw_lm2)
 > A **residuals-versus-predictor plot** is a [scatterplot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) with one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation): the value $x_{ij}$ of one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) on the horizontal axis and the [residual](#def-resid-fitted) $\hat{\varepsilon}_i$ on the vertical axis [\[6\]](#ref-wiktionary_plot):
 >
 > $$\mathopen{}\left(x_{ij}, \hat{\varepsilon}_i\right)\mathclose{}, \quad i = 1, \ldots, n
-> \tag{2.17}$$
+> \tag{2.22}$$
 
 > **NOTE:**
 >
-> **Example 2.11 (One point of a residuals-versus-predictor plot)**
+> **Example 2.12 (One point of a residuals-versus-predictor plot)**
 >
 > In the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), the first baby is a girl with gestational age 36 weeks and [residual](#def-resid-fitted) $\hat{\varepsilon}_1 = 176$ g. So its [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the [residuals-versus-predictor plot](#def-resid-vs-predictor-plot) for gestational age is $(36, 176)$. [Figure 2.6 (b)](#fig-resids-intxn-bw) shows the points of the whole [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
@@ -1073,11 +1120,11 @@ hers <- hers |>
 > A **residuals-versus-fitted plot** is a [scatterplot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) with one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation): the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{y}_i$ on the horizontal axis and the [residual](#def-resid-fitted) $\hat{\varepsilon}_i$ on the vertical axis [\[6\]](#ref-wiktionary_plot):
 >
 > $$\mathopen{}\left(\hat{y}_i, \hat{\varepsilon}_i\right)\mathclose{}, \quad i = 1, \ldots, n
-> \tag{2.18}$$
+> \tag{2.23}$$
 
 > **NOTE:**
 >
-> **Example 2.12 (One point of a residuals-versus-fitted plot)**
+> **Example 2.13 (One point of a residuals-versus-fitted plot)**
 >
 > In the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), the first baby (a girl born at 36 weeks) has [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{y}_1 = 2553$ g and [residual](#def-resid-fitted) $\hat{\varepsilon}_1 = 176$ g. So its [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) in the [residuals-versus-fitted plot](#def-resid-vs-fitted-plot) is $(2553, 176)$.
 
@@ -1172,32 +1219,32 @@ We can add a LOESS smooth to visualize where the [residual](#def-resid-fitted) m
 For an ordinary linear model, the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $i$th residual is
 
 $${\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\hat{\varepsilon}_i\right)\mathclose{}} = \hat{\sigma}\sqrt{1-h_{ii}}
-\tag{2.19}$$
+\tag{2.24}$$
 
 > **NOTE:**
 >
-> **Definition 2.6 (Standardized residual, internally studentized residual)** The **standardized residual**, also called the **internally studentized residual**, is the [residual](#def-resid-fitted) $\hat{\varepsilon}_i$ divided by its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) ${\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\hat{\varepsilon}_i\right)\mathclose{}}$ ([Equation 2.19](#eq-est-sd-resid)) [\[7\]](#ref-wikipedia_standardized_residual), [\[8\]](#ref-wikipedia_internally_studentized_residual):
+> **Definition 2.6 (Standardized residual, internally studentized residual)** The **standardized residual**, also called the **internally studentized residual**, is the [residual](#def-resid-fitted) $\hat{\varepsilon}_i$ divided by its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) ${\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\hat{\varepsilon}_i\right)\mathclose{}}$ ([Equation 2.24](#eq-est-sd-resid)) [\[7\]](#ref-wikipedia_standardized_residual), [\[8\]](#ref-wikipedia_internally_studentized_residual):
 >
 > $${\hat{\varepsilon}'{}}_i \stackrel{\text{def}}{=}\frac{\hat{\varepsilon}_i}{{\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\hat{\varepsilon}_i\right)\mathclose{}}}
-> \tag{2.20}$$
+> \tag{2.25}$$
 
 > **NOTE:**
 >
-> *Remark 2.3* (The standardized residual in terms of the leverage). Substituting [Equation 2.19](#eq-est-sd-resid) into [Equation 2.20](#eq-stred) gives:
+> *Remark 2.3* (The standardized residual in terms of the leverage). Substituting [Equation 2.24](#eq-est-sd-resid) into [Equation 2.25](#eq-stred) gives:
 >
 > $${\hat{\varepsilon}'{}}_i = \frac{\hat{\varepsilon}_i}{\hat{\sigma}\sqrt{1-h_{ii}}}
-> \tag{2.21}$$
+> \tag{2.26}$$
 
 > **NOTE:**
 >
-> **Example 2.13 (Standardized residual of one baby)**
+> **Example 2.14 (Standardized residual of one baby)**
 >
-> In the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), the girl born at 36 weeks who weighed 2729 g has [residual](#def-resid-fitted) $\hat{\varepsilon}_1 = 176.3$ g and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{11} = 0.292$, and the model has $\hat{\sigma}= 180.6$ g. By [Equation 2.21](#eq-stred-leverage), her [standardized residual](#def-stred) is:
+> In the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), the girl born at 36 weeks who weighed 2729 g has [residual](#def-resid-fitted) $\hat{\varepsilon}_1 = 176.3$ g and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{11} = 0.292$, and the model has $\hat{\sigma}= 180.6$ g. By [Equation 2.26](#eq-stred-leverage), her [standardized residual](#def-stred) is:
 >
 > $${\hat{\varepsilon}'{}}_1
 > = \frac{176.3}{180.6 \sqrt{1 - 0.292}}
 > = 1.16
-> \tag{2.22}$$
+> \tag{2.27}$$
 >
 > So her residual is 1.16 times its own [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), which is 152 g.
 
@@ -1277,7 +1324,6 @@ In [Figure 3.1](#fig-rstandard-compare), the two calculations agree for every b
 >   aes(x = manual, y = automatic) +
 >   geom_abline(intercept = 0, slope = 1, col = "red") +
 >   geom_point() +
->   theme_bw() +
 >   coord_equal() +
 >   labs(
 >     x = "resid(bw_lm2) / (sigma(bw_lm2) * sqrt(1 - h_ii))",
@@ -1331,7 +1377,6 @@ Now let’s build [histograms](https://morrison-lab.github.io/sds/exploratory-de
 >   ggplot() +
 >   aes(x = resid_lm2) +
 >   geom_histogram(bins = 30) +
->   theme_bw() +
 >   labs(x = "Residual (grams)", y = "Number of babies")
 > ```
 >
@@ -1352,7 +1397,6 @@ Hard to tell with this small amount of data, but I’m a bit concerned that the 
 >   ggplot() +
 >   aes(x = std_resid_lm2) +
 >   geom_histogram(bins = 30) +
->   theme_bw() +
 >   labs(x = "Standardized residual", y = "Number of babies")
 > ```
 >
@@ -1387,8 +1431,7 @@ The two [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.
 > tibble::tibble(resid = hers_resid_values) |>
 >   ggplot(aes(x = resid)) +
 >   geom_histogram(binwidth = 10) +
->   labs(x = "Residual (mg/dL)", y = "Number of women") +
->   theme_bw()
+>   labs(x = "Residual (mg/dL)", y = "Number of women")
 > ```
 >
 > [![Histogram of residuals with one peak a little to the left of 0, at about -10 mg/dL. The left side ends near -110, and the right side has a long thin tail that reaches past 250.](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-23-1.png)](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-23-1.png "Figure 3.4: Residuals of the HERS interaction model with an intercept term, with bars 10 mg/dL wide, chosen to show the right tail")
@@ -1403,8 +1446,7 @@ The two [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.
 > tibble::tibble(std_resid = hers_std_resid) |>
 >   ggplot(aes(x = std_resid)) +
 >   geom_histogram(binwidth = 0.25) +
->   labs(x = "Standardized residual", y = "Number of women") +
->   theme_bw()
+>   labs(x = "Standardized residual", y = "Number of women")
 > ```
 >
 > [![Histogram of standardized residuals with one peak slightly to the left of 0. The left side ends near -3, and the right side has a long thin tail that reaches past 6.](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-24-1.png)](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-24-1.png "Figure 3.5: Standardized residuals of the HERS interaction model with an intercept term, with bars of width 0.25, chosen to show the right tail")
@@ -1730,7 +1772,6 @@ $$\Phi\mathopen{}\left(\frac{{\hat{\varepsilon}'{}}- {\bar{{\hat{\varepsilon}'{}
 > >     values = c("Standardized residuals" = "black", Gaussian = "red3")
 > >   ) +
 > >   labs(x = "Standardized residual", y = "", colour = "") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1807,7 +1848,6 @@ $$\Phi\mathopen{}\left(\frac{{\hat{\varepsilon}'{}}- {\bar{{\hat{\varepsilon}'{}
 > >     y = "",
 > >     colour = ""
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2025,7 +2065,7 @@ The Fligner–Killeen and Levene tests compare residual [variances](https://morr
 
 The proof uses large-sample score-test theory, which is beyond the scope of these notes; see Breusch and Pagan [\[14\]](#ref-breusch1979simple) and Koenker [\[15\]](#ref-koenker1981note).
 
-The null hypothesis concerns the errors, not the residuals: even when the error variance is constant, the residual variances differ with [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) ([Equation 2.12](#eq-var-resid-leverage)).
+The null hypothesis concerns the errors, not the residuals: even when the error variance is constant, the residual variances differ with [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) ([Equation 2.17](#eq-var-resid-leverage)).
 
 Large values of the statistic, and small [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value), suggest that the error variance changes with $z_i$.
 
@@ -2187,7 +2227,7 @@ If our [Gaussian linear regression model](../chapters/Linear-models-overview.llm
 
 - an approximately [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with:
 - a mean of 0
-- a nearly [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked): exactly $\sigma^2(1-h_{ii})$ for $\hat{\varepsilon}_i$ ([Equation 2.12](#eq-var-resid-leverage)), which is close to $\sigma^2$ when the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is small, and approximately 1 for ${\hat{\varepsilon}'{}}_i$
+- a nearly [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked): exactly $\sigma^2(1-h_{ii})$ for $\hat{\varepsilon}_i$ ([Equation 2.17](#eq-var-resid-leverage)), which is close to $\sigma^2$ when the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is small, and approximately 1 for ${\hat{\varepsilon}'{}}_i$
 
 This mean and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) structure should be true **for every** value of $x$.
 
@@ -3117,7 +3157,7 @@ Refitting the model once for each [observation](https://morrison-lab.github.io/s
 > \end{aligned}
 > \tag{4.9}$$
 >
-> Squaring [Equation 2.21](#eq-stred-leverage) and solving for the squared [residual](#def-resid-fitted) gives:
+> Squaring [Equation 2.26](#eq-stred-leverage) and solving for the squared [residual](#def-resid-fitted) gives:
 >
 > $$\hat{\varepsilon}_i^2 = ({\hat{\varepsilon}'{}}_i)^2 \hat{\sigma}^2 {\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}
 > \tag{4.10}$$
@@ -3416,7 +3456,6 @@ If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-n
 > >     y = "Cholesterol (mg/dL)",
 > >     linetype = "Fitted line"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

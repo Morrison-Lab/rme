@@ -724,8 +724,7 @@ Figure&nbsp;2: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 <span id="cb5-28"><a aria-label="28"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
 <span id="cb5-29"><a aria-label="29"></a>    <span class="at">linetype =</span> <span class="st">""</span></span>
 <span id="cb5-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-31"><a aria-label="31"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb5-32"><a aria-label="32"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-31"><a aria-label="31"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exp-memoryless" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exp-memoryless-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">Probability</a> of lasting a further number of weeks when the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> 0.1 per week. The curve for subjects with 10 event-free weeks is the same as the curve for new subjects.
@@ -815,8 +814,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <span id="cb6-27"><a aria-label="27"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
 <span id="cb6-28"><a aria-label="28"></a>    <span class="at">linetype =</span> <span class="st">""</span></span>
 <span id="cb6-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-30"><a aria-label="30"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb6-31"><a aria-label="31"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-30"><a aria-label="30"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-weibull-not-memoryless" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weibull-not-memoryless-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">Probability</a> of lasting a further number of weeks when the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> time has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> with shape 2. Subjects with 10 event-free weeks are less likely than new subjects to last any given number of further weeks.
@@ -895,11 +893,10 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <span id="cb8-13"><a aria-label="13"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
 <span id="cb8-14"><a aria-label="14"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>)) <span class="sc">+</span></span>
 <span id="cb8-15"><a aria-label="15"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Density,</span><span class="sc">\n</span><span class="st">f(t)"</span>, <span class="at">color =</span> <span class="st">"p"</span>) <span class="sc">+</span></span>
-<span id="cb8-16"><a aria-label="16"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb8-17"><a aria-label="17"></a>  <span class="fu">theme</span>(</span>
-<span id="cb8-18"><a aria-label="18"></a>    <span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
-<span id="cb8-19"><a aria-label="19"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span></span>
-<span id="cb8-20"><a aria-label="20"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-16"><a aria-label="16"></a>  <span class="fu">theme</span>(</span>
+<span id="cb8-17"><a aria-label="17"></a>    <span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
+<span id="cb8-18"><a aria-label="18"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span></span>
+<span id="cb8-19"><a aria-label="19"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-weibull-densities" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weibull-densities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">Density functions</a> of six <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with <span class="math inline">\(\lambda = 1\)</span> and different shapes <span class="math inline">\(p\)</span>. The vertical axis stops at 3, because the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> grows without <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded" class="cross-site-xref">bound</a> near <span class="math inline">\(t = 0\)</span> if <span class="math inline">\(p &lt; 1\)</span>.
@@ -998,8 +995,7 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/pds/random-variables.html
 <span id="cb9-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="st">"p"</span>,</span>
 <span id="cb9-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="st">"p"</span></span>
 <span id="cb9-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-23"><a aria-label="23"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb9-24"><a aria-label="24"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-23"><a aria-label="23"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exm-weibull-survfn" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exm-weibull-survfn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival functions</a> of three <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with different shapes <span class="math inline">\(p\)</span>, all with <span class="math inline">\(\lambda = 0.1\)</span> per month. The dot is at 10 months.
@@ -1073,8 +1069,7 @@ Figure&nbsp;6: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 <span id="cb10-17"><a aria-label="17"></a>    <span class="at">color =</span> <span class="st">"p"</span>,</span>
 <span id="cb10-18"><a aria-label="18"></a>    <span class="at">linetype =</span> <span class="st">"p"</span></span>
 <span id="cb10-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-20"><a aria-label="20"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb10-21"><a aria-label="21"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-20"><a aria-label="20"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exm-weibull-cuhaz" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exm-weibull-cuhaz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">Cumulative hazards</a> of relapse for three <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with different shapes <span class="math inline">\(p\)</span>, all with <span class="math inline">\(\lambda = 0.1\)</span> per month.
@@ -1153,8 +1148,7 @@ Figure&nbsp;7: <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">C
 <span id="cb11-15"><a aria-label="15"></a>    <span class="at">color =</span> <span class="st">"p"</span>,</span>
 <span id="cb11-16"><a aria-label="16"></a>    <span class="at">linetype =</span> <span class="st">"p"</span></span>
 <span id="cb11-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-18"><a aria-label="18"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb11-19"><a aria-label="19"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-18"><a aria-label="18"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-weibull-haz-relapse" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weibull-haz-relapse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: <a href="../chapters/intro-to-survival-analysis.html#def-hazard">Hazards</a> of relapse for three <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with different shapes <span class="math inline">\(p\)</span>, all with <span class="math inline">\(\lambda = 0.1\)</span> per month.
@@ -1251,8 +1245,7 @@ Table&nbsp;2: <a href="../chapters/intro-to-survival-analysis.html#def-hazard">H
 <span id="cb13-6"><a aria-label="6"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb13-7"><a aria-label="7"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb13-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Argument, t"</span>, <span class="at">y =</span> <span class="st">"Gamma function,</span><span class="sc">\n</span><span class="st">Γ(t)"</span>) <span class="sc">+</span></span>
-<span id="cb13-9"><a aria-label="9"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb13-10"><a aria-label="10"></a>  <span class="fu">theme</span>(<span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-9"><a aria-label="9"></a>  <span class="fu">theme</span>(<span class="at">axis.title.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gamma-factorials" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-factorials-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: The <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">Gamma function</a>, with dots at <span class="math inline">\((t-1)!\)</span> for each <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer" class="cross-site-xref">positive integer</a> <span class="math inline">\(t\)</span>.
@@ -1441,8 +1434,7 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/pds/expectation.html#def
 <span id="cb15-17"><a aria-label="17"></a>    <span class="at">color =</span> <span class="st">"p"</span>,</span>
 <span id="cb15-18"><a aria-label="18"></a>    <span class="at">linetype =</span> <span class="st">"p"</span></span>
 <span id="cb15-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb15-20"><a aria-label="20"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb15-21"><a aria-label="21"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-20"><a aria-label="20"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-weibull-log-cuhaz" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weibull-log-cuhaz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11: <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">Log</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazards</a> of relapse against log time in months, for three <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with different shapes <span class="math inline">\(p\)</span>, all with <span class="math inline">\(\lambda = 0.1\)</span> per month.
@@ -1512,8 +1504,7 @@ Figure&nbsp;11: <a href="https://morrison-lab.github.io/mds/algebra-exponentials
 <span id="cb16-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard, <span class="at">color =</span> shape) <span class="sc">+</span></span>
 <span id="cb16-11"><a aria-label="11"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
 <span id="cb16-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (t)"</span>, <span class="at">y =</span> <span class="st">"Hazard, h(t)"</span>, <span class="at">color =</span> <span class="st">"p"</span>) <span class="sc">+</span></span>
-<span id="cb16-13"><a aria-label="13"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb16-14"><a aria-label="14"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-13"><a aria-label="13"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exm-weibull-hazards" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exm-weibull-hazards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12: <a href="../chapters/intro-to-survival-analysis.html#def-hazard">Hazard functions</a> of five <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with <span class="math inline">\(\lambda = 1\)</span>. Their shapes <span class="math inline">\(p\)</span> are 0.25, 0.5, 1, 1.5, and 2. The <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> falls over time when <span class="math inline">\(p &lt; 1\)</span> and rises when <span class="math inline">\(p &gt; 1\)</span>.
@@ -1545,8 +1536,7 @@ Figure&nbsp;12: <a href="../chapters/intro-to-survival-analysis.html#def-hazard"
 <span id="cb17-13"><a aria-label="13"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> survival, <span class="at">color =</span> shape) <span class="sc">+</span></span>
 <span id="cb17-14"><a aria-label="14"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
 <span id="cb17-15"><a aria-label="15"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (t)"</span>, <span class="at">y =</span> <span class="st">"Survival probability, S(t)"</span>, <span class="at">color =</span> <span class="st">"p"</span>) <span class="sc">+</span></span>
-<span id="cb17-16"><a aria-label="16"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb17-17"><a aria-label="17"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-16"><a aria-label="16"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-weibull" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-weibull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">Survival functions</a> of five <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distributions</a> with <span class="math inline">\(\lambda = 1\)</span>. Their shapes <span class="math inline">\(p\)</span> are 0.25, 0.5, 1, 1.5, and 2. All five curves cross at <span class="math inline">\(t = 1\)</span>.
@@ -1699,8 +1689,7 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 <span id="cb18-18"><a aria-label="18"></a>    <span class="at">color =</span> <span class="st">"Treatment"</span>,</span>
 <span id="cb18-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"Treatment"</span></span>
 <span id="cb18-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-21"><a aria-label="21"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb18-22"><a aria-label="22"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-21"><a aria-label="21"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exp-reg-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exp-reg-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;14: <a href="../chapters/intro-to-survival-analysis.html#def-hazard">Hazards</a> of patients on two <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treatments</a> in an <a href="#/def-exp-reg">exponential regression model</a>. The model is the one in <a href="#/exm-exp-reg" class="quarto-xref">Example&nbsp;11</a>.
@@ -3014,8 +3003,7 @@ Table&nbsp;3: The three models give different <a href="https://morrison-lab.gith
 <span id="cb37-43"><a aria-label="43"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">Weibull =</span> <span class="st">"#0072B2"</span>, <span class="at">Exponential =</span> <span class="st">"#D55E00"</span>)</span>
 <span id="cb37-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
 <span id="cb37-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (weeks)"</span>, <span class="at">y =</span> <span class="st">"Probability of remission"</span>) <span class="sc">+</span></span>
-<span id="cb37-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb37-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb37-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-aft-ph-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-aft-ph-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;26: The <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> and <a href="#/def-exp-reg">exponential models</a> give different <a href="https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn" class="cross-site-xref">survival curves</a> for the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The gray steps are the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimates</a>.
@@ -3469,12 +3457,11 @@ Figure&nbsp;30: The <a href="https://morrison-lab.github.io/pds/variance-covaria
 <span id="cb47-23"><a aria-label="23"></a>    <span class="at">y =</span> <span class="st">"Urinary copper (micrograms/day)"</span>,</span>
 <span id="cb47-24"><a aria-label="24"></a>    <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span></span>
 <span id="cb47-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb47-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb47-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb47-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(</span>
-<span id="cb47-29"><a aria-label="29"></a>    <span class="at">color =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>),</span>
-<span id="cb47-30"><a aria-label="30"></a>    <span class="at">shape =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
-<span id="cb47-31"><a aria-label="31"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb47-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb47-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(</span>
+<span id="cb47-28"><a aria-label="28"></a>    <span class="at">color =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>),</span>
+<span id="cb47-29"><a aria-label="29"></a>    <span class="at">shape =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb47-30"><a aria-label="30"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gamma-vs-log-outcome" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-vs-log-outcome-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;31: <a href="#/def-gamma-regression">Gamma regression</a> describes the mean of urinary copper, and the model for <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> copper does not.

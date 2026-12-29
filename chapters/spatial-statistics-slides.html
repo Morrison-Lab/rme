@@ -635,12 +635,11 @@ I \stackrel{\text{def}}{=}
 <span id="cb9-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"grey95"</span>, <span class="at">high =</span> <span class="st">"#D55E00"</span>) <span class="sc">+</span></span>
 <span id="cb9-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(arrangement), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb9-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"District"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb9-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb9-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
-<span id="cb9-28"><a aria-label="28"></a>    <span class="at">axis.text.y =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>(),</span>
-<span id="cb9-29"><a aria-label="29"></a>    <span class="at">axis.ticks.y =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>(),</span>
-<span id="cb9-30"><a aria-label="30"></a>    <span class="at">panel.grid =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>()</span>
-<span id="cb9-31"><a aria-label="31"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
+<span id="cb9-27"><a aria-label="27"></a>    <span class="at">axis.text.y =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>(),</span>
+<span id="cb9-28"><a aria-label="28"></a>    <span class="at">axis.ticks.y =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>(),</span>
+<span id="cb9-29"><a aria-label="29"></a>    <span class="at">panel.grid =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>()</span>
+<span id="cb9-30"><a aria-label="30"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-morans-i" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-morans-i-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Two arrangements of the values 2, 4, 6, and 8 in the four districts, with <a href="#/def-morans-i">Moran’s I</a> for each arrangement.
@@ -893,8 +892,7 @@ Figure&nbsp;5: <a href="#/def-morans-i">Moran’s I</a> for 999 shuffles of the 
 <span id="cb15-12"><a aria-label="12"></a>    <span class="at">colour =</span> <span class="st">"Average correlation"</span>,</span>
 <span id="cb15-13"><a aria-label="13"></a>    <span class="at">linetype =</span> <span class="st">"Average correlation"</span></span>
 <span id="cb15-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
-<span id="cb15-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb15-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-variance-factor" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-variance-factor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">Variance</a> of a mean of <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlated</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, divided by the variance for the same number of <a href="https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a> observations.
@@ -948,8 +946,7 @@ Figure&nbsp;6: <a href="https://morrison-lab.github.io/pds/variance-covariance.h
 <span id="cb17-13"><a aria-label="13"></a>    <span class="at">x =</span> <span class="st">"Distance (km)"</span>, <span class="at">y =</span> <span class="st">"Correlation"</span>,</span>
 <span id="cb17-14"><a aria-label="14"></a>    <span class="at">colour =</span> <span class="fu">expression</span>(rho <span class="sc">~</span> <span class="st">"(km)"</span>), <span class="at">linetype =</span> <span class="fu">expression</span>(rho <span class="sc">~</span> <span class="st">"(km)"</span>)</span>
 <span id="cb17-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
-<span id="cb17-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb17-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exponential-correlation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exponential-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: <a href="#/def-exponential-correlation">Exponential correlation functions</a> for three values of <span class="math inline">\(\rho\)</span>.

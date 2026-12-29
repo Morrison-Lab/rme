@@ -477,11 +477,10 @@ text-align: center;
 <span id="cb3-49"><a aria-label="49"></a>    ) <span class="sc">+</span></span>
 <span id="cb3-50"><a aria-label="50"></a>    ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#1F82C0"</span>, <span class="st">"#D55E00"</span>)) <span class="sc">+</span></span>
 <span id="cb3-51"><a aria-label="51"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"LDL cholesterol at year 1 (mg/dL)"</span>, <span class="at">y =</span> <span class="st">"Density"</span>) <span class="sc">+</span></span>
-<span id="cb3-52"><a aria-label="52"></a>    ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb3-53"><a aria-label="53"></a>    ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
-<span id="cb3-54"><a aria-label="54"></a>      <span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>()</span>
-<span id="cb3-55"><a aria-label="55"></a>    )</span>
-<span id="cb3-56"><a aria-label="56"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-52"><a aria-label="52"></a>    ggplot2<span class="sc">::</span><span class="fu">theme</span>(</span>
+<span id="cb3-53"><a aria-label="53"></a>      <span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>()</span>
+<span id="cb3-54"><a aria-label="54"></a>    )</span>
+<span id="cb3-55"><a aria-label="55"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The examples use the <a href="../chapters/causal-inference.html#sec-causal-hers-rct">HERS study</a> of hormone therapy in women with heart disease.</p>
@@ -849,8 +848,7 @@ Figure&nbsp;4: <a href="#/def-m-graph">Missingness graphs</a> for three <a href=
 <span id="cb12-20"><a aria-label="20"></a>    <span class="at">guide =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">reverse =</span> <span class="cn">TRUE</span>, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
 <span id="cb12-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
 <span id="cb12-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Percent of women"</span>, <span class="at">y =</span> <span class="st">"Population"</span>, <span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb12-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb12-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-not-recoverable" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-not-recoverable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Year 1 LDL in two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">populations</a> that give the same recorded <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The lighter segments are values that the study doesn’t see.
@@ -993,9 +991,8 @@ Figure&nbsp;6: Missing values in the variables of a <a href="../chapters/Intro-t
 <span id="cb16-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb16-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Mean LDL at year 1 (mg/dL)"</span>, <span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span></span>
 <span id="cb16-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb16-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb16-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb16-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(<span class="at">colour =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb16-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(<span class="at">colour =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cc-conditional" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cc-conditional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: Mean year 1 LDL by baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> among all women and among the <a href="#/def-complete-case">complete cases</a> under two <a href="#/def-missing-data-mechanism">missing-data mechanisms</a>.
@@ -1283,8 +1280,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <span id="cb23-22"><a aria-label="22"></a>    <span class="at">colour =</span> <span class="cn">NULL</span>,</span>
 <span id="cb23-23"><a aria-label="23"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
 <span id="cb23-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
-<span id="cb23-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb23-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-ipw-missing" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ipw-missing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: Year 1 LDL cholesterol of all women, of the recorded women, and of the recorded women weighted by one over their <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of being recorded.
@@ -1361,8 +1357,7 @@ Z &amp; \text{if } R = 0
 <span id="cb25-14"><a aria-label="14"></a>    <span class="at">y =</span> <span class="st">"Year 1 LDL cholesterol (mg/dL)"</span>,</span>
 <span id="cb25-15"><a aria-label="15"></a>    <span class="at">colour =</span> <span class="cn">NULL</span></span>
 <span id="cb25-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb25-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb25-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-single-imputation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-single-imputation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: Year 1 LDL against baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> with each missing value <a href="#/def-imputation">imputed</a> by its <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a> from a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression</a>.

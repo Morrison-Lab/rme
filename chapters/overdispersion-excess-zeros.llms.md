@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -500,7 +500,6 @@ bands_pois_nb <- dplyr::bind_rows(
 >     colour = "Housing status",
 >     fill = "Housing status"
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -1530,7 +1529,6 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > >   aes(x = factor(y), y = probability, fill = distribution) +
 > >   geom_col(position = "dodge") +
 > >   labs(x = "Count", y = "Probability", fill = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1761,7 +1759,6 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > >   aes(x = factor(y), y = probability, fill = model) +
 > >   geom_col(position = "dodge") +
 > >   labs(x = "Count", y = "Probability", fill = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2003,7 +2000,6 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > >   aes(x = factor(y), y = probability, fill = model) +
 > >   geom_col(position = "dodge") +
 > >   labs(x = "Count", y = "Probability", fill = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2122,7 +2118,6 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > >   geom_col() +
 > >   facet_wrap(~model) +
 > >   labs(x = "Count", y = "Probability", fill = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2327,7 +2322,6 @@ The 22 positive [counts](https://morrison-lab.github.io/sds/data.html#def-count)
 > >   aes(x = factor(y), y = probability, fill = model) +
 > >   geom_col(position = "dodge") +
 > >   labs(x = "Positive count", y = "Probability", fill = "Second part") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2488,7 +2482,6 @@ In [Table 3.2](#tbl-needles-count-aic), the three [negative binomial models](#d
 >     y = "Participants (square-root scale)",
 >     color = NULL, shape = NULL
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom") +
 >   guides(color = guide_legend(nrow = 2), shape = guide_legend(nrow = 2))
 > ```

@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -234,8 +234,7 @@ The same distinction arises with binary outcomes, where the descriptive summary 
 > >   ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
 > >   ggplot2::facet_wrap(ggplot2::vars(age)) +
 > >   ggplot2::expand_limits(y = 0.45) +
-> >   ggplot2::labs(x = "", y = "Risk of death within a year") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "", y = "Risk of death within a year")
 > > ```
 > >
 > > [![Bar chart of the risk of death for treated and untreated adults in three panels. The bar for the treated is lower among younger adults, 0.05 against 0.10, and among older adults, 0.30 against 0.40. For everyone together, the bar for the treated is higher, 0.2375 against 0.15.](causal-inference_files/figure-revealjs/crude-vs-stratified-rd-plot-1.png)](causal-inference_files/figure-revealjs/crude-vs-stratified-rd-plot-1.png "Figure 1.1: Risk of death by treatment in the population of Example 1.1. The treated have less risk within each age group and more risk when the two groups are combined.")
@@ -376,7 +375,6 @@ Causal inference is about estimating the effect of interventions — what would 
 > >     shape = "",
 > >     colour = "Medication"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -473,8 +471,7 @@ Causal inference is about estimating the effect of interventions — what would 
 > >   ggplot2::labs(
 > >     x = "Unknown reduction without medication (mmHg)",
 > >     y = "Individual causal effect (mmHg)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Line graph of the individual causal effect of unit 1 against its unknown reduction without medication. The line falls from 15 to minus 10 as the unknown value goes from 0 to 25. Three dots mark effects of 10, 0 and minus 5.](causal-inference_files/figure-revealjs/individual-effect-not-identified-plot-1.png)](causal-inference_files/figure-revealjs/individual-effect-not-identified-plot-1.png "Figure 1.3: Individual causal effect of unit 1 in Example 1.3, for each possible value of its unknown blood pressure reduction without medication. The dots mark the three values in the text.")
@@ -661,8 +658,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > >     linetype = "dashed"
 > >   ) +
 > >   ggplot2::geom_point(size = 3) +
-> >   ggplot2::labs(x = "Average effect (mmHg)", y = NULL) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Average effect (mmHg)", y = NULL)
 > > ```
 > >
 > > [![Dot plot of three average effects between dashed lines at 4 mmHg for mild and 12 mmHg for severe hypertension. The effect on the untreated is 5.6, the effect on everyone is 7.2, and the effect on the treated is 9.6 mmHg.](causal-inference_files/figure-revealjs/estimands-differ-plot-1.png)](causal-inference_files/figure-revealjs/estimands-differ-plot-1.png "Figure 1.4: Average effect of the medication in three groups of patients, in Example 1.8. Dashed lines mark the effects in mild (4 mmHg) and severe (12 mmHg) hypertension.")
@@ -900,7 +896,6 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > >     x = "Age (years)", y = "Fitted risk of CHD",
 > >     color = "", fill = ""
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1002,8 +997,7 @@ Counterparts in the lab’s other notes: [confounding in win](https://morrison-l
 > >   ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
 > >   ggplot2::facet_wrap(ggplot2::vars(group)) +
 > >   ggplot2::expand_limits(y = 0.11) +
-> >   ggplot2::labs(x = NULL, y = "Risk of lung cancer") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = NULL, y = "Risk of lung cancer")
 > > ```
 > >
 > > [![Bar chart of lung cancer risk for coffee drinkers and non-drinkers in three panels. The two bars are equal among nonsmokers, at 0.01, and among smokers, at 0.10. For everyone together, the bar for coffee drinkers is 0.055 and the bar for non-drinkers is 0.025.](causal-inference_files/figure-revealjs/confounding-coffee-plot-1.png)](causal-inference_files/figure-revealjs/confounding-coffee-plot-1.png "Figure 1.6: Risk of lung cancer by coffee drinking in the cohort of Example 1.13. Coffee drinkers and non-drinkers have the same risk within each smoking group, but not when the two groups are combined.")
@@ -1094,8 +1088,7 @@ Three key assumptions are required to identify causal effects from observed data
 > >     x = "Blood pressure reduction (mmHg)",
 > >     y = "Unit",
 > >     colour = "Potential outcome"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Dot plot of two potential outcomes for each of three units. The recorded value, drawn as a ring, surrounds the outcome with medication for units 1 and 3 and the outcome without medication for unit 2.](causal-inference_files/figure-revealjs/consistency-toy-plot-1.png)](causal-inference_files/figure-revealjs/consistency-toy-plot-1.png "Figure 2.1: Blood pressure reduction of each unit with and without medication (colored dots), and its recorded value (rings), in Example 1.3.")
@@ -1149,8 +1142,7 @@ Three key assumptions are required to identify causal effects from observed data
 > >     x = "Blood pressure reduction (mmHg)",
 > >     y = "Patient",
 > >     colour = "Dose taken"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Dot plot for four treated patients. The recorded reduction, drawn as a ring, surrounds the reduction on 20 mg for patients 1 and 2. It is 5 mmHg smaller for patient 3 and 4 mmHg smaller for patient 4, who both took 10 mg. Dashed lines join the two values.](causal-inference_files/figure-revealjs/consistency-doses-plot-1.png)](causal-inference_files/figure-revealjs/consistency-doses-plot-1.png "Figure 2.2: Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings) in Example 2.2. Dashed lines join the two values.")
@@ -1248,8 +1240,7 @@ Three key assumptions are required to identify causal effects from observed data
 > >   ggplot2::geom_text(ggplot2::aes(label = mean_untreated), vjust = -0.4) +
 > >   ggplot2::facet_wrap(ggplot2::vars(severity)) +
 > >   ggplot2::expand_limits(y = 20) +
-> >   ggplot2::labs(x = "", y = "Mean outcome without treatment") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "", y = "Mean outcome without treatment")
 > > ```
 > >
 > > [![Bar chart of the mean outcome without treatment, for treated and untreated patients, in three panels. The two bars are equal among non-severe patients, at 8, and among severe patients, at 18. For everyone together, the bar for treated patients is 15 and the bar for untreated patients is 10.](causal-inference_files/figure-revealjs/exchangeability-strata-plot-1.png)](causal-inference_files/figure-revealjs/exchangeability-strata-plot-1.png "Figure 2.3: Mean outcome that the patients of Example 2.3 would have without treatment. The treated and the untreated patients have the same mean within each severity stratum, but not when the strata are combined.")
@@ -1472,8 +1463,7 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > >   ) +
 > >   ggplot2::geom_col(width = 0.6, color = "black") +
 > >   ggplot2::facet_wrap("assignment") +
-> >   ggplot2::scale_fill_grey(start = 1, end = 0.5) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::scale_fill_grey(start = 1, end = 0.5)
 > > ```
 > >
 > > [![Two panels of stacked bars that show the severity mix of the untreated and the treated patients. In the panel without randomization, 20% of the untreated and 70% of the treated patients are severe. In the panel with randomization, 40% of both groups are severe.](causal-inference_files/figure-revealjs/rct-severity-mix-plot-1.png)](causal-inference_files/figure-revealjs/rct-severity-mix-plot-1.png "Figure 3.1: Severity mix of the treatment group and the control group, in the population of Example 2.3 and after randomization. Randomization gives both groups the same mix.")
@@ -1606,8 +1596,7 @@ Two complications can remain even when we adjust for the variables that affect b
 > >   ggplot2::labs(
 > >     x = "Diet program",
 > >     y = "Mean reduction (mmHg)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Bar charts of the mean blood pressure reduction by group, in three panels. Among everyone, the program group has the larger reduction, 8.5 against 6.5 mmHg. Among people who lost 5 kg, and among people who did not, the program group has the smaller reduction: 11.4 against 13.3 mmHg, and 1.7 against 3.6 mmHg.](causal-inference_files/figure-revealjs/rct-mediator-plot-1.png)](causal-inference_files/figure-revealjs/rct-mediator-plot-1.png "Figure 3.2: Mean blood pressure reduction with and without the diet program in Example 3.3, among everyone, among people who lost 5 kg, and among people who did not.")
@@ -1803,7 +1792,6 @@ DAGs are used in causal inference to:
 > >   ) +
 > >   ggplot2::scale_color_viridis_c(end = 0.9) +
 > >   ggplot2::labs(x = "Exposure X", y = "Outcome Y", color = "Collider L") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1842,8 +1830,7 @@ DAGs are used in causal inference to:
 > >   ggplot2::labs(
 > >     x = "Odds ratio for locomotor and respiratory disease (log scale)",
 > >     y = NULL
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two points on a logarithmic odds ratio axis. The point for the general population, at about 1.06, lies next to the dashed line at 1. The point for the hospitalized people, at about 4.06, lies far to the right of it.](causal-inference_files/figure-revealjs/collider-selection-plot-1.png)](causal-inference_files/figure-revealjs/collider-selection-plot-1.png "Figure 4.3: Odds ratio for the association between locomotor disease and respiratory disease, among hospitalized people and in the general population [@catalogofbias_collider]. The dashed line marks no association.")
@@ -2049,8 +2036,7 @@ In [Figure 4.5](#fig-hers-ldl-change), the two groups start with nearly the sam
 >   ) +
 >   ggplot2::labs(
 >     x = NULL, y = "Mean LDL (mg/dL)", color = NULL, shape = NULL
->   ) +
->   ggplot2::theme_bw()
+>   )
 > ```
 >
 > [![Mean LDL cholesterol at baseline and at year 1, one line for each assigned treatment. Both lines start near 145 milligrams per deciliter. At year 1 the placebo line is near 140 and the hormone therapy line is near 125.](causal-inference_files/figure-revealjs/hers-ldl-change-plot-1.png)](causal-inference_files/figure-revealjs/hers-ldl-change-plot-1.png "Figure 4.5: Mean LDL in HERS at baseline and after one year, with 95% confidence intervals. The two groups were alike at baseline and differed after a year of treatment.")
@@ -2200,57 +2186,65 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 
 > **NOTE:**
 >
-> **Theorem 5.1 (Identification by standardization)** Suppose $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ is discrete, and that [consistency](#def-consistency), conditional [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each treatment level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$,
+> **Theorem 5.1 (Averaging the stratum means over the population gives the mean potential outcome)** Suppose that the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ are [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and that [consistency](#def-consistency), [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [observed outcome](#def-observed-outcome) among the people who received $a$, with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) as the weights [\[2, p. 20\]](#ref-hernan2020causal):
 >
-> $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {\mathbb{E}\mathopen{}\left[Y \mid A = a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}} {\mathbb{P}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
+> $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}} \cdot{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
 > \tag{5.1}$$
 >
-> where the sum runs over the support of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$.
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) runs over the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$.
 
 > **NOTE:**
 >
-> *Proof*. For treatment level $a$:
+> *Proof*. For each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a$:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}
-> &= \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {\mathbb{E}\mathopen{}\left[Y(a) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}} {\mathbb{P}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
-> && \text{(law of total expectation over } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \text{)} \\
-> &= \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {\mathbb{E}\mathopen{}\left[Y(a) \mid A = a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}} {\mathbb{P}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
-> && \text{(conditional exchangeability: } Y(a) \perp\!\!\!\perp A \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \text{)} \\
-> &= \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {\mathbb{E}\mathopen{}\left[Y \mid A = a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}} {\mathbb{P}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
-> && \text{(consistency: } Y = Y(a) \text{ when } A = a \text{)}
-> \end{aligned}$$
+> &= \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}} \cdot{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
+> \\ &\quad \text{(law of total expectation)}
+> \\
+> &= \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {{\mathbb{E}\mathopen{}\left[Y(a) \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}} \cdot{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
+> \\ &\quad \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
+> \\
+> &= \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}} \cdot{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
+> \\ &\quad \text{(consistency: $Y= Y(a)$ when $A= a$)}
+> \end{aligned}
+> \tag{5.2}$$
 >
-> Positivity guarantees ${\mathbb{P}\mathopen{}\left(A = a \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} > 0$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the support, so each conditioning event $\mathopen{}\left\{A = a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right\}\mathclose{}$ has positive probability and every term in the second and third lines is defined.
+> [Positivity](#def-positivity) guarantees that ${{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} > 0$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support), so every [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) in the last two steps is defined.
 
 > **NOTE:**
 >
-> **Example 5.1 (Standardizing over disease severity)** In the population of [Example 2.3](#exm-exchangeability-strata), ${\mathbb{P}\mathopen{}\left(L = 0\right)\mathclose{}} = 600/1000 = 0.6$ and ${\mathbb{P}\mathopen{}\left(L = 1\right)\mathclose{}} = 0.4$, and by consistency the observed stratum means are ${\mathbb{E}\mathopen{}\left[Y \mid A = 1, L = l\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y(1) \mid L = l\right]\mathclose{}}$ and ${\mathbb{E}\mathopen{}\left[Y \mid A = 0, L = l\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[Y(0) \mid L = l\right]\mathclose{}}$. By [Theorem 5.1](#thm-standardization):
+> **Example 5.1 (Standardizing over disease severity)** In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata), 600 of the 1000 patients are non-severe and 400 are severe, so the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are ${\Pr\mathopen{}\left(L = 0\right)\mathclose{}} = 0.6$ and ${\Pr\mathopen{}\left(L = 1\right)\mathclose{}} = 0.4$. [Table 2.1](#tbl-exchangeability-strata) lists the [mean potential outcomes](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) in each group. [Exchangeability](#def-exchangeability) within each group and [consistency](#def-consistency) make them equal to the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) group [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y(a) \mid L = l\right]\mathclose{}}}
+> \tag{5.3}$$
+>
+> According to [Theorem 5.1](#thm-standardization):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}}
 > &= 10 \cdot 0.6 + 20 \cdot 0.4
-> && \text{(standardization formula with } a = 1 \text{)} \\
+> && \text{(standardization with } a = 1 \text{)} \\
 > &= 6 + 8
 > && \text{(multiply)} \\
 > &= 14
 > && \text{(add)} \\
 > {\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}
 > &= 8 \cdot 0.6 + 18 \cdot 0.4
-> && \text{(standardization formula with } a = 0 \text{)} \\
+> && \text{(standardization with } a = 0 \text{)} \\
 > &= 4.8 + 7.2
 > && \text{(multiply)} \\
 > &= 12
 > && \text{(add)} \\
 > \operatorname{ATE}
 > &= 14 - 12
-> && \text{(definition of ATE)} \\
+> && \text{(definition of the ATE)} \\
 > &= 2
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{5.2}$$
+> \tag{5.4}$$
 >
-> Standardization recovers the true ATE of 2, whereas the naive contrast in [Example 3.2](#exm-rct-identification-fails) gave 7. Standardization weights both treatment groups’ stratum means by the same distribution of $L$, the whole population’s, instead of each group’s own distribution of $L$. [Figure 5.1](#fig-standardization) shows both contrasts.
+> Standardization recovers the true [ATE](#def-ate) of 2, whereas the naive contrast in [Example 3.2](#exm-rct-identification-fails) gave 7. Standardization weights both treatment groups’ stratum means by the same distribution of $L$, the whole population’s, instead of each group’s own distribution of $L$. [Figure 5.1](#fig-standardization) shows both contrasts.
 >
 > > **NOTE:**
 > >
@@ -2284,8 +2278,7 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 > >   ggplot2::geom_text(
 > >     ggplot2::aes(label = .data$outcome),
 > >     nudge_x = 0.1
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Mean outcome of the treated and the untreated patients under two sets of weights. With each group's own severity mix, the means are 17 and 10, a gap of 7. With the whole population's mix, they are 14 and 12, a gap of 2.](causal-inference_files/figure-revealjs/standardization-plot-1.png)](causal-inference_files/figure-revealjs/standardization-plot-1.png "Figure 5.1: Mean outcome of the treatment group and the control group in Example 5.1, weighted by each group’s own severity mix and by the whole population’s. The gap shrinks from 7 to the true ATE of 2.")
@@ -2302,7 +2295,7 @@ The **G-computation** estimator (also called **direct standardization** or **sta
 
 3.  Averaging over the study [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population): $$\widehat{{\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n \hat{Y}_i(a)$$
 
-4.  Estimating the ATE as the contrast: $$\widehat{\operatorname{ATE}}\stackrel{\text{def}}{=}\widehat{{\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}}} - \widehat{{\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}} \tag{5.3}$$
+4.  Estimating the ATE as the contrast: $$\widehat{\operatorname{ATE}}\stackrel{\text{def}}{=}\widehat{{\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}}} - \widehat{{\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}} \tag{5.5}$$
 
 G-computation is model-based: it relies on the regression model being correctly specified. A misspecified model will produce [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) causal estimates even if [confounders](#def-confounder) are included.
 
@@ -2322,11 +2315,11 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}}
 > = \beta_0 + \beta_A a+ \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top}}_{1 \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}}_{p \times 1}
-> \tag{5.4}$$
+> \tag{5.6}$$
 >
 > Then the [ATE](#def-ate) is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ of the treatment:
 >
-> $$\operatorname{ATE}= \beta_A \tag{5.5}$$
+> $$\operatorname{ATE}= \beta_A \tag{5.7}$$
 
 > **NOTE:**
 >
@@ -2351,7 +2344,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > \\&= \beta_A
 > && \text{(subtract the shared terms)}
 > \end{aligned}
-> \tag{5.6}$$
+> \tag{5.8}$$
 >
 > [Positivity](#def-positivity) makes both [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) in the fourth line defined.
 
@@ -2359,7 +2352,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 >
 > **Example 5.2 (Reading the average effect from one coefficient)** In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata), the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the untreated patients are 8 (mild) and 18 (severe). Those of the treated patients are 10 (mild) and 20 (severe). One linear model with no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) gives all four [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean):
 >
-> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = 8 + 2 a+ 10 l \tag{5.7}$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = 8 + 2 a+ 10 l \tag{5.9}$$
 >
 > By [Theorem 5.2](#thm-linear-adjustment), the [ATE](#def-ate) is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the treatment, 2. It is the constant gap between the two lines in [Figure 5.2](#fig-linear-adjustment). [Example 5.1](#exm-standardization) finds the same value by standardizing.
 >
@@ -2401,17 +2394,17 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > = \beta_0 + \beta_A a
 > + \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top}}_{1 \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}}_{p \times 1}
 > + a\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top}}_{1 \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}}_{p \times 1}
-> \tag{5.8}$$
+> \tag{5.10}$$
 >
 > Then the [ATE](#def-ate) is the treatment effect at the covariates’ [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}$:
 >
 > $$\operatorname{ATE}
 > = \beta_A + \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top}}_{1 \times p} \underbrace{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}_{p \times 1}
-> \tag{5.9}$$
+> \tag{5.11}$$
 
 > **NOTE:**
 >
-> *Proof*. The steps before the model for the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) are the same as in [Equation 5.6](#eq-linear-adjustment-steps):
+> *Proof*. The steps before the model for the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) are the same as in [Equation 5.8](#eq-linear-adjustment-steps):
 >
 > $$\begin{aligned}
 > \operatorname{ATE}
@@ -2435,7 +2428,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > \\&= \beta_A + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}
 > && \text{(subtract the shared terms)}
 > \end{aligned}
-> \tag{5.10}$$
+> \tag{5.12}$$
 >
 > [Positivity](#def-positivity) makes both [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) in the fourth line defined.
 
@@ -2443,7 +2436,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 >
 > **Example 5.3 (A treatment with a larger effect in severe patients)** Change the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata) in one way: suppose that the severe patients would have a [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of 30 with treatment, instead of 20. The treatment now adds 2 in mild patients and 12 in severe patients. The model needs an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between treatment and severity:
 >
-> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = 8 + 2 a+ 10 l + 10 al \tag{5.11}$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = 8 + 2 a+ 10 l + 10 al \tag{5.13}$$
 >
 > The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the treatment, 2, is now the effect in mild patients only. A [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) 0.4 of the patients are severe, so ${\mathbb{E}\mathopen{}\left[L\right]\mathclose{}} = 0.4$. By [Theorem 5.3](#thm-linear-adjustment-interaction):
 >
@@ -2456,7 +2449,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > \\&= 6
 > && \text{(add)}
 > \end{aligned}
-> \tag{5.12}$$
+> \tag{5.14}$$
 >
 > [Figure 5.3](#fig-linear-adjustment-interaction) shows this effect as the gap between the two lines at the mean severity.
 >
@@ -2476,7 +2469,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 
 > **NOTE:**
 >
-> **Example 5.4 (Leaving out an interaction that the model needs)** Suppose that we fit the model in [Equation 5.4](#eq-linear-adjustment) to the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 5.3](#exm-linear-adjustment-interaction), where the treatment has an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) with severity. We compare its treatment [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with the result of [G-computation](#sec-causal-g-computation):
+> **Example 5.4 (Leaving out an interaction that the model needs)** Suppose that we fit the model in [Equation 5.6](#eq-linear-adjustment) to the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 5.3](#exm-linear-adjustment-interaction), where the treatment has an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) with severity. We compare its treatment [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with the result of [G-computation](#sec-causal-g-computation):
 >
 > Show R code
 >
@@ -2580,7 +2573,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 5.1 (Population least squares slope)** Let $X$ be a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The **population least squares slope** of $Y$ on $X$ is the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of $X$ and $Y$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $X$ [\[27\]](#ref-wiktionary_population), [\[28\]](#ref-wiktionary_least_squares), [\[29\]](#ref-wiktionary_slope):
 >
-> $$\beta_X\stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} \tag{5.13}$$
+> $$\beta_X\stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} \tag{5.15}$$
 
 > **NOTE:**
 >
@@ -2623,7 +2616,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 5.2 (Classical measurement error)** Let $X$ be the true value of a variable and let $W$ be its measured value. The measurement has **classical measurement error** if there is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $U$, with mean 0 and [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $X$, such that:
 >
-> $$W = X+ U \tag{5.14}$$
+> $$W = X+ U \tag{5.16}$$
 >
 > [\[30\]](#ref-berglund2012regression), [\[31\]](#ref-wiktionary_classical), [\[32\]](#ref-wiktionary_measurement_error).
 
@@ -2668,7 +2661,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 5.3 (Regression dilution bias)** Let $\beta_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ on a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Let $\beta_W$ denote the [slope of](#def-population-slope) $Y$ on a measured value $W$ of $X$. The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value [\[33\]](#ref-wikipedia_regression_dilution), [\[34\]](#ref-wiktionary_bias):
 >
-> $$\delta \stackrel{\text{def}}{=}\beta_W - \beta_X \tag{5.15}$$
+> $$\delta \stackrel{\text{def}}{=}\beta_W - \beta_X \tag{5.17}$$
 >
 > [\[30\]](#ref-berglund2012regression).
 
@@ -2714,7 +2707,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > Let $W$ be a measured value of a variable $X$. The **reliability ratio** of $W$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the true value divided by the variance of the measured value [\[35\]](#ref-wiktionary_reliability), [\[36\]](#ref-wiktionary_ratio):
 >
-> $$\lambda \stackrel{\text{def}}{=}\frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} \tag{5.16}$$
+> $$\lambda \stackrel{\text{def}}{=}\frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} \tag{5.18}$$
 >
 > [\[30\]](#ref-berglund2012regression).
 
@@ -2722,7 +2715,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Lemma 5.1 (The reliability ratio is at most 1)** Suppose that a measured value $W = X+ U$ has [classical measurement error](#def-classical-error). Then its [reliability ratio](#def-reliability-ratio) is:
 >
-> $$\lambda = \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}}} \tag{5.17}$$
+> $$\lambda = \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}}} \tag{5.19}$$
 >
 > This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is at most 1. It equals 1 when there is no error, and it gets closer to 0 as the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the error, ${\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}}$, grows.
 
@@ -2734,7 +2727,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X+ U\right)\mathclose{}}} && \text{(classical error)}
 > \\&= \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}}} && \text{(independence)}
 > \end{aligned}
-> \tag{5.18}$$
+> \tag{5.20}$$
 >
 > The last step uses the fact that $X$ and $U$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). A [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is never negative, so the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is at least as large as the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator).
 
@@ -2749,7 +2742,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > bmi_reliability <- bmi_var / bmi_noisy_var
 > ```
 >
-> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in [Example 5.6](#exm-classical-error) is 48.86, so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$. [Figure 5.8](#fig-reliability-ratio) shows [Equation 5.17](#eq-reliability-ratio-error) for other sizes of error. Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in [Example 5.6](#exm-classical-error) is 48.86, so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$. [Figure 5.8](#fig-reliability-ratio) shows [Equation 5.19](#eq-reliability-ratio-error) for other sizes of error. Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
 >
 > > **NOTE:**
 > >
@@ -2778,7 +2771,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Theorem 5.4 (Classical error multiplies the slope by the reliability ratio)** Let $W$ be a measured value of $X$ with [classical measurement error](#def-classical-error) $U$ and [reliability ratio](#def-reliability-ratio) $\lambda$. If $U$ is also [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, then the [population least squares slope](#def-population-slope) of $Y$ on $W$ is the reliability ratio times the [slope of](#def-population-slope) $Y$ on $X$:
 >
-> $$\beta_W = \lambda \beta_X \tag{5.19}$$
+> $$\beta_W = \lambda \beta_X \tag{5.21}$$
 
 > **NOTE:**
 >
@@ -2791,7 +2784,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}} + 0 && \text{(independence)}
 > \\&= {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}} && \text{(adding 0)}
 > \end{aligned}
-> \tag{5.20}$$
+> \tag{5.22}$$
 >
 > Adding $U$ to $X$ does change the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), which is the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) of the [slope](#def-population-slope):
 >
@@ -2803,7 +2796,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= \lambda \cdot \frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} && \text{(definition of $\lambda$)}
 > \\&= \lambda \beta_X&& \text{(definition of $\beta_X$)}
 > \end{aligned}
-> \tag{5.21}$$
+> \tag{5.23}$$
 
 > **NOTE:**
 >
@@ -2862,7 +2855,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Theorem 5.5 (The slope does not change when the outcome has classical error)** Let $X$ be a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and let $Y^* = Y+ V$ be a measured value of $Y$ with [classical measurement error](#def-classical-error) $V$. If $V$ is also [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $X$, then the [population least squares slope](#def-population-slope) of $Y^*$ on $X$ is equal to the [slope of](#def-population-slope) $Y$ on $X$:
 >
-> $$\frac{{\operatorname{Cov}\mathopen{}\left(X, Y^*\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} = \beta_X \tag{5.22}$$
+> $$\frac{{\operatorname{Cov}\mathopen{}\left(X, Y^*\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} = \beta_X \tag{5.24}$$
 
 > **NOTE:**
 >
@@ -2874,7 +2867,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= \frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} && \text{(adding 0)}
 > \\&= \beta_X&& \text{(definition of $\beta_X$)}
 > \end{aligned}
-> \tag{5.23}$$
+> \tag{5.25}$$
 
 > **NOTE:**
 >
@@ -2924,7 +2917,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Theorem 5.6 (The correlation between repeated measurements equals the reliability ratio)** Let $W_1 = X+ U_1$ and $W_2 = X+ U_2$ be two measurements of the same variable $X$ with [classical measurement error](#def-classical-error). If $U_1$ and $U_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other and have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), then the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the two measurements is equal to the [reliability ratio](#def-reliability-ratio) of each one:
 >
-> $${\operatorname{Cor}\mathopen{}\left(W_1, W_2\right)\mathclose{}} = \lambda \tag{5.24}$$
+> $${\operatorname{Cor}\mathopen{}\left(W_1, W_2\right)\mathclose{}} = \lambda \tag{5.26}$$
 
 > **NOTE:**
 >
@@ -2938,7 +2931,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= {\operatorname{Cov}\mathopen{}\left(X, X\right)\mathclose{}} + 0 + 0 + 0 && \text{(independence)}
 > \\&= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} && \text{(covariance with itself)}
 > \end{aligned}
-> \tag{5.25}$$
+> \tag{5.27}$$
 >
 > The errors have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), so $W_1$ and $W_2$ also have the same variance, which we [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}$:
 >
@@ -2950,7 +2943,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} && \text{(square root of a square)}
 > \\&= \lambda && \text{(definition of $\lambda$)}
 > \end{aligned}
-> \tag{5.26}$$
+> \tag{5.28}$$
 
 > **NOTE:**
 >
@@ -2997,7 +2990,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Definition 6.1 (Propensity score)** The **propensity score** is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of treatment given the observed [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors): $$e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(A = 1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}$$
+> **Definition 6.1 (Propensity score)** The **propensity score** is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), given the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, p. 103\]](#ref-hernan2020causal), [\[39\]](#ref-wikipedia_propensity_score):
+>
+> $$e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \tag{6.1}$$
 
 > **NOTE:**
 >
@@ -3007,7 +3002,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 6.2 (Balancing score)**
 >
-> A **balancing score** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ such that, given that function, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the covariates [\[39\]](#ref-rosenbaum1983central): $A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$.
+> A **balancing score** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ such that, given that function, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the covariates [\[40\]](#ref-rosenbaum1983central): $A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid b(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$.
 
 > **NOTE:**
 >
@@ -3045,8 +3040,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::geom_col(width = 0.6) +
 > >   ggplot2::facet_wrap(ggplot2::vars(panel)) +
 > >   ggplot2::scale_y_continuous(labels = scales::percent) +
-> >   ggplot2::labs(x = NULL, y = "Share of the group", fill = NULL) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = NULL, y = "Share of the group", fill = NULL)
 > > ```
 > >
 > > [![Stacked bars of the mix of covariate patterns among treated and untreated patients, in two panels. Among all patients, the two bars differ. Among patients with a propensity score of 0.5, the two bars are the same.](causal-inference_files/figure-revealjs/balancing-score-plot-1.png)](causal-inference_files/figure-revealjs/balancing-score-plot-1.png "Figure 6.1: Mix of severity and age among treated and untreated patients in Example 6.2. The two bars match in the right panel only.")
@@ -3068,8 +3062,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::aes(x = arm, y = share) +
 > >   ggplot2::geom_col(width = 0.5) +
 > >   ggplot2::scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
-> >   ggplot2::labs(x = NULL, y = "Aged 65 or over, among mild patients") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = NULL, y = "Aged 65 or over, among mild patients")
 > > ```
 > >
 > > [![Bars of the share of mild patients who are 65 or over. The bar for treated patients is near 70 percent, and the bar for untreated patients is near 40 percent.](causal-inference_files/figure-revealjs/not-balancing-score-plot-1.png)](causal-inference_files/figure-revealjs/not-balancing-score-plot-1.png "Figure 6.2: Age of the mild patients in Example 6.2, by treatment. Knowing that a patient is mild does not make age independent of treatment.")
@@ -3078,9 +3071,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Theorem 6.1 (The propensity score is a balancing score)** The [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a [balancing score](#def-balancing-score) [\[39\]](#ref-rosenbaum1983central):
+> **Theorem 6.1 (The propensity score is a balancing score)** The [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a [balancing score](#def-balancing-score) [\[40\]](#ref-rosenbaum1983central):
 >
-> $$A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.1}$$
+> $$A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.2}$$
 
 > **NOTE:**
 >
@@ -3093,7 +3086,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
 > && \text{(definition of the propensity score)}
 > \end{aligned}
-> \tag{6.2}$$
+> \tag{6.3}$$
 >
 > The second is:
 >
@@ -3106,15 +3099,15 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
 > && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
 > \end{aligned}
-> \tag{6.3}$$
+> \tag{6.4}$$
 >
 > The two are equal.
 
 > **NOTE:**
 >
-> **Theorem 6.2 (Exchangeability holds given the propensity score)** If the treated and the untreated are [exchangeable](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ [\[39\]](#ref-rosenbaum1983central):
+> **Theorem 6.2 (Exchangeability holds given the propensity score)** If the treated and the untreated are [exchangeable](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ [\[40\]](#ref-rosenbaum1983central):
 >
-> $$A\perp\!\!\!\perp(Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.4}$$
+> $$A\perp\!\!\!\perp(Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{6.5}$$
 
 > **NOTE:**
 >
@@ -3131,9 +3124,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
 > && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
 > \end{aligned}
-> \tag{6.5}$$
+> \tag{6.6}$$
 >
-> By [Equation 6.3](#eq-ps-given-score), the probability of treatment given the score alone is also $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$, so the two are equal.
+> By [Equation 6.4](#eq-ps-given-score), the probability of treatment given the score alone is also $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$, so the two are equal.
 
 > **NOTE:**
 >
@@ -3150,12 +3143,61 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 ## 6.1 Propensity score estimation
 
-The propensity score is estimated by fitting a model for the probability of treatment given [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), typically using [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression):
+> **NOTE:**
+>
+> **Definition 6.3 (Estimated propensity score)**
+>
+> The **estimated propensity score** of individual $i$ is that individual’s [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), from a model for the treatment given the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$:
+>
+> $$\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i) \stackrel{\text{def}}{=}\widehat{\Pr}\mathopen{}\left(A_i = 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i\right)\mathclose{} \tag{6.7}$$
 
-$$\text{logit}(\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)) =
-\hat{\beta}_0 + \hat{\beta}_1 L_{i1} + \cdots + \hat{\beta}_p L_{ip}$$
+> **NOTE:**
+>
+> **Example 6.5 (Estimated propensity scores for Type A behavior)** In the WCGS study, let the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) be Type A behavior, and let age be the only [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). This code fits a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for Type A behavior and finds the [estimated propensity score](#def-estimated-propensity-score) of a man at each age:
+>
+> Show R code
+>
+> ``` downlit
+> # `wcgs` is loaded in _exm-emm-wcgs.qmd
+> type_a_model <- glm(
+>   dibpat == "Type A" ~ age,
+>   data = wcgs,
+>   family = "binomial"
+> )
+> type_a_model$converged
+> #> [1] TRUE
+>
+> type_a_ages <- tibble::tibble(age = 39:59)
+> type_a_scores <- type_a_model |>
+>   predict(newdata = type_a_ages, type = "response")
+> type_a_by_age <- type_a_ages |>
+>   dplyr::mutate(score = type_a_scores)
+>
+> type_a_by_age |>
+>   dplyr::filter(age %in% c(40, 50))
+> ```
+>
+> The estimated propensity score is 0.45 for a man aged 40 and 0.53 for a man aged 50. [Figure 6.3](#fig-estimated-propensity-by-age) shows the score at every age in the study.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > type_a_by_age |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = age, y = score) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::labs(x = "Age (years)", y = "Estimated propensity score")
+> > ```
+> >
+> > [![Rising, nearly straight curve of the estimated propensity score for Type A behavior against age, from 39 to 59 years.](causal-inference_files/figure-revealjs/estimated-propensity-plot-1.png)](causal-inference_files/figure-revealjs/estimated-propensity-plot-1.png "Figure 6.3: Estimated propensity score for Type A behavior in the WCGS study, from a logistic regression model with age as the only covariate.")
+> >
+> > Figure 6.3: [Estimated propensity score](#def-estimated-propensity-score) for Type A behavior in the WCGS study, from a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with age as the only [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
 
-The estimated propensity score $\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)$ is the predicted probability of treatment for each individual.
+The usual model for the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) as the terms:
+
+$${\operatorname{logit}\mathopen{}\left\{\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\right\}\mathclose{}} = \hat{\beta}_0 + \hat{\beta}_1 L_{i1} + \cdots + \hat{\beta}_p L_{ip} \tag{6.8}$$
 
 ## 6.2 Propensity score methods
 
@@ -3163,51 +3205,105 @@ There are four main ways to use the propensity score:
 
 1.  **Matching**: Match each treated individual to one or more untreated individuals with similar propensity scores. The matched dataset is then analyzed as a simple comparison.
 2.  **Stratification (subclassification)**: Divide individuals into strata based on propensity score [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile). Estimate the causal effect within each stratum, then combine across strata.
-3.  **Inverse probability weighting (IPW)**: Weight each individual by the inverse of their probability of receiving the treatment they actually received. See [Definition 6.3](#def-ipw).
+3.  **Inverse probability weighting (IPW)**: Weight each individual by the inverse of their probability of receiving the treatment they actually received. See [Definition 6.4](#def-ipw).
 4.  **Covariate adjustment using the propensity score**: Include the estimated propensity score as a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
 
 > **NOTE:**
 >
-> **Definition 6.3 (Inverse probability weighting (IPW))** The **inverse probability weighted (IPW)** estimator of the [ATE](#def-ate) uses weights: $$w_i \stackrel{\text{def}}{=}\frac{A_i}{\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)} +
-> \frac{1 - A_i}{1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)}$$
+> **Definition 6.4 (Inverse probability weight)**
 >
-> The IPW estimator of ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is: $$\widehat{{\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}}_{\text{IPW}} \stackrel{\text{def}}{=}
-> \frac{\sum_{i: A_i = a} w_i Y_i}{\sum_{i: A_i = a} w_i}$$
+> The **inverse probability weight** of individual $i$ is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\widehat{\Pr}\mathopen{}\left(A= A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i\right)\mathclose{}$ of the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that the individual received, given the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, p. 23\]](#ref-hernan2020causal):
+>
+> $$w_i \stackrel{\text{def}}{=}
+> \frac{A_i}{\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)} +
+> \frac{1 - A_i}{1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)}
+> \tag{6.9}$$
+>
+> Here $\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)$ is the [estimated propensity score](#def-estimated-propensity-score). A treated individual gets the weight $1/\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)$, and an untreated individual gets the weight $1/\mathopen{}\left(1 - \hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)\right)\mathclose{}$.
 
 > **NOTE:**
 >
-> **Definition 6.4 (Pseudo-population)** Reweighting by the weights $w_i$ of [Definition 6.3](#def-ipw) creates a **pseudo-population** in which treatment is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of covariates, effectively removing [confounding](#def-confounding-obs).
+> **Example 6.6 (Weights of two men of the same age)**
+>
+> In [Example 6.5](#exm-estimated-propensity-score), the [estimated propensity score](#def-estimated-propensity-score) of a man aged 40 is about 0.45. His [inverse probability weight](#def-ipw) depends on his behavior type:
+>
+> - **Type A:** $1/0.45 \approx 2.22$.
+> - **Type B:** $1/\mathopen{}\left(1 - 0.45\right)\mathclose{} \approx 1.82$.
+>
+> Type A behavior is the less common type at that age, so the Type A man gets the larger weight.
 
 > **NOTE:**
 >
-> **Theorem 6.3 (Identification by inverse probability weighting)** For $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, write $\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}) \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(A = a \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}$, so that $\pi_1 = e$ and $\pi_0 = 1 - e$. If [consistency](#def-consistency), conditional [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold, then
+> **Definition 6.5 (Inverse probability weighted estimator)**
 >
-> $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \, Y}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})}\right]\mathclose{}}
-> \tag{6.6}$$
+> The **inverse probability weighted estimator**, also called the **IPW estimator**, of the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the individuals who received [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $a$, with their [inverse probability weights](#def-ipw) $w_i$:
+>
+> $$\widehat{{\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}}_{\text{IPW}} \stackrel{\text{def}}{=}
+> \frac{\sum_{i: A_i = a} w_i Y_i}{\sum_{i: A_i = a} w_i}
+> \tag{6.10}$$
 
 > **NOTE:**
 >
-> *Proof*. $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \, Y}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \, Y}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(law of total expectation)} \\
-> &= {\mathbb{E}\mathopen{}\left[\frac{1}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})} {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \, Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(pull out } 1 / \pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \text{, which positivity keeps finite)} \\
-> &= {\mathbb{E}\mathopen{}\left[\frac{1}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})} {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \, Y(a) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(consistency: } Y = Y(a) \text{ when } A = a \text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[\frac{1}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})} {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Y(a) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(conditional exchangeability: } A \perp\!\!\!\perp Y(a) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[\frac{1}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})} \pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) {\mathbb{E}\mathopen{}\left[Y(a) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(} {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}} = {\mathbb{P}\mathopen{}\left(A = a \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}} \text{)} \\
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{E}\mathopen{}\left[Y(a) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right]\mathclose{}}
-> && \text{(cancel } \pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \text{)} \\
+> **Definition 6.6 (Inverse probability weighted estimator of the average treatment effect)**
+>
+> The **IPW estimator of the ATE**, $\widehat{\operatorname{ATE}}_{\text{IPW}}$, is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the [IPW estimators](#def-ipw-estimator) $\widehat{{\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}}}_{\text{IPW}}$ and $\widehat{{\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}}_{\text{IPW}}$ of the two [mean potential outcomes](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean):
+>
+> $$\widehat{\operatorname{ATE}}_{\text{IPW}} \stackrel{\text{def}}{=}
+> \widehat{{\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}}}_{\text{IPW}} - \widehat{{\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}}_{\text{IPW}}
+> \tag{6.11}$$
+
+> **NOTE:**
+>
+> **Definition 6.7 (Pseudo-population)**
+>
+> A **pseudo-population** is a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) in which each individual of the original one appears $w_i$ times, where $w_i$ is that individual’s [inverse probability weight](#def-ipw) [\[2, p. 22\]](#ref-hernan2020causal).
+>
+> In the pseudo-population, the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), so there is no [confounding](#def-confounding-obs) by them.
+
+> **NOTE:**
+>
+> **Theorem 6.3 (Weighting by the inverse probability of treatment gives the mean potential outcome)** Suppose that [consistency](#def-consistency), [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $a$, with each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) weighted by the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of receiving $a$ [\[2, p. 23\]](#ref-hernan2020causal):
+>
+> $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> \tag{6.12}$$
+>
+> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ for $a = 1$, and $1 - e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ for $a = 0$.
+
+> **NOTE:**
+>
+> *Proof*. Start from the right side of [Equation 6.12](#eq-ipw-identification):
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(law of total expectation)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> && \text{(the denominator is fixed, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> && \text{(consistency)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}} \, {{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> && \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\frac{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \, {{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
+> && \text{(mean of an indicator)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
+> && \text{(cancel)}
+> \\
 > &= {\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}
 > && \text{(law of total expectation)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{6.13}$$
+>
+> [Consistency](#def-consistency) replaces the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the people who received $a$, and the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is 0 for everyone else. [Positivity](#def-positivity) keeps every [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) greater than 0.
 
 > **NOTE:**
 >
-> **Example 6.5 (The pseudo-population in the severity example)** [Table 6.1](#tbl-ipw-weights) has the weights of [Definition 6.3](#def-ipw) for the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata), with the [propensity scores](#def-propensity-score) of [Example 6.1](#exm-propensity-score).
+> **Example 6.7 (The pseudo-population in the severity example)** [Table 6.1](#tbl-ipw-weights) has the weights of [Definition 6.4](#def-ipw) for the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata), with the [propensity scores](#def-propensity-score) of [Example 6.1](#exm-propensity-score).
 >
 > > **NOTE:**
 > >
@@ -3220,7 +3316,7 @@ There are four main ways to use the propensity score:
 > >
 > > Table 6.1: [Inverse probability weights](#def-ipw) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata). The weighted count is the number of patients times their weight.
 >
-> In the [pseudo-population](#def-pseudo-population), each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) has 1000 members, 600 non-severe and 400 severe: the same severity mix as the whole population, so $L$ no longer predicts treatment. [Figure 6.3](#fig-ipw-pseudo-population) shows the change.
+> In the [pseudo-population](#def-pseudo-population), each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) has 1000 members, 600 non-severe and 400 severe: the same severity mix as the whole population, so $L$ no longer predicts treatment. [Figure 6.4](#fig-ipw-pseudo-population) shows the change.
 >
 > > **NOTE:**
 > >
@@ -3250,13 +3346,12 @@ There are four main ways to use the propensity score:
 > >   ggplot2::facet_wrap(ggplot2::vars(weighting)) +
 > >   ggplot2::scale_fill_viridis_d(end = 0.8) +
 > >   ggplot2::labs(x = "", y = "Proportion of the group", fill = "") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Stacked bars of the severity mix of treated and untreated patients, in two panels. Before weighting, 70 percent of the treated patients and 20 percent of the untreated patients are severe. After weighting, 40 percent of each group is severe.](causal-inference_files/figure-revealjs/ipw-pseudo-population-plot-1.png)](causal-inference_files/figure-revealjs/ipw-pseudo-population-plot-1.png "Figure 6.3: Severity mix of each treatment group in the population of Example 2.3 and in the pseudo-population that the weights of Example 6.5 create.")
+> > [![Stacked bars of the severity mix of treated and untreated patients, in two panels. Before weighting, 70 percent of the treated patients and 20 percent of the untreated patients are severe. After weighting, 40 percent of each group is severe.](causal-inference_files/figure-revealjs/ipw-pseudo-population-plot-1.png)](causal-inference_files/figure-revealjs/ipw-pseudo-population-plot-1.png "Figure 6.4: Severity mix of each treatment group in the population of Example 2.3 and in the pseudo-population that the weights of Example 6.7 create.")
 > >
-> > Figure 6.3: Severity mix of each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata) and in the [pseudo-population](#def-pseudo-population) that the weights of [Example 6.5](#exm-ipw) create.
+> > Figure 6.4: Severity mix of each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 2.3](#exm-exchangeability-strata) and in the [pseudo-population](#def-pseudo-population) that the weights of [Example 6.7](#exm-ipw) create.
 >
 > The [weighted means](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) are:
 >
@@ -3280,7 +3375,7 @@ There are four main ways to use the propensity score:
 > &= 12
 > && \text{(divide)}
 > \end{aligned}
-> \tag{6.7}$$
+> \tag{6.14}$$
 >
 > These weighted means match [Example 5.1](#exm-standardization), as [Theorem 6.3](#thm-ipw-identification) says they should, and their difference recovers the [ATE](#def-ate) of 2.
 
@@ -3331,7 +3426,7 @@ wcgs_ps <- wcgs_ps |>
   )
 ```
 
-In [Figure 6.4](#fig-ps-wcgs), the [propensity scores](#def-propensity-score) of the two behavior types overlap almost completely.
+In [Figure 6.5](#fig-ps-wcgs), the [propensity scores](#def-propensity-score) of the two behavior types overlap almost completely.
 
 > **NOTE:**
 >
@@ -3347,17 +3442,16 @@ In [Figure 6.4](#fig-ps-wcgs), the [propensity scores](#def-propensity-score) o
 >     labels = c("Type B", "Type A"),
 >     name = "Behavior type"
 >   ) +
->   labs(x = "Estimated propensity score", y = "Count") +
->   theme_bw()
+>   labs(x = "Estimated propensity score", y = "Count")
 > ```
 >
-> [![Two overlapping histograms of estimated propensity scores, for Type A and Type B men. Both cover about the same range, from below 0.4 to about 0.7, and the Type A histogram sits a little further right.](causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png)](causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 6.4: Estimated propensity scores by behavior type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
+> [![Two overlapping histograms of estimated propensity scores, for Type A and Type B men. Both cover about the same range, from below 0.4 to about 0.7, and the Type A histogram sits a little further right.](causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png)](causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 6.5: Estimated propensity scores by behavior type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
 >
-> Figure 6.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [propensity scores](#def-propensity-score) by behavior type in the WCGS study. Good overlap between the two groups (the **overlap** or **common support** assumption) supports [positivity](#def-positivity).
+> Figure 6.5: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [propensity scores](#def-propensity-score) by behavior type in the WCGS study. Good overlap between the two groups (the **overlap** or **common support** assumption) supports [positivity](#def-positivity).
 
 ### 6.3.3 Check the balance
 
-If the model is right, the weighted groups have about the same [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in it. In [Figure 6.5](#fig-ps-wcgs-balance), Type A men are older and have a slightly higher BMI, higher blood pressure, and higher cholesterol before weighting. After weighting, those gaps almost disappear. The gap in smoking stays, because we did not adjust for smoking.
+If the model is right, the weighted groups have about the same [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in it. In [Figure 6.6](#fig-ps-wcgs-balance), Type A men are older and have a slightly higher BMI, higher blood pressure, and higher cholesterol before weighting. After weighting, those gaps almost disappear. The gap in smoking stays, because we did not adjust for smoking.
 
 > **NOTE:**
 >
@@ -3392,13 +3486,12 @@ If the model is right, the weighted groups have about the same [mean](https://mo
 >   labs(
 >     x = "Type A mean minus Type B mean, in standard deviations",
 >     y = NULL, color = NULL, shape = NULL
->   ) +
->   theme_bw()
+>   )
 > ```
 >
-> [![Dot plot of the gap between Type A and Type B men in five covariates. Before weighting, all five gaps are between about 0.05 and 0.2 standard deviations. After weighting, the gaps in age, BMI, blood pressure and cholesterol are at 0, and the gap in smoking is about 0.1.](causal-inference_files/figure-revealjs/ps-wcgs-balance-1.png)](causal-inference_files/figure-revealjs/ps-wcgs-balance-1.png "Figure 6.5: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in standard deviations of each covariate.")
+> [![Dot plot of the gap between Type A and Type B men in five covariates. Before weighting, all five gaps are between about 0.05 and 0.2 standard deviations. After weighting, the gaps in age, BMI, blood pressure and cholesterol are at 0, and the gap in smoking is about 0.1.](causal-inference_files/figure-revealjs/ps-wcgs-balance-1.png)](causal-inference_files/figure-revealjs/ps-wcgs-balance-1.png "Figure 6.6: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in standard deviations of each covariate.")
 >
-> Figure 6.5: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+> Figure 6.6: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 
 ### 6.3.4 Estimate the effect
 
@@ -3689,6 +3782,10 @@ P. A. Shaw *et al.*, “Epidemiologic analyses with error-prone exposures: Revie
 C. Frost and S. G. Thompson, “Correcting for regression dilution bias: Comparison of methods for a single predictor variable,” *Journal of the Royal Statistical Society: Series A (Statistics in Society)*, vol. 163, no. 2, pp. 173–189, 2000, doi: [10.1111/1467-985X.00164](https://doi.org/10.1111/1467-985X.00164).
 
 \[39\]
+
+Wikipedia contributors, “Propensity score matching — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Propensity_score>
+
+\[40\]
 
 P. R. Rosenbaum and D. B. Rubin, “The central role of the propensity score in observational studies for causal effects,” *Biometrika*, vol. 70, no. 1, pp. 41–55, 1983, doi: [10.1093/biomet/70.1.41](https://doi.org/10.1093/biomet/70.1.41).
 

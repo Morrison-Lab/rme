@@ -582,8 +582,7 @@ Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vp
 <span id="cb5-19"><a aria-label="19"></a>    <span class="at">colour =</span> <span class="st">"Gestational age (weeks)"</span>,</span>
 <span id="cb5-20"><a aria-label="20"></a>    <span class="at">linetype =</span> <span class="st">"Gestational age (weeks)"</span></span>
 <span id="cb5-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-22"><a aria-label="22"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb5-23"><a aria-label="23"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-22"><a aria-label="22"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-lm-general-form" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lm-general-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Birthweight <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> of girls at three gestational ages, according to the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a>
@@ -688,12 +687,11 @@ Table&nbsp;2: The <code>birthweight</code> <a href="https://morrison-lab.github.
 <span id="cb8-7"><a aria-label="7"></a>    <span class="at">shape =</span> sex,</span>
 <span id="cb8-8"><a aria-label="8"></a>    <span class="at">col =</span> sex</span>
 <span id="cb8-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-10"><a aria-label="10"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb8-11"><a aria-label="11"></a>  <span class="fu">xlab</span>(<span class="st">"Gestational age (weeks)"</span>) <span class="sc">+</span></span>
-<span id="cb8-12"><a aria-label="12"></a>  <span class="fu">ylab</span>(<span class="st">"Birthweight (grams)"</span>) <span class="sc">+</span></span>
-<span id="cb8-13"><a aria-label="13"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb8-14"><a aria-label="14"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">7</span>)</span>
-<span id="cb8-15"><a aria-label="15"></a>plot1 <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-10"><a aria-label="10"></a>  <span class="fu">xlab</span>(<span class="st">"Gestational age (weeks)"</span>) <span class="sc">+</span></span>
+<span id="cb8-11"><a aria-label="11"></a>  <span class="fu">ylab</span>(<span class="st">"Birthweight (grams)"</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a aria-label="12"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb8-13"><a aria-label="13"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">7</span>)</span>
+<span id="cb8-14"><a aria-label="14"></a>plot1 <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-plot-birthweight1" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-plot-birthweight1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Birthweight against gestational age, by sex, in the <code>birthweight</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> (<span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> Example 2.2.2)
@@ -1686,8 +1684,7 @@ Table&nbsp;5: Coefficient interpretations, by model structure
 <span id="cb18-36"><a aria-label="36"></a>    <span class="at">x =</span> <span class="st">"Gestational age (weeks)"</span>,</span>
 <span id="cb18-37"><a aria-label="37"></a>    <span class="at">y =</span> <span class="st">"Mean birthweight (grams)"</span>,</span>
 <span id="cb18-38"><a aria-label="38"></a>    <span class="at">colour =</span> <span class="st">"Sex"</span></span>
-<span id="cb18-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-39"><a aria-label="39"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-coef-interp-procedure" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-coef-interp-procedure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">Fitted</a> parallel-lines model for birthweight. The dashed segment has length <span class="math inline">\(\hat{\beta}_M = 163\)</span> grams. The step rises by <span class="math inline">\(\hat{\beta}_A = 120.9\)</span> grams in one week.
@@ -2402,14 +2399,13 @@ Table&nbsp;8: Interpretations of the <a href="../chapters/Intro-to-GLMs.html#def
 <span id="cb26-89"><a aria-label="89"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> fit)</span>
 <span id="cb26-90"><a aria-label="90"></a>  ) <span class="sc">+</span></span>
 <span id="cb26-91"><a aria-label="91"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
-<span id="cb26-92"><a aria-label="92"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb26-93"><a aria-label="93"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb26-94"><a aria-label="94"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb26-95"><a aria-label="95"></a>    <span class="at">x =</span> <span class="st">"Gestational age (weeks)"</span>,</span>
-<span id="cb26-96"><a aria-label="96"></a>    <span class="at">y =</span> <span class="st">"Birthweight (grams)"</span>,</span>
-<span id="cb26-97"><a aria-label="97"></a>    <span class="at">col =</span> <span class="st">"Sex"</span>,</span>
-<span id="cb26-98"><a aria-label="98"></a>    <span class="at">fill =</span> <span class="st">"Sex"</span></span>
-<span id="cb26-99"><a aria-label="99"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-92"><a aria-label="92"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb26-93"><a aria-label="93"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb26-94"><a aria-label="94"></a>    <span class="at">x =</span> <span class="st">"Gestational age (weeks)"</span>,</span>
+<span id="cb26-95"><a aria-label="95"></a>    <span class="at">y =</span> <span class="st">"Birthweight (grams)"</span>,</span>
+<span id="cb26-96"><a aria-label="96"></a>    <span class="at">col =</span> <span class="st">"Sex"</span>,</span>
+<span id="cb26-97"><a aria-label="97"></a>    <span class="at">fill =</span> <span class="st">"Sex"</span></span>
+<span id="cb26-98"><a aria-label="98"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-pred-int-centered-comparison" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pred-int-centered-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: Two-panel comparison of the fitted <code>birthweight</code> model <code>bw_lm2</code> with and without centering gestational age, showing identical fitted values, confidence bands, and prediction bands in both panels.
@@ -3315,8 +3311,7 @@ Table&nbsp;18: Mean LDL by physical-activity level, using polynomial contrasts
 <span id="cb49-43"><a aria-label="43"></a>  ) <span class="sc">+</span></span>
 <span id="cb49-44"><a aria-label="44"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
 <span id="cb49-45"><a aria-label="45"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Gestational age (weeks)"</span>, <span class="at">y =</span> <span class="st">"Grams"</span>, <span class="at">colour =</span> <span class="st">"Sex"</span>) <span class="sc">+</span></span>
-<span id="cb49-46"><a aria-label="46"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb49-47"><a aria-label="47"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb49-46"><a aria-label="46"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-intxn-two-readings" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-intxn-two-readings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: Mean birthweight by sex, and the gap between the sexes, in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model. Left: the two lines from <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
@@ -3951,17 +3946,35 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
       }</style></aside></section><section id="sec-fitted-values" class="slide level2" data-number="4.8"><h2>
 <span class="header-section-number">4.8</span> Predicted and fitted values</h2>
 <div id="def-predicted-value" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Predicted value)</strong></span> In a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> <span class="math inline">\(\mathbb{p}(y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, the <strong>predicted value</strong> of <span class="math inline">\(y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the estimated mean of <span class="math inline">\(Y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
-<p><span id="eqn-5c52db5c" class="equation-anchor-auto"><span class="math display">\[\hat y \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 5 (Predicted value)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: predicted value -->
+<p>The <strong>predicted value</strong> <span class="math inline">\(\hat{y}\)</span> of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> at the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of its <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> from a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a>:</p>
+<p><span id="eq-def-predicted-value"><span class="math display">\[\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \tag{63}\]</span></span></p>
 </div>
-</section><section class="slide level2"><p>For linear models, the <a href="#/def-predicted-value">predicted value</a> can be straightforwardly calculated by multiplying each predictor value <span class="math inline">\(x_j\)</span> by its corresponding coefficient <span class="math inline">\(\beta_j\)</span> and adding up the results:</p>
-<p><span id="eqn-a1a228c1" class="equation-anchor-auto"><span class="math display">\[
+</section><section class="slide level2"><div id="prp-predicted-value-linear" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (The predicted value of a linear regression model is a linear combination of the covariate values)</strong></span> In a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a> with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">estimated coefficients</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, the <a href="#/def-predicted-value">predicted value</a> <span class="math inline">\(\hat{y}\)</span> at the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
+<p><span id="eq-predicted-value-linear"><span class="math display">\[\hat{y}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \tag{64}\]</span></span></p>
+<p>Here <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, x_1, \ldots, x_p)}^{\top}\)</span> starts with a 1 for the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {(\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_p)}^{\top}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Start from <a href="#/def-predicted-value" class="quarto-xref">Definition&nbsp;5</a>:</p>
+<p><span id="eq-prf-predicted-value-linear"><span class="math display">\[
 \begin{aligned}
-\hat y &amp;= {\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \\
-&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat\beta \\
-&amp;= \hat\beta_0\cdot 1 + \hat\beta_1 x_1 + ... + \hat\beta_p x_p
+\hat{y}
+&amp;= {\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}
+&amp;&amp; \text{(definition of the predicted value)}
+\\
+&amp;= \hat{\beta}_0 + \hat{\beta}_1 x_1 + \cdots + \hat{\beta}_p x_p
+&amp;&amp; \text{(linear model, estimated coefficients)}
+\\
+&amp;= \hat{\beta}_0 \cdot 1 + \hat{\beta}_1 x_1 + \cdots + \hat{\beta}_p x_p
+&amp;&amp; \text{(multiply by 1)}
+\\
+&amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+&amp;&amp; \text{(definition of the dot product)}
 \end{aligned}
-\]</span></span></p>
+\tag{65}\]</span></span></p>
+</div>
 </section><section class="slide level2"><div id="exm-predicted-value-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Predicted birthweight of a boy born at 40 weeks)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one linear predictor -->
@@ -3986,7 +3999,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= 3225.7
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{63}\]</span></span></p>
+\tag{66}\]</span></span></p>
 <p>Without rounding the coefficients, the answer is 3225.5 grams.</p>
 <p><code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> does the same calculation:</p>
 <div class="cell">
@@ -3998,8 +4011,10 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 </div>
 </section><section class="slide level2"><div id="def-fitted-value" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Fitted value)</strong></span> For a given dataset <span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})\)</span> and corresponding fitted model <span class="math inline">\(\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})\)</span>, the <strong>fitted value</strong> of <span class="math inline">\(y_i\)</span> is the predicted value (see <a href="#/def-predicted-value" class="quarto-xref">Definition&nbsp;5</a>) of <span class="math inline">\(y\)</span> when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> using the estimated parameters <span class="math inline">\(\hat{\beta}\)</span>:</p>
-<p><span id="eqn-da8242d1" class="equation-anchor-auto"><span class="math display">\[\hat y_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\hat{\beta}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 6 (Fitted value)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: fitted value -->
+<p>The <strong>fitted value</strong> <span class="math inline">\(\hat{y}_i\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> is the <a href="#/def-predicted-value">predicted value</a> at that observation’s own <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span>, from a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a> that includes the observation:</p>
+<p><span id="eq-def-fitted-value"><span class="math display">\[\hat{y}_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} \tag{67}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-fitted-values-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (Fitted values for the birthweight data)</strong></span> &nbsp;</p>
@@ -4030,7 +4045,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </section><section class="slide level2"><div id="rem-fitted-vs-predicted" class="proof remark">
 <p><span class="proof-title"><em>Remark 8</em> (Fitted values versus predicted values). </span></p>
 <!-- one-point-remark-ok: the paragraphs all explain the single contrast between fitted and predicted values -->
-<p><a href="#/def-fitted-value">Fitted values</a> and predicted values use the same formula, but they answer different questions:</p>
+<p><a href="#/def-fitted-value">Fitted values</a> and <a href="#/def-predicted-value">predicted values</a> use the same formula, which is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> in a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a>, according to <a href="#/prp-predicted-value-linear" class="quarto-xref">Proposition&nbsp;1</a>. However, they answer different questions:</p>
 <ul>
 <li>A <strong>fitted value</strong> <span class="math inline">\(\hat{y}_i\)</span> describes an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> that is already in the dataset. Its <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y_{i}\)</span> helped determine <span class="math inline">\(\hat{\beta}\)</span>, so the model has already “seen” <span class="math inline">\(y_{i}\)</span>.</li>
 <li>A <strong>predicted value</strong> <span class="math inline">\(\hat{y}\)</span> describes a new or hypothetical observation with covariate vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose outcome was not used to estimate <span class="math inline">\(\hat{\beta}\)</span> (and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> need not match any <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> in the data).</li>
@@ -4069,7 +4084,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-\tag{64}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <p>where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-log" class="theorem exercise">
@@ -4078,8 +4093,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \ell
 = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-\tag{65}\]</span></span></p>
-<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;65</a>.</p>
+\tag{69}\]</span></span></p>
+<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;69</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-log-solution"><span class="math display">\[
@@ -4093,7 +4108,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{\operatorname{RSS}}{2\sigma^2}
 \end{aligned}
-\tag{66}\]</span></span></p>
+\tag{70}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-ols" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 19 (Maximizing the log-likelihood over the coefficients)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell\)</span> of <a href="#/exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;18</a>, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
@@ -4113,14 +4128,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\
 \sum_{i=1}^nx_i y_i &amp;= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
 \end{aligned}
-\tag{67}\]</span></span></p>
+\tag{71}\]</span></span></p>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></p>
 <p><span id="eq-prac-linreg-score-loglik"><span class="math display">\[
 \ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-\tag{68}\]</span></span></p>
+\tag{72}\]</span></span></p>
 <p><strong>Score with respect to <span class="math inline">\(\beta_0\)</span>:</strong></p>
 <p><span id="eq-prac-linreg-score-intercept"><span class="math display">\[
 \begin{aligned}
@@ -4134,7 +4149,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
 &amp;&amp; \text{(cancel the 2 and the signs)}
 \end{aligned}
-\tag{69}\]</span></span></p>
+\tag{73}\]</span></span></p>
 <p>Setting this score to zero gives the first <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equation</a>:</p>
 <p><span id="eq-prac-linreg-first-normal"><span class="math display">\[
 \begin{aligned}
@@ -4150,7 +4165,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^ny_i &amp;= n\beta_0 + \beta_1\sum_{i=1}^nx_i
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{70}\]</span></span></p>
+\tag{74}\]</span></span></p>
 <p><strong>Score with respect to <span class="math inline">\(\beta_1\)</span>:</strong></p>
 <p><span id="eq-prac-linreg-score-slope"><span class="math display">\[
 \begin{aligned}
@@ -4164,7 +4179,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
 &amp;&amp; \text{(cancel the 2 and the signs)}
 \end{aligned}
-\tag{71}\]</span></span></p>
+\tag{75}\]</span></span></p>
 <p>Setting this score to zero gives the second normal equation:</p>
 <p><span id="eq-prac-linreg-second-normal"><span class="math display">\[
 \begin{aligned}
@@ -4180,7 +4195,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^nx_i y_i &amp;= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{72}\]</span></span></p>
+\tag{76}\]</span></span></p>
 <p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-slr-closed-form" class="theorem exercise">
@@ -4200,7 +4215,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 {\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
 \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-\tag{73}\]</span></span></p>
+\tag{77}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
 <p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
@@ -4214,20 +4229,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 &amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\tag{74}\]</span></span></p>
+\tag{78}\]</span></span></p>
 <p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
 <p><span id="eq-slr-slope-closed-form"><span class="math display">\[
 \hat{\beta}_{1}
 = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-\tag{75}\]</span></span></p>
+\tag{79}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 22 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
 <p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="#/def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
 \mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-\tag{76}\]</span></span></p>
+\tag{80}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -4275,7 +4290,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
 \\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{77}\]</span></span></p>
+\tag{81}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-assumption" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 26 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>

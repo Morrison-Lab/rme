@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:12:29 (UTC)
+Last modified: 2026-12-29: 22:06:27 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1459,8 +1459,7 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > >     linewidth = 1
 > >   ) +
 > >   ggplot2::expand_limits(y = 0) +
-> >   ggplot2::labs(x = "Time in remission (weeks)", y = "Survival probability") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Time in remission (weeks)", y = "Survival probability")
 > > ```
 > >
 > > [![Decreasing step function of time in weeks, from 1 at week 0, with a shaded band around it. The band starts with no width, appears at the first event in week 6, and is widest after the last event in week 23.](nonparametric-survival-analysis_files/figure-revealjs/greenwood-drug6mp-plot-1.png)](nonparametric-survival-analysis_files/figure-revealjs/greenwood-drug6mp-plot-1.png "Figure 1.8: Kaplan-Meier estimate of the time in remission for the 6-MP patients. The band extends 1.96 Greenwood standard errors to each side, but never below 0 or over 1.")
@@ -2431,7 +2430,6 @@ Show R code
 > >   ylab = "Pr(disease-free survival)",
 > >   xlab = "Time since transplant (days)"
 > > ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2476,7 +2474,6 @@ Show R code
 > >   ylab = "Cumulative hazard (disease-free survival)",
 > >   xlab = "Time since transplant (days)"
 > > ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2549,8 +2546,7 @@ Show R code
 > >   ggplot2::labs(
 > >     x = "Time in remission (weeks)",
 > >     y = "Estimated cumulative hazard of relapse"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Increasing step function of time in weeks. It is 0 until week 6, jumps to about 0.14, and rises in six more jumps to about 0.75 at week 23. A point marks the value 0.20 at week 7.](nonparametric-survival-analysis_files/figure-revealjs/na-cuhaz-est-plot-1.png)](nonparametric-survival-analysis_files/figure-revealjs/na-cuhaz-est-plot-1.png "Figure 4.1: Nelson-Aalen estimate for the 21 patients who received 6-MP. The point marks week 7.")
@@ -2652,7 +2648,6 @@ Show R code
 > >     color = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -2701,8 +2696,7 @@ Show R code
 > >   ggplot2::labs(
 > >     x = "Time in remission (weeks)",
 > >     y = "Estimated probability of remission"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Decreasing step function of time in weeks. It is 1 until week 6, drops to about 0.87, and falls in six smaller drops to about 0.47 at week 23. A point marks the value 0.82 at week 7.](nonparametric-survival-analysis_files/figure-revealjs/na-surv-est-plot-1.png)](nonparametric-survival-analysis_files/figure-revealjs/na-surv-est-plot-1.png "Figure 4.3: Nelson-Aalen estimate of the survival function for the 21 patients who received 6-MP. The point marks week 7.")
@@ -2808,7 +2802,6 @@ km_and_na <-
 >   aes(x = time, y = surv, col = model) +
 >   geom_step() +
 >   facet_grid(. ~ strata) +
->   theme_bw() +
 >   labs(
 >     x = "Survival time (t, days)",
 >     y = "Survival probability, S(t) = P(T>t)",
@@ -2980,7 +2973,6 @@ In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nel
 > >   ggplot() +
 > >   aes(x = time, y = surv, col = model) +
 > >   geom_step() +
-> >   theme_bw() +
 > >   labs(
 > >     x = "Survival time (t, days)",
 > >     y = "Survival probability, S(t) = P(T>t)",
@@ -3130,7 +3122,6 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > >     y = expression("Survival probability, " * widehat(S)(t)),
 > >     color = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "top")
 > > ```
 > >
@@ -3165,7 +3156,6 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > >     y = expression("Time in remission (weeks), " * widehat(S)^{-1} * (p)),
 > >     color = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "top")
 > > ```
 > >
@@ -3440,7 +3430,6 @@ Survival times are measured from some initial time, with more than one possible 
 > >   scale_y_discrete(limits = rev) +
 > >   scale_x_continuous(breaks = 0:9) +
 > >   labs(x = "Years since diagnosis", y = "Patient", shape = "End of follow-up") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -3478,14 +3467,14 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> *Proof*. Everyone with $t \in (V, T]$ has $T > V$, so these people are all in the study. The last step also uses [Lemma: An interval that starts at time](../chapters/intro-to-survival-analysis.llms.md#lem-interval-joint-prob) $t$ is part of the event $T \ge t$. Then:
+> *Proof*. Everyone with $t \in (V, T]$ has $T > V$, so these people are all in the study. Saying that $t \in (V, T]$ is the same as saying that $V < t$ and $T \ge t$, and every $T \in [t, t + \Delta)$ already has $T \ge t$. The last step also uses [Lemma: An interval that starts at time](../chapters/intro-to-survival-analysis.llms.md#lem-interval-joint-prob) $t$ is part of the event $T \ge t$. Then:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid t \in (V, T]\right)\mathclose{}}}
 > &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta), t \in (V, T]\right)\mathclose{}}}{{\Pr\mathopen{}\left(t \in (V, T]\right)\mathclose{}}}
 > \\ &\quad \text{(definition of conditional probability)}
 > \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta), V < t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t, V < t\right)\mathclose{}}}
-> \\ &\quad \text{(} t \in (V, T] \text{ means } V < t \text{ and } T \ge t \text{; the first event already has } T \ge t \text{)}
+> \\ &\quad \text{(rewrite both events)}
 > \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}} {\Pr\mathopen{}\left(V < t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}} {\Pr\mathopen{}\left(V < t\right)\mathclose{}}}
 > \\ &\quad \text{(independence of } T \text{ and } V \text{)}
 > \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
@@ -3628,7 +3617,6 @@ Survival times are measured from some initial time, with more than one possible 
 > >     x = "Years since diagnosis", y = "Estimated survival probability",
 > >     color = NULL, linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -3689,7 +3677,6 @@ Survival times are measured from some initial time, with more than one possible 
 > >     x = "Age (years)", y = "Estimated survival probability",
 > >     color = NULL, linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >

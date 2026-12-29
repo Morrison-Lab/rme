@@ -687,15 +687,14 @@ Table&nbsp;2: Three <a href="https://morrison-lab.github.io/sds/inference.html#s
 <span id="cb6-9"><a aria-label="9"></a>legend_guide <span class="ot">&lt;-</span> <span class="fu">guide_legend</span>(<span class="at">ncol =</span> <span class="dv">2</span>)</span>
 <span id="cb6-10"><a aria-label="10"></a>km_model <span class="sc">|&gt;</span></span>
 <span id="cb6-11"><a aria-label="11"></a>  <span class="fu">autoplot</span>(<span class="at">conf.int =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb6-12"><a aria-label="12"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb6-13"><a aria-label="13"></a>  <span class="fu">theme</span>(</span>
-<span id="cb6-14"><a aria-label="14"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb6-15"><a aria-label="15"></a>    <span class="at">legend.text =</span> legend_text</span>
-<span id="cb6-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-17"><a aria-label="17"></a>  <span class="fu">guides</span>(<span class="at">col =</span> legend_guide) <span class="sc">+</span></span>
-<span id="cb6-18"><a aria-label="18"></a>  <span class="fu">labs</span>(<span class="at">col =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb6-19"><a aria-label="19"></a>  <span class="fu">ylab</span>(<span class="st">"Survival probability, S(t)"</span>) <span class="sc">+</span></span>
-<span id="cb6-20"><a aria-label="20"></a>  <span class="fu">xlab</span>(<span class="st">"Time since transplant (days)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-12"><a aria-label="12"></a>  <span class="fu">theme</span>(</span>
+<span id="cb6-13"><a aria-label="13"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb6-14"><a aria-label="14"></a>    <span class="at">legend.text =</span> legend_text</span>
+<span id="cb6-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-16"><a aria-label="16"></a>  <span class="fu">guides</span>(<span class="at">col =</span> legend_guide) <span class="sc">+</span></span>
+<span id="cb6-17"><a aria-label="17"></a>  <span class="fu">labs</span>(<span class="at">col =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb6-18"><a aria-label="18"></a>  <span class="fu">ylab</span>(<span class="st">"Survival probability, S(t)"</span>) <span class="sc">+</span></span>
+<span id="cb6-19"><a aria-label="19"></a>  <span class="fu">xlab</span>(<span class="st">"Time since transplant (days)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-km-hodg2" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-km-hodg2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> in the <code>hodg2</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, by disease type and graft type. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> patients.
@@ -771,10 +770,9 @@ Figure&nbsp;1: <a href="../chapters/nonparametric-survival-analysis.html#def-KM-
 <span id="cb9-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> surv, <span class="at">col =</span> model)) <span class="sc">+</span></span>
 <span id="cb9-3"><a aria-label="3"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
 <span id="cb9-4"><a aria-label="4"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>strata) <span class="sc">+</span></span>
-<span id="cb9-5"><a aria-label="5"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb9-6"><a aria-label="6"></a>  <span class="fu">ylab</span>(<span class="st">"Survival probability, S(t) = P(T &gt; t)"</span>) <span class="sc">+</span></span>
-<span id="cb9-7"><a aria-label="7"></a>  <span class="fu">xlab</span>(<span class="st">"Survival time (t, days)"</span>) <span class="sc">+</span></span>
-<span id="cb9-8"><a aria-label="8"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-5"><a aria-label="5"></a>  <span class="fu">ylab</span>(<span class="st">"Survival probability, S(t) = P(T &gt; t)"</span>) <span class="sc">+</span></span>
+<span id="cb9-6"><a aria-label="6"></a>  <span class="fu">xlab</span>(<span class="st">"Survival time (t, days)"</span>) <span class="sc">+</span></span>
+<span id="cb9-7"><a aria-label="7"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-km-cph-hodg" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-km-cph-hodg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier</a> (KM) and <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>, by disease type and graft type. The two curves agree more closely in some groups than in others.
@@ -807,34 +805,33 @@ Figure&nbsp;2: <a href="../chapters/nonparametric-survival-analysis.html#def-KM-
 <span id="cb10-13"><a aria-label="13"></a>    <span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb10-14"><a aria-label="14"></a>    <span class="fu">aes</span>(<span class="at">x =</span> .data<span class="sc">$</span>time, <span class="at">y =</span> .data<span class="sc">$</span>cumhaz, <span class="at">col =</span> .data<span class="sc">$</span>strata) <span class="sc">+</span></span>
 <span id="cb10-15"><a aria-label="15"></a>    <span class="fu">geom_step</span>(<span class="at">linewidth =</span> .<span class="dv">5</span>) <span class="sc">+</span></span>
-<span id="cb10-16"><a aria-label="16"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb10-17"><a aria-label="17"></a>    <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb10-18"><a aria-label="18"></a>      <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb10-19"><a aria-label="19"></a>      <span class="at">labels =</span> tick_labels,</span>
-<span id="cb10-20"><a aria-label="20"></a>      <span class="at">name =</span> <span class="st">"Time since transplant (days, log scale)"</span></span>
-<span id="cb10-21"><a aria-label="21"></a>    ) <span class="sc">+</span></span>
-<span id="cb10-22"><a aria-label="22"></a>    <span class="fu">scale_y_continuous</span>(</span>
-<span id="cb10-23"><a aria-label="23"></a>      <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb10-24"><a aria-label="24"></a>      <span class="at">labels =</span> tick_labels,</span>
-<span id="cb10-25"><a aria-label="25"></a>      <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
-<span id="cb10-26"><a aria-label="26"></a>    ) <span class="sc">+</span></span>
-<span id="cb10-27"><a aria-label="27"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.text =</span> legend_text) <span class="sc">+</span></span>
-<span id="cb10-28"><a aria-label="28"></a>    <span class="fu">guides</span>(<span class="at">col =</span> legend_guide) <span class="sc">+</span></span>
-<span id="cb10-29"><a aria-label="29"></a>    <span class="fu">labs</span>(<span class="at">col =</span> <span class="cn">NULL</span>)</span>
-<span id="cb10-30"><a aria-label="30"></a>}</span>
-<span id="cb10-31"><a aria-label="31"></a></span>
-<span id="cb10-32"><a aria-label="32"></a>na_model <span class="ot">&lt;-</span> <span class="fu">survfit</span>(</span>
-<span id="cb10-33"><a aria-label="33"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> dtype <span class="sc">+</span> gtype,</span>
-<span id="cb10-34"><a aria-label="34"></a>  <span class="at">data =</span> hodg2,</span>
-<span id="cb10-35"><a aria-label="35"></a>  <span class="at">type =</span> <span class="st">"fleming"</span></span>
-<span id="cb10-36"><a aria-label="36"></a>)</span>
-<span id="cb10-37"><a aria-label="37"></a></span>
-<span id="cb10-38"><a aria-label="38"></a>na_model <span class="sc">|&gt;</span></span>
-<span id="cb10-39"><a aria-label="39"></a>  <span class="fu">fortify</span>(<span class="at">fun =</span> <span class="st">"cumhaz"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-40"><a aria-label="40"></a>  <span class="co"># `fortify.survfit()` doesn't name cumhaz correctly:</span></span>
-<span id="cb10-41"><a aria-label="41"></a>  <span class="fu">rename</span>(<span class="at">cumhaz =</span> surv) <span class="sc">|&gt;</span></span>
-<span id="cb10-42"><a aria-label="42"></a>  <span class="fu">mutate</span>(<span class="at">strata =</span> <span class="fu">trimws</span>(strata)) <span class="sc">|&gt;</span></span>
-<span id="cb10-43"><a aria-label="43"></a>  <span class="fu">plot_cloglog</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-16"><a aria-label="16"></a>    <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb10-17"><a aria-label="17"></a>      <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb10-18"><a aria-label="18"></a>      <span class="at">labels =</span> tick_labels,</span>
+<span id="cb10-19"><a aria-label="19"></a>      <span class="at">name =</span> <span class="st">"Time since transplant (days, log scale)"</span></span>
+<span id="cb10-20"><a aria-label="20"></a>    ) <span class="sc">+</span></span>
+<span id="cb10-21"><a aria-label="21"></a>    <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb10-22"><a aria-label="22"></a>      <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb10-23"><a aria-label="23"></a>      <span class="at">labels =</span> tick_labels,</span>
+<span id="cb10-24"><a aria-label="24"></a>      <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
+<span id="cb10-25"><a aria-label="25"></a>    ) <span class="sc">+</span></span>
+<span id="cb10-26"><a aria-label="26"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.text =</span> legend_text) <span class="sc">+</span></span>
+<span id="cb10-27"><a aria-label="27"></a>    <span class="fu">guides</span>(<span class="at">col =</span> legend_guide) <span class="sc">+</span></span>
+<span id="cb10-28"><a aria-label="28"></a>    <span class="fu">labs</span>(<span class="at">col =</span> <span class="cn">NULL</span>)</span>
+<span id="cb10-29"><a aria-label="29"></a>}</span>
+<span id="cb10-30"><a aria-label="30"></a></span>
+<span id="cb10-31"><a aria-label="31"></a>na_model <span class="ot">&lt;-</span> <span class="fu">survfit</span>(</span>
+<span id="cb10-32"><a aria-label="32"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> dtype <span class="sc">+</span> gtype,</span>
+<span id="cb10-33"><a aria-label="33"></a>  <span class="at">data =</span> hodg2,</span>
+<span id="cb10-34"><a aria-label="34"></a>  <span class="at">type =</span> <span class="st">"fleming"</span></span>
+<span id="cb10-35"><a aria-label="35"></a>)</span>
+<span id="cb10-36"><a aria-label="36"></a></span>
+<span id="cb10-37"><a aria-label="37"></a>na_model <span class="sc">|&gt;</span></span>
+<span id="cb10-38"><a aria-label="38"></a>  <span class="fu">fortify</span>(<span class="at">fun =</span> <span class="st">"cumhaz"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-39"><a aria-label="39"></a>  <span class="co"># `fortify.survfit()` doesn't name cumhaz correctly:</span></span>
+<span id="cb10-40"><a aria-label="40"></a>  <span class="fu">rename</span>(<span class="at">cumhaz =</span> surv) <span class="sc">|&gt;</span></span>
+<span id="cb10-41"><a aria-label="41"></a>  <span class="fu">mutate</span>(<span class="at">strata =</span> <span class="fu">trimws</span>(strata)) <span class="sc">|&gt;</span></span>
+<span id="cb10-42"><a aria-label="42"></a>  <span class="fu">plot_cloglog</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cloglog-na" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cloglog-na-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>, on <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a>-spaced axes (complementary log-log <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curves</a>)
@@ -895,16 +892,15 @@ Figure&nbsp;4: <a href="../chapters/proportional-hazards-models.html#def-ph-mode
 <span id="cb12-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
 <span id="cb12-23"><a aria-label="23"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
 <span id="cb12-24"><a aria-label="24"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>strata) <span class="sc">+</span></span>
-<span id="cb12-25"><a aria-label="25"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb12-26"><a aria-label="26"></a>  <span class="fu">scale_y_continuous</span>(</span>
-<span id="cb12-27"><a aria-label="27"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb12-28"><a aria-label="28"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
-<span id="cb12-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-30"><a aria-label="30"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb12-31"><a aria-label="31"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb12-32"><a aria-label="32"></a>    <span class="at">name =</span> <span class="st">"Survival time (t, days, log-scale)"</span></span>
-<span id="cb12-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-34"><a aria-label="34"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-25"><a aria-label="25"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb12-26"><a aria-label="26"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb12-27"><a aria-label="27"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
+<span id="cb12-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-29"><a aria-label="29"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb12-30"><a aria-label="30"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb12-31"><a aria-label="31"></a>    <span class="at">name =</span> <span class="st">"Survival time (t, days, log-scale)"</span></span>
+<span id="cb12-32"><a aria-label="32"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-33"><a aria-label="33"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-bmt-cumhaz" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bmt-cumhaz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen</a> and <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> for the <code>hodg2</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, on <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a>-spaced axes
@@ -1009,12 +1005,11 @@ Y_i \sim {\operatorname{N}\mathopen{}\left(\eta_i, \sigma^2\right)\mathclose{}}
 <span id="cb13-24"><a aria-label="24"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
 <span id="cb13-25"><a aria-label="25"></a>    <span class="at">shape =</span> <span class="cn">NULL</span></span>
 <span id="cb13-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb13-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb13-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(</span>
-<span id="cb13-30"><a aria-label="30"></a>    <span class="at">color =</span> two_rows,</span>
-<span id="cb13-31"><a aria-label="31"></a>    <span class="at">shape =</span> two_rows</span>
-<span id="cb13-32"><a aria-label="32"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb13-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(</span>
+<span id="cb13-29"><a aria-label="29"></a>    <span class="at">color =</span> two_rows,</span>
+<span id="cb13-30"><a aria-label="30"></a>    <span class="at">shape =</span> two_rows</span>
+<span id="cb13-31"><a aria-label="31"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-estimated-risk-score" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-estimated-risk-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: <a href="#/def-estimated-risk-score">Estimated risk scores</a> of 43 lymphoma patients, by Karnofsky score and group
@@ -1302,8 +1297,7 @@ x_{ik}
 <span id="cb20-17"><a aria-label="17"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span>,</span>
 <span id="cb20-18"><a aria-label="18"></a>    <span class="at">colour =</span> <span class="cn">NULL</span></span>
 <span id="cb20-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb20-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-scaled-schoenfeld-score" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-scaled-schoenfeld-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: <a href="#/def-scaled-schoenfeld">Scaled Schoenfeld residuals</a> of the Karnofsky score in <code>hodg_cox1</code>, with their average in each period, and the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> from the two-period model.
@@ -1664,8 +1658,7 @@ r^{CS}_C
 <span id="cb30-9"><a aria-label="9"></a></span>
 <span id="cb30-10"><a aria-label="10"></a><span class="fu">autoplot</span>(surv_csr, <span class="at">fun =</span> <span class="st">"cumhaz"</span>) <span class="sc">+</span></span>
 <span id="cb30-11"><a aria-label="11"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
-<span id="cb30-12"><a aria-label="12"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb30-13"><a aria-label="13"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Cox-Snell residual"</span>, <span class="at">y =</span> <span class="st">"Cumulative hazard"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Cox-Snell residual"</span>, <span class="at">y =</span> <span class="st">"Cumulative hazard"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cox-snell-cuhaz-hodg2" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cox-snell-cuhaz-hodg2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> of the <a href="#/def-CS-resid">Cox-Snell residuals</a> of <code>hodg_cox1</code>. The red line is the cumulative hazard of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> 1.
@@ -2101,8 +2094,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/model-validation.html#
 <span id="cb39-15"><a aria-label="15"></a>    <span class="at">name =</span> <span class="st">"Waiting time"</span></span>
 <span id="cb39-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
 <span id="cb39-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Waiting time (months)"</span>, <span class="at">y =</span> <span class="st">"Martingale residual"</span>) <span class="sc">+</span></span>
-<span id="cb39-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb39-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb39-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-wtime-form" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wtime-form-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;17: <a href="#/def-martingale-residual">Martingale residuals</a> of the lymphoma patients from three <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox models</a>, which differ only in how they use waiting time.
@@ -2207,11 +2199,10 @@ r^D_D
 <span id="cb42-3"><a aria-label="3"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> lp, <span class="at">y =</span> resid)) <span class="sc">+</span></span>
 <span id="cb42-4"><a aria-label="4"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb42-5"><a aria-label="5"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb42-6"><a aria-label="6"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb42-7"><a aria-label="7"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Linear predictor"</span>, <span class="at">y =</span> y_label)</span>
-<span id="cb42-8"><a aria-label="8"></a>}</span>
-<span id="cb42-9"><a aria-label="9"></a></span>
-<span id="cb42-10"><a aria-label="10"></a><span class="fu">plot_resid_lp</span>(hodg_preds, hodg_mart, <span class="st">"Martingale residual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb42-6"><a aria-label="6"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Linear predictor"</span>, <span class="at">y =</span> y_label)</span>
+<span id="cb42-7"><a aria-label="7"></a>}</span>
+<span id="cb42-8"><a aria-label="8"></a></span>
+<span id="cb42-9"><a aria-label="9"></a><span class="fu">plot_resid_lp</span>(hodg_preds, hodg_mart, <span class="st">"Martingale residual"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-martingale-lp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-martingale-lp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;18: <a href="#/def-martingale-residual">Martingale residuals</a> of <code>hodg_cox2</code> against its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a>
@@ -2500,11 +2491,10 @@ Figure&nbsp;20: <a href="../chapters/multiple-logistic-regression.html#def-dfbet
 <span id="cb49-5"><a aria-label="5"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> obs, <span class="at">y =</span> dfbeta)) <span class="sc">+</span></span>
 <span id="cb49-6"><a aria-label="6"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb49-7"><a aria-label="7"></a>    <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb49-8"><a aria-label="8"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb49-9"><a aria-label="9"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Observation index"</span>, <span class="at">y =</span> y_label)</span>
-<span id="cb49-10"><a aria-label="10"></a>}</span>
-<span id="cb49-11"><a aria-label="11"></a></span>
-<span id="cb49-12"><a aria-label="12"></a><span class="fu">plot_dfbeta</span>(hodg_dfb[, <span class="dv">1</span>], <span class="st">"graft type"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb49-8"><a aria-label="8"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Observation index"</span>, <span class="at">y =</span> y_label)</span>
+<span id="cb49-9"><a aria-label="9"></a>}</span>
+<span id="cb49-10"><a aria-label="10"></a></span>
+<span id="cb49-11"><a aria-label="11"></a><span class="fu">plot_dfbeta</span>(hodg_dfb[, <span class="dv">1</span>], <span class="st">"graft type"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-dfbeta-gtype" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dfbeta-gtype-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;21: <a href="../chapters/multiple-logistic-regression.html#def-dfbeta">dfbeta</a> for graft type in <code>hodg_cox2</code>, by <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>
@@ -2930,8 +2920,7 @@ Table&nbsp;8: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coef
 <span id="cb63-20"><a aria-label="20"></a>    <span class="at">colour =</span> <span class="st">"Disease"</span>,</span>
 <span id="cb63-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="st">"Disease"</span></span>
 <span id="cb63-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb63-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb63-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb63-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-stratified-cox" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-stratified-cox-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> of death or relapse for each disease, from a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> of 43 lymphoma patients, stratified by disease. Both curves are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.
@@ -3030,8 +3019,7 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span id="cb65-20"><a aria-label="20"></a>    <span class="at">colour =</span> <span class="st">"Disease"</span>,</span>
 <span id="cb65-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="st">"Disease"</span></span>
 <span id="cb65-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb65-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb65-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb65-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-stratified-cox-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-stratified-cox-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;28: Average <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of death or relapse before and after day 90, for each disease, <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> from a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> of 43 lymphoma patients, stratified by disease. Both lines are for an allogenic graft, a Karnofsky score of 90, and a short waiting time.
@@ -3166,8 +3154,7 @@ Figure&nbsp;30: <a href="#/def-deviance-residual">Deviance residuals</a> of the 
 <span id="cb71-15"><a aria-label="15"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb71-16"><a aria-label="16"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
 <span id="cb71-17"><a aria-label="17"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>coefficient, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb71-18"><a aria-label="18"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb71-19"><a aria-label="19"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Observation index"</span>, <span class="at">y =</span> <span class="st">"dfbeta"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb71-18"><a aria-label="18"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Observation index"</span>, <span class="at">y =</span> <span class="st">"dfbeta"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-dfbeta-hodg3" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dfbeta-hodg3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;31: <a href="../chapters/multiple-logistic-regression.html#def-dfbeta">dfbeta</a> for each <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of the stratified model <code>hodg_cox3</code>, by <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>
@@ -3375,13 +3362,12 @@ Table&nbsp;9: <a href="https://morrison-lab.github.io/sds/inference.html#def-p-v
 <span id="cb77-5"><a aria-label="5"></a></span>
 <span id="cb77-6"><a aria-label="6"></a>anderson_km_model <span class="sc">|&gt;</span></span>
 <span id="cb77-7"><a aria-label="7"></a>  <span class="fu">autoplot</span>(<span class="at">conf.int =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb77-8"><a aria-label="8"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb77-9"><a aria-label="9"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb77-10"><a aria-label="10"></a>  <span class="fu">labs</span>(</span>
-<span id="cb77-11"><a aria-label="11"></a>    <span class="at">x =</span> <span class="st">"Time (weeks)"</span>,</span>
-<span id="cb77-12"><a aria-label="12"></a>    <span class="at">y =</span> <span class="st">"Survival probability, S(t)"</span>,</span>
-<span id="cb77-13"><a aria-label="13"></a>    <span class="at">col =</span> <span class="cn">NULL</span></span>
-<span id="cb77-14"><a aria-label="14"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb77-8"><a aria-label="8"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb77-9"><a aria-label="9"></a>  <span class="fu">labs</span>(</span>
+<span id="cb77-10"><a aria-label="10"></a>    <span class="at">x =</span> <span class="st">"Time (weeks)"</span>,</span>
+<span id="cb77-11"><a aria-label="11"></a>    <span class="at">y =</span> <span class="st">"Survival probability, S(t)"</span>,</span>
+<span id="cb77-12"><a aria-label="12"></a>    <span class="at">col =</span> <span class="cn">NULL</span></span>
+<span id="cb77-13"><a aria-label="13"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-km-anderson" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-km-anderson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;32: <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> in the <code>anderson</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, by sex. Plus signs mark <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> patients.
@@ -3411,11 +3397,10 @@ Figure&nbsp;32: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 <span id="cb78-9"><a aria-label="9"></a>    <span class="at">fun =</span> <span class="st">"cumhaz"</span>,</span>
 <span id="cb78-10"><a aria-label="10"></a>    <span class="at">conf.int =</span> <span class="cn">FALSE</span></span>
 <span id="cb78-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
-<span id="cb78-12"><a aria-label="12"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb78-13"><a aria-label="13"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb78-14"><a aria-label="14"></a>  <span class="fu">scale_y_log10</span>(<span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span>) <span class="sc">+</span></span>
-<span id="cb78-15"><a aria-label="15"></a>  <span class="fu">scale_x_log10</span>(<span class="at">name =</span> <span class="st">"Time (weeks, log scale)"</span>) <span class="sc">+</span></span>
-<span id="cb78-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">col =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb78-12"><a aria-label="12"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb78-13"><a aria-label="13"></a>  <span class="fu">scale_y_log10</span>(<span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span>) <span class="sc">+</span></span>
+<span id="cb78-14"><a aria-label="14"></a>  <span class="fu">scale_x_log10</span>(<span class="at">name =</span> <span class="st">"Time (weeks, log scale)"</span>) <span class="sc">+</span></span>
+<span id="cb78-15"><a aria-label="15"></a>  <span class="fu">labs</span>(<span class="at">col =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cuhaz-anderson" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cuhaz-anderson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> in the <code>anderson</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, by sex, on <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a>-spaced axes
@@ -4946,8 +4931,7 @@ Table&nbsp;12: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 <span id="cb116-12"><a aria-label="12"></a>    <span class="at">y =</span> <span class="st">"Cumulative incidence"</span>,</span>
 <span id="cb116-13"><a aria-label="13"></a>    <span class="at">color =</span> <span class="st">"Event type"</span>, <span class="at">fill =</span> <span class="st">"Event type"</span></span>
 <span id="cb116-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
-<span id="cb116-15"><a aria-label="15"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb116-16"><a aria-label="16"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb116-15"><a aria-label="15"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mros-cif" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mros-cif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences</a> in the MrOS study rise steadily over six years. Bands show pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a>.
@@ -5025,8 +5009,7 @@ Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 <span id="cb117-24"><a aria-label="24"></a>    <span class="at">y =</span> <span class="st">"Estimated probability of fracture"</span>,</span>
 <span id="cb117-25"><a aria-label="25"></a>    <span class="at">color =</span> <span class="st">"Method"</span>, <span class="at">fill =</span> <span class="st">"Method"</span></span>
 <span id="cb117-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
-<span id="cb117-27"><a aria-label="27"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb117-28"><a aria-label="28"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb117-27"><a aria-label="27"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mros-cif-vs-naive" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mros-cif-vs-naive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> of fracture <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk">risk</a> in the MrOS study rises above the <a href="#/def-cumulative-incidence">cumulative incidence</a>. Bands show pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a>.
@@ -5293,8 +5276,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <span id="cb121-38"><a aria-label="38"></a>    <span class="at">y =</span> <span class="st">"Cumulative incidence"</span>,</span>
 <span id="cb121-39"><a aria-label="39"></a>    <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span></span>
 <span id="cb121-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
-<span id="cb121-41"><a aria-label="41"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb121-42"><a aria-label="42"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.box =</span> <span class="st">"vertical"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb121-41"><a aria-label="41"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.box =</span> <span class="st">"vertical"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-fine-gray-mros" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fine-gray-mros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;40: <a href="#/def-cumulative-incidence">Cumulative incidences</a> of fracture and of death without fracture in the MrOS study, by bone mineral density. <!-- check-term-links: allow: bone density is a mass per area, not a probability density --> Solid lines come from the two <a href="#/def-fine-gray">Fine-Gray models</a>. Dashed lines are <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> without a model.
