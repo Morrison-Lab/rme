@@ -70,7 +70,6 @@ glm_links |>
     x = expression("Linear predictor, " * eta),
     y = expression("Mean, " * mu)
   ) +
-  theme_bw() +
   theme(legend.position = "none")
 ```
 

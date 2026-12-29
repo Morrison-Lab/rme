@@ -68,7 +68,6 @@ parallel_plot <- ggplot2::ggplot(curve_data) +
     y = expression("Linear predictor, " * eta(x, z)),
     colour = "z"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

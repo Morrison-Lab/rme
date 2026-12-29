@@ -70,7 +70,6 @@ wcgs_chol |>
     y = "Cholesterol (mg/dL)",
     linetype = "Fitted line"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

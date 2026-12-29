@@ -54,7 +54,6 @@ ggplot(shown) +
     colour = NULL,
     shape = NULL
   ) +
-  theme_bw() +
   theme(
     axis.text.y = element_blank(),
     axis.ticks.y = element_blank(),

@@ -71,7 +71,6 @@ ggplot2::ggplot(hazard_width_curves) +
     x = "Interval width (years)",
     y = "Probability, exact or approximate"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

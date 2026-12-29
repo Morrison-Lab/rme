@@ -42,7 +42,6 @@ plot_bw_resid <-
     shape = sex,
     col = sex
   )) +
-  theme_bw() +
   xlab("Gestational age (weeks)") +
   ylab("residuals (grams)") +
   theme(legend.position = "bottom") +

@@ -87,7 +87,6 @@ ggplot(mapping = aes(x = r, y = height)) +
     values = c("Standardized residuals" = "black", Gaussian = "red3")
   ) +
   labs(x = "Standardized residual", y = "", colour = "") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

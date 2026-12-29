@@ -44,7 +44,6 @@ ggplot(small_fits) +
   scale_color_manual(values = c(Observed = "black", Fitted = "#D55E00")) +
   scale_x_continuous(breaks = 0:2) +
   labs(x = "Covariate, x", y = "Outcome, y", shape = NULL, color = NULL) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

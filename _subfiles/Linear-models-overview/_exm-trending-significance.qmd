@@ -93,7 +93,6 @@ trend_probs |>
     guide = ggplot2::guide_legend(reverse = TRUE)
   ) +
   ggplot2::labs(x = "Chance", y = NULL, fill = "New p-value") +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

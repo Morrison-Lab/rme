@@ -79,7 +79,6 @@ ggplot(mapping = aes(x = r, y = height)) +
     y = "",
     colour = ""
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 
