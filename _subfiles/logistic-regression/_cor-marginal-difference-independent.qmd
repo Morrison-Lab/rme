@@ -1,68 +1,32 @@
 :::{#cor-marginal-difference-independent}
-
 #### Under an identity link, leaving out an independent covariate does not change a difference in means
-
 Suppose, in the model of @thm-marginal-mean-identity,
 that the [covariates](#def-predictors) $\Predvar$ and $C$ are [independent](@pds:def-indpt).
 Let $a$ and $b$ be two possible values of $\Predvar$,
 which can be [discrete](@sds:def-discrete-var) or [continuous](@sds:def-continuous-var).
 Then @thm-marginal-mean-identity implies that
-the [difference](@mds:def-signed-difference) in the [conditional means](@pds:def-cond-expectation) of the [outcome](#def-outcome) between these two values is $\b_\Predvar (a - b)$,
-whether or not we [condition on](@pds:def-cond-expectation) $C = c$:
+the [difference](@mds:def-signed-difference) in the [conditional means](@pds:def-cond-expectation) of the [outcome](#def-outcome) between these two values
+is the same as in the model that includes $C$:
 
-$$
-\ba
-\condE{\Outvar}{\Predvar=a} - \condE{\Outvar}{\Predvar=b}
-&= \teal{\b_\Predvar (a - b)}
-\\ &\quad \text{(leaving out } C \text{)}
-\\
-\condE{\Outvar}{\Predvar=a, C=c} - \condE{\Outvar}{\Predvar=b, C=c}
-&= \teal{\b_\Predvar (a - b)}
-\\ &\quad \text{(at } C = c \text{)}
-\ea
-$$ {#eq-marginal-difference-independent}
-
+$$\condE{\Outvar}{\Predvar=a} - \condE{\Outvar}{\Predvar=b} = \teal{\b_\Predvar (a - b)}$$ {#eq-marginal-difference-independent}
 :::
 
-{{< slidebreak >}}
-
 ::: proof
-
-The first row of @eq-marginal-difference-independent leaves out the second covariate:
-
 $$
 \ba
 &\condE{\Outvar}{\Predvar=a} - \condE{\Outvar}{\Predvar=b}
-\\
-&= \paren{\eta_0 + \b_C\condE{C}{\Predvar=a} + \b_\Predvar a} - \paren{\eta_0 + \b_C\condE{C}{\Predvar=b} + \b_\Predvar b}
+\\ &= \paren{\eta_0 + \b_C\condE{C}{\Predvar=a} + \b_\Predvar a} - \paren{\eta_0 + \b_C\condE{C}{\Predvar=b} + \b_\Predvar b}
 \\ &\quad \text{(marginal mean under the identity link)}
-\\
-&= \paren{\eta_0 + \b_C\E{C} + \b_\Predvar a} - \paren{\eta_0 + \b_C\E{C} + \b_\Predvar b}
+\\ &= \paren{\eta_0 + \b_C\E{C} + \b_\Predvar a} - \paren{\eta_0 + \b_C\E{C} + \b_\Predvar b}
 \\ &\quad \text{(} C \ind \Predvar \text{)}
-\\
-&= \b_\Predvar a - \b_\Predvar b
+\\ &= \b_\Predvar a - \b_\Predvar b
 \\ &\quad \text{(cancel } \eta_0 + \b_C\E{C} \text{)}
-\\
-&= \teal{\b_\Predvar (a - b)}
+\\ &= \teal{\b_\Predvar (a - b)}
 \\ &\quad \text{(factor out } \b_\Predvar \text{)}
 \ea
 $$ {#eq-prf-marginal-difference-independent}
 
-The second row holds the second covariate at one value:
-
-$$
-\ba
-&\condE{\Outvar}{\Predvar=a, C=c} - \condE{\Outvar}{\Predvar=b, C=c}
-\\
-&= \paren{\eta_0 + \b_\Predvar a + \b_C c} - \paren{\eta_0 + \b_\Predvar b + \b_C c}
-\\ &\quad \text{(identity-link model)}
-\\
-&= \b_\Predvar a - \b_\Predvar b
-\\ &\quad \text{(cancel } \eta_0 + \b_C c \text{)}
-\\
-&= \teal{\b_\Predvar (a - b)}
-\\ &\quad \text{(factor out } \b_\Predvar \text{)}
-\ea
-$$ {#eq-prf-conditional-difference-independent}
-
+At a fixed value $C = c$, @eq-or-objections-identity-model has $\b_C c$ in place of $\b_C\E{C}$.
+That term cancels in the same way,
+so the difference at $C = c$ is $\b_\Predvar (a - b)$ too.
 :::
