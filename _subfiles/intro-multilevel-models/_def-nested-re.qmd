@@ -1,16 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L and B stand for laboratories and batches -->
 :::{#def-nested-re}
 #### Two-level nested random-effects model
+
+<!-- wiktionary-link: no-entry: two-level nested random-effects model -->
 
 Suppose $a$ laboratories each analyze $b$ batches,
 with $r$ replicate measurements per batch.
 The **two-level nested random-effects model** is
 
 $$
-Y_{ijk} \eqdef \mu + L_i + B_{ij} + \epsilon_{ijk},
+\Outvar_{ijk} \eqdef \mean + L_i + B_{ij} + \noise_{ijk},
 $$ {#eq-nested-re}
 
 where $L_i \siid \ndist{0, \sigma_L^2}$ is the effect of laboratory $i$,
 $B_{ij} \siid \ndist{0, \sigma_B^2}$ is the effect of batch $j$ within laboratory $i$,
-$\epsilon_{ijk} \siid \ndist{0, \sigma^2}$ is the replicate error,
-and all three sets of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+$\noise_{ijk} \siid \ndist{0, \sigma^2}$ is the [error](@sds:def-noise) of measurement $k$ of that batch,
+and all three sets of [random variables](@pds:def-random-variable) are [mutually independent](@pds:def-indpt).
 :::

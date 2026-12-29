@@ -7,18 +7,49 @@ the random effects are **nested**
 
 {{< include _subfiles/intro-multilevel-models/_def-nested-re.qmd >}}
 
-By the same argument as @thm-ems-one-way,
-the expected mean squares of the nested ANOVA are
-$\E{\text{MS}_L} = br\sigma_L^2 + r\sigma_B^2 + \sigma^2$,
-$\E{\text{MS}_B} = r\sigma_B^2 + \sigma^2$,
-and $\E{\text{MS}_E} = \sigma^2$
-[@rocke2021epi204].
-So the correct $F$ test for laboratories divides $\text{MS}_L$ by $\text{MS}_B$,
-not by $\text{MS}_E$.
-
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-multilevel-models/_exm-coop.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-nested-mean-squares.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-nested-mean-squares.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-ems-nested-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-ems-nested-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-ems-nested-batch.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-ems-nested-batch.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-ems-nested-top.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-ems-nested-top.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_cor-nested-f-denominator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-nested-f-denominator.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,5 +1,8 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
 :::{#exm-coop}
 #### A cooperative trial
+
+<!-- no-figure: the example fits a model and reads three estimated variances -->
 
 The `coop` data in the `MASS` package [@venables2002modern]
 come from a cooperative trial
@@ -9,19 +12,13 @@ with $r = 2$ replicates per batch.
 We use the measurements of specimen `S1`:
 
 ```{r}
-#| label: coop-anova
+#| label: coop-data
 #| code-fold: show
 coop2 <- subset(MASS::coop, Spc == "S1")
-anova(lm(Conc ~ Lab + Lab:Bat, data = coop2))
+head(coop2)
 ```
 
-The `Lab:Bat` term is the batch-within-laboratory effect.
-The $F$ statistic that `anova()` prints for `Lab` uses $\text{MS}_E$ as its denominator,
-which is wrong here;
-the correct statistic is
-$F = 0.37804 / 0.01703 \approx 22.2$ on $(5, 12)$ degrees of freedom.
-
-The equivalent [mixed model](#def-mixed-model) has a random intercept for each laboratory
+The [mixed model](#def-mixed-model) for these data has a [random effect](#def-random-effect) for each laboratory
 and for each batch within each laboratory:
 
 ```{r}
@@ -31,9 +28,21 @@ coop_lmer <- lmer(Conc ~ 1 + (1 | Lab) + (1 | Lab:Bat), data = coop2)
 VarCorr(coop_lmer) |> as.data.frame()
 ```
 
-The estimated variance components are
-$\est\sigma^2 \approx 0.0063$ (same-day replicates),
-$\est\sigma_B^2 \approx 0.0054$ (batches a month apart),
-and $\est\sigma_L^2 \approx 0.0602$ (laboratories).
+```{r}
+#| label: coop-components
+#| include: false
+coop_vc <- VarCorr(coop_lmer) |> as.data.frame()
+coop_var <- coop_vc$vcov |>
+  setNames(coop_vc$grp) |>
+  round(4)
+coop_ems_batch <- 2 * coop_var[["Lab:Bat"]] + coop_var[["Residual"]]
+```
+
+The [estimated](@sds:def-estimate) [variance components](#def-variance-components) are:
+
+- $\evarpar \approx `r coop_var[["Residual"]]`$ for same-day replicates
+- $\est\sigma_B^2 \approx `r coop_var[["Lab:Bat"]]`$ for batches a month apart
+- $\est\sigma_L^2 \approx `r coop_var[["Lab"]]`$ for laboratories
+
 Most of the variation in the measurements comes from differences between laboratories.
 :::
