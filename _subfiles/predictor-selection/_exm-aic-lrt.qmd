@@ -36,7 +36,9 @@ so that the two extra parameters are 0.
 Then [Wilks' theorem](@sds:thm-wilks) says that $\lrstat$ approximately follows a [$\chi^2$ distribution](@sds:def-chi-square-dist)
 with 2 [degrees of freedom](@sds:def-chi-square-dist).
 That distribution is the [exponential distribution](@pds:def-exponential) with [mean](@pds:def-expectation) 2.
-Choosing model B whenever AIC prefers it therefore acts like a [likelihood ratio test](#def-lrt) at this [significance level](@sds:def-significance-level):
+Choosing model B
+whenever AIC prefers it
+therefore acts like a [likelihood ratio test](#def-lrt) at this [significance level](@sds:def-significance-level):
 
 $$
 \ba

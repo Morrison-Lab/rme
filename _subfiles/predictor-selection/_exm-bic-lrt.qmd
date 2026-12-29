@@ -20,7 +20,9 @@ so BIC prefers model A too.
 As in @exm-aic-lrt,
 $\lrstat$ approximately follows the [exponential distribution](@pds:def-exponential) with [mean](@pds:def-expectation) 2
 if the two extra parameters are 0.
-Choosing model B whenever BIC prefers it therefore acts like a [likelihood ratio test](#def-lrt) at this [significance level](@sds:def-significance-level):
+Choosing model B
+whenever BIC prefers it
+therefore acts like a [likelihood ratio test](#def-lrt) at this [significance level](@sds:def-significance-level):
 
 $$
 \ba
@@ -38,7 +40,8 @@ $$ {#eq-bic-implied-level}
 
 For two extra parameters,
 the same steps with any number of observations give the level $1/\nobs$,
-so the level that BIC implies shrinks as $\nobs$ grows.
+so the level that BIC implies shrinks
+as $\nobs$ grows.
 @fig-aic-bic-lrt-thresholds shows both thresholds.
 
 :::{#fig-aic-bic-lrt-thresholds}
@@ -78,9 +81,11 @@ ggplot() +
   labs(x = "Likelihood ratio test statistic", y = "Density")
 ```
 
-Approximate [density](@pds:def-pdf) of the [likelihood ratio test statistic](#def-lrt-statistic) when the two extra [parameters](@sds:def-population-parameter) are 0.
+Approximate [density](@pds:def-pdf) of the [likelihood ratio test statistic](#def-lrt-statistic)
+when the two extra [parameters](@sds:def-population-parameter) are 0.
 The dot marks the value for models A and B, 3.
-Each dashed line marks the value that it must pass before that criterion prefers model B,
+Each dashed line marks the value that it must pass
+before that criterion prefers model B,
 for $\nobs = 100$.
 
 :::
