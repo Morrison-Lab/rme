@@ -1,0 +1,67 @@
+::::{#exm-heterogeneous-incidence}
+#### Incidence rate in a heterogeneous population
+
+Suppose that a [population](@sds:def-population) has $N = 3$ individuals,
+with [hazard rates](#def-hazard) 0.01, 0.02, and 0.06 [events](@pds:def-event) per [person-year](@mds:def-person-years) at every time $t$.
+Their [incidence rate](#def-incidence-rate) is:
+
+$$
+\ba
+\incidence(t)
+&= \frac{1}{3}\paren{0.01 + 0.02 + 0.06}
+&& \text{(definition of incidence rate)}
+\\ &= \frac{1}{3} \cdot 0.09
+&& \text{(add)}
+\\ &= 0.03
+&& \text{(divide)}
+\ea
+$$ {#eq-heterogeneous-incidence-example}
+
+It is not equal to any individual's hazard rate
+(@fig-heterogeneous-incidence).
+
+:::{#fig-heterogeneous-incidence}
+
+```{r}
+#| label: heterogeneous-incidence-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Four horizontal lines over 10 years.
+#|   Three solid lines show individual hazard rates of 0.01, 0.02, and 0.06.
+#|   A dashed line shows the incidence rate, 0.03,
+#|   which lies between the second and third individuals' lines.
+library(ggplot2)
+individual_hazards <- c(0.01, 0.02, 0.06)
+incidence_rate <- mean(individual_hazards)
+curve_labels <- c("Individual 1", "Individual 2", "Individual 3", "Incidence rate")
+curve_rates <- c(individual_hazards, incidence_rate)
+curve_types <- c("individual", "individual", "individual", "mean")
+incidence_curves <- tibble::tibble(
+  curve = curve_labels,
+  rate = curve_rates,
+  type = curve_types
+)
+line_types <- c(individual = "solid", mean = "dashed")
+rate_limits <- c(0, 0.07)
+year_limits <- c(0, 13)
+
+ggplot(incidence_curves) +
+  geom_segment(
+    aes(x = 0, xend = 10, y = rate, yend = rate, linetype = type)
+  ) +
+  geom_text(aes(x = 10.2, y = rate, label = curve), hjust = 0) +
+  scale_linetype_manual(values = line_types, guide = "none") +
+  coord_cartesian(xlim = year_limits, ylim = rate_limits) +
+  labs(
+    x = "Time, t (years)",
+    y = "Hazard rate, h(t) (events per person-year)"
+  )
+```
+
+[Hazard rates](#def-hazard) of three individuals (solid lines)
+and the [incidence rate](#def-incidence-rate) of their [population](@sds:def-population) (dashed line).
+
+:::
+
+::::

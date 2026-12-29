@@ -1,0 +1,27 @@
+:::{#exm-homogenous-incidence}
+#### Incidence rate in a homogeneous population
+
+<!-- no-figure: the example averages three equal numbers -->
+
+Suppose instead that a [population](@sds:def-population) has $N = 3$ individuals,
+each with [hazard rate](#def-hazard) 0.02 [events](@pds:def-event) per [person-year](@mds:def-person-years).
+Their [incidence rate](#def-incidence-rate) is:
+
+$$
+\ba
+\incidence(t)
+&= \frac{1}{3}\paren{0.02 + 0.02 + 0.02}
+&& \text{(definition of incidence rate)}
+\\ &= \frac{1}{3} \cdot 0.06
+&& \text{(add)}
+\\ &= 0.02
+&& \text{(divide)}
+\ea
+$$ {#eq-homogenous-incidence-example}
+
+It equals the common hazard rate,
+as @thm-homogenous-incidence says.
+That result does not apply in @exm-heterogeneous-incidence,
+where the individuals have three distinct hazard rates.
+
+:::
