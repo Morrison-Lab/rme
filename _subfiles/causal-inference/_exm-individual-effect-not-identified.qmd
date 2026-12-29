@@ -30,6 +30,8 @@ among the others that fit the record.
 #|   unknown value goes from 0 to 25. Three dots mark effects of 10, 0 and
 #|   minus 5.
 marked_values <- c(5, 15, 20)
+unknown_limits <- c(0, 25)
+effect_limits <- c(-10, 15)
 unit_1_effects <- tibble::tibble(
   without_medication = marked_values,
   effect = 15 - without_medication
@@ -40,7 +42,7 @@ ggplot2::ggplot(unit_1_effects) +
   ggplot2::geom_hline(yintercept = 0, linetype = "dashed") +
   ggplot2::geom_abline(intercept = 15, slope = -1) +
   ggplot2::geom_point(size = 3) +
-  ggplot2::coord_cartesian(xlim = c(0, 25), ylim = c(-10, 15)) +
+  ggplot2::coord_cartesian(xlim = unknown_limits, ylim = effect_limits) +
   ggplot2::labs(
     x = "Unknown reduction without medication (mmHg)",
     y = "Individual causal effect (mmHg)"

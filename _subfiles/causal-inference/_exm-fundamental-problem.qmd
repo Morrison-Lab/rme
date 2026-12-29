@@ -8,7 +8,8 @@ and her low-density lipoprotein (LDL) cholesterol was measured one year later
 [@HulleyStephen1998RToE].
 @tbl-fundamental-problem shows six of the women.
 Each woman was assigned only one [treatment](@pds:def-exposure),
-so the [fundamental problem of causal inference](#def-fundamental-problem) leaves one empty cell for each woman.
+so by the [fundamental problem of causal inference](#def-fundamental-problem),
+one of her two LDL values was not [observed](@sds:def-observation).
 
 :::: {#tbl-fundamental-problem}
 
