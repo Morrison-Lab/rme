@@ -2,9 +2,10 @@
 
 #### Odds function
 
+<!-- local-definition-ok: this function gives the odds of an event; it is unrelated to the odd functions that mds defines -->
 <!-- no-graph: @fig-odds-probs graphs it later in this section -->
 <!-- wiktionary-link: no-entry: odds function -->
-The **odds function**, denoted $\oddsf{\prob}$,
+The **odds function**, [denoted](@mcs:def-denotes) $\oddsf{\prob}$,
 divides a [probability](@pds:def-probability) $\prob < 1$ by 1 minus that probability:
 
 $$\oddsf{\prob} \eqdef \frac{\prob}{1-\prob}$$ {#eq-def-odds-fn}

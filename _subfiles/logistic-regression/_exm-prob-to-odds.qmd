@@ -24,6 +24,6 @@ $$
 \ea
 $$ {#eq-exm-prob-to-odds}
 
-The event is 3 times as probable as its complement.
+The event is 3 times as probable as its [complement](@pds:def-complement).
 
 :::
