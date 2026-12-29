@@ -29,6 +29,11 @@ bands_pois_nb <- dplyr::bind_rows(
 
 ```{r}
 #| label: needles-pois-nb-bands
+#| fig-alt: |
+#|   Two panels of expected shared syringes against age, by housing status.
+#|   In both, the curves fall with age and the homeless curve is higher.
+#|   The Poisson bands are narrow and do not overlap.
+#|   The negative binomial bands are much wider and overlap at every age.
 ggplot(bands_pois_nb) +
   aes(x = age, y = shared_syr) +
   geom_ribbon(
