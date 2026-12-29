@@ -27,13 +27,6 @@ which is 0.
 
 {{< slidebreak >}}
 
-A similar result holds for the [probability](@pds:def-probability) of a short [interval](@mcs:def-interval).
-The [proof from the limit form of the hazard](@pds:thm-hazard-dens-surv) uses it.
-
-{{< include _subfiles/intro-to-survival-analysis/_lem-interval-joint-prob.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include _subfiles/intro-to-survival-analysis/_exm-exp-haz.qmd >}}
 
 ---
@@ -42,6 +35,14 @@ In @fig-exp-hazard, each line is horizontal,
 because the [hazard](#def-hazard) is the same at every time.
 
 {{< include _subfiles/intro-to-survival-analysis/_fig-exp-hazard.qmd >}}
+
+{{< slidebreak >}}
+
+The [more general form of the hazard](@pds:def-hazard) <!-- check-forward-crossrefs: allow: this link is to the general form, not to the definition on this page -->
+is a [limit](@mds:def-limit) of [probabilities](@pds:def-probability) of short [intervals](@mcs:def-interval).
+@lem-interval-joint-prob is the version of @lem-joint-prob-same-var for those probabilities.
+
+{{< include _subfiles/intro-to-survival-analysis/_lem-interval-joint-prob.qmd >}}
 
 {{< slidebreak >}}
 
