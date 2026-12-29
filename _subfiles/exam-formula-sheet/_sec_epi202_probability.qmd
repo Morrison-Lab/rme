@@ -6,8 +6,19 @@ $$\Expf{Y} = \Expf{\Expf{Y \mid X}}$$
 
 $$\Expf{Y \mid Z} = \Expf{\Expf{Y \mid X,Z} \mid Z}$$
 
-$$\Var{Y} = \Expf{\Var{Y \mid X}} + \Var{\Expf{Y \mid X}}$$
+$$
+\ba
+\Var{\Outvar} &= \Expf{\condVar{\Outvar}{\Predvar}} \\
+&\quad + \Var{\condE{\Outvar}{\Predvar}}
+\ea
+$$ {#eq-formula-total-variance}
 
-$$\Cov{Y,Z} = \Expf{\Cov{Y,Z \mid X}} + \Cov{\Expf{Y \mid X}, \Expf{Z \mid X}}$$
+$$
+\ba
+&\Cov{\Outvar,Z} \\
+&\quad = \Expf{\condCov{\Outvar}{Z}{\Predvar}} \\
+&\quad + \Cov{\condE{\Outvar}{\Predvar}, \condE{Z}{\Predvar}}
+\ea
+$$ {#eq-formula-total-covariance}
 
 :::

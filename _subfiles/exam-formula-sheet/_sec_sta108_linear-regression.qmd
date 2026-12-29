@@ -4,24 +4,24 @@ $$
 t_k
 \eqdef
 \frac{\eb_k-\beta_{k,0}}{\HSE{\eb_k}}
-\ddist
-t_{n-p}
-\qquad
-\text{under }H_0:\beta_k=\beta_{k,0}
-\qquad
-t_k^{\text{obs}}\text{ = observed }t_k
-$$
+$$ {#eq-formula-t-statistic}
+
+Under the [null hypothesis](@sds:def-null-hypothesis) $H_0:\b_k=\b_{k,0}$:
 
 $$
-\text{CI}_{1-\alpha}(\beta_k)
-=
-\sb{
+t_k \ddist t_{\nobs-p}
+$$ {#eq-formula-t-null}
+
+Let $t_k^{\text{obs}}$ be the [observed value](@pds:def-realization) of $t_k$.
+
+The $1-\alpha$ [confidence interval](@sds:def-confidence-interval) for $\b_k$ is:
+
+$$
 \eb_k
 \pm
 t_{n-p}\paren{1-\frac{\alpha}{2}}
 \HSE{\eb_k}
-}
-$$
+$$ {#eq-formula-ci-coef}
 
 Let $T_{n-p}\sim t_{n-p}$.
 
@@ -36,43 +36,42 @@ p\text{-value}
 \ea
 $$
 
+The $1-\alpha$ confidence interval for $\mean\paren{\vxs}$ is:
+
 $$
-\text{CI}_{1-\alpha}\paren{\mu\paren{\vxs}}
-=
-\sb{
-\hat{\mu}\paren{\vxs}
-\pm
-t_{n-p}\paren{1-\frac{\alpha}{2}}
-\HSE{\hat{\mu}\paren{\vxs}}
-}
-$$
+\ba
+&\emean\paren{\vxs} \\
+&\pm t_{\nobs-p}\devof{1}{\frac{\siglevel}{2}} \eSEf{\emean\paren{\vxs}}
+\ea
+$$ {#eq-formula-ci-mean}
 
 $Y^*$ denotes a new observation
 (not in the training data),
 with corresponding covariate pattern $\vxs$.
 Let $\hat{Y}^* \eqdef \hat{\mu}\paren{\vxs}$.
 
-$$
-\text{PI}_{1-\alpha}\paren{Y^*|\vxs}
-=
-\sb{
-\hat{Y}^*
-\pm
-t_{n-p}\paren{1-\frac{\alpha}{2}}
-\HSE{Y^*-\hat{Y}^*}
-}
-$$
+The $1-\alpha$ [prediction interval](@sds:def-prediction-interval) for $\Outvar^*$ given $\vxs$ is:
 
 $$
-\HSE{Y^*-\hat{Y}^*}
-=
-\es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
-$$
+\ba
+&\hat{\Outvar}^* \\
+&\pm t_{\nobs-p}\devof{1}{\frac{\siglevel}{2}} \eSEf{\Outvar^*-\hat{\Outvar}^*}
+\ea
+$$ {#eq-formula-pi}
 
 $$
-\Var{Y^* - \hat{Y}^*}
-= \sigma^2\paren{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+\ba
+&\eSEf{\Outvar^*-\hat{\Outvar}^*} \\
+&= \es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+\ea
+$$ {#eq-formula-pi-se}
+
 $$
+\ba
+&\Var{\Outvar^* - \hat{\Outvar}^*} \\
+&= \resvar + \resvar \cd \tp{(\vxs)}(\mX'\mX)^{-1}\vxs
+\ea
+$$ {#eq-formula-pi-variance}
 
 Let $\hat{\Sigma} \eqdef \eVar{\eb} = \es^2(\mX'\mX)^{-1}$.
 
