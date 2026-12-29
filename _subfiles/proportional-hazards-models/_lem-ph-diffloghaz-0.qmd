@@ -1,0 +1,35 @@
+:::{#lem-ph-diffloghaz-0}
+
+#### The difference in log-hazard from baseline is the linear combination
+
+In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline)
+at [covariate pattern](@sds:def-covariate-pattern) $\vx$
+is the [dot product](@lads:def-dot-product) of $\vx$ and $\vb$
+at every time $t$:
+
+$$\conddiffloghaz{t}{\vx} = \reglincomb$${#eq-diffloghaz-0-ph}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\conddiffloghaz{t}{\vx}
+&\eqdef \conddiffloghaz{t}{\vx : \vzero}
+&& \text{(definition of the difference from baseline)}
+\\
+&= \dprod{(\vx - \vzero)}{\vb}
+&& \text{(difference in log-hazards, } \vxs = \vzero\text{)}
+\\
+&= \reglincomb
+&& \text{(subtract the zero vector)}
+\ea
+$$ {#eq-difference-of-log-hazard-from-2}
+
+The second step uses @lem-diffloghaz-ph.
+
+:::
