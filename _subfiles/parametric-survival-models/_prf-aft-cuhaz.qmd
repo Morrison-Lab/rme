@@ -3,13 +3,13 @@
 $$
 \ba
 \condcuhaz{t}{\vx}
-&= -\logf{\survf{t \given \vx}}
+&= -\logf{\condsurvf{t}{\vx}}
 && \text{(cumulative hazard from survival)}
 \\
-&= -\logf{\surv_0\paren{t \cd \accelfactorf{\vx}}}
+&= -\logf{\basesurvf{t \cd \accelfactorf{\vx}}}
 && \text{(AFT survival function)}
 \\
-&= \cuhaz_0\paren{t \cd \accelfactorf{\vx}}
+&= \basecuhazf{t \cd \accelfactorf{\vx}}
 && \text{(cumulative hazard from survival)}
 \ea
 $$ {#eq-prf-aft-cuhaz}

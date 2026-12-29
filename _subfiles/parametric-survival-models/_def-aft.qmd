@@ -5,12 +5,12 @@ An **accelerated failure time model**
 (also called an **AFT model**)
 is a [regression model](#def-regression-model) for a time $T$
 in which the [survival function](#def-surv-fn) for [covariate pattern](@sds:def-covariate-pattern) $\vx$
-is the [baseline survival function](#def-baseline-surv) $\surv_0$,
+is the [baseline survival function](#def-baseline-surv) $\basesurv$,
 evaluated at the time multiplied by the [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx}$
 [@klein2003survival, p. 394; @wikipedia_aft]:
 
 $$
-\survf{t \given \vx} \eqdef \surv_0\paren{t \cd \accelfactorf{\vx}}
+\condsurvf{t}{\vx} \eqdef \basesurvf{t \cd \accelfactorf{\vx}}
 $$ {#eq-aft-surv}
 
 :::
