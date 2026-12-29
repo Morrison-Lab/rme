@@ -112,7 +112,7 @@ as this chapter does with `lmer()`
 David Rocke's Epi 204 lecture
 [*Multilevel Models II*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-06-01.mp4)
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture17MultilevelModelsII.pdf))
-covers adding county-level uranium as a group-level predictor for the radon data,
+covers adding county-level uranium as a [group-level predictor](#def-group-level-predictor) for the radon [data](@sds:def-data-set), <!-- check-forward-crossrefs: allow: describes what a lecture covers -->
 and multilevel [logistic regression](#def-logistic-regression) with `glmer()`
 [@rocke2021epi204].
 :::

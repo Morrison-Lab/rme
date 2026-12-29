@@ -1,0 +1,36 @@
+:::{#exm-radon-slope-lrt}
+#### The radon data do not show that the floor slopes vary by county
+
+<!-- no-figure: the example compares two fitted models by a test and two criteria, which are single numbers -->
+
+To compare the models in @exm-radon-floor and @exm-varying-slope,
+`anova()` refits both by [maximum likelihood](@sds:def-mle)
+and computes a [likelihood ratio test](#def-lrt):
+
+```{r}
+#| label: radon-floor-lrt
+#| code-fold: show
+radon_slope_lrt <- anova(radon_lmer1, radon_lmer2)
+radon_slope_lrt
+```
+
+```{r}
+#| label: radon-floor-lrt-check
+#| code-fold: true
+radon_slope_p <- radon_slope_lrt[["Pr(>Chisq)"]][[2]]
+radon_slope_df <- radon_slope_lrt[["Df"]][[2]]
+aic_rise <- diff(radon_slope_lrt$AIC)
+bic_rise <- diff(radon_slope_lrt$BIC)
+stopifnot(radon_slope_df == 2, aic_rise > 0, bic_rise > 0)
+c(p = radon_slope_p, aic_rise = aic_rise, bic_rise = bic_rise)
+```
+
+The [varying-intercept, varying-slope model](#def-varying-slope) adds two [parameters](@sds:def-population-parameter):
+the [variance](@pds:def-variance) of the [slopes](@mds:def-slope)
+and their [correlation](@pds:def-correlation) with the [intercept terms](@mds:def-intercept).
+The likelihood ratio test gives $p \approx `r sprintf("%.2f", radon_slope_p)`$.
+The null value of the slope variance, zero, is on the boundary of the [parameter space](@sds:def-parameter-space),
+so this [$p$-value](@sds:def-p-value) is conservative <!-- check-term-links: allow: it describes a p-value that is too large, not a confidence interval -->
+[@rocke2021epi204].
+[AIC](@sds:def-aic) and [BIC](@sds:def-bic) are also smaller for the [varying-intercept model](#def-varying-intercept).
+:::

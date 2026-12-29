@@ -1,0 +1,31 @@
+:::{#exm-varying-slope}
+#### Radon by floor, with a varying slope for each county
+
+The [varying-intercept, varying-slope model](#def-varying-slope)
+lets the [difference](@mds:def-signed-difference) between floors in @exm-radon-floor vary by county:
+
+```{r}
+#| label: radon-floor-slopes
+#| code-fold: show
+radon_lmer2 <- lmer(log_radon ~ floor + (1 + floor | county), data = radon)
+VarCorr(radon_lmer2)
+```
+
+@fig-varying-slope shows the [fitted lines](@sds:def-fitted-model) of the same three counties.
+
+::: {#fig-varying-slope}
+
+```{r}
+#| label: varying-slope-plot
+#| code-fold: true
+#| fig-height: 3.8
+#| fig-alt: "Three falling lines, one for each county, from the basement to the first floor. The lines have different slopes."
+check_converged(radon_lmer2)
+plot_county_lines(radon_lmer2)
+```
+
+[Estimated](@sds:def-estimate) mean [log](@mds:def-natural-log) radon level by floor in three counties, from the [varying-intercept, varying-slope model](#def-varying-slope).
+The lines are not parallel,
+because each county has its own [slope](@mds:def-slope).
+:::
+:::

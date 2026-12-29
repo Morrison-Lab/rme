@@ -1,0 +1,13 @@
+:::{#def-group-level-predictor}
+#### Group-level predictor
+
+<!-- wiktionary-link: no-entry: Group-level predictor -->
+
+A **group-level predictor** is a [covariate](#def-predictors) that has the same value, $u_j$,
+for every [observation](@sds:def-observation) $i$ in group $j$
+[@gelman2006data, Chapter 12]:
+
+$$
+\predvar_{ij} = u_j \quad \text{for every observation } i \text{ in group } j
+$$ {#eq-group-level-predictor}
+:::
