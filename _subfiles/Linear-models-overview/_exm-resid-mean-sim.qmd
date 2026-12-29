@@ -12,8 +12,10 @@ set.seed(1)
 sim_sd <- sigma(bw_lm2)
 sim_h <- hatvalues(bw_lm2)
 sim_x <- model.matrix(bw_lm2)
+sim_mean <- fitted(bw_lm2)
+sim_n <- nrow(bw)
 sim_resid <- replicate(10000, {
-  sim_y <- rnorm(nrow(bw), mean = fitted(bw_lm2), sd = sim_sd)
+  sim_y <- rnorm(sim_n, mean = sim_mean, sd = sim_sd)
   lm.fit(sim_x, sim_y)$residuals
 })
 sim_resid_mean <- rowMeans(sim_resid)
@@ -41,12 +43,13 @@ although their means are not.
 #| fig-alt: >
 #|   Simulated residuals of the 24 babies, one column of gray dots per baby.
 #|   The dots spread to about 500 grams on each side of 0.
-#|   The mean of each column is a blue point,
-#|   and all 24 blue points lie on the horizontal line at 0.
-baby <- seq_len(nrow(bw))
+#|   The mean of each column is a blue dot,
+#|   and all 24 blue dots lie on the horizontal line at 0.
+baby <- seq_len(sim_n)
+baby_shown <- rep(baby, times = 200)
 sim_resid_shown <- as.vector(sim_resid[, 1:200])
 sim_resid_points <- tibble::tibble(
-  baby = rep(baby, times = 200),
+  baby = baby_shown,
   resid = sim_resid_shown
 )
 sim_resid_means <- tibble::tibble(baby, resid = sim_resid_mean)
@@ -61,7 +64,7 @@ ggplot(sim_resid_points, aes(x = baby, y = resid)) +
 ```
 
 The first 200 simulated [residuals](#def-resid-fitted) of each baby (gray dots),
-and the [mean](@sds:def-sample-mean) of all 10,000 (blue points)
+and the [mean](@sds:def-sample-mean) of all 10,000 (blue dots)
 
 :::
 
