@@ -1,0 +1,52 @@
+:::{#exm-ungrouped-deviance-excess}
+#### Grouped and ungrouped deviances for the beetle mortality data
+<!-- no-figure: the example compares deviances, which its table shows -->
+
+We fit the [logistic regression model](#def-logistic-regression) of @exm-binomial-deviance again, <!-- check-forward-crossrefs: allow: names the model that the earlier example fitted -->
+and a model that adds the [square](@mds:def-square) of the dose.
+This time the [data](@sds:def-data-set) have one row for each beetle: <!-- check-term-links: allow: a row of the data, not of a matrix -->
+
+::::{#tbl-ungrouped-deviance-excess}
+
+```{r}
+#| label: ungrouped-deviance-excess
+#| code-fold: show
+beetles_died <- BeetleMortality |>
+  tidyr::uncount(died) |>
+  dplyr::mutate(dead = 1)
+beetles_survived <- BeetleMortality |>
+  dplyr::mutate(survived = n - died) |>
+  tidyr::uncount(survived) |>
+  dplyr::mutate(dead = 0)
+beetles_each <- dplyr::bind_rows(beetles_died, beetles_survived)
+
+beetle_each_line <- glm(dead ~ dose, family = binomial, data = beetles_each)
+beetle_each_curve <- update(beetle_each_line, . ~ . + I(dose^2))
+beetle_curve <- update(beetle_fit, . ~ . + I(dose^2))
+stopifnot(beetle_each_line$converged, beetle_each_curve$converged)
+stopifnot(beetle_curve$converged)
+
+beetle_deviances <- tibble::tribble(
+  ~model, ~grouped, ~ungrouped,
+  "Dose", beetle_fit$deviance, beetle_each_line$deviance,
+  "Dose and its square", beetle_curve$deviance, beetle_each_curve$deviance
+) |>
+  dplyr::mutate(excess = ungrouped - grouped)
+beetle_deviance_columns <- c("Model", "Grouped", "Ungrouped", "Excess")
+beetle_deviances |>
+  knitr::kable(digits = 2, col.names = beetle_deviance_columns)
+```
+
+[Deviances](#def-deviance) of two [logistic regression models](#def-logistic-regression) for the beetle mortality [data](@sds:def-data-set), <!-- check-forward-crossrefs: allow: names the model that the earlier example fitted -->
+[fitted](@sds:def-fitted-model) to dose groups in one column and to single beetles in the next. <!-- check-term-links: allow: a column of this table, not of a matrix -->
+The excess is the ungrouped deviance minus the grouped deviance.
+
+::::
+
+In @tbl-ungrouped-deviance-excess, both models have the same excess,
+as @cor-ungrouped-deviance-excess says.
+So the two forms of the data give the same [difference](@mds:def-signed-difference) between the two models' [deviances](#def-deviance),
+`r round(beetle_deviances$grouped[1] - beetle_deviances$grouped[2], 2)`,
+and the same [likelihood ratio test](@sds:sec-lrt-mles).
+Only the grouped deviance can [test](@sds:sec-hypothesis-tests) the fit of one model against the [saturated model](#def-saturated-model).
+:::
