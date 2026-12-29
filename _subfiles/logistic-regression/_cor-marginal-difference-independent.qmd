@@ -26,7 +26,7 @@ $$
 \ea
 $$ {#eq-prf-marginal-difference-independent}
 
-At a fixed value $C = c$, @eq-or-objections-identity-model has $\b_C c$ in place of $\b_C\E{C}$.
+At $C = c$, @eq-or-objections-identity-model has $\b_C c$ in place of $\b_C\E{C}$.
 That term cancels in the same way,
-so the difference at $C = c$ is $\b_\Predvar (a - b)$ too.
+so the [difference](@mds:def-signed-difference) at $C = c$ is $\b_\Predvar (a - b)$ too.
 :::
