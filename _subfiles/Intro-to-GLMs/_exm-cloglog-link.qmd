@@ -13,7 +13,7 @@ $$
 && \text{(subtract)}
 \\ &\approx \logf{0.6931}
 && \text{(evaluate the inner logarithm)}
-\\ &\approx -0.3666
+\\ &\approx -0.367
 && \text{(evaluate the outer logarithm)}
 \ea
 $$ {#eq-exm-cloglog-link-half}
@@ -50,7 +50,7 @@ so that link fits these data better.
 #| fig-alt: >-
 #|   Beetle mortality against dose from 49 to 77 mg/L, with two S-shaped curves.
 #|   The complementary log-log curve is higher than the logit curve
-#|   at the lowest doses, lower near 57 mg/L,
+#|   below 56 mg/L, lower from there to 68 mg/L,
 #|   and higher again at the highest doses, where it is closer to the dots.
 dose_ends <- range(beetles$dose)
 link_doses <- seq(dose_ends[1], dose_ends[2], length.out = 200)
@@ -76,7 +76,7 @@ ggplot2::ggplot(link_curves) +
 ```
 
 Mortality [rates](@mds:def-rate) of the flour beetles (dots),
-with the [fitted curves](#def-fitted-value) for two [link functions](#def-link-function).
+with the [fitted curves](#def-fitted-value) for two [link functions](#def-link-function). <!-- check-forward-crossrefs: allow: the link leads to a later chapter on fitted values, and the curves need no more than their name here -->
 
 :::
 
