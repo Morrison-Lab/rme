@@ -1,0 +1,65 @@
+::::{#exm-inv-surv-is-quantile}
+#### The time by which 80% of patients have had the event
+
+Take the [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) 2 per year from @exm-median-survival-exp.
+The [inverse survival function](#def-inv-surv-fn) at 0.2 is the time at which 20% of patients are still event-free.
+By then, 80% of patients have had the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+so @thm-inv-surv-is-quantile says that this time is also the 0.8 [quantile](@pds:def-quantile-function).
+R gives the same number both ways:
+
+```{r}
+#| label: inv-surv-quantile-check
+#| code-fold: show
+isf_at_20 <- qexp(p = 0.2, rate = 2, lower.tail = FALSE)
+quantile_at_80 <- qexp(p = 0.8, rate = 2)
+c(inverse_survival = isf_at_20, quantile = quantile_at_80)
+```
+
+@fig-inv-surv-is-quantile shows why:
+the [survival curve](@pds:def-surv-fn) reaches 0.2 at the same time as the [cumulative distribution function](@pds:def-cdf) reaches 0.8.
+
+:::{#fig-inv-surv-is-quantile}
+
+```{r}
+#| label: inv-surv-quantile-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Two curves against time from 0 to 2 years. The survival curve falls
+#|   from 1 toward 0, and the cumulative distribution curve rises from 0
+#|   toward 1. A dashed vertical line at 0.8 years meets the falling curve
+#|   at 0.2 and the rising curve at 0.8, each marked with a point.
+library(ggplot2)
+curve_names <- c("Survival", "Cumulative distribution")
+time_grid <- seq(0, 2, length.out = 200)
+survival_curve <- tibble::tibble(
+  year = time_grid,
+  probability = pexp(time_grid, rate = 2, lower.tail = FALSE),
+  curve = curve_names[1]
+)
+cdf_curve <- tibble::tibble(
+  year = time_grid,
+  probability = pexp(time_grid, rate = 2),
+  curve = curve_names[2]
+)
+both_curves <- dplyr::bind_rows(survival_curve, cdf_curve)
+meeting_points <- tibble::tibble(
+  year = isf_at_20,
+  probability = c(0.2, 0.8),
+  curve = curve_names
+)
+
+ggplot(both_curves) +
+  aes(x = year, y = probability, color = curve, linetype = curve) +
+  geom_line() +
+  geom_vline(xintercept = isf_at_20, linetype = "dashed", color = "gray40") +
+  geom_point(data = meeting_points, size = 3) +
+  labs(x = "Time (years)", y = "Probability", color = NULL, linetype = NULL)
+```
+
+[Survival function](#def-surv-fn) and [cumulative distribution function](@pds:def-cdf) of an [exponential](@pds:def-exponential) event time with [rate](@mds:def-rate) 2 per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+The dashed line marks `r round(isf_at_20, 2)` years.
+
+:::
+
+::::
