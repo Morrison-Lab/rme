@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 22:06:27 (UTC)
+Last modified: 2026-12-29: 22:48:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -669,7 +669,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 
 > **NOTE:**
 >
-> **Example 4.2 (A better link function removes the extra variation (counterexample))** A large dispersion [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) can also come from a wrong [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) or a missing [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) [\[1, p. 167\]](#ref-dobson4e). For the flour beetles, we replace the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn) with the complementary log-log [link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+> **Example 4.2 (A better link function removes the extra variation (counterexample))** A large dispersion [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) can also come from a wrong [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) or a missing [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) [\[1, p. 167\]](#ref-dobson4e). For the flour beetles, we replace the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn) with the [complementary log-log link](../chapters/Intro-to-GLMs.llms.md#def-cloglog-link):
 >
 > Show R code
 >

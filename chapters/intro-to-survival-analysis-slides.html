@@ -945,25 +945,38 @@ Figure&nbsp;6: <a href="#/def-surv-fn">Survival function</a> of a <a href="https
 </section><section id="the-inverse-survival-function" class="slide level2" data-number="4.4"><h2>
 <span class="header-section-number">4.4</span> The Inverse Survival Function</h2>
 <div id="def-inv-surv-fn" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Inverse survival function (survival quantile function))</strong></span> Let <span class="math inline">\(T\)</span> be a <a href="#/def-time-to-event">random time-to-event variable</a> with <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span>, and let <span class="math inline">\(p\)</span> be a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that is neither 0 nor 1. The <strong>inverse survival function</strong> (ISF) of <span class="math inline">\(T\)</span> at <span class="math inline">\(p\)</span>, also called the <strong>survival quantile function</strong> (SQF), is the earliest time at which the <a href="#/def-surv-fn">survival probability</a> <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most <span class="math inline">\(p\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[4, p. 33]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 5 (Inverse survival function (survival quantile function))</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the example needs the formula that the proposition right after this definition proves -->
+<!-- no-graph: @fig-isf-exp-rates graphs four inverse survival functions right after the proposition that gives their formula -->
+<p>Let <span class="math inline">\(T\)</span> be a <a href="#/def-time-to-event">random time-to-event variable</a> with <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span>, and let <span class="math inline">\(p\)</span> be a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that is neither 0 nor 1. The <strong>inverse survival function</strong> (ISF) of <span class="math inline">\(T\)</span> at <span class="math inline">\(p\)</span>, also called the <strong>survival quantile function</strong> (SQF), is the earliest time at which the <a href="#/def-surv-fn">survival probability</a> <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most <span class="math inline">\(p\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[4, p. 33]</a></span>:</p>
 <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
 <p><span id="eq-def-inv-surv-fn"><span class="math display">\[\mathbb{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} \le p\right\}\mathclose{} \tag{19}\]</span></span></p>
 <p>The symbol <span class="math inline">\(\inf\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denotes</a> the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum" class="cross-site-xref">infimum</a> of a set.</p>
 </div>
-</section><section class="slide level2"><div id="exm-inv-surv-exp" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Exponential distribution)</strong></span> For an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, the <a href="#/def-surv-fn">survival function</a> is <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-{\lambda}t}\)</span>.</p>
-<p>Setting <span class="math inline">\(\mathbb{S}(t) = p\)</span> and solving for <span class="math inline">\(t\)</span>:</p>
+</section><section class="slide level2"><div id="prp-inv-surv-exp" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (The inverse survival function of an exponential distribution is the negative logarithm divided by the rate)</strong></span> Let <span class="math inline">\(T\)</span> have an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with a positive <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}\)</span>. Let <span class="math inline">\(p\)</span> be a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that is neither 0 nor 1. Then the <a href="#/def-inv-surv-fn">inverse survival function</a> of <span class="math inline">\(T\)</span> at <span class="math inline">\(p\)</span> is the negative <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <span class="math inline">\(p\)</span>, divided by the rate:</p>
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+<p><span id="eq-exp-inv-surv"><span class="math display">\[\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}} \tag{20}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-surv-fn">survival function</a> of <span class="math inline">\(T\)</span> is <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-{\lambda}t}\)</span> for <span class="math inline">\(t \ge 0\)</span>. It is at most <span class="math inline">\(p\)</span> at these times:</p>
 <p><span id="eq-exp-inv-surv-steps"><span class="math display">\[
 \begin{aligned}
-\text{e}^{-{\lambda}t} &amp;= p\\
--{\lambda}t &amp;= {\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}\\
-t &amp;= \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}},
+\mathopen{}\left({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} \le p\right)\mathclose{}
+&amp;\iff \mathopen{}\left(\text{e}^{-{\lambda}t} \le p\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a negative exponent, not a deviation --&gt;
+&amp;&amp; \text{(exponential survival function)}
+\\
+&amp;\iff \mathopen{}\left(-{\lambda}t \le {\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(take logarithms)}
+\\
+&amp;\iff \mathopen{}\left(t \ge \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}\right)\mathclose{}
+&amp;&amp; \text{(divide by } -{\lambda}&lt; 0 \text{)}
 \end{aligned}
-\tag{20}\]</span></span></p>
-<p>so the inverse survival function of the exponential distribution is:</p>
-<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
-<p><span id="eq-exp-inv-surv"><span class="math display">\[\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}. \tag{21}\]</span></span></p>
-<p><a href="#/fig-isf-exp-rates" class="quarto-xref">Figure&nbsp;7</a> plots this function for four rates. A larger rate gives an earlier time at every <span class="math inline">\(p\)</span>.</p>
+\tag{21}\]</span></span></p>
+<p>Because <span class="math inline">\(p &lt; 1\)</span>, the time <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}/{\lambda}\)</span> is positive, so it is the earliest of these times. <a href="#/eq-def-inv-surv-fn" class="quarto-xref">Equation&nbsp;19</a> defines the <a href="#/def-inv-surv-fn">inverse survival function</a> as that earliest time.</p>
+</div>
+</section><section class="slide level2"><div id="exm-inv-surv-exp" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (A larger rate gives an earlier time at every probability)</strong></span> <a href="#/fig-isf-exp-rates" class="quarto-xref">Figure&nbsp;7</a> plots the <a href="#/def-inv-surv-fn">inverse survival function</a> from <a href="#/prp-inv-surv-exp" class="quarto-xref">Proposition&nbsp;1</a> for <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distributions</a> with four <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a>. A larger rate gives an earlier time at every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(p\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb9-2"><a aria-label="2"></a></span>
 <span id="cb9-3"><a aria-label="3"></a>p_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
@@ -1017,7 +1030,7 @@ t_{\text{med}}
 </div>
 </section><section class="slide level2"><div id="exm-median-survival-exp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Median survival time of an exponential distribution)</strong></span> Suppose patients in a clinical trial have exponentially distributed <a href="#/def-surv-fn">survival</a> times with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}= 2\)</span> events per year. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> What is the median survival time (<a href="#/def-median-survival" class="quarto-xref">Definition&nbsp;6</a>)?</p>
-<p>Using the exponential inverse survival function from <a href="#/exm-inv-surv-exp" class="quarto-xref">Example&nbsp;10</a>:</p>
+<p><a href="#/prp-inv-surv-exp" class="quarto-xref">Proposition&nbsp;1</a> gives the <a href="#/def-inv-surv-fn">inverse survival function</a> at 0.5:</p>
 <p><span id="eq-median-survival-exp"><span class="math display">\[
 \begin{aligned}
 t_{\text{med}}
@@ -1132,7 +1145,7 @@ Figure&nbsp;8: For <span class="math inline">\({\lambda}= 2\)</span>, the <a hre
 </div>
 </div>
 </section><section class="slide level2"><div id="prp-median-survival-continuous" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 1 (A continuous, strictly decreasing survival function equals one half only at the median survival time)</strong></span> Suppose that a <a href="#/def-time-to-event">random time-to-event variable</a> <span class="math inline">\(T\)</span> has <a href="#/def-median-survival">median survival time</a> <span class="math inline">\(t_{\text{med}}\)</span>, and that its <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, is strictly decreasing from time 0 onward, <!-- check-term-links: allow: strict monotonicity, not a strict inequality --> and falls to one half or less at some time. Then <span class="math inline">\(t_{\text{med}}\)</span> is the only time at which the <a href="#/def-surv-fn">survival probability</a> <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span> is one half:</p>
+<p><span class="theorem-title"><strong>Proposition 2 (A continuous, strictly decreasing survival function equals one half only at the median survival time)</strong></span> Suppose that a <a href="#/def-time-to-event">random time-to-event variable</a> <span class="math inline">\(T\)</span> has <a href="#/def-median-survival">median survival time</a> <span class="math inline">\(t_{\text{med}}\)</span>, and that its <a href="#/def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a>, is strictly decreasing from time 0 onward, <!-- check-term-links: allow: strict monotonicity, not a strict inequality --> and falls to one half or less at some time. Then <span class="math inline">\(t_{\text{med}}\)</span> is the only time at which the <a href="#/def-surv-fn">survival probability</a> <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\)</span> is one half:</p>
 <p><span id="eq-median-survival-continuous"><span class="math display">\[\mathopen{}\left({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = 0.5\right)\mathclose{} \iff \mathopen{}\left(t = t_{\text{med}}\right)\mathclose{} \tag{24}\]</span></span></p>
 <p>Half of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> has had the event by <span class="math inline">\(t_{\text{med}}\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and half has not.</p>
 </div>
@@ -1148,7 +1161,7 @@ Figure&nbsp;8: For <span class="math inline">\({\lambda}= 2\)</span>, the <a hre
 </section><section class="slide level2"><div id="exm-median-survival-continuous" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Half of the patients survive past the median of an exponential distribution)</strong></span> &nbsp;</p>
 <!-- no-figure: the example puts one time into a formula -->
-<p><a href="#/exm-median-survival-exp" class="quarto-xref">Example&nbsp;11</a> found the <a href="#/def-median-survival">median survival time</a> <span class="math inline">\(t_{\text{med}} = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}/2\)</span> years of an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> 2 per year. Its <a href="#/def-surv-fn">survival function</a>, <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-2t}\)</span>, is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a> and strictly decreasing. <!-- check-term-links: allow: strict monotonicity, not a strict inequality --> As <a href="#/prp-median-survival-continuous" class="quarto-xref">Proposition&nbsp;1</a> says, the <a href="#/def-surv-fn">survival probability</a> at <span class="math inline">\(t_{\text{med}}\)</span> is one half:</p>
+<p><a href="#/exm-median-survival-exp" class="quarto-xref">Example&nbsp;11</a> found the <a href="#/def-median-survival">median survival time</a> <span class="math inline">\(t_{\text{med}} = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}/2\)</span> years of an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> 2 per year. Its <a href="#/def-surv-fn">survival function</a>, <span class="math inline">\({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-2t}\)</span>, is <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous</a> and strictly decreasing. <!-- check-term-links: allow: strict monotonicity, not a strict inequality --> As <a href="#/prp-median-survival-continuous" class="quarto-xref">Proposition&nbsp;2</a> says, the <a href="#/def-surv-fn">survival probability</a> at <span class="math inline">\(t_{\text{med}}\)</span> is one half:</p>
 <p><span id="eq-exm-median-survival-continuous"><span class="math display">\[
 \begin{aligned}
 {\mathbb{S}\mathopen{}\left(t_{\text{med}}\right)\mathclose{}}
@@ -2632,7 +2645,7 @@ f_T(y)^d \cdot S_T(y)^{1-d}
       }</style></aside></section></section><section><section id="parametric-models-for-time-to-event-outcomes" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Parametric Models for Time-to-Event Outcomes</h1>
 
-</section><section id="exponential-distribution-5" class="slide level2" data-number="5.1"><h2>
+</section><section id="exponential-distribution-4" class="slide level2" data-number="5.1"><h2>
 <span class="header-section-number">5.1</span> Exponential Distribution</h2>
 <h3 class="smaller" id="properties-of-the-exponential-distribution">Properties of the exponential distribution</h3>
 <ul>

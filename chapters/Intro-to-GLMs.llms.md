@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 22:06:27 (UTC)
+Last modified: 2026-12-29: 22:48:26 (UTC)
 
 # 1 Introduction
 
@@ -784,7 +784,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > - [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn): ${\operatorname{log}\mathopen{}\left\{\frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 > - [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log): ${\operatorname{log}\mathopen{}\left\{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 > - inverse: ${\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{-1} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
-> - clog-log: ${\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
+> - [complementary log-log link](#def-cloglog-link): ${\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 >
 > Later in this chapter, [Figure 10.1](#fig-glm-links) draws the inverses of these [links](#def-link-function) and of the `probit`, `sqrt`, and `1/mu^2` links.
 >
@@ -1037,18 +1037,100 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 
 > **NOTE:**
 >
-> **Definition 7.8 (Outcome distribution, random component)**
+> **Definition 7.8 (Complementary log-log link, cloglog link)**
+>
+> The **complementary log-log link** (also called the **cloglog link**) is a [link function](#def-link-function) for a [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$ between 0 and 1. It takes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $1 - \mu$, changes the sign, and takes the logarithm again [\[17, p. 336\]](#ref-dunn2018generalized), [\[19, p. 153\]](#ref-dobson4e):
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1 - \mu\right\}\mathclose{}}\right\}\mathclose{}}
+> \tag{7.15}$$
+
+> **NOTE:**
+>
+> **Example 7.11 (A complementary log-log link for the flour beetles)** By [Equation 7.15](#eq-cloglog-link), a [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of 0.5 has this [linear predictor](#def-linear-predictor):
+>
+> $$\begin{aligned}
+> {g\mathopen{}\left(0.5\right)\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1 - 0.5\right\}\mathclose{}}\right\}\mathclose{}}
+> && \text{(substitute 0.5 for } \mu\text{)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{0.5\right\}\mathclose{}}\right\}\mathclose{}}
+> && \text{(subtract)}
+> \\ &\approx {\operatorname{log}\mathopen{}\left\{0.6931\right\}\mathclose{}}
+> && \text{(evaluate the inner logarithm)}
+> \\ &\approx -0.367
+> && \text{(evaluate the outer logarithm)}
+> \end{aligned}
+> \tag{7.16}$$
+>
+> The [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn) gives the same mean a linear predictor of 0.
+>
+> We fit the flour beetle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in [Figure 6.5](#fig-beetles-mortality) with each of the two [links](#def-link-function):
+>
+> Show R code
+>
+> ``` downlit
+> beetles_logit_link <- glm(
+>   formula = cbind(died, survived) ~ dose,
+>   family = "binomial",
+>   data = beetles
+> )
+> cloglog_link <- binomial(link = "cloglog")
+> beetles_cloglog_link <- update(beetles_logit_link, family = cloglog_link)
+> stopifnot(beetles_logit_link$converged, beetles_cloglog_link$converged)
+> logit_deviance <- deviance(beetles_logit_link)
+> cloglog_deviance <- deviance(beetles_cloglog_link)
+> c(logit = logit_deviance, cloglog = cloglog_deviance)
+> #>    logit  cloglog 
+> #> 11.23223  3.44644
+> ```
+>
+> The [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) is smaller with the [complementary log-log link](#def-cloglog-link), so that link fits these data better. [Figure 7.4](#fig-exm-cloglog-link) shows the two curves.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > dose_ends <- range(beetles$dose)
+> > link_doses <- seq(dose_ends[1], dose_ends[2], length.out = 200)
+> > link_grid <- tibble::tibble(dose = link_doses)
+> > link_curves <- dplyr::bind_rows(
+> >   Logit = link_grid |>
+> >     dplyr::mutate(
+> >       mean = predict(beetles_logit_link, link_grid, type = "response")
+> >     ),
+> >   `Complementary log-log` = link_grid |>
+> >     dplyr::mutate(
+> >       mean = predict(beetles_cloglog_link, link_grid, type = "response")
+> >     ),
+> >   .id = "Link"
+> > )
+> > ggplot2::ggplot(link_curves) +
+> >   ggplot2::aes(x = 10^dose, y = mean) +
+> >   ggplot2::geom_line(ggplot2::aes(colour = Link, linetype = Link)) +
+> >   ggplot2::geom_point(ggplot2::aes(y = pct), data = beetles) +
+> >   ggplot2::scale_x_log10() +
+> >   ggplot2::scale_y_continuous(labels = scales::percent) +
+> >   ggplot2::labs(x = "Dose of CS2 (mg/L)", y = "Mortality rate (%)")
+> > ```
+> >
+> > [![Beetle mortality against dose from 49 to 77 mg/L, with two S-shaped curves. The complementary log-log curve is higher than the logit curve below 56 mg/L, lower from there to 68 mg/L, and higher again at the highest doses, where it is closer to the dots.](Intro-to-GLMs_files/figure-revealjs/exm-cloglog-link-curves-1.png)](Intro-to-GLMs_files/figure-revealjs/exm-cloglog-link-curves-1.png "Figure 7.4: Mortality rates of the flour beetles (dots), with the fitted curves for two link functions. ")
+> >
+> > Figure 7.4: Mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of the flour beetles (dots), with the [fitted curves](../chapters/Linear-models-overview.llms.md#def-fitted-value) for two [link functions](#def-link-function).
+
+> **NOTE:**
+>
+> **Definition 7.9 (Outcome distribution, random component)**
 >
 > In a [regression model](#def-regression-model), the **outcome distribution** (also called the **random component**) is the family of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that the model allows for the [outcome](#def-outcome) $Y$ given the [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[19, p. 57\]](#ref-dobson4e), [\[23\]](#ref-wikipedia_generalized_linear_model). Examples are the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) families. Each distribution has a [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$. [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their covariates.
 
 > **NOTE:**
 >
-> **Example 7.11 (Binomial outcome distribution for a group of beetles)** Ten beetles are exposed to the same dose, $x= 1.8$. Let the [outcome](#def-outcome) $Y$ be the number that die. A model with a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, ${\pi\mathopen{}\left(x\right)\mathclose{}}$:
+> **Example 7.12 (Binomial outcome distribution for a group of beetles)** Ten beetles are exposed to the same dose, $x= 1.8$. Let the [outcome](#def-outcome) $Y$ be the number that die. A model with a [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) gives each beetle the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, ${\pi\mathopen{}\left(x\right)\mathclose{}}$:
 >
 > $$Y\mid X= x\ \sim \ {\operatorname{Bin}\mathopen{}\left(10, {\pi\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
-> \tag{7.15}$$
+> \tag{7.17}$$
 >
-> [Example 7.9](#exm-link-function) gives ${\pi\mathopen{}\left(1.8\right)\mathclose{}} \approx 0.7685$. [Figure 7.4](#fig-outcome-distribution-beetles) shows the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with this probability.
+> [Example 7.9](#exm-link-function) gives ${\pi\mathopen{}\left(1.8\right)\mathclose{}} \approx 0.7685$. [Figure 7.5](#fig-outcome-distribution-beetles) shows the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with this probability.
 >
 > > **NOTE:**
 > >
@@ -1066,13 +1148,13 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > >   ggplot2::labs(x = "Deaths", y = "Probability")
 > > ```
 > >
-> > [![Bars for 0 to 10 deaths. The bars are close to zero up to 4 deaths, rise to a peak at 8 deaths, and fall again at 9 and 10 deaths.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-3-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 7.4: The binomial outcome distribution for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the outcome is a count.")
+> > [![Bars for 0 to 10 deaths. The bars are close to zero up to 4 deaths, rise to a peak at 8 deaths, and fall again at 9 and 10 deaths.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-3-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 7.5: The binomial outcome distribution for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the outcome is a count.")
 > >
-> > Figure 7.4: The [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the [outcome](#def-outcome) is a [count](https://morrison-lab.github.io/sds/data.html#def-count).
+> > Figure 7.5: The [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [outcome distribution](#def-outcome-distribution) for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the [outcome](#def-outcome) is a [count](https://morrison-lab.github.io/sds/data.html#def-count).
 
 > **NOTE:**
 >
-> **Definition 7.9 (Generalized linear model, GLM)**
+> **Definition 7.10 (Generalized linear model, GLM)**
 >
 > A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm)** (**GLM**) is a [regression model](#def-regression-model) for an [outcome](#def-outcome) $Y$ given [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[17, Ch. 5\]](#ref-dunn2018generalized), [\[19, p. 57\]](#ref-dobson4e), [\[23\]](#ref-wikipedia_generalized_linear_model), [\[24\]](#ref-wiktionary_glm):
 >
@@ -1083,19 +1165,19 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > 3.  a [link function](#def-link-function) $g$ that connects the two:
 >
 > $${g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> \tag{7.16}$$
+> \tag{7.18}$$
 
 A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ can be estimated by maximum likelihood, by Bayesian methods, or by other inference methods.
 
 > **NOTE:**
 >
-> **Example 7.12 (Logistic and linear regression as GLMs)** Let the [outcome](#def-outcome) $Y$ be 1 for a beetle that dies after [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to dose $x$, and 0 for a beetle that survives. [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) is a [GLM](#def-glm) for this outcome, with these components:
+> **Example 7.13 (Logistic and linear regression as GLMs)** Let the [outcome](#def-outcome) $Y$ be 1 for a beetle that dies after [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to dose $x$, and 0 for a beetle that survives. [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) is a [GLM](#def-glm) for this outcome, with these components:
 >
 > 1.  the [outcome distribution](#def-outcome-distribution) is [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), $Y\mid X= x\sim \operatorname{Bernoulli}\mathopen{}\left(\mu(x)\right)\mathclose{}$;
 > 2.  the [linear predictor](#def-linear-predictor) is $\eta(x) = \beta_0 + \beta_1 x$;
 > 3.  the [link function](#def-link-function) is the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn), ${\operatorname{logit}\mathopen{}\left\{\mu(x)\right\}\mathclose{}} = \eta(x)$.
 >
-> With $\beta_0 = -60$ and $\beta_1 = 34$, [Example 7.5](#exm-linear-predictor) gives $\eta(1.8) = 1.2$, and [Example 7.9](#exm-link-function) gives $\mu(1.8) \approx 0.7685$. [Figure 7.5](#fig-glm-logistic-dose) shows this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as the dose rises.
+> With $\beta_0 = -60$ and $\beta_1 = 34$, [Example 7.5](#exm-linear-predictor) gives $\eta(1.8) = 1.2$, and [Example 7.9](#exm-link-function) gives $\mu(1.8) \approx 0.7685$. [Figure 7.6](#fig-glm-logistic-dose) shows this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) as the dose rises.
 >
 > > **NOTE:**
 > >
@@ -1122,48 +1204,48 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >   ggplot2::labs(x = "Dose", y = "Probability of death")
 > > ```
 > >
-> > [![An S-shaped curve of the probability of death against dose. It rises from about 0.07 at dose 1.69 to about 0.98 at dose 1.88, with a point at dose 1.8 and height 0.77.](Intro-to-GLMs_files/figure-revealjs/glm-logistic-dose-1.png)](Intro-to-GLMs_files/figure-revealjs/glm-logistic-dose-1.png "Figure 7.5: Probability of death by dose in a logistic regression model  with coefficients \beta_0 = -60 and \beta_1 = 34. The point marks dose 1.8, where the probability is about 0.77.")
+> > [![An S-shaped curve of the probability of death against dose. It rises from about 0.07 at dose 1.69 to about 0.98 at dose 1.88, with a point at dose 1.8 and height 0.77.](Intro-to-GLMs_files/figure-revealjs/glm-logistic-dose-1.png)](Intro-to-GLMs_files/figure-revealjs/glm-logistic-dose-1.png "Figure 7.6: Probability of death by dose in a logistic regression model  with coefficients \beta_0 = -60 and \beta_1 = 34. The point marks dose 1.8, where the probability is about 0.77.")
 > >
-> > Figure 7.5: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death by dose in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with [coefficients](#def-linear-predictor) $\beta_0 = -60$ and $\beta_1 = 34$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) marks dose 1.8, where the probability is about 0.77.
+> > Figure 7.6: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death by dose in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with [coefficients](#def-linear-predictor) $\beta_0 = -60$ and $\beta_1 = 34$. The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) marks dose 1.8, where the probability is about 0.77.
 >
 > The [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) $Y\mid X= x\sim {\operatorname{N}\mathopen{}\left(\beta_0 + \beta_1 x, \sigma^2\right)\mathclose{}}$ is also a GLM. Its outcome distribution is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), and its link function is the [identity function](https://en.wikipedia.org/wiki/Identity_function), ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu$, so that $\mu(x) = \eta(x)$.
 
 > **NOTE:**
 >
-> **Definition 7.10 (Interaction)**
+> **Definition 7.11 (Interaction)**
 >
 > Consider a [regression model](#def-regression-model) whose [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ includes two [covariates](#def-predictors) $x_j$ and $x_k$. The model includes an **[interaction](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction)** between $x_j$ and $x_k$ when the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit difference in $x_j$, holding the other covariates fixed, depends on the value of $x_k$ [\[19, Ch. 6\]](#ref-dobson4e), [\[25\]](#ref-wiktionary_interaction).
 
-[Definition 7.10](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 7.10](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
+[Definition 7.11](#def-interaction) describes only how the linear predictor varies across subpopulations, so it makes no causal claim. Interaction is also scale-dependent: [Definition 7.11](#def-interaction) is stated on the scale of the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which can differ from the scale of the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
 > **NOTE:**
 >
-> **Definition 7.11 (Interaction term)**
+> **Definition 7.12 (Interaction term)**
 >
 > An **[interaction term](https://morrison-lab.github.io/sds/exponential-families.html#def-interaction-term)** is a term in a [linear predictor](#def-linear-predictor) that multiplies a [coefficient](#def-linear-predictor) $\beta_{jk}$ by two or more [covariates](#def-predictors), such as $x_j$ and $x_k$ [\[26\]](#ref-wikipedia_interaction_term). The interaction term is then $\beta_{jk} x_j x_k$. A linear predictor with two covariates and their interaction term has the form:
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k
-> \tag{7.17}$$
+> \tag{7.19}$$
 
 > **NOTE:**
 >
-> **Definition 7.12 (Interaction coefficient)**
+> **Definition 7.13 (Interaction coefficient)**
 >
 > The **interaction coefficient** of an [interaction term](#def-interaction-term) $\beta_{jk} x_j x_k$ is its [coefficient](#def-linear-predictor) $\beta_{jk}$, the number multiplied by the product $x_j x_k$ [\[25\]](#ref-wiktionary_interaction), [\[27\]](#ref-wiktionary_coefficient).
 
 > **NOTE:**
 >
-> **Example 7.13 (An interaction coefficient of 0.25)**
+> **Example 7.14 (An interaction coefficient of 0.25)**
 >
 > In the [linear predictor](#def-linear-predictor) $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + 1 x_k + 0.25 x_j x_k,
-> \tag{7.18}$$ the [interaction term](#def-interaction-term) is $0.25 x_j x_k$, so the [interaction coefficient](#def-interaction-coefficient) is $\beta_{jk} = 0.25$. Collecting the terms in $x_k$ gives $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + (1 + 0.25 x_j) x_k$, so the $x_k$ [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $1 + 0.25 x_j$: it grows by $0.25$ for each one-unit increase in $x_j$.
+> \tag{7.20}$$ the [interaction term](#def-interaction-term) is $0.25 x_j x_k$, so the [interaction coefficient](#def-interaction-coefficient) is $\beta_{jk} = 0.25$. Collecting the terms in $x_k$ gives $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 + 0.5 x_j + (1 + 0.25 x_j) x_k$, so the $x_k$ [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $1 + 0.25 x_j$: it grows by $0.25$ for each one-unit increase in $x_j$.
 
 > **NOTE:**
 >
-> **Example 7.14 (A linear predictor with an interaction term)** Suppose that a [regression model](#def-regression-model) has a numeric [covariate](#def-predictors) $x$ and a [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) $z$ with values 0 and 1. Its [linear predictor](#def-linear-predictor) is:
+> **Example 7.15 (A linear predictor with an interaction term)** Suppose that a [regression model](#def-regression-model) has a numeric [covariate](#def-predictors) $x$ and a [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) $z$ with values 0 and 1. Its [linear predictor](#def-linear-predictor) is:
 >
 > $$\eta(x, z) = 1 + 2x+ 3z + 4xz
-> \tag{7.19}$$
+> \tag{7.21}$$
 >
 > The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta$ per unit difference in $x$, at the same value of $z$, is:
 >
@@ -1179,12 +1261,12 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > &= 2 + 4z
 > && \text{(cancel shared terms)}
 > \end{aligned}
-> \tag{7.20}$$
+> \tag{7.22}$$
 >
 > - At $z = 0$, the difference is $2 + 4 \cdot 0$, or 2.
 > - At $z = 1$, the difference is $2 + 4 \cdot 1$, or 6.
 >
-> The difference depends on $z$, so this model includes an [interaction](#def-interaction) between $x$ and $z$. Its [interaction term](#def-interaction-term) is $4xz$, and its [interaction coefficient](#def-interaction-coefficient) is 4. [Figure 7.6](#fig-interaction-one-unit) shows the two lines. The gap between the lines grows with $x$.
+> The difference depends on $z$, so this model includes an [interaction](#def-interaction) between $x$ and $z$. Its [interaction term](#def-interaction-term) is $4xz$, and its [interaction coefficient](#def-interaction-coefficient) is 4. [Figure 7.7](#fig-interaction-one-unit) shows the two lines. The gap between the lines grows with $x$.
 >
 > > **NOTE:**
 > >
@@ -1201,16 +1283,16 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >   ggplot2::labs(x = "Covariate, x", y = "Linear predictor")
 > > ```
 > >
-> > [![Two straight lines of the linear predictor against x, from x = 0 to 3. The line for z = 0 rises from 1 to 7. The line for z = 1 rises from 4 to 22. The gap between the lines grows from 3 to 15. ](Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png)](Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png "Figure 7.6: The linear predictor 1 + 2x+ 3z + 4xz at the two values of z.")
+> > [![Two straight lines of the linear predictor against x, from x = 0 to 3. The line for z = 0 rises from 1 to 7. The line for z = 1 rises from 4 to 22. The gap between the lines grows from 3 to 15. ](Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png)](Intro-to-GLMs_files/figure-revealjs/plot-interaction-one-unit-1.png "Figure 7.7: The linear predictor 1 + 2x+ 3z + 4xz at the two values of z.")
 > >
-> > Figure 7.6: The [linear predictor](#def-linear-predictor) $1 + 2x+ 3z + 4xz$ at the two values of $z$.
+> > Figure 7.7: The [linear predictor](#def-linear-predictor) $1 + 2x+ 3z + 4xz$ at the two values of $z$.
 
 > **NOTE:**
 >
-> **Example 7.15 (A linear predictor without an interaction term (counterexample))** Now drop the [interaction term](#def-interaction-term) from the [linear predictor](#def-linear-predictor):
+> **Example 7.16 (A linear predictor without an interaction term (counterexample))** Now drop the [interaction term](#def-interaction-term) from the [linear predictor](#def-linear-predictor):
 >
 > $$\eta(x, z) = 1 + 2x+ 3z
-> \tag{7.21}$$
+> \tag{7.23}$$
 >
 > The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in $\eta$ per unit difference in $x$, at the same value of $z$, is:
 >
@@ -1225,11 +1307,11 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > &= 2
 > && \text{(cancel shared terms)}
 > \end{aligned}
-> \tag{7.22}$$
+> \tag{7.24}$$
 >
 > The difference is 2 at both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$. The lines for $z = 0$ and $z = 1$ are parallel on the scale of $\eta$.
 >
-> When the [linear predictor](#def-linear-predictor) is a straight line in $x$, that line’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the difference in $\eta$ per unit difference in $x$: the rise divided by the run. [Figure 7.7](#fig-interaction-slopes) draws this linear predictor beside the one from [Example 7.14](#exm-interaction-one-unit). Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$, so they are parallel. With it, one line rises by $2$ and the other by $6$, so they are not parallel.
+> When the [linear predictor](#def-linear-predictor) is a straight line in $x$, that line’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is the difference in $\eta$ per unit difference in $x$: the rise divided by the run. [Figure 7.8](#fig-interaction-slopes) draws this linear predictor beside the one from [Example 7.15](#exm-interaction-one-unit). Without the [interaction term](#def-interaction-term), both lines rise by $2$ over a run of $1$, so they are parallel. With it, one line rises by $2$ and the other by $6$, so they are not parallel.
 >
 > Show R code
 >
@@ -1298,20 +1380,20 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > > slope_plot
 > > ```
 > >
-> > [![Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x.](Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png)](Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png "Figure 7.7: Linear predictors without and with an interaction term. The dashed steps show the rise in \eta over a run of 1.")
+> > [![Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x.](Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png)](Intro-to-GLMs_files/figure-revealjs/interaction-slopes-1.png "Figure 7.8: Linear predictors without and with an interaction term. The dashed steps show the rise in \eta over a run of 1.")
 > >
-> > Figure 7.7: [Linear predictors](#def-linear-predictor) without and with an [interaction term](#def-interaction-term). The dashed steps show the rise in $\eta$ over a run of $1$.
+> > Figure 7.8: [Linear predictors](#def-linear-predictor) without and with an [interaction term](#def-interaction-term). The dashed steps show the rise in $\eta$ over a run of $1$.
 
 > **NOTE:**
 >
-> **Example 7.16 (Curves that are parallel at only one point)** The [linear predictor](#def-linear-predictor) can also be a curve in $x$. Suppose $z \in \{0, 1\}$ and
+> **Example 7.17 (Curves that are parallel at only one point)** The [linear predictor](#def-linear-predictor) can also be a curve in $x$. Suppose $z \in \{0, 1\}$ and
 >
-> $$\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2) \tag{7.23}$$
+> $$\eta(x, z) = x^2 + z \cdot (3 + 4x - x^2) \tag{7.25}$$
 >
 > - When $z = 0$, this curve is the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) $x^2$, whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $2x$.
 > - When $z = 1$, it is the straight line $3 + 4x$, whose derivative is $4$.
 >
-> A curve’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at a given value of $x$ is its derivative there, so two curves are parallel at that value when their derivatives there are equal. Here $2x = 4$ only at $x = 2$. At $x = 2$ the two curves in [Figure 7.8](#fig-parallel-at-one-point) have the same slope, and at every other $x$ they do not.
+> A curve’s [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at a given value of $x$ is its derivative there, so two curves are parallel at that value when their derivatives there are equal. Here $2x = 4$ only at $x = 2$. At $x = 2$ the two curves in [Figure 7.9](#fig-parallel-at-one-point) have the same slope, and at every other $x$ they do not.
 >
 > Being parallel at one point is therefore not enough to rule out an [interaction](#def-interaction). Without an interaction between $x$ and $z$, the two curves have equal slopes at every $x$, so the gap between them never changes.
 >
@@ -1374,9 +1456,9 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > > parallel_plot
 > > ```
 > >
-> > [![A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2.](Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png)](Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png "Figure 7.8: The two curves from Equation 7.23, with tangent lines to the parabola (dashed) at x = 1, 2, and 3")
+> > [![A parabola for z = 0 and a straight line for z = 1, plotted for x from 0 to 4. Dashed tangent lines touch the parabola at x = 1, 2, and 3, where its slopes are 2, 4, and 6. The straight line has slope 4 everywhere, so the two match only at x = 2.](Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png)](Intro-to-GLMs_files/figure-revealjs/parallel-at-one-point-1.png "Figure 7.9: The two curves from Equation 7.25, with tangent lines to the parabola (dashed) at x = 1, 2, and 3")
 > >
-> > Figure 7.8: The two curves from [Equation 7.23](#eq-parallel-at-one-point), with [tangent lines](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) to the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) (dashed) at $x = 1$, $2$, and $3$
+> > Figure 7.9: The two curves from [Equation 7.25](#eq-parallel-at-one-point), with [tangent lines](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) to the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) (dashed) at $x = 1$, $2$, and $3$
 >
 > For a straight line, the rise over the run is the same for every run, and it is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative). For a curve, it depends on the run: on the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola), the rise from $x = 2$ to $x = 3$ is $9 - 4 = 5$, although the derivative at $x = 2$ is $4$. The derivative is what the rise over the run approaches as the run shrinks to zero.
 
@@ -1384,17 +1466,17 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 >
 > *Remark 7.3* (An interaction is not the same as an interaction term). An [interaction term](#def-interaction-term) is a part of the [linear predictor](#def-linear-predictor): a product of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with its own coefficient.
 >
-> An [interaction](#def-interaction), as defined here, is a property of how $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ changes: it is present when the change in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit change in $x_j$ depends on $x_k$. With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, so the two ideas coincide. With any other [link function](#def-link-function), the outcome mean is the [inverse link](#def-inverse-link) applied to $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and the change in that mean per unit change in $x_j$ can depend on $x_k$ even when the linear predictor has no interaction term (see [Example 7.17](#exm-interaction-mean-scale)).
+> An [interaction](#def-interaction), as defined here, is a property of how $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ changes: it is present when the change in $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ per unit change in $x_j$ depends on $x_k$. With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, so the two ideas coincide. With any other [link function](#def-link-function), the outcome mean is the [inverse link](#def-inverse-link) applied to $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and the change in that mean per unit change in $x_j$ can depend on $x_k$ even when the linear predictor has no interaction term (see [Example 7.18](#exm-interaction-mean-scale)).
 
 > **NOTE:**
 >
-> **Example 7.17 (Differences in the mean without an interaction term)** Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate. Suppose a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) has [linear predictor](#def-linear-predictor)
+> **Example 7.18 (Differences in the mean without an interaction term)** Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate. Suppose a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) has [linear predictor](#def-linear-predictor)
 >
-> $$\eta(x, z) = -2 + x + z, \tag{7.24}$$
+> $$\eta(x, z) = -2 + x + z, \tag{7.26}$$
 >
 > with no [interaction term](#def-interaction-term), so that the [outcome](#def-outcome) mean is $\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}$, the [inverse](#def-inverse-link) of the [logit](../chapters/binary-outcome-associations.llms.md#def-logodds) link applied to $\eta(x, z)$.
 >
-> The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. The difference in the mean per unit difference in $x$ is not the same for both values of $z$: it is 0.150 when $z = 0$ (from 0.119 to 0.269) and 0.231 when $z = 1$ (from 0.269 to 0.500). On the scale of the mean, then, the curves for $z = 0$ and $z = 1$ in [Figure 7.9](#fig-interaction-mean-scale) are not parallel, although the linear predictor has no interaction term.
+> The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. The difference in the mean per unit difference in $x$ is not the same for both values of $z$: it is 0.150 when $z = 0$ (from 0.119 to 0.269) and 0.231 when $z = 1$ (from 0.269 to 0.500). On the scale of the mean, then, the curves for $z = 0$ and $z = 1$ in [Figure 7.10](#fig-interaction-mean-scale) are not parallel, although the linear predictor has no interaction term.
 >
 > > **NOTE:**
 > >
@@ -1409,9 +1491,9 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >   ggplot2::labs(x = "Covariate x", y = "Mean of the outcome")
 > > ```
 > >
-> > [![Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 7.9: Mean of the outcome against x for each value of z")
+> > [![Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 7.10: Mean of the outcome against x for each value of z")
 > >
-> > Figure 7.9: Mean of the [outcome](#def-outcome) against $x$ for each value of $z$
+> > Figure 7.10: Mean of the [outcome](#def-outcome) against $x$ for each value of $z$
 
 # 8 Why link functions?
 
@@ -1423,7 +1505,7 @@ So far, we have seen models for Gaussian distributions that vary across subpopul
 
 > **NOTE:**
 >
-> *Solution 8.1*. A straight line for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms ([Definition 7.10](#def-interaction)) until the fitted curve stays in range, but that is hard to get right.
+> *Solution 8.1*. A straight line for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms ([Definition 7.11](#def-interaction)) until the fitted curve stays in range, but that is hard to get right.
 >
 > The link function offers a simpler route. We add all the covariate terms together first, to get the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and then transform once, with the inverse link $g^{-1}$. The link $g$ relates the mean to the linear predictor: $g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Applying $g^{-1}$ to both sides gives:
 >
@@ -1436,7 +1518,7 @@ So far, we have seen models for Gaussian distributions that vary across subpopul
 
 > **NOTE:**
 >
-> *Remark 8.1* (Slopes under a non-identity link). With a non-identity link, interpreting a slope gets harder. A coefficient $\beta_j$ is the change in $g(\mu)$ per unit change in $x_j$, not the change in $\mu$. Even without any interaction terms ([Definition 7.10](#def-interaction)), the change in $\mu$ per unit change in $x_j$ depends on the values of the other covariates, because $g^{-1}$ is not linear.
+> *Remark 8.1* (Slopes under a non-identity link). With a non-identity link, interpreting a slope gets harder. A coefficient $\beta_j$ is the change in $g(\mu)$ per unit change in $x_j$, not the change in $\mu$. Even without any interaction terms ([Definition 7.11](#def-interaction)), the change in $\mu$ per unit change in $x_j$ depends on the values of the other covariates, because $g^{-1}$ is not linear.
 
 > **NOTE:**
 >
@@ -2091,7 +2173,7 @@ When two analyses of the same data disagree, comparing them part by part shows w
 > > | numerical implementation | [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization | 59.12 |
 > > | computation | general-purpose optimizer, [`optim()`](https://rdrr.io/r/stats/optim.html) | 59.12 |
 > > | [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | 59.73 |
-> > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log [link](#def-link-function) ([Table 10.2](#tbl-glm-links)) | 60.08 |
+> > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | [complementary log-log link](#def-cloglog-link) ([Table 10.2](#tbl-glm-links)) | 60.08 |
 > > | [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | dose that kills 90% of the beetles | 68.52 |
 > >
 > > Table 9.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis

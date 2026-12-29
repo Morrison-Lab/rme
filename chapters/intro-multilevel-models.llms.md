@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 22:06:27 (UTC)
+Last modified: 2026-12-29: 22:48:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -913,29 +913,29 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Definition 2.5 (Two-level nested random-effects model)** Suppose $a$ laboratories each analyze $b$ batches, with $r$ replicate measurements per batch. The **two-level nested random-effects model** is
+> **Definition 2.5 (Two-level nested random-effects model)**
 >
-> $$Y_{ijk} \stackrel{\text{def}}{=}\mu + L_i + B_{ij} + \epsilon_{ijk},
+> Suppose $a$ laboratories each analyze $b$ batches, with $r$ replicate measurements per batch. The **two-level nested random-effects model** is
+>
+> $$Y_{ijk} \stackrel{\text{def}}{=}\mu+ L_i + B_{ij} + \varepsilon_{ijk},
 > \tag{2.23}$$
 >
-> where $L_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_L^2\right)\mathclose{}}$ is the effect of laboratory $i$, $B_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_B^2\right)\mathclose{}}$ is the effect of batch $j$ within laboratory $i$, $\epsilon_{ijk} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is the replicate error, and all three sets of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
-
-By the same argument as [Theorem 2.3](#thm-ems-one-way), the expected mean squares of the nested ANOVA are ${\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}} = br\sigma_L^2 + r\sigma_B^2 + \sigma^2$, ${\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}} = r\sigma_B^2 + \sigma^2$, and ${\mathbb{E}\mathopen{}\left[\text{MS}_E\right]\mathclose{}} = \sigma^2$ [\[1\]](#ref-rocke2021epi204). So the correct $F$ test for laboratories divides $\text{MS}_L$ by $\text{MS}_B$, not by $\text{MS}_E$.
+> where $L_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_L^2\right)\mathclose{}}$ is the effect of laboratory $i$, $B_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_B^2\right)\mathclose{}}$ is the effect of batch $j$ within laboratory $i$, $\varepsilon_{ijk} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is the [error](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of measurement $k$ of that batch, and all three sets of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
 > **NOTE:**
 >
-> **Example 2.10 (A cooperative trial)** The `coop` data in the `MASS` package [\[8\]](#ref-venables2002modern) come from a cooperative trial in which $a = 6$ laboratories each analyzed $b = 3$ batches, a month apart, with $r = 2$ replicates per batch. We use the measurements of specimen `S1`:
+> **Example 2.10 (A cooperative trial)**
+>
+> The `coop` data in the `MASS` package [\[8\]](#ref-venables2002modern) come from a cooperative trial in which $a = 6$ laboratories each analyzed $b = 3$ batches, a month apart, with $r = 2$ replicates per batch. We use the measurements of specimen `S1`:
 >
 > Show R code
 >
 > ``` downlit
 > coop2 <- subset(MASS::coop, Spc == "S1")
-> anova(lm(Conc ~ Lab + Lab:Bat, data = coop2))
+> head(coop2)
 > ```
 >
-> The `Lab:Bat` term is the batch-within-laboratory effect. The $F$ statistic that [`anova()`](https://rdrr.io/r/stats/anova.html) prints for `Lab` uses $\text{MS}_E$ as its denominator, which is wrong here; the correct statistic is $F = 0.37804 / 0.01703 \approx 22.2$ on $(5, 12)$ degrees of freedom.
->
-> The equivalent [mixed model](#def-mixed-model) has a random intercept for each laboratory and for each batch within each laboratory:
+> The [mixed model](#def-mixed-model) for these data has a [random effect](#def-random-effect) for each laboratory and for each batch within each laboratory:
 >
 > Show R code
 >
@@ -944,11 +944,233 @@ By the same argument as [Theorem 2.3](#thm-ems-one-way), the expected mean squa
 > VarCorr(coop_lmer) |> as.data.frame()
 > ```
 >
-> The estimated variance components are $\hat{\sigma}^2 \approx 0.0063$ (same-day replicates), $\hat{\sigma}_B^2 \approx 0.0054$ (batches a month apart), and $\hat{\sigma}_L^2 \approx 0.0602$ (laboratories). Most of the variation in the measurements comes from differences between laboratories.
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance components](#def-variance-components) are:
+>
+> - $\hat{\sigma}^2\approx 0.0063$ for same-day replicates
+> - $\hat{\sigma}_B^2 \approx 0.0054$ for batches a month apart
+> - $\hat{\sigma}_L^2 \approx 0.0602$ for laboratories
+>
+> Most of the variation in the measurements comes from differences between laboratories.
 
 > **NOTE:**
 >
-> **Theorem 2.4 (The covariance in the nested model depends on whether two measurements share a laboratory and a batch)** In the [two-level nested random-effects model](#def-nested-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
+> **Definition 2.6 (Mean squares of a nested analysis of variance)**
+>
+> Take an [analysis of variance](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) with [nested effects](#def-nested-effects), in the notation of the [two-level nested random-effects model](#def-nested-re). Let ${{\bar{Y}}_{ij\cdot}}$, ${{\bar{Y}}_{i\cdot\cdot}}$, and ${{\bar{Y}}_{\cdot\cdot\cdot}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of one batch, of one laboratory, and of all the measurements. The **mean squares of the nested analysis of variance** are the [mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) between laboratories, between the batches of a laboratory, and between the measurements of a batch [\[1\]](#ref-rocke2021epi204):
+>
+> $$\begin{aligned}
+> \text{MS}_L &\stackrel{\text{def}}{=}\frac{br}{a-1}\sum_{i=1}^{a} {\mathopen{}\left({{\bar{Y}}_{i\cdot\cdot}} - {{\bar{Y}}_{\cdot\cdot\cdot}}\right)\mathclose{}}^{2}
+> \\
+> \text{MS}_B &\stackrel{\text{def}}{=}\frac{r}{a(b-1)}\sum_{i=1}^{a}\sum_{j=1}^{b} {\mathopen{}\left({{\bar{Y}}_{ij\cdot}} - {{\bar{Y}}_{i\cdot\cdot}}\right)\mathclose{}}^{2}
+> \\
+> \text{MS}_E &\stackrel{\text{def}}{=}\frac{1}{ab(r-1)}\sum_{i=1}^{a}\sum_{j=1}^{b}\sum_{k=1}^{r} {\mathopen{}\left(Y_{ijk} - {{\bar{Y}}_{ij\cdot}}\right)\mathclose{}}^{2}
+> \end{aligned}
+> \tag{2.24}$$
+
+> **NOTE:**
+>
+> **Example 2.11 (Mean squares of the cooperative trial)**
+>
+> The [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the 18 batches and the 6 laboratories in [Example 2.10](#exm-coop) give the first two [mean squares](#def-nested-mean-squares), and the [sample variances](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) within the batches give the third:
+>
+> Show R code
+>
+> ``` downlit
+> coop_batches <- coop2 |>
+>   dplyr::summarize(
+>     .by = c("Lab", "Bat"),
+>     batch_mean = mean(Conc),
+>     batch_var = var(Conc)
+>   )
+> coop_labs <- coop_batches |>
+>   dplyr::summarize(
+>     .by = "Lab",
+>     lab_mean = mean(batch_mean),
+>     lab_var = var(batch_mean)
+>   )
+> coop_ms_lab <- 3 * 2 * var(coop_labs$lab_mean)
+> coop_ms_batch <- 2 * mean(coop_labs$lab_var)
+> coop_ms_error <- mean(coop_batches$batch_var)
+> c(laboratories = coop_ms_lab, batches = coop_ms_batch, error = coop_ms_error)
+> #> laboratories      batches        error 
+> #>   0.37804278   0.01703333   0.00629722
+> ```
+>
+> The [analysis of variance](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) that R prints has the same three numbers under `Mean Sq`, where the `Lab:Bat` term is the batch-within-laboratory effect:
+>
+> Show R code
+>
+> ``` downlit
+> lm(Conc ~ Lab + Lab:Bat, data = coop2) |> anova()
+> ```
+
+> **NOTE:**
+>
+> **Theorem 2.4 (The expected mean square between the measurements of a batch is their variance)** In the [two-level nested random-effects model](#def-nested-re), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [mean square](#def-nested-mean-squares) between the measurements of a batch is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ of the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise):
+>
+> $${\mathbb{E}\mathopen{}\left[\text{MS}_E\right]\mathclose{}} = \sigma^2
+> \tag{2.25}$$
+
+> **NOTE:**
+>
+> *Proof*. The $ab$ batches are the groups of a [one-way random-effects model](#def-one-way-re) with $r$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in each group: the part $L_i + B_{ij}$ is the same for every outcome in a batch. The proof of [Theorem 2.2](#thm-ems-within) uses only that property of the groups and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ of the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise), so it applies with $ab$ groups in place of $a$ and $r$ outcomes in place of $m$.
+
+> **NOTE:**
+>
+> **Example 2.12 (Replicates of a batch in the cooperative trial)**
+>
+> In [Example 2.11](#exm-nested-mean-squares), the [mean square](#def-nested-mean-squares) between the measurements of a batch is about 0.0063. [Theorem 2.4](#thm-ems-nested-error) says that this number [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\sigma^2$ without [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias). It agrees with the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) 0.0063 in [Example 2.10](#exm-coop).
+
+> **NOTE:**
+>
+> **Theorem 2.5 (The expected batch mean square adds the batch variance times the batch size)** In the [two-level nested random-effects model](#def-nested-re), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [mean square](#def-nested-mean-squares) between the batches of a laboratory is $r$ times the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_B^2$ between batches, plus the variance $\sigma^2$ of the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_{ijk}$:
+>
+> $${\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}} = r\sigma_B^2 + \sigma^2
+> \tag{2.26}$$
+
+> **NOTE:**
+>
+> *Proof*. Averaging the model over the $r$ measurements of a batch gives ${{\bar{Y}}_{ij\cdot}} = \mu+ L_i + B_{ij} + {{\bar{\varepsilon}}_{ij\cdot}}$. The part $\mu+ L_i$ is the same for each of the $b$ batches of laboratory $i$, so it does not change the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) $s_i^2$ of its batch [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). The other part, $B_{ij} + {{\bar{\varepsilon}}_{ij\cdot}}$, is [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) across batches, with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(B_{ij} + {{\bar{\varepsilon}}_{ij\cdot}}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(B_{ij}\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\bar{\varepsilon}}_{ij\cdot}}\right)\mathclose{}}
+> && \text{(sum of independent terms)}
+> \\
+> &= \sigma_B^2 + \frac{\sigma^2}{r}
+> && \text{(variance of a sample mean)}
+> \end{aligned}
+> \tag{2.27}$$
+>
+> A sample variance is an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased), so ${\mathbb{E}\mathopen{}\left[s_i^2\right]\mathclose{}}$ is this variance. Then:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[r \cdot\frac{1}{a}\sum_{i=1}^{a} s_i^2\right]\mathclose{}}
+> && \text{(definition)}
+> \\
+> &= r \cdot\frac{1}{a}\sum_{i=1}^{a} {\mathbb{E}\mathopen{}\left[s_i^2\right]\mathclose{}}
+> && \text{(linearity of expectation)}
+> \\
+> &= r \cdot{\frac{1}{a}\sum_{i=1}^{a} \mathopen{}\left(\sigma_B^2 + \frac{\sigma^2}{r}\right)\mathclose{}}
+> && \text{(each } s_i^2 \text{ is unbiased)}
+> \\
+> &= r \mathopen{}\left(\sigma_B^2 + \frac{\sigma^2}{r}\right)\mathclose{}
+> && \text{(average of equal terms)}
+> \\
+> &= r\sigma_B^2 + \sigma^2
+> && \text{(distribute)}
+> \end{aligned}
+> \tag{2.28}$$
+
+> **NOTE:**
+>
+> **Example 2.13 (Batches of a laboratory in the cooperative trial)**
+>
+> If the [variance components](#def-variance-components) equal their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Example 2.10](#exm-coop), then [Theorem 2.5](#thm-ems-nested-batch) gives:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}}
+> &= 2 \cdot 0.0054 + 0.0063
+> && \text{(substitute)}
+> \\
+> &= 0.0108 + 0.0063
+> && \text{(multiply)}
+> \\
+> &= 0.0171
+> && \text{(add)}
+> \end{aligned}
+> \tag{2.29}$$
+>
+> The batch [mean square](#def-nested-mean-squares) in [Example 2.11](#exm-nested-mean-squares) is about 0.017, next to 0.0171 here.
+
+> **NOTE:**
+>
+> **Theorem 2.6 (The expected laboratory mean square adds the measurements per laboratory times the laboratory variance)** In the [two-level nested random-effects model](#def-nested-re), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [mean square](#def-nested-mean-squares) between laboratories is $br$ times the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_L^2$ between laboratories, plus the mean of the mean square between batches:
+>
+> $${\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}} = br\sigma_L^2 + r\sigma_B^2 + \sigma^2
+> \tag{2.30}$$
+
+> **NOTE:**
+>
+> *Proof*. Averaging the model over the $br$ measurements of laboratory $i$ gives ${{\bar{Y}}_{i\cdot\cdot}} = \mu+ L_i + {{\bar{B}}_{i\cdot}} + {{\bar{\varepsilon}}_{i\cdot\cdot}}$. These [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) are [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) across laboratories, with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left({{\bar{Y}}_{i\cdot\cdot}}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(L_i\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\bar{B}}_{i\cdot}}\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\bar{\varepsilon}}_{i\cdot\cdot}}\right)\mathclose{}}
+> \\ &\quad \text{(sum of independent terms)}
+> \\
+> &= \sigma_L^2 + \frac{\sigma_B^2}{b} + \frac{\sigma^2}{br}
+> \\ &\quad \text{(variances of sample means of } b \text{ and } br \text{ terms)}
+> \end{aligned}
+> \tag{2.31}$$
+>
+> The laboratory [mean square](#def-nested-mean-squares) is $br$ times the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $a$ laboratory [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), and a sample variance is an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased), so:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}}
+> &= br \cdot{\operatorname{Var}\mathopen{}\left({{\bar{Y}}_{i\cdot\cdot}}\right)\mathclose{}}
+> && \text{(sample variance is unbiased)}
+> \\
+> &= br \mathopen{}\left(\sigma_L^2 + \frac{\sigma_B^2}{b} + \frac{\sigma^2}{br}\right)\mathclose{}
+> && \text{(variance of a laboratory mean)}
+> \\
+> &= br\sigma_L^2 + r\sigma_B^2 + \sigma^2
+> && \text{(distribute)}
+> \end{aligned}
+> \tag{2.32}$$
+
+> **NOTE:**
+>
+> **Example 2.14 (Laboratories in the cooperative trial)**
+>
+> Each laboratory in [Example 2.10](#exm-coop) has $br = 6$ measurements. If the [variance components](#def-variance-components) equal their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), then [Theorem 2.6](#thm-ems-nested-top) gives:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}}
+> &= 6 \cdot 0.0602 + 0.0171
+> && \text{(substitute)}
+> \\
+> &= 0.3612 + 0.0171
+> && \text{(multiply)}
+> \\
+> &= 0.3783
+> && \text{(add)}
+> \end{aligned}
+> \tag{2.33}$$
+>
+> The laboratory [mean square](#def-nested-mean-squares) in [Example 2.11](#exm-nested-mean-squares) is about 0.378, next to 0.3783 here.
+
+> **NOTE:**
+>
+> **Corollary 2.3 (The laboratory and batch mean squares have equal means exactly when laboratories do not vary)** In the [two-level nested random-effects model](#def-nested-re), [Theorem 2.6](#thm-ems-nested-top) and [Theorem 2.5](#thm-ems-nested-batch) imply that the [mean squares](#def-nested-mean-squares) between laboratories and between batches have the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) exactly when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_L^2$ between laboratories is zero:
+>
+> $$\mathopen{}\left({\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}}\right)\mathclose{} \iff \mathopen{}\left(\sigma_L^2 = 0\right)\mathclose{}
+> \tag{2.34}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}}
+> &= \mathopen{}\left(br\sigma_L^2 + r\sigma_B^2 + \sigma^2\right)\mathclose{} - \mathopen{}\left(r\sigma_B^2 + \sigma^2\right)\mathclose{}
+> \\ &\quad \text{(expected mean squares)}
+> \\
+> &= br\sigma_L^2
+> \\ &\quad \text{(cancel } r\sigma_B^2 + \sigma^2 \text{)}
+> \end{aligned}
+> \tag{2.35}$$
+>
+> Both $b$ and $r$ are positive, so this [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is zero exactly when $\sigma_L^2 = 0$.
+
+> **NOTE:**
+>
+> **Example 2.15 (The** $F$ statistic for laboratories in the cooperative trial)
+>
+> In [Example 2.11](#exm-nested-mean-squares), the $F$ [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) that [`anova()`](https://rdrr.io/r/stats/anova.html) prints for `Lab` is 60. It has $\text{MS}_E$ as its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), which is wrong here. According to [Corollary 2.3](#cor-nested-f-denominator), the denominator is $\text{MS}_B$ [\[1\]](#ref-rocke2021epi204), so the $F$ statistic is $0.378 / 0.017 \approx 22.2$ on 5 and 12 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist).
+
+> **NOTE:**
+>
+> **Theorem 2.7 (The covariance in the nested model depends on whether two measurements share a laboratory and a batch)** In the [two-level nested random-effects model](#def-nested-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
 >
 > $${\operatorname{Cov}\mathopen{}\left(Y_{ijk}, Y_{i'j'k'}\right)\mathclose{}} =
 > \begin{cases}
@@ -960,7 +1182,7 @@ By the same argument as [Theorem 2.3](#thm-ems-one-way), the expected mean squa
 > \\
 > 0 & \text{if } i' \ne i
 > \end{cases}
-> \tag{2.24}$$
+> \tag{2.36}$$
 
 > **NOTE:**
 >
@@ -968,24 +1190,24 @@ By the same argument as [Theorem 2.3](#thm-ems-one-way), the expected mean squa
 >
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(Y_{ijk}, Y_{i'j'k'}\right)\mathclose{}}
-> &= {\operatorname{Cov}\mathopen{}\left(\mu+ L_i + B_{ij} + \epsilon_{ijk},\ \mu+ L_{i'} + B_{i'j'} + \epsilon_{i'j'k'}\right)\mathclose{}}
+> &= {\operatorname{Cov}\mathopen{}\left(\mu+ L_i + B_{ij} + \varepsilon_{ijk},\ \mu+ L_{i'} + B_{i'j'} + \varepsilon_{i'j'k'}\right)\mathclose{}}
 > \\ &\quad \text{(model)}
 > \\
-> &= {\operatorname{Cov}\mathopen{}\left(L_i + B_{ij} + \epsilon_{ijk},\ L_{i'} + B_{i'j'} + \epsilon_{i'j'k'}\right)\mathclose{}}
+> &= {\operatorname{Cov}\mathopen{}\left(L_i + B_{ij} + \varepsilon_{ijk},\ L_{i'} + B_{i'j'} + \varepsilon_{i'j'k'}\right)\mathclose{}}
 > \\ &\quad \text{(drop } \mu\text{)}
 > \\
-> &= {\operatorname{Cov}\mathopen{}\left(L_i, L_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(B_{ij}, B_{i'j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\epsilon_{ijk}, \epsilon_{i'j'k'}\right)\mathclose{}}
+> &= {\operatorname{Cov}\mathopen{}\left(L_i, L_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(B_{ij}, B_{i'j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\varepsilon_{ijk}, \varepsilon_{i'j'k'}\right)\mathclose{}}
 > \\ &\quad \text{(cross terms are 0)}
 > \end{aligned}
-> \tag{2.25}$$
+> \tag{2.37}$$
 >
 > Each of these three covariances is a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) if its two terms are the same [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and 0 otherwise:
 >
 > - ${\operatorname{Cov}\mathopen{}\left(L_i, L_{i'}\right)\mathclose{}}$ is $\sigma_L^2$ if $i' = i$, and 0 otherwise;
 > - ${\operatorname{Cov}\mathopen{}\left(B_{ij}, B_{i'j'}\right)\mathclose{}}$ is $\sigma_B^2$ if $i' = i$ and $j' = j$, and 0 otherwise;
-> - ${\operatorname{Cov}\mathopen{}\left(\epsilon_{ijk}, \epsilon_{i'j'k'}\right)\mathclose{}}$ is $\sigma^2$ if the two measurements are the same one, and 0 otherwise.
+> - ${\operatorname{Cov}\mathopen{}\left(\varepsilon_{ijk}, \varepsilon_{i'j'k'}\right)\mathclose{}}$ is $\sigma^2$ if the two measurements are the same one, and 0 otherwise.
 >
-> Adding the three covariances in each case of [Equation 2.24](#eq-nested-re-cov):
+> Adding the three covariances in each case of [Equation 2.36](#eq-nested-re-cov):
 >
 > - **Same measurement:** all three are variances, which gives $\sigma_L^2 + \sigma_B^2 + \sigma^2$.
 > - **Same batch, different measurements:** the error covariance is 0, which leaves $\sigma_L^2 + \sigma_B^2$.
@@ -994,9 +1216,9 @@ By the same argument as [Theorem 2.3](#thm-ems-one-way), the expected mean squa
 
 > **NOTE:**
 >
-> **Example 2.11 (Correlations in the cooperative trial)**
+> **Example 2.16 (Correlations in the cooperative trial)**
 >
-> The first case of [Theorem 2.4](#thm-nested-re-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement, which is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.10](#exm-coop), this sum is:
+> The first case of [Theorem 2.7](#thm-nested-re-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement, which is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.10](#exm-coop), this sum is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y_{ijk}\right)\mathclose{}}
@@ -1009,7 +1231,7 @@ By the same argument as [Theorem 2.3](#thm-ems-one-way), the expected mean squa
 > &= 0.0719
 > && \text{(add)}
 > \end{aligned}
-> \tag{2.26}$$
+> \tag{2.38}$$
 >
 > Dividing each [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) by this variance gives the [correlations](https://morrison-lab.github.io/pds/covariance.html#def-correlation):
 >
@@ -1025,12 +1247,12 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **NOTE:**
 >
-> **Definition 2.6 (Two-way crossed random-effects model)**
+> **Definition 2.7 (Two-way crossed random-effects model)**
 >
 > Suppose that each of $b$ penicillin solutions is measured once on each of $a$ plates. Let $Y_{ij}$ be the measurement of solution $j$ on plate $i$. The **two-way [crossed random-effects](#def-crossed-effects) model** is [\[9\]](#ref-wiktionary_two-way), [\[10\]](#ref-wiktionary_crossed), [\[11\]](#ref-wiktionary_model):
 >
 > $$Y_{ij} \stackrel{\text{def}}{=}\mu+ P_i + S_j + \epsilon_{ij}
-> \tag{2.27}$$
+> \tag{2.39}$$
 >
 > where:
 >
@@ -1041,7 +1263,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **NOTE:**
 >
-> **Example 2.12 (Variance components of the penicillin assay)** We fit the [crossed model](#def-crossed-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 1.6](#exm-crossed-effects). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the diameter, in millimeters, of the zone around the penicillin where the bacteria did not grow:
+> **Example 2.17 (Variance components of the penicillin assay)** We fit the [crossed model](#def-crossed-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 1.6](#exm-crossed-effects). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the diameter, in millimeters, of the zone around the penicillin where the bacteria did not grow:
 >
 > Show R code
 >
@@ -1104,13 +1326,13 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > &= \sigma_P^2
 > && \text{(variance of } P_1 \text{)}
 > \end{aligned}
-> \tag{2.28}$$
+> \tag{2.40}$$
 >
 > The two measurements share only the plate effect, so their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the plate effect.
 
 > **NOTE:**
 >
-> **Theorem 2.5 (The covariance in the crossed model depends on which effects two measurements share)** In the [two-way crossed random-effects model](#def-crossed-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
+> **Theorem 2.8 (The covariance in the crossed model depends on which effects two measurements share)** In the [two-way crossed random-effects model](#def-crossed-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
 >
 > $${\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{i'j'}\right)\mathclose{}} =
 > \begin{cases}
@@ -1122,7 +1344,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > \\
 > 0 & \text{if } i' \ne i,\ j' \ne j
 > \end{cases}
-> \tag{2.29}$$
+> \tag{2.41}$$
 
 > **NOTE:**
 >
@@ -1139,7 +1361,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > &= {\operatorname{Cov}\mathopen{}\left(P_i, P_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(S_j, S_{j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\epsilon_{ij}, \epsilon_{i'j'}\right)\mathclose{}}
 > && \text{(cross terms are 0)}
 > \end{aligned}
-> \tag{2.30}$$
+> \tag{2.42}$$
 >
 > Each of these three covariances is a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) if its two terms are the same [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and 0 otherwise:
 >
@@ -1147,13 +1369,13 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > - ${\operatorname{Cov}\mathopen{}\left(S_j, S_{j'}\right)\mathclose{}}$ is $\sigma_S^2$ if $j' = j$, and 0 otherwise;
 > - ${\operatorname{Cov}\mathopen{}\left(\epsilon_{ij}, \epsilon_{i'j'}\right)\mathclose{}}$ is $\sigma^2$ if $i' = i$ and $j' = j$, and 0 otherwise.
 >
-> Adding the three covariances in each case gives [Equation 2.29](#eq-crossed-re-cov).
+> Adding the three covariances in each case gives [Equation 2.41](#eq-crossed-re-cov).
 
 > **NOTE:**
 >
-> **Example 2.13 (Correlations in the penicillin assay)**
+> **Example 2.18 (Correlations in the penicillin assay)**
 >
-> By [Theorem 2.5](#thm-crossed-re-cov), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.12](#exm-crossed-re), this sum is:
+> By [Theorem 2.8](#thm-crossed-re-cov), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.17](#exm-crossed-re), this sum is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}}
@@ -1166,7 +1388,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > &= 4.75
 > && \text{(add)}
 > \end{aligned}
-> \tag{2.31}$$
+> \tag{2.43}$$
 >
 > Dividing each covariance by this variance gives the correlations:
 >

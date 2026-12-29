@@ -570,32 +570,60 @@ text-align: center;
 {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, b''(\theta)
 \tag{11}\]</span></span></p>
 </div>
-</section><section class="slide level2"><div id="exm-edf-mean-variance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Means and variances from <span class="math inline">\(b(\theta)\)</span>)</strong></span> We apply <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a> to the distributions in <a href="#/exm-edf-poisson-bernoulli" class="quarto-xref">Example&nbsp;1</a> and <a href="#/exm-edf-gaussian" class="quarto-xref">Example&nbsp;2</a>.</p>
-<ul>
-<li><p><strong>Gaussian</strong>, with <span class="math inline">\(b(\theta) = \theta^2/2\)</span> and <span class="math inline">\(\phi = \sigma^2\)</span>: <span class="math inline">\(b'(\theta) = \theta = \mu\)</span> and <span class="math inline">\(b''(\theta) = 1\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \sigma^2 \cdot 1 = \sigma^2\)</span>. With <span class="math inline">\(\mu = 2\)</span> and <span class="math inline">\(\sigma^2 = 4\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 2\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 4\)</span>.</p></li>
-<li><p><strong>Poisson</strong>, with <span class="math inline">\(b(\theta) = e^\theta\)</span> and <span class="math inline">\(\phi = 1\)</span>: <span class="math inline">\(b'(\theta) = b''(\theta) = e^\theta\)</span>. With <span class="math inline">\(\mu = 3\)</span>, so that <span class="math inline">\(\theta = {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = e^{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}} = 3\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 1 \cdot e^{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}} = 3\)</span>.</p></li>
-</ul>
-<p>For the <strong>Bernoulli</strong> distribution, <span class="math inline">\(b(\theta) = {\operatorname{log}\mathopen{}\left\{1 + e^\theta\right\}\mathclose{}}\)</span> and <span class="math inline">\(\phi = 1\)</span>, so:</p>
-<p><span id="eqn-8b3276fd" class="equation-anchor-auto"><span class="math display">\[
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: b is the function in the exponential dispersion family's density --><div id="exm-edf-mean-variance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Means and variances of the Gaussian, Poisson, and Bernoulli distributions)</strong></span> &nbsp;</p>
+<!-- no-figure: the example differentiates three functions and evaluates each at one point -->
+<p>We apply <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a> to the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> in <a href="#/exm-edf-poisson-bernoulli" class="quarto-xref">Example&nbsp;1</a> and <a href="#/exm-edf-gaussian" class="quarto-xref">Example&nbsp;2</a>.</p>
+<p>For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>, <span class="math inline">\(b(\theta) = \theta^2/2\)</span> and <span class="math inline">\(\phi = \sigma^2\)</span>, so:</p>
+<p><span id="eq-edf-gaussian-derivs"><span class="math display">\[
+\begin{aligned}
+b'(\theta) &amp;= \theta
+&amp;&amp; \text{(power rule)}
+\\ b''(\theta) &amp;= 1
+&amp;&amp; \text{(power rule)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p>With <span class="math inline">\(\mu= 2\)</span> and <span class="math inline">\(\sigma^2= 4\)</span>, the <a href="#/def-natural-parameter">natural parameter</a> is <span class="math inline">\(\theta= 2\)</span>. Then the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> is <span class="math inline">\(b'(2) = 2\)</span> and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is <span class="math inline">\(4 \cdot 1 = 4\)</span>.</p>
+<p>For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a>, <span class="math inline">\(b(\theta) = {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\)</span> and <span class="math inline">\(\phi = 1\)</span>, so:</p>
+<p><span id="eq-edf-poisson-derivs"><span class="math display">\[
+\begin{aligned}
+b'(\theta) &amp;= {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}
+&amp;&amp; \text{(derivative of the exponential)}
+\\ b''(\theta) &amp;= {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}
+&amp;&amp; \text{(derivative of the exponential)}
+\end{aligned}
+\tag{13}\]</span></span></p>
+<p>With <span class="math inline">\(\mu= 3\)</span>, the natural parameter is <span class="math inline">\(\theta= {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}\)</span>. Then the mean is <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}} = 3\)</span> and the variance is <span class="math inline">\(1 \cdot 3 = 3\)</span>.</p>
+<p>For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a>, <span class="math inline">\(b(\theta) = {\operatorname{log}\mathopen{}\left\{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right\}\mathclose{}}\)</span> and <span class="math inline">\(\phi = 1\)</span>, so:</p>
+<p><span id="eq-edf-bernoulli-derivs"><span class="math display">\[
 \begin{aligned}
 b'(\theta)
-&amp;= \frac{e^\theta}{1 + e^\theta}
+&amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
 &amp;&amp; \text{(chain rule for the logarithm)}
-\\ &amp;= \operatorname{expit}(\theta)
-&amp;&amp; \text{(definition of } \operatorname{expit}\text{)}
-\\ b''(\theta)
-&amp;= \frac{e^\theta (1 + e^\theta) - e^\theta e^\theta}{(1 + e^\theta)^2}
-&amp;&amp; \text{(quotient rule)}
-\\ &amp;= \frac{e^\theta}{(1 + e^\theta)^2}
-&amp;&amp; \text{(cancel } e^{2\theta}\text{)}
-\\ &amp;= \frac{e^\theta}{1 + e^\theta} \cdot \frac{1}{1 + e^\theta}
-&amp;&amp; \text{(write the fraction as a product of two fractions)}
-\\ &amp;= \operatorname{expit}(\theta)\mathopen{}\left(1 - \operatorname{expit}(\theta)\right)\mathclose{}
-&amp;&amp; \text{(since } \textstyle 1 - \frac{e^\theta}{1 + e^\theta} = \frac{1}{1 + e^\theta}\text{)}
+\\ &amp;= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}}
+&amp;&amp; \text{(first expression for expit)}
 \end{aligned}
-\]</span></span></p>
-<p>With <span class="math inline">\(\pi = 0.25\)</span>, so that <span class="math inline">\(\theta = \operatorname{logit}(0.25)\)</span> and <span class="math inline">\(\operatorname{expit}(\theta) = 0.25\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 0.25\)</span> and <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.25 \cdot 0.75 = 0.1875\)</span>.</p>
+\tag{14}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule" class="cross-site-xref">quotient rule</a> then gives the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a>:</p>
+<p><span id="eq-edf-bernoulli-second-deriv"><span class="math display">\[
+\begin{aligned}
+b''(\theta)
+&amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}} \mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{} - {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
+&amp;&amp; \text{(quotient rule)}
+\\ &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
+&amp;&amp; \text{(distribute)}
+\\ &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
+&amp;&amp; \text{(cancel)}
+\\ &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}} \cdot \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
+&amp;&amp; \text{(split into two fractions)}
+\\ &amp;= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} \cdot \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
+&amp;&amp; \text{(expression for expit)}
+\\ &amp;= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} \mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;&amp; \text{(complement of expit)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>The last step holds because <span class="math inline">\(1 - {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} = \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}\)</span>.</p>
+<p>With <span class="math inline">\(\pi= 0.25\)</span>, the natural parameter is <span class="math inline">\(\theta= {\operatorname{logit}\mathopen{}\left\{0.25\right\}\mathclose{}}\)</span>, so <span class="math inline">\({\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} = 0.25\)</span>. Then the mean is 0.25 and the variance is <span class="math inline">\(0.25 \cdot 0.75 = 0.1875\)</span>.</p>
 <p>Each result matches the familiar mean and variance of that distribution.</p>
 </div>
 </section><section class="slide level2"><div id="def-variance-function" class="theorem definition">
@@ -712,67 +740,75 @@ Figure&nbsp;1: <a href="#/def-variance-function">Variance functions</a> of the <
 <p><span class="theorem-title"><strong>Definition 5 (Canonical link)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: states the canonical link in this chapter's exponential dispersion family notation (rme#1523) -->
 <p>In an exponential dispersion family (<a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1</a>), the <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link" class="cross-site-xref">canonical link</a></strong> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> <span class="math inline">\(g(\cdot)\)</span> that sets the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> equal to the <a href="#/def-natural-parameter">natural parameter</a> <span class="citation" data-cites="dobson4e dunn2018generalized wiktionary_canonical wiktionary_link"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
-<p><span id="eq-canonical-link"><span class="math display">\[{g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}\theta \tag{12}\]</span></span></p>
+<p><span id="eq-canonical-link"><span class="math display">\[{g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}\theta \tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-canonical-link-inverse" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (The canonical link inverts <span class="math inline">\(b'\)</span>)</strong></span> In an exponential dispersion family (<a href="#/def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1</a>) that satisfies the conditions of <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a>, with <span class="math inline">\(b''(\theta) &gt; 0\)</span> for every <span class="math inline">\(\theta\)</span>, the canonical link is the inverse of <span class="math inline">\(b'\)</span>:</p>
-<p><span id="eqn-e66e0987" class="equation-anchor-auto"><span class="math display">\[
-g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
-\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 2 (The canonical link is the inverse of the first derivative of <span class="math inline">\(b\)</span>)</strong></span> Suppose that an <a href="#/def-exponential-dispersion-family">exponential dispersion family</a> satisfies the conditions of <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a>, and that the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> <span class="math inline">\(b''(\theta)\)</span> is positive for every <span class="math inline">\(\theta\)</span>. Then the <a href="#/def-canonical-link">canonical link</a> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse</a> of the first <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> <span class="math inline">\(b\)</span>:</p>
+<p><span id="eq-canonical-link-inverse"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}
+\tag{17}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(b''(\theta) &gt; 0\)</span> for every <span class="math inline">\(\theta\)</span>, <span class="math inline">\(b'\)</span> is strictly increasing, so it has an inverse <span class="math inline">\({\mathopen{}\left(b'\right)\mathclose{}}^{-1}\)</span> on its range. By <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a>:</p>
-<p><span id="eqn-aec65a8d" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(b''(\theta) &gt; 0\)</span> for every <span class="math inline">\(\theta\)</span>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(b'\)</span> is strictly increasing, <!-- check-term-links: allow: strict monotonicity, not a strict inequality --> so it has an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse</a> <span class="math inline">\({\mathopen{}\left(b'\right)\mathclose{}}^{-1}\)</span> on its range. Start from the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> in <a href="#/thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1</a>:</p>
+<p><span id="eq-prf-canonical-link-inverse"><span class="math display">\[
 \begin{aligned}
-\mu &amp;= b'(\theta)
+\mu&amp;= b'(\theta)
 &amp;&amp; \text{(mean of an exponential dispersion family)}
-\\ {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu) &amp;= \theta
+\\ {\mathopen{}\left(b'\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{} &amp;= \theta
 &amp;&amp; \text{(apply } {\mathopen{}\left(b'\right)\mathclose{}}^{-1} \text{ to both sides)}
-\\ &amp;= g(\mu)
+\\ &amp;= {g\mathopen{}\left(\mu\right)\mathclose{}}
 &amp;&amp; \text{(definition of the canonical link)}
 \end{aligned}
-\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
-<aside class="notes"><p>The condition <span class="math inline">\(b''(\theta) &gt; 0\)</span> holds for any distribution whose variance <span class="math inline">\(\phi\, b''(\theta)\)</span> is positive, that is, any distribution that is not concentrated at a single value.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside></section><section class="slide level2"><div id="exm-canonical-links" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Canonical links of three families)</strong></span> We apply <a href="#/thm-canonical-link-inverse" class="quarto-xref">Theorem&nbsp;2</a>, using <span class="math inline">\(b'(\theta)\)</span> from <a href="#/exm-edf-mean-variance" class="quarto-xref">Example&nbsp;3</a>.</p>
-<ul>
-<li><p><strong>Gaussian</strong>: <span class="math inline">\(b'(\theta) = \theta\)</span>, so <span class="math inline">\({\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu) = \mu\)</span>, and the canonical link is the identity link <span class="math inline">\(g(\mu) = \mu\)</span>.</p></li>
-<li><p><strong>Poisson</strong>: <span class="math inline">\(\mu = b'(\theta) = e^\theta\)</span>, so <span class="math inline">\(\theta = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>, and the canonical link is the log link <span class="math inline">\(g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>. At <span class="math inline">\(\mu = 3\)</span>, <span class="math inline">\(g(3) = {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \approx 1.0986\)</span>.</p></li>
-</ul>
-<p>For the <strong>Bernoulli</strong> distribution, we solve <span class="math inline">\(\mu = b'(\theta) = \operatorname{expit}(\theta)\)</span> for <span class="math inline">\(\theta\)</span>:</p>
-<p><span id="eqn-d2deb7c8" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mu &amp;= \frac{e^\theta}{1 + e^\theta}
-&amp;&amp; \text{(definition of } \operatorname{expit}\text{)}
-\\ \mu (1 + e^\theta) &amp;= e^\theta
-&amp;&amp; \text{(multiply both sides by } 1 + e^\theta\text{)}
-\\ \mu + \mu e^\theta &amp;= e^\theta
-&amp;&amp; \text{(distribute)}
-\\ \mu &amp;= e^\theta - \mu e^\theta
-&amp;&amp; \text{(subtract } \mu e^\theta \text{ from both sides)}
-\\ &amp;= e^\theta (1 - \mu)
-&amp;&amp; \text{(factor out } e^\theta\text{)}
-\\ \frac{\mu}{1 - \mu} &amp;= e^\theta
-&amp;&amp; \text{(divide by } 1 - \mu\text{)}
-\\ \operatorname{logit}(\mu) &amp;= \theta
-&amp;&amp; \text{(take logs)}
-\end{aligned}
-\]</span></span></p>
-<p>So the canonical link is the logit link. At <span class="math inline">\(\mu = 0.25\)</span>, <span class="math inline">\(g(0.25) = {\operatorname{log}\mathopen{}\left\{0.25 / 0.75\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1/3\right\}\mathclose{}} \approx -1.0986\)</span>.</p>
+</section><section class="slide level2"><div id="exm-canonical-links-by-family" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Canonical links of the Gaussian, Poisson, and Bernoulli distributions)</strong></span> &nbsp;</p>
+<!-- no-figure: the example solves three equations and evaluates each solution at one point -->
+<p>We apply <a href="#/thm-canonical-link-inverse" class="quarto-xref">Theorem&nbsp;2</a>, using the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivatives</a> <span class="math inline">\(b'(\theta)\)</span> from <a href="#/exm-edf-mean-variance" class="quarto-xref">Example&nbsp;3</a>. In each family we solve <span class="math inline">\(\mu= b'(\theta)\)</span> for <span class="math inline">\(\theta\)</span>.</p>
+<p>For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>, <a href="#/eq-edf-gaussian-derivs" class="quarto-xref">Equation&nbsp;12</a> says that <span class="math inline">\(\mu= \theta\)</span>, so the <a href="#/def-canonical-link">canonical link</a> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity link</a>:</p>
+<p><span id="eq-canonical-link-gaussian"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = \mu
+\tag{19}\]</span></span></p>
+<p>For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a>, <a href="#/eq-edf-poisson-derivs" class="quarto-xref">Equation&nbsp;13</a> says that <span class="math inline">\(\mu= {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\)</span>. Taking the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of both sides shows that the canonical link is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>:</p>
+<p><span id="eq-canonical-link-poisson"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}
+\tag{20}\]</span></span></p>
+<p>At <span class="math inline">\(\mu= 3\)</span>, <span class="math inline">\({g\mathopen{}\left(3\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \approx 1.0986\)</span>.</p>
+<p>For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a>, <a href="#/eq-edf-bernoulli-derivs" class="quarto-xref">Equation&nbsp;14</a> says that <span class="math inline">\(\mu= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}}\)</span>. <a href="https://morrison-lab.github.io/sds/exponential-families.html#exm-canonical-links" class="cross-site-xref">Example&nbsp;16 in Exponential Families (Statistics for Data Science)</a> solves this equation one step at a time:</p>
+<p><span id="eq-canonical-link-bernoulli-solved"><span class="math display">\[
+\theta= {\operatorname{log}\mathopen{}\left\{\frac{\mu}{1 - \mu}\right\}\mathclose{}}
+\tag{21}\]</span></span></p>
+<p>So the canonical link is the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit link</a>: <!-- check-forward-crossrefs: allow: the introduction already uses this link by name --></p>
+<p><span id="eq-canonical-link-bernoulli"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}}
+\tag{22}\]</span></span></p>
+<p>At <span class="math inline">\(\mu= 0.25\)</span> the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> are <span class="math inline">\(0.25 / 0.75 = 1/3\)</span>, <!-- check-forward-crossrefs: allow: the introduction already uses this link by name --> so <span class="math inline">\({g\mathopen{}\left(0.25\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1/3\right\}\mathclose{}} \approx -1.0986\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-noncanonical-link" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A link that is not canonical)</strong></span> The probit link <span class="math inline">\(g(\mu) = \Phi^{-1}(\mu)\)</span>, where <span class="math inline">\(\Phi\)</span> is the standard Gaussian cumulative distribution function, is a valid link function for a Bernoulli outcome, because it is strictly increasing on <span class="math inline">\((0, 1)\)</span>. It is not the canonical link: at <span class="math inline">\(\mu = 0.25\)</span>, <span class="math inline">\(\Phi^{-1}(0.25) \approx -0.6745\)</span>, whereas the natural parameter is <span class="math inline">\(\theta = \operatorname{logit}(0.25) \approx -1.0986\)</span> (<a href="#/exm-canonical-links" class="quarto-xref">Example&nbsp;5</a>).</p>
+<p><span class="theorem-title"><strong>Example 6 (The probit link is not canonical (counterexample))</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+<p>The probit <a href="../chapters/Intro-to-GLMs.html#def-link-function">link</a> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian</a> <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf" class="cross-site-xref">cumulative distribution function</a> <span class="math inline">\(\Phi\)</span>:</p>
+<p><span id="eq-probit-link"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = {\mathopen{}\left(\Phi\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}
+\tag{23}\]</span></span></p>
+<p>This link is valid for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, because it is strictly increasing for means between 0 and 1. <!-- check-term-links: allow: strict monotonicity, not a strict inequality --> It is not the <a href="#/def-canonical-link">canonical link</a>, because it does not give the <a href="#/def-natural-parameter">natural parameter</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>mu <span class="ot">&lt;-</span> <span class="fl">0.25</span></span>
+<span id="cb5-2"><a aria-label="2"></a>probit_value <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(mu)</span>
+<span id="cb5-3"><a aria-label="3"></a>natural_parameter <span class="ot">&lt;-</span> <span class="fu">qlogis</span>(mu)</span>
+<span id="cb5-4"><a aria-label="4"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(mu, probit_value, natural_parameter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["mu"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["probit_value"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["natural_parameter"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"0.25","2":"-0.67449","3":"-1.09861"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>At <span class="math inline">\(\mu=\)</span> 0.25, the probit link gives -0.6745, and the natural parameter <span class="math inline">\({\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span> from <a href="#/exm-canonical-links-by-family" class="quarto-xref">Example&nbsp;5</a> is -1.0986.</p>
+</div>
+</section><section class="slide level2"><div id="rem-canonical-link-inverse" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (The second derivative of <span class="math inline">\(b\)</span> is positive whenever the variance is). </span>The condition <span class="math inline">\(b''(\theta) &gt; 0\)</span> in <a href="#/thm-canonical-link-inverse" class="quarto-xref">Theorem&nbsp;2</a> holds for any <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> whose <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\phi\, b''(\theta)\)</span> is positive, that is, any distribution that is not concentrated at a single value.</p>
 </div>
 </section></section><section><section id="the-score-function-under-a-canonical-link" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> The score function under a canonical link</h1>
@@ -782,7 +818,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 <p><span id="eq-canonical-score"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 = \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \mu_i)}_{1 \times 1}
-\tag{13}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p><span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 6]</a></span>.</p>
 </div>
 <div class="proof">
@@ -837,7 +873,7 @@ g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-canonical-score" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Score of a logistic model)</strong></span> <a href="../chapters/logistic-regression.html#def-logistic-regression">Logistic regression</a> uses the <a href="#/def-canonical-link">canonical link</a> <!-- check-forward-crossrefs: allow: the introduction already shows this model --> for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> (<a href="#/exm-canonical-links" class="quarto-xref">Example&nbsp;5</a>), with <span class="math inline">\(\phi = 1\)</span>, so <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;13</a> applies. Take three hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_{i})}^{\top}\)</span>, and evaluate the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span>. There the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of <span class="math inline">\(Y_i\)</span> is <span class="math inline">\(\mu_i = {\operatorname{expit}\mathopen{}\left\{x_{i}\right\}\mathclose{}}\)</span>. <a href="#/tbl-canonical-score" class="quarto-xref">Table&nbsp;2</a> lists the numbers, and <a href="#/fig-canonical-score" class="quarto-xref">Figure&nbsp;2</a> draws them.</p>
+<p><span class="theorem-title"><strong>Example 7 (Score of a logistic model)</strong></span> <a href="../chapters/logistic-regression.html#def-logistic-regression">Logistic regression</a> uses the <a href="#/def-canonical-link">canonical link</a> <!-- check-forward-crossrefs: allow: the introduction already shows this model --> for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> (<a href="#/exm-canonical-links-by-family" class="quarto-xref">Example&nbsp;5</a>), with <span class="math inline">\(\phi = 1\)</span>, so <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;24</a> applies. Take three hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_{i})}^{\top}\)</span>, and evaluate the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span>. There the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of <span class="math inline">\(Y_i\)</span> is <span class="math inline">\(\mu_i = {\operatorname{expit}\mathopen{}\left\{x_{i}\right\}\mathclose{}}\)</span>. <a href="#/tbl-canonical-score" class="quarto-xref">Table&nbsp;2</a> lists the numbers, and <a href="#/fig-canonical-score" class="quarto-xref">Figure&nbsp;2</a> draws them.</p>
 <div id="tbl-canonical-score" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-canonical-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Three hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, with their <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> in a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span>. <!-- check-forward-crossrefs: allow: the introduction already shows this model -->
@@ -877,23 +913,23 @@ Table&nbsp;2: Three hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </figure>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>score_example <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb5-2"><a aria-label="2"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="dv">0</span>, <span class="dv">0</span>,</span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="dv">1</span>, <span class="dv">1</span>,</span>
-<span id="cb5-5"><a aria-label="5"></a>  <span class="dv">2</span>, <span class="dv">1</span></span>
-<span id="cb5-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb5-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">mean =</span> <span class="fu">plogis</span>(x))</span>
-<span id="cb5-8"><a aria-label="8"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(score_example) <span class="sc">+</span></span>
-<span id="cb5-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
-<span id="cb5-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> plogis) <span class="sc">+</span></span>
-<span id="cb5-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb5-12"><a aria-label="12"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> x, <span class="at">yend =</span> mean),</span>
-<span id="cb5-13"><a aria-label="13"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb5-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb5-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate x"</span>, <span class="at">y =</span> <span class="st">"Outcome y, or its mean"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>score_example <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb6-2"><a aria-label="2"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
+<span id="cb6-3"><a aria-label="3"></a>  <span class="dv">0</span>, <span class="dv">0</span>,</span>
+<span id="cb6-4"><a aria-label="4"></a>  <span class="dv">1</span>, <span class="dv">1</span>,</span>
+<span id="cb6-5"><a aria-label="5"></a>  <span class="dv">2</span>, <span class="dv">1</span></span>
+<span id="cb6-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">mean =</span> <span class="fu">plogis</span>(x))</span>
+<span id="cb6-8"><a aria-label="8"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(score_example) <span class="sc">+</span></span>
+<span id="cb6-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
+<span id="cb6-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> plogis) <span class="sc">+</span></span>
+<span id="cb6-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb6-12"><a aria-label="12"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> x, <span class="at">yend =</span> mean),</span>
+<span id="cb6-13"><a aria-label="13"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb6-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb6-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Covariate x"</span>, <span class="at">y =</span> <span class="st">"Outcome y, or its mean"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-canonical-score" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-canonical-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The three hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> (dots) and the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span> (curve). <!-- check-forward-crossrefs: allow: the introduction already shows this model --> Each dashed line is one <span class="math inline">\(y_{i}- \mu_i\)</span>.
@@ -922,7 +958,7 @@ Figure&nbsp;2: The three hypothetical <a href="https://morrison-lab.github.io/sd
 \\ &amp;= \begin{pmatrix} -0.1119 \\ 0.5073 \end{pmatrix}
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>The second entry is positive, so a slightly larger <span class="math inline">\(\beta_1\)</span> would give a larger <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>.</p>
 </div>
 <aside class="notes"><p>The <a href="../chapters/fitting-logistic-regression-models.html">logistic regression chapter</a> derives this score directly from the Bernoulli likelihood, and the <a href="../chapters/count-regression.html#exr-prac-glm-score">Poisson score exercise</a> gives the same form for the log link.</p>
@@ -939,7 +975,7 @@ Figure&nbsp;2: The three hypothetical <a href="https://morrison-lab.github.io/sd
       }</style></aside></section><section class="slide level2"><div id="exm-noncanonical-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Score of a Poisson model with the identity link (counterexample))</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two formulas for one score vector -->
-<p>With a non-canonical <a href="../chapters/Intro-to-GLMs.html#def-link-function">link</a>, <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;13</a> need not hold. Take a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> with the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity link</a>, so <span class="math inline">\(\mu_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of a single <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> is <span class="math inline">\(\ell_i = y_{i}{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{{{y_{i}}!}\right\}\mathclose{}}\)</span>, so:</p>
+<p>With a non-canonical <a href="../chapters/Intro-to-GLMs.html#def-link-function">link</a>, <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;24</a> need not hold. Take a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> with the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity link</a>, so <span class="math inline">\(\mu_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of a single <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> is <span class="math inline">\(\ell_i = y_{i}{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{{{y_{i}}!}\right\}\mathclose{}}\)</span>, so:</p>
 <p><span id="eq-noncanonical-score"><span class="math display">\[
 \begin{aligned}
 \frac{\partial \ell_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
@@ -950,7 +986,7 @@ Figure&nbsp;2: The three hypothetical <a href="https://morrison-lab.github.io/sd
 \\ &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_{i}- \mu_i}{\mu_i}
 &amp;&amp; \text{(common denominator)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>Each <span class="math inline">\(y_{i}- \mu_i\)</span> is divided by <span class="math inline">\(\mu_i\)</span>. <a href="#/tbl-noncanonical-score" class="quarto-xref">Table&nbsp;3</a> has two hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> and their <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}\)</span>.</p>
 <div id="tbl-noncanonical-score" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-noncanonical-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -984,7 +1020,7 @@ Table&nbsp;3: Two hypothetical <a href="https://morrison-lab.github.io/sds/explo
 </div>
 </figure>
 </div>
-<p>The correct <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a> is <span class="math inline">\({(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}\)</span>, whereas <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;13</a> would give <span class="math inline">\({(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}\)</span>.</p>
+<p>The correct <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a> is <span class="math inline">\({(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}\)</span>, whereas <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;24</a> would give <span class="math inline">\({(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}\)</span>.</p>
 </div>
 </section></section><section><section id="residuals-under-a-canonical-link" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Residuals under a canonical link</h1>
@@ -993,14 +1029,14 @@ Table&nbsp;3: Two hypothetical <a href="https://morrison-lab.github.io/sds/explo
 <p><span class="theorem-title"><strong>Corollary 1 (With a canonical link and an intercept term, the residuals add up to zero)</strong></span> Fit a <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> that satisfies the conditions of <a href="#/thm-canonical-score" class="quarto-xref">Theorem&nbsp;3</a>, and suppose that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> solves the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equation</a>. Let <span class="math inline">\(\hat{\mu}_i\)</span> be the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted mean</a> of <span class="math inline">\(Y_i\)</span>, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> and let <span class="math inline">\(x_{ij}\)</span> be entry <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span>. Then every <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> is <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors" class="cross-site-xref">orthogonal</a> to the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(y_i - \hat{\mu}_i\)</span>: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --></p>
 <p><span id="eq-canonical-resid-orthogonal"><span class="math display">\[
 \sum_{i=1}^nx_{ij} (y_i - \hat{\mu}_i) = 0
-\tag{16}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>If the model also has an <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a>, then the residuals add up to zero: the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> equals the sum of the fitted means.</p>
 <p><span id="eq-canonical-fitted-total"><span class="math display">\[
 \sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i
-\tag{17}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Set the score in <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;13</a> to zero at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Set the score in <a href="#/eq-canonical-score" class="quarto-xref">Equation&nbsp;24</a> to zero at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
 <p><span id="eq-canonical-score-zero"><span class="math display">\[
 \begin{aligned}
 \frac{1}{\phi} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{(y_i - \hat{\mu}_i)}_{1 \times 1}
@@ -1010,8 +1046,8 @@ Table&nbsp;3: Two hypothetical <a href="https://morrison-lab.github.io/sds/explo
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 &amp;&amp; \text{(multiply by } \phi\text{)}
 \end{aligned}
-\tag{18}\]</span></span></p>
-<p>Entry <span class="math inline">\(j\)</span> of <a href="#/eq-canonical-score-zero" class="quarto-xref">Equation&nbsp;18</a> is <a href="#/eq-canonical-resid-orthogonal" class="quarto-xref">Equation&nbsp;16</a>. An <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> has <span class="math inline">\(x_{i0} = 1\)</span> for every <span class="math inline">\(i\)</span>, so entry <span class="math inline">\(j = 0\)</span> gives:</p>
+\tag{29}\]</span></span></p>
+<p>Entry <span class="math inline">\(j\)</span> of <a href="#/eq-canonical-score-zero" class="quarto-xref">Equation&nbsp;29</a> is <a href="#/eq-canonical-resid-orthogonal" class="quarto-xref">Equation&nbsp;27</a>. An <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> has <span class="math inline">\(x_{i0} = 1\)</span> for every <span class="math inline">\(i\)</span>, so entry <span class="math inline">\(j = 0\)</span> gives:</p>
 <p><span id="eq-canonical-fitted-total-steps"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^n1 \cdot (y_i - \hat{\mu}_i) &amp;= 0
@@ -1023,20 +1059,20 @@ Table&nbsp;3: Two hypothetical <a href="https://morrison-lab.github.io/sds/explo
 \\ \sum_{i=1}^ny_i &amp;= \sum_{i=1}^n\hat{\mu}_i
 &amp;&amp; \text{(add } \textstyle\sum_{i=1}^n\hat{\mu}_i\text{)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-canonical-resid-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Expected and observed deaths in the logistic beetle model)</strong></span> &nbsp;</p>
 <!-- no-figure: the result is one total for the whole data set, which the code prints. -->
-<p>The <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> for the <a href="../chapters/Intro-to-GLMs.html#fig-beetles4b">beetles</a> <!-- check-forward-crossrefs: allow: the introduction already shows this model --> has an <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a>. The <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit function</a> is the <a href="#/def-canonical-link">canonical link</a> <!-- check-forward-crossrefs: allow: @exm-canonical-links already covers this link --> for a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> (<a href="#/exm-canonical-links" class="quarto-xref">Example&nbsp;5</a>). We refit the model to the individual beetles, so that each <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> is for one beetle: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --></p>
+<p>The <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> for the <a href="../chapters/Intro-to-GLMs.html#fig-beetles4b">beetles</a> <!-- check-forward-crossrefs: allow: the introduction already shows this model --> has an <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a>. The <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit function</a> is the <a href="#/def-canonical-link">canonical link</a> <!-- check-forward-crossrefs: allow: @exm-canonical-links-by-family already covers this link --> for a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> (<a href="#/exm-canonical-links-by-family" class="quarto-xref">Example&nbsp;5</a>). We refit the model to the individual beetles, so that each <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> is for one beetle: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>beetles_logit <span class="ot">&lt;-</span> <span class="fu">glm</span>(outcome <span class="sc">~</span> dose, <span class="at">family =</span> binomial, <span class="at">data =</span> beetles_long)</span>
-<span id="cb6-2"><a aria-label="2"></a><span class="fu">c</span>(</span>
-<span id="cb6-3"><a aria-label="3"></a>  <span class="at">observed =</span> <span class="fu">sum</span>(beetles_long<span class="sc">$</span>outcome),</span>
-<span id="cb6-4"><a aria-label="4"></a>  <span class="at">fitted =</span> <span class="fu">sum</span>(<span class="fu">fitted</span>(beetles_logit))</span>
-<span id="cb6-5"><a aria-label="5"></a>)</span>
-<span id="cb6-6"><a aria-label="6"></a><span class="co">#&gt; observed   fitted </span></span>
-<span id="cb6-7"><a aria-label="7"></a><span class="co">#&gt;      291      291</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>beetles_logit <span class="ot">&lt;-</span> <span class="fu">glm</span>(outcome <span class="sc">~</span> dose, <span class="at">family =</span> binomial, <span class="at">data =</span> beetles_long)</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="fu">c</span>(</span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="at">observed =</span> <span class="fu">sum</span>(beetles_long<span class="sc">$</span>outcome),</span>
+<span id="cb7-4"><a aria-label="4"></a>  <span class="at">fitted =</span> <span class="fu">sum</span>(<span class="fu">fitted</span>(beetles_logit))</span>
+<span id="cb7-5"><a aria-label="5"></a>)</span>
+<span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt; observed   fitted </span></span>
+<span id="cb7-7"><a aria-label="7"></a><span class="co">#&gt;      291      291</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The model expects 291 deaths, the same as the number of beetles that died.</p>
@@ -1044,21 +1080,21 @@ Table&nbsp;3: Two hypothetical <a href="https://morrison-lab.github.io/sds/explo
 </section><section class="slide level2"><div id="exm-noncanonical-resid-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (With another link, the residuals need not add up to zero (counterexample))</strong></span> &nbsp;</p>
 <!-- no-figure: the result is one total for the whole data set, which the code prints. -->
-<p>The probit <a href="../chapters/Intro-to-GLMs.html#def-link-function">link</a> is not canonical for a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> (<a href="#/exm-canonical-links" class="quarto-xref">Example&nbsp;5</a>), so <a href="#/cor-canonical-resid-sum" class="quarto-xref">Corollary&nbsp;1</a> does not apply to a probit model:</p>
+<p>The probit <a href="../chapters/Intro-to-GLMs.html#def-link-function">link</a> is not canonical for a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> (<a href="#/exm-canonical-links-by-family" class="quarto-xref">Example&nbsp;5</a>), so <a href="#/cor-canonical-resid-sum" class="quarto-xref">Corollary&nbsp;1</a> does not apply to a probit model:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>beetles_probit <span class="ot">&lt;-</span> <span class="fu">update</span>(beetles_logit, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"probit"</span>))</span>
-<span id="cb7-2"><a aria-label="2"></a><span class="fu">c</span>(</span>
-<span id="cb7-3"><a aria-label="3"></a>  <span class="at">observed =</span> <span class="fu">sum</span>(beetles_long<span class="sc">$</span>outcome),</span>
-<span id="cb7-4"><a aria-label="4"></a>  <span class="at">fitted =</span> <span class="fu">sum</span>(<span class="fu">fitted</span>(beetles_probit))</span>
-<span id="cb7-5"><a aria-label="5"></a>)</span>
-<span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt; observed   fitted </span></span>
-<span id="cb7-7"><a aria-label="7"></a><span class="co">#&gt;  291.000  293.204</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>beetles_probit <span class="ot">&lt;-</span> <span class="fu">update</span>(beetles_logit, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"probit"</span>))</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="fu">c</span>(</span>
+<span id="cb8-3"><a aria-label="3"></a>  <span class="at">observed =</span> <span class="fu">sum</span>(beetles_long<span class="sc">$</span>outcome),</span>
+<span id="cb8-4"><a aria-label="4"></a>  <span class="at">fitted =</span> <span class="fu">sum</span>(<span class="fu">fitted</span>(beetles_probit))</span>
+<span id="cb8-5"><a aria-label="5"></a>)</span>
+<span id="cb8-6"><a aria-label="6"></a><span class="co">#&gt; observed   fitted </span></span>
+<span id="cb8-7"><a aria-label="7"></a><span class="co">#&gt;  291.000  293.204</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The model expects 293.2 deaths, but 291 beetles died.</p>
 </div>
 </section><section class="slide level2"><div id="rem-canonical-resid-sum" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The same result in later chapters). </span>Two later chapters prove this result for one kind of model each: <a href="../chapters/linear-model-diagnostics.html#thm-ols-resid-orthogonal">linear regression</a> <!-- check-forward-crossrefs: allow: the remark says where the result comes back --> and <a href="../chapters/count-regression.html#thm-pois-fitted-totals">Poisson regression</a>. <!-- check-forward-crossrefs: allow: the remark says where the result comes back --> Each of them also has an example in which the model has no <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> and the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> do not add up to zero. <!-- check-forward-crossrefs: allow: the remark says where the result comes back --></p>
+<p><span class="proof-title"><em>Remark 3</em> (The same result in later chapters). </span>Two later chapters prove this result for one kind of model each: <a href="../chapters/linear-model-diagnostics.html#thm-ols-resid-orthogonal">linear regression</a> <!-- check-forward-crossrefs: allow: the remark says where the result comes back --> and <a href="../chapters/count-regression.html#thm-pois-fitted-totals">Poisson regression</a>. <!-- check-forward-crossrefs: allow: the remark says where the result comes back --> Each of them also has an example in which the model has no <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> and the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> do not add up to zero. <!-- check-forward-crossrefs: allow: the remark says where the result comes back --></p>
 </div>
 </section></section><section><section id="exercises" class="title-slide slide level1 unnumbered center"><h1>Exercises</h1>
 
@@ -1081,7 +1117,7 @@ Table&nbsp;3: Two hypothetical <a href="https://morrison-lab.github.io/sds/explo
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> equals its mean, and its <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#/def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-poisson"><span class="math display">\[
 V(\mu) = \mu
-\tag{20}\]</span></span></p>
+\tag{31}\]</span></span></p>
 <p>Overdispersion occurs when the empirical variance exceeds the mean.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-canonical-link-bernoulli" class="theorem exercise">
@@ -1099,7 +1135,7 @@ V(\mu) = \mu
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> is <span class="math inline">\(\pi(1-\pi)\)</span>, and its <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#/def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-bernoulli"><span class="math display">\[
 V(\pi) = \pi(1-\pi)
-\tag{21}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>The variance is largest at <span class="math inline">\(\pi= 0.5\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-canonical-link-normal" class="theorem exercise">
@@ -1117,7 +1153,7 @@ V(\pi) = \pi(1-\pi)
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> is <span class="math inline">\(\sigma^2\)</span>, and its <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = \sigma^2\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#/def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-normal"><span class="math display">\[
 V(\mu) = 1
-\tag{22}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>The variance does not depend on the mean.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-canonical-link-gamma" class="theorem exercise">
@@ -1137,7 +1173,7 @@ V(\mu) = 1
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is its squared mean divided by its shape, so here <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2\)</span>. The <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#/def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-gamma"><span class="math display">\[
 V(\mu) = \mu^2
-\tag{23}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>The coefficient of variation <span class="math inline">\({\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \sqrt{\phi}\)</span> does not depend on the mean. <!-- check-term-links: allow: a coefficient of variation is not a regression coefficient --></p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>

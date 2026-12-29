@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-29: 22:06:27 (UTC)
+Last modified: 2026-12-29: 22:48:26 (UTC)
 
 ------------------------------------------------------------------------
 

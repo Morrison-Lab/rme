@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 22:06:27 (UTC)
+Last modified: 2026-12-29: 22:48:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -604,7 +604,9 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 
 > **NOTE:**
 >
-> **Definition 4.2 (Inverse survival function (survival quantile function))** Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\mathbb{S}$, and let $p$ be a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that is neither 0 nor 1. The **inverse survival function** (ISF) of $T$ at $p$, also called the **survival quantile function** (SQF), is the earliest time at which the [survival probability](#def-surv-fn) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ is at most $p$ [\[4, p. 33\]](#ref-klein2003survival):
+> **Definition 4.2 (Inverse survival function (survival quantile function))**
+>
+> Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\mathbb{S}$, and let $p$ be a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that is neither 0 nor 1. The **inverse survival function** (ISF) of $T$ at $p$, also called the **survival quantile function** (SQF), is the earliest time at which the [survival probability](#def-surv-fn) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ is at most $p$ [\[4, p. 33\]](#ref-klein2003survival):
 >
 > $$\mathbb{S}^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} \le p\right\}\mathclose{} \tag{4.16}$$
 >
@@ -612,22 +614,32 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 
 > **NOTE:**
 >
-> **Example 4.6 (Exponential distribution)** For an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}> 0$, the [survival function](#def-surv-fn) is $\mathbb{S}(t) = \text{e}^{-{\lambda}t}$.
+> **Proposition 4.1 (The inverse survival function of an exponential distribution is the negative logarithm divided by the rate)** Let $T$ have an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with a positive [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$. Let $p$ be a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that is neither 0 nor 1. Then the [inverse survival function](#def-inv-surv-fn) of $T$ at $p$ is the negative [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $p$, divided by the rate:
 >
-> Setting $\mathbb{S}(t) = p$ and solving for $t$:
+> $$\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}} \tag{4.17}$$
+
+> **NOTE:**
+>
+> *Proof*. The [survival function](#def-surv-fn) of $T$ is ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-{\lambda}t}$ for $t \ge 0$. It is at most $p$ at these times:
 >
 > $$\begin{aligned}
-> \text{e}^{-{\lambda}t} &= p\\
-> -{\lambda}t &= {\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}\\
-> t &= \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}},
+> \mathopen{}\left({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} \le p\right)\mathclose{}
+> &\iff \mathopen{}\left(\text{e}^{-{\lambda}t} \le p\right)\mathclose{} % <!-- check-macro-expansions: allow: a negative exponent, not a deviation -->
+> && \text{(exponential survival function)}
+> \\
+> &\iff \mathopen{}\left(-{\lambda}t \le {\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(take logarithms)}
+> \\
+> &\iff \mathopen{}\left(t \ge \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}\right)\mathclose{}
+> && \text{(divide by } -{\lambda}< 0 \text{)}
 > \end{aligned}
-> \tag{4.17}$$
+> \tag{4.18}$$
 >
-> so the inverse survival function of the exponential distribution is:
+> Because $p < 1$, the time $-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}/{\lambda}$ is positive, so it is the earliest of these times. [Equation 4.16](#eq-def-inv-surv-fn) defines the [inverse survival function](#def-inv-surv-fn) as that earliest time.
+
+> **NOTE:**
 >
-> $$\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}. \tag{4.18}$$
->
-> [Figure 4.6](#fig-isf-exp-rates) plots this function for four rates. A larger rate gives an earlier time at every $p$.
+> **Example 4.6 (A larger rate gives an earlier time at every probability)** [Figure 4.6](#fig-isf-exp-rates) plots the [inverse survival function](#def-inv-surv-fn) from [Proposition 4.1](#prp-inv-surv-exp) for [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with four [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). A larger rate gives an earlier time at every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$.
 >
 > > **NOTE:**
 > >
@@ -679,7 +691,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 >
 > **Example 4.7 (Median survival time of an exponential distribution)** Suppose patients in a clinical trial have exponentially distributed [survival](#def-surv-fn) times with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}= 2$ events per year. What is the median survival time ([Definition 4.3](#def-median-survival))?
 >
-> Using the exponential inverse survival function from [Example 4.6](#exm-inv-surv-exp):
+> [Proposition 4.1](#prp-inv-surv-exp) gives the [inverse survival function](#def-inv-surv-fn) at 0.5:
 >
 > $$\begin{aligned}
 > t_{\text{med}}
@@ -778,7 +790,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 
 > **NOTE:**
 >
-> **Proposition 4.1 (A continuous, strictly decreasing survival function equals one half only at the median survival time)** Suppose that a [random time-to-event variable](#def-time-to-event) $T$ has [median survival time](#def-median-survival) $t_{\text{med}}$, and that its [survival function](#def-surv-fn) $\mathbb{S}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), is strictly decreasing from time 0 onward, and falls to one half or less at some time. Then $t_{\text{med}}$ is the only time at which the [survival probability](#def-surv-fn) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ is one half:
+> **Proposition 4.2 (A continuous, strictly decreasing survival function equals one half only at the median survival time)** Suppose that a [random time-to-event variable](#def-time-to-event) $T$ has [median survival time](#def-median-survival) $t_{\text{med}}$, and that its [survival function](#def-surv-fn) $\mathbb{S}$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), is strictly decreasing from time 0 onward, and falls to one half or less at some time. Then $t_{\text{med}}$ is the only time at which the [survival probability](#def-surv-fn) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ is one half:
 >
 > $$\mathopen{}\left({\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = 0.5\right)\mathclose{} \iff \mathopen{}\left(t = t_{\text{med}}\right)\mathclose{} \tag{4.21}$$
 >
@@ -799,7 +811,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 >
 > **Example 4.8 (Half of the patients survive past the median of an exponential distribution)**
 >
-> [Example 4.7](#exm-median-survival-exp) found the [median survival time](#def-median-survival) $t_{\text{med}} = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}/2$ years of an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) 2 per year. Its [survival function](#def-surv-fn), ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-2t}$, is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and strictly decreasing. As [Proposition 4.1](#prp-median-survival-continuous) says, the [survival probability](#def-surv-fn) at $t_{\text{med}}$ is one half:
+> [Example 4.7](#exm-median-survival-exp) found the [median survival time](#def-median-survival) $t_{\text{med}} = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}/2$ years of an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) 2 per year. Its [survival function](#def-surv-fn), ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-2t}$, is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and strictly decreasing. As [Proposition 4.2](#prp-median-survival-continuous) says, the [survival probability](#def-surv-fn) at $t_{\text{med}}$ is one half:
 >
 > $$\begin{aligned}
 > {\mathbb{S}\mathopen{}\left(t_{\text{med}}\right)\mathclose{}}

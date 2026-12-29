@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 22:06:27 (UTC)
+Last modified: 2026-12-29: 22:48:26 (UTC)
 
 # Preface
 
@@ -364,6 +364,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 - [Statistics 210A: Theoretical Statistics](https://www.stat.berkeley.edu/~wfithian/courses/stat210a/), by Will Fithian. Course page for UC Berkeley’s introductory PhD-level course in theoretical statistics.
 
 - [Theoretical Statistics: Topics for a Core Course](https://link.springer.com/book/10.1007/978-0-387-93839-4), by Robert W. Keener. A concise and rigorous textbook for a sequence of advanced courses.
+
+- [Stats with Brian](https://www.youtube.com/@statswithbrian). A YouTube channel with short videos on statistical inference, including maximum likelihood estimation, the Cramér-Rao lower bound, the EM algorithm, and confidence and prediction intervals. Related chapters: [Inference about Linear Models](../chapters/linear-models-inference.llms.md).
 
 ### History of statistics
 

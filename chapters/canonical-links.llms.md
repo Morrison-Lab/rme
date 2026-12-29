@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-29: 22:06:27 (UTC)
+Last modified: 2026-12-29: 22:48:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -295,32 +295,67 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Example 1.3 (Means and variances from** $b(\theta)$) We apply [Theorem 1.1](#thm-edf-mean-variance) to the distributions in [Example 1.1](#exm-edf-poisson-bernoulli) and [Example 1.2](#exm-edf-gaussian).
+> **Example 1.3 (Means and variances of the Gaussian, Poisson, and Bernoulli distributions)**
 >
-> - **Gaussian**, with $b(\theta) = \theta^2/2$ and $\phi = \sigma^2$: $b'(\theta) = \theta = \mu$ and $b''(\theta) = 1$, so ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \mu$ and ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \sigma^2 \cdot 1 = \sigma^2$. With $\mu = 2$ and $\sigma^2 = 4$, ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 2$ and ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 4$.
+> We apply [Theorem 1.1](#thm-edf-mean-variance) to the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in [Example 1.1](#exm-edf-poisson-bernoulli) and [Example 1.2](#exm-edf-gaussian).
 >
-> - **Poisson**, with $b(\theta) = e^\theta$ and $\phi = 1$: $b'(\theta) = b''(\theta) = e^\theta$. With $\mu = 3$, so that $\theta = {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$, ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = e^{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}} = 3$ and ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 1 \cdot e^{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}} = 3$.
+> For the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), $b(\theta) = \theta^2/2$ and $\phi = \sigma^2$, so:
 >
-> For the **Bernoulli** distribution, $b(\theta) = {\operatorname{log}\mathopen{}\left\{1 + e^\theta\right\}\mathclose{}}$ and $\phi = 1$, so:
+> $$\begin{aligned}
+> b'(\theta) &= \theta
+> && \text{(power rule)}
+> \\ b''(\theta) &= 1
+> && \text{(power rule)}
+> \end{aligned}
+> \tag{1.12}$$
+>
+> With $\mu= 2$ and $\sigma^2= 4$, the [natural parameter](#def-natural-parameter) is $\theta= 2$. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $b'(2) = 2$ and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $4 \cdot 1 = 4$.
+>
+> For the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), $b(\theta) = {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}$ and $\phi = 1$, so:
+>
+> $$\begin{aligned}
+> b'(\theta) &= {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}
+> && \text{(derivative of the exponential)}
+> \\ b''(\theta) &= {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}
+> && \text{(derivative of the exponential)}
+> \end{aligned}
+> \tag{1.13}$$
+>
+> With $\mu= 3$, the natural parameter is $\theta= {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$. Then the mean is ${\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}\right\}\mathclose{}} = 3$ and the variance is $1 \cdot 3 = 3$.
+>
+> For the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), $b(\theta) = {\operatorname{log}\mathopen{}\left\{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right\}\mathclose{}}$ and $\phi = 1$, so:
 >
 > $$\begin{aligned}
 > b'(\theta)
-> &= \frac{e^\theta}{1 + e^\theta}
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
 > && \text{(chain rule for the logarithm)}
-> \\ &= \operatorname{expit}(\theta)
-> && \text{(definition of } \operatorname{expit}\text{)}
-> \\ b''(\theta)
-> &= \frac{e^\theta (1 + e^\theta) - e^\theta e^\theta}{(1 + e^\theta)^2}
-> && \text{(quotient rule)}
-> \\ &= \frac{e^\theta}{(1 + e^\theta)^2}
-> && \text{(cancel } e^{2\theta}\text{)}
-> \\ &= \frac{e^\theta}{1 + e^\theta} \cdot \frac{1}{1 + e^\theta}
-> && \text{(write the fraction as a product of two fractions)}
-> \\ &= \operatorname{expit}(\theta)\mathopen{}\left(1 - \operatorname{expit}(\theta)\right)\mathclose{}
-> && \text{(since } \textstyle 1 - \frac{e^\theta}{1 + e^\theta} = \frac{1}{1 + e^\theta}\text{)}
-> \end{aligned}$$
+> \\ &= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}}
+> && \text{(first expression for expit)}
+> \end{aligned}
+> \tag{1.14}$$
 >
-> With $\pi = 0.25$, so that $\theta = \operatorname{logit}(0.25)$ and $\operatorname{expit}(\theta) = 0.25$, ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 0.25$ and ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = 0.25 \cdot 0.75 = 0.1875$.
+> The [quotient rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule) then gives the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative):
+>
+> $$\begin{aligned}
+> b''(\theta)
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}} \mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{} - {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
+> && \text{(quotient rule)}
+> \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
+> && \text{(distribute)}
+> \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
+> && \text{(cancel)}
+> \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}} \cdot \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
+> && \text{(split into two fractions)}
+> \\ &= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} \cdot \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
+> && \text{(expression for expit)}
+> \\ &= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} \mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> && \text{(complement of expit)}
+> \end{aligned}
+> \tag{1.15}$$
+>
+> The last step holds because $1 - {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} = \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}$.
+>
+> With $\pi= 0.25$, the natural parameter is $\theta= {\operatorname{logit}\mathopen{}\left\{0.25\right\}\mathclose{}}$, so ${\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} = 0.25$. Then the mean is 0.25 and the variance is $0.25 \cdot 0.75 = 0.1875$.
 >
 > Each result matches the familiar mean and variance of that distribution.
 
@@ -401,57 +436,80 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Theorem 2.1 (The canonical link inverts** $b'$) In an exponential dispersion family ([Definition 1.1](#def-exponential-dispersion-family)) that satisfies the conditions of [Theorem 1.1](#thm-edf-mean-variance), with $b''(\theta) > 0$ for every $\theta$, the canonical link is the inverse of $b'$:
+> **Theorem 2.1 (The canonical link is the inverse of the first derivative of** $b$) Suppose that an [exponential dispersion family](#def-exponential-dispersion-family) satisfies the conditions of [Theorem 1.1](#thm-edf-mean-variance), and that the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $b''(\theta)$ is positive for every $\theta$. Then the [canonical link](#def-canonical-link) is the [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) of the first [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $b$:
 >
-> $$g(\mu) = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu)$$
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} = {\mathopen{}\left(b'\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}
+> \tag{2.2}$$
 
 > **NOTE:**
 >
-> *Proof*. Because $b''(\theta) > 0$ for every $\theta$, $b'$ is strictly increasing, so it has an inverse ${\mathopen{}\left(b'\right)\mathclose{}}^{-1}$ on its range. By [Theorem 1.1](#thm-edf-mean-variance):
+> *Proof*. Because $b''(\theta) > 0$ for every $\theta$, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $b'$ is strictly increasing, so it has an [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) ${\mathopen{}\left(b'\right)\mathclose{}}^{-1}$ on its range. Start from the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in [Theorem 1.1](#thm-edf-mean-variance):
 >
 > $$\begin{aligned}
-> \mu &= b'(\theta)
+> \mu&= b'(\theta)
 > && \text{(mean of an exponential dispersion family)}
-> \\ {\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu) &= \theta
+> \\ {\mathopen{}\left(b'\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{} &= \theta
 > && \text{(apply } {\mathopen{}\left(b'\right)\mathclose{}}^{-1} \text{ to both sides)}
-> \\ &= g(\mu)
+> \\ &= {g\mathopen{}\left(\mu\right)\mathclose{}}
 > && \text{(definition of the canonical link)}
-> \end{aligned}$$
-
-The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\, b''(\theta)$ is positive, that is, any distribution that is not concentrated at a single value.
-
-> **NOTE:**
->
-> **Example 2.1 (Canonical links of three families)** We apply [Theorem 2.1](#thm-canonical-link-inverse), using $b'(\theta)$ from [Example 1.3](#exm-edf-mean-variance).
->
-> - **Gaussian**: $b'(\theta) = \theta$, so ${\mathopen{}\left(b'\right)\mathclose{}}^{-1}(\mu) = \mu$, and the canonical link is the identity link $g(\mu) = \mu$.
->
-> - **Poisson**: $\mu = b'(\theta) = e^\theta$, so $\theta = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$, and the canonical link is the log link $g(\mu) = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$. At $\mu = 3$, $g(3) = {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \approx 1.0986$.
->
-> For the **Bernoulli** distribution, we solve $\mu = b'(\theta) = \operatorname{expit}(\theta)$ for $\theta$:
->
-> $$\begin{aligned}
-> \mu &= \frac{e^\theta}{1 + e^\theta}
-> && \text{(definition of } \operatorname{expit}\text{)}
-> \\ \mu (1 + e^\theta) &= e^\theta
-> && \text{(multiply both sides by } 1 + e^\theta\text{)}
-> \\ \mu + \mu e^\theta &= e^\theta
-> && \text{(distribute)}
-> \\ \mu &= e^\theta - \mu e^\theta
-> && \text{(subtract } \mu e^\theta \text{ from both sides)}
-> \\ &= e^\theta (1 - \mu)
-> && \text{(factor out } e^\theta\text{)}
-> \\ \frac{\mu}{1 - \mu} &= e^\theta
-> && \text{(divide by } 1 - \mu\text{)}
-> \\ \operatorname{logit}(\mu) &= \theta
-> && \text{(take logs)}
-> \end{aligned}$$
->
-> So the canonical link is the logit link. At $\mu = 0.25$, $g(0.25) = {\operatorname{log}\mathopen{}\left\{0.25 / 0.75\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1/3\right\}\mathclose{}} \approx -1.0986$.
+> \end{aligned}
+> \tag{2.3}$$
 
 > **NOTE:**
 >
-> **Example 2.2 (A link that is not canonical)** The probit link $g(\mu) = \Phi^{-1}(\mu)$, where $\Phi$ is the standard Gaussian cumulative distribution function, is a valid link function for a Bernoulli outcome, because it is strictly increasing on $(0, 1)$. It is not the canonical link: at $\mu = 0.25$, $\Phi^{-1}(0.25) \approx -0.6745$, whereas the natural parameter is $\theta = \operatorname{logit}(0.25) \approx -1.0986$ ([Example 2.1](#exm-canonical-links)).
+> **Example 2.1 (Canonical links of the Gaussian, Poisson, and Bernoulli distributions)**
+>
+> We apply [Theorem 2.1](#thm-canonical-link-inverse), using the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $b'(\theta)$ from [Example 1.3](#exm-edf-mean-variance). In each family we solve $\mu= b'(\theta)$ for $\theta$.
+>
+> For the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Equation 1.12](#eq-edf-gaussian-derivs) says that $\mu= \theta$, so the [canonical link](#def-canonical-link) is the [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu
+> \tag{2.4}$$
+>
+> For the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), [Equation 1.13](#eq-edf-poisson-derivs) says that $\mu= {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}$. Taking the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of both sides shows that the canonical link is the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}
+> \tag{2.5}$$
+>
+> At $\mu= 3$, ${g\mathopen{}\left(3\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \approx 1.0986$.
+>
+> For the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), [Equation 1.14](#eq-edf-bernoulli-derivs) says that $\mu= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}}$. [Example 16 in Exponential Families (Statistics for Data Science)](https://morrison-lab.github.io/sds/exponential-families.html#exm-canonical-links) solves this equation one step at a time:
+>
+> $$\theta= {\operatorname{log}\mathopen{}\left\{\frac{\mu}{1 - \mu}\right\}\mathclose{}}
+> \tag{2.6}$$
+>
+> So the canonical link is the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn):
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}}
+> \tag{2.7}$$
+>
+> At $\mu= 0.25$ the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are $0.25 / 0.75 = 1/3$, so ${g\mathopen{}\left(0.25\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1/3\right\}\mathclose{}} \approx -1.0986$.
+
+> **NOTE:**
+>
+> **Example 2.2 (The probit link is not canonical (counterexample))**
+>
+> The probit [link](../chapters/Intro-to-GLMs.llms.md#def-link-function) is the [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) of the [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) [cumulative distribution function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) $\Phi$:
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} = {\mathopen{}\left(\Phi\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}
+> \tag{2.8}$$
+>
+> This link is valid for a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), because it is strictly increasing for means between 0 and 1. It is not the [canonical link](#def-canonical-link), because it does not give the [natural parameter](#def-natural-parameter):
+>
+> Show R code
+>
+> ``` downlit
+> mu <- 0.25
+> probit_value <- qnorm(mu)
+> natural_parameter <- qlogis(mu)
+> tibble::tibble(mu, probit_value, natural_parameter)
+> ```
+>
+> At $\mu=$ 0.25, the probit link gives -0.6745, and the natural parameter ${\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}}$ from [Example 2.1](#exm-canonical-links-by-family) is -1.0986.
+
+> **NOTE:**
+>
+> *Remark 2.1* (The second derivative of $b$ is positive whenever the variance is). The condition $b''(\theta) > 0$ in [Theorem 2.1](#thm-canonical-link-inverse) holds for any [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\phi\, b''(\theta)$ is positive, that is, any distribution that is not concentrated at a single value.
 
 # 3 The score function under a canonical link
 
@@ -517,7 +575,7 @@ The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\
 
 > **NOTE:**
 >
-> **Example 3.1 (Score of a logistic model)** [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) uses the [canonical link](#def-canonical-link) for a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) ([Example 2.1](#exm-canonical-links)), with $\phi = 1$, so [Equation 3.1](#eq-canonical-score) applies. Take three hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_{i})}^{\top}$, and evaluate the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$. There the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y_i$ is $\mu_i = {\operatorname{expit}\mathopen{}\left\{x_{i}\right\}\mathclose{}}$. [Table 3.1](#tbl-canonical-score) lists the numbers, and [Figure 3.1](#fig-canonical-score) draws them.
+> **Example 3.1 (Score of a logistic model)** [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) uses the [canonical link](#def-canonical-link) for a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) ([Example 2.1](#exm-canonical-links-by-family)), with $\phi = 1$, so [Equation 3.1](#eq-canonical-score) applies. Take three hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_{i})}^{\top}$, and evaluate the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$. There the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y_i$ is $\mu_i = {\operatorname{expit}\mathopen{}\left\{x_{i}\right\}\mathclose{}}$. [Table 3.1](#tbl-canonical-score) lists the numbers, and [Figure 3.1](#fig-canonical-score) draws them.
 >
 > > **NOTE:**
 > >
@@ -652,7 +710,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 >
 > **Example 4.1 (Expected and observed deaths in the logistic beetle model)**
 >
-> The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) for the [beetles](../chapters/Intro-to-GLMs.llms.md#fig-beetles4b) has an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) is the [canonical link](#def-canonical-link) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([Example 2.1](#exm-canonical-links)). We refit the model to the individual beetles, so that each [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) is for one beetle:
+> The [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) for the [beetles](../chapters/Intro-to-GLMs.llms.md#fig-beetles4b) has an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) is the [canonical link](#def-canonical-link) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([Example 2.1](#exm-canonical-links-by-family)). We refit the model to the individual beetles, so that each [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) is for one beetle:
 >
 > Show R code
 >
@@ -672,7 +730,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 >
 > **Example 4.2 (With another link, the residuals need not add up to zero (counterexample))**
 >
-> The probit [link](../chapters/Intro-to-GLMs.llms.md#def-link-function) is not canonical for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([Example 2.1](#exm-canonical-links)), so [Corollary 4.1](#cor-canonical-resid-sum) does not apply to a probit model:
+> The probit [link](../chapters/Intro-to-GLMs.llms.md#def-link-function) is not canonical for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([Example 2.1](#exm-canonical-links-by-family)), so [Corollary 4.1](#cor-canonical-resid-sum) does not apply to a probit model:
 >
 > Show R code
 >

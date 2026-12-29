@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-29: 22:06:27 (UTC)
+Last modified: 2026-12-29: 22:48:26 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2147,15 +2147,17 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 >
 > **Definition 1.14 (log-odds)**
 >
-> If $\omega$ is the [odds](#def-odds) of an event $A$, then the **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of $A$, which we will represent by $\eta$ (“eta”), is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the odds of $A$ [\[16\]](#ref-wikipedia_log-odds):
+> The **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds](#def-odds) $\omega$ of $A$ [\[16\]](#ref-wikipedia_log-odds). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\eta$ (“eta”):
 >
-> $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{1.71}$$
+> $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}}
+> \tag{1.71}$$
 
 > **NOTE:**
 >
-> **Theorem 1.14 (Log-odds as a function of probability)** If $\pi$ is the probability of an event $A$, $\omega$ is the corresponding [odds](#def-odds) of $A$, and $\eta$ is the corresponding [log-odds](#def-logodds) of $A$, then:
+> **Theorem 1.14 (The log-odds is the logarithm of the probability divided by one minus the probability)** Let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$, neither 0 nor 1. Then the [log-odds](#def-logodds) $\eta$ of $A$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $\pi$ divided by $1 - \pi$:
 >
-> $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{1.72}$$
+> $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
+> \tag{1.72}$$
 
 > **NOTE:**
 >
@@ -2166,40 +2168,45 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > && \text{(definition of log-odds)}
 > \\ &= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
 > && \text{(odds as a function of probability)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1.73}$$
 
 > **NOTE:**
 >
 > **Definition 1.15 (logit function)**
 >
-> The **logit function** of a probability $\pi$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds function](#def-odds-fn) of $\pi$:
+> The **logit function**, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\operatorname{logit}$, is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds function](#def-odds-fn) of a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ that is neither 0 nor 1 [\[16\]](#ref-wikipedia_log-odds), [\[17\]](#ref-wiktionary_logit):
 >
-> $$\operatorname{logit}(\pi) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}$$
-
-The logit function is a [composite function](https://en.wikipedia.org/wiki/Function_composition).
-
-> **NOTE:**
->
-> **Exercise 1.25 (Compose the logit function)** Mathematically expand the definition of the [logit function](#def-logit-fn).
+> $${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}
+> \tag{1.74}$$
 
 > **NOTE:**
 >
-> *Solution 1.22* (Compose the logit function). Using [Definition 1.15](#def-logit-fn) and [Definition 1.9](#def-odds-fn):
+> *Remark 1.2* (The logit function is a composite function). The [logit function](#def-logit-fn) is a [composite function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition): it applies the [odds function](#def-odds-fn) first, and then the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+
+> **NOTE:**
+>
+> **Exercise 1.25 (Expand the logit function)** Express the [logit function](#def-logit-fn) using only its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$.
+
+> **NOTE:**
+>
+> *Solution 1.22* (Expand the logit function). Using [Definition 1.15](#def-logit-fn) and [Definition 1.9](#def-odds-fn):
 >
 > $$\begin{aligned}
-> \operatorname{logit}(\pi)
+> {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}
 > &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}
 > && \text{(definition of logit)}
 > \\ &= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
 > && \text{(definition of the odds function)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1.75}$$
 
 > **NOTE:**
 >
 > **Theorem 1.15 (The logit function is the log of the probability divided by one minus the probability)** For a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ that is neither 0 nor 1, the [logit function](#def-logit-fn) is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $\pi$ divided by $1 - \pi$:
 >
 > $${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
-> \tag{1.73}$$
+> \tag{1.76}$$
 
 > **NOTE:**
 >
@@ -2210,7 +2217,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > **Corollary 1.7 (The log-odds is the logit of the probability)** [Theorem 1.15](#thm-logit-function) implies that if $\pi$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), neither 0 nor 1, and $\eta$ is the corresponding [log-odds](#def-logodds), then the log-odds is the [logit](#def-logit-fn) of the probability:
 >
 > $$\eta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}
-> \tag{1.74}$$
+> \tag{1.77}$$
 
 > **NOTE:**
 >
@@ -2222,15 +2229,32 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}
 > && \text{(expanded expression for logit, read right-to-left)}
 > \end{aligned}
-> \tag{1.75}$$
+> \tag{1.78}$$
 
 > **NOTE:**
 >
-> **Example 1.28 (Log-odds of an event with probability 0.75)** Suppose the probability of an event $A$ is $\pi= 0.75$. Then, by [Theorem 1.5](#thm-prob-to-odds), the corresponding [odds](#def-odds) of $A$ are $\omega= \frac{0.75}{1-0.75} = \frac{0.75}{0.25} = 3$, and by [Corollary 1.7](#cor-logodds-logit) and [Theorem 1.15](#thm-logit-function), the corresponding [log-odds](#def-logodds) of $A$ are:
+> **Example 1.28 (Log-odds of an event with probability 0.75)**
+>
+> Suppose the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ is $\pi= 0.75$. [Theorem 1.5](#thm-prob-to-odds) gives the [odds](#def-odds) of $A$:
 >
 > $$\begin{aligned}
-> \eta= {\operatorname{logit}\mathopen{}\left\{0.75\right\}\mathclose{}}
-> &= {\operatorname{log}\mathopen{}\left\{\frac{0.75}{1-0.75}\right\}\mathclose{}}
+> \omega
+> &= \frac{0.75}{1-0.75}
+> && \text{(odds as a function of probability)}
+> \\ &= \frac{0.75}{0.25}
+> && \text{(subtract)}
+> \\ &= 3
+> && \text{(divide)}
+> \end{aligned}
+> \tag{1.79}$$
+>
+> [Corollary 1.7](#cor-logodds-logit) and [Theorem 1.15](#thm-logit-function) give the [log-odds](#def-logodds) of $A$:
+>
+> $$\begin{aligned}
+> \eta
+> &= {\operatorname{logit}\mathopen{}\left\{0.75\right\}\mathclose{}}
+> && \text{(log-odds as the logit of the probability)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{\frac{0.75}{1-0.75}\right\}\mathclose{}}
 > && \text{(expanded expression for logit)}
 > \\ &= {\operatorname{log}\mathopen{}\left\{\frac{0.75}{0.25}\right\}\mathclose{}}
 > && \text{(subtract: } 1 - 0.75 = 0.25\text{)}
@@ -2238,9 +2262,10 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > && \text{(divide: } 0.75 / 0.25 = 3\text{)}
 > \\ &\approx 1.0986
 > && \text{(evaluate the natural logarithm)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1.80}$$
 
-[Figure 1.4](#fig-logit) shows the shape of the $\operatorname{logit}()$ function.
+[Figure 1.4](#fig-logit) shows the [logit function](#def-logit-fn).
 
 > **NOTE:**
 >
@@ -2276,7 +2301,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > **Lemma 1.3 (The odds are the exponential of the log-odds)** Let $\omega$ be the [odds](#def-odds) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ that is neither certain nor impossible, and let $\eta$ be the [log-odds](#def-logodds) of $A$. Then the odds are the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the log-odds:
 >
 > $$\omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}
-> \tag{1.76}$$
+> \tag{1.81}$$
 
 > **NOTE:**
 >
@@ -2289,11 +2314,11 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= \omega
 > && \text{(the exponential undoes the logarithm)}
 > \end{aligned}
-> \tag{1.77}$$
+> \tag{1.82}$$
 
 > **NOTE:**
 >
-> **Example 1.29 (Adding 2 to the log-odds multiplies the odds by 7.39)** [Table 1.5](#tbl-odds-from-logodds) uses [Equation 1.76](#eq-odds-from-logodds) to compute the [odds](#def-odds) at five values of the [log-odds](#def-logodds).
+> **Example 1.29 (Adding 2 to the log-odds multiplies the odds by 7.39)** [Table 1.5](#tbl-odds-from-logodds) uses [Equation 1.81](#eq-odds-from-logodds) to compute the [odds](#def-odds) at five values of the [log-odds](#def-logodds).
 >
 > > **NOTE:**
 > >
@@ -2344,7 +2369,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > **Theorem 1.16 (The probability of an event is a function of its log-odds)** Let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ that is neither certain nor impossible, and let $\eta$ be the [log-odds](#def-logodds) of $A$. Then the probability is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the log-odds, divided by 1 plus that exponential:
 >
 > $$\pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}
-> \tag{1.78}$$
+> \tag{1.83}$$
 
 > **NOTE:**
 >
@@ -2357,13 +2382,13 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}
 > && \text{(substitute } \omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{1.79}$$
+> \tag{1.84}$$
 >
 > The first step is [Theorem 1.9](#thm-odds-to-prob), and the second is [Lemma 1.3](#lem-odds-from-logodds).
 
 > **NOTE:**
 >
-> **Example 1.30 (Equal steps in the log-odds are unequal steps in the probability)** [Table 1.6](#tbl-prob-from-logodds) uses [Equation 1.78](#eq-prob-from-logodds) to compute the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at the five values of the [log-odds](#def-logodds) in [Example 1.29](#exm-odds-from-logodds).
+> **Example 1.30 (Equal steps in the log-odds are unequal steps in the probability)** [Table 1.6](#tbl-prob-from-logodds) uses [Equation 1.83](#eq-prob-from-logodds) to compute the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at the five values of the [log-odds](#def-logodds) in [Example 1.29](#exm-odds-from-logodds).
 >
 > > **NOTE:**
 > >
@@ -2413,9 +2438,10 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 >
 > **Definition 1.16 (expit function, logistic function, inverse-logit function)**
 >
-> The **[expit function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)** of a [log-odds](#def-logodds) $\eta$, also known as the **inverse-logit function** or **logistic function**, is the [inverse-odds](#def-inv-odds) of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\eta$ [\[17\]](#ref-wikipedia_expit), [\[18\]](#ref-wiktionary_logistic_function), [\[19\]](#ref-wiktionary_function):
+> The **[expit function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)** of a [log-odds](#def-logodds) $\eta$, also known as the **inverse-logit function** or **logistic function**, is the [inverse-odds](#def-inv-odds) of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\eta$ [\[18\]](#ref-wikipedia_expit), [\[19\]](#ref-wiktionary_logistic_function), [\[20\]](#ref-wiktionary_function). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\operatorname{expit}$:
 >
-> $$\operatorname{expit}(\eta) \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}$$
+> $${\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}
+> \tag{1.85}$$
 
 [Figure 1.7](#fig-expit-plot) graphs the [expit function](#def-expit).
 
@@ -2458,11 +2484,11 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}}^{-1}
 > && \text{(second expression as a power)}
 > \end{aligned}
-> \tag{1.80}$$
+> \tag{1.86}$$
 
 > **NOTE:**
 >
-> *Proof*. We start with the first [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 1.80](#eq-expit-expressions), which comes from the definitions:
+> *Proof*. We start with the first [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 1.86](#eq-expit-expressions), which comes from the definitions:
 >
 > $$\begin{aligned}
 > {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
@@ -2471,9 +2497,9 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}
 > && \text{(definition of the inverse odds)}
 > \end{aligned}
-> \tag{1.81}$$
+> \tag{1.87}$$
 >
-> The second expression in [Equation 1.80](#eq-expit-expressions) uses [Lemma 1.1](#lem-invodds-simplified), which applies because ${\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$ is positive:
+> The second expression in [Equation 1.86](#eq-expit-expressions) uses [Lemma 1.1](#lem-invodds-simplified), which applies because ${\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$ is positive:
 >
 > $$\begin{aligned}
 > {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
@@ -2486,13 +2512,13 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}}^{-1}
 > && \text{(reciprocal as a power of } -1 \text{)}
 > \end{aligned}
-> \tag{1.82}$$
+> \tag{1.88}$$
 
 > **NOTE:**
 >
 > **Example 1.31 (The second expression also works for very large log-odds)**
 >
-> At $\eta= 2$ the two [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 1.80](#eq-expit-expressions) give the same number. At $\eta= 800$ the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) ${\operatorname{exp}\mathopen{}\left\{800\right\}\mathclose{}}$ is too large for the computer to store, so R replaces it by infinity:
+> At $\eta= 2$ the two [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 1.86](#eq-expit-expressions) give the same number. At $\eta= 800$ the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) ${\operatorname{exp}\mathopen{}\left\{800\right\}\mathclose{}}$ is too large for the computer to store, so R replaces it by infinity:
 >
 > Show R code
 >
@@ -2516,7 +2542,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > **Theorem 1.18 (The probability of an event is the expit of its log-odds)** Let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ that is neither certain nor impossible, and let $\eta$ be the [log-odds](#def-logodds) of $A$. Then the probability is the [expit](#def-expit) of the log-odds:
 >
 > $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
-> \tag{1.83}$$
+> \tag{1.89}$$
 
 > **NOTE:**
 >
@@ -2527,7 +2553,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
 > && \text{(first expression for the expit function)}
 > \end{aligned}
-> \tag{1.84}$$
+> \tag{1.90}$$
 >
 > The first step is [Theorem 1.16](#thm-prob-from-logodds), and the second is [Theorem 1.17](#thm-expit-expressions).
 
@@ -2548,7 +2574,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\ &= 0.75
 > && \text{(divide: } 3/4 = 0.75\text{)}
 > \end{aligned}
-> \tag{1.85}$$
+> \tag{1.91}$$
 >
 > [Figure 1.8](#fig-expit-numeric) marks this pair of values on the curve of the [expit](#def-expit) function.
 >
@@ -2588,7 +2614,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > \\
 > {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} &= \pi
 > \end{aligned}
-> \tag{1.86}$$
+> \tag{1.92}$$
 
 > **NOTE:**
 >
@@ -2608,7 +2634,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > &= \eta
 > && \text{(logarithm inverts exponential)}
 > \end{aligned}
-> \tag{1.87}$$
+> \tag{1.93}$$
 >
 > The expit of the logit of a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is that probability:
 >
@@ -2626,9 +2652,9 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > &= \pi
 > && \text{(inverse-odds inverts odds)}
 > \end{aligned}
-> \tag{1.88}$$
+> \tag{1.94}$$
 >
-> The third step of [Equation 1.87](#eq-logit-of-expit) and the last step of [Equation 1.88](#eq-expit-of-logit) use [Corollary 1.4](#cor-invodds-odds-inv). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) and the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) are [inverses of each other](https://morrison-lab.github.io/mds/algebra-exponentials.html#thm-exp-log-inverse).
+> The third step of [Equation 1.93](#eq-logit-of-expit) and the last step of [Equation 1.94](#eq-expit-of-logit) use [Corollary 1.4](#cor-invodds-odds-inv). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) and the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) are [inverses of each other](https://morrison-lab.github.io/mds/algebra-exponentials.html#thm-exp-log-inverse).
 
 > **NOTE:**
 >
@@ -2644,7 +2670,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > &= 0.75
 > && \text{(the expit of } {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{1.89}$$
+> \tag{1.95}$$
 >
 > In the other order, the starting number is ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$:
 >
@@ -2656,7 +2682,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > &= {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}
 > && \text{(the logit of 0.75)}
 > \end{aligned}
-> \tag{1.90}$$
+> \tag{1.96}$$
 
 ### 1.4.3 Diagram of expit and logit
 
@@ -2752,13 +2778,17 @@ Wikipedia contributors, “Logit — Wikipedia, the free encyclopedia.” 2026. 
 
 \[17\]
 
-Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Expit>
+Wiktionary contributors, “Logit — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logit>
 
 \[18\]
 
-Wiktionary contributors, “Logistic function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logistic_function>
+Wikipedia contributors, “Logistic function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Expit>
 
 \[19\]
+
+Wiktionary contributors, “Logistic function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logistic_function>
+
+\[20\]
 
 Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
