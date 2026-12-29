@@ -1,13 +1,15 @@
+<!-- check-literal-math-letters: ignore-file -->
 :::{#def-standardized-pearson-residual}
 
 #### Standardized Pearson residual
 
-Especially for small data sets, we might want to adjust our residuals
-for [leverage](#def-leverage-glm) (since outliers in $X$ add extra [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) to the
-residuals):
+<!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
+<!-- local-definition-ok: the count regression page defines this residual for one observation in a Poisson model -->
+<!-- X_k is the cited textbook's symbol for the Pearson residual. -->
+The **standardized Pearson residual** $r_{P_k}$ of [covariate pattern](@sds:def-covariate-pattern) $k$
+is its [Pearson residual](#def-pearson-residual) $X_k$,
+corrected for its [leverage](#def-leverage-glm) $\leverage{k}$
+[@dobson4e, p. 166]:
 
-$$r_{P_k} \eqdef \frac{X_k}{\sqrt{1-h_k}}$$
-
-where $X_k$ is the Pearson residual (@def-pearson-residual)
-and $h_k$ is the leverage of covariate pattern $k$ (@def-leverage-glm).
+$$r_{P_k} \eqdef \frac{X_k}{\sqrt{1 - \leverage{k}}}$$ {#eq-standardized-pearson-residual}
 :::

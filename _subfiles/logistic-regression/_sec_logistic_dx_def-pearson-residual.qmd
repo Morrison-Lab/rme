@@ -1,20 +1,22 @@
+<!-- check-literal-math-letters: ignore-file -->
 :::{#def-pearson-residual}
 
-#### Pearson residual
+#### Pearson residual, chi-squared residual
 
-The Pearson (chi-squared) residual for covariate pattern $k$ is: $$
-\begin{aligned}
-X_k &\eqdef \frac{\bar y_k - \hat\pi_k}{\sqrt{\hat \pi_k (1-\hat\pi_k)/n_k}}
-\end{aligned}
-$$
+<!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
+<!-- local-definition-ok: this one covers a covariate pattern of a logistic model; the Intro to GLMs page covers one observation of any generalized linear model -->
+<!-- X_k is the cited textbook's symbol for this residual. -->
+The **Pearson residual** $X_k$ for [covariate pattern](@sds:def-covariate-pattern) $k$,
+also called the **chi-squared residual**,
+is the pattern's [response residual](#def-response-residual-logistic) $\outbar_k - \eprob_k$,
+divided by the [estimated standard error](@sds:def-estimated-standard-error) $\ese{\outbar_k}$ of the [observed proportion](@mds:def-proportion) $\outbar_k$
+[@dobson4e, p. 166]:
 
-where $$
-\begin{aligned}
-\hat\pi_k
-&\eqdef \hat\pi(x_k)\\
-&\eqdef \hat P(Y=1|X=x_k)\\
-&\eqdef \expit(x_i'\hat \beta)\\
-&\eqdef \expit(\hat \beta_0 + \sum_{j=1}^p \hat \beta_j x_{ij})
-\end{aligned}
 $$
+X_k \eqdef \frac{\outbar_k - \eprob_k}{\ese{\outbar_k}},
+\qquad
+\ese{\outbar_k} = \sqrt{\frac{\eprob_k \devof{1}{\eprob_k}}{\nobs_k}}
+$$ {#eq-pearson-residual}
+
+where $\nobs_k$ is the number of [observations](@sds:def-observation) with pattern $k$.
 :::

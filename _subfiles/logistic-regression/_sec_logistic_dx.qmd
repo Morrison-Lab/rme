@@ -70,6 +70,22 @@ chd_glm_contrasts_grouped |> equatiomatic::extract_eq()
 
 ## (Response) residuals
 
+For [covariate pattern](@sds:def-covariate-pattern) $k$, with [covariates](#def-predictors) $\vx_k$,
+in a model with $p$ [coefficients](#def-linear-predictor),
+the [predicted probability](@sds:def-predicted-probability) $\eprob_k$ of an [event](@pds:def-event) is
+
+$$
+\ba
+\eprob_k
+&= \ePr{\Outvar = 1 \given \vPredvar = \vx_k}
+&& \text{(meaning of the predicted probability)}
+\\ &= \expitf{\tprod{\vx_k}{\evb}}
+&& \text{(logistic regression model)}
+\\ &= \expitf{\eb_0 + \sumto{j}{p-1} \eb_j \predvar_{kj}}
+&& \text{(write out the linear predictor)}
+\ea
+$$ {#eq-pattern-fitted-prob}
+
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-response-residual-logistic.qmd >}}
 
 {{< slidebreak >}}
@@ -114,11 +130,11 @@ chd_glm_strat <- glm(
 
 The plot in @fig-pearson-resid-wcgs-ungrouped is meaningless:
 with ungrouped (individual-level) data,
-each covariate pattern contains only one observation ($n_k = 1$),
+R treats each person as a separate group ($\nobs_k = 1$),
 so each residual can take only one of two possible values,
-both determined by the fitted probability $\hat\pi(x_k)$
-(one value when $y_k = 1$ and another when $y_k = 0$).
-With a single binary observation per covariate pattern,
+both determined by the [predicted probability](@sds:def-predicted-probability) $\eprob_k$
+(one value when $\outvar_k = 1$ and another when $\outvar_k = 0$).
+With a single binary [observation](@sds:def-observation) per group,
 the residuals have no meaningful reference distribution
 to assess the model fit against.
 This lack of a reference distribution is why
@@ -173,28 +189,25 @@ wcgs_resid_plot1 <-
 
 ### Pearson chi-squared goodness of fit test
 
-The Pearson chi-squared goodness of fit statistic is:
-$$X^2 = \sum_{k=1}^q X_k^2$$
+<!-- No slidebreak here: the heading shares its slide with the def-pearson-chisq-logistic div. -->
+
+{{< include _subfiles/logistic-regression/_def-pearson-chisq-logistic.qmd >}}
+
+{{< slidebreak >}}
 
 Under the [null hypothesis](@sds:def-null-hypothesis) that the model in question is correct
-(i.e., sufficiently complex), $X^2\ \dot \sim\ \chi^2(q-p)$.
+(i.e., sufficiently complex),
+the [Pearson statistic](#def-pearson-chisq-logistic) approximately follows a [$\chi^2$ distribution](@sds:def-chi-square-dist):
 
-```{r}
-x_pearson <- chd_glm_contrasts_grouped |>
-  resid(type = "pearson")
+<!-- check-literal-math-letters: allow: X^2 is the cited textbook's symbol for the Pearson statistic -->
+$$X^2 \dsim \chi^2(q - p)$$ {#eq-pearson-chisq-null}
 
-chisq_stat <- sum(x_pearson^2)
+where $p$ is the number of [coefficients](#def-linear-predictor).
+The approximation needs enough [observations](@sds:def-observation) in each [covariate pattern](@sds:def-covariate-pattern).
 
-pval <- pchisq(
-  chisq_stat,
-  lower = FALSE,
-  df = length(x_pearson) - length(coef(chd_glm_contrasts_grouped))
-)
-```
+{{< slidebreak >}}
 
-For our CHD model, the [p-value](@sds:def-p-value) for this test is `r pval`;
-no significant
-evidence of a lack of fit at the 0.05 level.
+{{< include _subfiles/logistic-regression/_exm-pearson-chisq-wcgs.qmd >}}
 
 {{< slidebreak >}}
 
@@ -207,6 +220,11 @@ evidence of a lack of fit at the 0.05 level.
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_rem-weighted-hat-matrix-glm-analog.qmd >}}
+
+{{< slidebreak >}}
+
+Especially for small [data sets](@sds:def-data-set), we might want to adjust our [residuals](#def-resid-fitted) for [leverage](#def-leverage-glm),
+since [outliers](#def-lm-outlier) in the [covariates](#def-predictors) change the [variance](@pds:def-variance) of the residuals.
 
 {{< slidebreak >}}
 
@@ -235,14 +253,19 @@ from covariate patterns with small sample sizes can be unreliable (high
 
 ### Standardized deviance residuals
 
-Analogously to the standardized Pearson residual (@def-standardized-pearson-residual),
-we can adjust the [deviance residual](#def-deviance-residual-logistic) for [leverage](#def-leverage-glm):
+We can adjust the [deviance residual](#def-deviance-residual-logistic) for [leverage](#def-leverage-glm) in the same way as the [Pearson residual](#def-standardized-pearson-residual).
 
-$$r_{D_k} \eqdef \frac{d_k}{\sqrt{1-h_k}}$$
+{{< slidebreak >}}
 
-where $h_k$ is the leverage of covariate pattern $k$ (@def-leverage-glm).
+{{< include _subfiles/logistic-regression/_sec_logistic_dx_def-standardized-deviance-residual.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-standardized-resids-wcgs.qmd >}}
 
 ## Diagnostic plots
+
+Some of the `autoplot()` diagnostic panels display [Cook's distance](#def-cooks-distance-glm).
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-cooks-distance-glm.qmd >}}
 

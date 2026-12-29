@@ -1,28 +1,33 @@
-:::{style="column-count: 2; column-gap: 2em;"}
-
 **Deviance test** ([def](#def-deviance-test))
-$$D \eqdef 2(\llik_{\text{full}} - \llik(\eb; \mathbf x)),
-\qquad D \dsim \chi^2(q - p)$$
+
+$$D = 2\devof{\satllik}{\llik(\evb; \vx)} \dsim \chi^2(q - p)$$ {#eq-summary-deviance-test}
 
 **Hosmer-Lemeshow test** ([def](#def-hosmer-lemeshow); $g$ groups by predicted probability)
 <!-- check-literal-math-letters: allow: X^2 names the statistic, as in def-hosmer-lemeshow-stat -->
 $$X^2 = \sumto{c}{g} \sb{\frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{\sb{(\nobs_c - \nevents_c) - (\nobs_c - \est{\nevents}_c)}^2}{\nobs_c - \est{\nevents}_c}} \dsim \chi^2(g-2)$$ {#eq-summary-hosmer-lemeshow}
 
-**Pearson chi-squared GOF test** (sum of squared Pearson residuals, [def](#def-pearson-residual))
-$$X^2 = \sum_{k=1}^q X_k^2 \dsim \chi^2(q-p)$$
+**[Pearson chi-squared goodness-of-fit test](#def-pearson-chisq-logistic)**
+
+<!-- check-literal-math-letters: allow: X^2 and X_k name the statistic and the residual, as in def-pearson-chisq-logistic -->
+$$X^2 = \sumto{k}{q} \sqf{X_k} \dsim \chi^2(q - p)$$ {#eq-summary-pearson-chisq}
 
 **AIC and BIC** [lower is better]
 ([AIC](@sds:def-aic) [@akaike1974new];
 [BIC](@sds:def-bic) [@schwarz1978estimating])
-$$\text{AIC} = -2 \llik(\eth) + 2p,
-\qquad \text{BIC} = -2 \llik(\eth) + p \logf{n}$$
+
+$$\text{AIC} = -2 \llikf{\eth} + 2p$$ {#eq-summary-aic}
+
+$$\text{BIC} = -2 \llikf{\eth} + p \logf{\nobs}$$ {#eq-summary-bic}
 
 **Likelihood ratio test** ([def](#def-lrt);
-for nested models with $p_0 < p_1$ parameters ---
+for a [nested model](@sds:def-nested-regression-models) with $p_0$ [parameters](@sds:def-population-parameter) and a larger one with $p_1$ ---
 here $\llik_1$ and $\llik_0$ are the two fitted models' [log-likelihoods](@sds:def-loglik),
 not the [saturated model](#def-saturated-model)'s)
-$$\Lambda \eqdef 2(\llik_1(\eth_1) - \llik_0(\eth_0)),
-\qquad \Lambda \dsim \chi^2(p_1 - p_0) \text{ under } H_0$$
-by [Wilks' theorem](@sds:thm-wilks).
 
-:::
+$$\lrstat = 2\devof{\llik_1(\eth_1)}{\llik_0(\eth_0)}$$ {#eq-summary-lrt-statistic}
+
+Under the [null hypothesis](@sds:def-null-hypothesis) that the smaller model is correct,
+
+$$\lrstat \dsim \chi^2(p_1 - p_0)$$ {#eq-summary-lrt-null}
+
+by [Wilks' theorem](@sds:thm-wilks).

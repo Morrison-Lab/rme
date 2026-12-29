@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#def-pearson-chisq-logistic}
+
+#### Pearson chi-squared statistic for covariate patterns
+
+<!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
+<!-- local-definition-ok: this one sums over the covariate patterns of a logistic model; the Intro to GLMs page sums over single observations -->
+<!-- X_k and X^2 are the cited textbook's symbols for the residual and the statistic. -->
+<!-- check-example-placement: allow: the example follows the statistic's null distribution, which it uses -->
+Suppose the [data](@sds:def-data-set) have $q$ distinct [covariate patterns](@sds:def-covariate-pattern).
+The **Pearson chi-squared statistic** $X^2$ is a [test statistic](@sds:def-test-statistic) for goodness of fit.
+It is the [sum](@mds:def-summation) of the [squares](@mds:def-square) of the patterns' [Pearson residuals](#def-pearson-residual) $X_k$
+[@dobson4e, p. 166]:
+
+$$X^2 \eqdef \sumto{k}{q} \sqf{X_k}$$ {#eq-pearson-chisq-logistic}
+:::

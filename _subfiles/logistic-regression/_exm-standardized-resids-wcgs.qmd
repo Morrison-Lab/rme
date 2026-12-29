@@ -1,0 +1,50 @@
+:::{#exm-standardized-resids-wcgs}
+#### Standardized residuals for the CHD model
+<!-- no-figure: the diagnostic plots that follow draw these residuals for every pattern -->
+
+@tbl-standardized-resids-wcgs lists the three [covariate patterns](@sds:def-covariate-pattern) with the largest [leverage](#def-leverage-glm) in our CHD model:
+
+::::{#tbl-standardized-resids-wcgs}
+
+```{r}
+#| label: standardized-resids-wcgs
+#| code-fold: show
+chd_leverage <- hatvalues(chd_glm_contrasts_grouped)
+chd_pearson <- resid(chd_glm_contrasts_grouped, type = "pearson")
+chd_deviance <- resid(chd_glm_contrasts_grouped, type = "deviance")
+adjustment <- sqrt(1 - chd_leverage)
+chd_std_pearson <- chd_pearson / adjustment
+chd_std_deviance <- chd_deviance / adjustment
+
+r_std_pearson <- rstandard(chd_glm_contrasts_grouped, type = "pearson")
+gaps <- abs(chd_std_pearson - r_std_pearson)
+largest_gap <- max(gaps)
+stopifnot(largest_gap < 1e-8)
+
+resid_columns <- c(
+  "Behavior pattern", "Age", "Leverage",
+  "Pearson", "Standardized Pearson", "Deviance", "Standardized deviance"
+)
+chd_resid_table <- wcgs_grouped |>
+  dplyr::transmute(
+    dibpat,
+    age,
+    leverage = chd_leverage,
+    pearson = chd_pearson,
+    std_pearson = chd_std_pearson,
+    deviance = chd_deviance,
+    std_deviance = chd_std_deviance
+  ) |>
+  dplyr::slice_max(leverage, n = 3)
+chd_resid_table |>
+  knitr::kable(digits = 3, col.names = resid_columns)
+```
+
+[Leverages](#def-leverage-glm) and [residuals](#def-resid-fitted) of the three [covariate patterns](@sds:def-covariate-pattern) with the largest leverage in the CHD model.
+
+::::
+
+The [leverages](#def-leverage-glm) are at most `r round(chd_resid_table$leverage[1], 2)`,
+so the correction makes a [residual](#def-resid-fitted) at most
+`r round(100 * (1 / sqrt(1 - chd_resid_table$leverage[1]) - 1), 1)`% larger in size.
+:::
