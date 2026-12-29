@@ -36,7 +36,8 @@ and the name comes from its web address, so some names are short.
 
 Each render reads the map from `chapters/dependency-graph.json`,
 which `tools/build_dependency_graph.py` builds from the cross-references in the source files.
-The same file draws the foldable "Dependencies" diagram under each definition and result.
+The same file draws the foldable "Dependencies" diagram under each definition and result,
+and the interactive [dependency tree](dependency-tree.qmd) of the whole site.
 
 ```{r}
 #| label: load-concept-graph

@@ -37,6 +37,8 @@ project:
     # chapters/concept-map.qmd is intentionally omitted: it is an HTML-only
     # interactive dependency diagram (PDF/docx get a link-only fallback), so it
     # does not belong in the printed handout subset.
+    # chapters/dependency-tree.qmd and chapters/dependency-tree-all.qmd are omitted
+    # too: a script draws their trees in the browser.
 
 bibliography: references.bib
 

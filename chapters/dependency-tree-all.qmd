@@ -1,0 +1,32 @@
+---
+title: "Dependency Tree with Prerequisite Sites"
+format:
+  html: default
+---
+
+<!-- check-sources-record: allow: this page only holds a diagram that a script draws from the notes -->
+<!-- chapters/dependency-graph.js draws the tree in the div at the end of this page. -->
+<!-- `data-json` lists each site that rme uses, directly or through another site. -->
+<!-- The last entry is relative, so a preview shows its own copy of rme's graph. -->
+
+[These notes](index.qmd) build on seven other sites,
+directly or through another site: <!-- check-serial-comma: allow -->
+
+- [Mathematics for Computational Sciences](https://morrison-lab.github.io/mcs/) (mcs)
+- [Math for Data Science](https://morrison-lab.github.io/mds/) (mds)
+- [Linear Algebra for Data Science](https://morrison-lab.github.io/lads/) (lads)
+- [Vector Calculus and Optimization for Data Science](https://morrison-lab.github.io/vcods/) (vcods)
+- [Probability for Data Science](https://morrison-lab.github.io/pds/) (pds)
+- [Statistics for Data Science](https://morrison-lab.github.io/sds/) (sds)
+- [Causal Inference in Epidemiology](https://morrison-lab.github.io/cie/) (cie)
+
+Each dot is one definition or [theorem](@mcs:def-theorem).
+Each wedge is one site, and these notes are the wedge named rme.
+Click a dot to outline everything that it rests on, across all the sites.
+Hover over a wedge to see its name.
+The *Full screen* button makes the tree bigger. <!-- check-term-links: allow: "Full" is part of the name of a button -->
+
+The [dependency tree](dependency-tree.qmd) shows these notes alone.
+
+::: {#dependency-graph-all data-json="https://morrison-lab.github.io/mcs/dependency-graph.json,https://morrison-lab.github.io/mds/dependency-graph.json,https://morrison-lab.github.io/lads/dependency-graph.json,https://morrison-lab.github.io/vcods/dependency-graph.json,https://morrison-lab.github.io/pds/dependency-graph.json,https://morrison-lab.github.io/sds/dependency-graph.json,https://morrison-lab.github.io/cie/dependency-graph.json,dependency-graph.json"}
+:::
