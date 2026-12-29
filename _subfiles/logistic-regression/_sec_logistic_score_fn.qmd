@@ -46,8 +46,16 @@
 
 {{< slidebreak >}}
 
-{{< include _subfiles/logistic-regression/_note_score_components.qmd >}}
+{{< include _subfiles/logistic-regression/_thm-logistic-score-equations.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exm_score_beetles.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-logistic-mean-fitted.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-mean-fitted.qmd >}}

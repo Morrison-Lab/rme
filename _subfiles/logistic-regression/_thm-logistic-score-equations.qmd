@@ -1,0 +1,65 @@
+:::{#thm-logistic-score-equations}
+#### At the maximum likelihood estimate, the residuals times each covariate sum to zero
+
+Suppose that a [logistic regression model](#def-logistic-regression) for $\nobs$ [independent](@pds:def-indpt) [observations](@sds:def-observation) has [maximum likelihood estimate](@sds:def-mle) $\evb$.
+Let $\predvar_{ij}$ be the value of [covariate](@sds:def-covariate) $j$ for observation $i$,
+with $\predvar_{i0} = 1$ for the [intercept](@mds:def-intercept-term),
+and let $\resid_i$ be the [residual](#def-resid-fitted) of observation $i$,
+which is its [outcome](#def-outcome) $\outvar_i$ minus its [fitted value](#def-fitted-value) $\eprob_i$.
+Then for every $j$ from 0 to $p$,
+the [sum](@mds:def-summation) of the residuals, each times its value of covariate $j$, is zero:
+
+$$\sumin \predvar_{ij} \resid_i = 0$$ {#eq-logistic-score-equations}
+
+:::
+
+::: proof
+
+The [log-likelihood](@sds:def-loglik) is [differentiable](@mds:def-differentiable) everywhere,
+so its [maximum](@mds:def-maximum) is a [stationary point](@vcods:def-stationary-point),
+and $\evb$ solves the [score equation](@sds:def-score-equation).
+The [score function](@sds:def-score) holds one [partial derivative](@vcods:def-partial-derivative) for each [coefficient](#def-linear-predictor):
+
+$$
+\scorev(\vb)
+= \pmat{
+\derivf{\llik}{\regcoef_0}
+\\
+\derivf{\llik}{\regcoef_1}
+\\
+\vdots
+\\
+\derivf{\llik}{\regcoef_p}
+}
+$$ {#eq-logistic-score-partials}
+
+At $\evb$, the [error](@pds:def-deviation-pop-mean) of each [observation](@sds:def-observation) in @thm-logistic-score-fn is its [residual](#def-resid-fitted).
+Let $\vresid$ be the [vector](@lads:def-column-vector) of the residuals:
+
+$$
+\ba
+\ubf{\vzero}{(p+1) \times 1}
+&= \scorev(\evb)
+&& \text{(score equation)}
+\\
+&= \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vresid}{\nobs \times 1}
+&& \text{(logistic score function at } \evb \text{)}
+\\
+&= \ubf{\pmat{
+\sumin 1 \resid_i
+\\
+\sumin \predvar_{i1} \resid_i
+\\
+\vdots
+\\
+\sumin \predvar_{ip} \resid_i
+}}{(p+1) \times 1}
+&& \text{(matrix-vector multiplication)}
+\ea
+$$ {#eq-prf-logistic-score-equations}
+
+Every entry of the last vector is zero.
+Entry $j$ is the [dot product](@lads:def-dot-product) $\mX_{\cdot j} \cdot \vresid$,
+where $\mX_{\cdot j} \eqdef \paren{\predvar_{1j}, \ldots, \predvar_{\nobs j}}$ [denotes](@mcs:def-denotes) the $j$th [column of the design matrix](@sds:def-design-matrix) $\mX$. <!-- check-informal-definitions: allow: names one column of a matrix for this proof only -->
+
+:::
