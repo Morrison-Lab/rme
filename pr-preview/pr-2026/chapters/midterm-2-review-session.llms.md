@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 0:38:32 (UTC)
+Last modified: 2026-12-29: 2:39:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -184,16 +184,20 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > *Solution*. The number at risk $n_j$ is the number of subjects still under observation *just before* time $t_j$ — that is, everyone who has neither had the event nor been censored yet.
 >
-> Track the cohort of 7:
+> [Table 2](#tbl-midterm-2-risk-sets) tracks the cohort of 7.
 >
-> | time | what happens               | number at risk *before* this time |
-> |:----:|:---------------------------|:---------------------------------:|
-> |  10  | 1 death                    |                 7                 |
-> |  14  | 1 death **and** 1 censored |                 6                 |
-> |  15  | 1 censored                 |                 4                 |
-> |  18  | 1 death                    |                 3                 |
-> |  21  | 1 death                    |                 2                 |
-> |  25  | 1 death                    |                 1                 |
+> > **NOTE:**
+> >
+> > | time | what happens               | number at risk *before* this time |
+> > |:----:|:---------------------------|:---------------------------------:|
+> > |  10  | 1 death                    |                 7                 |
+> > |  14  | 1 death **and** 1 censored |                 6                 |
+> > |  15  | 1 censored                 |                 4                 |
+> > |  18  | 1 death                    |                 3                 |
+> > |  21  | 1 death                    |                 2                 |
+> > |  25  | 1 death                    |                 1                 |
+> >
+> > Table 2: [Number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) just before each time in the exam’s cohort of 7.
 >
 > At $t = 14$, one subject dies *and* a different subject is censored (the `14+`), so **two** subjects leave the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set); the count drops from 6 to 4, not from 6 to 5. Every subject who has an event **or** is censored is removed from all later risk sets.
 
@@ -299,7 +303,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 # 3 Part 2: Cox proportional hazards models
 
-For reference, here is the fitted model from the exam. The primary exposure is baseline smoking category (nonsmoker = reference, light smoker $L=1$, heavy smoker $H=1$), adjusting for age in decades ($A$), behavior pattern ($P$), overweight ($B$), and high cholesterol ($C$).
+[Table 3](#tbl-midterm-2-cox) has the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) from the exam. The primary [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is baseline smoking category (nonsmoker = reference, light smoker $L=1$, heavy smoker $H=1$), adjusting for age in decades ($A$), behavior pattern ($P$), overweight ($B$), and high cholesterol ($C$).
 
 > **NOTE:**
 >
@@ -313,7 +317,7 @@ For reference, here is the fitted model from the exam. The primary exposure is b
 > | overweight ($B$) | 0.30 | 1.34 | (1.05, 1.72) | 0.019 |
 > | high cholesterol ($C$) | 0.75 | 2.12 | (1.65, 2.71) | \< 0.001 |
 >
-> Table 2: Cox PH regression for the WCGS CHD data
+> Table 3: [Cox proportional hazards regression](../chapters/proportional-hazards-models.llms.md#def-ph-model) for the WCGS CHD [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 The exam also provided the estimated [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the coefficient estimates (on the $\log(HR)$ scale). The relevant entries are:
 
@@ -390,7 +394,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 > **NOTE:**
 >
-> *Solution*. A complete interpretation has four parts: magnitude, [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level), adjustment, and significance. For the smoking effect in [Table](../chapters/multiple-logistic-regression.llms.md#tbl-wcgs):
+> *Solution*. A complete interpretation has four parts: magnitude, [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level), adjustment, and significance. For the smoking effect in [Table 3](#tbl-midterm-2-cox):
 >
 > > Adjusting for age, behavior pattern, overweight, and cholesterol, **light smokers** had an estimated hazard of incident CHD about **43% higher** than **nonsmokers** ($\widehat{HR} = 1.43$); this hazard ratio is statistically significant at the 0.05 level, since the 95% CI $(1.05, 1.95)$ excludes 1 ($p = 0.023$).
 > >
@@ -503,7 +507,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 # 4 Summary of the most common errors
 
-[Table 3](#tbl-midterm-2-errors) lists each mistake with its fix.
+[Table 4](#tbl-midterm-2-errors) lists each mistake with its fix.
 
 > **NOTE:**
 >
@@ -520,6 +524,6 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 > | 9 | 2.4 | Comparing two coefficients ([Section 3.4](#sec-wald)) | ${\operatorname{Var}}(\hat\beta_H - \hat\beta_L) = {\operatorname{Var}}_H + {\operatorname{Var}}_L - 2\,\operatorname{Cov}$. |
 > | 10 | 2.5 | CI for an HR ([Section 3.5](#sec-ci-hr)) | Build on the log scale, then exponentiate the endpoints. |
 >
-> Table 3: The most common mistakes on the exam, with the question each one came from.
+> Table 4: The most common mistakes on the exam, with the question each one came from.
 
 Back to top

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 0:38:32 (UTC)
+Last modified: 2026-12-29: 2:39:07 (UTC)
 
 # Preface
 
@@ -309,6 +309,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - [Ecological Models and Data in R](https://press.princeton.edu/books/hardcover/9780691125220/ecological-models-and-data-in-r), by Benjamin M. Bolker. A textbook on maximum likelihood estimation and related topics for ecologists. Its data sets are in the R package [`emdbook`](https://cran.r-project.org/package=emdbook). Related chapters: [Introduction to GLMs](../chapters/Intro-to-GLMs.llms.md).
 
+- [A Guide on Data Analysis](https://mikenguyen13.github.io/data_analysis/), by Mike Nguyen. A free online book with R code. It covers linear regression, GLMs, mixed models, and quasi-experimental designs such as difference-in-differences. Related chapters: [Linear (Gaussian) Models](../chapters/Linear-models-overview.llms.md), [Introduction to GLMs](../chapters/Intro-to-GLMs.llms.md), [Introduction to Multi-level Models](../chapters/intro-multilevel-models.llms.md), [Causal Inference](../chapters/causal-inference.llms.md).
+
 ### Survival analysis
 
 - [eha: Event History Analysis](https://cran.r-project.org/web/packages/eha/), by Göran Broström. An R package that fits parametric proportional hazards and accelerated failure time models, including for left-truncated data. Related chapters: [Parametric Survival Models](../chapters/parametric-survival-models.llms.md), [Proportional Hazards Models](../chapters/proportional-hazards-models.llms.md).
@@ -343,6 +345,8 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - [qicharts2: Quality Improvement Charts](https://cran.r-project.org/package=qicharts2), by Jacob Anhøj. An R package for run charts and control charts, built on `ggplot2`. [A 2022 review](https://cdu-data-science-team.github.io/team-blog/posts/2022-06-24-statistical-process-control-r-packages/) describes how one health service team uses it alongside other packages.
 
+- [BFHcharts](https://github.com/johanreventlow/BFHcharts), by Johan Reventlow. An R package that draws run charts and control charts for health care, with labels in Danish or English. It builds on `qicharts2` and `ggplot2`, and was written for a hospital in Copenhagen.
+
 - [SixSigma: Six Sigma Tools for Quality Control and Improvement](https://cran.r-project.org/package=SixSigma), by Emilio L. Cano and colleagues. An R package with the data sets from the book [*Six Sigma with R*](https://link.springer.com/book/10.1007/978-1-4614-3652-2) (2012).
 
 - [Intro to R for Epidemiologists](https://ucb-epi-r.github.io/), by Jade Benjamin-Chung. Online tutorials and homework that assume some epidemiology but no R. Related chapters: [Statistical Computing in R](../chapters/intro-to-R.llms.md).
@@ -373,11 +377,15 @@ Here are some additional resources that I’ve come across; I haven’t had time
 
 - [ISLR Notes](https://github.com/eugene123tw/ISLR_notes) is another set of study and reference notes for *An Introduction to Statistical Learning*.
 
+- [ISLR tidy](https://tdunn.ca/islr-tidy/), by Taylor Dunn, works through chapters 1 to 8 of *An Introduction to Statistical Learning*, with code that uses the `tidyverse` and `tidymodels` packages.
+
 - [Introduction to Machine Learning](https://m-clark.github.io/introduction-to-machine-learning/) is a beginner-friendly online textbook covering machine learning concepts.
 
 - [ISLP Book Club](https://github.com/r4ds/bookclub-islp) contains learning materials and resources from the book club covering *An Introduction to Statistical Learning with Applications in Python*.
 
 - [Data Science Learning Community (DSLC)](https://dslc.io/) is a supportive community for learning data science, which hosts book clubs and lists various learning resources.
+
+- [UCD4IDS](https://ucd4ids.ucdavis.edu/) is the UC Davis TETRAPODS Institute of Data Science. Its researchers come from the departments of computer science, electrical and computer engineering, mathematics, and statistics. The institute started in 2019 [with a grant from the National Science Foundation](https://research.ucdavis.edu/1-5m-award-from-nsf-to-establish-new-data-science-institute-at-uc-davis/).
 
 Other similar courses at UC Davis:
 

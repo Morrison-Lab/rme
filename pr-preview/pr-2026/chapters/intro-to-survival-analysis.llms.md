@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 0:38:32 (UTC)
+Last modified: 2026-12-29: 2:39:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -453,6 +453,15 @@ In [Figure 4](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github.i
 > >   coord_fixed() +
 > >   theme_bw() +
 > >   labs(x = "Time, t", y = "Integration variable, u")
+> > ```
+> >
+> > [![The region above the diagonal line u = t, with t on the horizontal axis and u on the vertical axis. Labels say that u runs from 0 to infinity and t runs from 0 to u. ](intro-to-survival-analysis_files/figure-html/integration-before-1.png)](intro-to-survival-analysis_files/figure-html/integration-before-1.png "Figure 5 (a): Original order: for each u, t goes from 0 to u.")
+> >
+> > \(a\) Original order: for each $u$, $t$ goes from 0 to $u$.
+> >
+> > Show R code
+> >
+> > ``` downlit
 > > library(ggplot2)
 > > u_max <- 6
 > > t_corners <- c(0, u_max, 0)
@@ -478,13 +487,9 @@ In [Figure 4](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github.i
 > >   labs(x = "Time, t", y = "Integration variable, u")
 > > ```
 > >
-> > [![The region above the diagonal line u = t, with t on the horizontal axis and u on the vertical axis. Labels say that u runs from 0 to infinity and t runs from 0 to u. ](intro-to-survival-analysis_files/figure-html/fig-integration-before-1.png)](intro-to-survival-analysis_files/figure-html/fig-integration-before-1.png "Figure 5 (a): Original order: for each u, t ranges over [0, u].")
+> > [![The same region above the diagonal line u = t, in another color. Labels say that t runs from 0 to infinity and u runs from t to infinity. ](intro-to-survival-analysis_files/figure-html/integration-after-1.png)](intro-to-survival-analysis_files/figure-html/integration-after-1.png "Figure 5 (b): Reversed order: for each t, u goes from t to infinity.")
 > >
-> > \(a\) Original order: for each $u$, $t$ ranges over $[0, u]$.
-> >
-> > [![The same region above the diagonal line u = t, in another color. Labels say that t runs from 0 to infinity and u runs from t to infinity. ](intro-to-survival-analysis_files/figure-html/fig-integration-after-1.png)](intro-to-survival-analysis_files/figure-html/fig-integration-after-1.png "Figure 5 (b): Reversed order: for each t, u ranges over [t, \infty).")
-> >
-> > \(b\) Reversed order: for each $t$, $u$ ranges over $[t, \infty)$.
+> > \(b\) Reversed order: for each $t$, $u$ goes from $t$ to infinity.
 > >
 > > Figure 5: The same triangular region in the $(t, u)$-plane, described in two orders: $t$ inside $u$ ([Figure 5 (a)](#fig-integration-before)) and $u$ inside $t$ ([Figure 5 (b)](#fig-integration-after)).
 >
@@ -1405,16 +1410,53 @@ To make that comparison precise, consider an event time $T$ that takes values in
 
 > **NOTE:**
 >
-> **Example 18 (Hazard versus risk in a cohort)** Suppose 1000 people are followed for four years with no censoring, and 100, 50, 40, and 60 of them have the event in years 1 through 4. The hazard divides each year’s events by the number still event-free at the start of that year; the risk divides the running total of events by the 1000 people at baseline:
+> **Example 18 (Hazard versus risk in a cohort)** Suppose 1000 people are followed for four years with no [censoring](#def-right-censor), and 100, 50, 40, and 60 of them have the event in years 1 through 4. The [hazard](#def-hazard) divides each year’s events by the number still event-free at the start of that year. The [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) divides the running [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of events by the 1000 people who started. [Table 1](#tbl-haz-vs-risk) shows both.
 >
-> | Year $k$ | Events | Event-free at start of $k$ | ${\mathbb{h}}_k$ | Total events by $k$ | $\pi(k)$ |
-> |---:|---:|---:|---:|---:|---:|
-> | 1 | 100 | 1000 | $100/1000 = 0.100$ | 100 | $0.10$ |
-> | 2 | 50 | 900 | $50/900 \approx 0.056$ | 150 | $0.15$ |
-> | 3 | 40 | 850 | $40/850 \approx 0.047$ | 190 | $0.19$ |
-> | 4 | 60 | 810 | $60/810 \approx 0.074$ | 250 | $0.25$ |
+> > **NOTE:**
+> >
+> > | Year $k$ | Events | Event-free at start of $k$ | ${\mathbb{h}}_k$ | Total events by $k$ | $\pi(k)$ |
+> > |---:|---:|---:|---:|---:|---:|
+> > | 1 | 100 | 1000 | $100/1000 = 0.100$ | 100 | $0.10$ |
+> > | 2 | 50 | 900 | $50/900 \approx 0.056$ | 150 | $0.15$ |
+> > | 3 | 40 | 850 | $40/850 \approx 0.047$ | 190 | $0.19$ |
+> > | 4 | 60 | 810 | $60/810 \approx 0.074$ | 250 | $0.25$ |
+> >
+> > Table 1: [Hazard](#def-hazard) in each year and [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by the end of each year, in a hypothetical cohort of 1000 people.
 >
-> The hazard falls and then rises, while the risk increases every year.
+> The hazard falls and then rises, while the risk increases every year. [Figure 16](#fig-haz-vs-risk) plots both.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > cohort_size <- 1000
+> > events_by_year <- c(100, 50, 40, 60)
+> > year_events <- tibble::tibble(year = 1:4, events = events_by_year) |>
+> >   dplyr::mutate(
+> >     total_events = cumsum(events),
+> >     event_free = cohort_size - total_events + events,
+> >     Hazard = events / event_free,
+> >     Risk = total_events / cohort_size
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = Hazard:Risk,
+> >     names_to = "measure",
+> >     values_to = "value"
+> >   )
+> > ggplot2::ggplot(year_events) +
+> >   ggplot2::aes(x = year, y = value, colour = measure, shape = measure) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::expand_limits(y = 0) +
+> >   ggplot2::labs(x = "Year", y = "Hazard or risk", colour = "", shape = "") +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two lines over years 1 to 4. The risk rises from 0.10 to 0.25. The hazard starts at 0.10, falls to 0.047 in year 3, and rises to 0.074 in year 4.](intro-to-survival-analysis_files/figure-html/haz-vs-risk-plot-1.png)](intro-to-survival-analysis_files/figure-html/haz-vs-risk-plot-1.png "Figure 16: Hazard in each year and risk by the end of each year, in the cohort of Example 18.")
+> >
+> > Figure 16: [Hazard](#def-hazard) in each year and [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by the end of each year, in the cohort of [Example 18](#exm-haz-vs-risk).
 
 While anyone is still event-free, the risk can be recovered from the hazards, and [Theorem 8](#thm-risk-from-haz) shows why it can never decrease.
 
@@ -1864,11 +1906,11 @@ F(t) &= 1-\text{e}^{-{\lambda}t}\\
 > >   ggplot2::labs(x = "Mean", y = "Outcome value")
 > > ```
 > >
-> > [![Four panels with the same axes. The shaded interval around the line for the mean is narrow and even for the Gaussian, widest in the middle for the binomial, slowly widening for the Poisson, and a wide wedge for the exponential that passes 70 when the mean is 20.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-14-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-14-1.png "Figure 16: The exponential distribution has the widest 95% prediction intervals once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 quantile. ")
+> > [![Four panels with the same axes. The shaded interval around the line for the mean is narrow and even for the Gaussian, widest in the middle for the binomial, slowly widening for the Poisson, and a wide wedge for the exponential that passes 70 when the mean is 20.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-14-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-14-1.png "Figure 17: The exponential distribution has the widest 95% prediction intervals once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 quantile. ")
 > >
-> > Figure 16: The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) has the widest 95% [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 [quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function).
+> > Figure 17: The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) has the widest 95% [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 [quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function).
 >
-> [Figure 16](#fig-prediction-intervals-by-mean) shows the four [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) on the same axes. The width of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is 3.66 times the mean, so doubling the mean doubles the width. At a mean of 10, that interval is 36.6 units wide, and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) interval is 13 units wide.
+> [Figure 17](#fig-prediction-intervals-by-mean) shows the four [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) on the same axes. The width of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is 3.66 times the mean, so doubling the mean doubles the width. At a mean of 10, that interval is 36.6 units wide, and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) interval is 13 units wide.
 
 > **NOTE:**
 >
@@ -1990,7 +2032,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \end{aligned}
 > \tag{53}$$
 >
-> The estimated hazard is 0.0857 events per year, or about 8.6 events per 100 person-years. [Figure 17](#fig-mle-exp) shows that the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) peaks there.
+> The estimated hazard is 0.0857 events per year, or about 8.6 events per 100 person-years. [Figure 18](#fig-mle-exp) shows that the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) peaks there.
 >
 > The two [censored](#def-right-censor) people add nothing to the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator), but their 20 years without the event add to the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator). Leaving them out would give $3/15 = 0.2$ events per year, which is more than twice as high.
 >
@@ -2007,9 +2049,9 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly.](intro-to-survival-analysis_files/figure-html/mle-exp-plot-1.png)](intro-to-survival-analysis_files/figure-html/mle-exp-plot-1.png "Figure 17: Log-likelihood of the hazard for the five people in Example 22. The dotted line is the maximum likelihood estimate, 0.0857.")
+> > [![Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly.](intro-to-survival-analysis_files/figure-html/mle-exp-plot-1.png)](intro-to-survival-analysis_files/figure-html/mle-exp-plot-1.png "Figure 18: Log-likelihood of the hazard for the five people in Example 22. The dotted line is the maximum likelihood estimate, 0.0857.")
 > >
-> > Figure 17: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [hazard](#def-hazard) for the five people in [Example 22](#exm-mle-exp). The dotted line is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), 0.0857.
+> > Figure 18: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [hazard](#def-hazard) for the five people in [Example 22](#exm-mle-exp). The dotted line is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), 0.0857.
 
 > **NOTE:**
 >
@@ -2126,7 +2168,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \end{aligned}
 > \tag{57}$$
 >
-> The hazard is a straight line through 0, as [Figure 18](#fig-surv-dist-weibull) shows: the longer someone has gone without the event, the higher their hazard is.
+> The hazard is a straight line through 0, as [Figure 19](#fig-surv-dist-weibull) shows: the longer someone has gone without the event, the higher their hazard is.
 >
 > The [parametric survival chapter](../chapters/parametric-survival-models.llms.md) writes a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [survival function](#def-surv-fn) as $\text{e}^{-(\lambda t)^p}$. In that form, this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) has $p = 2$ and $\lambda = \sqrt{c} \approx 0.167$.
 >
@@ -2143,9 +2185,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-weibull-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-weibull-plot-1.png "Figure 18: Survival and hazard of the Weibull distribution in Example 24, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-weibull-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-weibull-plot-1.png "Figure 19: Survival and hazard of the Weibull distribution in Example 24, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 18: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in [Example 24](#exm-surv-dist-weibull), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 19: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in [Example 24](#exm-surv-dist-weibull), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
@@ -2172,7 +2214,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \end{aligned}
 > \tag{59}$$
 >
-> The [median](#def-median-survival) is 5 years, because $\mathbb{S}(5) = 1 - \Phi(0) = 1/2$. [The hazard is the density divided by the survival function](#thm-hazard-dens-surv). That [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has no simpler form here, but R can compute both parts. [Figure 19](#fig-surv-dist-lognormal) shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), those who get past the early years have a smaller and smaller hazard.
+> The [median](#def-median-survival) is 5 years, because $\mathbb{S}(5) = 1 - \Phi(0) = 1/2$. [The hazard is the density divided by the survival function](#thm-hazard-dens-surv). That [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has no simpler form here, but R can compute both parts. [Figure 20](#fig-surv-dist-lognormal) shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), those who get past the early years have a smaller and smaller hazard.
 >
 > > **NOTE:**
 > >
@@ -2188,9 +2230,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > > plot_surv_dist(lognormal_surv, lognormal_haz, name = "Log-normal")
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-lognormal-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-lognormal-plot-1.png "Figure 19: Survival and hazard of the log-normal distribution in Example 25, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-lognormal-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-lognormal-plot-1.png "Figure 20: Survival and hazard of the log-normal distribution in Example 25, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 19: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-normal distribution](#def-lognormal) in [Example 25](#exm-surv-dist-lognormal), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 20: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-normal distribution](#def-lognormal) in [Example 25](#exm-surv-dist-lognormal), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
@@ -2235,7 +2277,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \end{aligned}
 > \tag{63}$$
 >
-> The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where ${\mathbb{h}}(5) = 10/50 = 0.2$ events per year, as [Figure 20](#fig-surv-dist-loglogistic) shows.
+> The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where ${\mathbb{h}}(5) = 10/50 = 0.2$ events per year, as [Figure 21](#fig-surv-dist-loglogistic) shows.
 >
 > > **NOTE:**
 > >
@@ -2249,9 +2291,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-loglogistic-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-loglogistic-plot-1.png "Figure 20: Survival and hazard of the log-logistic distribution in Example 26, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-loglogistic-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-loglogistic-plot-1.png "Figure 21: Survival and hazard of the log-logistic distribution in Example 26, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 20: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in [Example 26](#exm-surv-dist-loglogistic), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 21: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in [Example 26](#exm-surv-dist-loglogistic), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
@@ -2279,7 +2321,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \end{aligned}
 > \tag{65}$$
 >
-> A [median](#def-median-survival) of 5 years needs $(1 + 5c) \text{e}^{-5c} = 1/2$. This equation has no solution in closed form; R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$. As $t$ grows, the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less, and the hazard levels off at $c^2 t / (ct) = c$, as [Figure 21](#fig-surv-dist-gamma) shows.
+> A [median](#def-median-survival) of 5 years needs $(1 + 5c) \text{e}^{-5c} = 1/2$. This equation has no solution in closed form; R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$. As $t$ grows, the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less, and the hazard levels off at $c^2 t / (ct) = c$, as [Figure 22](#fig-surv-dist-gamma) shows.
 >
 > > **NOTE:**
 > >
@@ -2294,13 +2336,13 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-gamma-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-gamma-plot-1.png "Figure 21: Survival and hazard of the gamma distribution in Example 27, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-html/surv-dist-gamma-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-gamma-plot-1.png "Figure 22: Survival and hazard of the gamma distribution in Example 27, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 21: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Example 27](#exm-surv-dist-gamma), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 22: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Example 27](#exm-surv-dist-gamma), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
-> **Example 28 (Distributions with the same median can differ in their tails)** [Figure 22](#fig-surv-dist-compare) and [Table 1](#tbl-surv-dist-compare) put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together. All of them have a [median](#def-median-survival) of 5 years, but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). All five chances are 50% at 5 years, so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years. That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), whose hazard keeps rising, and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), whose hazard stays at 0.139.
+> **Example 28 (Distributions with the same median can differ in their tails)** [Figure 23](#fig-surv-dist-compare) and [Table 2](#tbl-surv-dist-compare) put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together. All of them have a [median](#def-median-survival) of 5 years, but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). All five chances are 50% at 5 years, so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years. That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), whose hazard keeps rising, and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), whose hazard stays at 0.139.
 >
 > > **NOTE:**
 > >
@@ -2333,9 +2375,9 @@ plot_surv_dist <- function(surv, haz, name) {
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Hazards of five distributions over 0 to 15 years. The exponential hazard is flat. The Weibull hazard is a rising line. The gamma hazard rises and bends over. The log-logistic hazard rises to 0.2 at 5 years and then falls. The log-normal hazard peaks earlier and falls slowly.](intro-to-survival-analysis_files/figure-html/surv-dist-compare-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-compare-plot-1.png "Figure 22: Hazards of five distributions that all have a median of 5 years.")
+> > [![Hazards of five distributions over 0 to 15 years. The exponential hazard is flat. The Weibull hazard is a rising line. The gamma hazard rises and bends over. The log-logistic hazard rises to 0.2 at 5 years and then falls. The log-normal hazard peaks earlier and falls slowly.](intro-to-survival-analysis_files/figure-html/surv-dist-compare-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-dist-compare-plot-1.png "Figure 23: Hazards of five distributions that all have a median of 5 years.")
 > >
-> > Figure 22: [Hazards](#def-hazard) of five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that all have a [median](#def-median-survival) of 5 years.
+> > Figure 23: [Hazards](#def-hazard) of five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that all have a [median](#def-median-survival) of 5 years.
 >
 > > **NOTE:**
 > >
@@ -2373,7 +2415,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > > | Log-logistic | rises, then falls      | 0.86 |  0.5 |  0.20 |
 > > | Gamma        | rises, then levels off | 0.85 |  0.5 |  0.15 |
 > >
-> > Table 1: Shape of the [hazard](#def-hazard), and chance of getting past 2, 5, and 10 years, for the same five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+> > Table 2: Shape of the [hazard](#def-hazard), and chance of getting past 2, 5, and 10 years, for the same five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 
 # References
 

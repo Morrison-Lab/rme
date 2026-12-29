@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 0:38:32 (UTC)
+Last modified: 2026-12-29: 2:39:07 (UTC)
 
 # 1 Introduction
 
@@ -1497,10 +1497,16 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 >
 > **Example 22 (Exploring the chronic medical conditions data)** Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e) reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.
 >
-> | Symbol | Meaning | Column in [`dobson::chronic`](https://rdrr.io/pkg/dobson/man/chronic.html) |
-> |----|----|----|
-> | $Y_i$ | number of chronic medical conditions reported by woman $i$ | `number` (copied to `conditions`) |
-> | $x_i$ | indicator that woman $i$ lives in the country ($1$) rather than the town ($0$) | derived from `place` (stored as `country`) |
+> [Table 5](#tbl-chronic-variables) lists the variables.
+>
+> > **NOTE:**
+> >
+> > | Symbol | Meaning | Column in [`dobson::chronic`](https://rdrr.io/pkg/dobson/man/chronic.html) |
+> > |:---|:---|:---|
+> > | $Y_i$ | number of chronic medical conditions reported by woman $i$ | `number` (copied to `conditions`) |
+> > | $x_{i}$ | [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) that woman $i$ lives in the country ($1$) rather than the town ($0$) | derived from `place` (stored as `country`) |
+> >
+> > Table 5: Variables in the chronic medical conditions [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > Show R code
 >
@@ -1513,9 +1519,9 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 >
 > Following the three questions of Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 >
-> 1.  The outcome $Y$ is a count, so its scale of measurement is discrete and non-negative; the predictor $x$ is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) ([nominal](https://morrison-lab.github.io/sds/data.html#def-nominal-var)) [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable).
+> 1.  The [outcome](#def-outcome) $Y$ is a [count](https://morrison-lab.github.io/sds/data.html#def-count), so it is [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) and non-negative. The [predictor](#def-predictors) $x$ is an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable), which is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) and [nominal variable](https://morrison-lab.github.io/sds/data.html#def-nominal-var).
 >
-> 2.  [Table 5](#tbl-chronic-counts) and [Figure 19](#fig-chronic-counts) show the frequency [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.
+> 2.  [Table 6](#tbl-chronic-counts) and [Figure 19](#fig-chronic-counts) show the frequency [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.
 >
 > 3.  The mean number of conditions among all women might differ between town and country. In these data, the town women report more conditions on average ([sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) 1.423) than the country women (sample mean 0.913), so residence might be associated with the outcome.
 >
@@ -1540,7 +1546,7 @@ Dobson and Barnett [\[19, Sec. 2.3.1\]](#ref-dobson4e):
 > > | town      |   6 |  10 |   4 |   5 |   1 |
 > > | country   |   9 |   8 |   5 |   1 |   0 |
 > >
-> > Table 5: Frequency distribution of the number of chronic medical conditions, by residence. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e).
+> > Table 6: Frequency distribution of the number of chronic medical conditions, by residence. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are Table 2.1 of Dobson and Barnett [\[19, Sec. 2.2.1\]](#ref-dobson4e).
 >
 > > **NOTE:**
 > >
@@ -1979,7 +1985,7 @@ The final step is inference: Dobson and Barnett [\[19, Sec. 2.3.5\]](#ref-dobson
 
 ## 9.6 The parts of an analysis
 
-Every statistical analysis combines several separate choices. [Table 6](#tbl-analysis-parts) lists the main ones, from the scientific question down to the arithmetic.
+Every statistical analysis combines several separate choices. [Table 7](#tbl-analysis-parts) lists the main ones, from the scientific question down to the arithmetic.
 
 > **NOTE:**
 >
@@ -1994,7 +2000,7 @@ Every statistical analysis combines several separate choices. [Table 6](#tbl-an
 > | computation | Which steps produce the estimate? | [Newton-Raphson](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson), [Gibbs sampler](https://morrison-lab.github.io/sds/mcmc.html#def-gibbs-sampler) |
 > | numerical implementation | How does the computer do each step? | [QR](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr) or [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization |
 >
-> Table 6: The parts of a statistical analysis
+> Table 7: The parts of a statistical analysis
 
 The two choices that are easiest to confuse are the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) and the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework. The model says how the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) depend on the parameters. The estimation framework says how we use the data to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) those parameters. We can fit one model by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or with [Bayesian](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) methods, and we can use either framework for many models.
 
@@ -2093,12 +2099,12 @@ When two analyses of the same data disagree, comparing them part by part shows w
 > > | numerical implementation | [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization | 59.12 |
 > > | computation | general-purpose optimizer, [`optim()`](https://rdrr.io/r/stats/optim.html) | 59.12 |
 > > | [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | 59.73 |
-> > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log [link](#def-link-function) ([Table 9](#tbl-glm-links)) | 60.08 |
+> > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | complementary log-log [link](#def-link-function) ([Table 10](#tbl-glm-links)) | 60.08 |
 > > | [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | dose that kills 90% of the beetles | 68.52 |
 > >
-> > Table 7: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
+> > Table 8: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
 >
-> In [Table 7](#tbl-change-analysis-part), changing how we compute the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) does not change its first two decimal places. Changing the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework or the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) does. Changing the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) answers a different question.
+> In [Table 8](#tbl-change-analysis-part), changing how we compute the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) does not change its first two decimal places. Changing the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework or the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) does. Changing the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) answers a different question.
 
 # 10 Choosing a model
 
@@ -2128,7 +2134,7 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 
 - An alternative to fitting a generalized linear model with a log link is to apply a log transformation directly to the outcome. While log-transforming the outcome works well for positive continuous measurements, it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.
 
-[Table 8](#tbl-glm-families) lists the outcome families available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html) function, together with the link functions each family accepts (the default link for each family is in bold), and [Table 9](#tbl-glm-links) defines each link function.
+[Table 9](#tbl-glm-families) lists the outcome families available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html) function, together with the link functions each family accepts (the default link for each family is in bold), and [Table 10](#tbl-glm-links) defines each link function.
 
 > **NOTE:**
 >
@@ -2143,7 +2149,7 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 > | quasibinomial | **logit**, probit, identity, cloglog, inverse, log, 1/mu^2 and sqrt |
 > | quasipoisson | **log**, identity, logit, probit, cloglog, inverse, 1/mu^2 and sqrt |
 >
-> Table 8: Families and link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html)
+> Table 9: Families and link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html)
 
 > **NOTE:**
 >
@@ -2158,20 +2164,26 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 > | 1/mu^2 | $(0,\infty)$ | $(0, \infty)$ | $\eta = 1/\mu^2$ | $\mu = 1/\sqrt{\eta}$ |
 > | sqrt | $(0,\infty)$ | $(0,\infty)$ | $\eta = \sqrt{\mu}$ | $\mu = \eta^2$ |
 >
-> Table 9: Link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), where $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)$
+> Table 10: Link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), where $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)$
 
 > **NOTE:**
 >
-> **Example 30 (Matching outcomes to families and links)** Each of the following outcomes calls for a different choice of family and link:
+> **Example 30 (Matching outcomes to families and links)**
 >
-> | Outcome | Data type | Family | Link |
-> |----|----|----|----|
-> | systolic blood pressure (mmHg) | continuous, unbounded in practice | Gaussian | identity |
-> | whether a participant develops diabetes during follow-up | binary | binomial | logit |
-> | number of chronic medical conditions ([Example 23](#exm-chronic-spec)) | count | Poisson | log |
-> | hospital length of stay (days), measured continuously | positive and right-skewed | gamma | log |
+> Each [outcome](#def-outcome) in [Table 11](#tbl-choose-family) calls for a different choice of family and [link](#def-link-function).
 >
-> For the last outcome, the canonical inverse link of the gamma family would also be allowed, but the log link keeps the fitted means positive for every value of the linear predictor and makes ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ a ratio of means, just as in [Example 23](#exm-chronic-spec).
+> > **NOTE:**
+> >
+> > | Outcome | Data type | Family | Link |
+> > |:---|:---|:---|:---|
+> > | systolic blood pressure (mmHg) | continuous, unbounded in practice | Gaussian | identity |
+> > | whether a participant develops diabetes during follow-up | binary | binomial | logit |
+> > | number of chronic medical conditions ([Example 23](#exm-chronic-spec)) | count | Poisson | log |
+> > | hospital length of stay (days), measured continuously | positive and right-skewed | gamma | log |
+> >
+> > Table 11: Four [outcomes](#def-outcome), with a suitable family and [link](#def-link-function) for each.
+>
+> For the last outcome, [`glm()`](https://rdrr.io/r/stats/glm.html) also accepts the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) [link](#def-link-function), `"inverse"`, which is the [canonical link](../chapters/canonical-links.llms.md#def-canonical-link) of the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) family. But the [log link](#def-link-function) keeps the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) positive for every value of the [linear predictor](#def-linear-predictor) and makes ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), as in [Example 23](#exm-chronic-spec).
 
 Show R code
 
@@ -2206,11 +2218,11 @@ stopifnot(
 )
 ```
 
-[Figure 22](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 9](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+[Figure 22](#fig-glm-links) draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in [Table 10](#tbl-glm-links). The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 
 - *Any mean.* The `identity` link leaves the linear predictor unchanged, so the mean can be negative.
 - *A mean between 0 and 1.* All three curves stay between 0 and 1. The `logit` and `probit` curves have the same shape on both sides of their middle, where the linear predictor is 0 and the mean is 0.5. The `cloglog` curve does not: its mean at $\eta = 0$ is 0.63, and it approaches 1 faster than it approaches 0.
-- *A positive mean.* The `log` link allows every value of $\eta$, including negative ones. The other three curves are drawn only for $\eta > 0$, as [Table 9](#tbl-glm-links) requires. The `inverse` and `1/mu^2` curves fall as $\eta$ increases, so a larger linear predictor gives a smaller mean.
+- *A positive mean.* The `log` link allows every value of $\eta$, including negative ones. The other three curves are drawn only for $\eta > 0$, as [Table 10](#tbl-glm-links) requires. The `inverse` and `1/mu^2` curves fall as $\eta$ increases, so a larger linear predictor gives a smaller mean.
 
 > **NOTE:**
 >
