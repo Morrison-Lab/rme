@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
 
-Suppose that the [mean](@pds:def-cond-expectation) $\mean$ of a [binary outcome](@sds:def-binary-var), which is its [probability](@pds:def-probability),
+Suppose that the [mean](@pds:def-cond-expectation) $\mean$ of a [binary outcome](@sds:def-binary-var),
+which is its [probability](@pds:def-probability),
 satisfies
 
 $$
@@ -25,8 +26,9 @@ rd1 <- risk_diff(1)
 c(z0 = rd0, z1 = rd1)
 ```
 
-When $z = 0$, the probability rises by `r round(rd0, 3)`.
-When $z = 1$, it rises by `r round(rd1, 3)`.
+- **Covariate $z$ is 0:** the probability rises by `r round(rd0, 3)`.
+- **Covariate $z$ is 1:** the probability rises by `r round(rd1, 3)`.
+
 The odds ratio is the same in both subgroups, <!-- check-forward-crossrefs: allow: a later chapter defines the odds ratio; this example only says that it does not change -->
 but the change in probability is not.
 :::

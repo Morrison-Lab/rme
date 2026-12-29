@@ -31,7 +31,8 @@ $$
 \ea
 $$ {#eq-mean-slope-log}
 
-For example, suppose that the coefficient is $\regcoef_j = 0.5$ in a model with a log link.
-Where the mean is 2, its slope is 1 per unit of $\predvar_j$.
-Where the mean is 10, its slope is 5 per unit of $\predvar_j$.
+For example, suppose that the coefficient is $\regcoef_j = 0.5$ in a model with a log link:
+
+- **Mean of 2:** the slope is 1 per unit of $\predvar_j$.
+- **Mean of 10:** the slope is 5 per unit of $\predvar_j$.
 :::
