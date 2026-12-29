@@ -328,11 +328,13 @@ local function build_index(root, dirs)
 end
 
 -- The site-url, read from the project files: a filter does not see the
--- project's `website:` keys.
+-- project's `website:` keys. The address may follow a YAML anchor's name
+-- (`site-url: &site-url https://...`).
 local function site_url(root)
   for _, name in ipairs({ "_quarto-website.yml", "_quarto.yml" }) do
     local text = read_file(path.join({ root, name }))
-    local url = text and text:match("\n%s*site%-url:%s*[\"']?([^%s\"']+)")
+    local value = text and text:match("\n%s*site%-url:%s*([^\n]+)")
+    local url = value and value:gsub("^&%S+%s+", ""):match("^[\"']?([^%s\"']+)")
     if url then
       return (url:gsub("/*$", "/"))
     end
@@ -517,6 +519,8 @@ function Pandoc(doc)
   -- div's own id, so `@def-old` is numbered like `@def-new`; and an empty
   -- span with the alias id lands an old `#def-old` URL on the div. The span's
   -- `data-alias-of` tells the anchor index which id it stands for.
+  -- `Div` is enough for a theorem-type div too, although Quarto has made it a
+  -- custom node: tests/check.sh asserts the span on a rendered `#def-` div.
   doc = doc:walk({
     Div = function(div)
       local value = div.attributes.aliases
@@ -548,7 +552,8 @@ function Pandoc(doc)
     end,
     Link = function(link)
       local file, id = link.target:match("^([^#]*)#(.+)$")
-      if id and aliases[id] then
+      -- An id in a link to another site is that site's, whatever its name.
+      if id and aliases[id] and not file:match("^%a[%w+.-]*:") and not file:match("^//") then
         link.target = file .. "#" .. aliases[id]
         return link
       end
@@ -734,36 +739,51 @@ function Pandoc(doc)
   -- or file of this site its full address.
   if not html and site then
     local skip = excluded_pages(root)
+
+    -- The full address of a link's `target`, or nil to leave it as written.
+    local function published(target)
+      local file, rest = target:match("^([^#?]*)(.*)$")
+      if file == "" or file:match("^%a[%w+.-]*:") or file:match("^//") then
+        return nil
+      end
+      local named = from_root(file, current)
+      if not named then
+        return nil
+      end
+      if named == current and on_this_page(rest:sub(2)) then
+        return rest
+      end
+      if named:match("%.qmd$") then
+        local text = not skip[named] and read_file(path.join({ root, named }))
+        if not text then
+          return nil
+        end
+        local front = text:match("^%-%-%-\n(.-)\n%-%-%-")
+        local out = front and html_output_file(front)
+        named = out and (named:match("^(.*/)") or "") .. out
+          or named:gsub("%.qmd$", ".html")
+      elseif file:match("/$") and named ~= "" then
+        named = named .. "/"
+      end
+      return site .. named .. rest
+    end
+
     doc = doc:walk({
       Link = function(link)
-        local file, rest = link.target:match("^([^#?]*)(.*)$")
-        if file == "" or file:match("^%a[%w+.-]*:") or file:match("^//") then
-          return nil
-        end
-        local named = from_root(file, current)
-        if not named then
-          return nil
-        end
-        if named == current and on_this_page(rest:sub(2)) then
-          link.target = rest
-          return link
-        end
-        if named:match("%.qmd$") then
-          local text = not skip[named] and read_file(path.join({ root, named }))
-          if not text then
-            return nil
-          end
-          local front = text:match("^%-%-%-\n(.-)\n%-%-%-")
-          local out = front and html_output_file(front)
-          named = out and (named:match("^(.*/)") or "") .. out
-            or named:gsub("%.qmd$", ".html")
-        elseif file:match("/$") and named ~= "" then
-          named = named .. "/"
-        end
-        link.target = site .. named .. rest
+        link.target = published(link.target) or link.target
         return link
       end,
     })
+    -- The links that math-xrefs.lua will write inside formulas, where a site's
+    -- own filter named the targets.
+    local targets = doc.meta["page-xrefs-math"]
+    if targets then
+      for _, target in pairs(targets) do
+        local url = target.url and pandoc.utils.stringify(target.url)
+        target.url = url and published(url) or url
+      end
+      doc.meta["page-xrefs-math"] = targets
+    end
   end
   return doc
 end

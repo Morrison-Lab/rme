@@ -39,9 +39,9 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/_extension.yml",
       "source_path": "_extensions/qwx/_extension.yml",
-      "commit": "eea2cc0d7b962ca7ee70722995086222ce745744",
-      "sha256": "c1b634c70b9fc59590b28889dd7805050cce29acea32ce030ffc80f2a1c47ece",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/eea2cc0d7b962ca7ee70722995086222ce745744/_extensions/qwx/_extension.yml",
+      "commit": "0cd37aee642aa26bb3c30f5d5299c621fac6171c",
+      "sha256": "9cbad8e9d08cd0ba7d9798fc0abdf8ae2b1725c65369718fb9f0d76856a1883e",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/0cd37aee642aa26bb3c30f5d5299c621fac6171c/_extensions/qwx/_extension.yml",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -120,9 +120,9 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/cross-page-refs.lua",
       "source_path": "_extensions/qwx/cross-page-refs.lua",
-      "commit": "f992ad0e313ee5e0a777229e91e799ae2e6e29af",
-      "sha256": "442a338a566ada27406358b863865b5c1d480cc56a211542e04ac286fb43b4fe",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/f992ad0e313ee5e0a777229e91e799ae2e6e29af/_extensions/qwx/cross-page-refs.lua",
+      "commit": "0cd37aee642aa26bb3c30f5d5299c621fac6171c",
+      "sha256": "b61a1cb585da955381b4d0509f3f30fee7c9f104c96b65657264768d0615ffd6",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/0cd37aee642aa26bb3c30f5d5299c621fac6171c/_extensions/qwx/cross-page-refs.lua",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -147,9 +147,9 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/fit-equations.lua",
       "source_path": "_extensions/qwx/fit-equations.lua",
-      "commit": "a3c1443b83973da7189c71f23f493688f92846d2",
-      "sha256": "29e9e38312aec8871f1db5ec15d820a2031ab8a74d99ec848b4d01fd10d11151",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/a3c1443b83973da7189c71f23f493688f92846d2/_extensions/qwx/fit-equations.lua",
+      "commit": "0cd37aee642aa26bb3c30f5d5299c621fac6171c",
+      "sha256": "86386756a9e0d9c6e25341b3bea23005f5b06d10ff7eea86abc138b62fbb038d",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/0cd37aee642aa26bb3c30f5d5299c621fac6171c/_extensions/qwx/fit-equations.lua",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -277,6 +277,24 @@
       "sha256": "455366ffe0199c76c4ad766aaa111c66ea4989457d30e5c42c2e6e95cc3f6207",
       "source_url": "https://github.com/d-morrison/code-language-labels/blob/3affb1c0b9d79d37748fe63cc28e59416b810848/_extensions/code-language-labels/code-language-labels.lua",
       "source_repo": "d-morrison/code-language-labels",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/d-morrison/equation-anchors/_extension.yml",
+      "source_path": "_extensions/equation-anchors/_extension.yml",
+      "commit": "2965b72dd95b0d4329334efd5231e396369aeed6",
+      "sha256": "b3659e5a91096b0037147c4466e544233790746f4b8eed265bb5f876746811a5",
+      "source_url": "https://github.com/d-morrison/equation-anchors/blob/2965b72dd95b0d4329334efd5231e396369aeed6/_extensions/equation-anchors/_extension.yml",
+      "source_repo": "d-morrison/equation-anchors",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/d-morrison/equation-anchors/equation-anchors.lua",
+      "source_path": "_extensions/equation-anchors/equation-anchors.lua",
+      "commit": "2965b72dd95b0d4329334efd5231e396369aeed6",
+      "sha256": "f2e07e4e7ee5f5567f12e0c6284a117f3f3d50128ca12bc304f6a4bb703fe96d",
+      "source_url": "https://github.com/d-morrison/equation-anchors/blob/2965b72dd95b0d4329334efd5231e396369aeed6/_extensions/equation-anchors/equation-anchors.lua",
+      "source_repo": "d-morrison/equation-anchors",
       "source_ref": "main"
     }
   ]
