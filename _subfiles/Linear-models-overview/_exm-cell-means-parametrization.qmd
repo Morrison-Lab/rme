@@ -27,7 +27,14 @@ This value is the same mean that @exm-corner-point-parametrization found by addi
 #| label: cell-means-coefs-plot
 #| code-fold: true
 #| fig-height: 3.5
-#| fig-alt: "Three bars from zero: about 139 for none, 167 for insulin and 157 for pills. Each bar stands for one coefficient."
+#| fig-alt: !expr |-
+#|   sprintf(
+#|     paste0(
+#|       "Three bars from zero: about %.0f for none, %.0f for insulin, ",
+#|       "and %.0f for pills. Each bar stands for one coefficient."
+#|     ),
+#|     glucose_none, glucose_insulin, glucose_pills
+#|   )
 cell_heights <- cell_coefs[paste0("treatment", treatment_levels)]
 tibble::tibble(
   treatment = treatment_factor,
@@ -40,7 +47,8 @@ tibble::tibble(
 ```
 
 The three [coefficients](#def-linear-predictor) of the [cell means parametrization](#def-cell-means-parametrization).
-Each bar is one coefficient, and it is also one [estimated](@sds:def-estimate) mean glucose value.
+Each bar is one coefficient,
+and it is also one [estimated](@sds:def-estimate) mean glucose value.
 
 :::
 
