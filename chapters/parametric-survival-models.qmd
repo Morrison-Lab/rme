@@ -62,11 +62,13 @@ This constant hazard implies that the event probability in any short interval de
 
 {{< include _subfiles/parametric-survival-models/_thm-exp-memoryless.qmd >}}
 
-{{< include _subfiles/parametric-survival-models/_prf-exp-memoryless.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/parametric-survival-models/_exm-exp-memoryless.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-weibull-not-memoryless.qmd >}}
 
 {{< slidebreak >}}
 
