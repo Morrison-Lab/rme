@@ -8,12 +8,14 @@
 ```{r}
 #| label: odds-from-logodds-calc
 #| code-fold: show
+log_odds <- -2:2 * 2
 odds_table <- tibble::tibble(
-  log_odds = -2:2 * 2,
+  log_odds,
   odds = exp(log_odds)
 )
+odds_table_names <- c("Log-odds", "Odds")
 odds_table |>
-  knitr::kable(digits = 3, col.names = c("Log-odds", "Odds"))
+  knitr::kable(digits = 3, col.names = odds_table_names)
 ```
 
 [Odds](#def-odds) at five equally spaced values of the [log-odds](#def-logodds)

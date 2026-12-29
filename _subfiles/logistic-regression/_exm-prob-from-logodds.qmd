@@ -13,8 +13,9 @@ prob_table <- odds_table |>
   dplyr::mutate(probability = odds / (1 + odds))
 prob_steps <- diff(prob_table$probability) |>
   round(2)
+prob_table_names <- c("Log-odds", "Odds", "Probability")
 prob_table |>
-  knitr::kable(digits = 3, col.names = c("Log-odds", "Odds", "Probability"))
+  knitr::kable(digits = 3, col.names = prob_table_names)
 ```
 
 [Probability](@pds:def-probability) of an [event](@pds:def-event) at five equally spaced values of its [log-odds](#def-logodds)

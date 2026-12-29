@@ -19,7 +19,7 @@ $$ {#eq-expit-expressions}
 :::
 
 ::: proof
-We start with the first expression in @eq-expit-expressions,
+We start with the first [expression](@mcs:def-expression) in @eq-expit-expressions,
 which comes from the definitions:
 
 $$
