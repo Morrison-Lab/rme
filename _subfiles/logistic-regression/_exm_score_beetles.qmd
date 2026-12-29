@@ -1,19 +1,42 @@
 :::{#exm-score-beetles}
+#### The two score equations of the beetles model
 
-In our model for the `beetles` data, 
-we only have an intercept plus one covariate, gas concentration ($c$):
-$$\vx = (1, c)$$
+<!-- no-figure: the example checks that two sums are zero, so there is no curve or data to plot -->
 
-If $c_i$ is the gas concentration for the beetle in observation $i$, 
-and $\vec{c} = (c_1, c_2, ...c_n)$, then the score equation $\vec{\llik'} = \mathbf{0}_{2 \times 1}$ means that
-for the MLE $\evb$:
+The [logistic regression model](#def-logistic-regression) for the `beetles` data has an [intercept](@mds:def-intercept-term) and one [covariate](@sds:def-covariate),
+the gas concentration $c_i$ that beetle $i$ received.
+Its [score function](@sds:def-score) has two entries:
+the [sum](@mds:def-summation) of the [errors](@pds:def-deviation-pop-mean),
+and the sum of the errors times the concentrations.
+At the [maximum likelihood estimate](@sds:def-mle), the errors are the [residuals](#def-resid-fitted) $\resid_i$,
+and @thm-logistic-score-equations says that both sums are zero:
 
-1. the sum of the errors (aka deviations) equals 0:
+$$
+\ba
+\sumin \resid_i &= 0
+\\
+\sumin c_i \resid_i &= 0
+\ea
+$$ {#eq-score-equations-beetles}
 
-$$\sumin \eps_i = 0$$
+This code [fits](@sds:def-fitted-model) the model to one [row](@lads:def-matrix-row) per beetle and computes both sums:
 
-2. the weighted sum of the error times the gas concentrations equals 0:
-
-$$\sumin c_i \eps_i = 0 $$
+```{r}
+#| label: beetles-score-equations
+#| code-fold: show
+beetles_model <- glm(outcome ~ dose, family = "binomial", data = beetles_long)
+beetles_scores <-
+  beetles_long |>
+  dplyr::mutate(
+    fitted = fitted(beetles_model),
+    residual = outcome - fitted
+  )
+beetles_scores |>
+  dplyr::summarize(
+    residual_sum = sum(residual),
+    dose_residual_sum = sum(dose * residual)
+  ) |>
+  round(6)
+```
 
 :::

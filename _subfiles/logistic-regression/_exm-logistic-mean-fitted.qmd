@@ -1,0 +1,24 @@
+:::{#exm-logistic-mean-fitted}
+#### The beetles model predicts the observed proportion of deaths
+
+<!-- no-figure: the example compares two averages, so there is no curve or data to plot -->
+
+The model of @exm-score-beetles has an [intercept](@mds:def-intercept-term),
+so @cor-logistic-mean-fitted applies to it.
+This code uses `beetles_scores` from that example:
+
+```{r}
+#| label: beetles-mean-fitted
+#| code-fold: show
+beetles_scores |>
+  dplyr::summarize(
+    mean_fitted = mean(fitted),
+    proportion_dead = mean(outcome)
+  )
+```
+
+The [average](@sds:def-sample-mean) [fitted value](#def-fitted-value) and the [proportion](@mds:def-proportion) of beetles that died are the same number.
+This agreement is no evidence that the model describes the data well:
+every logistic regression model with an intercept has it.
+
+:::
