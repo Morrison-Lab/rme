@@ -1,12 +1,14 @@
 :::{#thm-wcgs-strat-from-contrast}
 
-#### Converting between the corner-point and stratified parametrizations
+#### The coefficients of the corner-point and stratified parametrizations determine each other
 
-Let $\beta_0$, $\beta_P$, $\beta_A$ and $\beta_{PA}$ be the coefficients of the corner-point parametrization (@eq-wcgs-model-1).
-Let $\gamma_B$ and $\gamma_A$ be the stratum-specific intercepts,
-and $\delta_B$ and $\delta_A$ the stratum-specific age slopes,
-of the stratified parametrization of the same linear predictor (@eq-wcgs-model-strat).
-Then:
+Let $\beta_0$, $\beta_P$, $\beta_A$, and $\beta_{PA}$ be the [coefficients](#def-linear-predictor) of the corner-point parametrization (@eq-wcgs-model-1).
+Let $\gamma_B$ and $\gamma_A$ be the stratum-specific [intercept terms](@mds:def-intercept-term),
+and let $\delta_B$ and $\delta_A$ be the stratum-specific age [slopes](@mds:def-slope),
+of the stratified parametrization of the same [linear predictor](#def-linear-predictor) (@eq-wcgs-model-strat).
+
+Each Type B coefficient of the stratified parametrization is a corner-point coefficient,
+and each Type A coefficient is the [sum](@mds:def-summation) of two corner-point coefficients:
 
 $$
 \ba
@@ -18,9 +20,10 @@ $$
 \\
 \delta_A &= \beta_A + \beta_{PA}
 \ea
-$$
+$$ {#eq-thm-wcgs-strat-from-contrast}
 
-Equivalently:
+Equivalently,
+the corner-point coefficients of personality type and of its [interaction](#def-interaction-term) with age are the [differences](@mds:def-signed-difference) between the Type A and Type B coefficients:
 
 $$
 \ba
@@ -32,7 +35,7 @@ $$
 \\
 \beta_{PA} &= \delta_A - \delta_B
 \ea
-$$
+$$ {#eq-thm-wcgs-contrast-from-strat}
 
 :::
 

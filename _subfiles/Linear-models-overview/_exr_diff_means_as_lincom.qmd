@@ -1,6 +1,8 @@
 :::{#exr-diff-means-as-lincom}
 
-Express the difference in means
-$\Delta \mu \eqdef \mu(\vx) - \mu(\vxs)$ as a linear function of $\vb$.
+In a [linear regression model](@sds:def-linear-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
+let $\diff \mean \eqdef \mean(\vx) - \mean(\vxs)$ be the [difference](@mds:def-signed-difference) in [means](@pds:def-expectation) between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$.
+
+Express $\diff \mean$ as a [linear combination](@lads:def-linear-combination) of the entries of $\vb$.
 
 :::

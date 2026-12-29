@@ -1,18 +1,24 @@
 :::{#sol-diff-means-as-lincom}
 
+Let $\diffvx \eqdef \vx - \vxs$ be the [difference in covariate patterns](#def-diff-covs).
+In a [linear regression model](@sds:def-linear-regression),
+the [mean](@pds:def-expectation) [outcome](#def-outcome) for a [covariate pattern](@sds:def-covariate-pattern) is the [dot product](@lads:def-dot-product) of that pattern and the [coefficient vector](#def-linear-predictor) $\vb$:
+
 $$
 \ba
-\Delta \mu
-&= \mu(\vx) - \mu(\vxs)
+\diff \mean
+&\eqdef \mean(\vx) - \mean(\vxs)
+&& \text{(definition of } \diff \mean \text{)}
 \\
 &= \dprodf{\vx}{\vb} - \dprodf{(\vxs)}{\vb}
+&& \text{(each mean in terms of } \vb \text{)}
 \\
 &= \dprodf{(\vx - \vxs)}{\vb}
+&& \text{(factor out } \vb \text{)}
 \\
 &= \dprodf{\diffvx}{\vb}
+&& \text{(definition of } \diffvx \text{)}
 \ea
-$${#eq-diff-means-lincom}
-
-where $\diffvx \eqdef \vx - \vxs$.
+$$ {#eq-diff-means-lincom}
 
 :::
