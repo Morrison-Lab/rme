@@ -1,0 +1,11 @@
+:::{#rem-negative-variance-estimate}
+
+#### A method-of-moments variance estimate can be negative
+
+The [method-of-moments](#def-mom-vc) [estimate](@sds:def-estimate) $\est\sigma_\alpha^2$ is negative whenever $\text{MSA} < \MSEt$,
+but a [variance](@pds:def-variance) cannot be negative.
+Likelihood-based methods such as [REML](@lds:def-reml) constrain the estimate to be nonnegative,
+and they also handle unbalanced designs
+[@rocke2021epi204; @bates2015lme4].
+
+:::
