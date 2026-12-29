@@ -1553,7 +1553,17 @@
    "kind": "cor",
    "title": "A Fine-Gray model's hazard ratio gives the direction of the change in cumulative incidence",
    "external": false,
-   "position": 25
+   "position": 28
+  },
+  {
+   "id": "rme/building-cox-models#cor-stratified-cox-within",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "cor-stratified-cox-within",
+   "kind": "cor",
+   "title": "Hazards are proportional within a stratum",
+   "external": false,
+   "position": 16
   },
   {
    "id": "rme/building-cox-models#def-CS-resid",
@@ -1573,7 +1583,7 @@
    "kind": "def",
    "title": "Cause-Specific Hazard Function",
    "external": false,
-   "position": 18
+   "position": 21
   },
   {
    "id": "rme/building-cox-models#def-competing-risks",
@@ -1583,7 +1593,7 @@
    "kind": "def",
    "title": "Competing Risks Data",
    "external": false,
-   "position": 16
+   "position": 19
   },
   {
    "id": "rme/building-cox-models#def-cumulative-incidence",
@@ -1593,7 +1603,7 @@
    "kind": "def",
    "title": "Cumulative Incidence Function",
    "external": false,
-   "position": 19
+   "position": 22
   },
   {
    "id": "rme/building-cox-models#def-deviance-residual",
@@ -1623,7 +1633,7 @@
    "kind": "def",
    "title": "Event type indicator",
    "external": false,
-   "position": 17
+   "position": 20
   },
   {
    "id": "rme/building-cox-models#def-fine-gray",
@@ -1633,7 +1643,7 @@
    "kind": "def",
    "title": "Fine-Gray model, proportional subdistribution hazards model",
    "external": false,
-   "position": 24
+   "position": 27
   },
   {
    "id": "rme/building-cox-models#def-martingale-residual",
@@ -1653,7 +1663,7 @@
    "kind": "def",
    "title": "Covariate-by-time interaction in a Cox model",
    "external": false,
-   "position": 14
+   "position": 17
   },
   {
    "id": "rme/building-cox-models#def-scaled-schoenfeld",
@@ -1686,6 +1696,16 @@
    "position": 12
   },
   {
+   "id": "rme/building-cox-models#def-stratified-cox",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "def-stratified-cox",
+   "kind": "def",
+   "title": "Stratified Cox model",
+   "external": false,
+   "position": 14
+  },
+  {
    "id": "rme/building-cox-models#def-subdist-hazard",
    "site": "rme",
    "page": "building-cox-models",
@@ -1693,7 +1713,7 @@
    "kind": "def",
    "title": "Subdistribution hazard",
    "external": false,
-   "position": 21
+   "position": 24
   },
   {
    "id": "rme/building-cox-models#lem-nlog-uniform",
@@ -1723,7 +1743,7 @@
    "kind": "thm",
    "title": "Cumulative incidences add up to the probability of any event",
    "external": false,
-   "position": 20
+   "position": 23
   },
   {
    "id": "rme/building-cox-models#thm-cuhaz-exponential",
@@ -1763,7 +1783,7 @@
    "kind": "thm",
    "title": "A covariate-by-time interaction makes the hazard ratio depend on time",
    "external": false,
-   "position": 15
+   "position": 18
   },
   {
    "id": "rme/building-cox-models#thm-scaled-schoenfeld",
@@ -1786,6 +1806,16 @@
    "position": 2
   },
   {
+   "id": "rme/building-cox-models#thm-stratified-cox-hr",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "thm-stratified-cox-hr",
+   "kind": "thm",
+   "title": "The hazard ratio between strata is the ratio of their baseline hazards times a constant",
+   "external": false,
+   "position": 15
+  },
+  {
    "id": "rme/building-cox-models#thm-subdist-cause",
    "site": "rme",
    "page": "building-cox-models",
@@ -1793,7 +1823,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free",
    "external": false,
-   "position": 23
+   "position": 26
   },
   {
    "id": "rme/building-cox-models#thm-subdist-cif",
@@ -1803,7 +1833,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard determines the cumulative incidence",
    "external": false,
-   "position": 22
+   "position": 25
   },
   {
    "id": "rme/canonical-links#cor-canonical-resid-sum",
@@ -8410,6 +8440,18 @@
    "rme/proportional-hazards-models#def-base-hazard"
   ],
   [
+   "rme/building-cox-models#cor-stratified-cox-within",
+   "rme/building-cox-models#def-stratified-cox"
+  ],
+  [
+   "rme/building-cox-models#cor-stratified-cox-within",
+   "rme/building-cox-models#thm-stratified-cox-hr"
+  ],
+  [
+   "rme/building-cox-models#cor-stratified-cox-within",
+   "rme/intro-to-survival-analysis#def-hazard-ratio"
+  ],
+  [
    "rme/building-cox-models#def-cause-specific-hazard",
    "rme/intro-to-survival-analysis#def-hazard"
   ],
@@ -8496,6 +8538,18 @@
   [
    "rme/building-cox-models#def-score-residual",
    "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/building-cox-models#def-stratified-cox",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/building-cox-models#def-stratified-cox",
+   "rme/proportional-hazards-models#def-base-hazard"
+  ],
+  [
+   "rme/building-cox-models#def-stratified-cox",
+   "rme/proportional-hazards-models#def-ph-model"
   ],
   [
    "rme/building-cox-models#def-subdist-hazard",
@@ -8664,6 +8718,18 @@
   [
    "rme/building-cox-models#thm-schoenfeld-sum",
    "rme/fitting-proportional-hazards-models#thm-ph-partial-score"
+  ],
+  [
+   "rme/building-cox-models#thm-stratified-cox-hr",
+   "rme/building-cox-models#def-stratified-cox"
+  ],
+  [
+   "rme/building-cox-models#thm-stratified-cox-hr",
+   "rme/intro-to-survival-analysis#def-hazard-ratio"
+  ],
+  [
+   "rme/building-cox-models#thm-stratified-cox-hr",
+   "rme/proportional-hazards-models#def-base-hazard"
   ],
   [
    "rme/building-cox-models#thm-subdist-cause",

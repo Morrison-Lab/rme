@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 3:28:28 (UTC)
+Last modified: 2026-12-29: 4:30:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -155,7 +155,7 @@ Each criterion has two components:
 
 - The fit term ($-2\ell(\hat{\theta})$): measures lack of fit — lower is better. A model with more parameters will always achieve a higher (or equal) log-likelihood on the observed data.
 
-- The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)): penalizes model complexity to guard against [overfitting](#def-overfitting).
+- The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)): penalizes model complexity to guard against [overfitting](../chapters/predictor-selection.llms.md#def-overfitting).
 
 Together, they balance **goodness of fit** against **parsimony**.
 

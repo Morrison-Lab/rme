@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-29: 3:28:28 (UTC)
+Last modified: 2026-12-29: 4:30:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -367,6 +367,8 @@ $${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyl
 >
 > Table 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use that logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
 
+In [Figure 1](#fig-beetles_1a), the share of beetles that died rises slowly at low doses, quickly at middle doses, and levels off at 100%.
+
 > **NOTE:**
 >
 > Show R code
@@ -387,7 +389,7 @@ $${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyl
 > print(plot1)
 > ```
 >
-> [![](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
+> [![Eight points of beetle mortality rate against dose, on a log-spaced axis. Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L, and rises fastest between 57 and 65 mg/L.](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png)](logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]")
 >
 > Figure 1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [\[9\]](#ref-bliss1935beetles)
 

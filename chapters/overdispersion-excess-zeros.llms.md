@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-29: 3:28:28 (UTC)
+Last modified: 2026-12-29: 4:30:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -504,7 +504,7 @@ bands_pois_nb <- dplyr::bind_rows(
 >   theme(legend.position = "bottom")
 > ```
 >
-> [![](overdispersion-excess-zeros_files/figure-revealjs/needles-pois-nb-bands-1.png)](overdispersion-excess-zeros_files/figure-revealjs/needles-pois-nb-bands-1.png "Figure 1: Expected needle sharing by age and housing status in the Poisson and negative binomial models, with pointwise 95% confidence bands. The other categorical covariates are at their reference levels, and the hopelessness score is at its median. The vertical axis is close to a log scale, because the tops of the bands go from under 1 to over 1,000.")
+> [![Two panels of expected shared syringes against age, by housing status. In both, the curves fall with age and the homeless curve is higher. The Poisson bands are narrow and do not overlap. The negative binomial bands are much wider and overlap at every age.](overdispersion-excess-zeros_files/figure-revealjs/needles-pois-nb-bands-1.png)](overdispersion-excess-zeros_files/figure-revealjs/needles-pois-nb-bands-1.png "Figure 1: Expected needle sharing by age and housing status in the Poisson and negative binomial models, with pointwise 95% confidence bands. The other categorical covariates are at their reference levels, and the hopelessness score is at its median. The vertical axis is close to a log scale, because the tops of the bands go from under 1 to over 1,000.")
 >
 > Figure 1: [Expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) needle sharing by age and housing status in the [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) and [negative binomial models](#def-nb-reg), with pointwise 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) bands. The other [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) are at their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level), and the hopelessness score is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median). The vertical axis is close to a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale, because the tops of the bands go from under 1 to over 1,000.
 

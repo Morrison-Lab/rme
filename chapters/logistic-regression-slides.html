@@ -11,7 +11,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.js"></script>
 <link href="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
@@ -684,7 +684,8 @@ Table&nbsp;1: Mortality rates of adult flour beetles after five hours’ exposur
 </div>
 </figure>
 </div>
-</section><section class="slide level2"><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+</section><section class="slide level2"><p>In <a href="#/fig-beetles_1a" class="quarto-xref">Figure&nbsp;1</a>, the share of beetles that died rises slowly at low doses, quickly at middle doses, and levels off at 100%.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb7-2"><a aria-label="2"></a>plot1 <span class="ot">&lt;-</span></span>
 <span id="cb7-3"><a aria-label="3"></a>  beetles <span class="sc">|&gt;</span></span>
 <span id="cb7-4"><a aria-label="4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">10</span><span class="sc">^</span>dose, <span class="at">y =</span> pct)) <span class="sc">+</span></span>
@@ -704,7 +705,7 @@ Figure&nbsp;1: Mortality rates of adult flour beetles after five hours’ exposu
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]"><img data-src="logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png" width="672"></a></p>
+<figure><p><a href="logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]"><img data-src="logistic-regression_files/figure-revealjs/unnamed-chunk-3-1.png" alt="Eight points of beetle mortality rate against dose, on a log-spaced axis. Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L, and rises fastest between 57 and 65 mg/L." width="672"></a></p>
 </figure>
 </div>
 </div>

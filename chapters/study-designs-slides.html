@@ -11,7 +11,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.js"></script>
 <link href="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
@@ -791,9 +791,7 @@ Table&nbsp;1: CHD <a href="https://morrison-lab.github.io/pds/probability-basics
 <span id="cb8-24"><a aria-label="24"></a>    <span class="at">y =</span> <span class="st">"Ratio, exposed to unexposed"</span>,</span>
 <span id="cb8-25"><a aria-label="25"></a>    <span class="at">colour =</span> <span class="cn">NULL</span>,</span>
 <span id="cb8-26"><a aria-label="26"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
-<span id="cb8-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-28"><a aria-label="28"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb8-29"><a aria-label="29"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-27"><a aria-label="27"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-three-ratios" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-three-ratios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>, <a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio" class="cross-site-xref">rate ratio</a>, and <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> for an exposure that doubles the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a>, by the risk in the unexposed group. The legend names the <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-control" class="cross-site-xref">control</a> sampling that <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> each measure. <!-- check-term-links: allow: a measure of association, not a measure on a set -->
@@ -1065,9 +1063,7 @@ Table&nbsp;2: Two <a href="#/def-matched-set">matched sets</a> from the infertil
 <span id="cb12-11"><a aria-label="11"></a>    <span class="at">y =</span> <span class="st">""</span>,</span>
 <span id="cb12-12"><a aria-label="12"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
 <span id="cb12-13"><a aria-label="13"></a>    <span class="at">shape =</span> <span class="st">""</span></span>
-<span id="cb12-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
-<span id="cb12-15"><a aria-label="15"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb12-16"><a aria-label="16"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-14"><a aria-label="14"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-conditional-logistic" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-conditional-logistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="../chapters/logistic-regression.html#def-logistic-regression">Logistic regression</a> with <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">set indicators</a> gives larger <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> than <a href="#/def-conditional-logistic">conditional logistic regression</a> in the infertility study. <!-- check-forward-crossrefs: allow: compares with a method that a later page covers --> Lines show 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>.
@@ -1281,8 +1277,7 @@ b {\operatorname{exp}\mathopen{}\left\{\hat{\beta}\right\}\mathclose{}} &amp;= a
 <span id="cb14-17"><a aria-label="17"></a>    <span class="at">nudge_x =</span> <span class="fl">0.5</span>,</span>
 <span id="cb14-18"><a aria-label="18"></a>    <span class="at">nudge_y =</span> <span class="sc">-</span><span class="fl">0.008</span></span>
 <span id="cb14-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb14-20"><a aria-label="20"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean duration of the disease (years)"</span>, <span class="at">y =</span> <span class="st">"Prevalence"</span>) <span class="sc">+</span></span>
-<span id="cb14-21"><a aria-label="21"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-20"><a aria-label="20"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean duration of the disease (years)"</span>, <span class="at">y =</span> <span class="st">"Prevalence"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-prevalence-duration" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prevalence-duration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: <a href="https://morrison-lab.github.io/sds/classification.html#def-prevalence" class="cross-site-xref">Prevalence</a> by the mean duration of a disease, when new <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">cases</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-occurs" class="cross-site-xref">occur</a> at the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> in everyone.

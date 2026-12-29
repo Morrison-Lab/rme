@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-29: 3:28:28 (UTC)
+Last modified: 2026-12-29: 4:30:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -486,9 +486,7 @@ The examples use the Western Collaborative Group Study (WCGS) [\[6\]](#ref-rosen
 > >     y = "Ratio, exposed to unexposed",
 > >     colour = NULL,
 > >     linetype = NULL
-> >   ) +
-> >   theme_bw() +
-> >   theme(legend.position = "bottom")
+> >   )
 > > ```
 > >
 > > [![Three curves against the risk in the unexposed group, from 1% to 45%. All start near 2 on the left. The risk ratio stays flat at 2. The rate ratio rises slowly to about 4. The odds ratio rises fastest, passing 10 near the right edge.](study-designs_files/figure-revealjs/three-ratios-plot-1.png)](study-designs_files/figure-revealjs/three-ratios-plot-1.png "Figure 3: The odds ratio, rate ratio, and risk ratio for an exposure that doubles the risk, by the risk in the unexposed group. The legend names the control sampling that estimates each measure. ")
@@ -715,9 +713,7 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 > >     y = "",
 > >     color = "",
 > >     shape = ""
-> >   ) +
-> >   theme_bw() +
-> >   theme(legend.position = "bottom")
+> >   )
 > > ```
 > >
 > > [![Estimated odds ratios with 95% confidence intervals on a log scale, for spontaneous and induced abortions. Conditional logistic regression gives about 7 and 4. Logistic regression with set indicators gives about 25 and 9.](study-designs_files/figure-revealjs/clogit-infert-plot-1.png)](study-designs_files/figure-revealjs/clogit-infert-plot-1.png "Figure 4: Logistic regression with set indicators gives larger odds ratios than conditional logistic regression in the infertility study.  Lines show 95% confidence intervals.")
@@ -942,8 +938,7 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 > >     nudge_x = 0.5,
 > >     nudge_y = -0.008
 > >   ) +
-> >   labs(x = "Mean duration of the disease (years)", y = "Prevalence") +
-> >   theme_bw()
+> >   labs(x = "Mean duration of the disease (years)", y = "Prevalence")
 > > ```
 > >
 > > [![Prevalence against the mean duration of the disease, from 0 to 20 years. The curve starts at 0 and rises to about 0.29, bending slightly downward. One point marks the unexposed group at 5 years and a prevalence of 0.09, and another marks the exposed group at 10 years and a prevalence of 0.17.](study-designs_files/figure-revealjs/prevalence-duration-plot-1.png)](study-designs_files/figure-revealjs/prevalence-duration-plot-1.png "Figure 5: Prevalence by the mean duration of a disease, when new cases occur at the same rate in everyone.")

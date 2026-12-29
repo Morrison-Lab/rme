@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 3:28:28 (UTC)
+Last modified: 2026-12-29: 4:30:36 (UTC)
 
 # 1 Introduction
 
@@ -432,7 +432,6 @@ A regression can use more than one [predictor](#def-predictors). [Figure 4](#fi
 > Show R code
 >
 > ``` downlit
->
 > library(glmx)
 > data(BeetleMortality)
 > beetles <- BeetleMortality |>
@@ -454,7 +453,7 @@ A regression can use more than one [predictor](#def-predictors). [Figure 4](#fi
 > print(plot1)
 > ```
 >
-> [![](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]. The dose column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.")
+> [![Eight points of beetle mortality rate against dose, on a log-spaced axis. Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L, and rises fastest between 57 and 65 mg/L.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 5: Mortality rates of adult flour beetles after five hours’ exposure to gaseous carbon disulphide [@bliss1935beetles]. The dose column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.")
 >
 > Figure 5: Mortality [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of adult flour beetles after five hours’ [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to gaseous carbon disulphide [\[10\]](#ref-bliss1935beetles). The `dose` column holds the base-10 logarithm of the dose in mg/L, and the models use this logarithm. The figures show the dose itself, in mg/L, on a log-spaced axis.
 

@@ -11,7 +11,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.js"></script>
 <link href="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
@@ -451,7 +451,7 @@ text-align: center;
 <p>Each criterion has two components:</p>
 <ul>
 <li><p>The fit term (<span class="math inline">\(-2\ell(\hat{\theta})\)</span>): measures lack of fit — lower is better. A model with more parameters will always achieve a higher (or equal) log-likelihood on the observed data.</p></li>
-<li><p>The penalty term (<span class="math inline">\(2 p\)</span> for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>; <span class="math inline">\(p \log(n)\)</span> for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>): penalizes model complexity to guard against <a href="#/def-overfitting">overfitting</a>. <!-- check-forward-crossrefs: allow: the Predictor Selection chapter defines this term --></p></li>
+<li><p>The penalty term (<span class="math inline">\(2 p\)</span> for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>; <span class="math inline">\(p \log(n)\)</span> for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>): penalizes model complexity to guard against <a href="../chapters/predictor-selection.html#def-overfitting">overfitting</a>. <!-- check-forward-crossrefs: allow: the Predictor Selection chapter defines this term --></p></li>
 </ul>
 <p>Together, they balance <strong>goodness of fit</strong> against <strong>parsimony</strong>.</p>
 <aside class="notes"><p>The AIC was introduced by <span class="citation" data-cites="akaike1974new">Akaike <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> and is grounded in information theory (specifically, the Kullback-Leibler divergence). The BIC was introduced by <span class="citation" data-cites="schwarz1978estimating">Schwarz <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> as an approximation to the Bayes factor for model comparison.</p>

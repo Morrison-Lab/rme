@@ -20,7 +20,32 @@ pre.quarto::before {
   padding-bottom: 0.25em;
 }
 
+/* A slide has a fixed height, so in revealjs the label sits in the block's
+ * top-right corner, over the code, instead of adding a line above it.
+ * The offset from the right leaves room for the copy button. */
+.reveal pre.sourceCode,
+.reveal pre.qmd,
+.reveal pre.quarto {
+  position: relative;
+}
+
+.reveal pre.sourceCode::before,
+.reveal pre.qmd::before,
+.reveal pre.quarto::before {
+  position: absolute;
+  top: 0;
+  right: 2.5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.6em;
+  z-index: 1;
+  pointer-events: none;
+}
+
 pre.sourceCode.r::before { content: "R"; }
+pre.sourceCode.racket::before { content: "Racket"; }
+pre.sourceCode.scheme::before { content: "Scheme"; }
 pre.sourceCode.python::before { content: "Python"; }
 pre.sourceCode.julia::before { content: "Julia"; }
 pre.sourceCode.stan::before { content: "Stan"; }
