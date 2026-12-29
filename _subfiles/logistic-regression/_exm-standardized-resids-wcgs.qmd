@@ -17,7 +17,8 @@ chd_std_pearson <- chd_pearson / adjustment
 chd_std_deviance <- chd_deviance / adjustment
 
 r_std_pearson <- rstandard(chd_glm_contrasts_grouped, type = "pearson")
-largest_gap <- max(abs(chd_std_pearson - r_std_pearson))
+gaps <- abs(chd_std_pearson - r_std_pearson)
+largest_gap <- max(gaps)
 stopifnot(largest_gap < 1e-8)
 
 resid_columns <- c(
