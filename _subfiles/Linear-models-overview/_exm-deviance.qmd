@@ -110,7 +110,8 @@ $$
 $$ {#eq-exm-deviance-rss-sat}
 
 **Simple linear regression model:**
-the [least-squares estimates](@sds:def-ols) use $\xbar = 1$ and $\outbar = 30/6$, which is 5:
+the [least-squares estimates](@sds:def-ols) use $\xbar = 1$ and $\outbar = 30/6$,
+which is 5:
 
 $$
 \ba
@@ -156,7 +157,8 @@ $$
 \ea
 $$ {#eq-exm-deviance-rss-line}
 
-By @eq-exm-deviance-rss, the [residual deviance](#def-deviance) is $(9 - 6)/1$, which is 3.
+By @eq-exm-deviance-rss, the [residual deviance](#def-deviance) is $(9 - 6)/1$,
+which is 3.
 
 **Null model:** the [fitted value](#def-fitted-value) is $\outbar = 5$ for every [observation](@sds:def-observation):
 
@@ -171,7 +173,8 @@ $$
 \ea
 $$ {#eq-exm-deviance-rss-null}
 
-By @eq-exm-deviance-rss, the [null deviance](#def-null-deviance) is $(34 - 6)/1$, which is 28.
+By @eq-exm-deviance-rss, the [null deviance](#def-null-deviance) is $(34 - 6)/1$,
+which is 28.
 
 The straight line's [residual deviance](#def-deviance) (3) is much smaller than the [null deviance](#def-null-deviance) (28):
 the straight line captures most of the variation in pattern [means](@sds:def-sample-mean)

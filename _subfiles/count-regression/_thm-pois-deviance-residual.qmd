@@ -48,7 +48,8 @@ $$ {#eq-pois-deviance-residual-positive}
 
 For $\outvar_\iobs = 0$, the saturated mean is $0$,
 and a Poisson variable with mean $0$ equals $0$ with probability $1$,
-so $\satllik(0)$ is $\logf{1}$, which is 0, and
+so $\satllik(0)$ is $\logf{1}$,
+which is 0, and
 
 $$
 \ba
