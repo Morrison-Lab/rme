@@ -2,7 +2,7 @@
 #### Incidence rate
 
 The **incidence rate** of a [population](@sds:def-population)
-measures how often new [cases](@sds:def-case) occur in it [@wikipedia_incidence_rate].
+is the [rate](@mds:def-rate) at which new [cases](@sds:def-case) arise in it [@wikipedia_incidence_rate].
 
 For $N$ individuals indexed by $i$,
 each with their own [hazard rate](#def-hazard) $\haz_i(t)$,
