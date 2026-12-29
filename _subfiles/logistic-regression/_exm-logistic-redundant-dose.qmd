@@ -51,8 +51,7 @@ ggplot(ridge_beetles) +
     x = expression(beta[1] ~ "(base-10 log dose)"),
     y = expression(beta[2] ~ "(natural log dose)"),
     fill = "log-likelihood"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Log-likelihood](@sds:def-loglik) of the `beetles` model with two copies of the dose,

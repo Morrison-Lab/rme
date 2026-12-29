@@ -44,8 +44,7 @@ ggplot2::ggplot(cholesterol) +
     linetype = "dashed"
   ) +
   ggplot2::coord_cartesian(xlim = c(150, 330), ylim = c(0, 5)) +
-  ggplot2::labs(x = "Cholesterol (mg/dL)", y = "Partial residual") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Cholesterol (mg/dL)", y = "Partial residual")
 ```
 
 Loess curve through the [partial residuals](#def-partial-residual) for cholesterol,

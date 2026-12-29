@@ -39,8 +39,7 @@ ggplot2::ggplot(beetles_partial) +
   ) +
   ggplot2::geom_line(colour = "#1F82C0") +
   ggplot2::geom_point(colour = "#1F82C0", size = 2) +
-  ggplot2::labs(x = "Dose", y = "Partial residual") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Dose", y = "Partial residual")
 ```
 
 [Partial residuals](#def-partial-residual) for dose, one dot per dose given to the beetles.

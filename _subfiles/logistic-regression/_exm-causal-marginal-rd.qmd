@@ -56,8 +56,7 @@ ggplot2::ggplot(marginal_differences) +
   ggplot2::aes(x = type, y = difference) +
   ggplot2::geom_col(width = 0.5) +
   ggplot2::scale_x_discrete(limits = rev) +
-  ggplot2::labs(x = "Marginal risk difference", y = "Estimate") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Marginal risk difference", y = "Estimate")
 ```
 
 [Estimated](@sds:def-estimate) [observed marginal risk difference](#def-observed-marginal-rd)
