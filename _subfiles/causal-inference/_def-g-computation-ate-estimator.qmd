@@ -4,8 +4,9 @@
 
 <!-- wiktionary-link: no-entry: G-computation estimator of the average treatment effect, G-computation estimator of the ATE -->
 
-An [estimate](@sds:def-estimate) of the [ATE](#def-ate) needs the [G-computation estimate](#def-g-computation-estimator) $\Est{\E{\Outvar(a)}}$ of both [mean potential outcomes](#def-potential-mean).
-The **G-computation estimator of the ATE** $\eATE$ is the [difference](@mds:def-signed-difference) between the two estimates:
+The [G-computation estimator](#def-g-computation-estimator) gives an [estimate](@sds:def-estimate) $\Est{\E{\Outvar(a)}}$ of each [mean potential outcome](#def-potential-mean).
+The [difference](@mds:def-signed-difference) between the two estimates in turn estimates the [ATE](#def-ate).
+This difference is the **G-computation estimator of the ATE** $\eATE$:
 
 $$
 \eATE \eqdef \Est{\E{\Outvar(1)}} - \Est{\E{\Outvar(0)}}
