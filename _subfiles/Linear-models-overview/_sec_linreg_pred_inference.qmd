@@ -91,8 +91,8 @@ we first look at a model with gestational age $a$ as its only [covariate](@sds:d
 
 Intuitively, the fitted line is "anchored" at the center of the data:
 according to @prp-slr-line-through-means,
-the line passes exactly through the [sample mean](@sds:def-sample-mean) point $(\smean{a}, \outbar)$,
-so the estimated mean at $\smean{a}$ is relatively stable across different samples.
+the line passes exactly through $(\smean{a}, \outbar)$, whose coordinates are the two [sample means](@sds:def-sample-mean),
+so the [estimated](@sds:def-estimate) mean at $\smean{a}$ is relatively stable across different [samples](@sds:def-sample).
 Moving away from $\smean{a}$,
 small changes in the estimated slope
 cause the fitted line to "pivot" around that anchor,

@@ -1,4 +1,5 @@
 :::{#prp-se-fitted-slr}
+<!-- check-example-placement: allow: the corollary directly after this proposition uses it, and the example after the corollary draws the band -->
 #### In simple linear regression, the estimated standard error of the estimated mean grows with the distance from the average covariate value
 
 Suppose that the conditions of @thm-var-fitted-slr hold,
