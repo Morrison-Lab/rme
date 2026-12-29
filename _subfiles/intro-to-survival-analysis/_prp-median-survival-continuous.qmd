@@ -23,7 +23,7 @@ $\survf{0} = 1$ too,
 and $t_{\text{med}}$ is positive.
 
 @eq-def-median-survival defines $t_{\text{med}}$ as an [infimum](@mds:def-infimum),
-which gives two inequalities:
+which gives two [inequalities](@mds:def-non-strict-inequality):
 
 - At every time before $t_{\text{med}}$, the [survival function](#def-surv-fn) is larger than 0.5.
   By [continuity](@mds:def-continuous), $\survf{t_{\text{med}}} \ge 0.5$.
@@ -31,7 +31,8 @@ which gives two inequalities:
   By continuity, $\survf{t_{\text{med}}} \le 0.5$.
 
 Both inequalities hold only if $\survf{t_{\text{med}}} = 0.5$.
-A strictly decreasing function has a larger value at every earlier time and a smaller value at every later time, <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
-so it equals 0.5 at no other time.
+The survival function is strictly decreasing from time 0 onward, <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+so it is larger than 0.5 at every earlier time and smaller than 0.5 at every later time.
+No other time gives 0.5.
 
 :::
