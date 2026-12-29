@@ -87,7 +87,6 @@ ggplot2::ggplot(rd_bars) +
   ggplot2::geom_rect(colour = "gray30") +
   ggplot2::geom_hline(yintercept = rd_average, colour = "firebrick") +
   ggplot2::labs(x = "Share of the cohort", y = "Risk difference", fill = "Age") +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

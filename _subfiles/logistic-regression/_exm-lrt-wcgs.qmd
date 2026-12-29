@@ -70,7 +70,6 @@ ggplot(risk_both) +
     color = "Personality",
     linetype = "Model"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom", legend.box = "vertical")
 ```
 

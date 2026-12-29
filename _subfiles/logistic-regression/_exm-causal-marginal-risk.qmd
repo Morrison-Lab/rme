@@ -62,7 +62,6 @@ ggplot2::ggplot(age_group_shares) +
   ggplot2::aes(x = age_group, y = share, fill = men) +
   ggplot2::geom_col(position = "dodge", width = 0.6) +
   ggplot2::labs(x = "Age (years)", y = "Share of the men", fill = NULL) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

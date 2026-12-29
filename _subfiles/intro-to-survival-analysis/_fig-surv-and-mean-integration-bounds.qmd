@@ -30,7 +30,6 @@ ggplot(tri_df, aes(x = t, y = u)) +
     label = "0 ≤ u < ∞"
   ) +
   coord_fixed() +
-  theme_bw() +
   labs(x = "Time, t", y = "Integration variable, u")
 ```
 
@@ -68,7 +67,6 @@ ggplot(tri_df, aes(x = t, y = u)) +
     label = "t ≤ u < ∞"
   ) +
   coord_fixed() +
-  theme_bw() +
   labs(x = "Time, t", y = "Integration variable, u")
 ```
 

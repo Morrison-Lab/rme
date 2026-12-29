@@ -62,7 +62,6 @@ ggplot(four_curves) +
     x = "Years since diagnosis", y = "Estimated survival probability",
     color = NULL, linetype = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

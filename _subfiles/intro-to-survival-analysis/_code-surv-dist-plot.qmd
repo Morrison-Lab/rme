@@ -41,7 +41,6 @@ plot_surv_dist <- function(surv, haz, name) {
     facet_wrap(vars(.data$fn), scales = "free_y") +
     expand_limits(y = 0) +
     labs(x = "Time, t (years)", y = "Value", color = NULL, linetype = NULL) +
-    theme_bw() +
     theme(legend.position = "bottom")
 }
 ```

@@ -18,7 +18,6 @@ tidyr::expand_grid(rate = rates, time = times) |>
   aes(x = time, y = cuhaz, color = rate) +
   geom_line() +
   labs(x = "Time (t)", y = "Cumulative hazard, H(t)", color = rate_symbol) +
-  theme_bw() +
   coord_cartesian(ylim = y_range)
 ```
 

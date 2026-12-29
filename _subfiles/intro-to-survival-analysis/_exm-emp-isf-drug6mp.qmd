@@ -89,7 +89,6 @@ ggplot(curves, aes(x = time, y = surv, color = estimator)) +
     y = expression("Survival probability, " * widehat(S)(t)),
     color = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "top")
 ```
 
@@ -126,7 +125,6 @@ ggplot(isf_steps, aes(x = surv, y = time, color = estimator)) +
     y = expression("Time in remission (weeks), " * widehat(S)^{-1} * (p)),
     color = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "top")
 ```
 

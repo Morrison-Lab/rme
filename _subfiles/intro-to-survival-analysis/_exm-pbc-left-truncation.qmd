@@ -55,7 +55,6 @@ bind_rows(curve_with, curve_ignored) |>
     x = "Age (years)", y = "Estimated survival probability",
     color = NULL, linetype = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 
