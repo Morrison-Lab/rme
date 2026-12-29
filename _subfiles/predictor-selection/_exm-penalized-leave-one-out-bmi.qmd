@@ -28,11 +28,15 @@ score_penalty <- function(penalty) {
   stopifnot(smooth_fit$converged)
   error <- resid(smooth_fit)
   diagonal <- smooth_fit$hat
+  edf <- sum(diagonal)
+  residual_mean_square <- mean(error^2)
+  leave_one_out <- mean((error / (1 - diagonal))^2)
+  generalized <- residual_mean_square / (1 - mean(diagonal))^2
   tibble::tibble(
-    edf = sum(diagonal),
-    `Residual mean square` = mean(error^2),
-    `Leave-one-out` = mean((error / (1 - diagonal))^2),
-    `Generalized cross-validation` = mean(error^2) / (1 - mean(diagonal))^2
+    edf,
+    `Residual mean square` = residual_mean_square,
+    `Leave-one-out` = leave_one_out,
+    `Generalized cross-validation` = generalized
   )
 }
 
