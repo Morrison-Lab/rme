@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-28: 23:56:50 (UTC)
+Last modified: 2026-12-29: 2:38:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -329,56 +329,58 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Example 4 (Variance functions of three families)** Rewriting each $b''(\theta)$ from [Example 3](#exm-edf-mean-variance) as a function of the mean $\mu = b'(\theta)$ gives each family’s variance function:
+> **Example 4 (Variance functions of three families)** [Example 3](#exm-edf-mean-variance) gives $b''(\theta)$ for three families. Rewriting each one in terms of the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= b'(\theta)$ gives the family’s [variance function](#def-variance-function), as in [Table 1](#tbl-variance-function).
 >
-> | Family | $b''(\theta)$ | $V(\mu)$ | $\mu$ | $V(\mu)$ |
-> |----|----|----|----|----|
-> | Gaussian | $1$ | $1$ | 2 | 1 |
-> | Poisson | $e^\theta$ | $\mu$ | 3 | 3 |
-> | Poisson | $e^\theta$ | $\mu$ | 10 | 10 |
-> | Bernoulli | $\operatorname{expit}(\theta)\mathopen{}\left(1 - \operatorname{expit}(\theta)\right)\mathclose{}$ | $\mu(1 - \mu)$ | 0.25 | 0.1875 |
-> | Bernoulli | $\operatorname{expit}(\theta)\mathopen{}\left(1 - \operatorname{expit}(\theta)\right)\mathclose{}$ | $\mu(1 - \mu)$ | 0.5 | 0.25 |
+> > **NOTE:**
+> >
+> > | Family | $b''(\theta)$ | $V(\mu)$ | $\mu$ | Value of $V(\mu)$ |
+> > |:---|:---|:---|---:|---:|
+> > | [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) | $1$ | $1$ | 2 | 1 |
+> > | [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) | ${\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}$ | $\mu$ | 3 | 3 |
+> > | Poisson | ${\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}$ | $\mu$ | 10 | 10 |
+> > | [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) | ${\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} {\mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}$ | $\mu(1 - \mu)$ | 0.25 | 0.1875 |
+> > | Bernoulli | ${\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} {\mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}$ | $\mu(1 - \mu)$ | 0.5 | 0.25 |
+> >
+> > Table 1: [Variance functions](#def-variance-function) of three families, each with its value at one or two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 >
-> The Gaussian variance function is constant, so the variance does not depend on the mean. The Poisson variance function grows with the mean. The Bernoulli variance function is largest at $\mu = 0.5$ and shrinks toward 0 as $\mu$ approaches 0 or 1.
-
-[Figure 1](#fig-variance-functions) draws the three [variance functions](#def-variance-function).
-
-> **NOTE:**
+> [Figure 1](#fig-variance-functions) draws all three. The Gaussian variance function is constant, so the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) does not depend on the mean. The Poisson variance function grows with the mean. The [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variance function is largest when the mean is one half, and it shrinks toward zero as the mean approaches zero or one.
 >
-> Show R code
->
-> ``` downlit
-> library(ggplot2)
-> grid_length <- 201
-> variance_functions <- dplyr::bind_rows(
->   Gaussian = tibble::tibble(
->     mu = seq(-3, 3, length.out = grid_length),
->     v = 1
->   ),
->   Poisson = tibble::tibble(
->     mu = seq(0, 10, length.out = grid_length),
->     v = mu
->   ),
->   Bernoulli = tibble::tibble(
->     mu = seq(0, 1, length.out = grid_length),
->     v = mu * (1 - mu)
->   ),
->   .id = "family"
-> ) |>
->   dplyr::mutate(family = forcats::fct_inorder(family))
->
-> variance_functions |>
->   ggplot(aes(x = mu, y = v)) +
->   geom_line() +
->   facet_wrap(vars(family), scales = "free") +
->   expand_limits(y = 0) +
->   labs(x = expression("Mean " * mu), y = expression("Variance function " * V(mu))) +
->   theme_bw()
-> ```
->
-> [![Three panels, one per family, each with the variance function on the vertical axis and the mean on the horizontal axis. The Gaussian panel is a flat line at 1 for means from -3 to 3. The Poisson panel is a straight line from (0, 0) to (10, 10). The Bernoulli panel is an arch over means from 0 to 1, with its peak of 0.25 at a mean of 0.5.](canonical-links_files/figure-html/variance-functions-plot-1.png)](canonical-links_files/figure-html/variance-functions-plot-1.png "Figure 1: Variance functions of the Gaussian, Poisson, and Bernoulli families. Each panel has its own axes.")
->
-> Figure 1: [Variance functions](#def-variance-function) of the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), and [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) families. Each panel has its own axes.
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > grid_length <- 201
+> > variance_functions <- dplyr::bind_rows(
+> >   Gaussian = tibble::tibble(
+> >     mu = seq(-3, 3, length.out = grid_length),
+> >     v = 1
+> >   ),
+> >   Poisson = tibble::tibble(
+> >     mu = seq(0, 10, length.out = grid_length),
+> >     v = mu
+> >   ),
+> >   Bernoulli = tibble::tibble(
+> >     mu = seq(0, 1, length.out = grid_length),
+> >     v = mu * (1 - mu)
+> >   ),
+> >   .id = "family"
+> > ) |>
+> >   dplyr::mutate(family = forcats::fct_inorder(family))
+> >
+> > variance_functions |>
+> >   ggplot(aes(x = mu, y = v)) +
+> >   geom_line() +
+> >   facet_wrap(vars(family), scales = "free") +
+> >   expand_limits(y = 0) +
+> >   labs(x = expression("Mean " * mu), y = expression("Variance function " * V(mu))) +
+> >   theme_bw()
+> > ```
+> >
+> > [![Three panels, one per family, each with the variance function on the vertical axis and the mean on the horizontal axis. The Gaussian panel is a flat line at 1 for means from -3 to 3. The Poisson panel is a straight line from (0, 0) to (10, 10). The Bernoulli panel is an arch over means from 0 to 1, with its peak of 0.25 at a mean of 0.5.](canonical-links_files/figure-html/variance-functions-plot-1.png)](canonical-links_files/figure-html/variance-functions-plot-1.png "Figure 1: Variance functions of the Gaussian, Poisson, and Bernoulli families. Each panel has its own axes.")
+> >
+> > Figure 1: [Variance functions](#def-variance-function) of the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), and [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) families. Each panel has its own axes.
 
 > **NOTE:**
 >
@@ -512,45 +514,95 @@ The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\
 
 > **NOTE:**
 >
-> **Example 7 (Score of a logistic model)** Logistic regression uses the canonical link for a Bernoulli outcome ([Example 5](#exm-canonical-links)), with $\phi = 1$, so [Equation 13](#eq-canonical-score) applies. Take $n = 3$ observations with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_i)}^{\top}$, $x = (0, 1, 2)$ and $y = (0, 1, 1)$, and evaluate the score at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$. The fitted means are $\mu_i = \operatorname{expit}(\beta_0 + \beta_1 x_i) = \operatorname{expit}(x_i)$:
+> **Example 7 (Score of a logistic model)** [Logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) uses the [canonical link](#def-canonical-link) for a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) ([Example 5](#exm-canonical-links)), with $\phi = 1$, so [Equation 13](#eq-canonical-score) applies. Take three hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_{i})}^{\top}$, and evaluate the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$. There the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Y_i$ is $\mu_i = {\operatorname{expit}\mathopen{}\left\{x_{i}\right\}\mathclose{}}$. [Table 2](#tbl-canonical-score) lists the numbers, and [Figure 2](#fig-canonical-score) draws them.
 >
-> | $i$ | $x_i$ | $y_i$ | $\mu_i$ | $y_i - \mu_i$ |
-> |-----|-------|-------|---------|---------------|
-> | 1   | 0     | 0     | 0.5000  | -0.5000       |
-> | 2   | 1     | 1     | 0.7311  | 0.2689        |
-> | 3   | 2     | 1     | 0.8808  | 0.1192        |
+> > **NOTE:**
+> >
+> > | $i$ | $x_{i}$ | $y_{i}$ | $\mu_i$ | $y_{i}- \mu_i$ |
+> > |:---:|:-------:|:-------:|:-------:|:--------------:|
+> > |  1  |    0    |    0    | 0.5000  |    -0.5000     |
+> > |  2  |    1    |    1    | 0.7311  |     0.2689     |
+> > |  3  |    2    |    1    | 0.8808  |     0.1192     |
+> >
+> > Table 2: Three hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with their [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$.
 >
-> Then:
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > score_example <- tibble::tribble(
+> >   ~x, ~y,
+> >   0, 0,
+> >   1, 1,
+> >   2, 1
+> > ) |>
+> >   dplyr::mutate(mean = plogis(x))
+> > ggplot2::ggplot(score_example) +
+> >   ggplot2::aes(x = x, y = y) +
+> >   ggplot2::geom_function(fun = plogis) +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(xend = x, yend = mean),
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::xlim(-1, 3) +
+> >   ggplot2::labs(x = "Covariate x", y = "Outcome y, or its mean") +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Three dots and an S-shaped curve that rises from left to right. The first dot is half a unit below the curve. The other two dots are above the curve, and the last one is closest to it.](canonical-links_files/figure-html/canonical-score-plot-1.png)](canonical-links_files/figure-html/canonical-score-plot-1.png "Figure 2: The three hypothetical observations (dots) and the mean of a logistic model with \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top} (curve).  Each dashed line is one y_{i}- \mu_i.")
+> >
+> > Figure 2: The three hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) (dots) and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}$ (curve). Each dashed line is one $y_{i}- \mu_i$.
+>
+> The terms $y_{i}- \mu_i$ are summed twice: once unweighted, and once weighted by $x_{i}$:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}\mathopen{}\left({(0, 1)}^{\top}\right)\mathclose{}
-> &= \sum_{i=1}^3 \begin{pmatrix} 1 \\ x_i \end{pmatrix} (y_i - \mu_i)
-> && \text{(canonical-link score, with } \phi = 1\text{)}
+> &= \sum_{i=1}^{3} \begin{pmatrix} 1 \\ x_{i}\end{pmatrix} (y_{i}- \mu_i)
+> && \text{(canonical-link score)}
 > \\ &= \begin{pmatrix} -0.5000 + 0.2689 + 0.1192 \\ 0 \cdot (-0.5000) + 1 \cdot 0.2689 + 2 \cdot 0.1192 \end{pmatrix}
-> && \text{(substitute the table)}
+> && \text{(substitute)}
+> \\ &= \begin{pmatrix} -0.5000 + 0.2689 + 0.1192 \\ 0 + 0.2689 + 0.2384 \end{pmatrix}
+> && \text{(multiply)}
 > \\ &= \begin{pmatrix} -0.1119 \\ 0.5073 \end{pmatrix}
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{14}$$
 >
-> The second component is positive, so increasing $\beta_1$ from 1 would increase the log-likelihood.
+> The second entry is positive, so a slightly larger $\beta_1$ would give a larger [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 
 The [logistic regression chapter](../chapters/fitting-logistic-regression-models.llms.md) derives this score directly from the Bernoulli likelihood, and the [Poisson score exercise](../chapters/count-regression.llms.md#exr-prac-glm-score) gives the same form for the log link.
 
 > **NOTE:**
 >
-> **Example 8 (Score of a Poisson model with the identity link (counterexample))** With a non-canonical link, [Equation 13](#eq-canonical-score) need not hold. Take a Poisson outcome with the identity link, so $\mu_i = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The log-likelihood contribution is $\ell_i = y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}$, so:
+> **Example 8 (Score of a Poisson model with the identity link (counterexample))**
+>
+> With a non-canonical [link](../chapters/Intro-to-GLMs.llms.md#def-link-function), [Equation 13](#eq-canonical-score) need not hold. Take a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) with the [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function), so $\mu_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a single [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is $\ell_i = y_{i}{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{{{y_{i}}!}\right\}\mathclose{}}$, so:
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
-> &= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mu_i \cdot \frac{\partial}{\partial \mu_i}\ell_i
+> \frac{\partial \ell_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> &= \frac{\partial \mu_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \cdot \frac{\partial \ell_i}{\partial \mu_i}
 > && \text{(chain rule)}
-> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(\frac{y_i}{\mu_i} - 1\right)\mathclose{}
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(\frac{y_{i}}{\mu_i} - 1\right)\mathclose{}
 > && \text{(differentiate each factor)}
-> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_i - \mu_i}{\mu_i}
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{y_{i}- \mu_i}{\mu_i}
 > && \text{(common denominator)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{15}$$
 >
-> Each residual is divided by $\mu_i$. For instance, take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}$, $x = (0, 1)$, and $y = (2, 1)$, so $\mu = (1, 2)$. The correct score is ${(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}$, whereas [Equation 13](#eq-canonical-score) would give ${(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}$.
+> Each $y_{i}- \mu_i$ is divided by $\mu_i$. [Table 3](#tbl-noncanonical-score) has two hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and their [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(1, 1)}^{\top}$.
+>
+> > **NOTE:**
+> >
+> > | $i$ | ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$ | $y_{i}$ | $\mu_i$ | $y_{i}- \mu_i$ |
+> > |:--:|:--:|:--:|:--:|:--:|
+> > | 1 | $(1, 0)$ | 2 | 1 | 1 |
+> > | 2 | $(1, 1)$ | 1 | 2 | -1 |
+> >
+> > Table 3: Two hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with their [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in a [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) with the [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function) whose [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are both one.
+>
+> The correct [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is ${(1, 0)}^{\top} \cdot \frac{1}{1} + {(1, 1)}^{\top} \cdot \frac{-1}{2} = {(0.5, -0.5)}^{\top}$, whereas [Equation 13](#eq-canonical-score) would give ${(1, 0)}^{\top} \cdot 1 + {(1, 1)}^{\top} \cdot (-1) = {(0, -1)}^{\top}$.
 
 # 4 Residuals under a canonical link
 
@@ -559,12 +611,12 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > **Corollary 1 (With a canonical link and an intercept term, the residuals add up to zero)** Fit a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) that satisfies the conditions of [Theorem 3](#thm-canonical-score), and suppose that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation). Let $\hat{\mu}_i$ be the [fitted mean](../chapters/Linear-models-overview.llms.md#def-fitted-value) of $Y_i$, and let $x_{ij}$ be entry $j$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$. Then every [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors) to the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_i - \hat{\mu}_i$:
 >
 > $$\sum_{i=1}^nx_{ij} (y_i - \hat{\mu}_i) = 0
-> \tag{14}$$
+> \tag{16}$$
 >
 > If the model also has an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), then the residuals add up to zero: the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) equals the sum of the fitted means.
 >
 > $$\sum_{i=1}^ny_i = \sum_{i=1}^n\hat{\mu}_i
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -578,9 +630,9 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 > && \text{(multiply by } \phi\text{)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 >
-> Entry $j$ of [Equation 16](#eq-canonical-score-zero) is [Equation 14](#eq-canonical-resid-orthogonal). An [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) has $x_{i0} = 1$ for every $i$, so entry $j = 0$ gives:
+> Entry $j$ of [Equation 18](#eq-canonical-score-zero) is [Equation 16](#eq-canonical-resid-orthogonal). An [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) has $x_{i0} = 1$ for every $i$, so entry $j = 0$ gives:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^n1 \cdot (y_i - \hat{\mu}_i) &= 0
@@ -592,7 +644,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > \\ \sum_{i=1}^ny_i &= \sum_{i=1}^n\hat{\mu}_i
 > && \text{(add } \textstyle\sum_{i=1}^n\hat{\mu}_i\text{)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -669,7 +721,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) equals its mean, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
 > $$V(\mu) = \mu
-> \tag{18}$$
+> \tag{20}$$
 >
 > Overdispersion occurs when the empirical variance exceeds the mean.
 
@@ -694,7 +746,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) is $\pi(1-\pi)$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
 > $$V(\pi) = \pi(1-\pi)
-> \tag{19}$$
+> \tag{21}$$
 >
 > The variance is largest at $\pi= 0.5$.
 
@@ -719,7 +771,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) is $\sigma^2$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \sigma^2$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
 > $$V(\mu) = 1
-> \tag{20}$$
+> \tag{22}$$
 >
 > The variance does not depend on the mean.
 
@@ -748,7 +800,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is its squared mean divided by its shape, so here ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2$. The [dispersion parameter](#def-dispersion-parameter) is $\phi$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
 > $$V(\mu) = \mu^2
-> \tag{21}$$
+> \tag{23}$$
 >
 > The coefficient of variation ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \sqrt{\phi}$ does not depend on the mean.
 

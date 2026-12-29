@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 23:56:50 (UTC)
+Last modified: 2026-12-29: 2:38:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -115,7 +115,7 @@ run_graphs <- TRUE
 
 ## 1.1 Exponential Distribution
 
-The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the baseline parametric model in survival analysis. It assumes a constant [hazard rate](../chapters/intro-to-survival-analysis.llms.md#def-hazard) $\lambda > 0$ over time. This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time (the memoryless property).
+The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the baseline parametric model in survival analysis. It assumes a constant [hazard rate](../chapters/intro-to-survival-analysis.llms.md#def-hazard) $\lambda > 0$ over time. This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time ([the memoryless property](#thm-exp-memoryless)).
 
 [Table 1](#tbl-exp-functions) summarizes the exponential distribution.
 
@@ -1778,7 +1778,7 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 
 > **NOTE:**
 >
-> **Definition 4 (Standard extreme value distribution)** The **standard extreme value distribution** is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $W$ that exceeds each [real number](https://morrison-lab.github.io/mcs/#def-real-number) $w$ with this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [\[3, p. 396\]](#ref-klein2003survival), [\[5\]](#ref-wikipedia_gumbel):
+> **Definition 4 (Standard extreme value distribution)** The **standard extreme value distribution** is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $W$ that exceeds each [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $w$ with this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [\[3, p. 396\]](#ref-klein2003survival), [\[5\]](#ref-wikipedia_gumbel):
 >
 > $${\Pr\mathopen{}\left(W > w\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}
 > \tag{58}$$
@@ -1847,7 +1847,7 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 
 > **NOTE:**
 >
-> *Proof*. For any [real number](https://morrison-lab.github.io/mcs/#def-real-number) $y$:
+> *Proof*. For any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $y$:
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left({\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} > y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}

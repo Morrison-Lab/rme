@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28: 23:56:50 (UTC)
+Last modified: 2026-12-29: 2:38:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1885,16 +1885,20 @@ Suppose we are comparing $G \ge 2$ groups, indexed by $g = 1, \ldots, G$. Pool t
 
 - $t_1 < t_2 < \cdots < t_k$ be the **distinct ordered failure times** in the pooled data ($i = 1, \ldots, k$ indexes these times).
 
-For each ordered failure time $t_i$ and each group $g$, define:
+[Table 13](#tbl-logrank-notation) defines four [counts](https://morrison-lab.github.io/sds/data.html#def-count) for each ordered failure time $t_i$ and each group $g$.
 
-| Symbol | Meaning |
-|----|----|
-| $d_{gi}$ | number of failures in group $g$ at time $t_i$ |
-| $r_{gi}$ | [number at risk](#def-number-at-risk) in group $g$ just before time $t_i$ |
-| $d_i = \sum_{g=1}^{G} d_{gi}$ | total failures at $t_i$ (pooled across groups) |
-| $r_i = \sum_{g=1}^{G} r_{gi}$ | total at risk at $t_i$ (pooled across groups) |
+> **NOTE:**
+>
+> | Symbol | Meaning |
+> |----|----|
+> | $d_{gi}$ | number of failures in group $g$ at time $t_i$ |
+> | $r_{gi}$ | [number at risk](#def-number-at-risk) in group $g$ just before time $t_i$ |
+> | $d_i = \sum_{g=1}^{G} d_{gi}$ | total failures at $t_i$ (pooled across groups) |
+> | $r_i = \sum_{g=1}^{G} r_{gi}$ | total at risk at $t_i$ (pooled across groups) |
+>
+> Table 13: [Counts](https://morrison-lab.github.io/sds/data.html#def-count) at each ordered failure time $t_i$, by group and in total.
 
-This notation matches the $(d_i, r_i)$ notation used for the [Kaplan-Meier estimator](#def-KM-estimator) elsewhere in this chapter; here we additionally split each count by group.
+The notation of [Table 13](#tbl-logrank-notation) matches the $(d_i, r_i)$ notation used for the [Kaplan-Meier estimator](#def-KM-estimator) elsewhere in this chapter. Here we additionally split each count by group.
 
 Kleinbaum [\[5, pp. 67–69\]](#ref-kleinbaum2012survival) uses $m_{if}$ and $n_{if}$ in place of $d_{gi}$ and $r_{gi}$; we changed letters here to stay consistent with the $(d_i, r_i)$ already used throughout this chapter.
 
@@ -2028,7 +2032,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 >
 > **Example 14 (A log-rank test by hand)**
 >
-> Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are $t_1 = 1$, $t_2 = 2$, and $t_3 = 3$, with the counts ([Section 3.1](#sec-logrank-notation)) in [Table 13](#tbl-logrank-hand).
+> Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are $t_1 = 1$, $t_2 = 2$, and $t_3 = 3$, with the counts ([Section 3.1](#sec-logrank-notation)) in [Table 14](#tbl-logrank-hand).
 >
 > > **NOTE:**
 > >
@@ -2038,7 +2042,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > > | 2   | 2     | 1        | 2        | 3     | 1        | 1     |
 > > | 3   | 3     | 0        | 2        | 2     | 0        | 1     |
 > >
-> > Table 13: Risk-set and failure counts for the hand-computed [log-rank test](#def-logrank-test).
+> > Table 14: Risk-set and failure counts for the hand-computed [log-rank test](#def-logrank-test).
 >
 > Using group $g = 1$, the observed count is $O_1 = 1 + 1 + 0 = 2$, and the expected count ([Equation 42](#eq-logrank-expected)) is
 >
@@ -2201,7 +2205,7 @@ Show R code
 > >
 > > Figure 11: [Kaplan-Meier curves](#def-KM-estimator) for the 6-MP and placebo patients, with 95% [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Plus signs mark [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) patients.
 >
-> We can also perform something like a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test), where the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that the curves are the same. [Table 14](#tbl-logrank-6mp) shows the per-time $(d_{gi}, r_{gi})$ counts and the expected counts $e_{gi}$ from [Equation 42](#eq-logrank-expected):
+> We can also perform something like a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test), where the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that the curves are the same. [Table 15](#tbl-logrank-6mp) shows the per-time $(d_{gi}, r_{gi})$ counts and the expected counts $e_{gi}$ from [Equation 42](#eq-logrank-expected):
 >
 > > **NOTE:**
 > >
@@ -2244,9 +2248,9 @@ Show R code
 > > o_e
 > > ```
 > >
-> > Table 14: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: `exit_time` is $t_i$; `n_at_risk_placebo`/`n_at_risk_6-MP` are $r_{gi}$; `n_events_placebo`/`n_events_6-MP` are $d_{gi}$; `n_at_risk`/`n_events` are pooled $r_i$, $d_i$; `marginal_hazard` is $\hat{{\mathbb{h}}}_i = d_i / r_i$; `expected_*` are $e_{gi}$ from [Equation 42](#eq-logrank-expected); `diff_*` are the per-time contributions $d_{gi} - e_{gi}$ to $O_g - E_g$.
+> > Table 15: Observed and expected event counts for the 6-MP data, for the log-rank test. Columns: `exit_time` is $t_i$; `n_at_risk_placebo`/`n_at_risk_6-MP` are $r_{gi}$; `n_events_placebo`/`n_events_6-MP` are $d_{gi}$; `n_at_risk`/`n_events` are pooled $r_i$, $d_i$; `marginal_hazard` is $\hat{{\mathbb{h}}}_i = d_i / r_i$; `expected_*` are $e_{gi}$ from [Equation 42](#eq-logrank-expected); `diff_*` are the per-time contributions $d_{gi} - e_{gi}$ to $O_g - E_g$.
 >
-> [Table 15](#tbl-sum-obs-exp) shows $O_g$ and $E_g$ for each group:
+> [Table 16](#tbl-sum-obs-exp) shows $O_g$ and $E_g$ for each group:
 >
 > > **NOTE:**
 > >
@@ -2264,13 +2268,13 @@ Show R code
 > > |:------------:|:------------:|:-------------:|:----------------:|
 > > |    19.25     |    10.75     |       9       |        21        |
 > >
-> > Table 15: Sums of observed and expected events for the 6-MP data.
+> > Table 16: Sums of observed and expected events for the 6-MP data.
 >
 > Let group $g = 1$ be 6-MP and group $g = 2$ be placebo. The Pearson-style approximation to [Equation 43](#eq-logrank-stat-2grp) is
 >
 > $$X^2 \approx \sum_{g=1}^{2} \frac{{\mathopen{}\left(O_g - E_g\right)\mathclose{}}^2}{E_g}, \tag{52}$$
 >
-> which [Table 16](#tbl-logrank-pearson) computes from [Table 15](#tbl-sum-obs-exp):
+> which [Table 17](#tbl-logrank-pearson) computes from [Table 16](#tbl-sum-obs-exp):
 >
 > > **NOTE:**
 > >
@@ -2291,7 +2295,7 @@ Show R code
 > > |:-----:|:-------:|:-----:|
 > > | 5.458 |  9.775  | 15.23 |
 > >
-> > Table 16: Each group’s term in [Equation 52](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Table 17: Each group’s term in [Equation 52](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > R gives us both the exact and approximate results:
 >
@@ -2338,11 +2342,13 @@ Show R code
 >
 > **Example 16 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[8\]](#ref-copelan1991treatment)
 >
+> [Figure 12](#fig-bmt-mst) shows the states that a patient can pass through.
+>
 > > **NOTE:**
 > >
-> > [![](../images/bone%20marrow%20multi-stage%20model.png)](../images/bone%20marrow%20multi-stage%20model.png "Figure 12: Recovery process from a bone marrow transplant (Fig. 1.1 from @klein2003survival)")
+> > [![Diagram with arrows from transplant to platelet recovery, acute GVHD, relapse, and death, where platelet recovery and acute GVHD can follow each other in either order and each can lead to relapse or death](../images/bone%20marrow%20multi-stage%20model.png)](../images/bone%20marrow%20multi-stage%20model.png "Figure 12: Recovery process from a bone marrow transplant (Figure 1.1 of @klein2003survival).")
 > >
-> > Figure 12: Recovery process from a bone marrow transplant (Fig. 1.1 from Klein and Moeschberger [\[3\]](#ref-klein2003survival))
+> > Figure 12: Recovery process from a bone marrow transplant (Figure 1.1 of Klein and Moeschberger [\[3\]](#ref-klein2003survival)).
 >
 > ##### Study design
 >
@@ -2860,7 +2866,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 >
 > $$\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{63}$$
 >
-> [Table 17](#tbl-na-cuhaz) adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at $y = 10$.
+> [Table 18](#tbl-na-cuhaz) adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at $y = 10$.
 >
 > > **NOTE:**
 > >
@@ -2880,7 +2886,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 > > | ${15}$ | ${{{\color{red}{1}}}}$ | ${{{\color{teal}{4}}}}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ | ${0.5456 + {{\color{red}{1}}} / {{\color{teal}{4}}} = 0.7956}$ |
 > > | ${16}$ | ${{{\color{red}{0}}}}$ | ${{{\color{teal}{3}}}}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ | ${0.7956 + {{\color{red}{0}}} / {{\color{teal}{3}}} = 0.7956}$ |
 > >
-> > Table 17: Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exit time.
+> > Table 18: Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exit time.
 >
 > **Step 5: convert the result.** The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) is:
 >
@@ -2890,7 +2896,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 >
 > $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{65}$$
 >
-> [Table 18](#tbl-na-curve) adds this quantity, and leaves out ${{\color{red}{d(y)}}}$ and ${{\color{teal}{r(y)}}}$.
+> [Table 19](#tbl-na-curve) adds this quantity, and leaves out ${{\color{red}{d(y)}}}$ and ${{\color{teal}{r(y)}}}$.
 >
 > > **NOTE:**
 > >
@@ -2910,7 +2916,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 > > | ${15}$ | ${{{\color{red}{1}}} / {{\color{teal}{4}}} = 0.25}$ | ${0.5456 + {{\color{red}{1}}} / {{\color{teal}{4}}} = 0.7956}$ | ${0.4513}$ |
 > > | ${16}$ | ${{{\color{red}{0}}} / {{\color{teal}{3}}} = 0}$ | ${0.7956 + {{\color{red}{0}}} / {{\color{teal}{3}}} = 0.7956}$ | ${0.4513}$ |
 > >
-> > Table 18: Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each exit time.
+> > Table 19: Step 5: [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each exit time.
 
 > **NOTE:**
 >
@@ -2918,7 +2924,7 @@ In [Figure 18](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nels
 
 > **NOTE:**
 >
-> *Solution 7*. See [Table 18](#tbl-na-curve) in [Solution 6](#sol-na-curve-by-hand) for the manual implementation.
+> *Solution 7*. See [Table 19](#tbl-na-curve) in [Solution 6](#sol-na-curve-by-hand) for the manual implementation.
 
 > **NOTE:**
 >
@@ -3033,7 +3039,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 
 > **NOTE:**
 >
-> **Example 21 (Empirical ISF for 6-MP patients)** Using the `drug6mp` dataset, we compute the empirical ISF for the 6-MP patients. [Table 19](#tbl-emp-surv-drug6mp) gives the KM and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each relapse time. [Figure 20](#fig-emp-surv-drug6mp) plots both curves, and [Figure 21](#fig-emp-isf-drug6mp) plots their [inverses](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function).
+> **Example 21 (Empirical ISF for 6-MP patients)** Using the `drug6mp` dataset, we compute the empirical ISF for the 6-MP patients. [Table 20](#tbl-emp-surv-drug6mp) gives the KM and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each relapse time. [Figure 20](#fig-emp-surv-drug6mp) plots both curves, and [Figure 21](#fig-emp-isf-drug6mp) plots their [inverses](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function).
 >
 > > **NOTE:**
 > >
@@ -3086,7 +3092,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > > | 22 | 7 | 1 | 0.538 | 0.557 |
 > > | 23 | 6 | 1 | 0.448 | 0.471 |
 > >
-> > Table 19: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 6-MP patients.
+> > Table 20: [Kaplan-Meier](#def-KM-estimator) and [Nelson-Aalen estimates](#def-na-cuhaz-est) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 6-MP patients.
 >
 > > **NOTE:**
 > >
@@ -3171,7 +3177,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 >
 > The empirical [median survival time](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) is the smallest event time $t$ at which the estimated survival probability falls to or below 0.5.
 >
-> From [Table 19](#tbl-emp-surv-drug6mp):
+> From [Table 20](#tbl-emp-surv-drug6mp):
 >
 > - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.538 > 0.5$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.448 \le 0.5$, so $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(0.5) = 23$ weeks.
 >
@@ -3301,17 +3307,21 @@ The data have a **panel structure**: one row per participant per visit, with the
 > |        119 |      9 |              0 |
 > |        119 |     12 |              1 |
 >
-> Table 20: HSV-2 test results for three example participants in the MIRA study. For subjects 28 and 103, the seroconversion time is known only to fall in the interval (15, 18\] months. For subject 119, seroconversion occurred in (9, 12\] months.
+> Table 21: HSV-2 test results for three example participants in the MIRA study. For subjects 28 and 103, the seroconversion time is known only to fall in the interval (15, 18\] months. For subject 119, seroconversion occurred in (9, 12\] months.
 
 For participants who seroconverted, the exact time of infection is unknown, but bounded by the last negative and first positive test. This uncertainty is the defining feature of [interval censoring](#def-interval-censoring).
 
-The interval-censored structure for these three participants is:
+[Table 22](#tbl-mira-hsv-intervals) has the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for each of these three participants.
 
-| Subject | Last negative visit (months) | First positive visit (months) | Interval |
-|----|----|----|----|
-| 28 | 15 | 18 | (15, 18\] |
-| 103 | 15 | 18 | (15, 18\] |
-| 119 | 9 | 12 | (9, 12\] |
+> **NOTE:**
+>
+> | Subject | Last negative visit (months) | First positive visit (months) | Interval |
+> |----|----|----|----|
+> | 28 | 15 | 18 | (15, 18\] |
+> | 103 | 15 | 18 | (15, 18\] |
+> | 119 | 9 | 12 | (9, 12\] |
+>
+> Table 22: [Intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contain the time of HSV-2 infection for the three participants of [Table 21](#tbl-mira-hsv-example).
 
 Since visits occur every 3 months, the infection time is known to within a 3-month window. This regular spacing allows pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) to handle the interval censoring, as described in [\[11, Sec. 5.5.2\]](#ref-vittinghoff2e).
 
@@ -3564,7 +3574,7 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> **Example 29 (Kaplan-Meier estimates for the four patients)** [Table 21](#tbl-ignored-delayed-entry) computes both [Kaplan-Meier estimates](#def-KM-estimator) for the patients of [Example 25](#exm-delayed-entry-risk-set). Patient D is in the first two [risk sets](#def-risk-set) only if we ignore the entry times. Patient C has entered by time 4 either way.
+> **Example 29 (Kaplan-Meier estimates for the four patients)** [Table 23](#tbl-ignored-delayed-entry) computes both [Kaplan-Meier estimates](#def-KM-estimator) for the patients of [Example 25](#exm-delayed-entry-risk-set). Patient D is in the first two [risk sets](#def-risk-set) only if we ignore the entry times. Patient C has entered by time 4 either way.
 >
 > > **NOTE:**
 > >
@@ -3574,7 +3584,7 @@ Survival times are measured from some initial time, with more than one possible 
 > > | 6 | 2 (B, C) | $2/3 \cdot 1/2 \approx 0.33$ | 3 (B, C, D) | $3/4 \cdot 2/3 = 0.50$ |
 > > | 8 | 2 (B, D) | $1/3 \cdot 1/2 \approx 0.17$ | 2 (B, D) | $1/2 \cdot 1/2 = 0.25$ |
 > >
-> > Table 21: [Kaplan-Meier estimates](#def-KM-estimator) for four patients, with and without their entry times
+> > Table 23: [Kaplan-Meier estimates](#def-KM-estimator) for four patients, with and without their entry times
 >
 > As [Theorem 10](#thm-ignored-delayed-entry) says, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that ignores the entry times is never below the other one. The [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) function gives the same numbers:
 >
