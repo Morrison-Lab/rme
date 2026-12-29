@@ -1,7 +1,7 @@
 ::: {#exr-prac-canonical-link-bernoulli}
 #### Canonical link of the Bernoulli distribution
 
-Let the [outcome](#def-outcome) $\Outvar$ have a [Bernoulli distribution](@pds:def-bernoulli) with event [probability](@pds:def-probability) $\prob$, $\Outvar \sim \Bernoulli(\prob)$.
+Let the [outcome](#def-outcome) $\Outvar$ have a [Bernoulli distribution](@pds:def-bernoulli) with [event probability](@pds:def-probability) $\prob$, $\Outvar \sim \Bernoulli(\prob)$.
 
 Find the [canonical link](#def-canonical-link),
 as in [Exercise @exr-prac-canonical-link].

@@ -15,10 +15,9 @@ $$
 \ea
 $$ {#eq-prac-canonical-link-gamma-edf}
 
-The terms in teal do not contain $\mean$: they are $c(\outvar, \phi)$ in @def-exponential-dispersion-family.
-The [outcome](#def-outcome) $\outvar$ is multiplied by $-1/\mean$,
-so the [natural parameter](#def-natural-parameter) is $\param = -1/\mean$,
-and the [canonical link](#def-canonical-link) is:
+The terms in teal do not contain $\mean$: they are $c(\outvar, \phi)$ in the exponential dispersion form.
+The [natural parameter](#def-natural-parameter) is the factor $-1/\mean$ that multiplies the [outcome](#def-outcome) $\outvar$.
+The [canonical link](#def-canonical-link) is therefore:
 
 $$
 \linkf{\mean} = -\frac{1}{\mean}
@@ -29,6 +28,6 @@ R's `Gamma()` family uses $1/\mean$ as its default [link function](#def-link-fun
 which changes only the sign of each [coefficient](#def-linear-predictor).
 Either way, the [linear predictor](#def-linear-predictor) can produce a negative $\mean$.
 
-The [log link](#def-link-function) is often used for gamma regression in practice instead,
+The [log link](#def-link-function) is often used for [gamma regression](#def-glm) in practice instead,
 because it ensures a positive [mean](@pds:def-expectation) and gives interpretable multiplicative effects.
 :::
