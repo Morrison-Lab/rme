@@ -1,0 +1,55 @@
+:::{#exm-cell-means-parametrization}
+#### Cell means parametrization of diabetes treatment
+
+The model in @tbl-hers-dm-no-intcpt uses the [cell means parametrization](#def-cell-means-parametrization).
+Its three [coefficients](#def-linear-predictor) are the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) glucose values of the three groups,
+so we read the mean for "insulin" ($\Predvar = 2$) from one coefficient:
+
+```{r}
+#| label: cell-means-insulin
+#| code-fold: true
+cell_coefs <- coef(hers_dm_lm2_no_int)
+cell_insulin <- cell_coefs[["treatmentinsulin"]]
+stopifnot(abs(cell_insulin - glucose_insulin) < 1e-8)
+cell_coefs
+```
+
+$$
+\ecoef{2} \approx `r sprintf("%.1f", cell_insulin)` \text{ mg/dL}
+$$ {#eq-exm-cell-means}
+
+This value is the same mean that @exm-corner-point-parametrization found by adding two coefficients.
+@fig-cell-means-coefs shows all three.
+
+::: {#fig-cell-means-coefs}
+
+```{r}
+#| label: cell-means-coefs-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: !expr |-
+#|   sprintf(
+#|     paste0(
+#|       "Three bars from zero: about %.0f for none, %.0f for insulin, ",
+#|       "and %.0f for pills. Each bar stands for one coefficient."
+#|     ),
+#|     glucose_none, glucose_insulin, glucose_pills
+#|   )
+cell_heights <- cell_coefs[paste0("treatment", treatment_levels)]
+tibble::tibble(
+  treatment = treatment_factor,
+  glucose = cell_heights
+) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = treatment, y = glucose) +
+  ggplot2::geom_col(fill = "gray60") +
+  ggplot2::labs(x = "Diabetes treatment", y = "Fasting glucose (mg/dL)")
+```
+
+The three [coefficients](#def-linear-predictor) of the [cell means parametrization](#def-cell-means-parametrization).
+Each bar is one coefficient,
+and it is also one [estimated](@sds:def-estimate) mean glucose value.
+
+:::
+
+:::
