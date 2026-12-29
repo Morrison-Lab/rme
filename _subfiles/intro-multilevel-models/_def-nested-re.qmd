@@ -2,6 +2,8 @@
 :::{#def-nested-re}
 #### Two-level nested random-effects model
 
+<!-- wiktionary-link: no-entry: two-level nested random-effects model -->
+
 Suppose $a$ laboratories each analyze $b$ batches,
 with $r$ replicate measurements per batch.
 The **two-level nested random-effects model** is

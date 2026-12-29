@@ -28,7 +28,8 @@ coop_ms_error <- mean(coop_batches$batch_var)
 c(laboratories = coop_ms_lab, batches = coop_ms_batch, error = coop_ms_error)
 ```
 
-The [analysis of variance](@sds:def-one-way-anova) that R prints has the same three numbers under `Mean Sq`:
+The [analysis of variance](@sds:def-one-way-anova) that R prints has the same three numbers under `Mean Sq`,
+where the `Lab:Bat` term is the batch-within-laboratory effect:
 
 ```{r}
 #| label: coop-anova
