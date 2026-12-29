@@ -59,8 +59,7 @@ ggplot2::ggplot(copper_data) +
   ggplot2::aes(x = stage, y = copper) +
   ggplot2::geom_jitter(width = 0.15, height = 0, alpha = 0.3) +
   ggplot2::geom_point(data = copper_means, color = "#D55E00", size = 4) +
-  ggplot2::labs(x = "Disease stage", y = "Urinary copper (micrograms/day)") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Disease stage", y = "Urinary copper (micrograms/day)")
 ```
 
 Urinary copper is positive and skewed to the right in every disease stage.

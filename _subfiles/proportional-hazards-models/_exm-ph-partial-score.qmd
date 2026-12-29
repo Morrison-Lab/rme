@@ -56,8 +56,7 @@ ggplot2::ggplot() +
   ggplot2::labs(
     x = "Log hazard ratio (exposed vs. unexposed)",
     y = "Log partial likelihood"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Log](@mds:def-natural-log) [partial likelihood](#def-ph-partial-lik) of the [log hazard](#def-loghaz) [ratio](@mds:def-ratio) for the four subjects in @tbl-cox-four.

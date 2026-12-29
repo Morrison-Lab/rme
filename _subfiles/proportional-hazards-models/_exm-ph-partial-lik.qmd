@@ -59,8 +59,7 @@ ggplot2::ggplot(cox_four_values) +
   ggplot2::labs(
     x = "Log hazard ratio (exposed vs. unexposed)",
     y = "Partial likelihood"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Partial likelihood](#def-ph-partial-lik) of the [log hazard ratio](#def-loghaz) for the four subjects in @tbl-cox-four.

@@ -110,8 +110,7 @@ ggplot2::ggplot(ties_curves) +
     x = "Log hazard ratio (6-MP vs. placebo)",
     y = "Log partial likelihood\n(difference from its maximum)",
     colour = "Method"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Log partial likelihood](#thm-ph-partial-loglik) for the leukemia trial under three methods for tied failures.

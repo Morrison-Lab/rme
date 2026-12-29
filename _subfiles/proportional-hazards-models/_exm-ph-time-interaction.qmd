@@ -96,8 +96,7 @@ ggplot2::ggplot(sex_hr) +
   ggplot2::labs(
     x = "Weeks since remission",
     y = "Relapse hazard ratio, male vs. female"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Estimated](@sds:def-estimate) relapse [hazard ratio](#def-hazard-ratio) for male versus female leukemia patients by week since remission.

@@ -59,8 +59,7 @@ ggplot(cuhaz_curves) +
     x = "Time (weeks)",
     y = "Cumulative hazard",
     col = "Acceleration factor"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Cumulative hazards](#def-cuhaz) with [acceleration factors](#def-acceleration-factor) 1 and 4,

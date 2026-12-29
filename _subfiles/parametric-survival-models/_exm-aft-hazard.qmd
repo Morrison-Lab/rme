@@ -64,8 +64,7 @@ ggplot() +
     x = "Time (weeks)",
     y = "Hazard (per week)",
     col = "Acceleration factor"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Hazard functions](#def-hazard) with [acceleration factors](#def-acceleration-factor) 1 and 4,

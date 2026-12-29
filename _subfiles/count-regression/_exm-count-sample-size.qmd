@@ -86,8 +86,7 @@ data.frame(n = 100:600) |>
   geom_hline(yintercept = 0.9, linetype = "dashed") +
   expand_limits(x = 0) +
   ylim(0, 1) +
-  labs(x = "Number of people in the trial", y = "Power") +
-  theme_bw()
+  labs(x = "Number of people in the trial", y = "Power")
 ```
 
 [Power](@sds:def-power) of the trial by [sample size](@sds:def-sample),

@@ -78,8 +78,7 @@ ggplot(km_steps) +
   geom_segment(aes(x = t, xend = end, y = surv, yend = surv)) +
   facet_wrap(~group) +
   expand_limits(y = 0) +
-  labs(x = "Days since transplant", y = "Disease-free survival") +
-  theme_bw()
+  labs(x = "Days since transplant", y = "Disease-free survival")
 ```
 
 [Kaplan-Meier curves](#def-KM-estimator) for disease-free [survival](#def-surv-fn) in the two AML groups of the `bmt` [data](@sds:def-data-set).

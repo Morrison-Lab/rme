@@ -31,8 +31,7 @@ ggplot(sign_parts) +
   geom_segment(aes(x = from, xend = to, y = height, yend = height)) +
   geom_point(aes(x = 0, y = height), shape = 21, fill = "white", size = 3) +
   annotate("point", x = 0, y = 0, size = 3) +
-  labs(x = "Number", y = "Sign of the number") +
-  theme_bw()
+  labs(x = "Number", y = "Sign of the number")
 ```
 
 The [sign function](#def-sign-function).
