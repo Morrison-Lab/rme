@@ -20,7 +20,8 @@ $$
 \set{T = t} \subseteq \set{T \ge t}
 $$ {#eq-prf-joint-subset}
 
-The [intersection](@mcs:def-intersection) of the two [events](@pds:def-event) is then the first one:
+The [intersection](@mcs:def-intersection) of the two [events](@pds:def-event)
+[is then the first one](@mcs:thm-subset-intersection):
 
 $$
 \set{T = t} \cap \set{T \ge t} = \set{T = t}
