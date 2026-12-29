@@ -16,7 +16,7 @@ $$\odds = \expf{\logodds},
 
 **Expit / inverse-logit function, and equivalent expressions** ([def](#def-expit), [thm](#thm-expit-expressions))
 
-$$\expitf{\logodds} = \invoddsf{\expf{\logodds}}$$ {#eq-summary-expit}
+$$\expitf{\logodds} \eqdef \invoddsf{\expf{\logodds}}$$ {#eq-summary-expit} <!-- check-informal-definitions: allow: this summary restates def-expit, which has its own div -->
 
 $$
 \ba

@@ -2,11 +2,16 @@
 
 {{< include _subfiles/probability/_eq_var_lincom.qmd >}}
 
-$$\Expf{Y} = \Expf{\Expf{Y \mid X}}$$
+$$\Expf{\Outvar} = \Expf{\condE{\Outvar}{\Predvar}}$$ {#eq-sheet-total-expectation}
 
-$$\Expf{Y \mid Z} = \Expf{\Expf{Y \mid X,Z} \mid Z}$$
+$$\condE{\Outvar}{Z} = \condE{\condE{\Outvar}{\Predvar,Z}}{Z}$$ {#eq-sheet-total-expectation-given-z}
 
-$$\Var{Y} = \Expf{\Var{Y \mid X}} + \Var{\Expf{Y \mid X}}$$
+$$
+\ba
+&\Var{\Outvar}
+\\ &= \Expf{\condVar{\Outvar}{\Predvar}} + \Var{\condE{\Outvar}{\Predvar}}
+\ea
+$$ {#eq-sheet-total-variance}
 
 $$
 \ba

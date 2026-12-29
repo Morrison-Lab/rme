@@ -49,10 +49,10 @@ t_{\nobs-p,\, 1-\frac{\alpha}{2}}
 \ea
 $$ {#eq-sheet-ci-mean}
 
-$Y^*$ denotes a new observation
+Let $\Outvar^*$ be a [new observation](@pds:def-new-observation)
 (not in the training data),
 with corresponding covariate pattern $\vxs$.
-Let $\hat{Y}^* \eqdef \hat{\mu}\paren{\vxs}$.
+Let $\est{\Outvar}^* \eqdef \emean\paren{\vxs}$.
 
 $$
 \ba
@@ -74,9 +74,11 @@ $$
 $$ {#eq-sheet-se-prediction-error}
 
 $$
-\Var{Y^* - \hat{Y}^*}
-= \sigma^2\paren{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
-$$
+\ba
+&\Var{\Outvar^* - \est{\Outvar}^*}
+\\ &= \sigma^2\paren{1 + \qform{\inv{\tprod{\mX}{\mX}}}{\paren{\vxs}}} % <!-- check-macro-expansions: allow: this is a product, not a variance function of the bracketed quantity -->
+\ea
+$$ {#eq-sheet-var-prediction-error}
 
 Let $\hat{\Sigma} \eqdef \eVar{\eb} = \es^2(\mX'\mX)^{-1}$.
 
