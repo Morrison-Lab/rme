@@ -16,4 +16,18 @@ The [leverage](#def-leverage-glm) of pattern $k$ is $\leverage{k}$.
 
 {{< include _subfiles/logistic-regression/_sec_logistic_summary_columns-12.qmd >}}
 
-**[Leverage](#def-leverage-glm)**: $\leverage{k}$ is the $k$-th [diagonal entry](@lads:def-diagonal-entry) of the [weighted hat matrix](#def-weighted-hat-matrix-glm) $\hatmat$ in @eq-weighted-hat-matrix-glm.
+**[Leverage](#def-leverage-glm)**: $\leverage{k}$ is the $k$-th [diagonal entry](@lads:def-diagonal-entry) of the [weighted hat matrix](#def-weighted-hat-matrix-glm):
+
+$$
+\hatmat
+=
+\dims{\matr{W}^{1/2}}{q \times q}
+\dims{\mX}{q \times p}
+\inv{\dims{\qform{\matr{W}}{\mX}}{p \times p}}
+\dims{{\tp{\mX}}}{p \times q} % <!-- check-macro-expansions: allow: this transpose is one factor of the hat matrix, not an inner product -->
+\dims{\matr{W}^{1/2}}{q \times q}
+$$ {#eq-summary-hat-matrix}
+
+Here $\mX$ is the $q \times p$ [design matrix](@sds:def-design-matrix) of the covariate patterns, and:
+
+$$\dims{\matr{W}}{q \times q} = \diagf{\nobs_k \eprob_k \devof{1}{\eprob_k}}$$ {#eq-summary-hat-matrix-weights}
