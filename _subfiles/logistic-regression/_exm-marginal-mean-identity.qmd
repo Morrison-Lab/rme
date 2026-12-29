@@ -1,0 +1,33 @@
+:::{#exm-marginal-mean-identity}
+
+#### Averaging over a binary covariate
+
+<!-- no-figure: the example computes one number, a mean, from four given numbers -->
+
+Suppose that the [identity-link](#def-link-function) model of @eq-or-objections-identity-model
+has these [coefficients](#def-linear-predictor):
+
+- the [intercept term](@mds:def-intercept-term) $\eta_0 = 0.1$
+- the coefficient $\b_\Predvar = 0.05$ of $\predvar$
+- the coefficient $\b_C = 0.1$ of $c$
+
+Suppose also that $C$ is [binary](@sds:def-binary-var),
+and that 60% of the people with $\Predvar = 1$ have $C = 1$.
+The [conditional mean](@pds:def-cond-expectation) of $C$ is then $\condE{C}{\Predvar=1} = 0.6$,
+and @thm-marginal-mean-identity gives:
+
+$$
+\ba
+\condE{\Outvar}{\Predvar=1}
+&= (\eta_0 + \b_C\condE{C}{\Predvar=1}) + \b_\Predvar \cdot 1
+&& \text{(marginal mean)}
+\\ &= (0.1 + 0.1 \cdot 0.6) + 0.05 \cdot 1
+&& \text{(substitute the values)}
+\\ &= (0.1 + 0.06) + 0.05
+&& \text{(multiply)}
+\\ &= 0.21
+&& \text{(add)}
+\ea
+$$ {#eq-exm-marginal-mean-identity}
+
+:::

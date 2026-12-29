@@ -1,0 +1,93 @@
+:::{#exm-marginal-slope-independent}
+
+#### Leaving out an independent and an associated covariate
+
+```{r}
+#| label: exm-marginal-slope-independent-calc
+#| include: false
+omit_eta0 <- 0.1
+omit_bX <- 0.05
+omit_bC <- 0.1
+omit_ec <- 0.4
+omit_ec_x0 <- 0.2
+omit_ec_x1 <- 0.6
+omit_indep_x0 <- omit_eta0 + omit_bC * omit_ec
+omit_indep_x1 <- omit_indep_x0 + omit_bX
+omit_assoc_x0 <- omit_eta0 + omit_bC * omit_ec_x0
+omit_assoc_x1 <- omit_eta0 + omit_bC * omit_ec_x1 + omit_bX
+omit_assoc_change <- omit_assoc_x1 - omit_assoc_x0
+```
+
+Take the [coefficients](#def-linear-predictor) of @exm-marginal-mean-identity again.
+Suppose that $C = 1$ for 40% of people, whatever their value of $\Predvar$.
+Then @thm-marginal-mean-identity gives the [marginal](@pds:def-marginal) mean,
+which is $`r omit_eta0` + `r omit_bC` \cdot `r omit_ec` = `r omit_indep_x0`$ at $\predvar = 0$
+and $`r omit_indep_x0` + `r omit_bX` = `r omit_indep_x1`$ at $\predvar = 1$.
+The mean rises by `r omit_bX`, which is $\b_\Predvar$.
+This agrees with @cor-marginal-slope-independent.
+
+Now suppose instead that $C = 1$ for 20% of the people with $\Predvar = 0$
+and for 60% of the people with $\Predvar = 1$.
+The marginal mean is then
+$`r omit_eta0` + `r omit_bC` \cdot `r omit_ec_x0` = `r omit_assoc_x0`$ at $\predvar = 0$
+and $`r omit_eta0` + `r omit_bC` \cdot `r omit_ec_x1` + `r omit_bX` = `r omit_assoc_x1`$ at $\predvar = 1$.
+The mean now rises by `r omit_assoc_change`, more than $\b_\Predvar$,
+because the [covariates](#def-predictors) are no longer [independent](@pds:def-indpt).
+@fig-marginal-slope-independent shows both situations.
+
+:::{#fig-marginal-slope-independent}
+
+```{r}
+#| label: marginal-slope-independent-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Two panels of the mean outcome against x from 0 to 1. Both show
+#|   dashed parallel lines at c = 0, from 0.10 to 0.15, and at c = 1,
+#|   from 0.20 to 0.25. Left panel, independent covariates: the solid
+#|   average line runs from 0.14 to 0.19, parallel to the dashed lines.
+#|   Right panel, associated covariates: the solid average line is
+#|   steeper, from 0.12 to 0.21.
+library(ggplot2)
+omit_case <- c("Independent covariates", "Associated covariates")
+omit_given_c <- tidyr::expand_grid(case = omit_case, c = 0:1, x = 0:1) |>
+  dplyr::mutate(
+    mean = omit_eta0 + omit_bX * x + omit_bC * c,
+    line = paste("At c =", c)
+  )
+omit_average <- tibble::tribble(
+  ~case, ~x, ~mean,
+  "Independent covariates", 0, omit_indep_x0,
+  "Independent covariates", 1, omit_indep_x1,
+  "Associated covariates", 0, omit_assoc_x0,
+  "Associated covariates", 1, omit_assoc_x1
+) |>
+  dplyr::mutate(line = "Averaged over C")
+omit_linetypes <- c(
+  "At c = 0" = "dotted",
+  "At c = 1" = "dashed",
+  "Averaged over C" = "solid"
+)
+omit_breaks <- 0:1
+dplyr::bind_rows(omit_given_c, omit_average) |>
+  dplyr::mutate(case = factor(case, levels = omit_case)) |>
+  ggplot() +
+  aes(x = x, y = mean, color = line, linetype = line) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  facet_wrap(vars(case)) +
+  expand_limits(y = 0) +
+  scale_x_continuous(breaks = omit_breaks) +
+  scale_linetype_manual(values = omit_linetypes) +
+  labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+Mean of $\Outvar$ against $\predvar$ in an [identity-link](#def-link-function) model,
+at each value of $C$ and averaged over $C$.
+The [covariates](#def-predictors) $\Predvar$ and $C$ are [independent](@pds:def-indpt) in the left panel,
+and associated in the right panel.
+
+:::
+
+:::
