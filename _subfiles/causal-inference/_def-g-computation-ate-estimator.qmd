@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#def-g-computation-ate-estimator}
+#### G-computation estimator of the average treatment effect
+
+<!-- wiktionary-link: no-entry: G-computation estimator of the average treatment effect, G-computation estimator of the ATE -->
+
+The **G-computation estimator of the ATE**, $\eATE$, is the [difference](@mds:def-signed-difference) between the [G-computation estimators](#def-g-computation-estimator) of the two [mean potential outcomes](#def-potential-mean):
+
+$$
+\eATE \eqdef \Est{\E{\Outvar(1)}} - \Est{\E{\Outvar(0)}}
+$$ {#eq-g-computation-ate}
+
+:::

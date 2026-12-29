@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#def-g-computation-estimator}
+#### G-computation estimator (direct standardization estimator)
+
+<!-- wiktionary-link: no-entry: G-computation estimator, direct standardization estimator -->
+<!-- check-example-placement: allow: exm-g-computation-estimator computes it for both treatment levels, after the estimator of the ATE that it also shows -->
+
+Fit a [regression model](#def-regression-model) for the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}}$,
+and let $\emean(a, \vec{l})$ [denote](@mcs:def-denotes) its [fitted value](#def-fitted-value).
+The **G-computation estimator**, also called the **direct standardization estimator**,
+of the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$
+is the [average](@sds:def-sample-mean) of the fitted values that all $\nobs$ individuals would have at [treatment](@pds:def-exposure) level $a$,
+each with their own [covariates](#def-predictors) $\vec{L}_i$
+[@robins1986new; @hernan2020causal, Chapter 13]:
+
+$$
+\Est{\E{\Outvar(a)}} \eqdef \avgto{i}{\nobs} \emean(a, \vec{L}_i)
+$$ {#eq-def-g-computation-estimator}
+
+:::

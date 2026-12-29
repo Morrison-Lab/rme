@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#thm-g-computation-standardization}
+#### G-computation weights the fitted stratum means by the sample's covariate distribution
+
+Suppose that the [covariates](#def-predictors) $\vec{L}$ are [discrete](@pds:def-discrete-rv),
+and let $\nobs_{\vec{l}}$ [denote](@mcs:def-denotes) the number of individuals in the [sample](@sds:def-sample) with $\vec{L}_i = \vec{l}$.
+Then the [G-computation estimator](#def-g-computation-estimator) is the [weighted average](@lads:def-weighted-average) of the [fitted values](#def-fitted-value) at [treatment](@pds:def-exposure) level $a$,
+with the sample [proportions](@mds:def-proportion) of the covariate values as the weights:
+
+$$
+\Est{\E{\Outvar(a)}} = \sumover{\vec{l}} \emean(a, \vec{l}) \cd \frac{\nobs_{\vec{l}}}{\nobs}
+$$ {#eq-g-computation-standardization}
+
+:::
+
+::: proof
+
+$$
+\ba
+\Est{\E{\Outvar(a)}}
+&= \avgto{i}{\nobs} \emean(a, \vec{L}_i)
+\\ &\quad \text{(definition of the estimator)}
+\\
+&= \frac{1}{\nobs} \sumover{\vec{l}} \sumover{i: \vec{L}_i = \vec{l}} \emean(a, \vec{L}_i)
+\\ &\quad \text{(group the individuals by covariate value)}
+\\
+&= \frac{1}{\nobs} \sumover{\vec{l}} \sumover{i: \vec{L}_i = \vec{l}} \emean(a, \vec{l})
+\\ &\quad \text{(substitute } \vec{L}_i = \vec{l} \text{)}
+\\
+&= \frac{1}{\nobs} \sumover{\vec{l}} \nobs_{\vec{l}} \cd \emean(a, \vec{l})
+\\ &\quad \text{(add } \nobs_{\vec{l}} \text{ equal terms)}
+\\
+&= \sumover{\vec{l}} \emean(a, \vec{l}) \cd \frac{\nobs_{\vec{l}}}{\nobs}
+\\ &\quad \text{(move } 1/\nobs \text{ inside the sum)}
+\ea
+$$ {#eq-prf-g-computation-standardization}
+
+:::
+
+::: notes
+
+This formula has the same form as @eq-standardization,
+with [estimates](@sds:def-estimate) in place of the [population](@sds:def-population) quantities.
+The [fitted values](#def-fitted-value) replace the [conditional means](@pds:def-cond-expectation),
+and the [sample](@sds:def-sample) proportions replace the [probabilities](@pds:def-probability).
+
+:::
