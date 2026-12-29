@@ -3,6 +3,6 @@
 #### The weighted hat matrix as the GLM analog of the linear-model hat matrix
 
 This weighted hat matrix is the GLM analog
-of [the linear-model hat matrix](#def-hat-matrix);
+of [the linear-model hat matrix](@sds:def-hat-matrix);
 the weight matrix $\matr{W}$ reduces to the identity in the ordinary-least-squares case.
 :::
