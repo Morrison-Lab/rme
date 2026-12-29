@@ -182,8 +182,10 @@ When there are replicates ($q < n$), the saturated model constrains all
 observations sharing a covariate pattern to have the same mean,
 but places no constraint on means across different patterns.
 
-Deviance is always measured relative to the **saturated model**,
-not the subject-specific saturated model.
+Our [deviance](#def-deviance) uses the [saturated model](#def-saturated-model),
+not the [subject-specific saturated model](#def-subject-specific-saturated-model).
+R's `deviance()` uses the subject-specific one for ungrouped binary [data](@sds:def-data-set),
+as @thm-ungrouped-binary-deviance describes. <!-- check-forward-crossrefs: allow: warns the reader where R departs from this definition -->
 
 {{< slidebreak >}}
 
@@ -196,9 +198,9 @@ the saturated model fits $\hat\mu_k = \bar{y}_k$ for each pattern $k$,
 so its residual sum of squares equals the **within-group (pure error) SS**:
 
 $$
-\text{RSS}_{\text{sat}}
-= \sum_{k=1}^q \sum_{i: \vx_i = \vx_k} (y_i - \bar{y}_k)^2
-$$
+\RSS_{\mathrm{sat}}
+= \sumto{k}{q} \sum_{i: \vx_i = \vx_k} \sqf{\outvar_i - \outbar_k}
+$$ {#eq-within-pattern-rss}
 
 This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with
 different response values.
@@ -227,38 +229,35 @@ R's `deviance()` correctly computes $2(\llik_{\text{sat}} - \llik(\hat\beta))$
 using this grouping:
 
 $$
-D = 2\sum_{k=1}^q
+D = 2\sumto{k}{q}
 \sb{
-  y_k \log\!\paren{\frac{y_k / n_k}{\hat\pi_k}}
-  + (n_k - y_k)\log\!\paren{\frac{1 - y_k/n_k}{1 - \hat\pi_k}}
+  \outvar_k \logf{\frac{\outvar_k / \groupsize{k}}{\est{\pi}_k}}
+  + \devof{\groupsize{k}}{\outvar_k}\logf{\frac{1 - \outvar_k/\groupsize{k}}{1 - \est{\pi}_k}}
 }
-$$
+$$ {#eq-grouped-binomial-deviance}
 
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-4.qmd >}}
 
-When binomial data is **ungrouped** (individual Bernoulli observations, $n_i = 1$),
-R uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as its reference ---
-assigning $\hat\pi_i = y_i \in \{0, 1\}$ to each individual observation.
-Since each predicted probability is exactly 0 or 1,
-every Bernoulli likelihood contribution equals 1,
-and hence $\llik_{\text{ss}} = 0$.
-Thus R's `deviance()` returns $-2\llik(\hat\beta)$.
+When the binomial [data](@sds:def-data-set) are ungrouped, with one [binary outcome](@sds:def-binary-var) per [observation](@sds:def-observation),
+R uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as its reference.
 
-We can verify this directly:
-observations are ungrouped Bernoulli with repeated covariate patterns
-($x \in \{0, 1\}$ appears three times each).
+{{< slidebreak >}}
 
-```{r}
-#| code-fold: false
-set.seed(42)
-x_ug <- rep(0:1, each = 3)
-y_ug <- c(0L, 1L, 0L, 1L, 1L, 0L)
-fit_ug <- glm(y_ug ~ x_ug, family = binomial)
-deviance(fit_ug)                     # R's deviance
--2 * as.numeric(logLik(fit_ug))      # -2 * log-likelihood (using ell_ss = 0)
-```
+{{< include _subfiles/Linear-models-overview/_thm-ungrouped-binary-deviance.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-5.qmd >}}
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ungrouped-binary-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-ungrouped-deviance-excess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ungrouped-deviance-excess.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_callout-note-2.qmd >}}
 

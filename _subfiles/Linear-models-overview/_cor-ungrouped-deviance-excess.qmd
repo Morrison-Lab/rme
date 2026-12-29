@@ -1,0 +1,39 @@
+:::{#cor-ungrouped-deviance-excess}
+#### Ungrouping binary data adds a constant to the deviance
+
+Let $D$ be the [deviance](#def-deviance) of a [regression model](#def-regression-model) for [binary outcomes](@sds:def-binary-var), <!-- check-literal-math-letters: allow: D is the deviance, as in its definition -->
+measured against the [saturated model](#def-saturated-model), which has the maximized log-likelihood $\satllik$. <!-- check-term-links: allow: "measured" is a verb here -->
+@thm-ungrouped-binary-deviance implies that the deviance against the [subject-specific saturated model](#def-subject-specific-saturated-model)
+is $D$ plus $-2\satllik$:
+
+$$
+-2\llikf{\evb} = D - 2\satllik
+$$ {#eq-ungrouped-deviance-excess}
+
+The added constant $-2\satllik$ is the same for two models that have the same [covariate patterns](@sds:def-covariate-pattern).
+It is zero if all [replicates](#def-replicates) of each pattern have the same [outcome](@pds:def-outcome),
+and positive otherwise.
+:::
+
+::: proof
+$$
+\ba
+D - 2\satllik
+&= 2\devof{\satllik}{\llikf{\evb}} - 2\satllik
+&& \text{(definition of the deviance)}
+\\ &= 2\satllik - 2\llikf{\evb} - 2\satllik
+&& \text{(distribute the 2)}
+\\ &= -2\llikf{\evb}
+&& \text{(cancel } 2\satllik \text{)}
+\ea
+$$ {#eq-ungrouped-deviance-excess-proof}
+
+@thm-ungrouped-binary-deviance says that $-2\llikf{\evb}$ is the [deviance](#def-deviance) against the [subject-specific saturated model](#def-subject-specific-saturated-model).
+
+The [saturated model](#def-saturated-model) fits pattern $k$ with its [observed](@sds:def-observation) [proportion](@mds:def-proportion) of 1s.
+If that proportion is 0 or 1,
+every [observation](@sds:def-observation) with that pattern adds $\logf{1} = 0$ to $\satllik$.
+If the proportion is between 0 and 1,
+every observation with that pattern adds the [log](@mds:def-natural-log) of a number between 0 and 1,
+which is negative.
+:::

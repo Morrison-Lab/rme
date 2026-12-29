@@ -1,0 +1,20 @@
+:::{#exm-ungrouped-binary-deviance}
+#### Deviance of six binary outcomes
+<!-- no-figure: the example compares two computed numbers -->
+
+Six [binary outcomes](@sds:def-binary-var) have one [covariate](@sds:def-covariate),
+which is 0 for three of them and 1 for the other three.
+By default, `glm()` uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as the reference for ungrouped [data](@sds:def-data-set),
+so the [deviance](#def-deviance) that R reports is the one in @thm-ungrouped-binary-deviance:
+
+```{r}
+#| label: ungrouped-binary-deviance
+#| code-fold: show
+ungrouped_x <- c(0, 0, 0, 1, 1, 1)
+ungrouped_y <- c(0, 1, 0, 1, 1, 0)
+fit_ug <- glm(ungrouped_y ~ ungrouped_x, family = binomial)
+stopifnot(fit_ug$converged)
+fit_ug_loglik <- logLik(fit_ug) |> as.numeric()
+c(deviance = deviance(fit_ug), minus_twice_loglik = -2 * fit_ug_loglik)
+```
+:::

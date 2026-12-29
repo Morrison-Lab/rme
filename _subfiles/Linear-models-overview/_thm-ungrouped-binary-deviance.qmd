@@ -1,0 +1,41 @@
+:::{#thm-ungrouped-binary-deviance}
+#### The deviance of ungrouped binary data is minus twice the log-likelihood
+
+Let $\outvar_1, \ldots, \outvar_{\nobs}$ be [independent](@pds:def-indpt) [binary outcomes](@sds:def-binary-var),
+each with the value 0 or the value 1.
+Let $\llikf{\evb}$ be the maximized [log-likelihood](@sds:def-loglik) of a [regression model](#def-regression-model) for them.
+Let $\llik_{\text{ss}}$ be the maximized log-likelihood
+of the [subject-specific saturated model](#def-subject-specific-saturated-model).
+
+If we use the subject-specific saturated model as the reference,
+the [deviance](#def-deviance) of the regression model is minus twice its log-likelihood:
+
+$$
+2\devof{\llik_{\text{ss}}}{\llikf{\evb}} = -2\llikf{\evb}
+$$ {#eq-ungrouped-binary-deviance}
+:::
+
+::: proof
+The [subject-specific saturated model](#def-subject-specific-saturated-model) gives [observation](@sds:def-observation) $i$ its own [probability](@pds:def-probability) $\pi_i$ that $\outvar_i = 1$.
+The [likelihood factor](@sds:def-lik-factor) of that observation is $\pi_i$ if $\outvar_i = 1$,
+and $1 - \pi_i$ if $\outvar_i = 0$.
+Either one is a probability,
+so it is at most 1.
+It equals 1 when $\pi_i = \outvar_i$,
+so every maximized likelihood factor is 1.
+The maximized [log-likelihood](@sds:def-loglik) is therefore
+
+$$
+\ba
+\llik_{\text{ss}}
+&= \sumin \logf{1}
+&& \text{(add the logs of the factors)}
+\\ &= \sumin 0
+&& \text{(the log of 1 is 0)}
+\\ &= 0
+&& \text{(add)}
+\ea
+$$ {#eq-subject-specific-saturated-loglik}
+
+Substituting $\llik_{\text{ss}} = 0$ into $2\devof{\llik_{\text{ss}}}{\llikf{\evb}}$ gives @eq-ungrouped-binary-deviance.
+:::
