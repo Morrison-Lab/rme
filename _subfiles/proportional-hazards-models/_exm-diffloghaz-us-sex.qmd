@@ -1,0 +1,89 @@
+:::{#exm-diffloghaz-us-sex}
+
+#### Difference in log-hazards of death between US males and females
+
+In @exm-loghaz-us-sex, females are the [reference level](@sds:def-reference-level),
+so the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline)
+compares males to females of the same age.
+@fig-diffloghaz-us-sex plots that difference against age.
+
+:::: {#fig-diffloghaz-us-sex}
+
+```{r}
+#| label: diffloghaz-us-sex
+#| code-fold: true
+#| fig-alt: >
+#|   One line of the difference in log-hazards against age, from 1 to 40 years.
+#|   The line is between 0.1 and 0.3 from ages 1 to 8,
+#|   dips just below 0 at ages 10 and 11,
+#|   rises to a peak of 1.1 at age 22,
+#|   and falls to about 0.5 by age 40.
+# us_rates comes from the figure code in @exm-cond-hazard-us-sex
+us_diff_log_hazard <- us_rates |>
+  tidyr::pivot_wider(names_from = sex, values_from = hazard) |>
+  mutate(
+    log_male = log(male),
+    log_female = log(female),
+    difference = log_male - log_female
+  )
+diff_at_22 <- us_diff_log_hazard |>
+  filter(age == 22) |>
+  pull(difference)
+hazard_factor_22 <- diff_at_22 |>
+  exp() |>
+  scales::number(accuracy = 0.1)
+quotient_22 <- haz_male_22 / haz_female_22
+hazard_ratio_22 <- quotient_22 |>
+  scales::number(accuracy = 0.1)
+
+us_diff_log_hazard |>
+  ggplot() +
+  aes(x = age, y = difference) +
+  geom_line() +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  labs(
+    x = "Age (years)",
+    y = "Difference in log-hazards of death"
+  )
+```
+
+[Difference in log-hazards](#def-diffloghaz) of death
+between US males and females aged 1 to 40 years,
+at 2004 [rates](@mds:def-rate).
+The dashed line marks equal [hazards](#def-cond-hazard).
+
+::::
+
+The difference changes with age,
+so the [hazard ratio](#def-hazard-ratio) comparing males to females changes with age too.
+At age 22,
+@eq-loghaz-us-male and @eq-loghaz-us-female give the difference:
+
+$$
+\ba
+\conddiffloghaz{22}{\predvar = 1}
+&= `r round(log(haz_male_22 / 1000), 2)` - \paren{`r round(log(haz_female_22 / 1000), 2)`}
+&& \text{(substitute the log-hazards)}
+\\
+&= `r round(diff_at_22, 2)`
+&& \text{(subtract)}
+\ea
+$$ {#eq-diffloghaz-us-sex}
+
+Then @cor-hazard-ratio-vs-baseline gives the [hazard factor](#def-hr-vs-baseline) for males at age 22:
+
+$$
+\ba
+\hazfactorf{22 \given \predvar = 1}
+&= \expf{`r round(diff_at_22, 2)`}
+&& \text{(substitute the difference)}
+\\
+&\approx `r hazard_factor_22`
+&& \text{(evaluate)}
+\ea
+$$ {#eq-hazard-factor-us-sex}
+
+Dividing the two [hazards](#def-cond-hazard) in @exm-cond-hazard-us-sex gives the same number:
+$`r round(haz_male_22, 2)` / `r round(haz_female_22, 2)` \approx `r hazard_ratio_22`$.
+
+:::

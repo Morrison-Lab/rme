@@ -1,8 +1,15 @@
 :::{#cor-hazard-ratio-vs-baseline}
 
-#### Hazard factor from difference of log-hazard from baseline
+#### The hazard factor is the exponential of the difference in log-hazard from baseline
 
-$$\hazfactor(t|\vx)= \expf{\diffloghaz(t|\vx)}$$
+@cor-hazard-ratio-diffloghaz with $\vxs = \vzero$ implies that
+the [hazard factor](#def-hr-vs-baseline) for the [covariate pattern](@sds:def-covariate-pattern) $\vx$ at time $t$
+is the [exponential function](@mds:def-exponential-function)
+of the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline):
+
+$$
+\hazfactorf{t \given \vx} = \expf{\conddiffloghaz{t}{\vx}}
+$$ {#eq-hazard-factor-diffloghaz}
 
 :::
 
@@ -10,16 +17,17 @@ $$\hazfactor(t|\vx)= \expf{\diffloghaz(t|\vx)}$$
 
 ::: proof
 
-This derivation uses @cor-hazard-ratio-diffloghaz.
-
 $$
 \ba
-\hazfactor(t|\vx)
-&\eqdef \hr(t| \vx : \vzero) && \text{(definition of hazard factor)}
+\hazfactorf{t \given \vx}
+&\eqdef \hrf{t \given \vx : \vzero}
+\\ &\quad \text{(definition of hazard factor)}
 \\
-&= \expf{\diffloghaz(t|\vx : \vzero)} && \text{(applying the hazard-ratio corollary with } \vxs = \vzero\text{)}
+&= \expf{\conddiffloghaz{t}{\vx : \vzero}}
+\\ &\quad \text{(the hazard-ratio corollary with } \vxs = \vzero\text{)}
 \\
-&\eqdef \expf{\diffloghaz(t|\vx)} && \text{(shorthand notation for log-hazard difference from baseline)}
+&\eqdef \expf{\conddiffloghaz{t}{\vx}}
+\\ &\quad \text{(definition of the difference from baseline)}
 \ea
 $$ {#eq-hazard-factor-from-difference-of-1}
 

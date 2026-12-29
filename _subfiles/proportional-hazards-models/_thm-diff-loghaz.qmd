@@ -1,12 +1,15 @@
 :::{#thm-diff-loghaz}
-#### Difference of log-hazards vs hazard ratio
 
-If $\diffloghaz(t|\vx : \vxs)$ is the [difference in log-hazard](#def-diffloghaz)
-between covariate patterns $\vx$ and $\vxs$ at time $t$,
-and $\hr(t| \vx : \vxs)$ is corresponding hazard ratio,
-then:
+#### The difference in log-hazards is the log of the hazard ratio
 
-$$\diffloghaz(t|\vx : \vxs)= \logf{\hr(t| \vx : \vxs)}$$
+Suppose that the [hazards](#def-cond-hazard) at time $t$ for the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$ are both positive.
+Then the [difference in log-hazards](#def-diffloghaz) between $\vx$ and $\vxs$
+is the [natural logarithm](@mds:def-natural-log) of the [hazard ratio](#def-hazard-ratio) comparing $\vx$ to $\vxs$:
+
+$$
+\conddiffloghaz{t}{\vx : \vxs} = \logf{\hrf{t \given \vx : \vxs}}
+$$ {#eq-thm-diff-loghaz}
+
 :::
 
 {{< slidebreak >}}
@@ -17,14 +20,18 @@ Using the [hazard ratio definition](#def-hazard-ratio):
 
 $$
 \ba
-\diffloghaz(t|\vx : \vxs)
-&\eqdef \loghaz(t|\vx) - \loghaz(t|\vxs) && \text{(definition of log-hazard difference)}
+\conddiffloghaz{t}{\vx : \vxs}
+&\eqdef \condloghaz{t}{\vx} - \condloghaz{t}{\vxs}
+\\ &\quad \text{(definition of the difference in log-hazards)}
 \\
-&\eqdef \logf{\haz(t|\vx)} - \logf{\haz(t|\vxs)} && \text{(definition of log-hazard)}
+&\eqdef \logf{\condhaz{t}{\vx}} - \logf{\condhaz{t}{\vxs}}
+\\ &\quad \text{(definition of log-hazard)}
 \\
-&= \logf{\frac{\haz(t|\vx)}{\haz(t|\vxs)}} && \text{(difference of logarithms rule)}
+&= \logf{\frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}}
+\\ &\quad \text{(difference of logarithms)}
 \\
-&\eqdef \logf{\hr(t| \vx : \vxs)} && \text{(definition of hazard ratio)}
+&\eqdef \logf{\hrf{t \given \vx : \vxs}}
+\\ &\quad \text{(definition of hazard ratio)}
 \ea
 $$ {#eq-hazard-ratio-1}
 

@@ -90,3 +90,7 @@
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_prf-diffloghaz-log-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-diffloghaz-us-sex.qmd >}}
