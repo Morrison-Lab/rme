@@ -48,12 +48,12 @@ newton_steps <- tibble::tibble(
   loglik = logliks
 )
 tail(newton_steps, 1)
-coef(beetles_glm)
 ```
 
 @tbl-newton-raphson-beetles lists every step.
 In this example, the [log-likelihood](@sds:def-loglik) rises at each step until it stops changing.
-The code's output shows that the last step agrees with the coefficients from `glm()`.
+The last step agrees with `glm()`,
+whose intercept is `r round(coef(beetles_glm)[[1]], 4)` and whose slope is `r round(coef(beetles_glm)[[2]], 4)`.
 
 :::{#tbl-newton-raphson-beetles}
 
