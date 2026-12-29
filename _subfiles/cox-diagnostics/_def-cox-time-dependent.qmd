@@ -1,0 +1,16 @@
+:::{#def-cox-time-dependent}
+#### Cox model with time-dependent covariates
+
+<!-- wiktionary-link: no-entry: Cox model with time-dependent covariates -->
+
+A [Cox model](#def-ph-model) with one or more [time-dependent covariates](#def-time-dependent-covariate)
+is called a **Cox model with time-dependent covariates**.
+Its [hazard](#def-hazard) at time $t$ depends on the values of the [covariates](#def-predictors) at that time, $\vx(t)$
+[@klein2003survival, p. 296]:
+
+$$
+\haz(t \given \vx(t)) \eqdef \haz_0(t) \cdot \expf{\tprod{(\vx(t))}{\vb}}
+$$ {#eq-cox-time-dependent}
+
+The [coefficients](#def-linear-predictor), $\vb$, do not change over time.
+:::
