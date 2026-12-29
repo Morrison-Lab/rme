@@ -20,7 +20,7 @@ $$ {#eq-hazard-dens-surv}
 ::: proof
 The second step uses the [conditional density given a discrete variable](@pds:def-cond-mixed),
 and the third uses @lem-joint-prob-same-var.
-The joint density in that lemma takes its values from $\pdf$.
+The [joint density](@pds:def-joint-density-mass) in @lem-joint-prob-same-var takes its values from $\pdf$.
 
 $$
 \ba

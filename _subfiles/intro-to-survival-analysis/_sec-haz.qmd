@@ -43,7 +43,6 @@ because the [hazard](#def-hazard) is the same at every time.
 The [more general form of the hazard](@pds:def-hazard) <!-- check-forward-crossrefs: allow: this link is to the general form, not to the definition on this page -->
 is a [limit](@mds:def-limit) of [probabilities](@pds:def-probability) of short [intervals](@mcs:def-interval).
 @lem-interval-joint-prob is the version of @lem-joint-prob-same-var for those probabilities.
-The proof of @thm-delayed-entry-hazard uses it.
 
 {{< include _subfiles/intro-to-survival-analysis/_lem-interval-joint-prob.qmd >}}
 

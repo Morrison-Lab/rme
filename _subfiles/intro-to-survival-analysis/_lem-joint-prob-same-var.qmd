@@ -5,7 +5,7 @@
 Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event)
 with a [density](@pds:def-pdf).
 The [indicator variable](@sds:def-indicator-variable) of $T \ge t$ is a [discrete variable](@pds:def-discrete-rv).
-A [joint density](@pds:def-joint-density-mass) of $T$ and this indicator, at $T = t$ and $T \ge t$,
+A [joint density](@pds:def-joint-density-mass) of $T$ and this [indicator](@sds:def-indicator-variable), at $T = t$ and $T \ge t$,
 is the [density](@pds:def-pdf) of $T$ at $t$:
 
 $$
