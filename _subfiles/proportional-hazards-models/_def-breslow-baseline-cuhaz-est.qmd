@@ -20,7 +20,7 @@ the number of events divided by the [total](@mds:def-summation) risk score of th
 [@klein2003survival, p. 283]:
 
 $$
-\blue{\ecuhaz_0(t)} \eqdef
+\teal{\ecuhaz_0(t)} \eqdef
 \sum_{t_i \le t} \frac{d_i}{\sum_{k \in \risksetf{t_i}} \red{\ehazfactorf{\vx_k}}}
 $$ {#eq-breslow-baseline-cuhaz-est}
 

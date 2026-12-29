@@ -37,17 +37,17 @@ $\condloghaz{t}{\vx} \eqdef \logf{\condhaz{t}{\vx}} = \loghaz_0(t) + \conddifflo
 
 $$
 \ba
-\haz(t |\vx) &= \blue{\haz_0(t)} \cdot \red{\hazfactor(\vx)}
+\haz(t \given \vx) &= \teal{\haz_0(t)} \cd \red{\hazfactorf{\vx}}
 \\
-\cuhaz(t |\vx) &= \blue{\cuhaz_0(t)} \cdot \red{\hazfactor(\vx)}
+\cuhaz(t \given \vx) &= \teal{\cuhaz_0(t)} \cd \red{\hazfactorf{\vx}}
 \\
-\loghaz(t|\vx) &= \blue{\loghaz_0(t)} + \red{\diffloghaz(\vx)}
+\loghaz(t \given \vx) &= \teal{\loghaz_0(t)} + \red{\diffloghaz(\vx)}
 \ea
-$$
+$$ {#eq-coxph-structure-pha}
 
 Here and throughout this chapter, we color the
-$\blue{\text{baseline hazard}}$ --- the part shared by every covariate
-pattern --- and the $\red{\text{covariate hazard ratio}}$ --- the part
+$\teal{\text{baseline hazard}}$ --- the part shared by every
+[covariate pattern](@sds:def-covariate-pattern) --- and the $\red{\text{covariate hazard ratio}}$ --- the part
 specific to $\vx$ --- so the eye can follow each piece through the algebra.
 
 

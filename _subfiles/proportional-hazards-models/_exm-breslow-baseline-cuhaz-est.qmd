@@ -13,7 +13,7 @@ The [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulat
 
 $$
 \ba
-\blue{\ecuhaz_0(4)}
+\teal{\ecuhaz_0(4)}
 &= \frac{1}{\red{1} + \red{2} + \red{3} + \red{4}} + \frac{1}{\red{1} + \red{2} + \red{3}}
 && \text{(one event at each time)}
 \\

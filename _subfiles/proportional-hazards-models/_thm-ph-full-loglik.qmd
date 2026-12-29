@@ -8,9 +8,9 @@ the [log hazard](#def-loghaz) at the [follow-up](@mds:def-follow-up) time $\Outv
 minus the subject's [cumulative hazard](#def-cuhaz) at $\Outvar_j$:
 
 $$
-\llikf{\vb, \blue{\haz_0}} = \sumjn \cb{
-D_j \paren{\blue{\logf{\haz_0(\Outvar_j)}} + \tprod{\vx_j}{\vb}}
-- \blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}
+\llikf{\vb, \teal{\haz_0}} = \sumjn \cb{
+D_j \paren{\teal{\logf{\haz_0(\Outvar_j)}} + \tprod{\vx_j}{\vb}}
+- \teal{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}
 }
 $$ {#eq-ph-full-loglik}
 :::
