@@ -1,7 +1,7 @@
 :::{#thm-martingale-sum}
 #### The sum of the martingale residuals is zero
 
-Let the [Cox-Snell residuals](#def-CS-resid) use the [Breslow estimator](#def-breslow-baseline-cuhaz-est), $\ecuhaz_0(t)$, of the [baseline cumulative hazard](#def-base-cuhaz).
+Let the [Cox-Snell residuals](#def-CS-resid) use the [Breslow estimator](#def-breslow-baseline-cuhaz-est), $\ebasecuhazf{t}$, of the [baseline cumulative hazard](#def-base-cuhaz).
 Then the [sum](@mds:def-summation) of the [martingale residuals](#def-martingale-residual) of all $\nobs$ subjects is zero:
 
 $$

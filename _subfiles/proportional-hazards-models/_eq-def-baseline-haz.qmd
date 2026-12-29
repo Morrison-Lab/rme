@@ -1,1 +1,0 @@
-$$\haz_0(t) \eqdef \haz(t | \vX = \vzero)$${#eq-def-baseline-haz}

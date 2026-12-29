@@ -3,7 +3,7 @@
 
 Let the [event time](#def-time-to-event) $T$ be a [continuous random variable](@pds:def-continuous-rv).
 Suppose that a [proportional hazards model](#def-ph-model) holds,
-with [baseline survival function](#def-baseline-surv) $\surv_0(t)$
+with [baseline survival function](#def-baseline-surv) $\basesurvf{t}$
 and [coefficient vector](#def-linear-predictor) $\vb$.
 @thm-log-cuhaz-parallel then implies the following equation.
 At every time $t$ where the baseline survival function is more than 0 and less than 1,
@@ -13,9 +13,9 @@ plus the [linear predictor](#def-linear-predictor) $\reglincomb$:
 
 $$
 \ba
-&\logf{-\logf{\surv(t \given \vx)}}
+&\logf{-\logf{\condsurvf{t}{\vx}}}
 \\
-&\quad = \logf{-\logf{\surv_0(t)}} + \reglincomb
+&\quad = \logf{-\logf{\basesurvf{t}}} + \reglincomb
 \ea
 $$ {#eq-log-nlog-surv}
 
@@ -30,15 +30,15 @@ and the second uses @thm-log-cuhaz-parallel:
 
 $$
 \ba
-&\logf{-\logf{\surv(t \given \vx)}}
+&\logf{-\logf{\condsurvf{t}{\vx}}}
 \\
-&= \logf{\cuhaz(t \given \vx)}
+&= \logf{\condcuhaz{t}{\vx}}
 && \text{(cumulative hazard from survival)}
 \\
-&= \logf{\cuhaz_0(t)} + \reglincomb
+&= \logf{\basecuhazf{t}} + \reglincomb
 && \text{(log cumulative hazards are parallel)}
 \\
-&= \logf{-\logf{\surv_0(t)}} + \reglincomb
+&= \logf{-\logf{\basesurvf{t}}} + \reglincomb
 && \text{(cumulative hazard from survival)}
 \ea
 $$ {#eq-linear-model-for-log-negative-1}
