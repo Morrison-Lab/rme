@@ -54,8 +54,7 @@ ggplot(df_isf, aes(x = p, y = isf, color = lambda)) +
     x = expression("Probability, " * p),
     y = expression("Survival time, " * S^-1 * (p)),
     color = NULL
-  ) +
-  theme_bw()
+  )
 ```
 
 <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->

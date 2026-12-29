@@ -55,8 +55,7 @@ na_6mp_steps |>
   ggplot2::labs(
     x = "Time in remission (weeks)",
     y = "Estimated cumulative hazard of relapse"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Nelson-Aalen estimate](#def-na-cuhaz-est) for the 21 patients who received 6-MP.

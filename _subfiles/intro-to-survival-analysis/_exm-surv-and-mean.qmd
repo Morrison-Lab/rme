@@ -46,8 +46,7 @@ ggplot(uniform_survival) +
   labs(
     x = "Time (years)",
     y = "Probability of survival"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Survival function](#def-surv-fn) of a [uniform](@pds:def-uniform) [event](@pds:def-event) time from 0 to 10 years.
