@@ -1,0 +1,33 @@
+:::{#exm-lrt-null-bw}
+#### Likelihood ratio test of the null birthweight model against the saturated model
+
+<!-- no-figure: the example computes one statistic from two numbers; @fig-four-panel-bw-fits draws both models -->
+
+`lrtest()` compares the [null model](#def-null-model) with the [saturated model](#def-saturated-model):
+
+```{r}
+lrtest(lm_max, lm0)
+```
+
+Let $\llik_0$ [denote](@mcs:def-denotes) the maximized [log-likelihood](@sds:def-loglik) of the null model,
+and let $\satllik$ denote that of the saturated model.
+The [likelihood ratio statistic](@sds:def-lrt-stat) is:
+
+$$
+\ba
+\lrstat
+&= 2\paren{\satllik - \llik_0} % <!-- check-macro-expansions: allow: one log-likelihood minus another, not a deviation from a mean -->
+&& \text{(definition)}
+\\
+&\approx 2\paren{(`r round(loglik_sat, 2)`) - (`r round(loglik_null, 2)`)}
+&& \text{(substitute)}
+\\
+&\approx `r round(lrt_null, 2)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-lrt-stat-saturated-null}
+
+The [p-value](@sds:def-p-value) tells us whether we have enough [data](@sds:def-data-set) to detect a difference between the two models.
+As @rem-lrtest-not-deviance explains, this statistic is close in purpose to the [null deviance](#def-null-deviance),
+but it is not equal to it.
+:::

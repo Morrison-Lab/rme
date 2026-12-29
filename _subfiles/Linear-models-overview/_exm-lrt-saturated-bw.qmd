@@ -1,0 +1,57 @@
+:::{#exm-lrt-saturated-bw}
+#### Likelihood ratio test of the birthweight model with interactions against the saturated model
+
+<!-- no-figure: the example computes one statistic from two numbers; @fig-max-vs-intxn-fits draws both models -->
+
+The [saturated model](#def-saturated-model) has this maximized [log-likelihood](@sds:def-loglik) $\satllik$:
+
+```{r}
+logLik(lm_max)
+```
+
+The [model with interactions](#eq-BW-lm-interact), with two [slopes](@sds:def-slr-slope) and two [intercept terms](@sds:def-slr-intercept),
+has the maximized log-likelihood $\llik$:
+
+```{r}
+logLik(bw_lm2)
+```
+
+`lrtest()` compares the two models with a [likelihood ratio test](@sds:def-lrt-stat):
+
+```{r}
+library(lmtest)
+lrtest(lm_max, bw_lm2)
+```
+
+```{r}
+#| include: false
+loglik_sat <- as.numeric(logLik(lm_max))
+loglik_intxn <- as.numeric(logLik(bw_lm2))
+loglik_null <- as.numeric(logLik(lm(weight \ 1, data = bw)))
+lrt_intxn <- 2 * (loglik_sat - loglik_intxn)
+lrt_null <- 2 * (loglik_sat - loglik_null)
+```
+
+Its [test statistic](@sds:def-test-statistic) is:
+
+$$
+\ba
+\lrstat
+&= 2\paren{\satllik - \llik} % <!-- check-macro-expansions: allow: one log-likelihood minus another, not a deviation from a mean -->
+&& \text{(definition)}
+\\
+&\approx 2\paren{(`r round(loglik_sat, 2)`) - (`r round(loglik_intxn, 2)`)}
+&& \text{(substitute)}
+\\
+&\approx `r round(lrt_intxn, 2)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-lrt-stat-saturated-slopes}
+
+The [p-value](@sds:def-p-value) tells us how much evidence we have that the model with interactions fits worse than the saturated model.
+In other words, it tells us whether we have evidence that we missed an important pattern.
+
+A large p-value has two possible explanations.
+We may have missed nothing, so that a more complicated model is unnecessary.
+Or we may not have enough [data](@sds:def-data-set) to tell the two models apart.
+:::
