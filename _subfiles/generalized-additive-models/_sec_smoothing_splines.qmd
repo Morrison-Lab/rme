@@ -77,8 +77,7 @@ We don't pick $\l$ by hand --- we pick it from the data using one
 of:
 
 - **Cross-validation** (typically leave-one-out for smoothing splines,
-  which has a closed-form formula avoiding an actual leave-one-out
-  loop).
+  which [needs only one fit per value of $\l$](#thm-penalized-leave-one-out)).
 - **Generalized cross-validation** (GCV), a fast computational
   approximation to LOO-CV.
 - **REML** (restricted maximum likelihood), which treats the penalty as arising from a normal-prior [random effect](#def-random-effect) and selects $\l$ by likelihood.
