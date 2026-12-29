@@ -1,0 +1,88 @@
+:::{#exm-stratified-cox-hr}
+#### Hazard ratio between two diseases in two periods
+
+```{r}
+#| label: stratified-cox-periods
+#| code-fold: true
+period_end <- 90
+period_last <- 365
+period_labels <- c("early", "late")
+cuhaz_at <- function(day) {
+  hodg_strata_cuhaz |>
+    dplyr::filter(time <= day) |>
+    dplyr::slice_max(time, by = disease) |>
+    dplyr::select(disease, hazard)
+}
+cuhaz_last <- cuhaz_at(period_last)
+hodg_periods <- cuhaz_at(period_end) |>
+  dplyr::left_join(cuhaz_last, by = "disease") |>
+  dplyr::transmute(
+    disease = disease,
+    early = 1000 * hazard.x / period_end,
+    late = 1000 * (hazard.y - hazard.x) / (period_last - period_end)
+  ) |>
+  tidyr::pivot_longer(cols = -disease, names_to = "period", values_to = "rate")
+hodg_period_hr <- hodg_periods |>
+  tidyr::pivot_wider(names_from = disease, values_from = rate) |>
+  dplyr::mutate(hr = Hodgkins / `Non-Hodgkins`)
+hr_early <- hodg_period_hr$hr[1]
+hr_late <- hodg_period_hr$hr[2]
+hodg_period_hr
+```
+
+We compare two patients with the same [covariates](#def-predictors) and different diseases.
+The second factor in @eq-stratified-cox-hr is then 1.
+The [hazard ratio](#def-hazard-ratio) is therefore the [ratio](@mds:def-ratio) of the two [baseline hazards](#def-base-hazard).
+
+The [slope of](@mds:def-slope) each curve in @fig-stratified-cox [estimates](@sds:def-estimate) the [hazard](#def-hazard) in that [stratum](@sds:def-stratum).
+@fig-stratified-cox-hr shows its average over two periods.
+In the first `r period_end` days, the Hodgkin's hazard is `r round(hr_early, 1)` times the non-Hodgkin's hazard.
+From then to day `r period_last`, it is only `r round(hr_late, 1)` times as large.
+
+:::: {#fig-stratified-cox-hr}
+
+```{r}
+#| label: stratified-cox-period-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: |
+#|   Two horizontal lines per period, showing the average estimated hazard.
+#|   In the first 90 days the Hodgkin's line is about twice as high.
+#|   After day 90 both lines are much lower and the Hodgkin's line is below.
+hodg_periods |>
+  dplyr::mutate(
+    start = dplyr::if_else(period == "early", 0, period_end),
+    end = dplyr::if_else(period == "early", period_end, period_last)
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = start,
+    xend = end,
+    y = rate,
+    yend = rate,
+    colour = disease,
+    linetype = disease
+  ) +
+  ggplot2::geom_segment(linewidth = 1) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Days since transplant",
+    y = "Average hazard per 1,000 days",
+    colour = "Disease",
+    linetype = "Disease"
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Average [hazard](#def-hazard) of death or relapse before and after day `r period_end`, for each disease,
+[estimated](@sds:def-estimate) from a [Cox model](#def-ph-model) of `r nrow(hodg2)` lymphoma patients, stratified by disease.
+Both lines are for an allogenic graft,
+a Karnofsky score of `r hodg_same_patient$score[1]`,
+and a short waiting time.
+
+::::
+
+An unstratified [Cox model](#def-ph-model) with the same [covariates](#def-predictors) and disease type
+would give one [hazard ratio](#def-hazard-ratio) for both periods.
+:::

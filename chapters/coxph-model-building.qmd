@@ -831,20 +831,38 @@ print(hodg_cox2_zph)
 ::: notes
 The diagnostics suggest that the [hazard-ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) profile for disease type
 (and its interaction with graft type) is not constant over time.
-One remedy is a **stratified Cox model**
-that allows separate [baseline hazards](proportional-hazards-models.qmd#def-base-hazard) for each disease type,
+One remedy allows separate [baseline hazards](proportional-hazards-models.qmd#def-base-hazard) for each disease type,
 absorbing between-disease trajectory differences into two free baseline functions,
 while still estimating proportional effects of graft type, Karnofsky score, and waiting time.
 :::
 
-```{r}
-#| label: hodg-cox3-summary
-hodg_cox3 <- coxph(
-  formula = surv ~ gtype + score + wt2 + strata(dtype),
-  data = hodg2
-)
-summary(hodg_cox3)
-```
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_def-stratified-cox.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-stratified-cox.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_thm-stratified-cox-hr.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-stratified-cox-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-stratified-cox-hr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_cor-stratified-cox-within.qmd >}}
+
+{{< include _subfiles/cox-diagnostics/_prf-stratified-cox-within.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-stratified-cox-within.qmd >}}
 
 ### Checking the stratified model: `cox.zph`
 
@@ -1023,7 +1041,7 @@ or possibly by other model alterations.
 
 ### The Stratified Cox Model
 
--   In a stratified Cox model, each stratum, defined by one or more
+-   In a [stratified Cox model](#def-stratified-cox), each stratum, defined by one or more
     factors, has its own [baseline hazard](proportional-hazards-models.qmd#def-base-hazard) $\haz_0(t)$.
 -   But the coefficients for each variable not used in the strata
     definitions are assumed to be the same across strata.

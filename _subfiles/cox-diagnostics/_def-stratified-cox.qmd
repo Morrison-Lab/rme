@@ -1,0 +1,17 @@
+:::{#def-stratified-cox}
+#### Stratified Cox model
+
+<!-- wiktionary-link: no-entry: Stratified Cox model -->
+
+A **stratified Cox model** (also called a **stratified proportional hazards model**)
+is a [Cox model](#def-ph-model)
+in which each [stratum](@sds:def-stratum) $z$ has its own [baseline hazard](#def-base-hazard), $\haz_{0,z}(t)$,
+and all strata share the same [coefficients](#def-linear-predictor), $\vb$
+[@klein2003survival, p. 308]:
+
+$$
+\haz(t \given \vx, z) \eqdef \haz_{0,z}(t) \cdot \expf{\tprod{\vx}{\vb}}
+$$ {#eq-stratified-cox}
+
+The model puts no restriction on how the baseline hazards of different strata relate to each other.
+:::
