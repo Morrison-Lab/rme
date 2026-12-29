@@ -40,9 +40,9 @@ $$
 \ea
 $$ {#eq-aic-model-b}
 
-The [BIC](@sds:def-bic) replaces the factor 2 in the penalty with $\logf{\nobs} = \logf{100}$,
-which is about 4.605.
-For model A,
+The [BIC](@sds:def-bic) replaces the factor 2 in the penalty with $\logf{\nobs}$.
+Here, $\logf{100} \approx 4.605$.
+The BIC of model A is
 
 $$
 \ba
@@ -58,7 +58,7 @@ $$
 \ea
 $$ {#eq-bic-model-a}
 
-and for model B,
+and the BIC of model B is
 
 $$
 \ba
@@ -74,13 +74,13 @@ $$
 \ea
 $$ {#eq-bic-model-b}
 
-Lower values are better,
+Each criterion prefers the model with the smaller value,
 so both criteria prefer model A.
 Model B fits better ($\est{\llik}_B > \est{\llik}_A$),
 but the penalty for its two extra parameters is larger than the gain from that better fit.
 The AIC [difference](@mds:def-signed-difference) is only 1,
 which is negligible.
 The BIC [difference of](@mds:def-signed-difference) about 6.2 favors model A more clearly,
-because BIC charges $\logf{100} \approx 4.6$ for each parameter instead of 2.
+because BIC charges $\logf{100}$ for each parameter instead of 2.
 
 :::
