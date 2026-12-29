@@ -172,6 +172,14 @@ such as how much an intervention would reduce the average [risk](#def-risk-epi) 
 
 {{< slidebreak >}}
 
+{{< include _subfiles/gee/_thm-gee-mean-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-gee-mean-zero.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/gee/_rem-gee-robust.qmd >}}
 
 {{< slidebreak >}}
