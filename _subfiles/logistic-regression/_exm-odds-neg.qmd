@@ -1,0 +1,26 @@
+:::{#exm-odds-neg}
+
+#### Odds that an event does not happen
+
+<!-- no-figure: one probability put into a formula -->
+
+Suppose that $A$ is an [event](@pds:def-event) with [probability](@pds:def-probability) $\prob = 0.25$.
+Then @cor-odds-neg gives the [odds](#def-odds) of $\neg A$:
+
+$$
+\ba
+\oddsf{\neg A} &= \invn{0.25} - 1
+&& \text{(odds of a non-event)}
+\\
+&= 4 - 1
+&& \text{(reciprocal)}
+\\
+&= 3
+&& \text{(subtraction)}
+\ea
+$$ {#eq-exm-odds-neg}
+
+The event is three times as likely not to happen as to happen,
+since $0.75 / 0.25 = 3$.
+
+:::

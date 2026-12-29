@@ -1,42 +1,40 @@
 :::{#cor-odds-neg}
-#### Odds of a non-event
 
-If $\pi$ is the probability of event $A$
-and $\odds$ is the corresponding [odds](#def-odds) of $A$,
-then the odds of $\neg A$ are:
+#### The odds of a non-event are the reciprocal of the event's probability, minus 1
+
+Let $A$ be an [event](@pds:def-event) with nonzero [probability](@pds:def-probability) $\prob$.
+Then @def-odds and the [complement rule](@pds:cor-p-neg) imply that
+the [odds](#def-odds) of $\neg A$ are the [reciprocal](@mcs:def-reciprocal) of $\prob$, minus 1:
 
 $$
 \ba
-\odds(\neg A) &= \frac{1-\pi}{\pi}
-\\&= \pi^{-1}-1
+\oddsf{\neg A} &= \frac{1-\prob}{\prob}
+\\&= \invn{\prob}-1
 \ea
-$$
+$$ {#eq-odds-neg}
 
 :::
 
-{{< slidebreak >}}
-
 ::: proof
-Using @def-odds (applied to the event $\neg A$)
-and the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg):
 
 $$
 \ba
-\odds(\neg A)
-&\eqdef \frac{\Pr(\neg A)}{\Pr(\neg \neg A)}
+\oddsf{\neg A}
+&\eqdef \frac{\Prf{\neg A}}{\Prf{\neg \neg A}}
 && \text{(definition of odds, applied to } \neg A\text{)}
-\\ &= \frac{\Pr(\neg A)}{\Pr(A)}
+\\ &= \frac{\Prf{\neg A}}{\Prf{A}}
 && \text{(double negation: } \neg \neg A = A\text{)}
-\\ &= \frac{1-\pi}{\Pr(A)}
-&& \text{(complement rule: } \Pr(\neg A) = 1-\pi\text{)}
-\\ &= \frac{1-\pi}{\pi}
-&& \text{(} \Pr(A) = \pi \text{ by definition)}
-\\ &= \frac{1}{\pi} - \frac{\pi}{\pi}
-&& \text{(distribute the division over the difference)}
-\\ &= \frac{1}{\pi} - 1
-&& \text{(cancel: } \pi/\pi = 1\text{)}
-\\ &= \pi^{-1} - 1
-&& \text{(rewrite the reciprocal as a } -1 \text{ power)}
+\\ &= \frac{1-\prob}{\Prf{A}}
+&& \text{(complement rule: } \Prf{\neg A} = 1-\prob\text{)}
+\\ &= \frac{1-\prob}{\prob}
+&& \text{(} \prob \text{ is the probability of } A\text{)}
+\\ &= \frac{1}{\prob} - \frac{\prob}{\prob}
+&& \text{(split the fraction)}
+\\ &= \frac{1}{\prob} - 1
+&& \text{(cancel: } \prob/\prob = 1\text{)}
+\\ &= \invn{\prob} - 1
+&& \text{(express the reciprocal as a power)}
 \ea
-$$
+$$ {#eq-odds-neg-proof}
+
 :::

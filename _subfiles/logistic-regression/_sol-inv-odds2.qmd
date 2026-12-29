@@ -28,7 +28,7 @@ $$
 && \text{(reorder the sum)}
 \\
 &= \invf{1 + \invn{\odds}}
-&& \text{(write the reciprocal as a power)}
+&& \text{(express the reciprocal as a power)}
 \ea
 $$ {#eq-inv-odds-reduced-proof}
 

@@ -34,7 +34,23 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_exr-odds2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-odds2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-odds-simplified.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_thm_odds_nonevent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-odds-neg.qmd >}}
 
 {{< slidebreak >}}
 
