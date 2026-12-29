@@ -1,0 +1,21 @@
+:::{#thm-penalized-leave-one-out}
+#### The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix
+
+Let $\mX$ be an $\nobs \times p$ [design matrix](@sds:def-design-matrix) whose [row](@lads:def-matrix-row) $i$ is $\tp{\vx_i}$,
+let $\matr{P}$ be a [symmetric](@lads:def-symmetric-matrix), [positive semidefinite](@lads:def-positive-semidefinite) $p \times p$ penalty [matrix](@lads:def-matrix),
+and let $\regpar$ be a nonnegative [tuning parameter](@sds:def-tuning-parameter).
+Let $\evb_{\regpar}$ minimize the penalized [sum](@mds:def-summation) of [squares](@mds:def-square)
+
+$$\sumin \sqf{\outvari - \tprod{\vx_i}{\vb}} + \regpar \, \qform{\matr{P}}{\vb}$$ {#eq-penalized-leave-one-out-criterion}
+
+and suppose that this [minimizer](@mds:def-minimum) is unique.
+The [fitted values](#def-fitted-value) $\eoutvar_1, \ldots, \eoutvar_{\nobs}$ are then the entries of [the product $\matr{S}_{\regpar} \voutvar$](#thm-penalized-least-squares) for a smoother matrix $\matr{S}_{\regpar}$. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there -->
+Choose an [observation](@sds:def-observation) $i$ whose [diagonal entry](@lads:def-diagonal-entry) $(\matr{S}_{\regpar})_{ii}$ is less than one.
+Suppose that the minimizer without observation $i$ is unique too.
+
+Then the left-out [error](@pds:def-prediction-error) $\outvari - \fittedwo{i}{\vx_i}$ is the [residual](#def-resid-fitted) $\outvari - \eoutvar_i$ divided by one minus that diagonal entry:
+
+$$\outvari - \fittedwo{i}{\vx_i} = \frac{\outvari - \eoutvar_i}{1 - (\matr{S}_{\regpar})_{ii}}$$ {#eq-penalized-leave-one-out}
+
+[@wood2017generalized, pp. 256-257].
+:::

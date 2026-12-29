@@ -1,0 +1,42 @@
+:::{#exm-penalized-leave-one-out}
+#### Leaving out one of three observations
+
+<!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
+
+A [data set](@sds:def-data-set) has three [observations](@sds:def-observation), $(\predvari, \outvari)$: $(-1, 1)$, $(0, 0)$, and $(1, 2)$.
+Fit a line with a penalty on its [slope](@mds:def-slope) only, and take $\regpar = 2$.
+The [penalized fit](#exm-penalized-least-squares) is $1 + \predvar/4$, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there -->
+and the [diagonal entries](@lads:def-diagonal-entry) of its [smoother matrix](#exm-edf-sensitivity) are $1/3 + \predvari^2/4$. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there -->
+
+For the third observation, $\eoutvar_3 = 5/4$ and $(\matr{S}_2)_{33} = 7/12$.
+@thm-penalized-leave-one-out gives its left-out [error](@pds:def-prediction-error):
+
+$$
+\ba
+\outvar_3 - \fittedwo{3}{\vx_3}
+&= \frac{2 - 5/4}{1 - 7/12}
+&& \text{(residual over one minus the diagonal entry)}
+\\ &= \frac{3/4}{5/12}
+&& \text{(subtract)}
+\\ &= \frac{9}{5}
+&& \text{(divide)}
+\ea
+$$ {#eq-penalized-leave-one-out-three}
+
+To check this value, fit the line to the first two observations alone, with the same penalty:
+
+$$
+\ba
+\evb_{2}
+&= \inv{\sbmat{2 & -1 \\ -1 & 1 + 2}} \sbmat{1 \\ -1}
+&& \text{(closed form of the penalized fit)}
+\\ &= \frac{1}{5} \sbmat{3 & 1 \\ 1 & 2} \sbmat{1 \\ -1}
+&& \text{(invert the matrix)}
+\\ &= \sbmat{2/5 \\ -1/5}
+&& \text{(multiply)}
+\ea
+$$ {#eq-penalized-leave-one-out-refit}
+
+Its [prediction](#def-predicted-value) at $\predvar = 1$ is $2/5 - 1/5 = 1/5$,
+and $2 - 1/5 = 9/5$ again.
+:::

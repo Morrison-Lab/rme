@@ -1,0 +1,92 @@
+:::{#exm-penalized-leave-one-out-bmi}
+#### Choosing the smoothness of a curve for LDL
+
+Fit a [smoothing spline](#def-smoothing-spline) of LDL cholesterol on body mass index to the HERS [data](@sds:def-data-set), <!-- check-forward-crossrefs: allow: links to the page on additive models -->
+at several values of $\regpar$.
+At each value,
+@thm-penalized-leave-one-out gives the [leave-one-out cross-validation](@sds:def-loocv) [error](@sds:def-cv-estimate) from one fit,
+with the same [basis](@lads:def-basis) and penalty [matrix](@lads:def-matrix) for every fit:
+
+$$
+\text{CV}(\regpar) \eqdef \frac{1}{\nobs} \sumin \sqf{\frac{\outvari - \eoutvar_i}{1 - (\matr{S}_{\regpar})_{ii}}}
+$$ {#eq-penalized-loocv}
+
+[Generalized cross-validation](@lds:def-gcv) replaces every $(\matr{S}_{\regpar})_{ii}$ by their [mean](@sds:def-sample-mean),
+which is the [effective degrees of freedom](#def-effective-degrees-of-freedom) divided by $\nobs$. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there -->
+
+```{r}
+#| label: penalized-leave-one-out-scores
+#| code-fold: true
+library(mgcv)
+
+# from almost no smoothing to almost a straight line
+penalties <- 10^seq(-4, 6, by = 0.25)
+n_penalties <- length(penalties)
+
+score_penalty <- function(penalty) {
+  smooth_fit <- gam(LDL ~ s(BMI, k = 20), data = hers_ldl_bmi, sp = penalty)
+  stopifnot(smooth_fit$converged)
+  error <- resid(smooth_fit)
+  diagonal <- smooth_fit$hat
+  tibble::tibble(
+    edf = sum(diagonal),
+    `Residual mean square` = mean(error^2),
+    `Leave-one-out` = mean((error / (1 - diagonal))^2),
+    `Generalized cross-validation` = mean(error^2) / (1 - mean(diagonal))^2
+  )
+}
+
+smooth_scores <- penalties |>
+  purrr::map(score_penalty) |>
+  purrr::list_rbind()
+best_loo <- smooth_scores |>
+  dplyr::slice_min(`Leave-one-out`, n = 1)
+best_gcv <- smooth_scores |>
+  dplyr::slice_min(`Generalized cross-validation`, n = 1)
+
+best_loo
+```
+
+::::{#fig-penalized-leave-one-out}
+
+```{r}
+#| label: penalized-leave-one-out-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Three curves of mean squared error against effective degrees of freedom,
+#|   from 2 to 20.
+#|   The residual mean square falls the whole way, from about 1424 to 1413.
+#|   The leave-one-out and generalized cross-validation curves
+#|   both start near 1426, dip to about 1424 between 3 and 4,
+#|   and then climb past 1430.
+#|   They stay close together, with the generalized one slightly higher.
+smooth_scores |>
+  tidyr::pivot_longer(-edf, names_to = "score", values_to = "value") |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = edf, y = value, color = score, linetype = score) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom") +
+  ggplot2::labs(
+    x = "Effective degrees of freedom",
+    y = "Mean squared error (mg²/dL²)",
+    color = "",
+    linetype = ""
+  )
+```
+
+[Residual](#def-resid-fitted) mean [square](@mds:def-square) and two [cross-validation](#def-kfold) scores
+for [smoothing splines](#def-smoothing-spline) of LDL cholesterol on body mass index in HERS, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there -->
+[fitted](@sds:def-fitted-model) with `r n_penalties` values of the smoothing parameter.
+
+::::
+
+In @fig-penalized-leave-one-out, the [residual](#def-resid-fitted) mean [square](@mds:def-square) always prefers a more flexible curve,
+so it cannot choose $\regpar$.
+Both [cross-validation](#def-kfold) scores can:
+the leave-one-out score is smallest at `r round(best_loo$edf, 1)` effective degrees of freedom, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there -->
+and the generalized score at `r round(best_gcv$edf, 1)`.
+
+The `r n_penalties` scores needed `r n_penalties` fits.
+Without @thm-penalized-leave-one-out, each score would need `r nobs(models_ldl[[1]])` fits of its own.
+:::
