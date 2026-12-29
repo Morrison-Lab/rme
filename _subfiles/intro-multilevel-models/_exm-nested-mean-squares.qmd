@@ -1,0 +1,40 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
+:::{#exm-nested-mean-squares}
+#### Mean squares of the cooperative trial
+
+<!-- no-figure: the example computes three numbers -->
+
+The [sample means](@sds:def-sample-mean) of the 18 batches and the 6 laboratories in @exm-coop give the first two [mean squares](#def-nested-mean-squares),
+and the [sample variances](@sds:def-sample-variance) within the batches give the third:
+
+```{r}
+#| label: coop-mean-squares
+#| code-fold: show
+coop_batches <- coop2 |>
+  dplyr::summarize(
+    .by = c("Lab", "Bat"),
+    batch_mean = mean(Conc),
+    batch_var = var(Conc)
+  )
+coop_labs <- coop_batches |>
+  dplyr::summarize(
+    .by = "Lab",
+    lab_mean = mean(batch_mean),
+    lab_var = var(batch_mean)
+  )
+coop_ms_lab <- 3 * 2 * var(coop_labs$lab_mean)
+coop_ms_batch <- 2 * mean(coop_labs$lab_var)
+coop_ms_error <- mean(coop_batches$batch_var)
+c(laboratories = coop_ms_lab, batches = coop_ms_batch, error = coop_ms_error)
+```
+
+The analysis of variance table in R has the same three numbers,
+in the column `Mean Sq`:
+
+```{r}
+#| label: coop-anova
+#| code-fold: show
+lm(Conc \ Lab + Lab:Bat, data = coop2) |> anova()
+```
+
+:::

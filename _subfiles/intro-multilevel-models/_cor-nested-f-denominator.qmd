@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
+:::{#cor-nested-f-denominator}
+#### The laboratory and batch mean squares have equal means exactly when laboratories do not vary
+
+In the [two-level nested random-effects model](#def-nested-re),
+@thm-ems-nested-lab and @thm-ems-nested-batch imply that
+the [mean squares](#def-nested-mean-squares) between laboratories and between batches have the same [mean](@pds:def-expectation)
+exactly when the [variance](@pds:def-variance) $\sigma_L^2$ between laboratories is zero:
+
+$$
+\paren{\E{\text{MS}_L} = \E{\text{MS}_B}} \iff \paren{\sigma_L^2 = 0}
+$$ {#eq-nested-f-denominator}
+
+:::
+
+::: proof
+
+$$
+\ba
+\E{\text{MS}_L} - \E{\text{MS}_B}
+&= \paren{br\sigma_L^2 + r\sigma_B^2 + \sigma^2} - \paren{r\sigma_B^2 + \sigma^2}
+&& \text{(expected mean squares)}
+\\
+&= br\sigma_L^2
+&& \text{(cancel)}
+\ea
+$$ {#eq-prf-nested-f-denominator}
+
+Both $b$ and $r$ are positive,
+so this [difference](@mds:def-signed-difference) is zero exactly when $\sigma_L^2 = 0$.
+
+:::
+
+So the $F$ statistic for laboratories divides $\text{MS}_L$ by $\text{MS}_B$, not by $\text{MS}_E$
+[@rocke2021epi204].

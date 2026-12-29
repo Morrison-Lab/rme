@@ -1,0 +1,60 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
+:::{#thm-ems-nested-batch}
+#### The expected batch mean square adds the number of replicates times the batch variance
+
+In the [two-level nested random-effects model](#def-nested-re),
+the [mean](@pds:def-expectation) of the [mean square](#def-nested-mean-squares) between the batches of a laboratory is <!-- check-prose-symbols: allow: the display equation shows it -->
+$r$ times the [variance](@pds:def-variance) $\sigma_B^2$ between batches,
+plus the variance $\sigma^2$ of a replicate:
+
+$$
+\E{\text{MS}_B} = r\sigma_B^2 + \sigma^2
+$$ {#eq-ems-nested-batch}
+
+:::
+
+::: proof
+
+Averaging the model over the $r$ replicates of a batch gives
+$\samplemean{\Outvar}{ij\cdot} = \mean + L_i + B_{ij} + \samplemean{\epsilon}{ij\cdot}$.
+The part $\mean + L_i$ is the same for all $b$ batches of laboratory $i$,
+so it does not change the [sample variance](@sds:def-sample-variance) $s_i^2$ of the laboratory's batch means.
+The other part, $B_{ij} + \samplemean{\epsilon}{ij\cdot}$, is [independent and identically distributed](@pds:def-iid) across batches,
+with [variance](@pds:def-variance):
+
+$$
+\ba
+\Var{B_{ij} + \samplemean{\epsilon}{ij\cdot}}
+&= \Var{B_{ij}} + \Var{\samplemean{\epsilon}{ij\cdot}}
+&& \text{(sum of independent terms)}
+\\
+&= \sigma_B^2 + \frac{\sigma^2}{r}
+&& \text{(variance of a sample mean)}
+\ea
+$$ {#eq-ems-nested-var-batch}
+
+A sample variance is an [unbiased estimator](@sds:def-unbiased),
+so $\E{s_i^2}$ is this variance.
+Then:
+
+$$
+\ba
+\E{\text{MS}_B}
+&= \E{r \cd \avgto{i}{a} s_i^2}
+&& \text{(definition)}
+\\
+&= r \cd \avgto{i}{a} \E{s_i^2}
+&& \text{(linearity of expectation)}
+\\
+&= r \cd \avgto{i}{a} \paren{\sigma_B^2 + \frac{\sigma^2}{r}}
+&& \text{(each } s_i^2 \text{ is unbiased)}
+\\
+&= r \paren{\sigma_B^2 + \frac{\sigma^2}{r}}
+&& \text{(average of equal terms)}
+\\
+&= r\sigma_B^2 + \sigma^2
+&& \text{(distribute)}
+\ea
+$$ {#eq-prf-ems-nested-batch}
+
+:::

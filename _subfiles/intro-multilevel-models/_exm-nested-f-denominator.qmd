@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
+:::{#exm-nested-f-denominator}
+#### The $F$ statistic for laboratories in the cooperative trial
+
+<!-- no-figure: the example divides one number by another -->
+
+```{r}
+#| label: coop-f
+#| include: false
+coop_f_batch <- round(coop_ms_lab / coop_ms_batch, 1)
+coop_f_error <- round(coop_ms_lab / coop_ms_error, 1)
+```
+
+In @exm-nested-mean-squares,
+the $F$ statistic that `anova()` prints for `Lab` is `r coop_f_error`.
+It has $\text{MS}_E$ as its [denominator](@mds:def-denominator),
+which is wrong here.
+According to @cor-nested-f-denominator, the denominator is $\text{MS}_B$,
+so the $F$ statistic is $`r coop_msl` / `r coop_msb` \approx `r coop_f_batch`$ on $(5, 12)$ [degrees of freedom](@sds:def-t-dist).
+
+:::

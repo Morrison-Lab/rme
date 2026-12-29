@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
+:::{#def-nested-mean-squares}
+#### Mean squares of a nested analysis of variance
+
+<!-- wiktionary-link: no-entry: mean squares of a nested analysis of variance -->
+
+In the [two-level nested random-effects model](#def-nested-re),
+let $\samplemean{\Outvar}{ij\cdot}$, $\samplemean{\Outvar}{i\cdot\cdot}$, and $\samplemean{\Outvar}{\cdot\cdot\cdot}$ [denote](@mcs:def-denotes) the [sample means](@sds:def-sample-mean) of one batch, of one laboratory, and of all the measurements.
+The **mean squares of the nested analysis of variance** are the [mean squares](@sds:def-mean-squares) between laboratories, between the batches of a laboratory, and between the replicates of a batch
+[@rocke2021epi204]:
+
+$$
+\ba
+\text{MS}_L &\eqdef \frac{br}{a-1}\sumto{i}{a} \sqf{\samplemean{\Outvar}{i\cdot\cdot} - \samplemean{\Outvar}{\cdot\cdot\cdot}}
+\\
+\text{MS}_B &\eqdef \frac{r}{a(b-1)}\sumto{i}{a}\sumto{j}{b} \sqf{\samplemean{\Outvar}{ij\cdot} - \samplemean{\Outvar}{i\cdot\cdot}}
+\\
+\text{MS}_E &\eqdef \frac{1}{ab(r-1)}\sumto{i}{a}\sumto{j}{b}\sumto{k}{r} \sqf{\Outvar_{ijk} - \samplemean{\Outvar}{ij\cdot}}
+\ea
+$$ {#eq-nested-mean-squares}
+
+:::

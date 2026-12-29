@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
+:::{#exm-ems-nested-error}
+#### Replicates of a batch in the cooperative trial
+
+<!-- no-figure: the example computes one number -->
+
+```{r}
+#| label: coop-ms-round
+#| include: false
+# The mean squares are computed in _exm-nested-mean-squares.qmd
+coop_mse <- round(coop_ms_error, 4)
+coop_msb <- round(coop_ms_batch, 4)
+coop_msl <- round(coop_ms_lab, 4)
+```
+
+In @exm-nested-mean-squares, the error [mean square](#def-nested-mean-squares) is about `r coop_mse`.
+@thm-ems-nested-error says that this number [estimates](@sds:def-estimate) $\sigma^2$ without [bias](@sds:def-bias).
+It agrees with the [estimate](@sds:def-estimate) `r coop_var[["Residual"]]` in @exm-coop.
+
+:::

@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L, B and E stand for laboratories, batches and errors, as in def-nested-re -->
+:::{#exm-ems-nested-lab}
+#### Laboratories in the cooperative trial
+
+<!-- no-figure: the example computes one number -->
+
+Each laboratory in @exm-coop has $br = 6$ measurements.
+If the [variance components](#def-variance-components) equal their [estimates](@sds:def-estimate),
+then @thm-ems-nested-lab gives:
+
+$$
+\ba
+\E{\text{MS}_L}
+&= 6 \cd `r coop_var[["Lab"]]` + `r coop_ems_batch`
+&& \text{(substitute)}
+\\
+&= `r 6 * coop_var[["Lab"]]` + `r coop_ems_batch`
+&& \text{(multiply)}
+\\
+&= `r 6 * coop_var[["Lab"]] + coop_ems_batch`
+&& \text{(add)}
+\ea
+$$ {#eq-exm-ems-nested-lab}
+
+The laboratory [mean square](#def-nested-mean-squares) in @exm-nested-mean-squares is about `r coop_msl`,
+which is close to this number.
+
+:::
