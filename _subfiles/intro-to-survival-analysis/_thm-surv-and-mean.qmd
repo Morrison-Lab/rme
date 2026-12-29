@@ -31,7 +31,7 @@ $$
 && \text{(mean from the density function)}
 \\
 &= \int_{u=0}^{\infty} \paren{\int_{t=0}^{u} 1 \, dt} \pdf(u) \, du
-&& \text{(write } u \text{ as an integral)}
+&& \text{(express } u \text{ as an integral)}
 \\
 &= \int_{u=0}^{\infty} \int_{t=0}^{u} \pdf(u) \, dt \, du
 && \text{(move the density inside)}
