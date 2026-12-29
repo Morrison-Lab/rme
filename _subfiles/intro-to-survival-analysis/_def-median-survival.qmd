@@ -4,7 +4,8 @@
 Let $T$ be a [random time-to-event variable](#def-time-to-event) with [survival function](#def-surv-fn) $\surv$.
 The **median survival time** $t_{\text{med}}$ of $T$
 is the earliest time at which the [survival probability](#def-surv-fn) $\survf{t}$ is at most one half
-[@klein2003survival, p. 33].
+[@wiktionary_median_survival_time;
+@klein2003survival, p. 33].
 It is the [inverse survival function](#def-inv-surv-fn) of $T$ at 0.5:
 
 $$
