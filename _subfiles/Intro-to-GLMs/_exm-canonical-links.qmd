@@ -24,7 +24,7 @@ $$ {#eq-canonical-link-poisson}
 At $\mean = 3$, $\linkf{3} = \logf{3} \approx 1.0986$.
 
 For the [Bernoulli distribution](@pds:def-bernoulli), @eq-edf-bernoulli-derivs says that $\mean = \expitf{\param}$.
-The Bernoulli part of @sds:exm-canonical-links solves this equation one step at a time:
+@sds:exm-canonical-links solves this equation one step at a time:
 
 $$
 \param = \logf{\frac{\mean}{1 - \mean}}

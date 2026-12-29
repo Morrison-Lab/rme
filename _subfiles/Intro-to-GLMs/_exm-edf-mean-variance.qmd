@@ -20,7 +20,7 @@ $$ {#eq-edf-gaussian-derivs}
 
 With $\mean = 2$ and $\ss = 4$,
 the [natural parameter](#def-natural-parameter) is $\param = 2$.
-Then the mean is $b'(2) = 2$ and the variance is $4 \cdot 1 = 4$.
+Then the [mean](@pds:def-expectation) is $b'(2) = 2$ and the [variance](@pds:def-variance) is $4 \cdot 1 = 4$.
 
 For the [Poisson distribution](@pds:def-poisson), $b(\param) = \expf{\param}$ and $\phi = 1$, so:
 
@@ -66,5 +66,5 @@ With $\prob = 0.25$,
 the natural parameter is $\param = \logitf{0.25}$, so $\expitf{\param} = 0.25$.
 Then the mean is 0.25 and the variance is $0.25 \cdot 0.75 = 0.1875$.
 
-Each result matches the familiar [mean](@pds:def-expectation) and [variance](@pds:def-variance) of that distribution.
+Each result matches the familiar mean and variance of that distribution.
 :::
