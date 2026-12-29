@@ -4,7 +4,7 @@ A straight line for the [mean](@pds:def-cond-expectation) $\mean(\vx)$ can take 
 it can [predict](@pds:def-prediction) a negative [count](@sds:def-count),
 or a [probability](@pds:def-probability) below 0 or above 1.
 We could try to repair this by transforming each [covariate](#def-predictors) separately
-and adding [interaction terms](#def-interaction-term) until the [fitted curve](#def-fitted-value) takes only possible values,
+and adding [interaction terms](#def-interaction-term) until the curve of the model takes only possible values,
 but that is hard to get right.
 
 The [link function](#def-link-function) offers a simpler route.
