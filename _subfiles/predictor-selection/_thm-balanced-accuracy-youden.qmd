@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#thm-balanced-accuracy-youden}
+#### Balanced accuracy is a rescaled Youden's J
+
+The [balanced accuracy](@lds:def-balanced-accuracy) $\text{BA}$ is an [affine function](@mds:def-affine-function) of [Youden's $J$](#def-youden-j):
+
+$$
+\text{BA} = \frac{J + 1}{2}
+$$ {#eq-balanced-accuracy-youden}
+
+:::
+
+::: {.proof}
+
+$$
+\ba
+\text{BA}
+&= \frac{\sens + \spec}{2}
+&& \text{(definition of balanced accuracy)}
+\\
+&= \frac{\paren{\sens + \spec - 1} + 1}{2}
+&& \text{(subtract 1 and add 1)}
+\\
+&= \frac{J + 1}{2}
+&& \text{(definition of $J$)}
+\ea
+$$ {#eq-prf-balanced-accuracy-youden}
+
+:::

@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-youden-j}
+#### Predicting coronary heart disease from age alone
+
+<!-- no-figure: three numbers from one classification rule -->
+
+```{r}
+#| label: youden-j-wcgs
+#| code-fold: true
+chd_age <- rmb::wcgs |>
+  dplyr::transmute(
+    chd = chd69 == 1,
+    predicted_chd = age >= 50
+  )
+sens_age <- mean(chd_age$predicted_chd[chd_age$chd])
+spec_age <- mean(!chd_age$predicted_chd[!chd_age$chd])
+youden_age <- sens_age + spec_age - 1
+rule_age <- c(sensitivity = sens_age, specificity = spec_age)
+round(rule_age, 3)
+```
+
+In the Western Collaborative Group Study (WCGS),
+[predict](@pds:def-prediction) that a man will have a coronary heart disease (CHD) [event](#def-outcome-event)
+if he is at least 50 years old at the start.
+This rule:
+
+- predicts CHD for `r scales::percent(sens_age, accuracy = 0.1)` of the men who had an event,
+  which [estimates](@sds:def-estimate) its [sensitivity](@sds:def-sensitivity);
+- predicts no CHD for `r scales::percent(spec_age, accuracy = 0.1)` of the men who did not,
+  which estimates its [specificity](@sds:def-specificity).
+
+So the estimate of [Youden's $J$](#def-youden-j) is:
+
+$$
+`r round(sens_age, 3)` + `r round(spec_age, 3)` - 1 = `r round(youden_age, 3)`
+$$ {#eq-exm-youden-j}
+
+:::

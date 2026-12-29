@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-balanced-accuracy-ranking}
+#### The better of two age rules
+
+<!-- no-figure: two numbers for each of two rules -->
+
+```{r}
+#| label: balanced-accuracy-ranking
+#| include: false
+best_j <- chd_rules$cutoff[which.max(chd_rules$youden)]
+best_ba <- chd_rules$cutoff[which.max(chd_rules$balanced_accuracy)]
+stopifnot(best_j == best_ba)
+```
+
+In @tbl-balanced-accuracy-youden, [Youden's $J$](#def-youden-j) is larger for the rule "at least `r best_j` years old".
+The [balanced accuracy](@lds:def-balanced-accuracy) is larger for the rule "at least `r best_ba` years old".
+So both choose the same rule.
+:::
