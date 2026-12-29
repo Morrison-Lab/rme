@@ -7,75 +7,7 @@
 
 #### Identities:
 
-$$
-\begin{aligned}
-\surv(t) &= 1 - \cdf(t)\\
-&= \expf{-\cuhaz(t)}\\
-\surv'(t) &= -f(t)\\
-\cuhaz(t) &= -\logf{\surv(t)}\\
-\cuhaz'(t) &= \haz(t)\\
-\haz(t) &= \frac{\pdf(t)}{\surv(t)}\\
-&= -\dif{}{t}\log{\surv(t)} \\
-f(t) &= \haz(t)\cdot \surv(t)\\
-\end{aligned}
-$$ {#eq-surv-identities}
+@tbl-surv-identities lists the relationships in these diagrams,
+and says where each one comes from.
 
-{{< slidebreak >}}
-
-Some proofs (others left as exercises):
-
-$$
-\ba
-\surv'(t) &= \dif{}{t}(1-\cdf(t))
-\\ &\quad \text{(survival is 1 minus the CDF)}
-\\ &= -\cdf'(t)
-\\ &\quad \text{(differentiate each term)}
-\\ &= -\pdf(t)
-\\ &\quad \text{(the CDF's derivative is the density)}
-\ea
-$$ {#eq-prf-surv-deriv}
-
-{{< slidebreak >}}
-
-$$
-\ba
-\dif{}{t}\logf{\surv(t)}
-&= \frac{\surv'(t)}{\surv(t)}
-\\ &\quad \text{(chain rule for a logarithm)}
-\\ &= -\frac{\pdf(t)}{\surv(t)}
-\\ &\quad \text{(substitute } \surv'(t) = -\pdf(t) \text{)}
-\\ &= -\haz(t)
-\\ &\quad \text{(hazard equals density over survival)}
-\ea
-$$ {#eq-prf-logsurv-deriv}
-
-{{< slidebreak >}}
-
-$$
-\ba
-\cuhaz(t)
-&\eqdef \int_{u=0}^t \haz(u) du\\
-&\quad \text{(definition of the cumulative hazard)}
-\\ &= \int_{u=0}^t -\dif{}{u}\logf{\surv(u)} du
-\\ &\quad \text{(hazard from the survival function)}
-\\ &= \sb{-\logf{\surv(u)}}_{u=0}^{u=t}
-\\ &\quad \text{(fundamental theorem of calculus)}
-\\ &= \sb{\logf{\surv(u)}}_{u=t}^{u=0}
-\\ &\quad \text{(the minus sign swaps the end times)}
-\\ &= \logf{\surv(0)} - \logf{\surv(t)}
-\\ &\quad \text{(evaluate at the end times)}
-\\ &= \logf{1} - \logf{\surv(t)}
-\\ &\quad \text{(everyone survives past time 0)}
-\\ &= 0 - \logf{\surv(t)}
-\\ &\quad \text{(the logarithm of 1 is 0)}
-\\ &= -\logf{\surv(t)}
-\\ &\quad \text{(drop the 0)}
-\ea
-$$ {#eq-prf-cuhaz-logsurv}
-
-{{< slidebreak >}}
-
-Corollary:
-
-$$\surv(t) = \expf{-\cuhaz(t)}$$
-
+{{< include _subfiles/intro-to-survival-analysis/_tbl-surv-identities.qmd >}}
