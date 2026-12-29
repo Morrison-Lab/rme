@@ -1,0 +1,48 @@
+:::{#exm-gee-mean-zero}
+#### Two working correlations for the cattle data
+
+<!-- no-figure: the example compares three pairs of numbers, which its table shows -->
+
+We refit the [marginal model](#def-marginal-model) in @exm-gee with an [independence](@pds:def-indpt) [working correlation](#def-working-correlation),
+which ignores the herds.
+
+::::{#tbl-gee-working-correlations}
+
+```{r}
+#| label: gee-working-correlations
+#| code-fold: true
+cbpp_gee_indep <- update(cbpp_gee, corstr = "independence")
+gee_fits <- list(
+  Independence = cbpp_gee_indep,
+  Exchangeable = cbpp_gee
+)
+gee_fits |>
+  purrr::map(broom::tidy) |>
+  dplyr::bind_rows(.id = "correlation") |>
+  dplyr::filter(term != "(Intercept)") |>
+  dplyr::mutate(
+    period = readr::parse_number(term),
+    odds_ratio = exp(estimate)
+  ) |>
+  dplyr::select(correlation, period, odds_ratio, estimate, std.error) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c(
+      "Working correlation", "Period", "Odds ratio", "Log odds ratio",
+      "Robust standard error"
+    )
+  )
+```
+
+[Odds ratios](#def-OR) for a new case versus period 1,
+from two [generalized estimating equations](#def-gee) fits to the cattle [data](@sds:def-data-set).
+
+::::
+
+The [exchangeable](#def-exchangeable-correlation) fit [estimates](@sds:def-estimate) a positive [correlation](@pds:def-correlation) between animals in the same herd,
+so the [independence](@pds:def-indpt) version is probably wrong.
+@thm-gee-mean-zero says that its equations still have mean zero if the model for the mean is right,
+so both sets of [odds ratios](#def-OR) in @tbl-gee-working-correlations estimate the same quantities.
+They are not equal, because the two versions weight the herds in different ways,
+and the [data](@sds:def-data-set) have only `r nlevels(cbpp$herd)` herds.
+:::

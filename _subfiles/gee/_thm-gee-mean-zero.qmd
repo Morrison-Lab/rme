@@ -1,0 +1,48 @@
+:::{#thm-gee-mean-zero}
+#### The generalized estimating equations have mean zero under any working correlation
+
+Let the [matrix](@lads:def-matrix) $\mX_i$ hold the [covariates](#def-predictors) of every [observation](@sds:def-observation) in cluster $i$,
+and let $\vOutvar_i$ be the cluster's [outcome vector](@sds:def-outcome-vector).
+Suppose that the [marginal model](#def-marginal-model) is right at the true [coefficients](#def-linear-predictor) $\vb$,
+so that each cluster's outcome vector has mean $\vm_i$ given the covariates $\mX$ of all the clusters:
+
+$$\condE{\vOutvar_i}{\mX} = \vm_i$$ {#eq-gee-mean-model}
+
+Suppose also that each working [covariance matrix](@pds:def-cov-vec-x) $\matr{V}_i$ is [invertible](@lads:def-invertible-matrix) and depends only on $\mX_i$.
+It does not have to be the true covariance matrix.
+
+Then, at the true coefficients,
+the left side of the [generalized estimating equations](#def-gee) has mean zero given $\mX$:
+
+$$
+\condE{\sumin \bform{\inv{\matr{V}_i}}{\paren{\deriv{\tp{\vb}} \vm_i}}{\devof{\vOutvar_i}{\vm_i}}}{\mX} % <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
+= \mathbf{0}_{p \times 1}
+$$ {#eq-gee-mean-zero}
+
+[@liang1986longitudinal; @vittinghoff2e, p. 281].
+:::
+
+::: proof
+Let $\matr{A}_i$ [denote](@mcs:def-denotes) the $p \times \groupsize{i}$ [matrix](@lads:def-matrix) $\tprod{\paren{\deriv{\tp{\vb}} \vm_i}}{\inv{\matr{V}_i}}$. <!-- check-macro-expansions: allow: this factor has no outcome vector on its right -->
+It depends only on $\mX_i$ and the [coefficients](#def-linear-predictor),
+so it is a constant given the [covariates](#def-predictors).
+Every [expectation](@pds:def-expectation) in these steps is [conditional on](@pds:def-cond-expectation) the covariates $\mX$ of all the clusters.
+
+$$
+\ba
+\E{\sumin \matr{A}_i \devof{\vOutvar_i}{\vm_i}}
+&= \sumin \E{\matr{A}_i \devof{\vOutvar_i}{\vm_i}}
+&& \text{(the mean of a sum is the sum of the means)}
+\\ &= \sumin \matr{A}_i \E{\vOutvar_i - \vm_i}
+&& \text{(} \matr{A}_i \text{ is constant)}
+\\ &= \sumin \matr{A}_i \devof{\E{\vOutvar_i}}{\vm_i}
+&& \text{(} \vm_i \text{ is constant)}
+\\ &= \sumin \matr{A}_i \devof{\vm_i}{\vm_i}
+&& \text{(the marginal model is right)}
+\\ &= \mathbf{0}_{p \times 1}
+&& \text{(every term is zero)}
+\ea
+$$ {#eq-gee-mean-zero-proof}
+
+No step used the true [covariance matrix](@pds:def-cov-vec-x) of $\vOutvar_i$.
+:::
