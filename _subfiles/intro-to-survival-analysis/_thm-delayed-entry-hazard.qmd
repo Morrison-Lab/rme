@@ -17,7 +17,7 @@ $$ {#eq-delayed-entry-hazard}
 Everyone with $t \in (V, T]$ has $T > V$,
 so these people are all in the study.
 The last step also uses @lem-interval-joint-prob.
-Being [under observation](#def-delayed-entry-risk-set) at time $t$, that is $t \in (V, T]$, means $V < t$ and $T \ge t$. <!-- check-term-links: allow: "means" is the verb here, not the statistical mean -->
+Being [under observation](#def-delayed-entry-risk-set) at time $t$, that is $t \in (V, T]$, means $V < t$ and $T \ge t$. <!-- check-term-links: allow: "means" is the verb here, not the statistical mean --> <!-- check-serial-comma: allow -->
 The [event](@pds:def-event) $T \in [t, t + \Delta)$ already has $T \ge t$.
 Then:
 
