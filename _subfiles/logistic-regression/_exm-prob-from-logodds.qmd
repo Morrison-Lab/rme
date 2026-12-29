@@ -37,6 +37,7 @@ it rises by only `r prob_steps[[4]]`.
 #|   Five dots for log-odds -4, -2, 0, 2 and 4.
 #|   Their probabilities are about 0.02, 0.12, 0.50, 0.88 and 0.98,
 #|   so the vertical gaps are large in the middle and small at the ends.
+library(ggplot2)
 ggplot(prob_table) +
   aes(x = log_odds, y = probability) +
   geom_point(size = 3) +

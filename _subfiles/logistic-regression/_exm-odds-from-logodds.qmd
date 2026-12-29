@@ -10,6 +10,8 @@
 #| code-fold: show
 log_odds <- -2:2 * 2
 odds_values <- exp(log_odds)
+odds_multiplier <- exp(2) |>
+  round(2)
 odds_table <- tibble::tibble(log_odds, odds = odds_values)
 odds_table_names <- c("Log-odds", "Odds")
 odds_table |>
@@ -21,7 +23,7 @@ odds_table |>
 :::
 
 Each step adds 2 to the log-odds,
-and it multiplies the odds by $\expf{2} \approx `r round(exp(2), 2)`$.
+and it multiplies the odds by $\expf{2} \approx `r odds_multiplier`$.
 @fig-odds-from-logodds shows the odds as a function of the log-odds.
 
 :::{#fig-odds-from-logodds}
