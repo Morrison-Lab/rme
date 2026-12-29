@@ -1,0 +1,29 @@
+:::{#thm-homogenous-incidence}
+
+#### The incidence rate in a homogeneous population is the common hazard rate
+
+Suppose that every individual in a [population](@sds:def-population) of $N$ individuals has the same [hazard rate](#def-hazard) $\haz(t)$.
+Then the [incidence rate](#def-incidence-rate) for that population
+is equal to that common hazard rate:
+
+$$\incidence(t) = \haz(t)$$ {#eq-homogenous-incidence}
+
+:::
+
+::: proof
+
+$$
+\ba
+\incidence(t)
+&\eqdef \avgiN \haz_i(t)
+&& \text{(definition of incidence rate)}
+\\ &= \avgiN \haz(t)
+&& \text{(every individual has hazard rate } \haz(t) \text{)}
+\\ &= \frac{1}{N} N \haz(t)
+&& \text{(add } N \text{ identical terms)}
+\\ &= \haz(t)
+&& \text{(cancel } N \text{)}
+\ea
+$$ {#eq-homogenous-incidence-proof}
+
+:::
