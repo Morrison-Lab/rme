@@ -80,8 +80,6 @@ it is the best choice among predictors that move $\bar{y}_j$ toward $\mu$ by a f
 
 {{< include _subfiles/intro-multilevel-models/_lem-partial-pooling-blp.qmd >}}
 
-{{< include _subfiles/intro-multilevel-models/_prf-partial-pooling-blp.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-multilevel-models/_exm-partial-pooling-blp.qmd >}}

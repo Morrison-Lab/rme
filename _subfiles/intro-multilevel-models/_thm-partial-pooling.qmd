@@ -1,17 +1,26 @@
 :::{#thm-partial-pooling}
 #### The partial-pooling estimate of a group mean is a weighted average
 
-In the random-intercept model with known $\mu$, $\sigma_\alpha^2$, and $\sigma^2$,
-let $\bar{\outvar}_j$ be the [sample mean](@sds:def-sample-mean) of the $\nobs_j$ [outcomes](#def-outcome) in group $j$.
-Then the predicted mean of group $j$, $\E{\mean + \alpha_j \given \text{data}}$, is
+In the [random-intercept model](#def-one-way-re) with known overall [mean](@pds:def-expectation) $\mean$ and known [variances](@pds:def-variance) $\sigma_\alpha^2 > 0$ and $\varpar > 0$,
+let $\samplemean{\outvar}{j}$ be the [sample mean](@sds:def-sample-mean) of the $\groupsize{j}$ [outcomes](#def-outcome) in group $j$.
+Let $w_j$ be the [precision](@pds:def-precision) of that sample mean around the group's mean,
+divided by the [sum](@mds:def-summation) of that precision and the precision of the group means around $\mean$:
 
 $$
-\est\mu_j = w_j\bar{y}_j + (1 - w_j)\mu,
-\qquad
-w_j \eqdef \frac{n_j / \sigma^2}{n_j / \sigma^2 + 1 / \sigma_\alpha^2},
+w_j \eqdef \frac{\groupsize{j} / \varpar}{\groupsize{j} / \varpar + 1 / \sigma_\alpha^2}
+$$ {#eq-partial-pooling-precision-weight}
+
+Then the [partial-pooling](#def-partial-pooling) [estimate](@sds:def-estimate) $\emean_j$ of the mean of group $j$ is a weighted average of the group's sample mean and the overall mean,
+with weights $w_j$ and $1 - w_j$
+[@gelman2006data, Chapter 12]:
+
+$$
+\ba
+\emean_j
+&\eqdef \condE{\mean + \alpha_j}{\text{data}}
+\\
+&= w_j \samplemean{\outvar}{j} + (1 - w_j)\mean
+\ea
 $$ {#eq-partial-pooling}
 
-a weighted average of the group's sample mean and the overall mean,
-with weights proportional to their [precisions](@pds:def-precision)
-[@gelman2006data, Chapter 12].
 :::
