@@ -1,0 +1,30 @@
+:::{#exm-ems-within}
+
+#### The within-batch mean square of the dyestuff yields
+
+<!-- no-figure: the example averages six numbers -->
+
+For the dyestuff batches in @exm-dyestuff,
+the [sample variance](@sds:def-sample-variance) of the yields in each batch is:
+
+```{r}
+#| label: dyestuff-batch-variances
+#| code-fold: show
+batch_variances <- with(Dyestuff, tapply(Yield, Batch, var))
+batch_variances
+```
+
+Their [sample mean](@sds:def-sample-mean) is the [within-group mean square](@sds:def-mean-squares):
+
+```{r}
+#| label: dyestuff-mse
+#| code-fold: show
+dyestuff_mse <- mean(batch_variances)
+dyestuff_mse
+```
+
+This number [estimates](@sds:def-estimate) $\sigma^2$,
+the [variance](@pds:def-variance) of yield within a batch.
+According to @thm-ems-within, the [estimator](@sds:def-estimator) is [unbiased](@sds:def-unbiased).
+
+:::

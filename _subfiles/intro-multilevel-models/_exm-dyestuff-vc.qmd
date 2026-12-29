@@ -1,0 +1,86 @@
+:::{#exm-dyestuff-vc}
+
+#### Variance components for the dyestuff batches
+
+@fig-dyestuff-vc shows the yields in @exm-dyestuff.
+
+::::{#fig-dyestuff-vc}
+
+```{r}
+#| label: dyestuff-vc-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Dot plot of dyestuff yield for six batches,
+#|   with a dash at each batch's mean yield.
+#|   The batch means range from about 1470 to 1600 grams.
+#|   The yields within most batches are spread
+#|   about as widely as the batch means.
+ggplot2::ggplot(Dyestuff) +
+  ggplot2::aes(x = Batch, y = Yield) +
+  ggplot2::geom_point(alpha = 0.6) +
+  ggplot2::stat_summary(
+    fun = mean, geom = "point", shape = 95, size = 12, color = "red"
+  ) +
+  ggplot2::labs(x = "Batch", y = "Yield (grams of standard color)") +
+  ggplot2::theme_bw()
+```
+
+Dyestuff yields vary both between batches and within each batch.
+Each dot is one preparation, and each red dash is the mean yield of a batch.
+
+::::
+
+The [analysis of variance](@sds:def-one-way-anova) table gives the two [mean squares](@sds:def-mean-squares):
+
+```{r}
+#| label: dyestuff-anova
+#| code-fold: show
+dyestuff_lm <- lm(Yield ~ Batch, data = Dyestuff)
+dyestuff_anova <- anova(dyestuff_lm)
+dyestuff_anova
+```
+
+```{r}
+#| label: dyestuff-mom-vc
+#| include: false
+dyestuff_ms <- dyestuff_anova[["Mean Sq"]]
+dyestuff_ms_diff <- dyestuff_ms[1] - dyestuff_ms[2]
+dyestuff_mom <- dyestuff_ms_diff / 5
+dyestuff_msa <- format(dyestuff_ms[1], scientific = FALSE)
+```
+
+The [method-of-moments](#def-mom-vc) [estimate](@sds:def-estimate) of the [variance](@pds:def-variance) within a batch
+is the one labeled `Residuals`: $\evarpar = `r dyestuff_ms[2]`$.
+The estimate of the variance between batches is:
+
+$$
+\ba
+\est\sigma_\alpha^2
+&= \frac{`r dyestuff_msa` - `r dyestuff_ms[2]`}{5}
+&& \text{(substitute the mean squares and } m = 5\text{)}
+\\
+&= \frac{`r dyestuff_ms_diff`}{5}
+&& \text{(subtract)}
+\\
+&= `r dyestuff_mom`
+&& \text{(divide)}
+\ea
+$$ {#eq-dyestuff-mom-vc}
+
+The `lmer()` function in the `lme4` package [@bates2015lme4]
+fits the same model by [restricted maximum likelihood (REML)](@lds:def-reml).
+The term `(1 | Batch)` requests a [random effect](#def-random-effect) for each batch:
+
+```{r}
+#| label: dyestuff-lmer
+#| code-fold: show
+dyestuff_lmer <- lmer(Yield ~ 1 + (1 | Batch), data = Dyestuff)
+converged <- is.null(dyestuff_lmer@optinfo$conv$lme4$code)
+stopifnot(converged)
+VarCorr(dyestuff_lmer) |> as.data.frame()
+```
+
+In this balanced design with a positive moment estimate,
+the REML estimates match the method-of-moments estimates.
+
+:::

@@ -1,0 +1,19 @@
+<!-- check-example-placement: allow: exm-dyestuff-vc, after the corollary, computes both estimators -->
+:::{#def-mom-vc}
+
+#### Method-of-moments estimators of the variance components
+
+<!-- wiktionary-link: no-entry: method-of-moments estimators -->
+In the [one-way random-effects model](#def-one-way-re) with $m$ [outcomes](#def-outcome) in each group,
+the **method-of-moments estimators** of the [variance components](#def-variance-components)
+are computed from the [mean squares](@sds:def-mean-squares):
+
+$$
+\ba
+\evarpar &\eqdef \MSEt
+\\
+\est\sigma_\alpha^2 &\eqdef \frac{\text{MSA} - \MSEt}{m}
+\ea
+$$ {#eq-mom-vc}
+
+:::

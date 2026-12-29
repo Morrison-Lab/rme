@@ -1,0 +1,59 @@
+:::{#thm-ems-within}
+
+#### The expected within-group mean square is the within-group variance
+
+In the [one-way random-effects model](#def-one-way-re),
+the [mean](@pds:def-expectation) of the [within-group mean square](@sds:def-mean-squares) is <!-- check-prose-symbols: allow: the display equation shows it -->
+the [variance](@pds:def-variance) $\sigma^2$ within a group:
+
+$$
+\E{\MSEt} = \sigma^2
+$$ {#eq-ems-within}
+
+:::
+
+::: proof
+
+Let $s_i^2$ [denote](@mcs:def-denotes) the [sample variance](@sds:def-sample-variance) of the $m$ [outcomes](#def-outcome) in group $i$.
+The [within-group mean square](@sds:def-mean-squares) is the [sample mean](@sds:def-sample-mean) of the $a$ sample variances:
+
+$$
+\ba
+\MSEt
+&\eqdef \frac{1}{a(m-1)}\sumto{i}{a}\sumto{j}{m} \sqf{\Outvar_{ij} - \samplemean{\Outvar}{i\cdot}} % <!-- check-informal-definitions: allow: the section introduces this mean square -->
+&& \text{(definition)}
+\\
+&= \avgto{i}{a} \frac{1}{m-1}\sumto{j}{m} \sqf{\Outvar_{ij} - \samplemean{\Outvar}{i\cdot}}
+&& \text{(move } 1/(m-1) \text{ inside)}
+\\
+&= \avgto{i}{a} s_i^2
+&& \text{(sample variance)}
+\ea
+$$ {#eq-ems-mse-average}
+
+Within group $i$, each outcome is its [error](@sds:def-noise) $\epsilon_{ij}$ plus $\mean + \alpha_i$,
+which is the same for the whole group.
+Adding the same number to every outcome does not change their sample variance.
+So $s_i^2$ is also the sample variance of the $m$ errors.
+The errors are [independent and identically distributed](@pds:def-iid) with [variance](@pds:def-variance) $\sigma^2$,
+so $s_i^2$ is an [unbiased estimator](@sds:def-unbiased) of $\sigma^2$.
+Then:
+
+$$
+\ba
+\E{\MSEt}
+&= \E{\avgto{i}{a} s_i^2}
+&& \text{(mean of the sample variances)}
+\\
+&= \avgto{i}{a} \E{s_i^2}
+&& \text{(linearity of expectation)}
+\\
+&= \avgto{i}{a} \sigma^2
+&& \text{(each } s_i^2 \text{ is unbiased)}
+\\
+&= \sigma^2
+&& \text{(add } a \text{ equal terms)}
+\ea
+$$ {#eq-ems-mse-proof}
+
+:::
