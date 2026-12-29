@@ -14,6 +14,11 @@ The hazard function has an important relationship to the [density](https://morri
 which we can use to derive the hazard function for a given probability distribution (@thm-hazard-dens-surv).
 :::
 
+For a [continuous](@pds:def-continuous-rv) time $T$,
+$\p(T = t)$ [denotes](@mcs:def-denotes) the [density](@pds:def-pdf) of $T$ at $t$.
+It is not the [probability](@pds:def-probability) $\Prf{T = t}$,
+which is 0.
+
 {{< include _subfiles/intro-to-survival-analysis/_lem-joint-prob-same-var.qmd >}}
 
 {{< slidebreak >}}
