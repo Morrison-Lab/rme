@@ -1,0 +1,26 @@
+:::{#exm-marginal-difference-independent}
+
+#### Three equal differences for a binary covariate
+
+<!-- no-figure: the example compares three differences between two numbers, so there is no curve or data to plot -->
+
+```{r}
+#| label: exm-marginal-difference-independent-calc
+#| include: false
+# The `omit_` values are defined in _exm-marginal-slope-independent.qmd
+diff_x0_c0 <- omit_eta0
+diff_x1_c0 <- omit_eta0 + omit_bX
+diff_x0_c1 <- omit_eta0 + omit_bC
+diff_x1_c1 <- omit_eta0 + omit_bX + omit_bC
+```
+
+In the first situation of @exm-marginal-slope-independent,
+$\Predvar$ is [binary](@sds:def-binary-var) and [independent](@pds:def-indpt) of $C$.
+@cor-marginal-difference-independent says that the [mean](@pds:def-expectation) of $\Outvar$ is higher at $\Predvar = 1$ than at $\Predvar = 0$
+by $\b_\Predvar (1 - 0) = `r omit_bX`$ in each of these comparisons:
+
+- **Leaving out $C$:** $`r omit_indep_x1` - `r omit_indep_x0` = `r omit_bX`$.
+- **At $C = 0$:** $`r diff_x1_c0` - `r diff_x0_c0` = `r omit_bX`$.
+- **At $C = 1$:** $`r diff_x1_c1` - `r diff_x0_c1` = `r omit_bX`$.
+
+:::

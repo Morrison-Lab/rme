@@ -71,11 +71,17 @@ $$\red{\risk(\predvar,c)} = \eta_0 + \b_\Predvar\predvar + \b_Cc$$ {#eq-or-objec
 
 {{< include _subfiles/logistic-regression/_exm-marginal-slope-independent.qmd >}}
 
-When $\Predvar$ and $C$ are [independent](@pds:def-indpt),
-a similar result holds
-if $\Predvar$ is [discrete](@sds:def-discrete-var) or [categorical](@sds:def-categorical-var).
-The [difference](@mds:def-signed-difference) in [means](@pds:def-expectation) between two values of $\Predvar$
-then does not depend on whether $C$ is in the model.
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-marginal-difference-independent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-marginal-difference-independent.qmd >}}
+
+The same result holds if $\Predvar$ is [categorical](@sds:def-categorical-var):
+the model then has one term for each [indicator variable](@sds:def-indicator-variable) of $\Predvar$,
+and the terms in $C$ cancel in the same way.
 
 {{< slidebreak >}}
 
