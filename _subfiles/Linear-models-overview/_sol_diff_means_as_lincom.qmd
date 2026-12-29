@@ -1,8 +1,8 @@
 :::{#sol-diff-means-as-lincom}
 
-Let $\diffvx \eqdef \vx - \vxs$ be the [difference in covariate patterns](#def-diff-covs).
+Let $\diffvx \eqdef \vx - \vxs$ be the [difference](@mds:def-signed-difference) between the two [covariate patterns](@sds:def-covariate-pattern).
 In a [linear regression model](@sds:def-linear-regression),
-the [mean](@pds:def-expectation) [outcome](#def-outcome) for a [covariate pattern](@sds:def-covariate-pattern) is the [dot product](@lads:def-dot-product) of that pattern and the [coefficient vector](#def-linear-predictor) $\vb$:
+the [mean](@pds:def-expectation) [outcome](#def-outcome) for a covariate pattern is the [dot product](@lads:def-dot-product) of that pattern and the [coefficient vector](#def-linear-predictor) $\vb$:
 
 $$
 \ba

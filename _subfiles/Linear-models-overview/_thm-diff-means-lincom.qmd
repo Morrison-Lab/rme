@@ -4,8 +4,8 @@
 
 In a [linear regression model](@sds:def-linear-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
 let $\vx$ and $\vxs$ be two [covariate patterns](@sds:def-covariate-pattern),
-and let $\diffvx \eqdef \vx - \vxs$ be their [difference](#def-diff-covs).
-Then the [difference](@mds:def-signed-difference) in [means](@pds:def-expectation) $\diff \mean \eqdef \mean(\vx) - \mean(\vxs)$ is the [dot product](@lads:def-dot-product) of the difference in covariate patterns and the coefficient vector:
+and let $\diffvx \eqdef \vx - \vxs$ be their [difference](@mds:def-signed-difference).
+Then the difference in [means](@pds:def-expectation) $\diff \mean \eqdef \mean(\vx) - \mean(\vxs)$ is the [dot product](@lads:def-dot-product) of $\diffvx$ and the coefficient vector:
 
 $$
 \diff \mean = \dprodf{\diffvx}{\vb}
