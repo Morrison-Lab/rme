@@ -32,8 +32,7 @@ tibble::tibble(
   ggplot2::labs(
     x = "Standard deviation of the error (kg/m²)",
     y = "Reliability ratio"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Reliability ratio](#def-reliability-ratio) of measured BMI against the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the error,

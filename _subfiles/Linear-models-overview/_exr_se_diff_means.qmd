@@ -1,12 +1,12 @@
 :::{#exr-se-diff-means}
 
-::: notes
+In a [linear regression model](@sds:def-linear-regression),
+let $\evb$ be the [estimated coefficient vector](@sds:def-ols),
+let $\covmat$ [denote](@mcs:def-denotes) its [covariance matrix](@pds:def-cov-vec-x) $\Cov{\evb}$,
+and let $\eSigma$ be the [estimate](@sds:def-estimate) of $\covmat$.
+Let $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ be the [estimated](@sds:def-estimate) [difference](@mds:def-signed-difference) in [means](@pds:def-expectation) between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
+where $\diffvx = \vx - \vxs$.
 
-How can we estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of
-$\widehat{\Delta \mu}$?
-
-:::
-
-$$\blue{\HSE{\widehat{\Delta \mu}}} = \blue{?}$$
+Express the [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\Est{\diff \mean}}$ in terms of $\diffvx$ and $\eSigma$.
 
 :::

@@ -31,7 +31,15 @@ because the [hazard](#def-hazard) is the same at every time.
 
 {{< include _subfiles/intro-to-survival-analysis/_fig-exp-hazard.qmd >}}
 
----
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-surv-deriv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-surv-deriv.qmd >}}
+
+{{< slidebreak >}}
 
 We can also view the hazard function as the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the negative of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function:
 

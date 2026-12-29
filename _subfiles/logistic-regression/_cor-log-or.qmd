@@ -1,0 +1,27 @@
+:::{#cor-log-or}
+
+#### Log odds ratio equals the difference in log-odds
+
+@cor-logistic-OR implies that
+in a [logistic regression model](#def-logistic-regression),
+the [natural logarithm](@mds:def-natural-log)
+of the [odds ratio](#def-OR) comparing [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+is the [difference in log-odds](#def-difflogodds) between them:
+
+$$\logf{\ror(\vx,\vxs)} = \difflogodds$$ {#eq-log-or-diff-logodds}
+
+:::
+
+::: proof
+
+$$
+\ba
+\logf{\ror(\vx,\vxs)} &= \logf{\expf{\difflogodds}}
+&& \text{(odds ratio from the difference in log-odds)}
+\\
+&= \difflogodds
+&& \text{(natural logarithm and exponential are inverse functions)}
+\ea
+$$ {#eq-log-or-diff-logodds-proof}
+
+:::

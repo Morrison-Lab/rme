@@ -2,36 +2,48 @@
 
 #### Switching the reference group in a relative risk difference
 
-In @exm-RRD, we estimated that the relative risk difference of MI for OC versus non-OC is:
+<!-- no-figure: the example computes one number in two ways -->
+
+```{r}
+#| label: exm-ref-rrd-calc
+#| include: false
+# The ref_* values are made in _exm_ref_rd.qmd and _exm_ref.qmd
+ref_rrd_switched <- ref_rd_change / p_MI_OC
+```
+
+In @exm-RRD, the [estimate](@sds:def-estimate) of the [relative risk difference](#def-RRD) of MI
+for OC users compared with non-users was about `r round(rrd_OC, 3)`.
+With the OC users as the reference instead, the estimate is:
 
 $$
-\begin{aligned}
-\xi(OC, \neg OC)
-&= `r rrd_OC`
-\end{aligned}
-$$
+\ba
+\xi(\eprob(\neg OC), \eprob(OC))
+&\eqdef \frac{\delta(\eprob(\neg OC), \eprob(OC))}{\eprob(OC)}
+&& \text{(definition)}
+\\ &= \frac{`r ref_rd_switched`}{`r ref_risk_OC`}
+&& \text{(substitute the estimates)}
+\\ &\approx `r round(ref_rrd_switched, 3)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-ref-rrd}
 
-In comparison, the relative risk difference for non-OC versus OC is:
-
-$$
-\begin{aligned}
-\xi(\neg OC, OC)
-&= \frac{\ph(MI|\neg OC) - \ph(MI|OC)}{\ph(MI|OC)}\\
-&= \frac{`r p_MI_nOC - p_MI_OC`}{`r p_MI_OC`}\\
-&= `r (p_MI_nOC - p_MI_OC) / p_MI_OC`
-\end{aligned}
-$$
-
-We can check this value against the switched-reference identity @thm-rrd-switch-ref:
+So the estimate of the [risk](#def-risk-epi) for OC non-users is about `r round(-100 * ref_rrd_switched)`% less than the estimate for OC users.
+@thm-rrd-switch-ref gives the same number from the first estimate:
 
 $$
-\begin{aligned}
-\frac{1}{\xi(OC, \neg OC) + 1} - 1
-&= \frac{1}{`r rrd_OC` + 1} - 1\\
-&= `r 1 / (rrd_OC + 1) - 1`
-\end{aligned}
-$$
-
-The two calculations agree.
+\ba
+\xi(\eprob(\neg OC), \eprob(OC))
+&= \invp{\xi(\eprob(OC), \eprob(\neg OC)) + 1} - 1
+&& \text{(switched reference)}
+\\ &\approx \invp{`r round(rrd_OC, 3)` + 1} - 1
+&& \text{(first estimate)}
+\\ &= \inv{`r round(ref_rr, 3)`} - 1
+&& \text{(add)}
+\\ &\approx `r round(ref_rr_switched, 3)` - 1
+&& \text{(reciprocal)}
+\\ &= `r round(ref_rrd_switched, 3)`
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-ref-rrd-check}
 
 :::

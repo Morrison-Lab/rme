@@ -1,0 +1,9 @@
+::: {#rem-mixed-model-inference}
+#### Fixed and random terms do not decide how we fit the model
+
+Whether a term is fixed or random is part of the *model structure*.
+It does not determine the *inference method*:
+the same [mixed-effects model](#def-mixed-model) can be fit by [maximum likelihood](@sds:def-mle),
+by [restricted maximum likelihood](@lds:def-reml) (REML),
+or by Bayesian inference.
+:::

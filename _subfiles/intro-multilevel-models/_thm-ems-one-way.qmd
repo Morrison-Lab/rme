@@ -1,87 +1,62 @@
 :::{#thm-ems-one-way}
-#### Expected mean squares in the one-way random-effects model
 
-Under @def-one-way-re:
+#### The expected between-group mean square adds the group size times the between-group variance
+
+In the [one-way random-effects model](#def-one-way-re) with $m$ [outcomes](#def-outcome) in each group,
+the [mean](@pds:def-expectation) of the [between-group mean square](@sds:def-mean-squares) is <!-- check-prose-symbols: allow: the display equation shows it -->
+$m$ times the [variance](@pds:def-variance) $\sigma_\alpha^2$ between groups,
+plus the variance $\sigma^2$ within a group:
 
 $$
-\ba
-\E{\text{MSE}} &= \sigma^2
-\\
-\E{\text{MSA}} &= m\sigma_\alpha^2 + \sigma^2
-\ea
+\E{\text{MSA}} = m\sigma_\alpha^2 + \sigma^2
 $$ {#eq-ems-one-way}
-:::
 
-{{< slidebreak >}}
+:::
 
 ::: proof
 
-This proof uses the fact that the
-[sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance)
-of [independent, identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) observations
-is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) for their variance,
-[the law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie),
-and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom).
-
-**Within groups.**
-Given $\alpha_i$, the observations $Y_{i1}, \ldots, Y_{im}$
-are independent with common variance $\sigma^2$,
-so their sample variance
-$s_i^2 \eqdef \frac{1}{m-1}\sum_{j=1}^m (Y_{ij} - \bar{Y}_{i\cdot})^2$
-satisfies $\E{s_i^2 \mid \alpha_i} = \sigma^2$.
-By the law of iterated expectations, $\E{s_i^2} = \sigma^2$.
-Then
+Averaging the model over the $m$ [outcomes](#def-outcome) in group $i$ gives
+$\samplemean{\Outvar}{i\cdot} = \mean + \alpha_i + \samplemean{\epsilon}{i\cdot}$,
+where $\samplemean{\epsilon}{i\cdot}$ [denotes](@mcs:def-denotes) the [sample mean](@sds:def-sample-mean) of the group's [errors](@sds:def-noise).
+The group sample means are [independent and identically distributed](@pds:def-iid),
+with [variance](@pds:def-variance):
 
 $$
 \ba
-\E{\text{MSE}}
-&= \E{\frac{1}{a}\sum_{i=1}^a s_i^2}
-&& \text{(MSE is the average of the } s_i^2\text{)}
+\Var{\samplemean{\Outvar}{i\cdot}}
+&= \Var{\alpha_i} + \Var{\samplemean{\epsilon}{i\cdot}}
+&& \text{(sum of independent terms)}
 \\
-&= \frac{1}{a}\sum_{i=1}^a \E{s_i^2}
-&& \text{(linearity of expectation)}
+&= \sigma_\alpha^2 + \Var{\samplemean{\epsilon}{i\cdot}}
+&& \text{(variance of a random effect)}
 \\
-&= \frac{1}{a}\sum_{i=1}^a \sigma^2
-&& \text{(each } s_i^2 \text{ is unbiased)}
-\\
-&= \sigma^2
-&& \text{(simplify)}
-\ea
-$$ {#eq-ems-mse-proof}
-
-**Between groups.**
-Each group mean is $\bar{Y}_{i\cdot} = \mu + \alpha_i + \bar{\epsilon}_{i\cdot}$,
-where $\bar{\epsilon}_{i\cdot} \eqdef \frac{1}{m}\sum_{j=1}^m \epsilon_{ij}$.
-The group means are independent and identically distributed across groups, with
-
-$$
-\ba
-\Var{\bar{Y}_{i\cdot}}
-&= \Var{\alpha_i} + \Var{\bar{\epsilon}_{i\cdot}}
-&& \text{(variance of a sum of independent terms)}
-\\
-&= \sigma_\alpha^2 + \frac{1}{m^2}\sum_{j=1}^m \Var{\epsilon_{ij}}
+&= \sigma_\alpha^2 + \frac{1}{m^2}\sumto{j}{m} \Var{\epsilon_{ij}}
 && \text{(variance of a linear combination)}
 \\
+&= \sigma_\alpha^2 + \frac{1}{m^2} \cdot m \sigma^2
+&& \text{(add } m \text{ equal variances)}
+\\
 &= \sigma_\alpha^2 + \frac{\sigma^2}{m}
-&& \text{(simplify)}
+&& \text{(cancel } m \text{)}
 \ea
 $$ {#eq-ems-var-group-mean}
 
-$\text{MSA}$ is $m$ times the sample variance of $\bar{Y}_{1\cdot}, \ldots, \bar{Y}_{a\cdot}$,
-so
+The [between-group mean square](@sds:def-mean-squares) is $m$ times the [sample variance](@sds:def-sample-variance) of the $a$ group sample means,
+and a sample variance is an [unbiased estimator](@sds:def-unbiased),
+so:
 
 $$
 \ba
 \E{\text{MSA}}
-&= m \cdot \Var{\bar{Y}_{i\cdot}}
+&= m \cdot \Var{\samplemean{\Outvar}{i\cdot}}
 && \text{(sample variance is unbiased)}
 \\
 &= m\paren{\sigma_\alpha^2 + \frac{\sigma^2}{m}}
-&& \text{(substitute)}
+&& \text{(variance of a group mean)}
 \\
 &= m\sigma_\alpha^2 + \sigma^2
 && \text{(distribute)}
 \ea
 $$ {#eq-ems-msa-proof}
+
 :::

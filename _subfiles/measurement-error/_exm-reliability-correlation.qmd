@@ -38,8 +38,7 @@ hers_hdl |>
   ggplot2::aes(x = HDL, y = HDL1) +
   ggplot2::geom_point(alpha = 0.2) +
   ggplot2::geom_abline(slope = 1, intercept = 0, colour = "blue") +
-  ggplot2::labs(x = "HDL at baseline (mg/dL)", y = "HDL at year 1 (mg/dL)") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "HDL at baseline (mg/dL)", y = "HDL at year 1 (mg/dL)")
 ```
 
 HDL cholesterol at baseline and after one year in the HERS placebo group.

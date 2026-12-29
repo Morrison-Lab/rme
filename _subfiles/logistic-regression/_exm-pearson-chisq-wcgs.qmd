@@ -1,0 +1,34 @@
+:::{#exm-pearson-chisq-wcgs}
+#### Pearson goodness-of-fit test of the CHD model
+<!-- no-figure: the example computes one test statistic and its p-value -->
+
+We compute the [Pearson statistic](#def-pearson-chisq-logistic) for our CHD model
+and compare it with the $\chi^2(q - p)$ [distribution](@sds:def-chi-square-dist):
+
+```{r}
+#| label: pearson-chisq-wcgs
+#| code-fold: show
+x_pearson <- chd_glm_contrasts_grouped |>
+  resid(type = "pearson")
+chisq_stat <- sum(x_pearson^2)
+chisq_df <- df.residual(chd_glm_contrasts_grouped)
+pval <- pchisq(chisq_stat, lower.tail = FALSE, df = chisq_df)
+
+expected_chd <- wcgs_grouped$n * fitted(chd_glm_contrasts_grouped)
+smallest_expected_chd <- min(expected_chd)
+
+c(
+  statistic = chisq_stat,
+  df = chisq_df,
+  p_value = pval,
+  smallest_expected = smallest_expected_chd
+)
+```
+
+The [p-value](@sds:def-p-value) is `r round(pval, 2)`,
+so the [test](@sds:sec-hypothesis-tests) finds no [statistically significant](@sds:def-statistically-significant) lack of fit at the 0.05 level.
+The $\chi^2$ approximation is likely to be poor
+if some [expected counts](@sds:def-expected-count) are less than 1 [@dobson4e, p. 163].
+The smallest expected count of CHD [events](@pds:def-event) in a pattern is `r round(smallest_expected_chd, 1)`,
+so our CHD model meets that condition.
+:::

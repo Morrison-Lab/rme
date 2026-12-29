@@ -1,0 +1,18 @@
+::: {#sol-simplify-logistic-OR}
+
+#### Odds ratio from the difference in covariate patterns
+
+Combine @cor-logistic-OR and @cor-diff-logodds:
+
+$$
+\ba
+\ror(\vx,\vxs)
+&= \expf{\difflogodds}
+&& \text{(odds ratio from the difference in log-odds)}
+\\
+&= \expf{\diffvx \cdot \vb}
+&& \text{(difference in log-odds as a dot product)}
+\ea
+$$ {#eq-or-delta-sol}
+
+:::

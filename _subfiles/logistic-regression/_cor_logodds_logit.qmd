@@ -1,10 +1,16 @@
 :::{#cor-logodds-logit}
-#### Log-odds via the logit function
-If $\prob$ is the probability of an event $A$
-and $\logodds$ is the corresponding [log-odds](#def-logodds) of $A$,
-then:
 
-$$\logodds = \logitf{\prob}$$
+#### The log-odds is the logit of the probability
+
+@thm-logit-function implies that
+if $\prob$ is the [probability](@pds:def-probability) of an [event](@pds:def-event),
+neither 0 nor 1,
+and $\logodds$ is the corresponding [log-odds](#def-logodds),
+then the log-odds is the [logit](#def-logit-fn) of the probability:
+
+$$
+\logodds = \logitf{\prob}
+$$ {#eq-logodds-logit}
 
 :::
 
@@ -21,6 +27,6 @@ $$
 \\ &= \logitf{\prob}
 && \text{(expanded expression for logit, read right-to-left)}
 \ea
-$$
+$$ {#eq-logodds-logit-proof}
 
 :::

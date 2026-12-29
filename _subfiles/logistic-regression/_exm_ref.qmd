@@ -2,27 +2,34 @@
 
 #### Switching the reference group in a risk ratio
 
-In @sol-exr-RR, we estimated that the [risk ratio](#def-RR) of OC versus non-OC is:
+<!-- no-figure: the example computes one number, a ratio of two given risks -->
+
+```{r}
+#| label: exm-ref-rr-calc
+#| include: false
+# ref_risk_OC and ref_risk_nOC, used below, are made in _exm_ref_rd.qmd
+ref_rr <- p_MI_OC / p_MI_nOC
+ref_rr_switched <- p_MI_nOC / p_MI_OC
+```
+
+In @sol-exr-RR, the [estimate](@sds:def-estimate) of the [risk ratio](#def-RR) of MI
+for OC users compared with non-users was about `r round(ref_rr, 3)`.
+With the OC users as the reference instead, the estimate is:
 
 $$
-\begin{aligned}
-\rho(OC, \neg OC)
-&= `r (13/5000)/(7/10000)`
-\end{aligned}
-$$
+\ba
+\rho(\eprob(\neg OC), \eprob(OC))
+&\eqdef \frac{\eprob(\neg OC)}{\eprob(OC)}
+&& \text{(definition of risk ratio)}
+\\ &= \frac{`r ref_risk_nOC`}{`r ref_risk_OC`}
+&& \text{(substitute the estimated risks)}
+\\ &\approx `r round(ref_rr_switched, 3)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-ref-rr}
 
-In comparison, the risk ratio for non-OC versus OC is:
-
-$$
-\begin{aligned}
-\rho(\neg OC, OC)
-&=\frac{\ph(MI|\neg OC)}{\ph(MI|OC)}\\
-&= \frac{`r 7/10000`}{`r 13/5000`}\\
-&= `r (7/10000)/(13/5000)`\\
-&= \frac{1}{\rho(OC, \neg OC)}
-\end{aligned}
-$$
-
-as @thm-rr-switch-ref states.
+The [reciprocal](@mcs:def-reciprocal) of the first estimate is
+$1/`r round(ref_rr, 3)` \approx `r round(ref_rr_switched, 3)`$,
+which agrees with @thm-rr-switch-ref.
 
 :::

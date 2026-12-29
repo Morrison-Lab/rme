@@ -1,0 +1,62 @@
+:::{#exm-surv-deriv}
+#### Slope of an exponential survival function
+
+Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$.
+For $t > 0$, the [derivative of](@mds:def-derivative) its [survival function](#def-surv-fn) is:
+
+$$
+\ba
+\surv'(t)
+&= \dif{}{t} \ef{-\rate t}
+&& \text{(exponential survival function)}
+\\
+&= -\rate \ef{-\rate t}
+&& \text{(chain rule)}
+\ea
+$$ {#eq-exm-surv-deriv}
+
+This [derivative](@mds:def-derivative) is minus the [exponential density](@pds:def-exponential), $\rate \ef{-\rate t}$,
+as @thm-surv-deriv says.
+In @fig-surv-deriv, the rate is 1,
+and the [tangent line](@mds:def-tangent-line) touches the curve at time 1.
+Its [slope](@mds:def-slope) is $-\ef{-1} \approx `r round(-exp(-1), 2)`$.
+
+:::: {#fig-surv-deriv}
+
+```{r}
+#| label: exp-surv-tangent
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Survival probability against time from 0 to 3.
+#|   The curve falls from 1 to about 0.05.
+#|   A dashed straight line touches it at time 1,
+#|   where the curve is at about 0.37.
+library(ggplot2)
+touch_time <- 1
+tangent_range <- c(0, 2)
+touch_surv <- exp(-touch_time)
+exp_surv <- function(t) exp(-t)
+tangent <- function(t) touch_surv - touch_surv * (t - touch_time)
+
+ggplot() +
+  geom_function(fun = exp_surv, linewidth = 1) +
+  geom_function(
+    fun = tangent,
+    xlim = tangent_range,
+    linetype = "dashed",
+    color = "steelblue"
+  ) +
+  annotate("point", x = touch_time, y = touch_surv, size = 3) +
+  xlim(0, 3) +
+  labs(x = "Time (t)", y = "Survival probability, S(t)") +
+  theme_bw()
+```
+
+[Survival function](#def-surv-fn) of an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) 1,
+with its [tangent line](@mds:def-tangent-line) at time 1.
+The [slope of](@mds:def-slope) the dashed line is minus the [density](@pds:def-pdf) at time 1.
+
+::::
+
+:::

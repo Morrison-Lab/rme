@@ -62,11 +62,13 @@ This constant hazard implies that the event probability in any short interval de
 
 {{< include _subfiles/parametric-survival-models/_thm-exp-memoryless.qmd >}}
 
-{{< include _subfiles/parametric-survival-models/_prf-exp-memoryless.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/parametric-survival-models/_exm-exp-memoryless.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-weibull-not-memoryless.qmd >}}
 
 {{< slidebreak >}}
 
@@ -83,31 +85,45 @@ This constant hazard implies that the event probability in any short interval de
 The [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) generalizes the exponential distribution by introducing a shape parameter $p > 0$ alongside the scale parameter $\lambda > 0$ [@kalbfleisch2011statistical].
 This flexibility allows the hazard rate to change monotonically over time, accommodating situations where risk increases or decreases as time elapses.
 
-Using the parameterization of @kalbfleisch2011statistical:
+In the parametrization of @kalbfleisch2011statistical, the [density](@pds:def-pdf) for $t > 0$ is:
 
 $$
-\ba
-\pdf(t) &\eqdef \lambda p (\lambda t)^{p-1} \ef{-(\lambda t)^p} && \text{(probability density function for $t \ge 0$)} \\
-\cdf(t) &\eqdef \int_{0}^{t} \pdf(u) du && \text{(cumulative distribution function definition)} \\
-&= \int_{0}^{t} \lambda p (\lambda u)^{p-1} \ef{-(\lambda u)^p} du && \text{(substituting density function)} \\
-&= \sb{ -\ef{-(\lambda u)^p} }_{0}^{t} && \text{(evaluating antiderivative via substitution $w = (\lambda u)^p$)} \\
-&= 1 - \ef{-(\lambda t)^p} && \text{(evaluating limits of integration)} \\
-\surv(t) &\eqdef 1 - \cdf(t) && \text{(survival function definition)} \\
-&= 1 - \paren{1 - \ef{-(\lambda t)^p}} && \text{(substituting cumulative distribution function)} \\
-&= \ef{-(\lambda t)^p} && \text{(simplifying terms)} \\
-\cuhaz(t) &\eqdef -\logf{\surv(t)} && \text{(cumulative hazard function definition)} \\
-&= -\logf{\ef{-(\lambda t)^p}} && \text{(substituting survival function)} \\
-&= (\lambda t)^p && \text{(simplifying logarithm of exponential)} \\
-\haz(t) &\eqdef \deriv{t} \cuhaz(t) && \text{(hazard function definition)} \\
-&= \deriv{t} \paren{ (\lambda t)^p } && \text{(substituting cumulative hazard)} \\
-&= p (\lambda t)^{p-1} \cdot \lambda && \text{(applying power and chain rules of differentiation)} \\
-&= \lambda p (\lambda t)^{p-1} && \text{(rearranging factors)} \\
-\E{T} &\eqdef \int_{0}^{\infty} \surv(t) dt && \text{(expectation formula for non-negative random variable)} \\
-&= \int_{0}^{\infty} \ef{-(\lambda t)^p} dt && \text{(substituting survival function)} \\
-&= \frac{1}{\lambda p} \int_{0}^{\infty} u^{\frac{1}{p}-1} \ef{-u} du && \text{(substituting $u = (\lambda t)^p \implies t = \lambda^{-1} u^{1/p}$)} \\
-&= \lambda^{-1} \cdot \Gamma\paren{1 + \frac{1}{p}} && \text{(applying definition of Gamma function $\Gamma(z)$)}
-\ea
-$$ {#eq-weibull-functions}
+\pdf(t) \eqdef \lambda p (\lambda t)^{p-1} \ef{-(\lambda t)^p} % <!-- check-informal-definitions: allow: the linked definition gives this distribution; this display fixes the parametrization -->
+$$ {#eq-weibull-density}
+
+The linked definition uses one symbol for $\lambda^p$.
+
+@fig-weibull-densities shows how the shape $p$ changes the [density](@pds:def-pdf).
+For $p > 1$, the density rises from 0 to a peak and then falls.
+For $p \leq 1$, it falls from the start.
+
+{{< include _subfiles/parametric-survival-models/_fig-weibull-densities.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-weibull-survfn.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-weibull-survfn.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-weibull-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-weibull-cuhaz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_thm-weibull-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-weibull-props.qmd >}}
+
+{{< slidebreak >}}
 
 ::: callout-note
 Recall from calculus:
@@ -123,11 +139,13 @@ Recall from calculus:
 {{< include _subfiles/parametric-survival-models/_fig-gamma-factorials.qmd >}}
 :::
 
-@fig-weibull-densities shows how the shape $p$ changes the [density](@pds:def-pdf).
-For $p > 1$, the density rises from 0 to a peak and then falls.
-For $p \leq 1$, it falls from the start.
+{{< slidebreak >}}
 
-{{< include _subfiles/parametric-survival-models/_fig-weibull-densities.qmd >}}
+{{< include _subfiles/parametric-survival-models/_thm-weibull-scale-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/parametric-survival-models/_exm-weibull-scale-mean.qmd >}}
 
 ### Properties of Weibull hazard functions
 
@@ -138,10 +156,6 @@ For $p \leq 1$, it falls from the start.
 {{< slidebreak >}}
 
 {{< include _subfiles/parametric-survival-models/_sol-weibull-props.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/parametric-survival-models/_exm-weibull-props.qmd >}}
 
 {{< slidebreak >}}
 

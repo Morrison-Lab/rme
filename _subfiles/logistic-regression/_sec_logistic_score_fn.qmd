@@ -16,6 +16,18 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_thm-d_odds_d_beta_exm-d-odds-d-beta.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-d_odds_d_beta_cor-d_odds_d_beta.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-d_odds_d_beta_exm-cor-d-odds-d-beta.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_thm_logistic_score_comp.qmd >}}
 
 {{< include _subfiles/logistic-regression/_notes-logistic-score-comp.qmd >}}

@@ -1,0 +1,28 @@
+:::{#sol-diff-logodds}
+
+#### Difference in log-odds from the covariates
+
+$$
+\ba
+\red{\difflogodds}
+&\eqdef \red{\logodds(\vx) - \logodds(\vxs)}
+&& \text{(definition of the difference in log-odds)}
+\\
+&= (\vx\cd\vb) - (\vxs\cd\vb)
+&& \text{(linear predictor at each pattern)}
+\\
+&= (\vx\'\vb) - (\pt{\vxs}\vb)
+&& \text{(dot products as matrix products)}
+\\
+&= (\vx\' - \pt{\vxs})\vb
+&& \text{(factor out } \vb\text{)}
+\\
+&= (\vx - \vxs)\'\vb
+&& \text{(transpose of a difference)}
+\\
+&= (\teal{\vx - \vxs})\cdot\vb
+&& \text{(matrix product as a dot product)}
+\ea
+$$ {#eq-diff-logodds-sol}
+
+:::

@@ -1,15 +1,21 @@
 :::{#cor-marginal-slope-nonindep}
 
-#### Marginal slope under an identity link when the covariates are associated
+#### The marginal slope adds a term for the other covariate
 
-Under the assumptions of @thm-marginal-mean-nonindep:
+Under its assumptions,
+@thm-marginal-mean-nonindep implies that
+the [marginal](@pds:def-marginal) [slope](@mds:def-slope) in $\predvar$
+is the slope $\b_\Predvar$ at any one value of $C$,
+plus the [coefficient](#def-linear-predictor) $\b_C$ times the slope $\gamma_\predvar$ that relates the mean of $C$ to $\predvar$:
 
-$$\deriv{x}\Ef{Y|X=x} = \b_X + \b_C \gamma_x$$
+$$\deriv{\predvar}\condE{\Outvar}{\Predvar=\predvar} = \b_\Predvar + \b_C \gamma_\predvar$$ {#eq-marginal-slope-nonindep}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-This proof is the solution to @exr-marginal-model-non-indep, worked in @sol-marginal-model-non-indep.
+This proof is the solution to @exr-marginal-model-non-indep, worked in @sol-marginal-model-non-indep. <!-- check-solution-citations: allow -->
 
 :::

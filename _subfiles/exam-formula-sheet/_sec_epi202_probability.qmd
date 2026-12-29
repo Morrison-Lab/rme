@@ -2,23 +2,23 @@
 
 {{< include _subfiles/probability/_eq_var_lincom.qmd >}}
 
-$$\Expf{\Outvar} = \Expf{\condE{\Outvar}{\Predvar}}$$ {#eq-sheet-total-expectation}
+$$\Expf{Y} = \Expf{\Expf{Y \mid X}}$$
 
-$$\condE{\Outvar}{Z} = \condE{\condE{\Outvar}{\Predvar,Z}}{Z}$$ {#eq-sheet-total-expectation-given-z}
-
-$$
-\ba
-&\Var{\Outvar}
-\\ &= \Expf{\condVar{\Outvar}{\Predvar}} + \Var{\condE{\Outvar}{\Predvar}}
-\ea
-$$ {#eq-sheet-total-variance}
+$$\Expf{Y \mid Z} = \Expf{\Expf{Y \mid X,Z} \mid Z}$$
 
 $$
 \ba
-&\Cov{\Outvar,Z}
-\\ &= \Expf{\condCov{\Outvar}{Z}{\Predvar}}
-\\ &\quad + \Cov{\condE{\Outvar}{\Predvar}, \condE{Z}{\Predvar}}
+\Var{\Outvar} &= \Expf{\condVar{\Outvar}{\Predvar}} \\
+&\quad + \Var{\condE{\Outvar}{\Predvar}}
 \ea
-$$ {#eq-sheet-total-covariance}
+$$ {#eq-formula-total-variance}
+
+$$
+\ba
+&\Cov{\Outvar,Z} \\
+&\quad = \Expf{\condCov{\Outvar}{Z}{\Predvar}} \\
+&\quad + \Cov{\condE{\Outvar}{\Predvar}, \condE{Z}{\Predvar}}
+\ea
+$$ {#eq-formula-total-covariance}
 
 :::

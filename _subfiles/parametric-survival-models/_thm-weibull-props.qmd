@@ -1,7 +1,7 @@
 :::{#thm-weibull-props}
 #### The Weibull log cumulative hazard is linear in log time
 
-If $T$ has a [Weibull distribution](@pds:def-weibull) with [density function](@pds:def-pdf) as in @eq-weibull-functions,
+If $T$ has a [Weibull distribution](@pds:def-weibull) with the [density function](@pds:def-pdf) in @eq-weibull-density,
 then its [log](@mds:def-natural-log) [cumulative hazard](#def-cuhaz) is a [linear function](@mds:def-linear-function) of $\logf{t}$ for $t > 0$,
 with [slope](@mds:def-slope) $p$:
 
@@ -12,7 +12,7 @@ $$ {#eq-weibull-log-cuhaz}
 :::
 
 ::: proof
-@eq-weibull-functions gives the [cumulative hazard](#def-cuhaz).
+@thm-weibull-cuhaz gives the [cumulative hazard](#def-cuhaz).
 Take its [logarithm](@mds:def-natural-log):
 
 $$

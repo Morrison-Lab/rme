@@ -15,8 +15,32 @@ $$ {#eq-mean-squares}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-multilevel-models/_thm-ems-within.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-ems-within.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-multilevel-models/_thm-ems-one-way.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-multilevel-models/_exm-ems-one-way.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_def-mom-vc.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-multilevel-models/_cor-mom-vc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-dyestuff-vc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_rem-negative-variance-estimate.qmd >}}

@@ -1,0 +1,65 @@
+:::{#exm-conditional-or-swap}
+
+#### Reversibility within age groups in the WCGS data
+
+<!-- no-figure: the example compares two equal numbers in each of two age groups, which a table shows -->
+
+Western Collaborative Group Study (`wcgs`) participants [@rosenman1975coronary]
+were followed in a prospective cohort study of coronary heart disease (CHD)
+in 3,154 men aged 39--59.
+The study classified each participant's behavior pattern as
+Type A (urgent, competitive) or Type B (relaxed).
+Let $A$ be CHD by 1969,
+let $B$ be the Type A pattern,
+and let $C$ be membership in one age group.
+
+@tbl-conditional-or-swap gives, for each age group,
+the [estimated](@sds:def-estimate) [odds ratio](#def-OR) of CHD, $\eror(A \given B,C)$,
+and the estimated odds ratio of the Type A pattern, $\eror(B \given A,C)$.
+
+:::{#tbl-conditional-or-swap}
+
+```{r}
+#| label: conditional-or-swap-table
+#| code-fold: true
+wcgs_file <- here::here("Data", "wcgs.rda")
+load(wcgs_file)
+# count CHD cases and non-cases by age group and behavior pattern
+or_by_age <-
+  wcgs |>
+  dplyr::mutate(
+    age_group = dplyr::if_else(age >= 50, "50 to 59", "39 to 49")
+  ) |>
+  dplyr::summarize(
+    .by = age_group,
+    a_e = sum(dibpat == "Type A" & chd69 == "Yes"),
+    a_n = sum(dibpat == "Type A" & chd69 == "No"),
+    b_e = sum(dibpat == "Type B" & chd69 == "Yes"),
+    b_n = sum(dibpat == "Type B" & chd69 == "No")
+  ) |>
+  dplyr::mutate(
+    # odds of CHD, comparing Type A to Type B
+    or_chd = (a_e / a_n) / (b_e / b_n),
+    # odds of Type A, comparing CHD cases to non-cases
+    or_type_a = (a_e / b_e) / (a_n / b_n)
+  ) |>
+  dplyr::arrange(age_group)
+or_by_age_names <- c(
+  "Age", "Type A, CHD", "Type A, no CHD", "Type B, CHD", "Type B, no CHD",
+  "Odds ratio of CHD", "Odds ratio of Type A"
+)
+knitr::kable(or_by_age, digits = 2, col.names = or_by_age_names)
+```
+
+Numbers of men by behavior pattern and coronary heart disease (CHD)
+in each age group of the `wcgs` [data](@sds:def-data-set),
+with two [estimated](@sds:def-estimate) [odds ratios](#def-OR).
+The first compares the [odds](#def-odds) of CHD between Type A and Type B men,
+and the second compares the odds of Type A between men with and without CHD.
+
+:::
+
+In both age groups the two odds ratios are equal,
+as @thm-conditional-OR-swap states.
+
+:::

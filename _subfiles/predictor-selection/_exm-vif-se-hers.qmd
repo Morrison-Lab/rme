@@ -56,8 +56,7 @@ ggplot2::ggplot(bmi_intervals) +
   ggplot2::labs(
     x = "BMI coefficient (mg/dL per kg per square meter)",
     y = "Predictors in the model"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 The [confidence interval](@sds:def-confidence-interval) for the BMI [coefficient](#def-linear-predictor) is wider when waist circumference is in the model.

@@ -39,8 +39,7 @@ ggplot2::ggplot(counties) +
   ggplot2::labs(
     x = "Relative log radon, county",
     y = "Relative log radon,\nmean of its neighbors"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Relative radon in each Minnesota county and the mean for the counties on its borders,

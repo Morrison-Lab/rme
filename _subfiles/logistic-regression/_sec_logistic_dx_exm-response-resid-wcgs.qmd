@@ -2,9 +2,8 @@
 
 #### Response residuals for the WCGS CHD model
 
-We can graph these residuals $e_k$ (@def-response-residual-logistic)
-against the [fitted values](#def-fitted-value)
-$\hat\pi(x_k)$:
+We can plot these [response residuals](#def-response-residual-logistic) $\resid_k$
+against the [fitted values](#def-fitted-value) $\eprob_k$:
 
 ```{r}
 #| code-fold: show

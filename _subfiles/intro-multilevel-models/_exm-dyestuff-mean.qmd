@@ -1,0 +1,17 @@
+:::{#exm-dyestuff-mean}
+
+#### The overall mean of the dyestuff yields
+
+<!-- no-figure: the example computes one number -->
+
+According to @prp-re-mean,
+each of the 30 yields in @exm-dyestuff has the same [mean](@pds:def-expectation) $\mean$.
+The [sample mean](@sds:def-sample-mean) of the yields [estimates](@sds:def-estimate) $\mean$:
+
+```{r}
+#| label: dyestuff-overall-mean
+#| code-fold: show
+mean(Dyestuff$Yield)
+```
+
+:::

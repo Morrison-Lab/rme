@@ -52,8 +52,7 @@ data.frame(
   ggplot2::geom_col(fill = "#1F82C0") +
   ggplot2::geom_text(ggplot2::aes(label = missing), hjust = -0.2) +
   ggplot2::scale_x_continuous(expand = c(0, 0, 0.1, 0)) +
-  ggplot2::labs(x = "Women with a missing value", y = NULL) +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Women with a missing value", y = NULL)
 ```
 
 Missing values in the variables of a [regression model](#def-regression-model) for year 1 LDL in HERS.

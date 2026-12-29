@@ -3,82 +3,75 @@
 $$
 t_k
 \eqdef
-\frac{\eb_k-\b_{k,0}}{\ese{\eb_k}}
-\ddist
-t_{\nobs-p}
-$$ {#eq-sheet-t-statistic}
+\frac{\eb_k-\beta_{k,0}}{\HSE{\eb_k}}
+$$ {#eq-formula-t-statistic}
 
-under $H_0:\b_k=\b_{k,0}$.
-Let $t_k^{\text{obs}}$ be the [observed value](@sds:def-observation) of $t_k$.
-
-Let $t_{\nobs-p,\, 1-\frac{\alpha}{2}}$ be the $1-\frac{\alpha}{2}$ [quantile](@pds:def-quantile-function) of the $t_{\nobs-p}$ [distribution](@sds:def-t-dist).
+Under the [null hypothesis](@sds:def-null-hypothesis) $H_0:\b_k=\b_{k,0}$:
 
 $$
-\text{CI}_{1-\alpha}(\b_k)
-=
-\sb{
+t_k \ddist t_{\nobs-p}
+$$ {#eq-formula-t-null}
+
+Let $t_k^{\text{obs}}$ be the [observed value](@pds:def-realization) of $t_k$.
+
+The $1-\alpha$ [confidence interval](@sds:def-confidence-interval) for $\b_k$ is:
+
+$$
 \eb_k
 \pm
-t_{\nobs-p,\, 1-\frac{\alpha}{2}}
-\ese{\eb_k}
-}
-$$ {#eq-sheet-ci-coef}
+t_{n-p}\paren{1-\frac{\alpha}{2}}
+\HSE{\eb_k}
+$$ {#eq-formula-ci-coef}
 
-Let $T_{\nobs-p}\sim t_{\nobs-p}$.
+Let $T_{n-p}\sim t_{n-p}$.
 
 $$
 \ba
 p\text{-value}
 &=
-2\Prf{\abs{T_{\nobs-p}}\ge \abs{t_k^{\text{obs}}}}
+2\Pr \paren{\abs{T_{n-p}}\ge \abs{t_k^{\text{obs}}}}
 \\
 &=
-2\devof{1}{F_{t_{\nobs-p}}\paren{\abs{t_k^{\text{obs}}}}}
+2\paren{1-F_{t_{n-p}}\paren{\abs{t_k^{\text{obs}}}}}
 \ea
-$$ {#eq-sheet-t-pvalue}
+$$
+
+The $1-\alpha$ confidence interval for $\mean\paren{\vxs}$ is:
 
 $$
 \ba
-&\text{CI}_{1-\alpha}\paren{\mean\paren{\vxs}}
-\\ &= \sb{
-\emean\paren{\vxs}
-\pm
-t_{\nobs-p,\, 1-\frac{\alpha}{2}}
-\ese{\emean\paren{\vxs}}
-}
+&\emean\paren{\vxs} \\
+&\pm t_{\nobs-p}\devof{1}{\frac{\siglevel}{2}} \eSEf{\emean\paren{\vxs}}
 \ea
-$$ {#eq-sheet-ci-mean}
+$$ {#eq-formula-ci-mean}
 
-Let $\Outvar^*$ be a [new observation](@pds:def-new-observation)
+$Y^*$ denotes a new observation
 (not in the training data),
 with corresponding covariate pattern $\vxs$.
-Let $\est{\Outvar}^* \eqdef \emean\paren{\vxs}$.
+Let $\hat{Y}^* \eqdef \hat{\mu}\paren{\vxs}$.
+
+The $1-\alpha$ [prediction interval](@sds:def-prediction-interval) for $\Outvar^*$ given $\vxs$ is:
 
 $$
 \ba
-&\text{PI}_{1-\alpha}\paren{\Outvar^* \given \vxs}
-\\ &= \sb{
-\est{\Outvar}^*
-\pm
-t_{\nobs-p,\, 1-\frac{\alpha}{2}}
-\ese{\Outvar^*-\est{\Outvar}^*}
-}
+&\hat{\Outvar}^* \\
+&\pm t_{\nobs-p}\devof{1}{\frac{\siglevel}{2}} \eSEf{\Outvar^*-\hat{\Outvar}^*}
 \ea
-$$ {#eq-sheet-pi}
+$$ {#eq-formula-pi}
 
 $$
 \ba
-&\ese{\Outvar^*-\est{\Outvar}^*}
-\\ &= \es\sqrt{1 + \qform{\inv{\tprod{\mX}{\mX}}}{\paren{\vxs}}}
+&\eSEf{\Outvar^*-\hat{\Outvar}^*} \\
+&= \es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
 \ea
-$$ {#eq-sheet-se-prediction-error}
+$$ {#eq-formula-pi-se}
 
 $$
 \ba
-&\Var{\Outvar^* - \est{\Outvar}^*}
-\\ &= \sigma^2\paren{1 + \qform{\inv{\tprod{\mX}{\mX}}}{\paren{\vxs}}} % <!-- check-macro-expansions: allow: this is a product, not a variance function of the bracketed quantity -->
+&\Var{\Outvar^* - \hat{\Outvar}^*} \\
+&= \resvar + \resvar \cd \tp{(\vxs)}(\mX'\mX)^{-1}\vxs
 \ea
-$$ {#eq-sheet-var-prediction-error}
+$$ {#eq-formula-pi-variance}
 
 Let $\hat{\Sigma} \eqdef \eVar{\eb} = \es^2(\mX'\mX)^{-1}$.
 

@@ -45,7 +45,8 @@ $$ {#eq-zinf-total-probability}
 where
 $$
 \ba
-\condPr{\Outvar=\outvar, Z=z}{\vX=\vx, T=t}
+&\condPr{\Outvar=\outvar, Z=z}{\vX=\vx, T=t}
+\\
 &= \condPr{\Outvar=\outvar}{Z=z, \vX=\vx, T=t} \condPr{Z=z}{\vX=\vx} \\
 &\quad \text{(with } Z \ind T \given \vX\text{)}
 \ea

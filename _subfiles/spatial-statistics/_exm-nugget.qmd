@@ -44,8 +44,7 @@ ggplot2::ggplot(nugget_grid) +
   ggplot2::labs(
     x = "Distance (km)", y = "Correlation",
     colour = "Nugget", linetype = "Nugget"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Exponential correlation functions](#def-exponential-correlation) with $\rho = 50$ km,

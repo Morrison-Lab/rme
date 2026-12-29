@@ -2,13 +2,17 @@
 
 {{< include _subfiles/logistic-regression/_def-expit.qmd >}}
 
-{{< include _subfiles/logistic-regression/_sec_expit-after-def.qmd >}}
-
 {{< slidebreak >}}
 
 @fig-expit-plot graphs the [expit function](#def-expit).
 
 {{< include _subfiles/logistic-regression/_fig-expit-plot.qmd >}}
+
+{{< include _subfiles/logistic-regression/_sec_expit-after-def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-expit-numeric.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,57 @@
+::: {#exm-weibull-scale-mean}
+#### Mean time to relapse for shape 2
+
+In @exm-weibull-survfn, take the shape $p = 2$.
+@thm-weibull-scale-mean gives the [mean](@pds:def-expectation) time to relapse:
+
+$$
+\ba
+\E{T}
+&= \frac{1}{0.1} \, \gammafn\paren{1 + \frac{1}{2}}
+&& \text{(Weibull mean)}
+\\
+&= 10 \, \gammafn(1.5)
+&& \text{(simplify)}
+\\
+&\approx 8.86
+&& \text{(evaluate the gamma function)}
+\ea
+$$ {#eq-exm-weibull-scale-mean}
+
+@fig-exm-weibull-scale-mean shows how the mean changes with the shape.
+
+:::: {#fig-exm-weibull-scale-mean}
+
+```{r}
+#| label: exm-weibull-scale-mean-curve
+#| code-fold: true
+#| fig-alt: >
+#|   The mean time to relapse in months against the shape from 0.5 to 5.
+#|   The curve falls from 20 at shape 0.5 to 10 at shape 1,
+#|   is lowest near shape 2, and then rises slowly.
+#|   A dot marks shape 2, at about 8.9 months.
+library(ggplot2)
+weibull_mean <- function(shape) gamma(1 + 1 / shape) / 0.1
+mean_at_two <- weibull_mean(2)
+
+ggplot() +
+  geom_function(fun = weibull_mean) +
+  annotate("point", x = 2, y = mean_at_two, size = 3) +
+  xlim(0.5, 5) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Shape, p",
+    y = "Mean time to relapse (months)"
+  ) +
+  theme_bw()
+```
+
+[Mean](@pds:def-expectation) of a [Weibull distribution](@pds:def-weibull) with $\lambda = 0.1$ per month,
+for shapes $p$ from 0.5 to 5.
+The dot is at $p = 2$.
+
+::::
+
+The dot is at a mean of `r round(mean_at_two, 2)` months.
+
+:::

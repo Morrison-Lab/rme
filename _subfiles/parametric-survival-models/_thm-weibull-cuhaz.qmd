@@ -1,0 +1,35 @@
+:::{#thm-weibull-cuhaz}
+#### The Weibull cumulative hazard is a power of time
+
+Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) $\pdf(t)$ in @eq-weibull-density.
+For $t \ge 0$, its [cumulative hazard](#def-cuhaz) is:
+
+$$
+\cuhaz(t) = (\lambda t)^p
+$$ {#eq-weibull-cuhaz}
+
+:::
+
+::: proof
+
+$$
+\ba
+\cuhaz(t)
+&= -\logf{\surv(t)}
+&& \text{(cumulative hazard from survival)}
+\\
+&= -\logf{\ef{-(\lambda t)^p}}
+&& \text{(Weibull survival function)}
+\\
+&= -\paren{-(\lambda t)^p}
+&& \text{(log undoes the exponential)}
+\\
+&= (\lambda t)^p
+&& \text{(cancel the signs)}
+\ea
+$$ {#eq-prf-weibull-cuhaz}
+
+The first step solves the [survival function written with the cumulative hazard](#cor-surv-int-haz)
+for the [cumulative hazard](#def-cuhaz).
+The second step uses @thm-weibull-survfn.
+:::

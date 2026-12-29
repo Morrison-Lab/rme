@@ -1,26 +1,27 @@
 :::{#exm-random-effect}
 #### Patient random effects
+<!-- no-figure: the example computes one interval -->
 
 Suppose each of 20 patients has their systolic blood pressure measured several times,
-and patient $i$'s mean blood pressure is $\mu + \alpha_i$,
-with $\mu = 120$ mmHg and patient random effects
+and patient $i$'s [mean](@pds:def-expectation) blood pressure is $\mean + \alpha_i$,
+with $\mean = 120$ mmHg and patient [random effects](#def-random-effect)
 $\alpha_i \siid \ndist{0, \sigma_\alpha^2}$, with $\sigma_\alpha = 10$ mmHg.
-About 95% of a normal distribution lies within 1.96 standard deviations of its mean,
-so about 95% of patients in the population have mean blood pressures between:
+About 95% of a [Gaussian distribution](@pds:def-normal) lies within 1.96 [standard deviations](@pds:def-sd) of its mean,
+so about 95% of patients in the [population](@sds:def-population) have mean blood pressures between
 
 $$
-\begin{aligned}
-\mu \pm 1.96\,\sigma_\alpha
+\ba
+\mean \pm 1.96\,\sigma_\alpha
 &= 120 \pm 1.96 \cdot 10
-&& \text{(substitute $\mu$ and $\sigma_\alpha$)}\\
-&= 120 \pm 19.6
-&& \text{(multiply)}\\
-&= [100.4, 139.6]
+&& \text{(substitute } \mean \text{ and } \sigma_\alpha \text{)}
+\\ &= 120 \pm 19.6
+&& \text{(multiply)}
+\\ &= \sb{100.4, 139.6}
 && \text{(add and subtract)}
-\end{aligned}
-$$
+\ea
+$$ {#eq-exm-random-effect}
 
-The quantity this model is built to estimate is $\sigma_\alpha$,
+The quantity this model is built to [estimate](@sds:def-estimate) is $\sigma_\alpha$,
 which describes all patients in the population,
 not only the 20 patients who happen to be in the study.
 :::

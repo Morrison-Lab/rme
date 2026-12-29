@@ -3,9 +3,11 @@
 **Odds to probability** ([thm](#thm-odds-to-prob))
 $$\pi = \frac{\odds}{1+\odds}$$
 
-**Inverse-odds function** ([def](#def-inv-odds); recovers probability by [cor](#cor-invodds-pi))
-$$\invoddsf{\odds} \eqdef \frac{\odds}{1 + \odds},
-\qquad \prob = \invoddsf{\odds}$$
+**[Inverse-odds function](#def-inv-odds)**
+$$\invoddsf{\odds} = \frac{\odds}{1 + \odds}$$ {#eq-summary-inv-odds}
+
+[Inverse-odds recovers probability](#cor-invodds-pi)
+$$\prob = \invoddsf{\odds}$$ {#eq-summary-invodds-pi}
 
 **Simplified inverse-odds** ([lem](#lem-invodds-simplified))
 $$\invoddsf{\odds} = \frac{1}{1+\odds^{-1}} = (1+\odds^{-1})^{-1}$$

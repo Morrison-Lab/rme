@@ -1,0 +1,21 @@
+:::{#thm-or-swap}
+
+#### Swapping the outcome and the condition does not change an odds ratio
+
+Let $A$ and $B$ be two [events](@pds:def-event)
+whose four combinations ($A$ or not, with $B$ or not)
+all have positive [probability](@pds:def-probability).
+Then the [odds ratio](#def-OR) of $A$ comparing $B$ with not $B$
+equals the odds ratio of $B$ comparing $A$ with not $A$:
+
+$$\ror(A \given B) = \ror(B \given A)$$ {#eq-or-swap}
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof}
+
+{{< include _subfiles/logistic-regression/_prf-OR-reversible.qmd >}}
+
+:::

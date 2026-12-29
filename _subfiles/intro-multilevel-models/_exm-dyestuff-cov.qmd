@@ -1,0 +1,16 @@
+:::{#exm-dyestuff-cov}
+
+#### Covariance between two dyestuff preparations
+
+<!-- no-figure: the example adds two numbers -->
+
+Suppose, for illustration, that the true [variance](@pds:def-variance) between batches in @exm-dyestuff is $\sigma_\alpha^2 = 1764$
+and that the true variance within a batch is $\sigma^2 = 2451$.
+These numbers are the [estimates](@sds:def-estimate) that @exm-dyestuff-vc derives from the same yields, rounded to [integers](@mcs:def-integers). <!-- check-forward-crossrefs: allow: the numbers are supposed here, and the example that estimates them needs this theorem -->
+With these values, @thm-re-cov gives:
+
+- the variance of one preparation's yield is $1764 + 2451 = 4215$;
+- the [covariance](@pds:def-cov) of two preparations from the same batch is $1764$;
+- the covariance of two preparations from different batches is $0$.
+
+:::

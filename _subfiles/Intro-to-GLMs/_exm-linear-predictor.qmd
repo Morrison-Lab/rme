@@ -41,8 +41,7 @@ doses |>
   ggplot2::aes(x = dose, y = eta) +
   ggplot2::geom_line() +
   ggplot2::geom_point(data = dose_of_interest, size = 3) +
-  ggplot2::labs(x = "Dose", y = "Linear predictor") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Dose", y = "Linear predictor")
 ```
 
 The [linear predictor](#def-linear-predictor) with [coefficients](#def-linear-predictor) $\b_0 = -60$ and $\b_1 = 34$.

@@ -1,0 +1,11 @@
+:::{#def-diff-covs}
+
+#### Difference in covariate patterns
+
+The **difference in covariate patterns** between $\vx$ and $\vxs$,
+denoted $\diffvx$,
+is the [covariate pattern](@sds:def-covariate-pattern) $\vx$ minus the covariate pattern $\vxs$:
+
+$$\teal{\diffvx} \eqdef \teal{\vx - \vxs}$$ {#eq-def-diff-covs}
+
+:::

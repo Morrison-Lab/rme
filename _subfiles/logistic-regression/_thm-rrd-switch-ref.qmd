@@ -1,16 +1,19 @@
 :::{#thm-rrd-switch-ref}
 
-#### Switching the reference group in a relative risk difference
+#### Switching the reference group inverts one plus the relative risk difference
 
-For nonzero probabilities $\pi_1$ and $\pi_2$,
-the relative risk difference with the reference group switched is:
+For nonzero [probabilities](@pds:def-probability) $\prob_1$ and $\prob_2$,
+take the [relative risk difference](#def-RRD) with $\prob_2$ as the reference,
+and add 1.
+The relative risk difference with $\prob_1$ as the reference
+is the [reciprocal](@mcs:def-reciprocal) of that number, minus 1:
 
-$$\xi(\pi_2,\pi_1) = \inv{\xi(\pi_1,\pi_2) + 1} - 1$$
+$$\xi(\prob_2,\prob_1) = \invp{\xi(\prob_1,\prob_2) + 1} - 1$$ {#eq-rrd-switch-ref}
 
 :::
 
 ::: proof
 
-This proof is the solution to @exr-change-ref-group, worked in @sol-change-ref-group.
+This proof is the solution to @exr-change-ref-group-rrd, worked in @sol-change-ref-group-rrd. <!-- check-solution-citations: allow -->
 
 :::

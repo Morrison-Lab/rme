@@ -1,0 +1,139 @@
+:::{#sol-interaction-coef}
+
+#### The interaction coefficient is the difference between two slopes
+
+$\regcoef_{AM}$ is the [difference](@mds:def-signed-difference) between males and females
+in the [slope of](@mds:def-slope) [mean](@pds:def-expectation) birthweight with respect to gestational age.
+
+The [slope](@mds:def-slope) among males is:
+
+$$
+\ba
+\deriv{a}\mean(1,a)
+&= \deriv{a}\paren{\regcoef_0 + \regcoef_M \cdot 1 + \teal{\regcoef_A} \cdot a + \red{\regcoef_{AM}} \cdot 1 \cdot a}
+\\ &\quad \text{(the model)}
+\\
+&= \deriv{a}\regcoef_0 + \deriv{a}\paren{\regcoef_M \cdot 1} + \deriv{a}\paren{\teal{\regcoef_A} \cdot a} + \deriv{a}\paren{\red{\regcoef_{AM}} \cdot 1 \cdot a}
+\\ &\quad \text{(linearity)}
+\\
+&= 0 + 0 + \teal{\regcoef_A} + \red{\regcoef_{AM}}
+\\ &\quad \text{(differentiate each term)}
+\\
+&= \teal{\regcoef_A} + \red{\regcoef_{AM}}
+\\ &\quad \text{(drop the zeros)}
+\ea
+$$ {#eq-lm-interact-deriv-males}
+
+The slope among females is:
+
+$$
+\ba
+\deriv{a}\mean(0,a)
+&= \deriv{a}\paren{\regcoef_0 + \regcoef_M \cdot 0 + \teal{\regcoef_A} \cdot a + \red{\regcoef_{AM}} \cdot 0 \cdot a}
+\\ &\quad \text{(the model)}
+\\
+&= \deriv{a}\paren{\regcoef_0 + \teal{\regcoef_A} \cdot a}
+\\ &\quad \text{(drop the zeros)}
+\\
+&= \deriv{a}\regcoef_0 + \deriv{a}\paren{\teal{\regcoef_A} \cdot a}
+\\ &\quad \text{(linearity)}
+\\
+&= 0 + \teal{\regcoef_A}
+\\ &\quad \text{(differentiate each term)}
+\\
+&= \teal{\regcoef_A}
+\\ &\quad \text{(drop the zero)}
+\ea
+$$ {#eq-lm-interact-deriv-females}
+
+Subtract:
+
+$$
+\ba
+\deriv{a}\mean(1,a) - \deriv{a}\mean(0,a)
+&= \paren{\teal{\regcoef_A} + \red{\regcoef_{AM}}} - \teal{\regcoef_A}
+&& \text{(substitute both slopes)}
+\\
+&= \red{\regcoef_{AM}}
+&& \text{(cancel } \teal{\regcoef_A} \text{)}
+\ea
+$$ {#eq-lm-interact-deriv-diff}
+
+{{< slidebreak >}}
+
+The same slopes are differences in mean birthweight between babies one week apart in gestational age.
+Among males:
+
+$$
+\ba
+&\condE{\Outvar}{M=1, A=a+1} - \condE{\Outvar}{M=1, A=a}
+\\
+&= \paren{\regcoef_0 + \regcoef_M \cdot 1 + \teal{\regcoef_A} \cdot (a+1) + \red{\regcoef_{AM}} \cdot 1 \cdot (a+1)}
+\\ &\quad - \paren{\regcoef_0 + \regcoef_M \cdot 1 + \teal{\regcoef_A} \cdot a + \red{\regcoef_{AM}} \cdot 1 \cdot a}
+\\ &\quad \text{(substitute into the model)}
+\\
+&= \teal{\regcoef_A} \cdot (a+1) - \teal{\regcoef_A} \cdot a + \red{\regcoef_{AM}} \cdot (a+1) - \red{\regcoef_{AM}} \cdot a
+\\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_M \text{)}
+\\
+&= \teal{\regcoef_A} \cdot \paren{(a+1) - a} + \red{\regcoef_{AM}} \cdot \paren{(a+1) - a}
+\\ &\quad \text{(factor out each coefficient)}
+\\
+&= \teal{\regcoef_A} + \red{\regcoef_{AM}}
+\\ &\quad \text{(simplify } (a+1) - a = 1 \text{)}
+\ea
+$$ {#eq-lm-interact-slope-males}
+
+Among females:
+
+$$
+\ba
+&\condE{\Outvar}{M=0, A=a+1} - \condE{\Outvar}{M=0, A=a}
+\\
+&= \paren{\regcoef_0 + \regcoef_M \cdot 0 + \teal{\regcoef_A} \cdot (a+1) + \red{\regcoef_{AM}} \cdot 0 \cdot (a+1)}
+\\ &\quad - \paren{\regcoef_0 + \regcoef_M \cdot 0 + \teal{\regcoef_A} \cdot a + \red{\regcoef_{AM}} \cdot 0 \cdot a}
+\\ &\quad \text{(substitute into the model)}
+\\
+&= \paren{\regcoef_0 + \teal{\regcoef_A} \cdot (a+1)} - \paren{\regcoef_0 + \teal{\regcoef_A} \cdot a}
+\\ &\quad \text{(drop the zeros)}
+\\
+&= \teal{\regcoef_A} \cdot (a+1) - \teal{\regcoef_A} \cdot a
+\\ &\quad \text{(cancel } \regcoef_0 \text{)}
+\\
+&= \teal{\regcoef_A} \cdot \paren{(a+1) - a}
+\\ &\quad \text{(factor out } \teal{\regcoef_A} \text{)}
+\\
+&= \teal{\regcoef_A}
+\\ &\quad \text{(simplify } (a+1) - a = 1 \text{)}
+\ea
+$$ {#eq-lm-interact-slope-females}
+
+Subtract:
+
+$$
+\ba
+&\paren{\condE{\Outvar}{M=1, A=a+1} - \condE{\Outvar}{M=1, A=a}}
+\\ &\quad - \paren{\condE{\Outvar}{M=0, A=a+1} - \condE{\Outvar}{M=0, A=a}}
+\\
+&= \paren{\teal{\regcoef_A} + \red{\regcoef_{AM}}} - \teal{\regcoef_A}
+\\ &\quad \text{(substitute both differences)}
+\\
+&= \red{\regcoef_{AM}}
+\\ &\quad \text{(cancel } \teal{\regcoef_A} \text{)}
+\ea
+$$ {#eq-lm-interact-slope-diff}
+
+Both versions give $\regcoef_{AM}$:
+
+$$
+\ba
+\red{\regcoef_{AM}}
+&= \deriv{a}\mean(1,a) - \deriv{a}\mean(0,a)
+\\ &\quad \text{(difference in slopes)}
+\\
+&= \paren{\condE{\Outvar}{M=1, A=a+1} - \condE{\Outvar}{M=1, A=a}}
+\\ &\quad - \paren{\condE{\Outvar}{M=0, A=a+1} - \condE{\Outvar}{M=0, A=a}}
+\\ &\quad \text{(difference in one-week differences)}
+\ea
+$$ {#eq-lm-interact-coef}
+
+:::

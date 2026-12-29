@@ -100,8 +100,7 @@ ggplot2::ggplot(link_means) +
   ggplot2::geom_line() +
   ggplot2::geom_point(data = link_points, size = 3) +
   ggplot2::facet_wrap("link", scales = "free_y") +
-  ggplot2::labs(x = "Linear predictor", y = "Mean of the outcome") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Linear predictor", y = "Mean of the outcome")
 ```
 
 [Inverse links](#def-inverse-link) of the [log link](#def-link-function) (left) and the [logit link](#def-link-function) (right).

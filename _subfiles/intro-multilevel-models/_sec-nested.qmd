@@ -24,8 +24,6 @@ not by $\text{MS}_E$.
 
 {{< include _subfiles/intro-multilevel-models/_thm-nested-re-cov.qmd >}}
 
-{{< include _subfiles/intro-multilevel-models/_prf-nested-re-cov.qmd >}}
-
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-multilevel-models/_exm-nested-re-cov.qmd >}}

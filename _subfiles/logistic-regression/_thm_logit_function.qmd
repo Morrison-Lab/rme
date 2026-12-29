@@ -1,6 +1,14 @@
 :::{#thm-logit-function}
-#### Expanded expression for logit
-$$\logit(\prob) = \logf{\frac{\prob}{1-\prob}}$${#eq-logit}
+
+#### The logit function is the log of the probability divided by one minus the probability
+
+For a [probability](@pds:def-probability) $\prob$ that is neither 0 nor 1,
+the [logit function](#def-logit-fn) is the [natural logarithm](@mds:def-natural-log)
+of $\prob$ divided by $1 - \prob$:
+
+$$
+\logitf{\prob} = \logf{\frac{\prob}{1-\prob}}
+$$ {#eq-logit}
 
 :::
 

@@ -8,9 +8,9 @@ multiplied by the observed number of events, $D_j$, <!-- check-term-links: allow
 minus the subject's [cumulative hazard](#def-cuhaz) at the [follow-up](@mds:def-follow-up) time:
 
 $$
-\underbrace{\deriv{\vb} \llikf{\vb, \blue{\haz_0}}}_{p \times 1}
+\underbrace{\deriv{\vb} \llikf{\vb, \teal{\haz_0}}}_{p \times 1}
 = \sumjn
-\underbrace{\devof{D_j}{\blue{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}}_{1 \times 1}
+\underbrace{\devof{D_j}{\teal{\cuhaz_0(\Outvar_j)} \red{\hazfactor(\vx_j)}}}_{1 \times 1}
 \dims{\vx_j}{p \times 1}
 $$ {#eq-ph-full-score}
 :::

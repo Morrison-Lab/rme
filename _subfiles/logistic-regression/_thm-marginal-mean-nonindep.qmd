@@ -1,17 +1,28 @@
 :::{#thm-marginal-mean-nonindep}
 
-#### Marginal mean under an identity link when the covariates are associated
+#### An identity link keeps the marginal mean linear
 
-In the identity-link model of @eq-or-objections-identity-model,
-suppose $\Ef{C|X=x} = \gamma_0 + \gamma_x x$.
-Then:
+Suppose that the [risk](#def-risk-epi) of a [binary outcome](@sds:def-binary-var) $\Outvar$
+follows the [identity-link](#def-link-function) model of @eq-or-objections-identity-model,
+with [covariates](#def-predictors) $\Predvar$ and $C$.
+Suppose also that the [conditional mean](@pds:def-cond-expectation) of $C$ is linear in $\predvar$,
+with [intercept term](@mds:def-intercept-term) $\gamma_0$ and [slope](@mds:def-slope) $\gamma_\predvar$:
 
-$$\Ef{Y|X=x} = (\eta_0 + \b_C \gamma_0) + (\b_X + \b_C \gamma_x) x$$
+$$\condE{C}{\Predvar=\predvar} = \gamma_0 + \gamma_\predvar \predvar$$ {#eq-marginal-mean-nonindep-assumption}
+
+Then the conditional mean of $\Outvar$ given $\Predvar = \predvar$ alone is also linear in $\predvar$:
+
+$$
+\condE{\Outvar}{\Predvar=\predvar}
+= (\eta_0 + \b_C \gamma_0) + (\b_\Predvar + \b_C \gamma_\predvar) \predvar
+$$ {#eq-marginal-mean-nonindep}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
-This proof is the solution to @exr-marginal-model-non-indep, worked in @sol-marginal-model-non-indep.
+This proof is the solution to @exr-marginal-model-non-indep, worked in @sol-marginal-model-non-indep. <!-- check-solution-citations: allow -->
 
 :::

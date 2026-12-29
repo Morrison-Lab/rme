@@ -4,7 +4,7 @@
 Consider a clinical trial that follows patients from the end of cancer [treatment](@pds:def-exposure) to relapse,
 with time $t$ in months.
 Suppose the time to relapse has a [Weibull distribution](@pds:def-weibull) with $\lambda = 0.1$.
-Put this value into the [hazard function](#def-hazard) in @eq-weibull-functions.
+Put this value into the [hazard function](#def-hazard) in @thm-weibull-haz.
 For three shapes $p$, the result is:
 
 $$

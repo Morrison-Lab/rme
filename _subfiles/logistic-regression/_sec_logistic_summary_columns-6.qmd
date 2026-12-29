@@ -1,9 +1,11 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
 **Logistic regression** ([def](#def-logistic-regression))
-
-$$\Outvar_i \given \vX_i \simind \Ber(\pi(\vX_i))$$ {#eq-summary-logistic-dist}
-
-$$\logitf{\pi(\vx)} = \tprod{\vx}{\vb}$$ {#eq-summary-logistic-link}
+$$
+\ba
+\Outvar_i|\vX_i &\simind \Ber(\pi(\vX_i)) \\
+\logitf{\pi(\vx)} &= \tprod{\vx}{\vb}
+\ea
+$$ {#eq-summary-logistic-model}
 
 :::

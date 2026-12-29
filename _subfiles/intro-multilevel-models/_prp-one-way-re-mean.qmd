@@ -1,0 +1,36 @@
+:::{#prp-re-mean}
+
+#### Every observation has the same mean in the one-way random-effects model
+
+In the [one-way random-effects model](#def-one-way-re),
+the [mean](@pds:def-expectation) of every [observation](@sds:def-observation)
+is the overall mean $\mean$:
+
+$$
+\E{\Outvar_{ij}} = \mean
+$$ {#eq-re-mean}
+
+:::
+
+::: proof
+
+$$
+\ba
+\E{\Outvar_{ij}}
+&= \E{\mean + \alpha_i + \epsilon_{ij}}
+&& \text{(definition of the model)}
+\\
+&= \mean + \E{\alpha_i} + \E{\epsilon_{ij}}
+&& \text{(linearity of expectation)}
+\\
+&= \mean + 0 + 0
+&& \text{(both have mean zero)}
+\\
+&= \mean
+&& \text{(simplify)}
+\ea
+$$ {#eq-re-cov-proof-1}
+
+The second step uses [linearity of expectation](@pds:thm-linearity-expectation).
+
+:::

@@ -2,25 +2,24 @@
 
 The residual deviance is a general concept that applies to all [GLMs](#def-glm),
 including Gaussian linear regression.
-For any GLM, the residual deviance (@def-deviance) is:
+For any GLM, the [residual deviance](#def-deviance) is:
 
-$$D = 2(\llik_{\text{sat}} - \llik(\hat\beta))$$ {#eq-deviance-general}
+$$D = 2\devof{\satllik}{\llikf{\evb}}$$ {#eq-deviance-general}
 
-where $\llik_{\text{sat}}$ is the log-likelihood of the saturated model (@def-saturated-model)
-and $\llik(\hat\beta)$ is the log-likelihood of the fitted model.
-However, this formula simplifies differently depending on the distribution family,
-and the resulting test statistics have different null distributions.
+where $\satllik$ is the maximized [log-likelihood](@sds:def-loglik) of the [saturated model](#def-saturated-model)
+and $\llikf{\evb}$ is the maximized log-likelihood of the [fitted model](@sds:def-fitted-model).
+However, @eq-deviance-general simplifies differently for each [distribution](@pds:def-distribution) family,
+and the resulting [test statistics](@sds:def-test-statistic) have different null distributions.
 
 #### Gaussian linear regression deviance
 
-From the [Gaussian log-likelihood](Linear-models-overview.qmd#eq-linreg-loglik), the Gaussian log-likelihood is:
+The maximized [Gaussian log-likelihood](Linear-models-overview.qmd#eq-linreg-loglik) is:
 
 $$
-\llik(\hat\beta, \hat\sigma^2)
-= -\frac{n}{2}\log(2\pi\hat\sigma^2)
-- \frac{1}{2\hat\sigma^2}
-  \sumin (y_i - \hat{y}_i)^2
-$$
+\llikf{\evb, \evarpar}
+= -\frac{\nobs}{2}\logf{2\pi\evarpar}
+- \frac{1}{2\evarpar} \sumin \sqf{\outvar_i - \eoutvar_i}
+$$ {#eq-gaussian-max-loglik}
 
 The [saturated model](#def-saturated-model) has the same form, with its own [residual sum of squares](@sds:def-rss).
 
@@ -118,11 +117,17 @@ the [deviance](#def-deviance) does **not** simplify to a function of [residual s
 The formula depends on the distribution family:
 
 **Poisson:**
+Let $\emean_i$ be the [fitted value](#def-fitted-value) of the [count](@sds:def-count) $\outvar_i$.
+The deviance is:
 
 $$
 D = 2\sumin
-\sb{y_i \log\!\paren{\frac{y_i}{\hat\mu_i}} - (y_i - \hat\mu_i)}
-$$
+\sb{\outvar_i \logf{\frac{\outvar_i}{\emean_i}} - \devof{\outvar_i}{\emean_i}}
+$$ {#eq-poisson-deviance}
+
+If the model has an [intercept term](#def-linear-predictor),
+the [differences](@mds:def-signed-difference) $\outvar_i - \emean_i$ add up to zero,
+and [only the log terms are left](#thm-pois-deviance). <!-- check-forward-crossrefs: allow: names where the simpler formula is proved -->
 
 **Binomial:**
 Let $\outvar_i$ be the number of successes among the $\nobs_i$ trials in group $i$,
@@ -140,6 +145,8 @@ D = 2\sumin
 + (\nobs_i - \outvar_i)\logf{\frac{\nobs_i - \outvar_i}{\nobs_i - \emean_i}}}
 $$ {#eq-binomial-deviance}
 
+This formula is [proved from grouped counts](@sds:thm-saturated-deviance) for [logistic regression](#def-logistic-regression). <!-- check-forward-crossrefs: allow: names the model that the linked proof covers -->
+
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-binomial-deviance.qmd >}}
@@ -148,10 +155,11 @@ $$ {#eq-binomial-deviance}
 
 For Poisson and Binomial models, the dispersion parameter $\phi = 1$ is **fixed**
 rather than estimated.
-Consequently, the difference in deviances between two nested models
-follows an approximate $\chi^2$ distribution:
+Consequently, if the smaller of two [nested models](@sds:def-nested-regression-models) is correct,
+the [difference](@mds:def-signed-difference) between their [deviances](#def-deviance)
+[approximately follows](@sds:cor-deviance-drop-distribution) a [$\chi^2$ distribution](@sds:def-chi-square-dist):
 
-$$D_1 - D_2 \;\dot \sim\; \chi^2_{p_2 - p_1}$$
+$$D_1 - D_2 \dsim \chi^2_{p_2 - p_1}$$ {#eq-deviance-difference-chisq}
 
 This asymptotic result replaces the exact F-test used for Gaussian models.
 
@@ -182,8 +190,10 @@ When there are replicates ($q < n$), the saturated model constrains all
 observations sharing a covariate pattern to have the same mean,
 but places no constraint on means across different patterns.
 
-Deviance is always measured relative to the **saturated model**,
-not the subject-specific saturated model.
+Our [deviance](#def-deviance) uses the [saturated model](#def-saturated-model),
+not the [subject-specific saturated model](#def-subject-specific-saturated-model).
+R's `deviance()` uses the subject-specific one for ungrouped binary [data](@sds:def-data-set),
+as @thm-ungrouped-binary-deviance describes. <!-- check-forward-crossrefs: allow: warns the reader where R departs from this definition -->
 
 {{< slidebreak >}}
 
@@ -196,9 +206,9 @@ the saturated model fits $\hat\mu_k = \bar{y}_k$ for each pattern $k$,
 so its residual sum of squares equals the **within-group (pure error) SS**:
 
 $$
-\text{RSS}_{\text{sat}}
-= \sum_{k=1}^q \sum_{i: \vx_i = \vx_k} (y_i - \bar{y}_k)^2
-$$
+\RSS_{\mathrm{sat}}
+= \sumto{k}{q} \sum_{i: \vx_i = \vx_k} \sqf{\outvar_i - \outbar_k}
+$$ {#eq-within-pattern-rss}
 
 This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with
 different response values.
@@ -223,42 +233,39 @@ deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (variance times deviance)
 For a Binomial GLM fit to data **grouped by covariate pattern**
 (with $y_k$ events and $n_k$ observations for pattern $k$),
 the saturated model sets $\hat\pi_k^{\text{sat}} = y_k / n_k$ for each pattern $k$.
-R's `deviance()` correctly computes $2(\llik_{\text{sat}} - \llik(\hat\beta))$
+R's `deviance()` correctly computes $2\devof{\satllik}{\llikf{\evb}}$
 using this grouping:
 
 $$
-D = 2\sum_{k=1}^q
+D = 2\sumto{k}{q}
 \sb{
-  y_k \log\!\paren{\frac{y_k / n_k}{\hat\pi_k}}
-  + (n_k - y_k)\log\!\paren{\frac{1 - y_k/n_k}{1 - \hat\pi_k}}
+  \outvar_k \logf{\frac{\outvar_k / \groupsize{k}}{\est{\pi}_k}}
+  + \devof{\groupsize{k}}{\outvar_k}\logf{\frac{1 - \outvar_k/\groupsize{k}}{1 - \est{\pi}_k}}
 }
-$$
+$$ {#eq-grouped-binomial-deviance}
 
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-4.qmd >}}
 
-When binomial data is **ungrouped** (individual Bernoulli observations, $n_i = 1$),
-R uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as its reference ---
-assigning $\hat\pi_i = y_i \in \{0, 1\}$ to each individual observation.
-Since each predicted probability is exactly 0 or 1,
-every Bernoulli likelihood contribution equals 1,
-and hence $\llik_{\text{ss}} = 0$.
-Thus R's `deviance()` returns $-2\llik(\hat\beta)$.
+When the binomial [data](@sds:def-data-set) are ungrouped, with one [binary outcome](@sds:def-binary-var) per [observation](@sds:def-observation),
+R uses the [subject-specific saturated model](#def-subject-specific-saturated-model) as its reference.
 
-We can verify this directly:
-observations are ungrouped Bernoulli with repeated covariate patterns
-($x \in \{0, 1\}$ appears three times each).
+{{< slidebreak >}}
 
-```{r}
-#| code-fold: false
-set.seed(42)
-x_ug <- rep(0:1, each = 3)
-y_ug <- c(0L, 1L, 0L, 1L, 1L, 0L)
-fit_ug <- glm(y_ug ~ x_ug, family = binomial)
-deviance(fit_ug)                     # R's deviance
--2 * as.numeric(logLik(fit_ug))      # -2 * log-likelihood (using ell_ss = 0)
-```
+{{< include _subfiles/Linear-models-overview/_thm-ungrouped-binary-deviance.qmd >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_notes-5.qmd >}}
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ungrouped-binary-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-ungrouped-deviance-excess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ungrouped-deviance-excess.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_compare_lm_glm_deviance_callout-note-2.qmd >}}
 

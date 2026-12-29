@@ -2,16 +2,15 @@
 
 **Wald test statistic** for $H_0: \b_k = \b_{k,0}$
 ([CLT for MLEs](@sds:thm-dist-mle))
+$$z_k = \frac{\eb_k - \b_{k,0}}{\eSEf{\eb_k}}$$ {#eq-summary-wald-statistic}
 
-$$z_k = \frac{\eb_k - \b_{k,0}}{\ese{\eb_k}}$$ {#eq-summary-wald-statistic}
+$$z_k \dsim N(0,1) \text{ under } H_0$$ {#eq-summary-wald-null}
 
-Under $H_0$, $z_k \dsim \ndist{0,1}$.
+**95% [confidence interval](@sds:def-confidence-interval) for $\b_k$**
+$$\eb_k \pm 1.96 \cdot \eSEf{\eb_k}$$ {#eq-summary-wald-ci}
 
-**95% confidence intervals for $\b_k$ and $e^{\b_k}$** ([MLE](@sds:def-mle) invariance)
-
-$$\eb_k \pm 1.96 \cdot \ese{\eb_k}$$ {#eq-summary-ci-coef}
-
-$$\paren{\e{\eb_k - 1.96 \cdot \ese{\eb_k}},\; \e{\eb_k + 1.96 \cdot \ese{\eb_k}}}$$ {#eq-summary-ci-exp-coef}
+**95% confidence interval for $\e{\b_k}$** ([MLE](@sds:def-mle) invariance)
+$$\e{\eb_k \pm 1.96 \cdot \eSEf{\eb_k}}$$ {#eq-summary-wald-ci-exp}
 
 For $k \neq 0$, $e^{\b_k}$ is an [odds ratio](#def-OR);
 for $k = 0$, $e^{\b_0}$ is the baseline [odds](#def-odds).

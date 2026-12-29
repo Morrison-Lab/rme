@@ -64,8 +64,7 @@ aareg_curves(anderson_aareg_sex) |>
   ggplot2::labs(
     x = "Weeks since remission",
     y = "Cumulative coefficient, men vs. women"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Aalen estimate](#def-aalen-est) of the [cumulative coefficient](#def-cumulative-coef) for men versus women in the leukemia [data](@sds:def-data-set).

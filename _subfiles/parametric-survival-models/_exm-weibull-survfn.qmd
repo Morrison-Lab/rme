@@ -1,0 +1,70 @@
+::: {#exm-weibull-survfn}
+#### Relapse-free fraction for three Weibull shapes
+
+Suppose that the time to relapse in months has a [Weibull distribution](@pds:def-weibull) with $\lambda = 0.1$.
+At 10 months, @thm-weibull-survfn gives:
+
+$$
+\ba
+\surv(10)
+&= \ef{-(0.1 \cd 10)^p}
+&& \text{(Weibull survival function)}
+\\
+&= \ef{-1^p}
+&& \text{(multiply)}
+\\
+&= \ef{-1}
+&& \text{(1 to any power is 1)}
+\\
+&\approx 0.37
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-weibull-survfn}
+
+This value does not depend on $p$.
+In @fig-exm-weibull-survfn, all three curves therefore meet at 10 months.
+
+:::: {#fig-exm-weibull-survfn}
+
+```{r}
+#| label: exm-weibull-survfn-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Three falling survival curves against months from 0 to 25,
+#|   for shapes 0.5, 1 and 2.
+#|   The curve for shape 0.5 drops fastest at first and slowest later.
+#|   The curve for shape 2 does the opposite.
+#|   All three cross at a dot at 10 months, near 0.37.
+library(ggplot2)
+survfn_shapes <- c(0.5, 1, 2)
+survfn_months <- seq(0, 25, by = 0.1)
+weibull_survival <-
+  tidyr::expand_grid(shape = survfn_shapes, month = survfn_months) |>
+  dplyr::mutate(
+    survival = exp(-(0.1 * month)^shape),
+    shape = factor(shape)
+  )
+meeting_height <- exp(-1)
+
+ggplot(weibull_survival) +
+  aes(x = month, y = survival) +
+  geom_line(aes(color = shape, linetype = shape)) +
+  annotate("point", x = 10, y = meeting_height, size = 3) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Time since treatment (months)",
+    y = "Probability of no relapse",
+    color = "p",
+    linetype = "p"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Survival functions](#def-surv-fn) of three [Weibull distributions](@pds:def-weibull) with different shapes $p$,
+all with $\lambda = 0.1$ per month.
+The dot is at 10 months.
+
+::::
+
+:::

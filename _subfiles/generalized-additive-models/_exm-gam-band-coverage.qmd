@@ -54,8 +54,7 @@ ggplot(band_panels) +
   ) +
   geom_line(color = "#0072B2") +
   facet_wrap(vars(panel), ncol = 1, scales = "free_y") +
-  labs(x = "Predictor x", y = "Value") +
-  theme_bw()
+  labs(x = "Predictor x", y = "Value")
 ```
 
 True [mean](@pds:def-expectation) and [estimated](@sds:def-estimate) [coverage probability](@sds:def-coverage-probability) of a 95% band for a [GAM](#def-gam), with a dashed line at 0.95

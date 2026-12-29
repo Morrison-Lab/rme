@@ -1,0 +1,36 @@
+:::{#thm-hazard-ratio-vs-baseline-ph}
+
+#### The hazard factor is the exponential of the linear combination
+
+In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [hazard factor](#def-hr-vs-baseline) at [covariate pattern](@sds:def-covariate-pattern) $\vx$
+is the [exponential](@mds:def-exponential-function)
+of the [dot product](@lads:def-dot-product) of $\vx$ and $\vb$
+at every time $t$:
+
+$$\hazfactorf{t \given \vx} = \expf{\reglincomb}$$ {#eq-hazard-factor-ph}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\hazfactorf{t \given \vx}
+&\eqdef \hrf{t \given \vx : \vzero}
+&& \text{(definition of the hazard factor)}
+\\
+&= \expf{\conddiffloghaz{t}{\vx}}
+&& \text{(hazard factor from log-hazards)}
+\\
+&= \expf{\reglincomb}
+&& \text{(difference in log-hazard from baseline)}
+\ea
+$$ {#eq-hazard-ratio-versus-baseline-under-1}
+
+The second step uses @cor-hazard-ratio-vs-baseline,
+and the third step uses @lem-ph-diffloghaz-0.
+
+:::

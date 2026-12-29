@@ -41,8 +41,7 @@ hers_me |>
   ggplot2::geom_point(alpha = 0.15) +
   ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
   ggplot2::facet_wrap(~version) +
-  ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "BMI (kg/m²)", y = "Fasting glucose (mg/dL)")
 ```
 
 True glucose and measured glucose against BMI,

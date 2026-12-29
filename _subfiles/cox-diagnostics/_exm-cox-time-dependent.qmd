@@ -1,0 +1,18 @@
+:::{#exm-cox-time-dependent}
+#### Hazard of relapse or death before and after platelet recovery
+
+<!-- no-figure: the baseline hazard is not specified, so there is no curve to draw -->
+
+Suppose platelet recovery, $\predvar(t)$, is the only [covariate](#def-predictors) in a [Cox model with time-dependent covariates](#def-cox-time-dependent).
+A patient whose platelets recover on day 13 has two forms of the [hazard](#def-hazard):
+
+$$
+\haz(t \given \predvar(t)) =
+\begin{cases}
+\haz_0(t), & t \le 13 \\
+\haz_0(t) \cdot \expf{\regcoef}, & t > 13
+\end{cases}
+$$ {#eq-cox-time-dependent-example}
+
+The [hazard](#def-hazard) is multiplied by $\expf{\regcoef}$ after the day of recovery.
+:::

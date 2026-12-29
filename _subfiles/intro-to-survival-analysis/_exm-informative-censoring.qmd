@@ -22,16 +22,16 @@ $$
 \ba
 \Prf{T > 2}
 &= \Prf{T > 0.5} \cdot \condPr{T > 2}{T > 0.5}
-&& \text{(chain rule; $\cb{T > 2} \subseteq \cb{T > 0.5}$)}
+\\ &\quad \text{(chain rule; $\cb{T > 2} \subseteq \cb{T > 0.5}$)}
 \\
 &\approx 1 \cdot \condPr{T > 2}{T > 0.5,\ C > 0.5}
-&& \text{(no events before 0.5; treat dropouts as representative)}
+\\ &\quad \text{(no events before 0.5; treat dropouts as representative)}
 \\
 &= 1 \cdot 1
-&& \text{(all observed patients past 0.5 are robust)}
+\\ &\quad \text{(all observed patients past 0.5 are robust)}
 \\
 &= 1,
-&& \text{(arithmetic)}
+\\ &\quad \text{(arithmetic)}
 \ea
 $$ {#eq-informative-censoring-bias}
 

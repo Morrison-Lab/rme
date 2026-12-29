@@ -21,8 +21,7 @@ penicillin_cells <- subset(Penicillin, plate %in% letters[1:6])
 ggplot2::ggplot(penicillin_cells) +
   ggplot2::aes(x = plate, y = sample) +
   ggplot2::geom_tile(fill = "#0072B2", color = "white") +
-  ggplot2::labs(x = "Plate", y = "Penicillin solution") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Plate", y = "Penicillin solution")
 ```
 
 Every penicillin solution was tested on every plate.

@@ -1,12 +1,11 @@
 :::{#def-response-residual-logistic}
-<!-- No slidebreak here: the heading shares its slide with this div. -->
 #### Response residual
+<!-- No slidebreak here: the heading shares its slide with this div. -->
 
-The **response residual** for covariate pattern $k$ is
+<!-- wiktionary-link: no-entry: response residual -->
+Let $\outbar_k$ be the [observed proportion](@mds:def-proportion) of [events](@pds:def-event) in [covariate pattern](@sds:def-covariate-pattern) $k$,
+and let $\eprob_k$ be the [predicted probability](@sds:def-predicted-probability) in @eq-pattern-fitted-prob.
+The **response residual** $\resid_k$ for pattern $k$ is their [difference](@mds:def-signed-difference):
 
-$$e_k \eqdef \bar y_k - \hat{\pi}(x_k)$$
-
-where $k$ indexes the covariate patterns,
-$\bar y_k$ is the observed proportion of events in pattern $k$,
-and $\hat\pi(x_k)$ is the fitted probability for pattern $k$.
+$$\resid_k \eqdef \outbar_k - \eprob_k$$ {#eq-response-residual-logistic}
 :::

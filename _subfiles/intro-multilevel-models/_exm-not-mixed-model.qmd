@@ -1,0 +1,8 @@
+:::{#exm-not-mixed-model}
+#### A model with only fixed effects
+<!-- no-figure: the example classifies a model -->
+
+The model in @exm-fixed-effect is not a [mixed-effects model](#def-mixed-model):
+both of its [coefficients](#def-linear-predictor) are [fixed effects](#def-fixed-effect),
+and it has no [random effects](#def-random-effect).
+:::

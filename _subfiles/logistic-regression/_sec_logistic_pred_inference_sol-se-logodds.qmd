@@ -1,0 +1,70 @@
+:::{#sol-se-logodds}
+
+The [standard error](@sds:def-SE) is the [square root](@mds:def-square-root) of the [variance](@pds:def-variance):
+
+$$
+\green{\SE{\Est{\logodds}\paren{\vx}}} =
+\sqrt{\red{\Var{\Est{\logodds}\paren{\vx}}}}
+$$ {#eq-se-sqrt-var-logodds}
+
+Since $\Est{\logodds}\paren{\vx} = \dprodf{\vx}{\eb}$ is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](@sds:def-mle),
+the [variance of a linear combination](@pds:thm-var-lincom) result gives:
+
+$$
+\ba
+\red{\Var{\Est{\logodds}\paren{\vx}}}
+&= \Var{\dprodf{\vx}{\eb}}
+&& \text{(estimated log-odds)}
+\\
+&= \bform{\Cov{\eb}}{\vx}{\vx}
+&& \text{(variance of a linear combination)}
+\\
+&= \red{\qform{\covmat}{\vx}}
+&& \text{(notation } \covmat = \Cov{\eb}\text{)}
+\ea
+$$ {#eq-var-logodds}
+
+{{< slidebreak >}}
+
+::: notes
+
+Expanding @eq-var-logodds out of matrix-vector notation, we have:
+
+:::
+
+$$
+\ba
+\red{\qform{\covmat}{\vx}}
+&= \sumto{j}{p}\sumto{k}{p} \predvar_j \covmat_{jk} \predvar_k
+&& \text{(matrix multiplication)}
+\\
+&= \red{\sumto{j}{p}\sumto{k}{p} \predvar_j \Cov{\eb_j,\eb_k} \predvar_k}
+&& \text{(entries of } \covmat\text{)}
+\ea
+$$ {#eq-var-logodds-sum}
+
+{{< slidebreak >}}
+
+We do not know $\covmat$.
+By the invariance property of [maximum likelihood estimates](@sds:def-mle),
+we replace it in @eq-var-logodds with its [estimate](@sds:def-estimate) $\eSigma$:
+
+$$
+\orange{\eVar{\Est{\logodds}\paren{\vx}}}
+= \orange{\qform{\eSigma}{\vx}}
+$$ {#eq-est-var-logodds}
+
+Then @eq-se-sqrt-var-logodds gives the [estimated standard error](@sds:def-estimated-standard-error):
+
+$$
+\ba
+\teal{\eSEf{\Est{\logodds}\paren{\vx}}}
+&= \sqrt{\orange{\eVar{\Est{\logodds}\paren{\vx}}}}
+&& \text{(take the square root)}
+\\
+&= \teal{\sqrt{\qform{\eSigma}{\vx}}}
+&& \text{(substitute the estimated variance)}
+\ea
+$$ {#eq-plug-in-se-logodds}
+
+:::

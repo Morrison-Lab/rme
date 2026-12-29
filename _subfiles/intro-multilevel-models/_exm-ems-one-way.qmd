@@ -1,0 +1,26 @@
+:::{#exm-ems-one-way}
+
+#### The expected between-batch mean square of the dyestuff yields
+
+<!-- no-figure: the example computes one number -->
+
+@exm-dyestuff-cov supposes that the [variance](@pds:def-variance) between batches is $\sigma_\alpha^2 = 1764$
+and that the variance within a batch is $\sigma^2 = 2451$.
+Each batch has $m = 5$ preparations.
+With these values, @thm-ems-one-way gives the [mean](@pds:def-expectation) of the [between-group mean square](@sds:def-mean-squares):
+
+$$
+\ba
+\E{\text{MSA}}
+&= 5 \cdot 1764 + 2451
+&& \text{(substitute)}
+\\
+&= 8820 + 2451
+&& \text{(multiply)}
+\\
+&= 11271
+&& \text{(add)}
+\ea
+$$ {#eq-exm-ems-one-way}
+
+:::

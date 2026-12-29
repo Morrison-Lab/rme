@@ -2,30 +2,72 @@
 
 #### A marginal slope under an identity link with an interaction
 
-Take the parameter values of @exm-marginal-mean-nonindep-interaction.
-Because the marginal mean is now quadratic in $x$,
-its slope varies with $x$.
-The code below approximates the slope at $x = 2$ and $x = 4$ with a central difference,
-and compares it with the formula of @cor-marginal-slope-nonindep-interaction:
-
 ```{r}
 #| label: exm-marginal-slope-nonindep-interaction-calc
-#| code-fold: show
-ex_marginal_mean <- function(x) {
-  (0.1 + 0.1 * 1) + (0.05 + 0.1 * 0.5 + 0.02 * 1) * x + 0.02 * 0.5 * x^2
-}
-ex_h <- 1e-4
-ex_slope_numeric <- sapply(
-  c(2, 4),
-  function(x) (ex_marginal_mean(x + ex_h) - ex_marginal_mean(x - ex_h)) / (2 * ex_h)
-)
-ex_slope_formula <- (0.05 + 0.1 * 0.5 + 0.02 * 1) + 2 * 0.02 * 0.5 * c(2, 4)
+#| include: false
+ex_x_big <- 4
+ex_slope_change <- 2 * ex_quad
+ex_slope_small <- ex_slope0 + ex_slope_change * ex_x
+ex_slope_large <- ex_slope0 + ex_slope_change * ex_x_big
 ```
 
-At $x = 2$ and $x = 4$,
-the central differences are `r round(ex_slope_numeric, 4)`
-and the formula gives `r round(ex_slope_formula, 4)`,
-so the two agree,
-and the slope increases with $x$.
+Take the values of @exm-marginal-mean-nonindep-interaction.
+Then @cor-marginal-slope-nonindep-interaction gives the [marginal](@pds:def-marginal) [slope](@mds:def-slope):
+
+$$
+\ba
+&\deriv{\predvar}\condE{\Outvar}{\Predvar=\predvar}
+\\ &= (\b_\Predvar + \b_C\gamma_\predvar + \b_{\Predvar C}\gamma_0) + 2\b_{\Predvar C}\gamma_\predvar \predvar
+\\ &\quad \text{(marginal slope)}
+\\ &= (`r ex_bX` + `r ex_bC` \cdot `r ex_gx` + `r ex_bXC` \cdot `r ex_g0`) + 2 \cdot `r ex_bXC` \cdot `r ex_gx` \cdot \predvar
+\\ &\quad \text{(substitute the values)}
+\\ &= `r ex_slope0` + `r ex_slope_change` \predvar
+\\ &\quad \text{(simplify each coefficient)}
+\ea
+$$ {#eq-exm-marginal-slope-nonindep-interaction}
+
+The slope is `r ex_slope_small` at $\predvar = `r ex_x`$
+and `r ex_slope_large` at $\predvar = `r ex_x_big`$.
+@fig-marginal-slope-nonindep-interaction shows the lines with these slopes
+that touch the curve of the marginal mean at those two values.
+
+:::{#fig-marginal-slope-nonindep-interaction}
+
+```{r}
+#| label: marginal-slope-nonindep-interaction-plot
+#| code-fold: true
+#| fig-alt: >
+#|   The marginal mean outcome against x from 0 to 4, a curve that bends
+#|   upward from 0.2 to 0.84. Points mark x = 2, where the mean is 0.48,
+#|   and x = 4. A dashed tangent line passes through each point, and the
+#|   line at x = 4 is steeper than the line at x = 2.
+tangents <- tibble::tribble(
+  ~at, ~slope,
+  ex_x, ex_slope_small,
+  ex_x_big, ex_slope_large
+) |>
+  dplyr::mutate(
+    mean = ex_int + ex_slope0 * at + ex_quad * at^2,
+    intercept = mean - slope * at
+  )
+ggplot(marg_average_int) +
+  aes(x = x, y = mean) +
+  geom_abline(
+    data = tangents,
+    aes(slope = slope, intercept = intercept),
+    linetype = "dashed"
+  ) +
+  geom_line(linewidth = 1) +
+  geom_point(data = tangents, aes(x = at), size = 3) +
+  expand_limits(y = 0) +
+  labs(x = "Covariate, x", y = "Mean outcome, averaged over C") +
+  theme_bw()
+```
+
+[Marginal](@pds:def-marginal) mean of $\Outvar$ against $\predvar$ (solid curve)
+in an [identity-link](#def-link-function) model with an [interaction](#def-interaction-term),
+with its [tangent lines](@mds:def-tangent-line) (dashed) at $\predvar = 2$ and $\predvar = 4$.
+
+:::
 
 :::

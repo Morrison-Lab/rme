@@ -429,6 +429,25 @@ uses the year 1 value instead.
 
 :::
 
+## Leave-one-out error of a penalized fit {#sec-penalized-leave-one-out}
+
+The [LASSO](#def-lasso) needs a new fit for every [fold](@sds:def-kfold) of a [cross-validation](#def-kfold).
+Fits with a [quadratic](@lads:def-quadratic-form) penalty do not,
+because the [PRESS shortcut](#thm-press-shortcut) extends to them.
+Two examples are [ridge regression](@lds:def-ridge-regression) and [smoothing splines](#def-smoothing-spline). <!-- check-forward-crossrefs: allow: links to the page on additive models -->
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-penalized-leave-one-out.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-penalized-leave-one-out.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-penalized-leave-one-out-bmi.qmd >}}
+
 # Learning Objectives {#sec-auto-sel-objectives .unnumbered}
 
 After completing this chapter, students should be able to:

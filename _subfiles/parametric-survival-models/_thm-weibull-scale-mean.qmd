@@ -1,0 +1,40 @@
+:::{#thm-weibull-scale-mean}
+#### The Weibull mean is a gamma function value divided by the rate
+
+Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) $\pdf(t)$ in @eq-weibull-density.
+Then its [mean](@pds:def-expectation) $\E{T}$ is:
+
+$$
+\E{T} = \frac{1}{\lambda} \, \gammafn\paren{1 + \frac{1}{p}}
+$$ {#eq-weibull-scale-mean}
+
+:::
+
+::: proof
+In the third step, substitute $u = (\lambda t)^p$.
+Then $t = u^{1/p} / \lambda$ and $dt = \frac{1}{\lambda p} u^{1/p - 1} \, du$.
+
+$$
+\ba
+\E{T}
+&= \int_{t=0}^{\infty} \surv(t) \, dt
+&& \text{(mean from survival)}
+\\
+&= \int_{t=0}^{\infty} \ef{-(\lambda t)^p} \, dt
+&& \text{(Weibull survival function)}
+\\
+&= \frac{1}{\lambda p} \int_{u=0}^{\infty} u^{1/p - 1} \ef{-u} \, du
+&& \text{(substitute } u = (\lambda t)^p \text{)}
+\\
+&= \frac{1}{\lambda} \cd \frac{1}{p} \, \gammafn\paren{\frac{1}{p}}
+&& \text{(definition of the gamma function)}
+\\
+&= \frac{1}{\lambda} \, \gammafn\paren{1 + \frac{1}{p}}
+&& \text{(} a \, \gammafn(a) = \gammafn(1 + a) \text{)}
+\ea
+$$ {#eq-prf-weibull-scale-mean}
+
+The first step uses the [mean as an integral of the survival function](#thm-surv-and-mean).
+The second step uses @thm-weibull-survfn.
+The fourth step replaces the integral with a value of the [gamma function](@mds:def-gamma-function).
+:::

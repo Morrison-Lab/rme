@@ -54,7 +54,8 @@ The [standard error](@sds:def-SE) of the [prediction error](@pds:def-prediction-
 
 $$
 \ba
-\SE{\Outvar^* - \hat{\Outvar}^*}
+&\SE{\Outvar^* - \hat{\Outvar}^*}
+\\
 &= \sqrt{\condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}}
 && \text{(definition of the standard error)}
 \\

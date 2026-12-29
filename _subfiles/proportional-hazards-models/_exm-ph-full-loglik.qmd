@@ -9,9 +9,9 @@ By @thm-ph-full-loglik, their terms are
 
 $$
 \ba
-\text{A:} &\quad \blue{\logf{\haz_0(2)}} + \regcoef - \blue{\cuhaz_0(2)} \red{\ef{\regcoef}}
+\text{A:} &\quad \teal{\logf{\haz_0(2)}} + \regcoef - \teal{\cuhaz_0(2)} \red{\ef{\regcoef}}
 \\
-\text{D:} &\quad -\blue{\cuhaz_0(7)}
+\text{D:} &\quad -\teal{\cuhaz_0(7)}
 \ea
 $$ {#eq-cox-four-full-terms}
 

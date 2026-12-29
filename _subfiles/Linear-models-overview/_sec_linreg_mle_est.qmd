@@ -65,38 +65,38 @@ $$
 $$
 \ba
 \llik
-&\eqdef \llik(\vy \mid \mx, \vb, \ss)
-&& \text{(definition of total log-likelihood)}
+&\eqdef \llik(\vy \given \mx, \vb, \ss) % <!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from -->
+\\ &\quad \text{(definition of total log-likelihood)}
 \\
-&\eqdef \logf{\Lik(\vy \mid \mx, \vb, \ss)}
-&& \text{(logarithm of likelihood function)}
+&\eqdef \logf{\Lik(\vy \given \mx, \vb, \ss)} % <!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from -->
+\\ &\quad \text{(logarithm of likelihood function)}
 \\
 &= \logf{\prodin\Lik_i}
-&& \text{(substitute product likelihood)}
+\\ &\quad \text{(substitute product likelihood)}
 \\
 &= \sumin\logf{\Lik_i}
-&& \text{(logarithm of product is sum of logs)}
+\\ &\quad \text{(logarithm of product is sum of logs)}
 \\
 &= \sumin \llik_i
-&& \text{(substitute individual log-likelihood symbol)}
+\\ &\quad \text{(substitute individual log-likelihood symbol)}
 \\
-&= \sumin \paren{-\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\eps_i^2}
-&& \text{(substitute explicit log-likelihood form)}
+&= \sumin \paren{-\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\noise_i^2}
+\\ &\quad \text{(substitute explicit log-likelihood form)}
 \\
-&= -\frac{n}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\sumin \eps_i^2
-&& \text{(distribute summation)}
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\sumin \noise_i^2
+\\ &\quad \text{(distribute summation)}
 \\
-&= -\frac{n}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{\veps \cdot \veps}
-&& \text{(express sum of squared deviations as dot product)}
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{\vnoise \cdot \vnoise}
+\\ &\quad \text{(express sum of squared deviations as dot product)}
 \\
-&= -\frac{n}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{(\vy - \vm) \cdot (\vy - \vm)}
-&& \text{(substitute deviation vector } \veps = \vy - \vm\text{)}
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{(\vy - \vm) \cdot (\vy - \vm)}
+\\ &\quad \text{(substitute deviation vector } \vnoise = \vy - \vm\text{)}
 \\
-&= -\frac{n}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{(\vy - \mX\vb) \cdot (\vy - \mX\vb)}
-&& \text{(substitute mean vector } \vm = \mX\vb\text{)}
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{(\vy - \mX\vb) \cdot (\vy - \mX\vb)}
+\\ &\quad \text{(substitute mean vector } \vm = \mX\vb\text{)}
 \\
-&= -\frac{n}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\sumin \paren{y_i - \paren{\vxi \cdot \vb}}^2
-&& \text{(return to scalar summation form)}
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\sumin \devof{\outvar_i}{\paren{\vxi \cdot \vb}}^2
+\\ &\quad \text{(return to scalar summation form)}
 \ea
 $$ {#eq-linreg-loglik}
 
@@ -251,18 +251,18 @@ $$
 \ba
 \paren{\sumin \vx_i \tp{\vx_i}}\vb
 &= \sumin \vx_i y_i
-&& \text{(factor out vector } \vb\text{)}
+\\ &\quad \text{(factor out vector } \vb\text{)}
 \\
 \vb
 &= \paren{\sumin \vx_i \tp{\vx_i}}^{-1}\sumin \vx_i y_i
-&& \text{(multiply by inverse matrix)}
+\\ &\quad \text{(multiply by inverse matrix)}
 \\
 \evb
 &= \paren{\underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\mX}_{n \times (p+1)}}^{-1}
 \underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\vy}_{n \times 1}
-&& \text{(matrix formulation of ordinary least squares / MLE vector)}
+\\ &\quad \text{(matrix form of the least squares estimate, the MLE)}
 \ea
-$$
+$$ {#eq-linreg-normal-solution}
 
 {{< slidebreak >}}
 
@@ -344,11 +344,12 @@ The total log-likelihood gradient with respect to $\vb$ is:
 
 $$
 \ba
-\score_{\vb}(\vy \mid \mx, \vb, \ss)
-&\eqdef \deriv{\vb}\llik(\vy \mid \mx, \vb, \ss)
+&\score_{\vb}(\vy \given \mx, \vb, \ss)
+\\
+&\eqdef \deriv{\vb}\llik(\vy \given \mx, \vb, \ss) % <!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from -->
 && \text{(definition of score vector)}
 \\
-&= -\frac{1}{2\ss}\deriv{\vb}\paren{\sumin \paren{y_i - \paren{\vxi \cdot \vb}}^2}
+&= -\frac{1}{2\ss}\deriv{\vb}\paren{\sumin \devof{\outvar_i}{\paren{\vxi \cdot \vb}}^2}
 && \text{(substitute scalar sum of squares)}
 \ea
 $$ {#eq-linreg-score}
@@ -369,17 +370,18 @@ Expanding this quadratic vector form gives:
 
 $$
 \ba
-\tp{(\vy - \mX\vb)}(\vy - \mX\vb)
+&\tp{(\vy - \mX\vb)}(\vy - \mX\vb)
+\\
 &= \paren{\tp{\vy} - \tp{\vb}\tp{\mX}}(\vy - \mX\vb)
-&& \text{(transpose of difference)}
+\\ &\quad \text{(transpose of difference)}
 \\
-&= \tp{\vy}\vy - \tp{\vb}\tp{\mX}\vy - \tp{\vy}\mX\vb + \tp{\vb}\tp{\mX}\mX\vb
-&& \text{(expand matrix product)}
+&= \stprod{\vy} - \tp{\vb}\ccprod{\mX}{\vy} - \bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(expand matrix product)}
 \\
-&= \tp{\vy}\vy - 2\tp{\vy}\mX\vb + \tp{\vb}\tp{\mX}\mX\vb
-&& \text{(combine scalar transpose terms } \tp{\vb}\tp{\mX}\vy = \tp{\vy}\mX\vb\text{)}
+&= \stprod{\vy} - 2\bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(combine scalar transpose terms } \tp{\vb}\ccprod{\mX}{\vy} = \bform{\mX}{\vy}{\vb}\text{)}
 \ea
-$$
+$$ {#eq-linreg-ssd-expanded}
 
 ---
 
@@ -389,24 +391,25 @@ Differentiating each term in the expanded sum-of-squared-deviations quadratic fo
 
 $$
 \ba
-\deriv{\vb}\paren{\sumin (y_i - \tp{\vx_i} \vb)^2}
+&\deriv{\vb}\paren{\sumin \devof{\outvar_i}{\ccprod{\vx_i}{\vb}}^2}
+\\
 &= \deriv{\vb} \tp{(\vy - \mX\vb)}(\vy - \mX\vb)
-&& \text{(express in matrix vector form)}
+\\ &\quad \text{(express in matrix vector form)}
 \\
-&= \deriv{\vb} \paren{\tp{\vy}\vy - 2\tp{\vy}\mX\vb + \tp{\vb}\tp{\mX}\mX\vb}
-&& \text{(substitute expanded form)}
+&= \deriv{\vb} \paren{\stprod{\vy} - 2\bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}}
+\\ &\quad \text{(substitute expanded form)}
 \\
-&= \mathbf{0}_{(p+1) \times 1} - 2\tp{\mX}\vy + 2\tp{\mX}\mX\vb
-&& \text{(matrix derivatives w.r.t. } \vb\text{)}
+&= \mathbf{0}_{(p+1) \times 1} - 2\ccprod{\mX}{\vy} + 2\stprod{\mX}\vb
+\\ &\quad \text{(matrix derivatives w.r.t. } \vb\text{)}
 \\
 &= -2\tp{\mX}(\vy - \mX\vb)
-&& \text{(factor out } -2\tp{\mX}\text{)}
+\\ &\quad \text{(factor out } -2\tp{\mX}\text{)}
 \\
-&= -2\tp{\mX}(\vy - \E{\vY \mid \mX})
-&& \text{(substitute conditional mean } \E{\vY \mid \mX} = \mX\vb\text{)}
+&= -2\tp{\mX}(\vy - \condE{\vY}{\mX})
+\\ &\quad \text{(substitute conditional mean } \condE{\vY}{\mX} = \mX\vb\text{)}
 \\
-&= -2\tp{\mX} \veps
-&& \text{(substitute deviation vector } \veps = \vy - \mX\vb\text{)}
+&= -2\ccprod{\mX}{\vnoise}
+\\ &\quad \text{(substitute deviation vector } \vnoise = \vy - \mX\vb\text{)}
 \ea
 $${#eq-scorefun-linreg}
 

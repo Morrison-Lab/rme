@@ -45,8 +45,7 @@ ggplot(spline_tails) +
   geom_line(color = "#0072B2", linewidth = 0.9) +
   facet_wrap(~spline) +
   coord_cartesian(ylim = c(100, 400)) +
-  labs(x = "Age (years)", y = "Mean cholesterol (mg/dL)") +
-  theme_bw()
+  labs(x = "Age (years)", y = "Mean cholesterol (mg/dL)")
 ```
 
 A [cubic spline](#def-spline) swings away beyond the [data](@sds:def-data-set),

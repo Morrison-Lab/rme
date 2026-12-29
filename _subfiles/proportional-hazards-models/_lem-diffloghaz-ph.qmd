@@ -1,0 +1,42 @@
+:::{#lem-diffloghaz-ph}
+
+#### The difference in log-hazards is linear in the covariates
+
+In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [difference in log-hazards](#def-diffloghaz) between [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+is the [dot product](@lads:def-dot-product) of $\vx - \vxs$ and $\vb$
+at every time $t$:
+
+$$
+\conddiffloghaz{t}{\vx : \vxs} = \dprod{(\vx - \vxs)}{\vb}
+$$ {#eq-difference-of-log-hazards-between-1}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\conddiffloghaz{t}{\vx : \vxs}
+&\eqdef \condloghaz{t}{\vx} - \condloghaz{t}{\vxs}
+\\ &\quad \text{(definition of the difference in log-hazards)}
+\\
+&= \sb{\loghaz_0(t) + \dprod{\vx}{\vb}} - \sb{\loghaz_0(t) + \dprod{\vxs}{\vb}}
+\\ &\quad \text{(log-hazard in a proportional hazards model)}
+\\
+&= \loghaz_0(t) + \dprod{\vx}{\vb} - \loghaz_0(t) - \dprod{\vxs}{\vb}
+\\ &\quad \text{(distribute the subtraction)}
+\\
+&= \dprod{\vx}{\vb} - \dprod{\vxs}{\vb}
+\\ &\quad \text{(cancel the baseline log-hazard } \loghaz_0(t)\text{)}
+\\
+&= \dprod{(\vx - \vxs)}{\vb}
+\\ &\quad \text{(factor out } \vb\text{)}
+\ea
+$$ {#eq-difference-of-log-hazards-between-2}
+
+The second step uses @lem-ph-lincomp.
+
+:::

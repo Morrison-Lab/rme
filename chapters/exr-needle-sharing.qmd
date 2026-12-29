@@ -209,17 +209,17 @@ The exposure of interest is homelessness (`homeless`, red)
 and the outcome is the count of shared syringes (`shared_syr`, blue).
 Injection frequency (`nivdu`, green) is the one genuine mediator:
 sharing a syringe requires injecting.
-Demographic variables (`age`, `sex`, `ethn`, darker grey) are fixed at
+Demographic variables (`age`, `sex`, `ethn`, darker gray) are fixed at
 (or determined by) birth, so they sit upstream of every other variable,
-with arrows into the time-varying covariates, injection frequency, and the outcome.
+with arrows into the [time-varying covariates](#def-time-dependent-covariate), injection frequency, and the outcome. <!-- check-forward-crossrefs: allow: the everyday meaning is enough here; the link helps readers who want the formal definition -->
 Because every other covariate is measured at the same single interview,
-we cannot order the time-varying covariates (lighter grey) causally among themselves;
-their mutual associations --- from shared, unobserved earlier circumstances ---
+we cannot order the time-varying covariates (lighter gray) causally among themselves. <!-- check-forward-crossrefs: allow: the everyday meaning is enough here; a later page has the formal definition -->
+Their mutual associations --- from shared, unobserved earlier circumstances ---
 are drawn as dashed, non-directional edges.
-Each time-varying covariate may still affect injection frequency and the 30-day
+Each time-varying covariate may still affect injection frequency and the 30-day <!-- check-forward-crossrefs: allow: the everyday meaning is enough here; a later page has the formal definition -->
 outcome, shown as solid arrows into `nivdu` and `shared_syr`.
-The study-inclusion indicator (`selected`, square) is conditioned on by design;
-because several covariates influence who is sampled,
+The study-inclusion [indicator](@sds:def-indicator-variable) (`selected`, square) is conditioned on by design. <!-- check-term-links: allow: the shape of the node in the diagram, not a squared number -->
+Because several covariates influence who is sampled,
 conditioning on it can induce associations among them (selection bias).
 
 :::

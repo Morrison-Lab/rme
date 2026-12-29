@@ -1,0 +1,19 @@
+:::{#sol-logistic-OR}
+
+#### Odds ratio between two covariate patterns
+
+$$
+\ba
+\ror(\vx,\vxs)
+&\eqdef \frac{\odds(\vx)}{\odds(\vxs)}
+&& \text{(definition of the odds ratio)}
+\\
+&= \frac{\expf{\logodds(\vx)}}{\expf{\logodds(\vxs)}}
+&& \text{(odds from log-odds)}
+\\
+&= \expf{\red{\logodds(\vx) - \logodds(\vxs)}}
+&& \text{(quotient of exponentials)}
+\ea
+$$ {#eq-logistic-ror-sol}
+
+:::

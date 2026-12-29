@@ -73,8 +73,7 @@ diabetes_data |>
   ggplot2::labs(
     x = "Treatment for diabetes",
     y = "Fasting glucose (mg/dL)"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Fasting glucose at baseline by treatment for diabetes,

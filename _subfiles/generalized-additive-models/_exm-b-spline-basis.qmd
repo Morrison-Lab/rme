@@ -61,8 +61,7 @@ ggplot(curves) +
   geom_vline(xintercept = basis_knots, linetype = "dotted") +
   geom_line(color = "#0072B2", linewidth = 0.8) +
   facet_wrap(~name) +
-  labs(x = "Age (years)", y = "Basis function (largest value = 1)") +
-  theme_bw()
+  labs(x = "Age (years)", y = "Basis function (largest value = 1)")
 ```
 
 The seven [basis functions](@lds:def-basis-function) of each [basis](@lads:def-basis) for a [cubic spline](@lds:def-cubic-spline) of age.

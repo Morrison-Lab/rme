@@ -52,8 +52,7 @@ ggplot2::ggplot(score_example) +
   ) +
   ggplot2::geom_point(size = 3) +
   ggplot2::xlim(-1, 3) +
-  ggplot2::labs(x = "Covariate x", y = "Outcome y, or its mean") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Covariate x", y = "Outcome y, or its mean")
 ```
 
 The three hypothetical [observations](@sds:def-observation) (dots)

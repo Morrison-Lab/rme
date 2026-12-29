@@ -45,8 +45,7 @@ ggplot2::ggplot(anderson_week1) +
   ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
   ggplot2::scale_x_continuous(breaks = 0:1, labels = c("Women", "Men")) +
   ggplot2::scale_y_continuous(breaks = c(0, 0.1, 1)) +
-  ggplot2::labs(x = NULL, y = "Relapse in week 1 (1 = yes)") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = NULL, y = "Relapse in week 1 (1 = yes)")
 ```
 
 Relapse in week 1 by sex in the leukemia [data](@sds:def-data-set), with the [least squares](@sds:def-ols) line.

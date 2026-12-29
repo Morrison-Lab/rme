@@ -1,11 +1,51 @@
 :::{#thm-exp-memoryless}
 #### The exponential distribution is memoryless
 
-If $T$ has an exponential distribution with rate $\lambda > 0$,
-then for all $s \ge 0$ and $t \ge 0$,
+Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$.
+Let $s$ and $t$ be nonnegative times.
+For a subject who survives past time $s$,
+the [conditional probability](@pds:def-conditional-prob) of surviving more than $t$ longer
+is the [probability](@pds:def-probability) that a new subject survives past time $t$:
 
 $$
-\P(T > s + t \mid T > s) = \P(T > t).
+\condPr{T > s + t}{T > s} = \Prf{T > t}
+$$ {#eq-exp-memoryless}
+
+:::
+
+::: proof
+
 $$
+\ba
+&\condPr{T > s + t}{T > s}
+\\
+&= \frac{\Prf{T > s + t,\ T > s}}{\Prf{T > s}}
+&& \text{(conditional probability)}
+\\
+&= \frac{\Prf{T > s + t}}{\Prf{T > s}}
+&& \text{(} T > s + t \text{ implies } T > s \text{)}
+\\
+&= \frac{\surv(s + t)}{\surv(s)}
+&& \text{(definition of survival function)}
+\\
+&= \frac{\ef{-\rate (s + t)}}{\ef{-\rate s}}
+&& \text{(exponential survival function)}
+\\
+&= \ef{-\rate (s + t) + \rate s}
+&& \text{(divide exponentials)}
+\\
+&= \ef{-\rate s - \rate t + \rate s}
+&& \text{(distribute)}
+\\
+&= \ef{-\rate t}
+&& \text{(cancel } \rate s \text{)}
+\\
+&= \surv(t)
+&& \text{(exponential survival function)}
+\\
+&= \Prf{T > t}
+&& \text{(definition of survival function)}
+\ea
+$$ {#eq-prf-exp-memoryless}
 
 :::

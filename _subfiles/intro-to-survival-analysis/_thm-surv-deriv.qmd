@@ -1,0 +1,32 @@
+:::{#thm-surv-deriv}
+#### The derivative of the survival function is minus the density
+
+Suppose that the [event](@pds:def-event) time $T$ is a [continuous random variable](@pds:def-continuous-rv)
+whose [density function](@pds:def-pdf) $\pdf$ is [continuous at](@mds:def-continuous) time $t$.
+Then the [survival function](#def-surv-fn) $\surv$ has a [derivative](@mds:def-derivative) $\surv'(t)$ at that time,
+and it is minus the [density](@pds:def-pdf) $\pdf(t)$:
+
+$$
+\surv'(t) = -\pdf(t)
+$$ {#eq-surv-deriv}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+The first step uses @thm-survival-expressions-1,
+and the last uses the [derivative of a CDF](@pds:thm-cdf-derivative-is-density):
+
+$$
+\ba
+\surv'(t) &= \dif{}{t}(1-\cdf(t))
+\\ &\quad \text{(survival is 1 minus the CDF)}
+\\ &= -\cdf'(t)
+\\ &\quad \text{(differentiate each term)}
+\\ &= -\pdf(t)
+\\ &\quad \text{(the CDF's derivative is the density)}
+\ea
+$$ {#eq-prf-surv-deriv}
+
+:::

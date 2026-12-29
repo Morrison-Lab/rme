@@ -31,13 +31,15 @@ variance_functions <- dplyr::bind_rows(
 ) |>
   dplyr::mutate(family = forcats::fct_inorder(family))
 
+x_label <- expression("Mean " * mu)
+y_label <- expression("Variance function " * V(mu))
+
 variance_functions |>
   ggplot(aes(x = mu, y = v)) +
   geom_line() +
   facet_wrap(vars(family), scales = "free") +
   expand_limits(y = 0) +
-  labs(x = expression("Mean " * mu), y = expression("Variance function " * V(mu))) +
-  theme_bw()
+  labs(x = x_label, y = y_label)
 ```
 
 [Variance functions](#def-variance-function) of the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), and [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) families.

@@ -1,9 +1,23 @@
 :::{#cor-log-nlog-surv}
-#### Linear model for log-negative-log survival
+#### The log of the negative log of survival is linear in the covariates
+
+Let the [event time](#def-time-to-event) $T$ be a [continuous random variable](@pds:def-continuous-rv).
+Suppose that a [proportional hazards model](#def-ph-model) holds,
+with [baseline survival function](#def-baseline-surv) $\surv_0(t)$
+and [coefficient vector](#def-linear-predictor) $\vb$.
+@thm-log-cuhaz-parallel then implies the following equation.
+At every time $t$ where the baseline survival function is more than 0 and less than 1,
+the [log](@mds:def-natural-log) of the negative log of the [survival function](@pds:def-surv-fn)
+is the same quantity for the baseline survival function
+plus the [linear predictor](#def-linear-predictor) $\reglincomb$:
+
 $$
-\logf{-\logf{\surv(t|\vx)}} = 
-\logf{-\logf{\surv_0(t)}}  + \reglincomb
-$$
+\ba
+&\logf{-\logf{\surv(t \given \vx)}}
+\\
+&\quad = \logf{-\logf{\surv_0(t)}} + \reglincomb
+\ea
+$$ {#eq-log-nlog-surv}
 
 :::
 
@@ -11,16 +25,21 @@ $$
 
 ::: proof
 
-This derivation uses @thm-log-cuhaz-parallel.
+The first and last steps use the [cumulative hazard in terms of the survival function](@pds:cor-surv-int-haz),
+and the second uses @thm-log-cuhaz-parallel:
 
 $$
 \ba
-\logf{-\logf{\surv(t|\vx)}}
-&= \logf{-\logf{\expf{-\cuhaz(t|\vx)}}} && \text{(substituting } \surv(t|\vx) = \expf{-\cuhaz(t|\vx)}\text{)} \\
-&= \logf{-(-\cuhaz(t|\vx))} && \text{(logarithm inverts the exponential)} \\
-&= \logf{\cuhaz(t|\vx)} && \text{(double negation)} \\
-&= \logf{\cuhaz_0(t)} + \reglincomb && \text{(applying the parallel log-cumulative-hazard theorem)} \\
-&= \logf{-\logf{\surv_0(t)}} + \reglincomb && \text{(substituting baseline cumulative hazard } \cuhaz_0(t) = -\log \surv_0(t)\text{)}
+&\logf{-\logf{\surv(t \given \vx)}}
+\\
+&= \logf{\cuhaz(t \given \vx)}
+&& \text{(cumulative hazard from survival)}
+\\
+&= \logf{\cuhaz_0(t)} + \reglincomb
+&& \text{(log cumulative hazards are parallel)}
+\\
+&= \logf{-\logf{\surv_0(t)}} + \reglincomb
+&& \text{(cumulative hazard from survival)}
 \ea
 $$ {#eq-linear-model-for-log-negative-1}
 
