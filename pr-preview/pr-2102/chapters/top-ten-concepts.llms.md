@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 15:52:50 (UTC)
+Last modified: 2026-12-29: 17:33:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -174,27 +174,28 @@ run_graphs <- TRUE
 > Survival ([Cox PH](../chapters/proportional-hazards-models.llms.md#def-ph-model)):
 >
 > $$\underbrace{\mu}_{\text{mean}}
-> \xleftarrow[\int_{t=0}^{\infty}{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})dt}]{}
-> \underbrace{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{survival}}
+> \xleftarrow[\int_{t=0}^{\infty}{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}dt}]{}
+> \underbrace{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}_{\text{survival}}
 > \underset{
->   \xleftarrow[{\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}]{}
+>   \xleftarrow[{\operatorname{exp}\mathopen{}\left\{-{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}]{}
 > }{
->   \xrightarrow{-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}
+>   \xrightarrow{-{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}}
 > }
-> \underbrace{{\mathbb{H}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{cumulative hazard}}
+> \underbrace{{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}_{\text{cumulative hazard}}
 > \underset{
->   \xleftarrow[\int_0^t {\mathbb{h}}(u|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\,du]{}
+>   \xleftarrow[\int_0^t {{\mathbb{h}}\mathopen{}\left(u \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\,du]{}
 > }{
->   \xrightarrow{{\mathbb{H}}'(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}
+>   \xrightarrow{{\mathbb{H}}'\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
 > }
-> \underbrace{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{hazard}}
+> \underbrace{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}_{\text{hazard}}
 > \underset{
->   \xleftarrow[{\operatorname{exp}\mathopen{}\left\{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}]{}
+>   \xleftarrow[{\operatorname{exp}\mathopen{}\left\{{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}]{}
 > }{
->   \xrightarrow{{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}
+>   \xrightarrow{{\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}}
 > }
-> \underbrace{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{\text{log-hazard}}
-> = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0(t)$$
+> \underbrace{{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}_{\text{log-hazard}}
+> = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + {{\eta_0}\mathopen{}\left(t\right)\mathclose{}}
+> \tag{2.1}$$
 >
 > Figure 2.1: Parallel structures of [GLMs](../chapters/Intro-to-GLMs.llms.md#def-glm) and survival models. Each row shows the transformation chain from the modeled quantity to the linear predictor $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \eta_0$, where $\eta_0$ denotes the model-specific intercept term, and $\eta_0(t)$ denotes the Cox PH baseline log-hazard term.
 

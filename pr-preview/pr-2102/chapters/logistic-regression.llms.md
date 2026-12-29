@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-29: 15:52:50 (UTC)
+Last modified: 2026-12-29: 17:33:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -237,7 +237,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 >
 > One [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) covers both values, because a number to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) 1 is itself, and a number to the power 0 is 1:
 >
-> $$\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{} = \pi_i^{y_i} {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}^{1-y_i}
+> $$\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{} = \pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \tag{2.1}$$
 >
 > The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of all the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is therefore:
@@ -250,7 +250,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 > \\ &\quad \text{(the outcomes are independent)}
 > \\ &= \prod_{i=1}^n\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{}
 > \\ &\quad \text{(definition of the likelihood factor)}
-> \\ &= \prod_{i=1}^n\pi_i^{y_i} {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}^{1-y_i}
+> \\ &= \prod_{i=1}^n\pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \\ &\quad \text{(substitute each factor)}
 > \end{aligned}
 > \tag{2.2}$$
@@ -259,7 +259,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 >
 > **Theorem 2.1 (The likelihood of independent binary outcomes is a product of event and non-event probabilities)** Let $Y_1, \ldots, Y_{n}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), and let $\pi_i$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $Y_i = 1$, which can be different for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $y_1, \ldots, y_{n}$ is the product of one factor per observation: $\pi_i$ for each [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and $1 - \pi_i$ for each non-event:
 >
-> $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}} = \prod_{i=1}^n\pi_i^{y_i} {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}^{1-y_i}
+> $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}} = \prod_{i=1}^n\pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \tag{2.3}$$
 
 > **NOTE:**
@@ -274,7 +274,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 >
 > $$\begin{aligned}
 > {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}}
-> &= \pi_1 {\mathopen{}\left(1 - \pi_2\right)\mathclose{}} \pi_3
+> &= \pi_1 \mathopen{}\left(1 - \pi_2\right)\mathclose{} \pi_3 % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > && \text{(one factor per observation)}
 > \\ &= 0.8 \times 0.7 \times 0.6
 > && \text{(substitute the probabilities)}
@@ -309,11 +309,11 @@ This chapter assumes familiarity with the measures of association for [binary ou
 >
 > $$\begin{aligned}
 > \ell_i\mathopen{}\left(\pi_i\right)\mathclose{}
-> &= {\operatorname{log}\mathopen{}\left\{\pi_i^{y_i} {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}^{1-y_i}\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{\pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i}\right\}\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \\ &\quad \text{(substitute the likelihood factor)}
-> \\ &= {\operatorname{log}\mathopen{}\left\{\pi_i^{y_i}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\mathopen{}\left(1 - \pi_i\right)\mathclose{}}^{1-y_i}\right\}\mathclose{}}
+> \\ &= {\operatorname{log}\mathopen{}\left\{\pi_i^{y_i}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i}\right\}\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \\ &\quad \text{(log of a product)}
-> \\ &= y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + {\mathopen{}\left(1 - y_i\right)\mathclose{}} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}
+> \\ &= y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \\ &\quad \text{(log of a power)}
 > \end{aligned}
 > \tag{2.5}$$
@@ -330,7 +330,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 > \\ &\quad \text{(log of a product)}
 > \\ &= \sum_{i=1}^n\ell_i\mathopen{}\left(\pi_i\right)\mathclose{}
 > \\ &\quad \text{(definition of } \ell_i \text{)}
-> \\ &= \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + {\mathopen{}\left(1 - y_i\right)\mathclose{}} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{}
+> \\ &= \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \\ &\quad \text{(substitute } \ell_i\mathopen{}\left(\pi_i\right)\mathclose{} \text{)}
 > \end{aligned}
 > \tag{2.6}$$
@@ -339,7 +339,7 @@ This chapter assumes familiarity with the measures of association for [binary ou
 >
 > **Theorem 2.2 (The log-likelihood of independent binary outcomes is a sum over the observations)** Under the assumptions of [Theorem 2.1](#thm-bernoulli-lik-general), suppose also that no $\pi_i$ is 0 or 1. Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $y_1, \ldots, y_{n}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of one term per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation): ${\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}}$ for each [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and ${\operatorname{log}\mathopen{}\left\{1 - \pi_i\right\}\mathclose{}}$ for each non-event:
 >
-> $${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}} = \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + {\mathopen{}\left(1 - y_i\right)\mathclose{}} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{}
+> $${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}} = \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \tag{2.7}$$
 
 > **NOTE:**

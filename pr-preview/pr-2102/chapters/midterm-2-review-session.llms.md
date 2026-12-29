@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 15:52:50 (UTC)
+Last modified: 2026-12-29: 17:33:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -337,7 +337,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > - Treating the question as “interpret the coefficients” and writing only the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), omitting the **[likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)**, the **distribution functions**, and the **assumptions**.
 > - Listing assumption *names* without **showing where they are used**, or writing the math without naming the assumption.
-> - Adding a spurious **“[baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) is exponential”** assumption. The Cox model leaves the baseline hazard ${\mathbb{h}}_0(t)$ **unspecified**. Assuming a parametric form is wrong.
+> - Adding a spurious **“[baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) is exponential”** assumption. The Cox model leaves the baseline hazard ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}$ **unspecified**. Assuming a parametric form is wrong.
 > - Omitting one or more of the standalone distribution functions ([survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), [log-hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz), [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz)).
 
 > **NOTE:**
@@ -368,18 +368,16 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > ***[Proportional-hazards](../chapters/proportional-hazards-models.llms.md#def-pha) assumption*** (used to split the hazard into a baseline that depends only on time and a factor that depends only on covariates):
 >
-> $${{\mathbb{h}}\mathopen{}\left(t \mid\tilde x\right)\mathclose{}} = {\mathbb{h}}_0(t)\cdot\theta(\tilde x) \tag{3.1}$$
+> $${{\mathbb{h}}\mathopen{}\left(t \mid\tilde x\right)\mathclose{}} = {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\cdot\theta(\tilde x) \tag{3.1}$$
 >
-> where ${\mathbb{h}}_0(t)$ is the **unspecified** [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard).
+> where ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}$ is the **unspecified** [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard).
 >
-> ***Logarithmic-[link](../chapters/Intro-to-GLMs.llms.md#sec-why-link) assumption*** (used to make the covariate factor a function of a linear predictor): $$\eta(t \mid \tilde x) = \eta_0(t) + \Delta\eta(\tilde x),
-> \qquad
-> \theta(\tilde x) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\tilde x)\right\}\mathclose{}}$$
+> ***Logarithmic-[link](../chapters/Intro-to-GLMs.llms.md#sec-why-link) assumption*** (used to make the covariate factor a function of a linear predictor): $${\eta\mathopen{}\left(t \mid\tilde x\right)\mathclose{}} = {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \Delta\eta(\tilde x), \qquad \theta(\tilde x) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\tilde x)\right\}\mathclose{}} \tag{3.2}$$
 >
 > ***Linear functional-form assumption*** (used to write the covariate term as a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination)): $$\Delta\eta(\tilde x) = \tilde x \cdot \tilde\beta
 > = \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c$$
 >
-> Notice that the baseline hazard ${\mathbb{h}}_0(t)$ is carried along symbolically the whole time — we never assume a shape for it.
+> Notice that the baseline hazard ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}$ is carried along symbolically the whole time — we never assume a shape for it.
 
 ## 3.2 Interpreting a hazard ratio: magnitude, reference, adjustment, *and* significance
 

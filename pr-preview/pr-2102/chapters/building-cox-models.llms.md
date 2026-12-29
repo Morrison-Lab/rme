@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 15:52:50 (UTC)
+Last modified: 2026-12-29: 17:33:53 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2775,7 +2775,7 @@ This violation can be handled by using [strata](https://morrison-lab.github.io/s
 
 ### 1.9.4 The Stratified Cox Model
 
-- In a [stratified Cox model](#def-stratified-cox), each stratum, defined by one or more factors, has its own [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) ${\mathbb{h}}_0(t)$.
+- In a [stratified Cox model](#def-stratified-cox), each stratum, defined by one or more factors, has its own [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}$.
 - But the coefficients for each variable not used in the strata definitions are assumed to be the same across strata.
 - To check if this assumption is reasonable one can include interactions with strata and see if they are [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) (this specification may generate a warning and NA lines, but these warnings and NA lines can be ignored).
 - Since the `sex` variable shows possible non-proportionality, we try stratifying on `sex`.
