@@ -17,9 +17,10 @@ six_patients <- survival::lung[1:6, c("time", "status", "age")] |>
     died = status == 2,
     ending = ifelse(died, "died", "censored")
   )
+patient_columns <- c("Patient", "Days", "What happened", "Age")
 six_patients |>
   dplyr::select(patient, time, ending, age) |>
-  knitr::kable(col.names = c("Patient", "Days", "What happened", "Age"))
+  knitr::kable(col.names = patient_columns)
 ```
 
 [Follow-up](@mds:def-follow-up) of six patients with lung cancer, in order of time

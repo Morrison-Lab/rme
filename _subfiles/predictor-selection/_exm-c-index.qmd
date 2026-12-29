@@ -18,7 +18,8 @@ check_c_index <- survival::concordance(
   data = six_patients,
   reverse = TRUE
 )
-stopifnot(all.equal(check_c_index$concordance[[1]], c_index))
+package_gap <- abs(check_c_index$concordance - c_index)
+stopifnot(package_gap < 1e-8)
 check_c_index$count
 ```
 
