@@ -54,10 +54,9 @@ $$ {#eq-exm-ph-one-covariate}
 #|   log white blood cell measurement is 3, against that log measurement
 #|   from 1.5 to 5. Two parallel rising lines cross the plot, one for
 #|   placebo and a lower one for 6-MP.
-wbc_lines <- tidyr::expand_grid(
-  logwbc = seq(1.5, 5, by = 0.5),
-  arm = c("placebo", "6-MP")
-) |>
+wbc_values <- seq(1.5, 5, by = 0.5)
+wbc_arms <- c("placebo", "6-MP")
+wbc_lines <- tidyr::expand_grid(logwbc = wbc_values, arm = wbc_arms) |>
   dplyr::mutate(
     log_hr = beta_wbc * (logwbc - 3) + beta_new * (arm == "6-MP")
   )
