@@ -8,7 +8,7 @@ with shared factor 0.05 and [risk-set score total](#def-ph-risk-set-score) $\red
 $$
 \ba
 \condPr{N_4 = 1}{\risksetf{4}}
-&\approx \teal{\haz_0(4)\,\Delta t}\;\red{S_i}
+&\approx \teal{\basehazf{4}\,\Delta t}\;\red{S_i}
 && \text{(shared factor times score total)}
 \\
 &= \teal{0.05} \cd \red{6}

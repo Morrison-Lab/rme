@@ -14,16 +14,16 @@ so $u$ also runs from 0 to $\infty$.
 $$
 \ba
 \condE{T}{\vX = \vx}
-&= \int_{t=0}^{\infty} \survf{t \given \vx} \, dt
+&= \int_{t=0}^{\infty} \condsurvf{t}{\vx} \, dt
 && \text{(mean from survival)}
 \\
-&= \int_{t=0}^{\infty} \surv_0\paren{t \cd \accelfactorf{\vx}} \, dt
+&= \int_{t=0}^{\infty} \basesurvf{t \cd \accelfactorf{\vx}} \, dt
 && \text{(AFT survival function)}
 \\
-&= \int_{u=0}^{\infty} \surv_0(u) \, \frac{du}{\accelfactorf{\vx}}
+&= \int_{u=0}^{\infty} \basesurvf{u} \, \frac{du}{\accelfactorf{\vx}}
 && \text{(change of variable)}
 \\
-&= \frac{1}{\accelfactorf{\vx}} \int_{u=0}^{\infty} \surv_0(u) \, du
+&= \frac{1}{\accelfactorf{\vx}} \int_{u=0}^{\infty} \basesurvf{u} \, du
 && \text{(move the constant out)}
 \\
 &= \frac{\condE{T}{\vX = \vzero}}{\accelfactorf{\vx}}

@@ -3,9 +3,9 @@
 $$
 \ba
 \hr(t \given \vx : \vxs)
-&= \frac{\haz(t \given \vx)}{\haz(t \given \vxs)}
+&= \frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}
 \\ &\quad \text{(definition of the hazard ratio)}
-\\ &= \frac{\haz_0(t) \cdot \expf{\tprod{\vx}{\vb} + \gamma \cdot \predvar_j \cdot g(t)}}{\haz_0(t) \cdot \expf{\tprod{(\vxs)}{\vb} + \gamma \cdot \predvar^*_j \cdot g(t)}}
+\\ &= \frac{\basehazf{t} \cdot \expf{\tprod{\vx}{\vb} + \gamma \cdot \predvar_j \cdot g(t)}}{\basehazf{t} \cdot \expf{\tprod{(\vxs)}{\vb} + \gamma \cdot \predvar^*_j \cdot g(t)}}
 \\ &\quad \text{(model with a time interaction)}
 \\ &= \frac{\expf{\tprod{\vx}{\vb} + \gamma \cdot \predvar_j \cdot g(t)}}{\expf{\tprod{(\vxs)}{\vb} + \gamma \cdot \predvar^*_j \cdot g(t)}}
 \\ &\quad \text{(cancel the baseline hazard)}

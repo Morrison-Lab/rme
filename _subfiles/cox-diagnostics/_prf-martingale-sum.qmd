@@ -14,7 +14,7 @@ $$
 &= \sumto{j}{\nobs} \ecuhaz(\Outvar_j \given \vx_j)
 \\ &\quad \text{(definition of the Cox-Snell residual)}
 \\
-&= \sumto{j}{\nobs} \ecuhaz_0(\Outvar_j) \, \ehazfactorf{\vx_j}
+&= \sumto{j}{\nobs} \ebasecuhazf{\Outvar_j} \, \ehazfactorf{\vx_j}
 \\ &\quad \text{(proportional hazards)}
 \\
 &= \sumto{j}{\nobs} \sum_{i : t_i \le \Outvar_j} d_i \cdot \frac{1}{\est{S}_i} \, \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->

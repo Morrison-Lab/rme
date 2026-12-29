@@ -4,7 +4,7 @@ Without [covariates](@sds:def-covariate), every subject has [risk score](#def-ri
 
 $$
 \ba
-\ecuhaz_0(t)
+\ebasecuhazf{t}
 &= \sum_{t_i \le t} \frac{d_i}{\sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}}
 \\ &\quad \text{(definition of the Breslow estimator)}
 \\ &= \sum_{t_i \le t} \frac{d_i}{\sum_{k \in R(t_i)} 1}

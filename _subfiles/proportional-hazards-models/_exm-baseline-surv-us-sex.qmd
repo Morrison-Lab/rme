@@ -43,6 +43,6 @@ at 2004 [rates](@mds:def-rate).
 
 ::::
 
-The [probability](@pds:def-probability) that a woman survives to age 80 is $\surv_0(80) = `r round(surv_at_80, 2)`$.
+The [probability](@pds:def-probability) that a woman survives to age 80 is $\basesurvf{80} = `r round(surv_at_80, 2)`$.
 
 :::

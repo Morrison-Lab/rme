@@ -7,6 +7,6 @@ is the [Nelson-Aalen estimator](#def-na-cuhaz-est):
 at each event time, it adds the number of events divided by the [number at risk](#def-number-at-risk), $r_i$: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 $$
-\ecuhaz_0(t) = \sum_{t_i \le t} \frac{d_i}{r_i}
+\ebasecuhazf{t} = \sum_{t_i \le t} \frac{d_i}{r_i}
 $$ {#eq-breslow-nelson-aalen}
 :::
