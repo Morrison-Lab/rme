@@ -18,14 +18,14 @@ so this model has the structure:
 
 $$
 \ba
-Y \mid S=s, A=a &\sim \ndist{\mu_{s,a}, \sigma^2}
+\Outvar \given S=s, A=a &\sim \ndist{\mean_{s,a}, \varpar}
 \\
-\mu_{s,a} &\eqdef \E{Y \mid S=s, A=a}
+\mean_{s,a} &\eqdef \condE{\Outvar}{S=s, A=a} % <!-- check-informal-definitions: allow: names the means of this one model -->
 \ea
-$$
+$$ {#eq-saturated-bw-structure}
 
-with a separate mean parameter $\mu_{s,a}$ for each observed pattern $(s, a)$
-and a single variance parameter $\sigma^2$ shared by all patterns.
+Each [observed](@pds:def-realization) pattern $(s, a)$ has its own mean parameter $\mean_{s,a}$,
+and all patterns share one variance parameter $\varpar$.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_notes.qmd >}}
 
@@ -128,44 +128,15 @@ with the [saturated model](#def-saturated-model) (@fig-max-vs-intxn-fits-max) fo
 
 ---
 
-We can calculate the log-likelihood of this model as usual:
-
-```{r}
-logLik(lm_max)
-```
-
-We can compare this model to our other models using chi-square tests, as usual:
-
-```{r}
-library(lmtest)
-lrtest(lm_max, bw_lm2)
-```
-
-The [likelihood ratio statistic](@sds:def-lrt-stat) for this test is
-
-$$
-\ba
-\lambda
-&= 2\devof{\satllik}{\llik}
-&& \text{(definition)}
-\\
-&= `r 2 * (logLik(lm_max) - logLik(bw_lm2))`
-&& \text{(substitute)}
-\ea
-$$ {#eq-lrt-stat-saturated-slopes}
-
-where:
-
--   $\satllik$ is the log-likelihood of the [full model](#def-saturated-model): `r logLik(lm_max)`
--   $\llik$ is the log-likelihood of our comparison model (two slopes, two intercepts): `r logLik(bw_lm2)`
-
-This statistic is called the **deviance** or **residual deviance** for our two-slopes and two-intercepts model; it tells us how much the likelihood of that model deviates from the likelihood of the maximal model.
-
-The corresponding p-value tells us whether there we have enough evidence to detect that our two-slopes, two-intercepts model is a worse fit for the data than the maximal model; in other words, it tells us if there's evidence that we missed any important patterns. (Remember, a nonsignificant p-value could mean that we didn't miss anything and a more complicated model is unnecessary, or it could mean we just don't have enough data to tell the difference between these models.)
+{{< include _subfiles/Linear-models-overview/_exm-lrt-saturated-bw.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_def-deviance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-lrtest-not-deviance.qmd >}}
 
 {{< slidebreak >}}
 
@@ -181,9 +152,8 @@ The corresponding p-value tells us whether there we have enough evidence to dete
 
 ### Null Deviance
 
-Similarly, the *least* complicated model we could fit would have only one mean parameter, an intercept:
-
-$$\E{Y|X=x} = \b_0$$
+Similarly, the *least* complicated model we could fit is the [null model](#def-null-model) in @eq-null-model,
+which has only one mean [parameter](@sds:def-population-parameter), an [intercept](@mds:def-intercept-term).
 
 We can fit this model in R like so:
 
@@ -204,45 +174,19 @@ with the [interaction](#def-interaction) model (@fig-fit-intxn-null-compare).
 
 ---
 
-This model also has a likelihood:
+The null model has this [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik):
 
 ```{r}
 logLik(lm0)
 ```
 
-And we can compare it to more complicated models using a likelihood ratio test:
+A [likelihood ratio test](@sds:def-lrt-stat) compares the null model with the model with interactions:
 
 ```{r}
 lrtest(bw_lm2, lm0)
 ```
 
-The [likelihood ratio statistic](@sds:def-lrt-stat) for the [test](@sds:sec-hypothesis-tests)
-that compares the [null model](#def-null-model) to the [maximal model](#def-saturated-model) is
-
-$$
-\ba
-\lambda
-&= 2\devof{\satllik}{\llik_0}
-&& \text{(definition)}
-\\
-&= `r 2 * (logLik(lm_max) - logLik(lm0))`
-&& \text{(substitute)}
-\ea
-$$ {#eq-lrt-stat-saturated-null}
-
-where:
-
--   $\llik_0$ is the [log-likelihood](@sds:def-loglik) of the null model: `r logLik(lm0)`
--   $\satllik$ is the log-likelihood of the maximal model: `r logLik(lm_max)`
-
-In R, this test is:
-
-```{r}
-lrtest(lm_max, lm0)
-```
-
-This log-likelihood ratio statistic is called the **null deviance** (@def-null-deviance).
-It tells us whether we have enough data to detect a difference between the null and full models.
+{{< include _subfiles/Linear-models-overview/_exm-lrt-null-bw.qmd >}}
 
 ---
 
