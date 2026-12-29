@@ -32,7 +32,7 @@ $$\eSEf{\edifflogodds} = \sqrt{\qform{\eSigma}{\paren{\diffvx}}} \approx `r roun
 
 Because $\diffvx$ has a zero in the [intercept](@mds:def-intercept-term) position,
 this [standard error](@sds:def-SE) is also 0.1 times the estimated standard error of the dose [coefficient](#def-linear-predictor).
-@exm-ci-log-OR and @exm-ci-OR use the same two numbers
+@exm-ci-OR and @exm-ci-log-OR use the same two numbers
 to compute 95% [confidence intervals](@sds:def-confidence-interval)
 for the [odds ratio](#def-OR) and its [logarithm](@mds:def-natural-log).
 
