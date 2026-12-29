@@ -1,25 +1,43 @@
 :::{#sol-ci-mean}
 
-::: notes
+According to @thm-ols-mean-cov,
+$\evb$ is [unbiased](@sds:def-unbiased) for $\vb$,
+so $\emean(\vx) = \dprodf{\vx}{\evb}$ is centered at $\dprodf{\vx}{\vb} = \mean(\vx)$.
+It is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](@sds:def-ols),
+which are jointly [Gaussian](@pds:def-mvn),
+so it is also [Gaussian](@pds:def-normal).
 
-By [the Gauss-Markov theorem](https://en.wikipedia.org/wiki/Gauss%E2%80%93Markov_theorem),
-the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate $\evb$ is the best linear [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimator of $\vb$.
-If the [errors](@sds:def-noise) are also [Gaussian](@pds:def-normal),
-then $\devof{\emean(\vx)}{\mean(\vx)} / \HSE{\emean(\vx)}$ has a [t-distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
-So a 95% [confidence interval](@sds:def-confidence-interval) for $\mean(\vx)$
-can be constructed directly on the original scale <!-- check-term-links: allow: the scale of the outcome, as opposed to a transformed one -->
-([sds definition](@sds:def-mean-confidence-interval)):
+Dividing its [error](@pds:def-deviation-pop-mean) by its [estimated standard error](@sds:def-estimated-standard-error)
+gives a [random variable](@pds:def-random-variable) with a [$t$ distribution](@sds:def-t-dist) with $\nobs - p$ [degrees of freedom](@sds:def-t-dist)
+[@dunn2018generalized, p. 56]:
 
-$$\hat\mu(\vx) \pm t_{n-p}(0.975) \cdot \HSE{\hat\mu(\vx)}$$
+$$
+\frac{\devof{\emean(\vx)}{\mean(\vx)}}{\eSEf{\emean(\vx)}} \sim t_{\nobs - p}
+$$ {#eq-ci-mean-pivot}
 
-where $\hat\mu(\vx) = \vx'\evb$.
+Let $\quantilef{0.975}$ be the 0.975 [quantile](@pds:def-quantile-function) of that distribution. <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
+Then:
 
-Unlike in logistic regression,
-no transformation is needed;
-the confidence interval is constructed directly on the mean scale.
+$$
+\ba
+0.95
+&= \Prf{\frac{\devof{\emean(\vx)}{\mean(\vx)}}{\eSEf{\emean(\vx)}} \in 0 \pm \quantilef{0.975}}
+\\ &\quad \text{(the } t \text{ distribution is symmetric around 0)}
+\\ &= \Prf{\devof{\emean(\vx)}{\mean(\vx)} \in 0 \pm \quantilef{0.975} \cd \eSEf{\emean(\vx)}}
+\\ &\quad \text{(multiply by the estimated standard error)}
+\\ &= \Prf{\devof{\mean(\vx)}{\emean(\vx)} \in 0 \pm \quantilef{0.975} \cd \eSEf{\emean(\vx)}}
+\\ &\quad \text{(multiply by } -1 \text{; the interval is symmetric around 0)}
+\\ &= \Prf{\mean(\vx) \in \emean(\vx) \pm \quantilef{0.975} \cd \eSEf{\emean(\vx)}}
+\\ &\quad \text{(add the estimated mean)}
+\ea
+$$ {#eq-ci-mean-derivation}
 
-:::
+A 95% [confidence interval](@sds:def-confidence-interval) for the [mean](@pds:def-expectation) is therefore:
 
-$$\mu(\vx) \in \paren{\hat\mu(\vx) \pm t_{n-p}(0.975) \cdot \HSE{\hat\mu(\vx)}}$$
+$$\emean(\vx) \pm \quantilef{0.975} \cd \eSEf{\emean(\vx)}$$ {#eq-sol-ci-mean}
+
+Unlike a [probability in logistic regression](fitting-logistic-regression-models.qmd#thm-ci-prob),
+the mean needs no transformation:
+it is already a linear combination of the coefficients.
 
 :::

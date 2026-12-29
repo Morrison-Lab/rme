@@ -2,36 +2,38 @@
 
 #### Confidence interval for the male-female birthweight difference at 40 weeks
 
-For the `birthweight` model with an interaction (`bw_lm2`),
-the code below applies @thm-ci-diff-means to the difference between males and females at 40 weeks,
-using the estimated covariance matrix of the coefficients.
+<!-- no-figure: the example computes one estimate and one interval, so there is no curve or data to plot -->
+
+For the `birthweight` model with an [interaction](#def-interaction-term) (`bw_lm2`),
+this code applies @thm-ci-diff-means to the [difference](@mds:def-signed-difference) between males and females at 40 weeks,
+using the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [coefficients](#def-linear-predictor).
 As a check, it refits the model with age centered at 40 weeks,
-where the `sex` coefficient is exactly this difference:
+where the `sex` coefficient equals this difference:
 
 ```{r}
 #| label: exm-ci-diff-means-calc
 #| code-fold: show
-ex_pair <- data.frame(
-  sex = factor(c("female", "male"), levels = levels(bw$sex)),
-  age = c(40, 40)
-)
-ex_design <- model.matrix(delete.response(terms(bw_lm2)), ex_pair)
+ex_sexes <- c("female", "male")
+ex_pair <- data.frame(sex = ex_sexes, age = c(40, 40)) |>
+  transform(sex = factor(sex, levels = levels(bw$sex)))
+ex_design <- terms(bw_lm2) |>
+  delete.response() |>
+  model.matrix(data = ex_pair)
 ex_delta_x <- ex_design[2, ] - ex_design[1, ]
-ex_est <- sum(ex_delta_x * coef(bw_lm2))
+ex_diff_exact <- sum(ex_delta_x * coef(bw_lm2))
 ex_se <- sqrt(drop(t(ex_delta_x) %*% vcov(bw_lm2) %*% ex_delta_x))
 ex_tcrit <- qt(0.975, df = bw_lm2$df.residual)
-ex_ci <- ex_est + c(-1, 1) * ex_tcrit * ex_se
+ex_ci <- round(ex_diff_exact + c(-1, 1) * ex_tcrit * ex_se, 1)
+ex_diff <- round(ex_diff_exact, 1)
 
 ex_bw_centered <- transform(bw, age_c = age - 40)
 ex_fit_centered <- lm(weight ~ sex + age_c + sex:age_c, data = ex_bw_centered)
-ex_ci_refit <- confint(ex_fit_centered)["sexmale", ]
+ex_ci_refit <- confint(ex_fit_centered)["sexmale", ] |> round(1)
+rbind(ex_ci, ex_ci_refit)
 ```
 
-The estimated difference is `r round(ex_est, 1)` grams,
-with 95% confidence interval
-(`r round(ex_ci[1], 1)`, `r round(ex_ci[2], 1)`).
-The refitted model gives
-(`r round(ex_ci_refit[1], 1)`, `r round(ex_ci_refit[2], 1)`),
-which agrees.
+The estimated difference is `r ex_diff` g,
+with 95% [confidence interval](@sds:def-confidence-interval) $\sb{`r ex_ci[1]`, `r ex_ci[2]`}$.
+The refitted model gives the same [interval](@mcs:def-interval).
 
 :::
