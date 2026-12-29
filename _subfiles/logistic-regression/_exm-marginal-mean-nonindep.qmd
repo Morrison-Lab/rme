@@ -50,7 +50,8 @@ $`r ex_eta0` + `r ex_bX` \cdot `r ex_x` + `r ex_bC` \cdot `r ex_ec` = `r ex_dire
 the same number.
 
 @fig-marginal-mean-nonindep shows why the marginal slope is larger than the slope $\b_\Predvar$ at one value of $C$.
-As $\predvar$ grows, the mean of $C$ grows too,
+As $\predvar$ grows,
+the mean of $C$ grows too,
 so the marginal mean climbs from the line for $c = 1$ to the line for $c = 3$.
 
 :::{#fig-marginal-mean-nonindep}
