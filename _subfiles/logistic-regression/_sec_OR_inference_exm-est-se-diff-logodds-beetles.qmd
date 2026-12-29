@@ -16,7 +16,8 @@ This code applies @thm-est-se-diff-logodds:
 ex_dx <- c(0, 1.8 - 1.7)
 ex_est <- sum(ex_dx * coef(beetles_glm_ungrouped))
 ex_sigma <- vcov(beetles_glm_ungrouped)
-ex_se <- sqrt(drop(t(ex_dx) %*% ex_sigma %*% ex_dx))
+ex_var <- drop(t(ex_dx) %*% ex_sigma %*% ex_dx)
+ex_se <- sqrt(ex_var)
 ex_se_dose <- sqrt(ex_sigma["dose", "dose"])
 c(estimate = ex_est, std_error = ex_se, from_dose = 0.1 * ex_se_dose)
 ```
@@ -30,9 +31,9 @@ and its [estimated standard error](@sds:def-estimated-standard-error) is
 $$\eSEf{\edifflogodds} = \sqrt{\qform{\eSigma}{\paren{\diffvx}}} \approx `r round(ex_se, 3)`$$ {#eq-exm-se-diff-logodds-beetles}
 
 Because $\diffvx$ has a zero in the [intercept](@mds:def-intercept-term) position,
-this standard error is also 0.1 times the estimated standard error of the dose [coefficient](#def-linear-predictor).
-@exm-ci-log-OR and @exm-ci-OR use the same estimate and standard error
+this [standard error](@sds:def-SE) is also 0.1 times the estimated standard error of the dose [coefficient](#def-linear-predictor).
+@exm-ci-log-OR and @exm-ci-OR use the same two numbers
 to compute 95% [confidence intervals](@sds:def-confidence-interval)
-for the log [odds ratio](#def-OR) and for the odds ratio.
+for the [odds ratio](#def-OR) and its [logarithm](@mds:def-natural-log).
 
 :::
