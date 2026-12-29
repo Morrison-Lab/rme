@@ -1,0 +1,27 @@
+:::{#exm-oddsf-to-odds}
+
+#### Odds of an event with probability 1/5, using the odds function
+
+<!-- no-figure: one probability put into a formula -->
+
+If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob = 1/5$,
+then @cor-oddsf-to-odds gives its [odds](#def-odds):
+
+$$
+\ba
+\odds
+&= \oddsf{1/5}
+&& \text{(odds function of the probability)}
+\\
+&\eqdef \frac{1/5}{1 - 1/5}
+&& \text{(definition of the odds function)}
+\\
+&= \frac{1/5}{4/5}
+&& \text{(subtraction)}
+\\
+&= \frac{1}{4}
+&& \text{(multiply top and bottom by 5)}
+\ea
+$$ {#eq-exm-oddsf-to-odds}
+
+:::

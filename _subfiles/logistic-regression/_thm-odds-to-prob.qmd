@@ -1,19 +1,17 @@
 :::{#thm-odds-to-prob}
 
-#### Probability as a function of odds
+#### The probability is the odds divided by 1 plus the odds
 
-If $\pi$ is the probability of an event
-and $\omega$ is the corresponding [odds](#def-odds) of that event,
-then:
+If an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob$, which is less than 1,
+and [odds](#def-odds) $\odds$,
+then its probability is the odds divided by 1 plus the odds:
 
-$$\pi = \frac{\odds}{1+\odds}$${#eq-prob-from-odds}
+$$\prob = \frac{\odds}{1+\odds}$$ {#eq-prob-from-odds}
 
 :::
 
-{{< slidebreak >}}
-
 ::: proof
 
-By @thm-prob-to-odds and @sol-odds-to-prob. <!-- check-solution-citations: allow -->
+This proof is the solution to @exr-odds-to-prob, worked in @sol-odds-to-prob.
 
 :::

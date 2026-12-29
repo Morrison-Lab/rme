@@ -1,0 +1,12 @@
+:::{#def-odds-fn}
+
+#### Odds function
+
+<!-- no-graph: @fig-odds-probs graphs it later in this section -->
+<!-- wiktionary-link: no-entry: odds function -->
+The **odds function**, denoted $\oddsf{\prob}$,
+divides a [probability](@pds:def-probability) $\prob < 1$ by 1 minus that probability:
+
+$$\oddsf{\prob} \eqdef \frac{\prob}{1-\prob}$$ {#eq-def-odds-fn}
+
+:::

@@ -1,0 +1,5 @@
+:::{#exr-graph-odds-fn}
+
+Graph the [odds function](#def-odds-fn).
+
+:::
