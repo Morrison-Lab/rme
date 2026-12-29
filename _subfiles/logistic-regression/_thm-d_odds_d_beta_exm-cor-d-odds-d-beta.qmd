@@ -1,25 +1,28 @@
 :::{#exm-cor-d-odds-d-beta}
 
-#### Gradient of odds in terms of probability
+#### Derivative of the odds when the probability is 0.5
 
-For a model where a subject has event probability $\pi = 0.5$
-and covariate vector $\vx = (1, 3)'$,
-@cor-d_odds_d_beta gives:
+<!-- no-figure: the example computes one vector of two numbers -->
+
+Consider a subject with [probability](@pds:def-probability) $\prob = 0.5$
+and [covariate vector](#def-predictors) $\vx = \tp{(1, 3)}$.
+Then @cor-d_odds_d_beta gives the [derivative of](@mds:def-derivative) the [odds](#def-odds):
 
 $$
 \ba
 \derivf{\odds}{\vb}
-&= \vx \cdot \frac{\pi}{1-\pi}
-&& \text{(gradient of odds in terms of probability)}
+&= \vx \cdot \frac{\prob}{1-\prob}
+&& \text{(derivative of the odds, from the probability)}
 \\
-&= \ub{\pmat{1 \\ 3}}_{2 \times 1} \cdot \frac{0.5}{1-0.5}
-&& \text{(substitute } \vx = (1,3)' \text{ and } \pi = 0.5 \text{)}
+&= \ubf{\pmat{1 \\ 3}}{2 \times 1} \cdot \frac{0.5}{1-0.5}
+&& \text{(substitute } \vx \text{ and } \prob \text{)}
 \\
-&= \ub{\pmat{1 \\ 3}}_{2 \times 1} \cdot 1
+&= \ubf{\pmat{1 \\ 3}}{2 \times 1} \cdot 1
 && \text{(simplify the fraction)}
 \\
-&= \ub{\pmat{1 \\ 3}}_{2 \times 1}
-&& \text{(scalar multiplication)}
+&= \ubf{\pmat{1 \\ 3}}{2 \times 1}
+&& \text{(multiply)}
 \ea
 $$ {#eq-d-odds-d-beta-prob-example}
+
 :::
