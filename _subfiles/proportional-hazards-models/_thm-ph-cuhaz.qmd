@@ -5,10 +5,10 @@
 In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
 the [cumulative hazard](#def-cuhaz) at [covariate pattern](@sds:def-covariate-pattern) $\vx$
 is the [hazard factor](#def-hr-vs-baseline) $\hazfactorf{\vx}$
-times the [baseline cumulative hazard](#def-base-cuhaz) $\cuhaz_0(t)$:
+times the [baseline cumulative hazard](#def-base-cuhaz) $\basecuhazf{t}$:
 
 $$
-\condcuhaz{t}{\vx} = \hazfactorf{\vx} \cuhaz_0(t)
+\condcuhaz{t}{\vx} = \hazfactorf{\vx} \basecuhazf{t}
 $$ {#eq-ph-cuhaz}
 
 :::
@@ -23,14 +23,14 @@ $$
 &\eqdef \int_{u=0}^t \condhaz{u}{\vx}du
 && \text{(definition of cumulative hazard)}
 \\
-&= \int_{u=0}^t \haz_0(u)\hazfactorf{\vx}du
+&= \int_{u=0}^t \basehazf{u}\hazfactorf{\vx}du
 && \text{(proportional hazards)}
 \\
-&= \hazfactorf{\vx}\int_{u=0}^t \haz_0(u)du
+&= \hazfactorf{\vx}\int_{u=0}^t \basehazf{u}du
 && \text{(} \hazfactorf{\vx} \text{ does not depend on } u\text{)}
 \\
-&\eqdef \hazfactorf{\vx}\cuhaz_0(t)
-&& \text{(definition of } \cuhaz_0(t)\text{)}
+&\eqdef \hazfactorf{\vx}\basecuhazf{t}
+&& \text{(definition of } \basecuhazf{t}\text{)}
 \ea
 $$ {#eq-prf-ph-cuhaz}
 

@@ -1,0 +1,34 @@
+:::{#prp-haz-factor-baseline}
+
+#### The covariate pattern of the baseline hazard has a hazard factor of 1
+
+In a [proportional hazards model](#def-ph-model),
+the [hazard factor](#def-hr-vs-baseline) of the [covariate pattern](@sds:def-covariate-pattern) $\vzero$ is 1:
+
+$$
+\hazfactorf{\vzero} = 1
+$$ {#eq-haz-factor-baseline}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\hazfactorf{\vzero}
+&= \expf{\dprod{\vzero}{\vb}}
+&& \text{(hazard factor in the model)}
+\\
+&= \expf{0}
+&& \text{(dot product with the zero vector)}
+\\
+&= 1
+&& \text{(exponential of 0)}
+\ea
+$$ {#eq-relating-the-hazard-ratio-and-2}
+
+The first step uses @thm-hazard-ratio-vs-baseline-ph.
+
+:::

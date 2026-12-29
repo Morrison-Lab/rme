@@ -3,13 +3,13 @@
 
 Let the [event time](#def-time-to-event) $T$ be a [continuous random variable](@pds:def-continuous-rv).
 Suppose that a [proportional hazards model](#def-ph-model) holds,
-with [baseline survival function](#def-baseline-surv) $\surv_0(t)$
+with [baseline survival function](#def-baseline-surv) $\basesurvf{t}$
 and [risk score](#def-risk-score) $\hazfactorf{\vx}$.
 Then the [survival function](@pds:def-surv-fn) at [covariate pattern](@sds:def-covariate-pattern) $\vx$
 is the baseline survival function raised to the [power](@mds:def-power) of the risk score:
 
 $$
-\surv(t \given \vx) = \sb{\surv_0(t)}^{\hazfactorf{\vx}}
+\condsurvf{t}{\vx} = \sb{\basesurvf{t}}^{\hazfactorf{\vx}}
 $$ {#eq-ph-surv}
 
 :::
@@ -22,17 +22,17 @@ and the second uses @thm-ph-cuhaz:
 
 $$
 \ba
-\surv(t \given \vx)
-&= \expf{-\cuhaz(t \given \vx)}
+\condsurvf{t}{\vx}
+&= \expf{-\condcuhaz{t}{\vx}}
 && \text{(survival from cumulative hazard)}
 \\
-&= \expf{-\hazfactorf{\vx} \cuhaz_0(t)}
+&= \expf{-\hazfactorf{\vx} \basecuhazf{t}}
 && \text{(cumulative hazards are proportional)}
 \\
-&= \sb{\expf{-\cuhaz_0(t)}}^{\hazfactorf{\vx}}
+&= \sb{\expf{-\basecuhazf{t}}}^{\hazfactorf{\vx}}
 && \text{(exponential of a product)}
 \\
-&= \sb{\surv_0(t)}^{\hazfactorf{\vx}}
+&= \sb{\basesurvf{t}}^{\hazfactorf{\vx}}
 && \text{(survival from cumulative hazard)}
 \ea
 $$ {#eq-survival-functions-are-exponential-multiples-1}

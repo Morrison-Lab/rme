@@ -1,0 +1,34 @@
+:::{#exm-surv-fn-as-mean-status}
+#### Remission status after week 8 of the 6-MP study
+
+<!-- no-figure: a proportion of 21 children -->
+
+Choose one of the 21 children on placebo in @exm-time-to-event [at random](@pds:def-random-choice),
+and let $T$ be the week when that child relapsed.
+The [event](#def-time-to-event) here is a relapse, not a death,
+so let $A_8$ be 1 if the child was still in remission after week 8, and 0 otherwise.
+
+```{r}
+#| label: remission-status-week-8
+#| code-fold: show
+remission_status <- as.numeric(drug6mp$t1 > 8)
+table(remission_status)
+```
+
+@thm-surv-fn-as-mean-status says that the [survival function](#def-surv-fn) at week 8 is the [mean](@pds:def-expectation) of these zeros and ones:
+
+$$
+\ba
+\survf{8}
+&= \E{A_8}
+&& \text{(expected survival status)}
+\\
+&= \frac{`r sum(remission_status)`}{`r length(remission_status)`}
+&& \text{(average over the children)}
+\\
+&\approx `r round(mean(remission_status), 2)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-surv-mean-status}
+
+:::

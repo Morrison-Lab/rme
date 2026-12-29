@@ -23,14 +23,14 @@ $$
 &\eqdef \condloghaz{t}{\vx} - \condloghaz{t}{\vxs}
 \\ &\quad \text{(definition of the difference in log-hazards)}
 \\
-&= \sb{\loghaz_0(t) + \dprod{\vx}{\vb}} - \sb{\loghaz_0(t) + \dprod{\vxs}{\vb}}
+&= \sb{\baseloghazf{t} + \dprod{\vx}{\vb}} - \sb{\baseloghazf{t} + \dprod{\vxs}{\vb}}
 \\ &\quad \text{(log-hazard in a proportional hazards model)}
 \\
-&= \loghaz_0(t) + \dprod{\vx}{\vb} - \loghaz_0(t) - \dprod{\vxs}{\vb}
+&= \baseloghazf{t} + \dprod{\vx}{\vb} - \baseloghazf{t} - \dprod{\vxs}{\vb}
 \\ &\quad \text{(distribute the subtraction)}
 \\
 &= \dprod{\vx}{\vb} - \dprod{\vxs}{\vb}
-\\ &\quad \text{(cancel the baseline log-hazard } \loghaz_0(t)\text{)}
+\\ &\quad \text{(cancel the baseline log-hazard } \baseloghazf{t}\text{)}
 \\
 &= \dprod{(\vx - \vxs)}{\vb}
 \\ &\quad \text{(factor out } \vb\text{)}

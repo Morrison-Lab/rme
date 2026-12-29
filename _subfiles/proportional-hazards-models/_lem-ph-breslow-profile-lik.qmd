@@ -24,7 +24,7 @@ A [censored](#def-right-censor) subject contributes the factor 1.
 The subject who fails at $t_i$ contributes $\teal{\haz_{0i}}\,\red{\hazfactorf{\vx_{(i)}}}$: <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 
 $$
-\prodto{j}{\nobs} \sb{\teal{\Delta\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}^{D_j}
+\prodto{j}{\nobs} \sb{\teal{\Delta\basecuhazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}^{D_j}
 = \prodto{i}{K} \teal{\haz_{0i}}\,\red{\hazfactorf{\vx_{(i)}}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 $$ {#eq-ph-breslow-hazard-product}
 
@@ -33,7 +33,7 @@ Their [exponents](@mds:def-power) add up to minus this [sum](@mds:def-summation)
 
 $$
 \ba
-\sumto{j}{\nobs} \teal{\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}
+\sumto{j}{\nobs} \teal{\basecuhazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}
 &= \sumto{j}{\nobs} \red{\hazfactorf{\vx_j}} \sumover{\set{i:\ t_i \le \Outvar_j}} \teal{\haz_{0i}}
 && \text{(add the jumps)}
 \\

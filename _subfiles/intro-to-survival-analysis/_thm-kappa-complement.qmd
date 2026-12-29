@@ -1,13 +1,12 @@
 :::{#thm-kappa-complement}
 
-#### Conditional survival is the complement of the discrete hazard increment
+#### Conditional survival is the complement of the discrete-time hazard
 
-Let
-$\haz_i \eqdef \p(T=t_i \mid T \ge t_i)$
-be the [discrete hazard increment](#def-discrete-haz-risk)
-at event time $t_i$.
-Then
-$\cs_i = 1 - \haz_i$.
+Suppose that the [event time](#def-time-to-event) $T$ is a [discrete random variable](@pds:def-discrete-rv),
+and that some people are still event-free just before its possible value $t_i$, $\Prf{T \ge t_i} > 0$.
+Then the [conditional survival probability](#def-kappa) $\cs_i$ at $t_i$ is 1 minus the [discrete-time hazard](#def-discrete-haz-risk) $\haz_i$ at $t_i$:
+
+$$\cs_i = 1 - \haz_i$$ {#eq-kappa-complement}
 
 :::
 
@@ -16,11 +15,15 @@ $\cs_i = 1 - \haz_i$.
 $$
 \ba
 \cs_i
-&= \p(T > t_i \mid T \ge t_i) \\
-&= 1 - \p(T \le t_i \mid T \ge t_i) \\
-&= 1 - \p(T = t_i \mid T \ge t_i) \\
-&= 1 - \haz_i.
+&\eqdef \condPr{T > t_i}{T \ge t_i}
+\\ &\quad \text{(definition of the conditional survival probability)}
+\\ &= 1 - \condPr{T \le t_i}{T \ge t_i}
+\\ &\quad \text{(complement rule)}
+\\ &= 1 - \condPr{T = t_i}{T \ge t_i}
+\\ &\quad \text{(of the times from } t_i \text{ on, only } t_i \text{ is at most } t_i\text{)}
+\\ &\eqdef 1 - \haz_i
+\\ &\quad \text{(definition of the discrete-time hazard)}
 \ea
-$$
+$$ {#eq-prf-kappa-complement}
 
 ::::

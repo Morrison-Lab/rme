@@ -6,7 +6,7 @@ the model is a [proportional hazards model](#def-ph-model),
 and the [acceleration factor](#def-acceleration-factor) is also the [hazard ratio versus baseline](#def-hr-vs-baseline):
 
 $$
-\condhaz{t}{\vx} = \accelfactorf{\vx} \cd \haz_0(t)
+\condhaz{t}{\vx} = \accelfactorf{\vx} \cd \basehazf{t}
 $$ {#eq-exp-aft-haz}
 
 :::

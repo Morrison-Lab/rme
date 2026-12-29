@@ -12,8 +12,8 @@ is the [cumulative hazard function](#def-cuhaz)
 for the subpopulation of individuals
 whose [covariates](#def-predictors) are all equal to their [reference levels](@sds:def-reference-level)
 [@klein2003survival, p. 283].
-It is denoted $\cuhaz_0(t)$ or $\Lambda_0(t)$:
+It is [denoted](@mcs:def-denotes) $\basecuhazf{t}$ or $\Lambda_0(t)$:
 
-{{< include _subfiles/proportional-hazards-models/_eq-def-baseline-cuhaz.qmd >}}
+$$\basecuhazf{t} \eqdef \condcuhaz{t}{\vX = \vzero}$$ {#eq-def-baseline-cuhaz}
 
 :::

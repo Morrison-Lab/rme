@@ -7,7 +7,7 @@ Add them up:
 
 $$
 \ba
-\teal{\ecuhaz_0(t)}
+\teal{\ebasecuhazf{t}}
 &= \sumover{\set{i:\ t_i \le t}} \teal{\ehaz_{0i}}
 && \text{(add the jumps)}
 \\

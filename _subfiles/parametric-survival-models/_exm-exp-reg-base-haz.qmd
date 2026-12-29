@@ -8,7 +8,7 @@ The model in @exm-exp-reg has $\regcoef_0 = \logf{0.025}$.
 
 $$
 \ba
-\haz_0(t)
+\basehazf{t}
 &= \expf{\logf{0.025}}
 && \text{(exponential regression baseline hazard)}
 \\

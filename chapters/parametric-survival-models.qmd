@@ -244,11 +244,11 @@ That one assumption also fixes the [cumulative hazard](#thm-ph-cuhaz) and the [s
 
 $$
 \ba
-\condhaz{t}{\vx} &= \haz_0(t) \cd \hazfactor(\vx)
+\condhaz{t}{\vx} &= \basehazf{t} \cd \hazfactor(\vx)
 \\
-\condcuhaz{t}{\vx} &= \hazfactor(\vx) \cd \cuhaz_0(t)
+\condcuhaz{t}{\vx} &= \hazfactor(\vx) \cd \basecuhazf{t}
 \\
-\survf{t \given \vx} &= \sb{\surv_0(t)}^{\hazfactor(\vx)}
+\condsurvf{t}{\vx} &= \sb{\basesurvf{t}}^{\hazfactor(\vx)}
 \ea
 $$ {#eq-ph-recap}
 

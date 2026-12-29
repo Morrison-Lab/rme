@@ -1,0 +1,50 @@
+:::{#thm-inv-surv-is-quantile}
+#### The inverse survival function is a reversed quantile function
+
+Suppose that a [random time-to-event variable](#def-time-to-event) $T$ has [quantile function](@pds:def-quantile-function) $\quantile$,
+and that $p$ is a [probability](@pds:def-probability) that is neither 0 nor 1.
+Then the [inverse survival function](#def-inv-surv-fn) of $T$ at $p$ is the $(1-p)$th [quantile](@pds:def-quantile-function) of $T$:
+
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$\surv^{-1}(p) = \quantilef{1 - p}$$ {#eq-inv-surv-is-quantile}
+
+:::
+
+::: proof
+
+At any time $t$,
+the [survival function](#def-surv-fn) is at most $p$
+exactly when the [cumulative distribution function](@pds:def-cdf) is at least $1 - p$:
+
+$$
+\ba
+\paren{\survf{t} \le p}
+&\iff \paren{1 - \cdff{t} \le p} % <!-- check-macro-expansions: allow: a complement, not a deviation -->
+\\ &\quad \text{(survival function from the cumulative distribution function)}
+\\ &\iff \paren{\cdff{t} \ge 1 - p}
+\\ &\quad \text{(add } \cdff{t} - p \text{ to both sides)}
+\ea
+$$ {#eq-prf-inv-surv-condition}
+
+An [event time](#def-time-to-event) is never negative,
+so $\cdff{t} = 0$ at every negative $t$.
+Because $1 - p$ is positive,
+no negative $t$ satisfies the last line of @eq-prf-inv-surv-condition,
+and the restriction to $t \ge 0$ can be dropped:
+
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$
+\ba
+\surv^{-1}(p)
+&\eqdef \inf\cb{t \ge 0 : \survf{t} \le p}
+\\ &\quad \text{(definition of the inverse survival function)}
+\\ &= \inf\cb{t \ge 0 : \cdff{t} \ge 1 - p}
+\\ &\quad \text{(the two inequalities are equivalent)}
+\\ &= \inf\cb{t : \cdff{t} \ge 1 - p}
+\\ &\quad \text{(no negative time satisfies the inequality)}
+\\ &\eqdef \quantilef{1 - p}
+\\ &\quad \text{(definition of the quantile function)}
+\ea
+$$ {#eq-prf-inv-surv-quantile}
+
+:::

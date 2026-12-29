@@ -3,8 +3,8 @@
 
 <!-- no-figure: the example multiplies four numbers -->
 
-Suppose that the [baseline hazard](#def-base-hazard) is constant, $\haz_0(t) = 0.1$ per year,
-so the [baseline cumulative hazard](#def-base-cuhaz) is $\cuhaz_0(t) = 0.1\,t$.
+Suppose that the [baseline hazard](#def-base-hazard) is constant, $\basehazf{t} = 0.1$ per year,
+so the [baseline cumulative hazard](#def-base-cuhaz) is $\basecuhazf{t} = 0.1\,t$.
 Two subjects are followed:
 
 - Subject 1 has [hazard ratio versus baseline](#def-hr-vs-baseline) 1 and is [censored](#def-right-censor) at year 5.
@@ -14,7 +14,7 @@ Two subjects are followed:
 
 $$
 \ba
-\Likf{\vb, \haz_0}
+\Likf{\vb, \basehaz}
 &= \expf{-\teal{0.5} \cd \red{1}} \cd \paren{\teal{0.1} \cd \red{2}} \expf{-\teal{0.4} \cd \red{2}}
 && \text{(substitute the values)}
 \\

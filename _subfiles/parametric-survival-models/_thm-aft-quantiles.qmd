@@ -3,9 +3,9 @@
 
 Suppose that an [event](@pds:def-event) time $T$ follows an [AFT model](#def-aft)
 with [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx}$.
-Suppose also that the [baseline survival function](#def-baseline-surv) $\surv_0$ has no jumps and is [strictly](@mds:def-strict-inequality) decreasing.
+Suppose also that the [baseline survival function](#def-baseline-surv) $\basesurv$ has no jumps and is [strictly](@mds:def-strict-inequality) decreasing.
 Let $t_q^0$ be the time by which a [fraction](@mds:def-fraction) $q$ of [baseline](#def-base-hazard) subjects have had the event,
-so that $\surv_0(t_q^0) = 1 - q$.
+so that $\basesurvf{t_q^0} = 1 - q$.
 Then the corresponding time for [covariate pattern](@sds:def-covariate-pattern) $\vx$ is:
 
 $$

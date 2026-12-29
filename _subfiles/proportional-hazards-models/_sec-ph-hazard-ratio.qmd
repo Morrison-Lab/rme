@@ -1,7 +1,7 @@
-Alternatively, we could define $\regcoef_0(t) \eqdef \logf{\haz_0(t)}$, and then: <!-- check-informal-definitions: allow: local notation for one equation -->
+Alternatively, we could define $\regcoef_0(t) \eqdef \logf{\basehazf{t}}$, and then: <!-- check-informal-definitions: allow: local notation for one equation -->
 
 $$
-\loghaz(t|\vx) = \regcoef_0(t) + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p
+\condloghaz{t}{\vx} = \regcoef_0(t) + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p
 $$ {#eq-ph-time-varying-intercept}
 
 {{< slidebreak >}}
@@ -13,9 +13,9 @@ the [hazard ratio](#def-hazard-ratio) is:
 $$
 \ba
 \hr(t|\vx_1 : \vx_2)
-&=\frac{\haz(t|\vx_1)}{\haz(t|\vx_2)} && \text{(definition of the hazard ratio)} \\
-&=\frac{\haz_0(t)\hazfactor(\vx_1)}{\haz_0(t)\hazfactor(\vx_2)} && \text{(hazard decomposition)} \\
-&=\frac{\hazfactor(\vx_1)}{\hazfactor(\vx_2)} && \text{(cancel } \haz_0(t)\text{)}
+&=\frac{\condhaz{t}{\vx_1}}{\condhaz{t}{\vx_2}} && \text{(definition of the hazard ratio)} \\
+&=\frac{\basehazf{t}\hazfactor(\vx_1)}{\basehazf{t}\hazfactor(\vx_2)} && \text{(hazard decomposition)} \\
+&=\frac{\hazfactor(\vx_1)}{\hazfactor(\vx_2)} && \text{(cancel } \basehazf{t}\text{)}
 \ea
 $$ {#eq-ph-hazard-ratio-two-patterns}
 

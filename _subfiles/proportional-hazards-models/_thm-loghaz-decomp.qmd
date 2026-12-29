@@ -8,7 +8,7 @@ is the [baseline log-hazard](#def-base-loghaz)
 plus the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline):
 
 $$
-\condloghaz{t}{\vx} = \loghaz_0(t) + \conddiffloghaz{t}{\vx}
+\condloghaz{t}{\vx} = \baseloghazf{t} + \conddiffloghaz{t}{\vx}
 $$ {#eq-loghaz-decomp}
 
 :::
@@ -21,11 +21,11 @@ Start from the right-hand side:
 
 $$
 \ba
-\loghaz_0(t) + \conddiffloghaz{t}{\vx}
-&\eqdef \loghaz_0(t) + \conddiffloghaz{t}{\vx : \vzero}
+\baseloghazf{t} + \conddiffloghaz{t}{\vx}
+&\eqdef \baseloghazf{t} + \conddiffloghaz{t}{\vx : \vzero}
 \\ &\quad \text{(definition of the difference from baseline)}
 \\
-&\eqdef \loghaz_0(t) + \paren{\condloghaz{t}{\vx} - \condloghaz{t}{\vzero}}
+&\eqdef \baseloghazf{t} + \paren{\condloghaz{t}{\vx} - \condloghaz{t}{\vzero}}
 \\ &\quad \text{(definition of the difference in log-hazards)}
 \\
 &\eqdef \condloghaz{t}{\vzero} + \paren{\condloghaz{t}{\vx} - \condloghaz{t}{\vzero}}

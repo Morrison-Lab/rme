@@ -3,13 +3,13 @@
 
 Suppose that a [proportional hazards model](#def-ph-model) holds,
 and that the conditions of @lem-censored-lik hold.
-Then the [likelihood](@sds:def-lik) of the [coefficients](@lads:def-linear-combination) $\vb$ and the [baseline hazard](#def-base-hazard) $\haz_0$ is: <!-- check-prose-symbols: allow: the display equation shows it -->
+Then the [likelihood](@sds:def-lik) of the [coefficients](@lads:def-linear-combination) $\vb$ and the [baseline hazard](#def-base-hazard) $\basehaz$ is: <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
-\Likf{\vb, \haz_0}
+\Likf{\vb, \basehaz}
 = \prodto{j}{\nobs}
-\sb{\teal{\haz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}^{D_j}
-\expf{-\teal{\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}
+\sb{\teal{\basehazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}^{D_j}
+\expf{-\teal{\basecuhazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}
 $$ {#eq-ph-breslow-full-lik}
 
 :::
@@ -20,17 +20,17 @@ $$ {#eq-ph-breslow-full-lik}
 
 $$
 \ba
-\Likf{\vb, \haz_0}
-&= \prodto{j}{\nobs} \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}
+\Likf{\vb, \basehaz}
+&= \prodto{j}{\nobs} \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \condsurvf{\Outvar_j}{\vx_j}
 && \text{(censored-data likelihood)}
 \\
-&= \prodto{j}{\nobs} \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \expf{-\cuhaz(\Outvar_j \given \vx_j)}
+&= \prodto{j}{\nobs} \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \expf{-\condcuhaz{\Outvar_j}{\vx_j}}
 && \text{(survival formula)}
 \\
-&= \prodto{j}{\nobs} \sb{\teal{\haz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}^{D_j} \expf{-\cuhaz(\Outvar_j \given \vx_j)}
+&= \prodto{j}{\nobs} \sb{\teal{\basehazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}^{D_j} \expf{-\condcuhaz{\Outvar_j}{\vx_j}}
 && \text{(split the hazard)}
 \\
-&= \prodto{j}{\nobs} \sb{\teal{\haz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}^{D_j} \expf{-\teal{\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}
+&= \prodto{j}{\nobs} \sb{\teal{\basehazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}^{D_j} \expf{-\teal{\basecuhazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}
 && \text{(split } \cuhaz \text{)}
 \ea
 $$ {#eq-ph-censored-lik-proof}

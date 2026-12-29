@@ -4,12 +4,12 @@
 Suppose that an [event](@pds:def-event) time $T$ follows an [AFT model](#def-aft)
 with [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx}$.
 Suppose also that its [baseline survival function](#def-baseline-surv) is [exponential](@pds:def-exponential),
-$\surv_0(t) = \expf{-\lambda t}$.
+$\basesurvf{t} = \expf{-\lambda t}$.
 Then the [survival function](#def-surv-fn) for [covariate pattern](@sds:def-covariate-pattern) $\vx$
 is the baseline survival function raised to the [power](@mds:def-power) $\accelfactorf{\vx}$:
 
 $$
-\survf{t \given \vx} = \sb{\surv_0(t)}^{\accelfactorf{\vx}}
+\condsurvf{t}{\vx} = \sb{\basesurvf{t}}^{\accelfactorf{\vx}}
 $$ {#eq-exp-aft-surv}
 
 :::
