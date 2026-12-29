@@ -43,8 +43,7 @@ glm_doses |>
   ggplot2::geom_line() +
   ggplot2::geom_point(data = glm_dose_of_interest, size = 3) +
   ggplot2::ylim(0, 1) +
-  ggplot2::labs(x = "Dose", y = "Probability of death") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Dose", y = "Probability of death")
 ```
 
 [Probability](@pds:def-probability) of death by dose in a [logistic regression model](#def-logistic-regression) <!-- check-forward-crossrefs: allow: names the model that a later chapter develops -->

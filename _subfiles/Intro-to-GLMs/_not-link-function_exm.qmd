@@ -34,8 +34,7 @@ ggplot2::ggplot(square_values) +
   ggplot2::geom_line() +
   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
   ggplot2::geom_point(data = square_points, size = 3) +
-  ggplot2::labs(x = "Mean of the outcome", y = "Square of the mean") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Mean of the outcome", y = "Square of the mean")
 ```
 
 The [square](@mds:def-square) of the [mean](@pds:def-cond-expectation).

@@ -42,8 +42,7 @@ ggplot2::ggplot(second_derivatives) +
   ggplot2::geom_vline(xintercept = 2, linetype = "dotted") +
   ggplot2::geom_line(linewidth = 1) +
   ggplot2::facet_wrap(ggplot2::vars(term)) +
-  ggplot2::labs(x = "Covariate x", y = "Second derivative") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Covariate x", y = "Second derivative")
 ```
 
 [Second derivatives](@mds:def-second-derivative) of $1 + \predvar + 0.5\pospart{\predvar - 2}^3$ (left panel)

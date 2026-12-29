@@ -104,8 +104,7 @@ tibble::tibble(
     x = "Slope for log dose",
     y = "Log-likelihood"
   ) +
-  ggplot2::facet_wrap(~data, scales = "free_y") +
-  ggplot2::theme_bw()
+  ggplot2::facet_wrap(~data, scales = "free_y")
 ```
 
 [Log-likelihood](@sds:def-loglik) of the linear beetle model by [slope](@mds:def-slope), with the best [intercept term](@sds:def-slr-intercept) for each slope.

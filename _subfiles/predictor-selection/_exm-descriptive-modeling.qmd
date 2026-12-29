@@ -39,8 +39,7 @@ sbp_data |>
   ggplot2::labs(
     x = "Age (years)",
     y = "Systolic blood pressure (mmHg)"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Systolic blood pressure at baseline and age, for the women in the HERS trial.

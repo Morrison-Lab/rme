@@ -42,8 +42,7 @@ ggplot(tricube_curve) +
   aes(x = u, y = weight) +
   geom_line(color = "#0072B2", linewidth = 0.8) +
   geom_point(data = tricube_dots, size = 3) +
-  labs(x = "Kernel input, u", y = "Weight K(u)") +
-  theme_bw()
+  labs(x = "Kernel input, u", y = "Weight K(u)")
 ```
 
 The [tricube kernel](#def-tricube-kernel) $K(u)$.
