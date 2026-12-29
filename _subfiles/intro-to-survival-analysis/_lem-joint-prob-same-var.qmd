@@ -4,7 +4,7 @@
 
 Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event)
 with a [density](@pds:def-pdf).
-The [joint density](@pds:def-joint-density-mass) of $T = t$ and $T \ge t$
+A [joint density](@pds:def-joint-density-mass) of $T = t$ and $T \ge t$
 is the [density](@pds:def-pdf) of $T$ at $t$:
 
 $$
@@ -15,14 +15,14 @@ $$ {#eq-joint-prob-same-var}
 
 ::: proof
 For every [set](@mcs:def-set) $B$ of times,
-$T$ is in $B$ and also at least $t$ when it is in the part of $B$ from $t$ on:
+$T$ is in $B$ and also at least $t$ exactly when it is in the part of $B$ from $t$ on:
 
 $$
 \Prf{T \in B,\ T \ge t} = \int_{B \cap [t, \infty)} \p(T = u)\,du
 $$ {#eq-prf-joint-prob-same-var}
 
-So the [joint density](@pds:def-joint-density-mass) equals the [density](@pds:def-pdf) of $T$ from time $t$ on,
-and it is 0 before then:
+So we can take the [joint density](@pds:def-joint-density-mass) to be the [density](@pds:def-pdf) of $T$ from time $t$ on,
+and 0 before then:
 
 $$
 \p(T = u,\ T \ge t) =

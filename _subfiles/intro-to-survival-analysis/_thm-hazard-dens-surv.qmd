@@ -19,8 +19,7 @@ $$ {#eq-hazard-dens-surv}
 
 ::: proof
 In this proof, $\p$ is a [density](@pds:def-pdf) and $\Pr$ is a [probability](@pds:def-probability).
-The condition $T \ge t$ either holds or doesn't,
-so it is a [discrete variable](@pds:def-discrete-rv) with two values.
+The [indicator variable](@sds:def-indicator-variable) of $T \ge t$ is a [discrete variable](@pds:def-discrete-rv).
 The second step uses the [conditional density given a discrete variable](@pds:def-cond-mixed),
 and the third uses @lem-joint-prob-same-var.
 
@@ -32,7 +31,7 @@ $$
 \\ &= \frac{\p(T = t,\ T \ge t)}{\Prf{T \ge t}}
 \\ &\quad \text{(definition of conditional density)}
 \\ &= \frac{\p(T = t)}{\Prf{T \ge t}}
-\\ &\quad \text{(} T = t \text{ gives } T \ge t \text{)}
+\\ &\quad \text{(adding } T \ge t \text{ does not change the density)}
 \\ &= \frac{\pdf(t)}{\Prf{T \ge t}}
 \\ &\quad \text{(notation for the density)}
 \\ &= \frac{\pdf(t)}{\Prf{T > t}}
