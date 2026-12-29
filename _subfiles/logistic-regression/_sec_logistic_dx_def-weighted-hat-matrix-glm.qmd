@@ -2,21 +2,26 @@
 
 #### Weighted hat matrix for a GLM
 
-For a logistic (or other) generalized linear model
-fit to $q$ covariate patterns with $p$ parameters,
-the **weighted hat matrix** is
+<!-- wiktionary-link: no-entry: weighted hat matrix -->
+Consider a [generalized linear model](#def-glm)
+that is [fitted](@sds:def-fitted-model) to $q$ [covariate patterns](@sds:def-covariate-pattern) and has $p$ [coefficients](#def-linear-predictor).
+Let $\mX$ be its [design matrix](@sds:def-design-matrix), with one [row](@lads:def-matrix-row) for each pattern,
+and let $\matr{W}$ be a [diagonal matrix](@lads:def-diagonal-matrix) with one weight for each pattern.
+For [logistic regression](#def-logistic-regression), the weights are the [estimated](@sds:def-estimate) [variances](@pds:def-variance) $\nobs_k \eprob_k \devof{1}{\eprob_k}$ of the [event](@pds:def-event) [counts](@sds:def-count):
 
 $$
-\underbrace{\matr{H}}_{q \times q}
+\dims{\matr{W}}{q \times q} \eqdef \diagf{\nobs_k \eprob_k \devof{1}{\eprob_k}}
+$$ {#eq-logistic-weight-matrix}
+
+The **weighted hat matrix** is
+
+$$
+\dims{\hatmat}{q \times q}
 \eqdef
-\underbrace{\matr{W}^{1/2}}_{q \times q}
-\underbrace{\mX}_{q \times p}
-\paren{\underbrace{\tp{\mX}\,\matr{W}\,\mX}_{p \times p}}^{-1}
-\underbrace{\tp{\mX}}_{p \times q}
-\underbrace{\matr{W}^{1/2}}_{q \times q}
-$$
-
-where
-$\underbrace{\matr{W}}_{q \times q} \eqdef \text{diag}\paren{n_k \, \hat\pi_k \, (1 - \hat\pi_k)}$
-is the [diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) of binomial weights.
+\dims{\matr{W}^{1/2}}{q \times q}
+\dims{\mX}{q \times p}
+\inv{\dims{\qform{\matr{W}}{\mX}}{p \times p}}
+\dims{{\tp{\mX}}}{p \times q} % <!-- check-macro-expansions: allow: this transpose is one factor of the hat matrix, not an inner product -->
+\dims{\matr{W}^{1/2}}{q \times q}
+$$ {#eq-weighted-hat-matrix-glm}
 :::

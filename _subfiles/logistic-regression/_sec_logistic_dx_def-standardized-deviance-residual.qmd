@@ -1,0 +1,12 @@
+:::{#def-standardized-deviance-residual}
+
+#### Standardized deviance residual
+
+<!-- wiktionary-link: no-entry: standardized deviance residual -->
+The **standardized deviance residual** $r_{D_k}$ of [covariate pattern](@sds:def-covariate-pattern) $k$
+is its [deviance residual](#def-deviance-residual-logistic) $d_k$,
+corrected for its [leverage](#def-leverage-glm) $\leverage{k}$
+[@dobson4e, p. 166]:
+
+$$r_{D_k} \eqdef \frac{d_k}{\sqrt{1 - \leverage{k}}}$$ {#eq-standardized-deviance-residual}
+:::
