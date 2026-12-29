@@ -7,15 +7,16 @@ For a [Gaussian](@pds:def-normal) [outcome](#def-outcome) $\Outvar \sim \ndist{\
 
 $$
 \ba
-\pdf\paren{\outvar; \mean, \ss}
+&\pdf\paren{\outvar; \mean, \ss}
+\\
 &= \frac{1}{\sqrt{2\pi\ss}} \expf{-\frac{(\outvar - \mean)^2}{2\ss}}
-&& \text{(Gaussian density)}
+\\ &\quad \text{(Gaussian density)}
 \\ &= \expf{-\frac{(\outvar - \mean)^2}{2\ss} - \frac{1}{2}\logf{2\pi\ss}}
-&& \text{(write the constant as the exponential of its log)}
+\\ &\quad \text{(write the constant as the exponential of its log)}
 \\ &= \expf{-\frac{\outvar^2 - 2\outvar\mean + \mean^2}{2\ss} - \frac{1}{2}\logf{2\pi\ss}}
-&& \text{(expand the square)}
+\\ &\quad \text{(expand the square)}
 \\ &= \expf{\frac{\outvar\mean - \mean^2/2}{\ss} - \frac{\outvar^2}{2\ss} - \frac{1}{2}\logf{2\pi\ss}}
-&& \text{(distribute the division over the sum, and simplify each term)}
+\\ &\quad \text{(distribute the division over the sum, and simplify each term)}
 \ea
 $$ {#eq-edf-gaussian-form}
 
