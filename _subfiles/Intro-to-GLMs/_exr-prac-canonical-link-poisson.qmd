@@ -2,21 +2,12 @@
 #### Canonical link of the Poisson distribution
 (adapted from @dobson4e, Chapter 3, and @dunn2018generalized, Chapter 5)
 
-The *canonical link* for a distribution in the exponential family
-is the [link](#def-link-function) $\linkf{\cdot}$ such that
-$\linkf{\mean} = \param$,
-where $\param$ is the [natural parameter](@sds:def-natural-parameter)
-(see [Canonical links](canonical-links.qmd#sec-canonical-link)).
+The [canonical link](#def-canonical-link) of a [distribution](@pds:def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family)
+is the [link function](#def-link-function) $\link$ for which $\linkf{\mean} = \param$,
+where $\param$ is the [natural parameter](#def-natural-parameter)
+(see [Canonical links](#sec-canonical-link)).
 
-Consider $\Outvar \sim \Pois(\mean)$.
+Let the [outcome](#def-outcome) $\Outvar$ have a [Poisson distribution](@pds:def-poisson) with [mean](@pds:def-expectation) $\mean$, $\Outvar \sim \Pois(\mean)$.
 
-State the [canonical link function](#def-canonical-link).
-:::
-
-{{< slidebreak >}}
-
-::: {.solution}
-
-The [canonical link](#def-canonical-link) is $\linkf{\mean} = \logf{\mean}$.
-
+Find the canonical link.
 :::

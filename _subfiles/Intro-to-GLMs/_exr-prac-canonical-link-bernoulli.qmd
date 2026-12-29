@@ -1,17 +1,8 @@
 ::: {#exr-prac-canonical-link-bernoulli}
 #### Canonical link of the Bernoulli distribution
 
-Consider $\Outvar \sim \Bernoulli(\prob)$.
+Let the [outcome](#def-outcome) $\Outvar$ have a [Bernoulli distribution](@pds:def-bernoulli) with event [probability](@pds:def-probability) $\prob$, $\Outvar \sim \Bernoulli(\prob)$.
 
-State the [canonical link function](#def-canonical-link),
+Find the [canonical link](#def-canonical-link),
 as in [Exercise @exr-prac-canonical-link].
-:::
-
-{{< slidebreak >}}
-
-::: {.solution}
-
-The [canonical link](#def-canonical-link) is the logit function, <!-- check-term-links: allow: the logit function is defined in a later chapter, which this exercise anticipates --> <!-- check-forward-crossrefs: allow: the logit function is defined in a later chapter, which this exercise anticipates -->
-$\linkf{\prob} = \logf{\frac{\prob}{1-\prob}}$.
-
 :::

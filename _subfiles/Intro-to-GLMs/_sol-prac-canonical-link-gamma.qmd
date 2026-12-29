@@ -1,0 +1,34 @@
+::: {#sol-prac-canonical-link-gamma}
+We rewrite the [logarithm](@mds:def-natural-log) of the [gamma density](@pds:def-gamma) in the [exponential dispersion form](#def-exponential-dispersion-family).
+Let $\gammafn$ [denote](@mcs:def-denotes) the [gamma function](@mds:def-gamma-function).
+When $\outvar > 0$:
+
+$$
+\ba
+&\logf{\pdf\paren{\outvar; \mean, \phi}}
+\\ &= \frac{1}{\phi}\logf{\frac{1}{\phi\mean}} - \logf{\gammafn\paren{\frac{1}{\phi}}} + \paren{\frac{1}{\phi} - 1}\logf{\outvar} - \frac{\outvar}{\phi\mean}
+\\ &\quad \text{(logarithm of the gamma density)}
+\\ &= -\frac{\logf{\phi}}{\phi} - \frac{\logf{\mean}}{\phi} - \logf{\gammafn\paren{\frac{1}{\phi}}} + \paren{\frac{1}{\phi} - 1}\logf{\outvar} - \frac{\outvar}{\phi\mean}
+\\ &\quad \text{(logarithm of a reciprocal and of a product)}
+\\ &= \frac{\red{\outvar \paren{-1/\mean}} - \logf{\mean}}{\phi} + \teal{\paren{\frac{1}{\phi} - 1}\logf{\outvar} - \frac{\logf{\phi}}{\phi} - \logf{\gammafn\paren{\frac{1}{\phi}}}}
+\\ &\quad \text{(collect the terms that contain } \mean \text{ over } \phi \text{)}
+\ea
+$$ {#eq-prac-canonical-link-gamma-edf}
+
+The terms in teal do not contain $\mean$: they are $c(\outvar, \phi)$ in @def-exponential-dispersion-family.
+The [outcome](#def-outcome) $\outvar$ is multiplied by $-1/\mean$,
+so the [natural parameter](#def-natural-parameter) is $\param = -1/\mean$,
+and the [canonical link](#def-canonical-link) is:
+
+$$
+\linkf{\mean} = -\frac{1}{\mean}
+$$ {#eq-prac-canonical-link-gamma}
+
+The minus sign is often dropped.
+R's `Gamma()` family uses $1/\mean$ as its default [link function](#def-link-function) and calls it `"inverse"`,
+which changes only the sign of each [coefficient](#def-linear-predictor).
+Either way, the [linear predictor](#def-linear-predictor) can produce a negative $\mean$.
+
+The [log link](#def-link-function) is often used for gamma regression in practice instead,
+because it ensures a positive [mean](@pds:def-expectation) and gives interpretable multiplicative effects.
+:::

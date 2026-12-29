@@ -1,0 +1,10 @@
+::: {#sol-prac-canonical-link-bernoulli}
+In the [exponential dispersion form of the Bernoulli distribution](#eq-edf-bernoulli-form),
+the [outcome](#def-outcome) $\outvar$ is multiplied by the [logarithm](@mds:def-natural-log) of $\prob / (1 - \prob)$.
+That logarithm is the [natural parameter](#def-natural-parameter),
+so the [canonical link](#def-canonical-link) is the [logit link](#def-link-function):
+
+$$
+\linkf{\prob} = \logf{\frac{\prob}{1-\prob}}
+$$ {#eq-prac-canonical-link-bernoulli}
+:::
