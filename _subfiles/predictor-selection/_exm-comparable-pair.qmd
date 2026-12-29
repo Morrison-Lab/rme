@@ -1,0 +1,47 @@
+:::{#exm-comparable-pair}
+#### Six patients with lung cancer
+
+<!-- no-figure: a table lists the six patients -->
+@tbl-comparable-pair shows the first six patients in the `lung` [data](@sds:def-data-set) from the `survival` package [@therneau2026survival].
+
+::: {#tbl-comparable-pair}
+
+```{r}
+#| label: comparable-pair
+#| code-fold: true
+six_patients <- survival::lung[1:6, c("time", "status", "age")] |>
+  tibble::as_tibble() |>
+  dplyr::arrange(time) |>
+  dplyr::mutate(
+    patient = dplyr::row_number(),
+    died = status == 2,
+    ending = ifelse(died, "died", "censored")
+  )
+six_patients |>
+  dplyr::select(patient, time, ending, age) |>
+  knitr::kable(col.names = c("Patient", "Days", "What happened", "Age"))
+```
+
+[Follow-up](@mds:def-follow-up) of six patients with lung cancer, in order of time
+
+:::
+
+```{r}
+#| label: count-comparable-pairs
+#| include: false
+patient_pairs <- tidyr::crossing(first = 1:6, second = 1:6) |>
+  dplyr::filter(first < second) |>
+  dplyr::mutate(
+    comparable = six_patients$died[first],
+    age_gap = six_patients$age[first] - six_patients$age[second]
+  )
+n_pairs <- nrow(patient_pairs)
+n_comparable <- sum(patient_pairs$comparable)
+stopifnot(n_pairs - n_comparable == 1)
+```
+
+There are `r n_pairs` ways to choose two of the patients.
+Patients 5 and 6 are both [censored](#def-right-censor), <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
+so we don't know who lived longer.
+The other `r n_comparable` choices are [comparable pairs](#def-comparable-pair).
+:::

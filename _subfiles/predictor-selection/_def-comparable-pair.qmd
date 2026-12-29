@@ -1,0 +1,10 @@
+:::{#def-comparable-pair}
+#### Comparable pair
+
+<!-- wiktionary-link: no-entry: comparable pair -->
+<!-- def-prose-ok: a rule for choosing pairs of people, with no formula -->
+A **comparable pair** is two people with different times,
+the earlier of which is the time of an [event](#def-outcome-event), not of [censoring](#def-right-censor) <!-- check-forward-crossrefs: allow: the Introduction to Survival Analysis chapter defines this term -->
+[@therneau2026survival, {vignette "Concordance"}].
+
+:::
