@@ -30,6 +30,9 @@ log_or_next <- log_or_doses$logodds[2]
 log_or_dose_low <- log_or_doses$dose[1]
 log_or_dose_next <- log_or_doses$dose[2]
 diff_logodds_beetles <- log_or_next - log_or_low
+or_beetles <- exp(diff_logodds_beetles)
+or_beetles_rounded <- round(or_beetles, 2)
+log_or_beetles <- log(or_beetles_rounded)
 
 ggplot(log_or_line) +
   aes(x = dose, y = logodds) +
@@ -64,9 +67,9 @@ so the estimated [difference in log-odds](#def-difflogodds) is
 $\edifflogodds \approx `r round(diff_logodds_beetles, 2)`$.
 
 @exm-logistic-or-beetles gives an estimated [odds ratio](#def-OR) of about
-$`r round(exp(diff_logodds_beetles), 2)`$ for the same two dose levels.
+$`r or_beetles_rounded`$ for the same two dose levels.
 Its [natural logarithm](@mds:def-natural-log) is
-$\logf{`r round(exp(diff_logodds_beetles), 2)`} \approx `r round(log(round(exp(diff_logodds_beetles), 2)), 2)`$,
+$\logf{`r or_beetles_rounded`} \approx `r round(log_or_beetles, 2)`$,
 which is that same difference in log-odds.
 
 :::
