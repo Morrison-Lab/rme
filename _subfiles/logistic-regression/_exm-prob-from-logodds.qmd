@@ -1,0 +1,50 @@
+::::{#exm-prob-from-logodds}
+#### Equal steps in the log-odds are unequal steps in the probability
+
+@tbl-prob-from-logodds uses @eq-prob-from-logodds to compute the [probability](@pds:def-probability) of an [event](@pds:def-event) at the five values of the [log-odds](#def-logodds) in @exm-odds-from-logodds.
+
+:::{#tbl-prob-from-logodds}
+
+```{r}
+#| label: prob-from-logodds-calc
+#| code-fold: show
+# odds_table comes from _exm-odds-from-logodds.qmd
+prob_table <- odds_table |>
+  dplyr::mutate(probability = odds / (1 + odds))
+prob_steps <- diff(prob_table$probability) |>
+  round(2)
+prob_table |>
+  knitr::kable(digits = 3, col.names = c("Log-odds", "Odds", "Probability"))
+```
+
+[Probability](@pds:def-probability) of an [event](@pds:def-event) at five equally spaced values of its [log-odds](#def-logodds)
+
+:::
+
+When the log-odds go from 0 to 2,
+the probability rises by `r prob_steps[[3]]`.
+When they go from 2 to 4,
+it rises by only `r prob_steps[[4]]`.
+@fig-prob-from-logodds shows that the dots get closer together near probabilities 0 and 1.
+
+:::{#fig-prob-from-logodds}
+
+```{r}
+#| label: prob-from-logodds-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Five dots for log-odds -4, -2, 0, 2 and 4.
+#|   Their probabilities are about 0.02, 0.12, 0.50, 0.88 and 0.98,
+#|   so the vertical gaps are large in the middle and small at the ends.
+ggplot(prob_table) +
+  aes(x = log_odds, y = probability) +
+  geom_point(size = 3) +
+  ylim(0, 1) +
+  labs(x = "Log-odds", y = "Probability")
+```
+
+The five [probabilities](@pds:def-probability) in @tbl-prob-from-logodds, by [log-odds](#def-logodds)
+
+:::
+
+::::

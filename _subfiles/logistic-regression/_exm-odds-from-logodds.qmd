@@ -1,0 +1,49 @@
+::::{#exm-odds-from-logodds}
+#### Adding 2 to the log-odds multiplies the odds by 7.39
+
+@tbl-odds-from-logodds uses @eq-odds-from-logodds to compute the [odds](#def-odds) at five values of the [log-odds](#def-logodds).
+
+:::{#tbl-odds-from-logodds}
+
+```{r}
+#| label: odds-from-logodds-calc
+#| code-fold: show
+odds_table <- tibble::tibble(
+  log_odds = -2:2 * 2,
+  odds = exp(log_odds)
+)
+odds_table |>
+  knitr::kable(digits = 3, col.names = c("Log-odds", "Odds"))
+```
+
+[Odds](#def-odds) at five equally spaced values of the [log-odds](#def-logodds)
+
+:::
+
+Each step adds 2 to the log-odds,
+and it multiplies the odds by $\expf{2} \approx `r round(exp(2), 2)`$.
+@fig-odds-from-logodds shows the odds as a function of the log-odds.
+
+:::{#fig-odds-from-logodds}
+
+```{r}
+#| label: odds-from-logodds-plot
+#| code-fold: true
+#| fig-alt: >
+#|   The odds rise along an exponential curve,
+#|   from near 0 at log-odds -4 to about 55 at log-odds 4.
+#|   Five dots on the curve mark the values in the table.
+library(ggplot2)
+ggplot(odds_table) +
+  aes(x = log_odds, y = odds) +
+  geom_function(fun = exp) +
+  geom_point(size = 3) +
+  labs(x = "Log-odds", y = "Odds")
+```
+
+[Odds](#def-odds) as a function of the [log-odds](#def-logodds),
+with the five values in @tbl-odds-from-logodds (dots)
+
+:::
+
+::::

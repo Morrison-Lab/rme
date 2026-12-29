@@ -1,31 +1,25 @@
 :::{#lem-odds-from-logodds}
-#### Odds from log-odds
+#### The odds are the exponential of the log-odds
 
-::: notes
-If $\odds$ is the [odds](#def-odds) of an event $A$
-and $\logodds$ is the corresponding [log-odds](#def-logodds) of $A$,
-then:
+Let $\odds$ be the [odds](#def-odds) of an [event](@pds:def-event) $A$ that is neither certain nor impossible,
+and let $\logodds$ be the [log-odds](#def-logodds) of $A$.
+Then the odds are the [exponential](@mds:def-exponential-function) of the log-odds:
+
+$$
+\odds = \expf{\logodds}
+$$ {#eq-odds-from-logodds}
 :::
-
-$$\odds = \expf{\logodds}$$
-
-:::
-
-{{< slidebreak >}}
 
 ::: proof
-Starting from @def-logodds, we solve for $\odds$:
+Starting from the [exponential](@mds:def-exponential-function) of the [log-odds](#def-logodds):
 
 $$
 \ba
-\logodds &\eqdef \logf{\odds}
+\expf{\logodds}
+&= \expf{\logf{\odds}}
 && \text{(definition of log-odds)}
-\\ \expf{\logodds} &= \expf{\logf{\odds}}
-&& \text{(exponentiate both sides)}
-\\ \expf{\logodds} &= \odds
-&& \text{(the exponential function inverts the natural logarithm)}
-\\ \odds &= \expf{\logodds}
-&& \text{(swap the two sides of the equation)}
+\\ &= \odds
+&& \text{(the exponential undoes the logarithm)}
 \ea
-$$
+$$ {#eq-prf-odds-from-logodds}
 :::
