@@ -41,8 +41,7 @@ tibble(estimate = intxn_estimates) |>
   labs(
     x = "Estimated interaction coefficient (grams per week)",
     y = "Density"
-  ) +
-  theme_bw()
+  )
 ```
 
 Simulated [estimates](@sds:def-estimate) of the [interaction coefficient](#def-interaction-coefficient) in the `birthweight` model, with the [Gaussian density](@pds:thm-normal-density) of the [estimator](@sds:def-estimator) as a curve

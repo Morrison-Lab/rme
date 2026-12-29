@@ -49,8 +49,7 @@ saturated_example |>
     fun = mean, geom = "crossbar", width = 0.3, color = "#D55E00"
   ) +
   ggplot2::geom_point(size = 2) +
-  ggplot2::labs(x = "Covariate x", y = "Outcome y") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Covariate x", y = "Outcome y")
 ```
 
 Six hypothetical [observations](@sds:def-observation) (dots).

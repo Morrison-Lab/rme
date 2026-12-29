@@ -6,8 +6,7 @@
 ggplot(hers_diag, aes(sample = .resid)) +
   stat_qq() +
   stat_qq_line() +
-  facet_wrap(~statins, labeller = label_both) +
-  theme_bw()
+  facet_wrap(~statins, labeller = label_both)
 ```
 
 QQ plot of residuals for `hers_lm1` (parallel planes model)

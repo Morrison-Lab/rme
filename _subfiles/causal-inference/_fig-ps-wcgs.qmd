@@ -16,8 +16,7 @@ ggplot(wcgs_ps, aes(x = ps, fill = factor(dibpat_A))) +
     labels = c("Type B", "Type A"),
     name = "Behavior type"
   ) +
-  labs(x = "Estimated propensity score", y = "Count") +
-  theme_bw()
+  labs(x = "Estimated propensity score", y = "Count")
 ```
 
 [Estimated](@sds:def-estimate) [propensity scores](#def-propensity-score) by behavior type in the WCGS study.

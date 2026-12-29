@@ -70,8 +70,7 @@ ggplot2::ggplot(two_doses) +
     x = "Blood pressure reduction (mmHg)",
     y = "Patient",
     colour = "Dose taken"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings)

@@ -7,8 +7,7 @@ hers_resid_values <- resid(hers_lm_diag)
 tibble::tibble(resid = hers_resid_values) |>
   ggplot(aes(x = resid)) +
   geom_histogram(binwidth = 10) +
-  labs(x = "Residual (mg/dL)", y = "Number of women") +
-  theme_bw()
+  labs(x = "Residual (mg/dL)", y = "Number of women")
 ```
 
 [Residuals](#def-resid-fitted) of the HERS [interaction](#def-interaction) model with an [intercept term](@mds:def-intercept),

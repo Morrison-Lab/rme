@@ -78,8 +78,7 @@ group_means |>
   ggplot2::geom_text(
     ggplot2::aes(label = .data$outcome),
     nudge_x = 0.1
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Mean [outcome](#def-outcome) of the [treatment group](#def-treatment-group) and the [control group](#def-control-group)

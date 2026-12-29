@@ -78,8 +78,7 @@ severity_mix |>
   ) +
   ggplot2::geom_col(width = 0.6, color = "black") +
   ggplot2::facet_wrap("assignment") +
-  ggplot2::scale_fill_grey(start = 1, end = 0.5) +
-  ggplot2::theme_bw()
+  ggplot2::scale_fill_grey(start = 1, end = 0.5)
 ```
 
 Severity mix of the [treatment group](#def-treatment-group) and the [control group](#def-control-group),

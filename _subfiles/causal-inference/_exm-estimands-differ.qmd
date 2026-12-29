@@ -79,8 +79,7 @@ ggplot2::ggplot(estimand_values) +
     linetype = "dashed"
   ) +
   ggplot2::geom_point(size = 3) +
-  ggplot2::labs(x = "Average effect (mmHg)", y = NULL) +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Average effect (mmHg)", y = NULL)
 ```
 
 Average effect of the medication in three groups of patients, in @exm-estimands-differ.

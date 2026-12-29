@@ -97,8 +97,7 @@ ggplot2::ggplot(coffee_risks) +
   ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
   ggplot2::facet_wrap(ggplot2::vars(group)) +
   ggplot2::expand_limits(y = 0.11) +
-  ggplot2::labs(x = NULL, y = "Risk of lung cancer") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = NULL, y = "Risk of lung cancer")
 ```
 
 [Risk](#def-risk-epi) of lung cancer by coffee drinking in the cohort of @exm-confounding-coffee.

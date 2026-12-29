@@ -14,8 +14,7 @@ ggplot(hers_diag2, aes(x = .fitted, y = .resid)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   facet_wrap(~statins, labeller = label_both) +
   xlab("Fitted values") +
-  ylab("Residuals") +
-  theme_bw()
+  ylab("Residuals")
 ```
 
 [Residuals](#def-resid-fitted) vs [fitted values](#def-fitted-value) for `hers_lm2` (interaction model)
