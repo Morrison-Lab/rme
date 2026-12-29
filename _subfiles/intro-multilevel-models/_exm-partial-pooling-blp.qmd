@@ -23,7 +23,8 @@ pooling_mse <- function(weight) {
   (weight - 1)^2 * between_var + weight^2 * within_var
 }
 blp_weight <- between_var / (between_var + within_var)
-pooling_mse(c(complete = 0, none = 1, partial = blp_weight))
+blp_choices <- c(complete = 0, none = 1, partial = blp_weight)
+pooling_mse(blp_choices)
 ```
 
 @tbl-partial-pooling-blp has its value for three choices of $c$,

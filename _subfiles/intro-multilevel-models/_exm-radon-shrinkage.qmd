@@ -8,7 +8,8 @@ and the sizes and [sample means](@sds:def-sample-mean) of the counties:
 ```{r}
 #| label: radon-lmer0
 #| code-fold: show
-radon_vc <- as.data.frame(VarCorr(radon_lmer0))$vcov
+radon_variances <- VarCorr(radon_lmer0) |> as.data.frame()
+radon_vc <- radon_variances$vcov
 radon_mean <- fixef(radon_lmer0)[[1]]
 aitkin_n <- radon_n[["AITKIN"]]
 aitkin_mean <- radon_ybar[["AITKIN"]]
