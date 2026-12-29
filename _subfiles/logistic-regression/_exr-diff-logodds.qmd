@@ -1,0 +1,11 @@
+:::{#exr-diff-logodds}
+
+#### Difference in log-odds from the covariates
+
+In a [logistic regression model](#def-logistic-regression),
+let $\vx$ and $\vxs$ [denote](@mcs:def-denotes) two [covariate patterns](@sds:def-covariate-pattern).
+
+Express the [difference in log-odds](#def-difflogodds) $\difflogodds$
+in terms of $\vx$, $\vxs$, and the [coefficient vector](#def-linear-predictor) $\vb$.
+
+:::

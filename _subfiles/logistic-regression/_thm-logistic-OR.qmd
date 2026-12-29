@@ -1,0 +1,17 @@
+:::{#thm-logistic-OR}
+
+#### The odds ratio is the exponential of $\diffvx \cdot \vb$
+
+In a [logistic regression model](#def-logistic-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [odds ratio](#def-OR) comparing [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+is the [exponential](@mds:def-exponential-function)
+of the [dot product](@lads:def-dot-product)
+of the [difference in covariate patterns](#def-diff-covs) $\diffvx$ and $\vb$:
+
+$$\ror(\vx,\vxs) = \expf{(\diffvx) \cdot \vb}$${#eq-or-delta}
+
+:::
+
+::: proof
+This proof is the solution to @exr-simplify-logistic-OR, worked in @sol-simplify-logistic-OR. <!-- check-solution-citations: allow -->
+:::

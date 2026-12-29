@@ -1,0 +1,12 @@
+:::{#exr-simplify-logistic-OR}
+
+#### Odds ratio from the difference in covariate patterns
+
+In a [logistic regression model](#def-logistic-regression),
+let $\vx$ and $\vxs$ [denote](@mcs:def-denotes) two [covariate patterns](@sds:def-covariate-pattern).
+
+Express the [odds ratio](#def-OR) $\ror(\vx,\vxs)$
+in terms of the [difference in covariate patterns](#def-diff-covs) $\diffvx$
+and the [coefficient vector](#def-linear-predictor) $\vb$.
+
+:::

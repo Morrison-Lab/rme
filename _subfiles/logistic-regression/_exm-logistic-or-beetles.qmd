@@ -1,0 +1,45 @@
+:::{#exm-logistic-or-beetles}
+
+#### Odds ratio between adjacent beetle dose levels
+
+<!-- no-figure: the example evaluates one formula at one pair of covariate patterns -->
+
+This example applies @thm-logistic-OR to the `beetles` [logistic regression model](#def-logistic-regression)
+(@tbl-beetles-model-grouped).
+The [estimated](@sds:def-estimate) dose coefficient for that model is
+$\eb_1 = `r round(coef(beetles_glm_grouped)[["dose"]], 2)`$.
+
+Consider the two [covariate patterns](@sds:def-covariate-pattern)
+given by the two lowest dose levels in the `beetles` data:
+$\vx = (1, `r beetles$dose[2]`)\'$
+and
+$\vxs = (1, `r beetles$dose[1]`)\'$
+(intercept and dose).
+Their [difference](#def-diff-covs) is
+$\diffvx = \vx - \vxs = (0, `r beetles$dose[2] - beetles$dose[1]`)\'$.
+
+The estimated [odds ratio](#def-OR) comparing these two dose levels is:
+
+$$
+\ba
+\eror(\vx,\vxs)
+&= \expf{(\diffvx)\cdot \evb}
+&& \text{(odds ratio formula)}
+\\
+&= \expf{0\cdot\eb_0 + (`r beetles$dose[2] - beetles$dose[1]`)\cdot \eb_1}
+&& \text{(expand the dot product)}
+\\
+&\approx \expf{(`r beetles$dose[2] - beetles$dose[1]`)\cdot (`r round(coef(beetles_glm_grouped)[["dose"]], 2)`)}
+&& \text{(substitute } \eb_1\text{)}
+\\
+&\approx `r round(exp(coef(beetles_glm_grouped)[["dose"]] * (beetles$dose[2] - beetles$dose[1])), 2)`
+&& \text{(evaluate the exponential)}
+\ea
+$$ {#eq-or-beetles-low-doses}
+
+An increase of $`r beetles$dose[2] - beetles$dose[1]`$ units in dose,
+the gap between the two lowest dose levels,
+multiplies the estimated [odds](#def-odds) of death
+by about $`r round(exp(coef(beetles_glm_grouped)[["dose"]] * (beetles$dose[2] - beetles$dose[1])), 2)`$.
+
+:::

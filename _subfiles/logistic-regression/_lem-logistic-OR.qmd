@@ -1,0 +1,16 @@
+:::{#lem-logistic-OR}
+
+#### The odds ratio is the exponential of the difference in log-odds
+
+In a [logistic regression model](#def-logistic-regression),
+the [odds ratio](#def-OR) comparing [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+is the [exponential](@mds:def-exponential-function)
+of the [log-odds](#def-logodds) at $\vx$ minus the log-odds at $\vxs$:
+
+$$\ror(\vx,\vxs) = \expf{\red{\logodds(\vx) - \logodds(\vxs)}}$${#eq-logistic-ror}
+
+:::
+
+::: proof
+This proof is the solution to @exr-logistic-OR-general, worked in @sol-logistic-OR. <!-- check-solution-citations: allow -->
+:::

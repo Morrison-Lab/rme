@@ -1,0 +1,28 @@
+:::{#cor-diff-logodds}
+
+#### The difference in log-odds is the dot product of $\diffvx$ and $\vb$
+
+@lem-diff-logodds implies that
+in a [logistic regression model](#def-logistic-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [difference in log-odds](#def-difflogodds)
+is the [dot product](@lads:def-dot-product)
+of the [difference in covariate patterns](#def-diff-covs) $\diffvx$ and $\vb$:
+
+$$\red{\difflogodds}= (\teal{\diffvx}) \cdot \vb$$ {#eq-diff-logodds-diffvx}
+
+:::
+
+::: proof
+
+$$
+\ba
+\red{\difflogodds}
+&= (\teal{\vx - \vxs})\cdot\vb
+&& \text{(difference in log-odds from the covariates)}
+\\
+&\eqdef (\teal{\diffvx}) \cdot \vb
+&& \text{(definition of the difference in patterns)}
+\ea
+$$ {#eq-diff-logodds-diffvx-proof}
+
+:::
