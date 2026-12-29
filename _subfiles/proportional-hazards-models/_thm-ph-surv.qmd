@@ -1,23 +1,37 @@
 :::{#thm-ph-surv}
-#### Survival functions are exponential multiples of $\surv_0(t)$
 
-$$\surv(t|\vx) = \sb{\surv_0(t)}^{\hazfactor(\vx)}$$
+#### The survival function is the baseline survival function raised to the hazard factor
+
+In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [survival function](@pds:def-surv-fn) at [covariate pattern](@sds:def-covariate-pattern) $\vx$
+is the [baseline survival function](#def-baseline-surv) $\surv_0(t)$
+raised to the [power](@mds:def-power) of the [hazard factor](#def-hr-vs-baseline) $\hazfactorf{\vx}$:
+
+$$\survf{t \given \vx} = \sb{\surv_0(t)}^{\hazfactorf{\vx}}$$ {#eq-ph-surv}
 
 :::
 
 {{< slidebreak >}}
 
 ::: proof
-This derivation uses @thm-ph-cuhaz.
 
 $$
 \ba
-\surv(t|\vx)
-&= \expf{-\cuhaz(t|\vx)} && \text{(survival function in terms of cumulative hazard)} \\
-&= \expf{-\hazfactor(\vx)\cdot \cuhaz_0(t)} && \text{(applying the PH cumulative-hazard theorem)} \\
-&= \paren{\expf{- \cuhaz_0(t)}}^{\hazfactor(\vx)} && \text{(power rule for exponents } e^{ab} = (e^a)^b\text{)} \\
-&= \sb{\surv_0(t)}^{\hazfactor(\vx)} && \text{(survival in terms of cumulative hazard at } \vx = \vzero\text{: } \surv_0(t) = \expf{-\cuhaz_0(t)}\text{)}
+\survf{t \given \vx}
+&= \expf{-\condcuhaz{t}{\vx}}
+\\ &\quad \text{(survival from cumulative hazard)}
+\\
+&= \expf{-\hazfactorf{\vx}\cdot \cuhaz_0(t)}
+\\ &\quad \text{(cumulative hazard under proportional hazards)}
+\\
+&= \sb{\expf{-\cuhaz_0(t)}}^{\hazfactorf{\vx}}
+\\ &\quad \text{(power rule for exponents, } \e{ab} = \paren{\e{a}}^b\text{)}
+\\
+&= \sb{\surv_0(t)}^{\hazfactorf{\vx}}
+\\ &\quad \text{(baseline survival from baseline cumulative hazard)}
 \ea
 $$ {#eq-survival-functions-are-exponential-multiples-1}
+
+The second step uses @thm-ph-cuhaz.
 
 :::

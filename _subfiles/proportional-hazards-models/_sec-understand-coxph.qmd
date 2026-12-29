@@ -17,174 +17,27 @@ we will indicate this dependence by extending our notation for hazard:
 
 {{< slidebreak >}}
 
-
-:::{#lem-diffloghaz-ph}
-
-#### Difference of log-hazards between two covariate patterns
-
-If $\loghaz(t|\vx) = \loghaz_0(t) + \reglincomb$, then:
-
-$$
-\ba
-\diffloghaz(t|\vx: \vxs)
-&= (\vx - \vxs) \cdot \vb
-\ea
-$$ {#eq-difference-of-log-hazards-between-1}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_lem-diffloghaz-ph.qmd >}}
 
 {{< slidebreak >}}
 
-::: proof
-
-$$
-\ba
-\diffloghaz(t|\vx : \vxs)
-&\eqdef \loghaz(t|\vx) - \loghaz(t|\vxs) && \text{(definition of log-hazard difference)} \\
-&= \sb{\loghaz_0(t) + \dprod{\vx}{\vb}} - \sb{\loghaz_0(t) + \dprod{\vxs}{\vb}} && \text{(substituting model definition)} \\
-&= \loghaz_0(t) + \dprod{\vx}{\vb} - \loghaz_0(t) - \dprod{\vxs}{\vb} && \text{(distributing the subtraction)} \\
-&= \dprod{\vx}{\vb} - \dprod{\vxs}{\vb} && \text{(canceling shared baseline log-hazard } \loghaz_0(t)\text{)} \\
-&= (\vx - \vxs) \cdot \vb && \text{(factoring out } \vb\text{)}
-\ea
-$$ {#eq-difference-of-log-hazards-between-2}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_thm-hazard-ratio-ph.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#thm-hazard-ratio-ph}
+The [hazard ratio](#def-hazard-ratio) in a [proportional hazards model](#def-ph-model) is the same at every time $t$,
+so we can write it without $t$:
 
-#### Hazard ratio under proportional hazards
-
-If $\loghaz(t|\vx) = \loghaz_0(t) + \reglincomb$, then:
-
-$$
-\ba
-\hr(t|\vx: \vxs)
-&= \expf{\diffloghaz(t|\vx: \vxs)}
-\\
-&= \expf{(\vx - \vxs) \cdot \vb}
-\\
-&= \expf{\diffvx \cdot \vb}
-\ea
-$$ {#eq-hazard-ratio-under-proportional-hazards-1}
-
-where $\diffvx \eqdef \vx - \vxs$ is the difference in covariate vectors.
-
-:::
+$$\hrf{t \given \vx : \vxs} = \hrf{\vx : \vxs}$$ {#eq-hr-ph-shorthand}
 
 {{< slidebreak >}}
 
-::: proof
-
-$$
-\ba
-\hr(t|\vx: \vxs)
-&\eqdef \frac{\haz(t|\vx)}{\haz(t|\vxs)}
-\\
-&= \expf{\loghaz(t|\vx) - \loghaz(t|\vxs)}
-\\
-&= \expf{\diffloghaz(t|\vx: \vxs)}
-\\
-&= \expf{(\vx - \vxs) \cdot \vb}
-\\
-&= \expf{\diffvx \cdot \vb}
-\ea
-$$ {#eq-hazard-ratio-under-proportional-hazards-2}
-
-Expanding the definition of $\hr$, the first equality writes the ratio
-as the exponential of a difference of logarithms;
-the second applies the [definition](#def-diffloghaz) of $\diffloghaz$ as that difference;
-the third is @lem-diffloghaz-ph;
-and the last substitutes $\diffvx$ for $\vx - \vxs$.
-
-:::
+{{< include _subfiles/proportional-hazards-models/_lem-ph-diffloghaz-0.qmd >}}
 
 {{< slidebreak >}}
 
-So for [proportional hazards models](#def-ph-model), we can write the hazard ratio using a shorthand notation:
-
-$$\hr(t| \vx : \vxs)  = \hr(\vx : \vxs)$$
+{{< include _subfiles/proportional-hazards-models/_thm-hazard-ratio-vs-baseline-ph.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#lem-ph-diffloghaz-0}
-#### Difference of log-hazard from baseline
-
-$$\diffloghaz(t|\vx)= \reglincomb$${#eq-diffloghaz-0-ph}
-:::
-
-{{< slidebreak >}}
-
-::: proof
-
-This derivation uses @lem-diffloghaz-ph.
-
-$$
-\ba
-\diffloghaz(t|\vx)
-&\eqdef \diffloghaz(t|\vx : \vzero) && \text{(definition of difference from baseline)} \\
-&= (\vx - \vzero) \cdot \vb && \text{(applying the PH log-hazard-difference lemma with } \vxs = \vzero\text{)} \\
-&= \reglincomb && \text{(evaluating vector difference)}
-\ea
-$$ {#eq-difference-of-log-hazard-from-2}
-
-:::
-
-{{< slidebreak >}}
-
-:::{#thm-hazard-ratio-vs-baseline-ph}
-
-#### Hazard ratio versus baseline under proportional hazards
-
-If $\loghaz(t|\vx) = \loghaz_0(t) + \reglincomb$, then:
-
-$$\hazfactor(t|\vx) = \expf{\reglincomb}$$
-
-:::
-
-{{< slidebreak >}}
-
-::: proof
-
-This derivation uses @cor-hazard-ratio-vs-baseline and @lem-ph-diffloghaz-0.
-
-$$
-\ba
-\hazfactor(t|\vx)
-&\eqdef \hr(t| \vx : \vzero) && \text{(definition of hazard factor)}
-\\
-&= \expf{\diffloghaz(t|\vx)} && \text{(applying the hazard-factor corollary)}
-\\
-&= \expf{\reglincomb} && \text{(substituting the log-hazard difference from baseline)}
-\ea
-$$ {#eq-hazard-ratio-versus-baseline-under-1}
-
-:::
-
-{{< slidebreak >}}
-
-:::{#thm-ph-haz-decomp}
-#### Proportional-hazards decomposition of the hazard
-
-$$\haz(t|\vx) = \haz_0(t)\hazfactor(\vx)$$
-:::
-
-{{< slidebreak >}}
-
-::: proof
-
-This proof uses @thm-hazard-ratio-vs-baseline-ph.
-
-$$
-\ba
-\haz(t|\vx)
-&= \expf{\loghaz(t|\vx)} && \text{(relationship between hazard and log-hazard)} \\
-&= \expf{\loghaz_0(t) + \reglincomb} && \text{(substituting proportional hazards model)} \\
-&= \expf{\loghaz_0(t)} \cdot \expf{\reglincomb} && \text{(exponent rule for sums)} \\
-&= \haz_0(t) \cdot \expf{\reglincomb} && \text{(exponentiating the baseline log-hazard gives the baseline hazard)} \\
-&= \haz_0(t) \hazfactor(\vx) && \text{(hazard factor under proportional hazards)}
-\ea
-$$ {#eq-proportional-hazards-decomposition-of-the-1}
-
-:::
+{{< include _subfiles/proportional-hazards-models/_thm-ph-haz-decomp.qmd >}}

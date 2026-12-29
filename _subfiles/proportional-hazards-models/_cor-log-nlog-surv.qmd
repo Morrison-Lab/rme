@@ -1,9 +1,18 @@
 :::{#cor-log-nlog-surv}
-#### Linear model for log-negative-log survival
+
+#### The log-negative-log survival curves are parallel in a proportional hazards model
+
+@thm-log-cuhaz-parallel implies that
+in a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$ and a [baseline survival function](#def-baseline-surv) $\surv_0(t)$ that is neither 0 nor 1,
+the [logarithm](@mds:def-natural-log) of the negative logarithm of the [survival function](@pds:def-surv-fn)
+at [covariate pattern](@sds:def-covariate-pattern) $\vx$
+is the same quantity for $\surv_0(t)$
+plus the [dot product](@lads:def-dot-product) of $\vx$ and $\vb$:
+
 $$
-\logf{-\logf{\surv(t|\vx)}} = 
-\logf{-\logf{\surv_0(t)}}  + \reglincomb
-$$
+\logf{-\logf{\survf{t \given \vx}}} =
+\logf{-\logf{\surv_0(t)}} + \reglincomb
+$$ {#eq-log-nlog-surv}
 
 :::
 
@@ -11,16 +20,23 @@ $$
 
 ::: proof
 
-This derivation uses @thm-log-cuhaz-parallel.
-
 $$
 \ba
-\logf{-\logf{\surv(t|\vx)}}
-&= \logf{-\logf{\expf{-\cuhaz(t|\vx)}}} && \text{(substituting } \surv(t|\vx) = \expf{-\cuhaz(t|\vx)}\text{)} \\
-&= \logf{-(-\cuhaz(t|\vx))} && \text{(logarithm inverts the exponential)} \\
-&= \logf{\cuhaz(t|\vx)} && \text{(double negation)} \\
-&= \logf{\cuhaz_0(t)} + \reglincomb && \text{(applying the parallel log-cumulative-hazard theorem)} \\
-&= \logf{-\logf{\surv_0(t)}} + \reglincomb && \text{(substituting baseline cumulative hazard } \cuhaz_0(t) = -\log \surv_0(t)\text{)}
+\logf{-\logf{\survf{t \given \vx}}}
+&= \logf{-\logf{\expf{-\condcuhaz{t}{\vx}}}}
+\\ &\quad \text{(survival from cumulative hazard)}
+\\
+&= \logf{-\paren{-\condcuhaz{t}{\vx}}}
+\\ &\quad \text{(the logarithm inverts the exponential)}
+\\
+&= \logf{\condcuhaz{t}{\vx}}
+\\ &\quad \text{(double negation)}
+\\
+&= \logf{\cuhaz_0(t)} + \reglincomb
+\\ &\quad \text{(parallel log cumulative hazards)}
+\\
+&= \logf{-\logf{\surv_0(t)}} + \reglincomb
+\\ &\quad \text{(baseline cumulative hazard from baseline survival)}
 \ea
 $$ {#eq-linear-model-for-log-negative-1}
 

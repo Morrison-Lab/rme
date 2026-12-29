@@ -1,0 +1,45 @@
+:::{#thm-hazard-ratio-ph}
+
+#### The hazard ratio is the exponential of $\diffvx \cdot \vb$ at every time
+
+In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
+the [hazard ratio](#def-hazard-ratio) comparing [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$
+is the [exponential](@mds:def-exponential-function)
+of the [dot product](@lads:def-dot-product)
+of the [difference in covariate patterns](#def-diff-covs) $\diffvx$ and $\vb$
+at every time $t$:
+
+$$
+\hrf{t \given \vx : \vxs} = \expf{\dprod{\diffvx}{\vb}}
+$$ {#eq-hazard-ratio-under-proportional-hazards-1}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\hrf{t \given \vx : \vxs}
+&\eqdef \frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}
+&& \text{(definition of the hazard ratio)}
+\\
+&= \expf{\condloghaz{t}{\vx} - \condloghaz{t}{\vxs}}
+&& \text{(ratio from log-hazards)}
+\\
+&\eqdef \expf{\conddiffloghaz{t}{\vx : \vxs}}
+&& \text{(definition of the difference)}
+\\
+&= \expf{\dprod{(\vx - \vxs)}{\vb}}
+&& \text{(difference in log-hazards)}
+\\
+&\eqdef \expf{\dprod{\diffvx}{\vb}}
+&& \text{(definition of } \diffvx\text{)}
+\ea
+$$ {#eq-hazard-ratio-under-proportional-hazards-2}
+
+The second and third steps prove @cor-hazard-ratio-diffloghaz again,
+and the fourth step uses @lem-diffloghaz-ph.
+
+:::
