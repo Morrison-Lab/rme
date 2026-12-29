@@ -7,7 +7,7 @@ where the [inverse link function](#def-inverse-link) $\invlink$ is [differentiab
 and $\lincomp$ is the [linear predictor](#def-linear-predictor).
 Suppose that the [covariate](#def-predictors) $\predvar_j$ appears in the linear predictor only in the term $\regcoef_j \predvar_j$.
 Then the [partial derivative](@vcods:def-partial-derivative) of the mean with respect to $\predvar_j$
-is the [derivative](@mds:def-derivative) of the inverse link function times the [coefficient](#def-linear-predictor) $\regcoef_j$:
+is the [derivative of](@mds:def-derivative) the inverse link function times the [coefficient](#def-linear-predictor) $\regcoef_j$:
 
 $$
 \derivf{\mean}{\predvar_j} = \dif{\mean}{\lincomp} \cd \regcoef_j

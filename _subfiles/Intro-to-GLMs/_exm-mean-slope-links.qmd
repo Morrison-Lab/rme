@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example differentiates two functions and evaluates each at one point -->
 
-With the identity link, the [mean](@pds:def-cond-expectation) is the [linear predictor](#def-linear-predictor), $\mean = \lincomp$.
+With the [identity link](#def-link-function), the [mean](@pds:def-cond-expectation) is the [linear predictor](#def-linear-predictor), $\mean = \lincomp$.
 @prp-mean-slope-inverse-link then gives the same [slope](@mds:def-slope) at every [covariate pattern](@sds:def-covariate-pattern):
 
 $$
@@ -17,8 +17,8 @@ $$
 \ea
 $$ {#eq-mean-slope-identity}
 
-With the log link, the mean is $\mean = \expf{\lincomp}$.
-Its slope is [proportional](@mds:def-proportional) to the mean:
+With the [log link](#def-link-function), the mean is $\mean = \expf{\lincomp}$.
+Its slope is the mean times the [coefficient](#def-linear-predictor):
 
 $$
 \ba
@@ -31,7 +31,7 @@ $$
 \ea
 $$ {#eq-mean-slope-log}
 
-For example, suppose that the [coefficient](#def-linear-predictor) is $\regcoef_j = 0.5$ in a model with a log link.
-Where the mean count is 2, its slope is 1 event per unit of $\predvar_j$.
-Where the mean count is 10, its slope is 5 events per unit of $\predvar_j$.
+For example, suppose that the coefficient is $\regcoef_j = 0.5$ in a model with a log link.
+Where the mean is 2, its slope is 1 per unit of $\predvar_j$.
+Where the mean is 10, its slope is 5 per unit of $\predvar_j$.
 :::
