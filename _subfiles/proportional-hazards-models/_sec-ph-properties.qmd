@@ -34,6 +34,18 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_exm-haz-ratio-notations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prp-haz-factor-baseline.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-haz-factor-baseline.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_sec-ph-ratio-properties.qmd >}}
 
 {{< slidebreak >}}
