@@ -1,5 +1,5 @@
 :::{#thm-weibull-survfn}
-#### The log of a Weibull survival function is a negative power of time
+#### The Weibull survival function is the exponential of a negative power of time
 
 Suppose that $T$ has the [Weibull distribution](@pds:def-weibull) with the [density](@pds:def-pdf) $\pdf(t)$ in @eq-weibull-density.
 For $t \ge 0$, its [survival function](#def-surv-fn) is:
