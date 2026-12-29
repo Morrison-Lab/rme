@@ -30,8 +30,7 @@ data.frame(
   ggplot2::geom_line() +
   ggplot2::facet_wrap(ggplot2::vars(comparison), scales = "free_y") +
   ggplot2::expand_limits(y = 0) +
-  ggplot2::labs(x = "Years", y = "Comparison of the two hazards") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Years", y = "Comparison of the two hazards")
 ```
 
 Two ways to compare the [hazards](#def-hazard) in @eq-additive-haz-exm: by subtraction and by division.

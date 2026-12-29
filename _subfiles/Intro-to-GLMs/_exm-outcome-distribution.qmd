@@ -29,8 +29,7 @@ tibble::tibble(deaths = 0:10) |>
   ggplot2::aes(x = deaths, y = probability) +
   ggplot2::geom_col() +
   ggplot2::scale_x_continuous(breaks = 0:10) +
-  ggplot2::labs(x = "Deaths", y = "Probability") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Deaths", y = "Probability")
 ```
 
 The [binomial](@pds:def-binomial) [outcome distribution](#def-outcome-distribution) for the number of deaths among ten beetles at dose 1.8.

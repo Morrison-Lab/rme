@@ -40,8 +40,7 @@ ggplot2::ggplot(hers_waist) +
   ggplot2::labs(
     x = "Waist circumference (cm)",
     y = "Body mass index (kg per square meter)"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Body mass index increases with waist circumference in the HERS [data](@sds:def-data-set).

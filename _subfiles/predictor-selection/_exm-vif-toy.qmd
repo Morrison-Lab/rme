@@ -44,8 +44,7 @@ ggplot2::ggplot() +
   ggplot2::labs(
     x = "Correlation between the two predictors",
     y = "Standard error multiplier"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 The [standard error](@sds:def-SE) grows with the [correlation](@pds:def-correlation) between two [predictors](#def-predictors).

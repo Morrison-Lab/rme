@@ -75,8 +75,7 @@ local_example |>
   ) +
   ggplot2::scale_size_area(max_size = 6) +
   ggplot2::expand_limits(y = 0) +
-  ggplot2::labs(x = "Covariate x", y = "Outcome y", size = "Weight") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Covariate x", y = "Outcome y", size = "Weight")
 ```
 
 The [local regression estimate at](#def-local-regression) zero (diamond).

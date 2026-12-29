@@ -48,8 +48,7 @@ aareg_curves(anderson_aareg) |>
   ggplot2::labs(
     x = "Weeks since remission",
     y = "Cumulative coefficient"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Aalen estimates](#def-aalen-est) of the [cumulative coefficients](#def-cumulative-coef) for treatment, sex, and `logwbc`, the [logarithm](@mds:def-natural-log) of the white blood cell measurement.

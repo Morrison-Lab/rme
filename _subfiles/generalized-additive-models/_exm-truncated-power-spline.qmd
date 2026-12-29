@@ -46,8 +46,7 @@ ggplot2::ggplot() +
   ggplot2::geom_vline(xintercept = 2, linetype = "dotted") +
   ggplot2::geom_function(fun = cubic_example, linewidth = 1) +
   ggplot2::xlim(0, 4) +
-  ggplot2::labs(x = "Covariate x", y = "Spline s(x)") +
-  ggplot2::theme_bw()
+  ggplot2::labs(x = "Covariate x", y = "Spline s(x)")
 ```
 
 The [cubic spline](@lds:def-cubic-spline) $s(\predvar) = 1 + \predvar + 0.5\pospart{\predvar - 2}^3$ (solid),

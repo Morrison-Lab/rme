@@ -56,8 +56,7 @@ ggplot(high_wage) +
   geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
   geom_line() +
   facet_wrap(~variable, scales = "free_x") +
-  labs(x = NULL, y = "Probability of a wage over $250k") +
-  theme_bw()
+  labs(x = NULL, y = "Probability of a wage over $250k")
 ```
 
 [Estimated](@sds:def-estimate) [probability](@pds:def-probability) of earning more than \$250k,
