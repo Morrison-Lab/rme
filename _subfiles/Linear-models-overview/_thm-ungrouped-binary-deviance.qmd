@@ -21,7 +21,8 @@ The [likelihood factor](@sds:def-lik-factor) of that observation is $\pi_i$ if $
 and $1 - \pi_i$ if $\outvar_i = 0$.
 Either one is a probability,
 so it is at most 1.
-It equals 1 when $\pi_i = \outvar_i$,
+It equals 1
+when $\pi_i = \outvar_i$,
 so every maximized likelihood factor is 1.
 The maximized [log-likelihood](@sds:def-loglik) is therefore
 

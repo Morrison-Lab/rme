@@ -9,7 +9,7 @@ giving $\satllik < 0$ if any pattern has both [outcomes](@pds:def-outcome).
 against the $\chi^2$ distribution when $q < n$.
 The correct GOF statistic is $2(\llik_{\text{sat}} - \llik(\hat\beta))$,
 but R's `deviance()` for ungrouped data returns $-2\llik(\hat\regcoef)$ (using $\llik_{\text{ss}} = 0$).
-@cor-ungrouped-deviance-excess says that the second quantity is the first plus $-2\satllik$.
+@cor-ungrouped-deviance-excess says that R's ungrouped [deviance](#def-deviance) is the goodness-of-fit statistic plus $-2\satllik$.
 Even if each covariate pattern has many replicates (large $n_k$),
 R's ungrouped deviance is the wrong statistic to compare against $\chi^2(q - p)$.
 To obtain a valid GOF test when patterns repeat,

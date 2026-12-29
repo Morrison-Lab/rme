@@ -43,7 +43,8 @@ The excess is the ungrouped deviance minus the grouped deviance.
 
 ::::
 
-In @tbl-ungrouped-deviance-excess, both models have the same excess, as @cor-ungrouped-deviance-excess says.
+In @tbl-ungrouped-deviance-excess, both models have the same excess,
+as @cor-ungrouped-deviance-excess says.
 So the two forms of the data give the same [difference](@mds:def-signed-difference) between the two models' [deviances](#def-deviance),
 `r round(beetle_deviances$grouped[1] - beetle_deviances$grouped[2], 2)`,
 and the same [likelihood ratio test](@sds:sec-lrt-mles).
