@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:31:16 (UTC)
+Last modified: 2026-12-29: 13:27:45 (UTC)
 
 # 1 Introduction
 
@@ -1895,8 +1895,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > > ggplot(chronic, aes(x = residence, y = pearson)) +
 > >   geom_hline(yintercept = 0, linetype = "dashed") +
 > >   geom_jitter(width = 0.1, height = 0) +
-> >   labs(x = "Residence", y = "Pearson residual") +
-> >   theme_bw()
+> >   labs(x = "Residence", y = "Pearson residual")
 > > ```
 > >
 > > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")

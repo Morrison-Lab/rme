@@ -4493,7 +4493,7 @@
    "kind": "def",
    "title": "Auxiliary regression",
    "external": false,
-   "position": 14
+   "position": 13
   },
   {
    "id": "rme/linear-model-diagnostics#def-breusch-pagan",
@@ -4503,7 +4503,7 @@
    "kind": "def",
    "title": "Studentized Breusch--Pagan statistic",
    "external": false,
-   "position": 15
+   "position": 14
   },
   {
    "id": "rme/linear-model-diagnostics#def-breusch-pagan-original",
@@ -4513,7 +4513,7 @@
    "kind": "def",
    "title": "Original Breusch--Pagan statistic",
    "external": false,
-   "position": 16
+   "position": 15
   },
   {
    "id": "rme/linear-model-diagnostics#def-brown-forsythe-test",
@@ -4523,7 +4523,7 @@
    "kind": "def",
    "title": "Brown-Forsythe test",
    "external": false,
-   "position": 12
+   "position": 11
   },
   {
    "id": "rme/linear-model-diagnostics#def-cooks-distance",
@@ -4533,7 +4533,7 @@
    "kind": "def",
    "title": "Cook's distance",
    "external": false,
-   "position": 23
+   "position": 22
   },
   {
    "id": "rme/linear-model-diagnostics#def-cooks-distance-plot",
@@ -4543,7 +4543,7 @@
    "kind": "def",
    "title": "Cook's distance plot",
    "external": false,
-   "position": 26
+   "position": 25
   },
   {
    "id": "rme/linear-model-diagnostics#def-deviation-subpop-mean",
@@ -4563,7 +4563,7 @@
    "kind": "def",
    "title": "Externally studentized residual",
    "external": false,
-   "position": 28
+   "position": 27
   },
   {
    "id": "rme/linear-model-diagnostics#def-fligner-killeen-test",
@@ -4573,17 +4573,7 @@
    "kind": "def",
    "title": "Fligner--Killeen test",
    "external": false,
-   "position": 13
-  },
-  {
-   "id": "rme/linear-model-diagnostics#def-hat-matrix",
-   "site": "rme",
-   "page": "linear-model-diagnostics",
-   "div": "def-hat-matrix",
-   "kind": "def",
-   "title": "Hat matrix",
-   "external": false,
-   "position": 5
+   "position": 12
   },
   {
    "id": "rme/linear-model-diagnostics#def-levene-test",
@@ -4593,7 +4583,7 @@
    "kind": "def",
    "title": "Levene's test",
    "external": false,
-   "position": 11
+   "position": 10
   },
   {
    "id": "rme/linear-model-diagnostics#def-lm-outlier",
@@ -4603,7 +4593,7 @@
    "kind": "def",
    "title": "Outlier in a regression model",
    "external": false,
-   "position": 27
+   "position": 26
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-fitted",
@@ -4623,7 +4613,7 @@
    "kind": "def",
    "title": "Residuals-versus-fitted plot",
    "external": false,
-   "position": 9
+   "position": 8
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-vs-leverage-plot",
@@ -4633,7 +4623,7 @@
    "kind": "def",
    "title": "Residuals-versus-leverage plot",
    "external": false,
-   "position": 20
+   "position": 19
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-vs-predictor-plot",
@@ -4643,7 +4633,7 @@
    "kind": "def",
    "title": "Residuals-versus-predictor plot",
    "external": false,
-   "position": 8
+   "position": 7
   },
   {
    "id": "rme/linear-model-diagnostics#def-residual-lineup",
@@ -4653,7 +4643,7 @@
    "kind": "def",
    "title": "Lineup",
    "external": false,
-   "position": 21
+   "position": 20
   },
   {
    "id": "rme/linear-model-diagnostics#def-scale-location-plot",
@@ -4663,7 +4653,7 @@
    "kind": "def",
    "title": "Scale-location plot",
    "external": false,
-   "position": 19
+   "position": 18
   },
   {
    "id": "rme/linear-model-diagnostics#def-shapiro-wilk-test",
@@ -4673,7 +4663,7 @@
    "kind": "def",
    "title": "Shapiro-Wilk test",
    "external": false,
-   "position": 18
+   "position": 17
   },
   {
    "id": "rme/linear-model-diagnostics#def-signal",
@@ -4693,7 +4683,7 @@
    "kind": "def",
    "title": "Standardized residual, internally studentized residual",
    "external": false,
-   "position": 10
+   "position": 9
   },
   {
    "id": "rme/linear-model-diagnostics#lem-loo-coef-change",
@@ -4703,7 +4693,7 @@
    "kind": "lem",
    "title": "Leaving out one observation shifts the coefficient estimates by a multiple of its residual",
    "external": false,
-   "position": 24
+   "position": 23
   },
   {
    "id": "rme/linear-model-diagnostics#thm-breusch-pagan-null",
@@ -4713,7 +4703,7 @@
    "kind": "thm",
    "title": "Null distribution of the Breusch--Pagan statistic",
    "external": false,
-   "position": 17
+   "position": 16
   },
   {
    "id": "rme/linear-model-diagnostics#thm-cooks-distance-formula",
@@ -4723,7 +4713,7 @@
    "kind": "thm",
    "title": "Cook's distance combines the standardized residual and the leverage",
    "external": false,
-   "position": 25
+   "position": 24
   },
   {
    "id": "rme/linear-model-diagnostics#thm-gaussian-resid-deviation",
@@ -4753,7 +4743,7 @@
    "kind": "thm",
    "title": "Conditional distribution of residuals in Gaussian models",
    "external": false,
-   "position": 7
+   "position": 6
   },
   {
    "id": "rme/linear-model-diagnostics#thm-resid-unbiased",
@@ -4763,7 +4753,7 @@
    "kind": "thm",
    "title": "Mean and variance of residuals",
    "external": false,
-   "position": 6
+   "position": 5
   },
   {
    "id": "rme/linear-model-diagnostics#thm-stred-parameter-free",
@@ -4773,7 +4763,7 @@
    "kind": "thm",
    "title": "Standardized residuals do not depend on the parameters",
    "external": false,
-   "position": 22
+   "position": 21
   },
   {
    "id": "rme/linear-models-fit-and-selection#cor-gaussian-deviance-difference",
@@ -7271,7 +7261,7 @@
    "page": "proportional-hazards-models",
    "div": "lem-ph-lincomp",
    "kind": "lem",
-   "title": "Log-hazard as baseline plus a linear combination",
+   "title": "The log-hazard is the baseline log-hazard plus a linear combination",
    "external": false,
    "position": 19
   },
@@ -8300,10 +8290,6 @@
   [
    "rme/automated-predictor-selection#thm-press-shortcut",
    "rme/automated-predictor-selection#def-press"
-  ],
-  [
-   "rme/automated-predictor-selection#thm-press-shortcut",
-   "rme/linear-model-diagnostics#def-hat-matrix"
   ],
   [
    "rme/automated-predictor-selection#thm-press-shortcut",
@@ -11558,10 +11544,6 @@
    "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
-   "rme/linear-model-diagnostics#def-hat-matrix",
-   "rme/Linear-models-overview#def-fitted-value"
-  ],
-  [
    "rme/linear-model-diagnostics#def-levene-test",
    "rme/linear-model-diagnostics#def-resid-fitted"
   ],
@@ -11687,10 +11669,6 @@
   ],
   [
    "rme/linear-model-diagnostics#thm-resid-gaussian",
-   "rme/linear-model-diagnostics#def-hat-matrix"
-  ],
-  [
-   "rme/linear-model-diagnostics#thm-resid-gaussian",
    "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
@@ -11704,10 +11682,6 @@
   [
    "rme/linear-model-diagnostics#thm-stred-parameter-free",
    "rme/Linear-models-overview#def-lm-general-form"
-  ],
-  [
-   "rme/linear-model-diagnostics#thm-stred-parameter-free",
-   "rme/linear-model-diagnostics#def-hat-matrix"
   ],
   [
    "rme/linear-model-diagnostics#thm-stred-parameter-free",
@@ -14239,6 +14213,10 @@
   ],
   [
    "rme/proportional-hazards-models#def-ph-model",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/proportional-hazards-models#def-ph-model",
    "rme/proportional-hazards-models#def-difflog-hazard-from-baseline"
   ],
   [
@@ -14275,6 +14253,22 @@
   ],
   [
    "rme/proportional-hazards-models#lem-ph-diffloghaz-0",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/proportional-hazards-models#lem-ph-lincomp",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/proportional-hazards-models#lem-ph-lincomp",
+   "rme/proportional-hazards-models#def-base-loghaz"
+  ],
+  [
+   "rme/proportional-hazards-models#lem-ph-lincomp",
+   "rme/proportional-hazards-models#def-cond-loghaz"
+  ],
+  [
+   "rme/proportional-hazards-models#lem-ph-lincomp",
    "rme/proportional-hazards-models#def-ph-model"
   ],
   [

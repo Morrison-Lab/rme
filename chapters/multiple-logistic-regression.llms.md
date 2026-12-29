@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:31:16 (UTC)
+Last modified: 2026-12-29: 13:27:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2432,7 +2432,7 @@ where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-
 
 > **NOTE:**
 >
-> *Remark 3.1* (The weighted hat matrix as the GLM analog of the linear-model hat matrix). This weighted hat matrix is the GLM analog of [the linear-model hat matrix](../chapters/linear-model-diagnostics.llms.md#def-hat-matrix); the weight matrix $\mathbf{W}$ reduces to the identity in the ordinary-least-squares case.
+> *Remark 3.1* (The weighted hat matrix as the GLM analog of the linear-model hat matrix). This weighted hat matrix is the GLM analog of [the linear-model hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix); the weight matrix $\mathbf{W}$ reduces to the identity in the ordinary-least-squares case.
 
 Especially for small [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), we might want to adjust our [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for [leverage](#def-leverage-glm), since [outliers](../chapters/linear-model-diagnostics.llms.md#def-lm-outlier) in the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) change the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the residuals.
 

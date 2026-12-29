@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:31:16 (UTC)
+Last modified: 2026-12-29: 13:27:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -240,8 +240,7 @@ Because the [baseline hazard](../chapters/proportional-hazards-models.llms.md#de
 > >   ggplot2::labs(
 > >     x = "Log hazard ratio (exposed vs. unexposed)",
 > >     y = "Partial likelihood"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Partial likelihood against the coefficient from -3 to 5. The curve rises from near 0 to a single peak a little below 0.06 and falls back toward 0. A dot at 0 is at about 0.042, and a dot at 0.69 is at about 0.056.](fitting-proportional-hazards-models_files/figure-revealjs/cox-four-partial-lik-plot-1.png)](fitting-proportional-hazards-models_files/figure-revealjs/cox-four-partial-lik-plot-1.png "Figure 1.1: Partial likelihood of the log hazard ratio for the four subjects in Table 1.1. The dots are at hazard ratios of 1 and 2.")
@@ -1136,8 +1135,7 @@ We maximize this partial likelihood numerically with respect to $\mathord{\smash
 > >   ggplot2::labs(
 > >     x = "Years",
 > >     y = "Estimated baseline\ncumulative hazard"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![A step function of the estimated baseline cumulative hazard against years. It is 0 until year 2, 0.100 from year 2, and 0.267 from year 4 to year 5.](fitting-proportional-hazards-models_files/figure-revealjs/breslow-two-events-plot-1.png)](fitting-proportional-hazards-models_files/figure-revealjs/breslow-two-events-plot-1.png "Figure 1.5: Breslow estimate of the baseline cumulative hazard from four subjects, two of whom have events, in years 2 and 4")
@@ -1739,8 +1737,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > >   ggplot2::labs(
 > >     x = "Log hazard ratio (exposed vs. unexposed)",
 > >     y = "Log partial likelihood"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Log partial likelihood against the log hazard ratio from -3 to 5. The curve is concave and peaks at a dotted line at 0.941.](fitting-proportional-hazards-models_files/figure-revealjs/cox-four-plot-1.png)](fitting-proportional-hazards-models_files/figure-revealjs/cox-four-plot-1.png "Figure 2.1: Log partial likelihood of the log hazard ratio for the four subjects in Table 1.1. The dotted line is the estimate, 0.941.")
@@ -2720,8 +2717,7 @@ The two methods without an approximation answer two different questions [\[8\]](
 > >     x = "Log hazard ratio (6-MP vs. placebo)",
 > >     y = "Log partial likelihood\n(difference from its maximum)",
 > >     colour = "Method"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Three concave curves of log partial likelihood, each measured from its own maximum, against the log hazard ratio from minus 3 to 0. Dotted lines mark the maxima: Breslow's is closest to 0, then Efron's, then the one for R's exact option.](fitting-proportional-hazards-models_files/figure-revealjs/ties-methods-plot-1.png)](fitting-proportional-hazards-models_files/figure-revealjs/ties-methods-plot-1.png "Figure 4.3: Log partial likelihood for the leukemia trial under three methods for tied failures. Dotted lines mark the estimates.")

@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-29: 12:31:16 (UTC)
+Last modified: 2026-12-29: 13:27:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -724,8 +724,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > >   aes(x = factor(group), y = y) +
 > >   stat_summary(fun = mean, geom = "crossbar", width = 0.4, color = "red") +
 > >   geom_count(show.legend = FALSE) +
-> >   labs(x = "Group", y = "Count") +
-> >   theme_bw()
+> >   labs(x = "Group", y = "Count")
 > > ```
 > >
 > > [![Counts for two groups of four people. Group 0 has counts 0, 0, 1 and 3, with a mean of 1. Group 1 has counts 0, 1, 2 and 9, with a mean of 3. The larger dot at count 0 in group 0 stands for two people. In group 1, one count of 9 lies far above the mean.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-6-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 1.2: Counts in two groups of four people, with the mean of each group as a red line")
@@ -798,8 +797,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > >   geom_vline(xintercept = 1, linetype = "dashed") +
 > >   geom_pointrange() +
 > >   scale_x_log10() +
-> >   labs(x = "Rate ratio for homelessness", y = NULL) +
-> >   theme_bw()
+> >   labs(x = "Rate ratio for homelessness", y = NULL)
 > > ```
 > >
 > > [![Rate ratio for homelessness with a 95% confidence interval, for four methods, on a logarithmic scale. The Poisson interval is narrow, from about 4 to 8. The quasipoisson interval runs from about 1.6 to 22. The robust interval runs from just below 1 to about 37, and the negative binomial interval from about 1.3 to 44.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-8-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-8-1.png "Figure 1.3: Rate ratio for homelessness and its 95% confidence interval, by method")
@@ -1010,8 +1008,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > >   geom_hline(yintercept = 0.9, linetype = "dashed") +
 > >   expand_limits(x = 0) +
 > >   ylim(0, 1) +
-> >   labs(x = "Number of people in the trial", y = "Power") +
-> >   theme_bw()
+> >   labs(x = "Number of people in the trial", y = "Power")
 > > ```
 > >
 > > [![Curve of the power of the trial against the total number of people, from 100 to 600. The curve rises from about 0.37 at 100 people to 0.90 at 394 and 0.98 at 600. Six simulated dots lie on or close to the curve. The largest gap is at 100 people. Dashed lines mark 394 people and a power of 0.9.](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-12-1.png)](overdispersion-excess-zeros_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 1.4: Power of the trial by sample size, from Equation 1.23 (line) and from simulated trials (dots)")

@@ -1578,8 +1578,7 @@ Figure&nbsp;12: <a href="#/def-scaled-schoenfeld">Scaled Schoenfeld residuals</a
 <span id="cb28-24"><a aria-label="24"></a>    <span class="at">colour =</span> <span class="st">"red"</span></span>
 <span id="cb28-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
 <span id="cb28-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span> hazard <span class="sc">+</span> what, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
-<span id="cb28-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Density"</span>) <span class="sc">+</span></span>
-<span id="cb28-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cuhaz-exponential" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cuhaz-exponential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: Simulated lifetimes from two <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a>, and the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> at each lifetime. The red curve is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with rate 1. <!-- check-term-links: allow: the rate is this distribution's parameter -->
@@ -2469,8 +2468,7 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 <span id="cb48-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb48-17"><a aria-label="17"></a>    <span class="at">x =</span> <span class="st">"Change in the coefficient from refitting without the patient"</span>,</span>
 <span id="cb48-18"><a aria-label="18"></a>    <span class="at">y =</span> <span class="st">"dfbeta"</span></span>
-<span id="cb48-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb48-19"><a aria-label="19"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-dfbeta-refit" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-dfbeta-refit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20: <a href="../chapters/multiple-logistic-regression.html#def-dfbeta">dfbeta</a> values of <code>hodg_cox2</code> against the changes from refitting the model, for every patient except patient 15. The two values are equal on the dashed line.
@@ -3752,8 +3750,7 @@ Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na
 <span id="cb90-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb90-14"><a aria-label="14"></a>    <span class="at">x =</span> <span class="st">"Weeks since remission"</span>,</span>
 <span id="cb90-15"><a aria-label="15"></a>    <span class="at">y =</span> <span class="st">"Relapse hazard ratio, male vs. female"</span></span>
-<span id="cb90-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb90-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb90-16"><a aria-label="16"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-anderson-sex-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-anderson-sex-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;34: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> relapse <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> for male versus female leukemia patients by week since remission. The band shows pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>. The model adjusts for treatment and for <code>logwbc</code>, the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the white blood cell measurement.
@@ -3926,8 +3923,7 @@ x(t) = {\mathbb{1}\mathopen{}\left(t &gt; 13\right)\mathclose{}}
 <span id="cb94-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> value, <span class="at">group =</span> event) <span class="sc">+</span></span>
 <span id="cb94-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>() <span class="sc">+</span></span>
 <span id="cb94-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="at">facets =</span> <span class="st">"event"</span>, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb94-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days since transplant"</span>, <span class="at">y =</span> <span class="st">"Value of the indicator"</span>) <span class="sc">+</span></span>
-<span id="cb94-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb94-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days since transplant"</span>, <span class="at">y =</span> <span class="st">"Value of the indicator"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-time-dependent-covariate" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-time-dependent-covariate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;35: Three <a href="#/def-time-dependent-covariate">time-dependent covariates</a> of one bone marrow transplant patient, in the first 200 days after the transplant. Each <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> is 0 until its condition starts and 1 afterward.
@@ -4471,8 +4467,7 @@ Figure&nbsp;36: <a href="#/def-martingale-residual">Martingale residuals</a> of 
 <span id="cb108-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
 <span id="cb108-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="st">"Days since transplant"</span>,</span>
 <span id="cb108-21"><a aria-label="21"></a>    <span class="at">y =</span> <span class="st">"Hazard ratio, recovered vs. not recovered"</span></span>
-<span id="cb108-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb108-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb108-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cox-time-dependent-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cox-time-dependent-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;37: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratio</a> of relapse or death, <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> from the final model, for a patient whose platelets recover on day 13, versus a patient with no recovery and the same other <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a>. The band is the 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a>.
