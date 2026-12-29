@@ -1,29 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: the subscripts L and B stand for laboratories and batches, as in def-nested-re -->
 :::{#exm-nested-re-cov}
+
 #### Correlations in the cooperative trial
 
-With the estimated variance components from @exm-coop,
-$\sigma_L^2 = 0.0602$, $\sigma_B^2 = 0.0054$, and $\sigma^2 = 0.0063$,
-@thm-nested-re-cov gives the variance of one measurement:
+<!-- no-figure: the example divides two estimated variances by their total, which gives two numbers -->
+
+```{r}
+#| label: coop-var
+#| include: false
+# coop_lmer is fitted in _exm-coop.qmd
+coop_vc <- as.data.frame(VarCorr(coop_lmer))
+coop_var <- round(setNames(coop_vc$vcov, coop_vc$grp), 4)
+coop_total <- sum(coop_var)
+coop_batch <- coop_var[["Lab"]] + coop_var[["Lab:Bat"]]
+```
+
+The first case of @thm-nested-re-cov is the [variance](@pds:def-variance) of one measurement,
+which is the [sum](@mds:def-summation) of the three [variance components](#def-variance-components).
+With the [estimates](@sds:def-estimate) from @exm-coop, this sum is:
 
 $$
 \ba
-\Var{Y_{ijk}}
-&= 0.0602 + 0.0054 + 0.0063
-&& \text{(first case of the theorem)}
+\Var{\Outvar_{ijk}}
+&= \sigma_L^2 + \sigma_B^2 + \sigma^2
+&& \text{(first case)}
 \\
-&= 0.0719
+&\approx `r coop_var[["Lab"]]` + `r coop_var[["Lab:Bat"]]` + `r coop_var[["Residual"]]`
+&& \text{(substitute)}
+\\
+&= `r coop_total`
 && \text{(add)}
 \ea
-$$
+$$ {#eq-coop-var}
 
-Dividing each covariance by this variance gives the correlations:
+Dividing each [covariance](@pds:def-cov) by this variance gives the [correlations](@pds:def-correlation):
 
 - two replicates of the same batch:
-  $(0.0602 + 0.0054) / 0.0719 = 0.0656 / 0.0719 \approx 0.912$;
+  $`r coop_batch` / `r coop_total` \approx `r round(coop_batch / coop_total, 3)`$;
 - two batches from the same laboratory:
-  $0.0602 / 0.0719 \approx 0.837$;
+  $`r coop_var[["Lab"]]` / `r coop_total` \approx `r round(coop_var[["Lab"]] / coop_total, 3)`$;
 - measurements from different laboratories: $0$.
 
 Measurements from the same laboratory are highly correlated
 even when they come from batches analyzed a month apart.
+
 :::

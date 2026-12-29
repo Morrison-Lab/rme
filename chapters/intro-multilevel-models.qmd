@@ -46,6 +46,14 @@ and [nested random effects](#def-nested-re)
 
 {{< include _subfiles/intro-multilevel-models/_sec-one-way-re.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_cor-icc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-dyestuff-icc.qmd >}}
+
 ## Variance components
 
 {{< include _subfiles/intro-multilevel-models/_sec-variance-components.qmd >}}

@@ -1,0 +1,27 @@
+:::{#exm-dyestuff-icc}
+
+#### Intraclass correlation for the dyestuff batches
+
+<!-- no-figure: the example divides one variance by a total, which gives one number -->
+
+@exm-dyestuff-cov supposes that the [variance](@pds:def-variance) between batches is $\sigma_\alpha^2 = 1764$
+and that the variance within a batch is $\sigma^2 = 2451$.
+With these values, @cor-icc gives the [intraclass correlation](#def-icc):
+
+$$
+\ba
+\rho
+&= \frac{1764}{1764 + 2451}
+&& \text{(substitute the variance components)}
+\\
+&= \frac{1764}{4215}
+&& \text{(add)}
+\\
+&\approx 0.42
+&& \text{(divide)}
+\ea
+$$ {#eq-dyestuff-icc}
+
+So about 42% of the variance in yield is between batches.
+
+:::
