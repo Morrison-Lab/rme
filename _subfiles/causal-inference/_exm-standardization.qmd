@@ -1,38 +1,44 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-standardization}
 #### Standardizing over disease severity
 
-In the population of @exm-exchangeability-strata,
-$\Pf{L = 0} = 600/1000 = 0.6$ and $\Pf{L = 1} = 0.4$,
-and by consistency the observed stratum means are
-$\E{Y \mid A = 1, L = l} = \E{Y(1) \mid L = l}$
-and $\E{Y \mid A = 0, L = l} = \E{Y(0) \mid L = l}$.
-By @thm-standardization:
+In the [population](@sds:def-population) of @exm-exchangeability-strata,
+600 of the 1000 patients are non-severe and 400 are severe,
+so the [probabilities](@pds:def-probability) are $\Prf{L = 0} = 0.6$ and $\Prf{L = 1} = 0.4$.
+@tbl-exchangeability-strata lists the [mean potential outcomes](#def-potential-mean) in each group.
+[Exchangeability](#def-exchangeability) within each group and [consistency](#def-consistency) make them equal to the [observed](@pds:def-realization) group [means](@pds:def-expectation):
+
+$$
+\condE{\Outvar}{\Trtvar = a, L = l} = \condE{\Outvar(a)}{L = l}
+$$ {#eq-standardization-severity-strata}
+
+According to @thm-standardization:
 
 $$
 \ba
-\E{Y(1)}
-&= 10 \cdot 0.6 + 20 \cdot 0.4
-&& \text{(standardization formula with } a = 1 \text{)} \\
+\E{\Outvar(1)}
+&= 10 \cd 0.6 + 20 \cd 0.4
+&& \text{(standardization with } a = 1 \text{)} \\
 &= 6 + 8
 && \text{(multiply)} \\
 &= 14
 && \text{(add)} \\
-\E{Y(0)}
-&= 8 \cdot 0.6 + 18 \cdot 0.4
-&& \text{(standardization formula with } a = 0 \text{)} \\
+\E{\Outvar(0)}
+&= 8 \cd 0.6 + 18 \cd 0.4
+&& \text{(standardization with } a = 0 \text{)} \\
 &= 4.8 + 7.2
 && \text{(multiply)} \\
 &= 12
 && \text{(add)} \\
 \ATE
 &= 14 - 12
-&& \text{(definition of ATE)} \\
+&& \text{(definition of the ATE)} \\
 &= 2
 && \text{(subtract)}
 \ea
 $$ {#eq-standardization-severity}
 
-Standardization recovers the true ATE of 2,
+Standardization recovers the true [ATE](#def-ate) of 2,
 whereas the naive contrast in @exm-rct-identification-fails gave 7.
 Standardization weights both treatment groups' stratum means
 by the same distribution of $L$,
@@ -78,8 +84,7 @@ group_means |>
   ggplot2::geom_text(
     ggplot2::aes(label = .data$outcome),
     nudge_x = 0.1
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 Mean [outcome](#def-outcome) of the [treatment group](#def-treatment-group) and the [control group](#def-control-group)
