@@ -31,21 +31,24 @@ the [survival curve](@pds:def-surv-fn) reaches 0.2 at the same time as the [cumu
 #|   at 0.2 and the rising curve at 0.8, each marked with a point.
 library(ggplot2)
 curve_names <- c("Survival", "Cumulative distribution")
+curve_heights <- c(0.2, 0.8)
 time_grid <- seq(0, 2, length.out = 200)
+survival_heights <- pexp(time_grid, rate = 2, lower.tail = FALSE)
+cdf_heights <- pexp(time_grid, rate = 2)
 survival_curve <- tibble::tibble(
   year = time_grid,
-  probability = pexp(time_grid, rate = 2, lower.tail = FALSE),
+  probability = survival_heights,
   curve = curve_names[1]
 )
 cdf_curve <- tibble::tibble(
   year = time_grid,
-  probability = pexp(time_grid, rate = 2),
+  probability = cdf_heights,
   curve = curve_names[2]
 )
 both_curves <- dplyr::bind_rows(survival_curve, cdf_curve)
 meeting_points <- tibble::tibble(
   year = isf_at_20,
-  probability = c(0.2, 0.8),
+  probability = curve_heights,
   curve = curve_names
 )
 
