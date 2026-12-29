@@ -1,0 +1,105 @@
+:::{#exm-newton-raphson-beetles}
+
+#### Newton-Raphson steps for the beetles model
+
+This code starts from the [coefficients](#def-linear-predictor) $\esttmp{\vb} = (0, 0)$
+and applies @eq-logistic-newton-step six times to the `beetles` [data](@sds:def-data-set):
+
+```{r}
+#| label: newton-raphson-beetles
+#| code-fold: true
+beetles_design <- model.matrix(~dose, data = beetles_long)
+
+fitted_probs_at <- function(coefficients, design = beetles_design) {
+  linear_predictors <- design %*% coefficients
+  linear_predictors |>
+    drop() |>
+    plogis()
+}
+
+newton_step <- function(coefficients) {
+  probs <- fitted_probs_at(coefficients)
+  errors <- beetles_long$outcome - probs
+  variances <- probs * (1 - probs)
+  score <- crossprod(beetles_design, errors)
+  hessian <- -1 * crossprod(beetles_design, variances * beetles_design)
+  change <- solve(hessian, score) |> drop()
+  coefficients - change
+}
+
+loglik_at <- function(coefficients) {
+  probs <- fitted_probs_at(coefficients)
+  dbinom(beetles_long$outcome, size = 1, prob = probs, log = TRUE) |> sum()
+}
+
+start <- c(0, 0)
+newton_guesses <- purrr::accumulate(
+  1:6,
+  \(guess, step) newton_step(guess),
+  .init = start
+)
+newton_steps <- tibble::tibble(
+  step = 0:6,
+  beta_0 = purrr::map_dbl(newton_guesses, 1),
+  beta_1 = purrr::map_dbl(newton_guesses, 2),
+  loglik = purrr::map_dbl(newton_guesses, loglik_at)
+)
+tail(newton_steps, 1)
+```
+
+@tbl-newton-raphson-beetles lists every step.
+In this example, the [log-likelihood](@sds:def-loglik) rises at each step until it stops changing.
+The last row agrees with the `glm()` estimates in @tbl-beetles-glm-ungrouped.
+
+:::{#tbl-newton-raphson-beetles}
+
+```{r}
+#| code-fold: true
+newton_names <- c("Step", "$\\esttmp{\\beta}_0$", "$\\esttmp{\\beta}_1$", "$\\ell$")
+knitr::kable(newton_steps, digits = 4, col.names = newton_names)
+```
+
+[Coefficients](#def-linear-predictor) and [log-likelihood](@sds:def-loglik) of the `beetles` model after each [Newton-Raphson](@sds:def-newton-raphson) step
+
+:::
+
+@fig-newton-raphson-beetles shows the [fitted](@sds:def-fitted-model) curve after each step.
+The first three steps make almost all of the change.
+
+:::{#fig-newton-raphson-beetles}
+
+```{r}
+#| label: newton-raphson-beetles-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Proportion of beetles killed against log10 dose.
+#|   The curve for step 0 is flat at one half.
+#|   The curves for steps 1, 2 and 3 are S-shaped and get steeper,
+#|   and the curve for step 3 passes close to the observed proportions.
+dose_grid <- seq(1.65, 1.9, by = 0.002)
+grid_design <- cbind(1, dose_grid)
+newton_curves <- newton_guesses[1:4] |>
+  purrr::map(\(guess) {
+    grid_probs <- fitted_probs_at(guess, design = grid_design)
+    tibble::tibble(dose = dose_grid, prob = grid_probs)
+  }) |>
+  purrr::set_names(0:3) |>
+  dplyr::bind_rows(.id = "step")
+ggplot2::ggplot(newton_curves) +
+  ggplot2::aes(x = dose, y = prob) +
+  ggplot2::geom_line(ggplot2::aes(color = step, linetype = step)) +
+  ggplot2::geom_point(ggplot2::aes(y = pct), data = beetles) +
+  ggplot2::labs(
+    x = "log10 of the dose (mg/L)",
+    y = "Probability of death",
+    color = "Step",
+    linetype = "Step"
+  )
+```
+
+[Fitted](@sds:def-fitted-model) curves after the first three [Newton-Raphson](@sds:def-newton-raphson) steps, with the [observed](@pds:def-realization) [proportions](@mds:def-proportion) as dots.
+Step 0 is the starting guess.
+
+:::
+
+:::

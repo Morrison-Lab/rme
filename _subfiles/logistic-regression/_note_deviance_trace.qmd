@@ -1,6 +1,0 @@
-::: notes
-
-The printed [deviance](#def-deviance) is $2\devof{\satllik}{\llikf{\evb}}$.
-The algorithm stops once the deviance changes very little between iterations.
-
-:::
