@@ -1,0 +1,16 @@
+:::{#exm-mixed-model-random-intercept}
+#### Linear mixed model with a random intercept term
+<!-- no-figure: the example is a general model with no data to plot -->
+
+A linear [mixed model](#def-mixed-model) with a [random intercept term](#def-random-effect) for each group is
+
+$$
+\Outvar_{ij} \eqdef \tprod{\vx_{ij}}{\vb} + \alpha_i + \epsilon_{ij}
+$$ {#eq-mixed-model-random-intercept}
+
+where:
+
+- $\vb$ is a [column vector](@lads:def-column-vector) of [fixed effects](#def-fixed-effect);
+- $\alpha_i \siid \ndist{0, \sigma_\alpha^2}$ is the [random effect](#def-random-effect) of group $i$;
+- $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is [independent](@pds:def-indpt) of the $\alpha_i$s.
+:::

@@ -8,9 +8,11 @@ as a [sample](@sds:def-sample) from a larger [population](@sds:def-population) o
 each group's effect is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
 and the groups' effects are drawn from a common distribution,
 such as
+
 $$
-\alpha_1, \ldots, \alpha_a \siid \ndist{0, \sigma_\alpha^2}.
-$$
+\alpha_1, \ldots, \alpha_a \siid \ndist{0, \sigma_\alpha^2}
+$$ {#eq-random-effect}
+
 For these groups, the model's parameters are the parameters of that distribution,
 especially its [variance](@pds:def-variance) $\sigma_\alpha^2$
 [@rocke2021epi204].

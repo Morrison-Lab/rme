@@ -85,5 +85,21 @@ Two [random effects](#def-random-effect) in one model can be related in differen
 
 {{< include _subfiles/intro-multilevel-models/_def-mixed-model.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_rem-mixed-model-inference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-mixed-model-random-intercept.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-mixed-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-not-mixed-model.qmd >}}
+
 The same ideas extend from linear models to logistic and Poisson regression
 [@rocke2021epi204].

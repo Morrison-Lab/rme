@@ -1,26 +1,31 @@
 :::{#exm-fixed-effect}
 #### A treatment fixed effect
+<!-- no-figure: the example compares two group means -->
 
 In a trial comparing a new blood-pressure drug with a placebo,
-let $X = 1$ for the drug group and $X = 0$ for the placebo group,
-and suppose that the mean systolic blood pressure (in mmHg) is
-$$
-\E{Y|X=x} = \b_0 + \b_1 x,
-$$
-with $\b_0 = 120$ and $\b_1 = -8$.
-Both coefficients are fixed effects:
-each is a single constant that applies to every participant.
-The mean in the drug group is:
+let $\Predvar = 1$ for the drug group and $\Predvar = 0$ for the placebo group,
+and suppose that the [mean](@pds:def-expectation) systolic blood pressure (in mmHg) is
 
 $$
-\begin{aligned}
-\E{Y|X=1}
-&= \b_0 + \b_1 \cdot 1
-&& \text{(substitute $x = 1$)}\\
-&= 120 + (-8) \cdot 1
-&& \text{(substitute the coefficient values)}\\
-&= 112
-&& \text{(arithmetic)}
-\end{aligned}
+\condE{\Outvar}{\Predvar = \predvar} = \b_0 + \b_1 \predvar
+$$ {#eq-exm-fixed-effect}
+
+with $\b_0 = 120$ and $\b_1 = -8$.
+Both [coefficients](#def-linear-predictor) are [fixed effects](#def-fixed-effect):
+each is a single constant that applies to every participant.
+The mean in the drug group is
+
 $$
+\ba
+\condE{\Outvar}{\Predvar = 1}
+&= \b_0 + \b_1 \cdot 1
+&& \text{(substitute } \predvar = 1 \text{)}
+\\ &= 120 + (-8) \cdot 1
+&& \text{(substitute the coefficients)}
+\\ &= 120 - 8
+&& \text{(multiply)}
+\\ &= 112
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-fixed-effect-mean}
 :::
