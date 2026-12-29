@@ -1,0 +1,10 @@
+:::{#exm-marginal-difference-independent}
+#### The difference for a binary covariate
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot; _exm-marginal-slope-independent.qmd defines the `omit_` values -->
+
+In the first situation of @exm-marginal-slope-independent,
+both [covariates](#def-predictors) are [binary](@sds:def-binary-var),
+and they are [independent](@pds:def-indpt).
+Leaving out $C$, the [mean](@pds:def-expectation) of $\Outvar$ is `r omit_indep_x1` at $\Predvar = 1$ and `r omit_indep_x0` at $\Predvar = 0$.
+According to @cor-marginal-difference-independent, their [difference](@mds:def-signed-difference) is $\b_\Predvar (1 - 0) = `r omit_bX`$.
+:::
