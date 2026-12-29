@@ -2,11 +2,9 @@
 
 #### Adding $T \ge t$ to $T = t$ does not change the density
 
-Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event)
-with a [density](@pds:def-pdf).
-The [indicator variable](@sds:def-indicator-variable) of $T \ge t$ is a [discrete variable](@pds:def-discrete-rv).
-A [joint density](@pds:def-joint-density-mass) of $T$ and this [indicator](@sds:def-indicator-variable), at $T = t$ and $T \ge t$,
-is the [density](@pds:def-pdf) of $T$ at $t$:
+Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event).
+Its [density](@pds:def-pdf) at $t$, $\p(T = t)$,
+does not change when we add the [event](@pds:def-event) that $T$ is at least $t$:
 
 $$
 \p(T = t,\ T \ge t) = \p(T = t)
@@ -15,23 +13,18 @@ $$ {#eq-joint-prob-same-var}
 :::
 
 ::: proof
-For every [set](@mcs:def-set) $B$ of times,
-$T$ is in $B$ and also at least $t$ exactly when it is in the part of $B$ from $t$ on:
+A time that equals $t$ is also at least $t$,
+so the first [event](@pds:def-event) is a [subset of](@mcs:def-subset) the second:
 
 $$
-\Prf{T \in B,\ T \ge t} = \int_{B \cap [t, \infty)} \p(T = u)\,du
-$$ {#eq-prf-joint-prob-same-var}
+\set{T = t} \subseteq \set{T \ge t}
+$$ {#eq-prf-joint-subset}
 
-So we can take the [joint density](@pds:def-joint-density-mass) to be the [density](@pds:def-pdf) of $T$ from time $t$ on,
-and 0 before then:
+The [intersection](@mcs:def-intersection) of the two [events](@pds:def-event) is then the first one:
 
 $$
-\p(T = u,\ T \ge t) =
-\begin{cases}
-\p(T = u), & u \ge t
-\\ 0, & u < t
-\end{cases}
-$$ {#eq-prf-joint-density-cases}
+\set{T = t} \cap \set{T \ge t} = \set{T = t}
+$$ {#eq-prf-joint-same-event}
 
-Setting $u = t$ in @eq-prf-joint-density-cases gives @eq-joint-prob-same-var.
+Substituting $\set{T = t}$ for the [intersection](@mcs:def-intersection) gives @eq-joint-prob-same-var.
 :::
