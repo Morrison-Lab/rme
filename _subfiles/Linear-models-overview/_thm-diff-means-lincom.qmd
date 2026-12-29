@@ -1,13 +1,15 @@
 :::{#thm-diff-means-lincom}
 
-#### Difference in means as a linear combination of coefficients
+#### The difference in means is a linear combination of the coefficients
 
-Let $\vx$ and $\vxs$ be two covariate patterns,
-and let $\diffvx \eqdef \vx - \vxs$ be their difference.
-In a linear regression model with coefficient vector $\vb$,
-the difference in means $\Delta \mu \eqdef \mu(\vx) - \mu(\vxs)$ is:
+In a [linear regression model](@sds:def-linear-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
+let $\vx$ and $\vxs$ be two [covariate patterns](@sds:def-covariate-pattern),
+and let $\diffvx \eqdef \vx - \vxs$ be their [difference](@mds:def-signed-difference).
+Then the difference in [means](@pds:def-expectation) $\diff \mean \eqdef \mean(\vx) - \mean(\vxs)$ is the [dot product](@lads:def-dot-product) of $\diffvx$ and the coefficient vector:
 
-$$\Delta \mu = \dprodf{\diffvx}{\vb}$$
+$$
+\diff \mean = \dprodf{\diffvx}{\vb}
+$$ {#eq-thm-diff-means-lincom}
 
 :::
 
