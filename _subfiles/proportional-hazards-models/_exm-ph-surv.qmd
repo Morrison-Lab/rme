@@ -23,7 +23,8 @@ $$
 `r round(surv_placebo_10, 3)`^{`r round(exp(beta_6mp), 3)`} \approx `r round(surv_6mp_10, 3)`
 $$ {#eq-exm-ph-surv}
 
-The risk score is less than 1, so the result is closer to 1 than the probability on placebo is.
+The risk score is less than 1,
+so the result is closer to 1 than the probability on placebo is.
 @fig-ph-surv shows both [survival curves](@pds:def-surv-fn).
 
 ::::{#fig-ph-surv}
