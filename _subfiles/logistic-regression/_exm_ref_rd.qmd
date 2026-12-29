@@ -2,27 +2,35 @@
 
 #### Switching the reference group in a risk difference
 
-In @exm-RD, we estimated that the [risk difference](#def-RD) of MI for OC versus non-OC is:
+<!-- no-figure: the example computes one number, a difference of two given risks -->
+
+```{r}
+#| label: exm-ref-rd-calc
+#| include: false
+ref_risk_OC <- format(p_MI_OC, scientific = FALSE) # nolint: object_name_linter
+ref_risk_nOC <- format(p_MI_nOC, scientific = FALSE) # nolint: object_name_linter
+ref_rd <- format(rd_OC, scientific = FALSE)
+ref_rd_change <- p_MI_nOC - p_MI_OC
+ref_rd_switched <- format(ref_rd_change, scientific = FALSE)
+```
+
+In @exm-RD, the [estimate](@sds:def-estimate) of the [risk difference](#def-RD) of MI
+between OC users and non-users was `r ref_rd`, with the non-users as the reference.
+With the OC users as the reference instead, the estimate is:
 
 $$
-\begin{aligned}
-\delta(OC, \neg OC)
-&= `r rd_OC`
-\end{aligned}
-$$
+\ba
+\delta(\eprob(\neg OC), \eprob(OC))
+&\eqdef \eprob(\neg OC) - \eprob(OC)
+&& \text{(definition of risk difference)}
+\\ &= `r ref_risk_nOC` - `r ref_risk_OC`
+&& \text{(substitute the estimated risks)}
+\\ &= `r ref_rd_switched`
+&& \text{(subtract)}
+\ea
+$$ {#eq-exm-ref-rd}
 
-In comparison, the risk difference for non-OC versus OC is:
-
-$$
-\begin{aligned}
-\delta(\neg OC, OC)
-&= \ph(MI|\neg OC) - \ph(MI|OC)\\
-&= `r p_MI_nOC` - `r p_MI_OC`\\
-&= `r p_MI_nOC - p_MI_OC`\\
-&= -\delta(OC, \neg OC)
-\end{aligned}
-$$
-
-as @thm-rd-switch-ref states.
+The two estimates have opposite signs and the same size,
+which agrees with @thm-rd-switch-ref.
 
 :::

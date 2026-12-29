@@ -1,0 +1,11 @@
+:::{#exr-change-ref-group-rr}
+
+#### Switching the reference group of a risk ratio
+
+Let $\prob_1$ and $\prob_2$ be two nonzero [probabilities](@pds:def-probability).
+A comparison of $\prob_1$ with $\prob_2$ uses $\prob_2$ as the reference.
+Switching the [reference group](@sds:def-reference-level) swaps the two probabilities.
+
+Express the [risk ratio](#def-RR) $\rho(\prob_2,\prob_1)$ in terms of $\rho(\prob_1,\prob_2)$.
+
+:::
