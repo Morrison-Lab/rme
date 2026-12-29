@@ -4,10 +4,10 @@
 
 <!-- wiktionary-link: no-entry: mean squares of a nested analysis of variance -->
 
-Take an [analysis of variance](@sds:def-one-way-anova) with [nested](#def-nested-effects) effects, <!-- check-prose-symbols: allow: analysis of variance is the name of a method -->
+Take an [analysis of variance](@sds:def-one-way-anova) with [nested effects](#def-nested-effects), <!-- check-prose-symbols: allow: analysis of variance is the name of a method -->
 in the notation of the [two-level nested random-effects model](#def-nested-re).
 Let $\samplemean{\Outvar}{ij\cdot}$, $\samplemean{\Outvar}{i\cdot\cdot}$, and $\samplemean{\Outvar}{\cdot\cdot\cdot}$ [denote](@mcs:def-denotes) the [sample means](@sds:def-sample-mean) of one batch, of one laboratory, and of all the measurements.
-The **mean squares of the nested analysis of variance** are the [mean squares](@sds:def-mean-squares) between laboratories, between the batches of a laboratory, and between the measurements of a batch <!-- check-prose-symbols: allow: analysis of variance is the name of a method -->
+The **mean squares of the nested analysis of variance** are the [mean squares](@sds:def-mean-squares) between laboratories, between the batches of a laboratory, and between the measurements of a batch <!-- check-prose-symbols: allow: analysis of variance is the name of a method --> <!-- check-term-links: allow: nested effects is linked in the first sentence of this definition -->
 [@rocke2021epi204]:
 
 $$
