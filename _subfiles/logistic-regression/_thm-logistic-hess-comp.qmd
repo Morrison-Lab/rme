@@ -1,24 +1,23 @@
 :::{#thm-logistic-hess-comp}
 
-#### An observation's Hessian component is minus its outcome variance times the outer product of its covariate vector with itself
+#### The Hessian of one observation's log-likelihood is minus its variance times an outer product
 
 In a [logistic regression model](#def-logistic-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
-let the [Hessian](@sds:def-hessian) component $\hess_i(\vb)$ of [observation](@sds:def-observation) $i$
-be the [partial derivative](@vcods:def-partial-derivative) of its [score](@sds:def-score) component $\scorei(\vb)$
-with respect to the [row vector](@vcods:def-row-vector) $\tp{\vb}$.
-This component is minus the [conditional variance](@pds:def-cond-variance) of the [outcome](#def-outcome)
+let $\hess_i(\vb)$ be the [Hessian](@sds:def-hessian) of the [log-likelihood](@sds:def-loglik) $\llik_i(\vb)$ of [observation](@sds:def-observation) $i$.
+This Hessian is minus the [conditional variance](@pds:def-cond-variance) $\condVar{\Outvar_i}{\vX_i=\vx_i}$ of the [outcome](#def-outcome)
 times the [outer product](@lads:def-outer-product) of the [covariate vector](#def-predictors) $\vx_i$ with itself:
 
 $$
 \ubf{\olive{\hess_i(\vb)}}{(p+1) \times (p+1)}
-= \olive{-\ubf{\vx_i}{(p+1) \times 1} \ubf{\condVar{\Outvar_i}{\vX_i=\vx_i}}{1 \times 1} \ubf{\tp{\vx_i}}{1 \times (p+1)}}
+= \olive{-\ubf{\condVar{\Outvar_i}{\vX_i=\vx_i}}{1 \times 1} \ubf{\soprod{\vx_i}}{(p+1) \times (p+1)}}
 $$ {#eq-logit-hessian-i-2}
 
 :::
 
 ::: proof
-First differentiate the [error](@pds:def-deviation-pop-mean) $\noise_i$ of observation $i$,
-using the transpose of @thm-d_pi_d_beta:
+Start with the [row vector derivative](@vcods:def-row-vector-derivative) of the [error](@pds:def-deviation-pop-mean) $\noise_i$ of [observation](@sds:def-observation) $i$.
+@thm-d_pi_d_beta gives the derivative of the [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) $\prob_i$,
+which is [transposed](@lads:def-transpose) here:
 
 $$
 \ba
@@ -46,25 +45,26 @@ $$
 \ea
 $$ {#eq-logistic-noise-gradient}
 
-Then differentiate the score component from @thm-logistic-score-comp:
+The [Hessian](@sds:def-hessian) is the derivative of the [score](@sds:def-score) $\scorei(\vb)$ of observation $i$,
+which @thm-logistic-score-comp gives:
 
 $$
 \ba
 \olive{\hess_i(\vb)}
-&\eqdef \deriv{\tp{\vb}}\scorei(\vb)
-&& \text{(definition of the Hessian component)}
+&= \derivf{\scorei(\vb)}{\tp{\vb}}
+&& \text{(definition of the Hessian)}
 \\
-&= \deriv{\tp{\vb}}\paren{\vx_i\noise_i}
-&& \text{(score component for one observation)}
+&= \derivf{\paren{\vx_i\noise_i}}{\tp{\vb}}
+&& \text{(score of one observation)}
 \\
 &= \vx_i \violet{\derivf{\noise_i}{\tp{\vb}}}
 && \text{(} \vx_i \text{ does not depend on } \vb \text{)}
 \\
-&= \vx_i \paren{\violet{-\condVar{\Outvar_i}{\vX_i=\vx_i} \tp{\vx_i}}}
-&& \text{(gradient of the error)}
+&= \vx_i \paren{\violet{-\condVar{\Outvar_i}{\vX_i=\vx_i} \tp{\vx_i}}} % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
+&& \text{(derivative of the error)}
 \\
-&= \olive{-\vx_i \condVar{\Outvar_i}{\vX_i=\vx_i} \tp{\vx_i}}
-&& \text{(move the minus sign to the front)}
+&= \olive{-\condVar{\Outvar_i}{\vX_i=\vx_i} \soprod{\vx_i}}
+&& \text{(move the scalar factor to the front)}
 \ea
 $$ {#eq-logit-hessian-i}
 :::
