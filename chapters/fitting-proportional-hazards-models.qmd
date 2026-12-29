@@ -61,12 +61,12 @@ using the `bmt` data
 ::: notes
 Fitting a [proportional hazards model](#def-ph-model) means estimating two pieces:
 the [coefficients](#def-linear-predictor) $\vb = (\regcoef_1, \ldots, \regcoef_p)$ of the [covariates](#def-predictors),
-and the [baseline hazard](#def-base-hazard) $\haz_0(t)$.
+and the [baseline hazard](#def-base-hazard) $\basehazf{t}$.
 We estimate them in two stages:
 
-1. estimate $\vb$ by maximizing a [*partial likelihood*](#def-ph-partial-lik) in which the unknown baseline $\haz_0(t)$ cancels out,
+1. estimate $\vb$ by maximizing a [*partial likelihood*](#def-ph-partial-lik) in which the unknown baseline hazard $\basehazf{t}$ cancels out,
    so the covariate effects can be fit without committing to a shape for the baseline;
-2. then, with $\evb$ in hand, estimate the [baseline cumulative hazard](#def-base-cuhaz) $\cuhaz_0(t)$ by the [Breslow estimator](#def-breslow-baseline-cuhaz-est).
+2. then, with $\evb$ in hand, estimate the [baseline cumulative hazard](#def-base-cuhaz) $\basecuhazf{t}$ by the [Breslow estimator](#def-breslow-baseline-cuhaz-est).
 
 Throughout, assume for simplicity that there are no tied [event times](#def-time-to-event).
 Let $t_1 < t_2 < \cdots < t_K$ be the distinct event times for the whole [data set](@sds:def-data-set),
@@ -83,7 +83,7 @@ $$
 \hazfactorf{\vx} &= \expf{\diffloghaz(\vx)}
 && \text{(risk score)}
 \\
-\haz(t \given \vx) &= \teal{\haz_0(t)}\,\red{\hazfactorf{\vx}}
+\condhaz{t}{\vx} &= \teal{\basehazf{t}}\,\red{\hazfactorf{\vx}}
 && \text{(proportional hazards)}
 \ea
 $$ {#eq-fitting-ph-model}
@@ -95,17 +95,17 @@ $$ {#eq-fitting-ph-model}
 The key idea is to condition on *when* the failures happen and ask only *which* at-risk subject failed at each event time.
 Over a short interval of width $\Delta t$,
 the probability that an at-risk subject $j$ fails at $t_i$ is approximately its hazard times the interval width,
-$\teal{\haz_0(t_i)\,\Delta t}\,\red{\hazfactorf{\vx_j}}$.
+$\teal{\basehazf{t_i}\,\Delta t}\,\red{\hazfactorf{\vx_j}}$.
 Now [condition on](@pds:def-conditional-prob) exactly one failure at $t_i$ among the [risk set](#def-risk-set) $\risksetf{t_i}$.
 The probability that the subject who failed is subject $(i)$ is then approximately that subject's share of the [total](@mds:def-summation),
-and the factor $\teal{\haz_0(t_i)\,\Delta t}$ from the [baseline hazard](#def-base-hazard) cancels:
+and the factor $\teal{\basehazf{t_i}\,\Delta t}$ from the [baseline hazard](#def-base-hazard) cancels:
 :::
 
 $$
 \ba
 &\condPr{\text{subject } (i) \text{ fails}}{\text{1 failure at } t_i,\ \risksetf{t_i}}
 \\
-&\quad \approx \frac{\teal{\haz_0(t_i)\,\Delta t}\,\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}}\teal{\haz_0(t_i)\,\Delta t}\,\red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&\quad \approx \frac{\teal{\basehazf{t_i}\,\Delta t}\,\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}}\teal{\basehazf{t_i}\,\Delta t}\,\red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 && \text{(share of the total)}
 \\
 &\quad = \frac{\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
@@ -300,7 +300,7 @@ and finally the assembly that cancels the baseline hazard.
 We maximize this partial likelihood numerically with respect to $\vb$
 (which determines $\diffloghaz(\vx) = \tp{\vx}\vb$ and $\hazfactor(\vx) = \expf{\diffloghaz(\vx)}$).
 When there are tied event times some adjustments are needed, but the likelihood is similar.
-Crucially, the baseline hazard never enters, so we obtain $\evb$ without estimating $\haz_0$.
+The [baseline hazard](#def-base-hazard) never enters, so we obtain $\evb$ without [estimating](@sds:def-estimate) $\basehaz$.
 :::
 
 {{< slidebreak >}}

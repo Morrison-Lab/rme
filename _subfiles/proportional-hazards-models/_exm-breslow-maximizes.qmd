@@ -9,7 +9,7 @@ so @thm-breslow-maximizes adds both jumps:
 
 $$
 \ba
-\teal{\ecuhaz_0(4)}
+\teal{\ebasecuhazf{4}}
 &= \frac{1}{\red{10}} + \frac{1}{\red{6}}
 && \text{(add the jumps)}
 \\
