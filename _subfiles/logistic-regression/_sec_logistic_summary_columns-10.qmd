@@ -6,7 +6,7 @@ $$\ror(\vx,\vxs) = \expf{\logodds(\vx) - \logodds(\vxs)}$$
 **[Difference in log-odds](#def-difflogodds)**
 $$\difflogodds = \logodds(\vx) - \logodds(\vxs)$$
 
-**[OR in terms of $\difflogodds$](#cor-logistic-OR)**
+[OR in terms of $\difflogodds$](#cor-logistic-OR)
 $$\ror(\vx,\vxs) = \expf{\difflogodds}$$
 
 **$\difflogodds$ from covariates** ([lem](#lem-diff-logodds))

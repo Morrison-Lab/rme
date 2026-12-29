@@ -6,7 +6,7 @@ $$\pi = \frac{\odds}{1+\odds}$$
 **[Inverse-odds function](#def-inv-odds)**
 $$\invoddsf{\odds} = \frac{\odds}{1 + \odds}$$
 
-**[Inverse-odds recovers probability](#cor-invodds-pi)**
+[Inverse-odds recovers probability](#cor-invodds-pi)
 $$\prob = \invoddsf{\odds}$$
 
 **Simplified inverse-odds** ([lem](#lem-invodds-simplified))

@@ -39,7 +39,7 @@ Z_k \ddist \ndist{0,1}
 \text{ under }H_0:\th_k=\th_{k,0}
 $$
 
-Let $z_k$ be the observed value of $Z_k$.
+Let $z_k$ be the [observed value](@pds:def-realization) of $Z_k$.
 
 $$
 \ba

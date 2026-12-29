@@ -6,7 +6,7 @@ $$z_k = \frac{\eb_k - \b_{k,0}}{\eSEf{\eb_k}}$$
 
 $$z_k \dsim N(0,1) \text{ under } H_0$$
 
-**95% confidence interval for $\b_k$**
+**95% [confidence interval](@sds:def-confidence-interval) for $\b_k$**
 $$\eb_k \pm 1.96 \cdot \eSEf{\eb_k}$$
 
 **95% confidence interval for $\e{\b_k}$** ([MLE](@sds:def-mle) invariance)

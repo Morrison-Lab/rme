@@ -12,7 +12,7 @@ $$\oddsf{\pi} \eqdef \frac{\pi}{1-\pi}$$
 **Probability to odds** ([thm](#thm-prob-to-odds), [cor](#cor-oddsf-to-odds))
 $$\odds = \frac{\prob}{1-\prob} = \oddsf{\prob}$$
 
-**[Simplified odds expressions](#thm-odds-simplified)**
+[Simplified odds expressions](#thm-odds-simplified)
 $$
 \ba
 \oddsf{\pi} &= \frac{1}{\invn{\pi}-1} \\
@@ -20,7 +20,7 @@ $$
 \ea
 $$
 
-**[Odds of a non-event](#cor-odds-neg)**
+[Odds of a non-event](#cor-odds-neg)
 $$
 \ba
 \odds(\neg A) &= \frac{1-\pi}{\pi} \\
@@ -36,10 +36,10 @@ $$\ratio(\odds_1, \odds_2)
 = \frac{\odds_1}{\odds_2}
 = \frac{\paren{\frac{\pi_1}{1-\pi_1}}}{\paren{\frac{\pi_2}{1-\pi_2}}}$$
 
-**[Odds ratios are reversible](#thm-or-swap)**
+[Odds ratios are reversible](#thm-or-swap)
 $$\ror(A|B) = \ror(B|A)$$
 
-**[Reversing a conditional odds ratio](#thm-conditional-OR-swap)**
+[Reversing a conditional odds ratio](#thm-conditional-OR-swap)
 $$\ror(A|B,C) = \ror(B|A,C)$$
 
 :::

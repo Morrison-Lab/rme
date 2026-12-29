@@ -11,9 +11,9 @@ t_k \ddist t_{\nobs-p}
 \text{ under }H_0:\b_k=\b_{k,0}
 $$
 
-Let $t_k^{\text{obs}}$ be the observed value of $t_k$.
+Let $t_k^{\text{obs}}$ be the [observed value](@pds:def-realization) of $t_k$.
 
-The $1-\alpha$ confidence interval for $\b_k$ is:
+The $1-\alpha$ [confidence interval](@sds:def-confidence-interval) for $\b_k$ is:
 
 $$
 \eb_k
@@ -49,7 +49,7 @@ $Y^*$ denotes a new observation
 with corresponding covariate pattern $\vxs$.
 Let $\hat{Y}^* \eqdef \hat{\mu}\paren{\vxs}$.
 
-The $1-\alpha$ prediction interval for $\Outvar^*$ given $\vxs$ is:
+The $1-\alpha$ [prediction interval](@sds:def-prediction-interval) for $\Outvar^*$ given $\vxs$ is:
 
 $$
 \hat{Y}^*
