@@ -2,7 +2,8 @@
 
 #### Adding $T \ge t$ to $T = t$ does not change the density
 
-Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event).
+Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event)
+with a [density](@pds:def-pdf).
 The [joint density](@pds:def-joint-density-mass) of $T = t$ and $T \ge t$
 is the [density](@pds:def-pdf) of $T$ at $t$:
 
@@ -13,20 +14,15 @@ $$ {#eq-joint-prob-same-var}
 :::
 
 ::: proof
-Whenever $T = t$ holds, $T \ge t$ holds too.
-So $\set{T = t}$ is a [subset of](@mcs:def-subset) $\set{T \ge t}$,
-and requiring both is the same as requiring $T = t$:
+For every [set](@mcs:def-set) $B$ of times,
+$T$ is in $B$ and also at least $t$ when it is in the part of $B$ from $t$ on:
 
 $$
-\ba
-\p(T = t,\ T \ge t)
-&= \p(\set{T = t} \cap \set{T \ge t})
-\\ &\quad \text{(the comma means "and")}
-\\ &= \p(\set{T = t})
-\\ &\quad \text{(} \set{T = t} \text{ is a subset of } \set{T \ge t} \text{)}
-\\ &= \p(T = t)
-\\ &\quad \text{(notation for the density)}
-\ea
+\Prf{T \in B,\ T \ge t} = \int_{B \cap [t, \infty)} \p(T = y)\,dy
 $$ {#eq-prf-joint-prob-same-var}
 
+So the [joint density](@pds:def-joint-density-mass) $\p(T = y,\ T \ge t)$ is $\p(T = y)$ at every time $y \ge t$,
+and 0 at every earlier time.
+The time $y = t$ is one of the times $y \ge t$,
+which gives @eq-joint-prob-same-var.
 :::

@@ -19,7 +19,9 @@ $$ {#eq-hazard-dens-surv}
 
 ::: proof
 In this proof, $\p$ is a [density](@pds:def-pdf) and $\Pr$ is a [probability](@pds:def-probability).
-The second step uses the [conditional density given an event](@pds:def-cond-mixed),
+The condition $T \ge t$ either holds or doesn't,
+so it is a discrete variable with two values.
+The second step uses the [conditional density given a discrete variable](@pds:def-cond-mixed),
 and the third uses @lem-joint-prob-same-var.
 
 $$
