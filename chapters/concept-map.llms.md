@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 17:51:18 (UTC)
+Last modified: 2026-12-29: 20:12:29 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 701 labeled definitions and results in the notes. They use 76 prerequisites from other sites, and there are 1695 direct dependency links in all.
+There are 701 labeled definitions and results in the notes. They use 74 prerequisites from other sites, and there are 1691 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -354,7 +354,7 @@ There are 701 labeled definitions and results in the notes. They use 76 prerequi
 > | [Hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) | Definition | rme | 16 | 30 |
 > | [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg) | Definition | rme | 15 | 26 |
 > | [Random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) | Definition | rme | 15 | 26 |
-> | [indpt](https://morrison-lab.github.io/pds/independence.html#def-indpt) | Definition | pds | 7 | 24 |
+> | [indpt](https://morrison-lab.github.io/pds/independence.html#def-indpt) | Definition | pds | 6 | 22 |
 > | [pdf](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | Definition | pds | 1 | 22 |
 > | [pmf](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) | Definition | pds | 1 | 22 |
 > | [Confounder](../chapters/causal-inference.llms.md#def-confounder) | Definition | rme | 2 | 22 |
@@ -432,7 +432,6 @@ There are 701 labeled definitions and results in the notes. They use 76 prerequi
 > | [Risk set with delayed entry](../chapters/nonparametric-survival-analysis.llms.md#def-delayed-entry-risk-set) | Definition | rme | 4 | 6 |
 > | [Observed marginal risk](../chapters/odds-ratio-alternatives.llms.md#def-observed-marginal-risk) | Definition | rme | 6 | 6 |
 > | [The hazard is the baseline hazard times the hazard factor](../chapters/proportional-hazards-models.llms.md#thm-ph-haz-decomp) | Theorem | rme | 1 | 6 |
-> | [loglik](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) | Definition | sds | 4 | 6 |
 > | [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) | Definition | pds | 5 | 5 |
 > | [Additive hazards model, Aalen’s additive model](../chapters/additive-hazards-models.llms.md#def-additive-haz) | Definition | rme | 3 | 5 |
 > | [Inverse-odds function inverts the odds function](../chapters/binary-outcome-associations.llms.md#cor-invodds-odds-inv) | Corollary | rme | 1 | 5 |
@@ -455,6 +454,7 @@ There are 701 labeled definitions and results in the notes. They use 76 prerequi
 > | [Matched set](../chapters/study-designs.llms.md#def-matched-set) | Definition | rme | 3 | 5 |
 > | [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) | Definition | sds | 1 | 5 |
 > | [hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) | Definition | sds | 1 | 5 |
+> | [loglik](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) | Definition | sds | 3 | 5 |
 > | [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) | Definition | sds | 1 | 5 |
 > | [riemann integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) | Definition | mds | 1 | 4 |
 > | [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) | Definition | mds | 1 | 4 |
@@ -590,10 +590,8 @@ There are 701 labeled definitions and results in the notes. They use 76 prerequi
 > | [Spatial autocorrelation, spatial dependence](../chapters/spatial-statistics.llms.md#def-spatial-autocorrelation) | Definition | rme | 1 | 2 |
 > | [Spatial weight](../chapters/spatial-statistics.llms.md#def-spatial-weights) | Definition | rme | 2 | 2 |
 > | [Conditional likelihood for matched sets](../chapters/study-designs.llms.md#def-matched-conditional-lik) | Definition | rme | 2 | 2 |
-> | [binary var](https://morrison-lab.github.io/sds/data.html#def-binary-var) | Definition | sds | 1 | 2 |
 > | [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) | Definition | sds | 2 | 2 |
 > | [glm null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance) | Definition | sds | 1 | 2 |
-> | [lik](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) | Definition | sds | 1 | 2 |
 > | [oinf](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) | Definition | sds | 2 | 2 |
 > | [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) | Definition | sds | 1 | 2 |
 > | [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) | Definition | sds | 1 | 2 |
@@ -693,7 +691,7 @@ There are 701 labeled definitions and results in the notes. They use 76 prerequi
 > | [Corner-point parametrization](../chapters/Linear-models-overview.llms.md#def-corner-point-parametrization) | Definition | rme | 1 | 1 |
 > | [The odds ratio is the exponential of](../chapters/logistic-regression.llms.md#cor-logistic-OR) $\Delta\eta$ | Corollary | rme | 1 | 1 |
 > | [The difference in log-odds is linear in the covariates](../chapters/logistic-regression.llms.md#lem-diff-logodds) | Lemma | rme | 1 | 1 |
-> | [Likelihood of independent binary outcomes](../chapters/logistic-regression.llms.md#thm-bernoulli-lik-general) | Theorem | rme | 1 | 1 |
+> | [The likelihood of independent binary outcomes is a product of event and non-event probabilities](../chapters/logistic-regression.llms.md#thm-bernoulli-lik-general) | Theorem | rme | 1 | 1 |
 > | [Derivative of log-odds by probability](../chapters/logistic-regression.llms.md#thm-d_logodds-d_prob) | Theorem | rme | 1 | 1 |
 > | [Derivative of odds function](../chapters/logistic-regression.llms.md#thm-deriv-odds) | Theorem | rme | 1 | 1 |
 > | [The odds ratio is the exponential of](../chapters/logistic-regression.llms.md#thm-logistic-OR) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ | Theorem | rme | 1 | 1 |

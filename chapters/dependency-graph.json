@@ -5321,7 +5321,7 @@
    "page": "logistic-regression",
    "div": "thm-bernoulli-lik-general",
    "kind": "thm",
-   "title": "Likelihood of independent binary outcomes",
+   "title": "The likelihood of independent binary outcomes is a product of event and non-event probabilities",
    "external": false,
    "position": 1
   },
@@ -5331,7 +5331,7 @@
    "page": "logistic-regression",
    "div": "thm-bernoulli-loglik-general",
    "kind": "thm",
-   "title": "Log-likelihood of independent binary outcomes",
+   "title": "The log-likelihood of independent binary outcomes is a sum over the observations",
    "external": false,
    "position": 2
   },
@@ -7746,16 +7746,6 @@
    "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector"
   },
   {
-   "id": "sds/data#def-binary-var",
-   "site": "sds",
-   "page": "data",
-   "div": "def-binary-var",
-   "kind": "def",
-   "title": "binary var",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/data.html#def-binary-var"
-  },
-  {
    "id": "sds/data#def-indicator-variable",
    "site": "sds",
    "page": "data",
@@ -7884,16 +7874,6 @@
    "title": "hessian",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian"
-  },
-  {
-   "id": "sds/intro-MLEs#def-lik",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-lik",
-   "kind": "def",
-   "title": "lik",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik"
   },
   {
    "id": "sds/intro-MLEs#def-loglik",
@@ -12436,24 +12416,8 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
-   "rme/logistic-regression#thm-bernoulli-lik-general",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/logistic-regression#thm-bernoulli-lik-general",
-   "sds/data#def-binary-var"
-  ],
-  [
-   "rme/logistic-regression#thm-bernoulli-lik-general",
-   "sds/intro-MLEs#def-lik"
-  ],
-  [
    "rme/logistic-regression#thm-bernoulli-loglik-general",
    "rme/logistic-regression#thm-bernoulli-lik-general"
-  ],
-  [
-   "rme/logistic-regression#thm-bernoulli-loglik-general",
-   "sds/intro-MLEs#def-loglik"
   ],
   [
    "rme/logistic-regression#thm-d_logodds-d_odds",

@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-29: 17:51:18 (UTC)
+Last modified: 2026-12-29: 20:12:29 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -224,42 +224,43 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> **Exercise 2.1** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ represent a data set of mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), each with a potentially different event probability $\pi_i$:
+> **Exercise 2.1 (Derive the likelihood of independent binary outcomes)** Let $Y_1, \ldots, Y_{n}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), and let $\pi_i$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $Y_i = 1$, which can be different for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$.
+>
+> Derive the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $y_1, \ldots, y_{n}$ as a function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}= {\mathopen{}\left(\pi_1, \ldots, \pi_{n}\right)\mathclose{}}^{\top}$.
+
+> **NOTE:**
+>
+> *Solution 2.1* (Multiply one likelihood factor per observation). The [likelihood factor](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor) $\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{}$ of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of its [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization):
+>
+> - **If** $y_i = 1$: the factor is ${\Pr\mathopen{}\left(Y_i = 1\right)\mathclose{}} = \pi_i$.
+> - **If** $y_i = 0$: the factor is ${\Pr\mathopen{}\left(Y_i = 0\right)\mathclose{}} = 1 - \pi_i$.
+>
+> One [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) covers both values, because a number to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) 1 is itself, and a number to the power 0 is 1:
+>
+> $$\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{} = \pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \tag{2.1}$$
+>
+> The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of all the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is therefore:
 >
 > $$\begin{aligned}
-> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}&= (y_1, ..., y_n)
-> \\
-> y_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)
-> \end{aligned}$$
->
-> Derive the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
+> {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(Y_1 = y_1, \ldots, Y_{n} = y_{n}\right)\mathclose{}}
+> \\ &\quad \text{(definition of the likelihood)}
+> \\ &= \prod_{i=1}^n{\Pr\mathopen{}\left(Y_i = y_i\right)\mathclose{}}
+> \\ &\quad \text{(the outcomes are independent)}
+> \\ &= \prod_{i=1}^n\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{}
+> \\ &\quad \text{(definition of the likelihood factor)}
+> \\ &= \prod_{i=1}^n\pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(substitute each factor)}
+> \end{aligned}
+> \tag{2.2}$$
 
 > **NOTE:**
 >
-> *Solution 2.1*. $$\begin{aligned}
-> {{\color{red}{\pi_i}}} &\stackrel{\text{def}}{=}\mathbb{P}(Y_i=1)
-> \\ \mathbb{P}(Y_i=0) &= 1-{{\color{red}{\pi_i}}}
-> \\
-> \mathbb{P}(Y_i=y_i) &= \mathbb{P}(Y_i=1)^{y_i} \mathbb{P}(Y_i=0)^{1-y_i}
-> \\
-> &= (\pi_i)^{y_i} (1-\pi_i)^{1-y_i}
-> \\
-> {{\color{red}{\mathcal{L}_i(\pi_i)}}} &\stackrel{\text{def}}{=}\mathbb{P}(Y_i=y_i)
-> \\
-> \mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) &\stackrel{\text{def}}{=}\mathbb{P}(Y_1=y_1, \ldots, Y_n = y_n)
-> \\
-> &= \prod_{i=1}^n\mathbb{P}(Y_i=y_i)
-> \\
-> &= \prod_{i=1}^n{{\color{red}{\mathcal{L}_i(\pi_i)}}}
-> \\
-> &= \prod_{i=1}^n(\pi_i)^{y_i} (1-\pi_i)^{1-y_i}
-> \end{aligned}$$
-
-> **NOTE:**
+> **Theorem 2.1 (The likelihood of independent binary outcomes is a product of event and non-event probabilities)** Let $Y_1, \ldots, Y_{n}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), and let $\pi_i$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $Y_i = 1$, which can be different for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $y_1, \ldots, y_{n}$ is the product of one factor per observation: $\pi_i$ for each [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and $1 - \pi_i$ for each non-event:
 >
-> **Theorem 2.1 (Likelihood of independent binary outcomes)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, ..., y_n)$ be a data set of mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var), $y_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)$, each with a potentially different event probability $\pi_i$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is:
->
-> $$\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \prod_{i=1}^n(\pi_i)^{y_i} (1-\pi_i)^{1-y_i}$$
+> $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}} = \prod_{i=1}^n\pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \tag{2.3}$$
 
 > **NOTE:**
 >
@@ -267,45 +268,79 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> **Example 2.1 (Likelihood of three binary outcomes)** Suppose $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (1, 0, 1)$ with event probabilities $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}= (0.8, 0.3, 0.6)$. The code below computes the likelihood from the formula of [Theorem 2.1](#thm-bernoulli-lik-general), and as the product of the three Bernoulli probabilities from [`dbinom()`](https://rdrr.io/r/stats/Binomial.html):
+> **Example 2.1 (Likelihood of three binary outcomes)**
+>
+> Suppose that three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) have the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) 1, 0, and 1, and that their [event probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are 0.8, 0.3, and 0.6. The second observation is a non-event, so its [likelihood factor](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor) is $1 - 0.3 = 0.7$. According to [Equation 2.3](#eq-bernoulli-lik-general), the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is:
+>
+> $$\begin{aligned}
+> {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}}
+> &= \pi_1 \mathopen{}\left(1 - \pi_2\right)\mathclose{} \pi_3 % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> && \text{(one factor per observation)}
+> \\ &= 0.8 \times 0.7 \times 0.6
+> && \text{(substitute the probabilities)}
+> \\ &= 0.336
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{2.4}$$
+>
+> R’s [`dbinom()`](https://rdrr.io/r/stats/Binomial.html) computes the same three factors:
 >
 > Show R code
 >
 > ``` downlit
 > ex_y <- c(1, 0, 1)
 > ex_pi <- c(0.8, 0.3, 0.6)
-> ex_lik_formula <- prod(ex_pi^ex_y * (1 - ex_pi)^(1 - ex_y))
-> ex_lik_dbinom <- prod(dbinom(ex_y, size = 1, prob = ex_pi))
+> ex_factors <- dbinom(ex_y, size = 1, prob = ex_pi)
+> ex_factors
+> #> [1] 0.8 0.7 0.6
+> prod(ex_factors)
+> #> [1] 0.336
 > ```
->
-> The formula gives 0.336 and [`dbinom()`](https://rdrr.io/r/stats/Binomial.html) gives 0.336, so the two agree.
 
 > **NOTE:**
 >
-> **Exercise 2.2** Derive the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
+> **Exercise 2.2 (Derive the log-likelihood of independent binary outcomes)** In the setting of [Theorem 2.1](#thm-bernoulli-lik-general), suppose that no $\pi_i$ is 0 or 1.
+>
+> Derive the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $y_1, \ldots, y_{n}$ as a function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$.
 
 > **NOTE:**
 >
-> *Solution 2.2*. $$\begin{aligned}
-> \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}})\right\}\mathclose{}}
-> \\
-> &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^n\mathcal{L}_i(\pi_i)\right\}\mathclose{}}
-> \\
-> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathcal{L}_i(\pi_i)\right\}\mathclose{}}
-> \\
-> &= \sum_{i=1}^n\ell_i(\pi_i)
-> \\
-> \ell_i(\pi_i) &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}_i(\pi_i)\right\}\mathclose{}}
-> \\ &= y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + (1-y_i) {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}
-> \end{aligned}$$
+> *Solution 2.2* (Take the logarithm of the likelihood). Let $\ell_i\mathopen{}\left(\pi_i\right)\mathclose{}$ be the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [likelihood factor](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor) $\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{}$ in [Equation 2.1](#eq-bernoulli-lik-factor). Then:
+>
+> $$\begin{aligned}
+> \ell_i\mathopen{}\left(\pi_i\right)\mathclose{}
+> &= {\operatorname{log}\mathopen{}\left\{\pi_i^{y_i} \mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i}\right\}\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(substitute the likelihood factor)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{\pi_i^{y_i}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathopen{}\left(1 - \pi_i\right)\mathclose{}^{1-y_i}\right\}\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(log of a product)}
+> \\ &= y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(log of a power)}
+> \end{aligned}
+> \tag{2.5}$$
+>
+> The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of all the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is therefore:
+>
+> $$\begin{aligned}
+> {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{{\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(definition of the log-likelihood)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^n\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{}\right\}\mathclose{}}
+> \\ &\quad \text{(substitute the likelihood)}
+> \\ &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathcal{L}_i\mathopen{}\left(\pi_i\right)\mathclose{}\right\}\mathclose{}}
+> \\ &\quad \text{(log of a product)}
+> \\ &= \sum_{i=1}^n\ell_i\mathopen{}\left(\pi_i\right)\mathclose{}
+> \\ &\quad \text{(definition of } \ell_i \text{)}
+> \\ &= \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(substitute } \ell_i\mathopen{}\left(\pi_i\right)\mathclose{} \text{)}
+> \end{aligned}
+> \tag{2.6}$$
 
 > **NOTE:**
 >
-> **Theorem 2.2 (Log-likelihood of independent binary outcomes)** Under the assumptions of [Theorem 2.1](#thm-bernoulli-lik-general), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is:
+> **Theorem 2.2 (The log-likelihood of independent binary outcomes is a sum over the observations)** Under the assumptions of [Theorem 2.1](#thm-bernoulli-lik-general), suppose also that no $\pi_i$ is 0 or 1. Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $y_1, \ldots, y_{n}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of one term per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation): ${\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}}$ for each [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and ${\operatorname{log}\mathopen{}\left\{1 - \pi_i\right\}\mathclose{}}$ for each non-event:
 >
-> $$\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}})
-> = \sum_{i=1}^n\ell_i(\pi_i)
-> = \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + (1-y_i) {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{}$$
+> $${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}} = \sum_{i=1}^n\mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\pi_i\right\}\mathclose{}} + \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1-\pi_i\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \tag{2.7}$$
 
 > **NOTE:**
 >
@@ -313,18 +348,40 @@ This chapter assumes familiarity with the measures of association for [binary ou
 
 > **NOTE:**
 >
-> **Example 2.2 (Log-likelihood of three binary outcomes)** Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$ from [Example 2.1](#exm-bernoulli-lik-general). The code below computes the log-likelihood from the formula of [Theorem 2.2](#thm-bernoulli-loglik-general), and as the logarithm of the likelihood:
+> **Example 2.2 (Log-likelihood of three binary outcomes)**
+>
+> Take the three [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) and [event probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [Example 2.1](#exm-bernoulli-lik-general). R computes the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the three [likelihood factors](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor):
 >
 > Show R code
 >
 > ``` downlit
-> ex_y <- c(1, 0, 1)
-> ex_pi <- c(0.8, 0.3, 0.6)
-> ex_llik_formula <- sum(ex_y * log(ex_pi) + (1 - ex_y) * log(1 - ex_pi))
-> ex_llik_log <- log(prod(ex_pi^ex_y * (1 - ex_pi)^(1 - ex_y)))
+> # ex_factors comes from _exm-bernoulli-lik-general.qmd
+> ex_log_factors <- log(ex_factors) |>
+>   round(4)
+> ex_log_factors
+> #> [1] -0.2231 -0.3567 -0.5108
+> ex_loglik <- sum(ex_log_factors)
+> ex_lik <- prod(ex_factors)
+> log_of_lik <- log(ex_lik) |>
+>   round(4)
 > ```
 >
-> The formula gives -1.0906 and the logarithm of the likelihood is -1.0906, so the two agree.
+> According to [Equation 2.7](#eq-bernoulli-loglik-general), the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is:
+>
+> $$\begin{aligned}
+> {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{\pi_1\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{1 - \pi_2\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\pi_3\right\}\mathclose{}}
+> \\ &\quad \text{(one term per observation)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{0.8\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{0.7\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{0.6\right\}\mathclose{}}
+> \\ &\quad \text{(substitute the probabilities)}
+> \\ &\approx -0.2231 + \mathopen{}\left(-0.3567\right)\mathclose{} + \mathopen{}\left(-0.5108\right)\mathclose{}
+> \\ &\quad \text{(compute the logarithms)}
+> \\ &= -1.0906
+> \\ &\quad \text{(add)}
+> \end{aligned}
+> \tag{2.8}$$
+>
+> The logarithm of the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) 0.336 is the same number, up to rounding: -1.0906.
 
 ### 2.2.2 Modeling $\pi_i$ as a function of $X_i$
 
@@ -338,12 +395,12 @@ $$\begin{aligned}
 \\
 &= {{g^{-1}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
 \end{aligned}
-\tag{2.1}$$
+\tag{2.9}$$
 
 Here ${g^{-1}}$ is the [inverse link function](../chapters/Intro-to-GLMs.llms.md#def-inverse-link). [Logistic regression](#def-logistic-regression) uses the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit):
 
 $${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{2.2}$$
+\tag{2.10}$$
 
 ### 2.2.3 Meet the beetles
 
